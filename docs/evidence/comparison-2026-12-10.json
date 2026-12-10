@@ -1,0 +1,5250 @@
+{
+  "batteries": {
+    "input_commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "targets": [
+      "List.headD_eq_head?"
+    ],
+    "baseline_source_sha256": "7d9a6e461ec600187845afd939b278288a46035ee3189d6682c787c1ccbd5d8e",
+    "leaner_commit": "4bbe793f7bcf69f6c74717b7a6290243de44cca4",
+    "show_unused_scope": "Batteries.Data.List.Basic",
+    "show_unused_wall_seconds_including_helper": 3.474402904510498,
+    "leaner_build_wall_seconds": 37.17100811004639,
+    "leaner_summary": "scanned 1 modules, 131 candidates (68 live, 63 dead)",
+    "leaner_findings": [
+      {
+        "column": 1,
+        "line": 15,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.max!"
+      },
+      {
+        "column": 1,
+        "line": 22,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.min!"
+      },
+      {
+        "column": 1,
+        "line": 46,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.next?"
+      },
+      {
+        "column": 1,
+        "line": 79,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.replaceF_eq_replaceFTR"
+      },
+      {
+        "column": 1,
+        "line": 105,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.splitAtD"
+      },
+      {
+        "column": 1,
+        "line": 121,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.modifyLast"
+      },
+      {
+        "column": 1,
+        "line": 154,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.takeDTR_go_eq"
+      },
+      {
+        "column": 1,
+        "line": 159,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.takeD_eq_takeDTR"
+      },
+      {
+        "column": 1,
+        "line": 163,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.scanAuxM"
+      },
+      {
+        "column": 1,
+        "line": 199,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.foldrIdx_eq_foldrIdxTR"
+      },
+      {
+        "column": 1,
+        "line": 205,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.findIdxs"
+      },
+      {
+        "column": 1,
+        "line": 211,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.findIdxsValues"
+      },
+      {
+        "column": 1,
+        "line": 220,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.findIdxNth"
+      },
+      {
+        "column": 1,
+        "line": 233,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.idxsOf"
+      },
+      {
+        "column": 1,
+        "line": 244,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.idxOfNth"
+      },
+      {
+        "column": 1,
+        "line": 254,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.countPBefore"
+      },
+      {
+        "column": 1,
+        "line": 269,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.countBefore"
+      },
+      {
+        "column": 1,
+        "line": 280,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.lookmap"
+      },
+      {
+        "column": 1,
+        "line": 307,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.inits_eq_initsTR"
+      },
+      {
+        "column": 1,
+        "line": 328,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.tails_eq_tailsTR"
+      },
+      {
+        "column": 1,
+        "line": 334,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.sublists'"
+      },
+      {
+        "column": 1,
+        "line": 347,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.sublists"
+      },
+      {
+        "column": 1,
+        "line": 357,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.sublistsFast"
+      },
+      {
+        "column": 1,
+        "line": 363,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.sublists_eq_sublistsFast"
+      },
+      {
+        "column": 1,
+        "line": 417,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.transpose"
+      },
+      {
+        "column": 1,
+        "line": 465,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.sections_eq_nil_of_isEmpty"
+      },
+      {
+        "column": 1,
+        "line": 472,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.sections_eq_sectionsTR"
+      },
+      {
+        "column": 1,
+        "line": 479,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.extractP"
+      },
+      {
+        "column": 1,
+        "line": 491,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.revzip"
+      },
+      {
+        "column": 1,
+        "line": 513,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.product_eq_productTR"
+      },
+      {
+        "column": 1,
+        "line": 530,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.sigma_eq_sigmaTR"
+      },
+      {
+        "column": 1,
+        "line": 535,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.ofFnNthVal"
+      },
+      {
+        "column": 1,
+        "line": 539,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.Disjoint"
+      },
+      {
+        "column": 1,
+        "line": 568,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.takeWhile\u2082_eq_takeWhile\u2082TR"
+      },
+      {
+        "column": 1,
+        "line": 619,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.rotate"
+      },
+      {
+        "column": 1,
+        "line": 635,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.mapDiagM"
+      },
+      {
+        "column": 1,
+        "line": 691,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.dropSlice_zero\u2082"
+      },
+      {
+        "column": 1,
+        "line": 695,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.dropSlice_eq_dropSliceTR"
+      },
+      {
+        "column": 1,
+        "line": 730,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipWithLeft'_eq_zipWithLeft'TR"
+      },
+      {
+        "column": 1,
+        "line": 739,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipWithRight'"
+      },
+      {
+        "column": 1,
+        "line": 753,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipLeft'"
+      },
+      {
+        "column": 1,
+        "line": 766,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipRight'"
+      },
+      {
+        "column": 1,
+        "line": 803,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipWithLeft_eq_zipWithLeftTR"
+      },
+      {
+        "column": 1,
+        "line": 811,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipWithRight"
+      },
+      {
+        "column": 1,
+        "line": 824,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipLeft"
+      },
+      {
+        "column": 1,
+        "line": 836,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.zipRight"
+      },
+      {
+        "column": 1,
+        "line": 848,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.allSome"
+      },
+      {
+        "column": 1,
+        "line": 886,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.takeList_eq_takeListTR"
+      },
+      {
+        "column": 1,
+        "line": 907,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.toChunks"
+      },
+      {
+        "column": 1,
+        "line": 965,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.mapWithPrefixSuffix"
+      },
+      {
+        "column": 1,
+        "line": 975,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.mapWithComplement"
+      },
+      {
+        "column": 1,
+        "line": 994,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.Subperm"
+      },
+      {
+        "column": 1,
+        "line": 1001,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.\u00abterm_<+~_\u00bb"
+      },
+      {
+        "column": 1,
+        "line": 1003,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.isSubperm"
+      },
+      {
+        "column": 1,
+        "line": 1009,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.insertP"
+      },
+      {
+        "column": 1,
+        "line": 1029,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.dropSuffix?"
+      },
+      {
+        "column": 1,
+        "line": 1036,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.dropInfix?"
+      },
+      {
+        "column": 1,
+        "line": 1053,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.partialSums"
+      },
+      {
+        "column": 1,
+        "line": 1064,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.partialProds"
+      },
+      {
+        "column": 1,
+        "line": 1079,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.swapAtTR"
+      },
+      {
+        "column": 1,
+        "line": 1087,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.swapAt_eq_swapAtTR"
+      },
+      {
+        "column": 1,
+        "line": 1102,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.swapTR"
+      },
+      {
+        "column": 1,
+        "line": 1111,
+        "module": "Batteries.Data.List.Basic",
+        "name": "List.swap_eq_swapTR"
+      }
+    ],
+    "leaner_output_builds": false,
+    "overlap": {
+      "leaner_count": 63,
+      "leaner_intersection_accepted": [
+        "List.mapDiagM",
+        "List.mapWithComplement",
+        "List.mapWithPrefixSuffix",
+        "List.ofFnNthVal",
+        "List.splitAtD"
+      ],
+      "leaner_only": [
+        "List.Disjoint",
+        "List.Subperm",
+        "List.allSome",
+        "List.countBefore",
+        "List.countPBefore",
+        "List.dropInfix?",
+        "List.dropSlice_eq_dropSliceTR",
+        "List.dropSlice_zero\u2082",
+        "List.dropSuffix?",
+        "List.extractP",
+        "List.findIdxNth",
+        "List.findIdxs",
+        "List.findIdxsValues",
+        "List.foldrIdx_eq_foldrIdxTR",
+        "List.idxOfNth",
+        "List.idxsOf",
+        "List.inits_eq_initsTR",
+        "List.insertP",
+        "List.isSubperm",
+        "List.lookmap",
+        "List.max!",
+        "List.min!",
+        "List.modifyLast",
+        "List.next?",
+        "List.partialProds",
+        "List.partialSums",
+        "List.product_eq_productTR",
+        "List.replaceF_eq_replaceFTR",
+        "List.revzip",
+        "List.rotate",
+        "List.scanAuxM",
+        "List.sections_eq_nil_of_isEmpty",
+        "List.sections_eq_sectionsTR",
+        "List.sigma_eq_sigmaTR",
+        "List.sublists",
+        "List.sublists'",
+        "List.sublistsFast",
+        "List.sublists_eq_sublistsFast",
+        "List.swapAtTR",
+        "List.swapAt_eq_swapAtTR",
+        "List.swapTR",
+        "List.swap_eq_swapTR",
+        "List.tails_eq_tailsTR",
+        "List.takeDTR_go_eq",
+        "List.takeD_eq_takeDTR",
+        "List.takeList_eq_takeListTR",
+        "List.takeWhile\u2082_eq_takeWhile\u2082TR",
+        "List.toChunks",
+        "List.transpose",
+        "List.zipLeft",
+        "List.zipLeft'",
+        "List.zipRight",
+        "List.zipRight'",
+        "List.zipWithLeft'_eq_zipWithLeft'TR",
+        "List.zipWithLeft_eq_zipWithLeftTR",
+        "List.zipWithRight",
+        "List.zipWithRight'",
+        "List.\u00abterm_<+~_\u00bb"
+      ],
+      "accepted_only": [
+        "List.getRest",
+        "List.mapWithPrefixSuffixAux",
+        "List.toChunksAux",
+        "List.zipWith\u2083",
+        "List.zipWith\u2084",
+        "List.zipWith\u2085",
+        "_private.Batteries.Data.List.Basic.0.List.mapDiagM.go",
+        "_private.Batteries.Data.List.Basic.0.List.splitAtD.go"
+      ],
+      "show_unused_count": 162,
+      "show_unused_names": [
+        "Disjoint",
+        "Forall\u2082",
+        "Forall\u2082.cons",
+        "Forall\u2082.nil",
+        "IsChain",
+        "IsChain.cons_cons",
+        "IsChain.nil",
+        "IsChain.singleton",
+        "List.bagInter",
+        "List.diff",
+        "List.inter",
+        "List.sigma",
+        "List.traverse",
+        "List.union",
+        "Subperm",
+        "_aux_Batteries_Data_List_Basic___unexpand_List_Subperm_1",
+        "after",
+        "allSome",
+        "all\u2082",
+        "all\u2082_eq_true",
+        "countBefore",
+        "countPBefore",
+        "countPBefore.go",
+        "dropInfix?",
+        "dropInfix?.go",
+        "dropPrefix?",
+        "dropSlice",
+        "dropSliceTR",
+        "dropSliceTR.go",
+        "dropSlice_eq_dropSliceTR",
+        "dropSlice_eq_dropSliceTR.go",
+        "dropSlice_zero\u2082",
+        "dropSuffix?",
+        "eraseDup",
+        "extractP",
+        "extractP.go",
+        "findIdxNth",
+        "findIdxNth.go",
+        "findIdxs",
+        "findIdxsValues",
+        "foldlIdx",
+        "foldrIdx",
+        "foldrIdxTR",
+        "foldrIdx_eq_foldrIdxTR",
+        "forDiagM",
+        "forall\u2082_cons",
+        "getRest",
+        "idxOfNth",
+        "idxsOf",
+        "inits",
+        "initsTR",
+        "inits_eq_initsTR",
+        "insertP",
+        "insertP.loop",
+        "instDecidableForall\u2082",
+        "instDecidableIsChainOfDecidableRel",
+        "instDecidableIsChainOfDecidableRel.go",
+        "instInterOfBEq_batteries",
+        "instUnionOfBEq_batteries",
+        "isChain_cons_cons",
+        "isSubperm",
+        "lookmap",
+        "lookmap.go",
+        "mapDiagM",
+        "mapDiagM.go",
+        "mapWithComplement",
+        "mapWithPrefixSuffix",
+        "mapWithPrefixSuffixAux",
+        "max!",
+        "min!",
+        "modifyLast",
+        "modifyLast.go",
+        "next?",
+        "ofFnNthVal",
+        "partialProds",
+        "partialSums",
+        "product",
+        "productTR",
+        "product_eq_productTR",
+        "pwFilter",
+        "replaceF",
+        "replaceFTR",
+        "replaceFTR.go",
+        "replaceF_eq_replaceFTR",
+        "replaceF_eq_replaceFTR.go",
+        "revzip",
+        "rotate",
+        "rotate'",
+        "scanAuxM",
+        "scanAuxM.go",
+        "sections",
+        "sectionsTR",
+        "sectionsTR.go",
+        "sections_eq_nil_of_isEmpty",
+        "sections_eq_sectionsTR",
+        "sigmaTR",
+        "sigma_eq_sigmaTR",
+        "splitAtD",
+        "splitAtD.go",
+        "sublists",
+        "sublists'",
+        "sublistsFast",
+        "sublists_eq_sublistsFast",
+        "swap",
+        "swapAt",
+        "swapAtTR",
+        "swapAtTR.go",
+        "swapAt_eq_swapAtTR",
+        "swapAt_eq_swapAtTR.go",
+        "swapTR",
+        "swapTR.go",
+        "swap_eq_swapTR",
+        "swap_eq_swapTR.go",
+        "tails",
+        "tailsTR",
+        "tailsTR.go",
+        "tails_eq_tailsTR",
+        "takeD",
+        "takeDTR",
+        "takeDTR.go",
+        "takeDTR_go_eq",
+        "takeD_eq_takeDTR",
+        "takeD_nil",
+        "takeD_succ",
+        "takeD_zero",
+        "takeList",
+        "takeListTR",
+        "takeListTR.go",
+        "takeList_eq_takeListTR",
+        "takeList_eq_takeListTR.go",
+        "takeWhile\u2082",
+        "takeWhile\u2082TR",
+        "takeWhile\u2082TR.go",
+        "takeWhile\u2082_eq_takeWhile\u2082TR",
+        "takeWhile\u2082_eq_takeWhile\u2082TR.go",
+        "toChunks",
+        "toChunks.go",
+        "toChunksAux",
+        "transpose",
+        "transpose.go",
+        "transpose.pop",
+        "zipLeft",
+        "zipLeft'",
+        "zipRight",
+        "zipRight'",
+        "zipWithLeft",
+        "zipWithLeft'",
+        "zipWithLeft'TR",
+        "zipWithLeft'TR.go",
+        "zipWithLeft'_eq_zipWithLeft'TR",
+        "zipWithLeft'_eq_zipWithLeft'TR.go",
+        "zipWithLeftTR",
+        "zipWithLeftTR.go",
+        "zipWithLeft_eq_zipWithLeftTR",
+        "zipWithLeft_eq_zipWithLeftTR.go",
+        "zipWithRight",
+        "zipWithRight'",
+        "zipWith\u2083",
+        "zipWith\u2084",
+        "zipWith\u2085",
+        "\u00ab_aux_Batteries_Data_List_Basic___macroRules_List_term_<+~__1\u00bb",
+        "\u00abterm_<+~_\u00bb"
+      ],
+      "show_unused_intersection_accepted": [
+        "List.getRest",
+        "List.mapDiagM",
+        "List.mapWithComplement",
+        "List.mapWithPrefixSuffix",
+        "List.mapWithPrefixSuffixAux",
+        "List.ofFnNthVal",
+        "List.splitAtD",
+        "List.toChunksAux",
+        "List.zipWith\u2083",
+        "List.zipWith\u2084",
+        "List.zipWith\u2085",
+        "_private.Batteries.Data.List.Basic.0.List.mapDiagM.go",
+        "_private.Batteries.Data.List.Basic.0.List.splitAtD.go"
+      ],
+      "leaner_and_show_unused": [
+        "List.Disjoint",
+        "List.Subperm",
+        "List.allSome",
+        "List.countBefore",
+        "List.countPBefore",
+        "List.dropInfix?",
+        "List.dropSlice_eq_dropSliceTR",
+        "List.dropSlice_zero\u2082",
+        "List.dropSuffix?",
+        "List.extractP",
+        "List.findIdxNth",
+        "List.findIdxs",
+        "List.findIdxsValues",
+        "List.foldrIdx_eq_foldrIdxTR",
+        "List.idxOfNth",
+        "List.idxsOf",
+        "List.inits_eq_initsTR",
+        "List.insertP",
+        "List.isSubperm",
+        "List.lookmap",
+        "List.mapDiagM",
+        "List.mapWithComplement",
+        "List.mapWithPrefixSuffix",
+        "List.max!",
+        "List.min!",
+        "List.modifyLast",
+        "List.next?",
+        "List.ofFnNthVal",
+        "List.partialProds",
+        "List.partialSums",
+        "List.product_eq_productTR",
+        "List.replaceF_eq_replaceFTR",
+        "List.revzip",
+        "List.rotate",
+        "List.scanAuxM",
+        "List.sections_eq_nil_of_isEmpty",
+        "List.sections_eq_sectionsTR",
+        "List.sigma_eq_sigmaTR",
+        "List.splitAtD",
+        "List.sublists",
+        "List.sublists'",
+        "List.sublistsFast",
+        "List.sublists_eq_sublistsFast",
+        "List.swapAtTR",
+        "List.swapAt_eq_swapAtTR",
+        "List.swapTR",
+        "List.swap_eq_swapTR",
+        "List.tails_eq_tailsTR",
+        "List.takeDTR_go_eq",
+        "List.takeD_eq_takeDTR",
+        "List.takeList_eq_takeListTR",
+        "List.takeWhile\u2082_eq_takeWhile\u2082TR",
+        "List.toChunks",
+        "List.transpose",
+        "List.zipLeft",
+        "List.zipLeft'",
+        "List.zipRight",
+        "List.zipRight'",
+        "List.zipWithLeft'_eq_zipWithLeft'TR",
+        "List.zipWithLeft_eq_zipWithLeftTR",
+        "List.zipWithRight",
+        "List.zipWithRight'",
+        "List.\u00abterm_<+~_\u00bb"
+      ],
+      "show_unused_resolution": {
+        "Disjoint": "List.Disjoint",
+        "Forall\u2082": "List.Forall\u2082",
+        "Forall\u2082.cons": "List.Forall\u2082.cons",
+        "Forall\u2082.nil": "List.Forall\u2082.nil",
+        "IsChain": "List.IsChain",
+        "IsChain.cons_cons": "List.IsChain.cons_cons",
+        "IsChain.nil": "List.IsChain.nil",
+        "IsChain.singleton": "List.IsChain.singleton",
+        "List.bagInter": "List.bagInter",
+        "List.diff": "List.diff",
+        "List.inter": "List.inter",
+        "List.sigma": "List.sigma",
+        "List.traverse": "List.traverse",
+        "List.union": "List.union",
+        "Subperm": "List.Subperm",
+        "_aux_Batteries_Data_List_Basic___unexpand_List_Subperm_1": "List._aux_Batteries_Data_List_Basic___unexpand_List_Subperm_1",
+        "after": "List.after",
+        "allSome": "List.allSome",
+        "all\u2082": "List.all\u2082",
+        "all\u2082_eq_true": "List.all\u2082_eq_true",
+        "countBefore": "List.countBefore",
+        "countPBefore": "List.countPBefore",
+        "countPBefore.go": "List.countPBefore.go",
+        "dropInfix?": "List.dropInfix?",
+        "dropInfix?.go": "List.dropInfix?.go",
+        "dropPrefix?": "List.dropPrefix?",
+        "dropSlice": "List.dropSlice",
+        "dropSliceTR": "List.dropSliceTR",
+        "dropSliceTR.go": "_private.Batteries.Data.List.Basic.0.List.dropSliceTR.go",
+        "dropSlice_eq_dropSliceTR": "List.dropSlice_eq_dropSliceTR",
+        "dropSlice_eq_dropSliceTR.go": "_private.Batteries.Data.List.Basic.0.List.dropSlice_eq_dropSliceTR.go",
+        "dropSlice_zero\u2082": "List.dropSlice_zero\u2082",
+        "dropSuffix?": "List.dropSuffix?",
+        "eraseDup": "List.eraseDup",
+        "extractP": "List.extractP",
+        "extractP.go": "List.extractP.go",
+        "findIdxNth": "List.findIdxNth",
+        "findIdxNth.go": "List.findIdxNth.go",
+        "findIdxs": "List.findIdxs",
+        "findIdxsValues": "List.findIdxsValues",
+        "foldlIdx": "List.foldlIdx",
+        "foldrIdx": "List.foldrIdx",
+        "foldrIdxTR": "List.foldrIdxTR",
+        "foldrIdx_eq_foldrIdxTR": "List.foldrIdx_eq_foldrIdxTR",
+        "forDiagM": "List.forDiagM",
+        "forall\u2082_cons": "List.forall\u2082_cons",
+        "getRest": "List.getRest",
+        "idxOfNth": "List.idxOfNth",
+        "idxsOf": "List.idxsOf",
+        "inits": "List.inits",
+        "initsTR": "List.initsTR",
+        "inits_eq_initsTR": "List.inits_eq_initsTR",
+        "insertP": "List.insertP",
+        "insertP.loop": "List.insertP.loop",
+        "instDecidableForall\u2082": "List.instDecidableForall\u2082",
+        "instDecidableIsChainOfDecidableRel": "List.instDecidableIsChainOfDecidableRel",
+        "instDecidableIsChainOfDecidableRel.go": "List.instDecidableIsChainOfDecidableRel.go",
+        "instInterOfBEq_batteries": "List.instInterOfBEq_batteries",
+        "instUnionOfBEq_batteries": "List.instUnionOfBEq_batteries",
+        "isChain_cons_cons": "List.isChain_cons_cons",
+        "isSubperm": "List.isSubperm",
+        "lookmap": "List.lookmap",
+        "lookmap.go": "List.lookmap.go",
+        "mapDiagM": "List.mapDiagM",
+        "mapDiagM.go": "_private.Batteries.Data.List.Basic.0.List.mapDiagM.go",
+        "mapWithComplement": "List.mapWithComplement",
+        "mapWithPrefixSuffix": "List.mapWithPrefixSuffix",
+        "mapWithPrefixSuffixAux": "List.mapWithPrefixSuffixAux",
+        "max!": "List.max!",
+        "min!": "List.min!",
+        "modifyLast": "List.modifyLast",
+        "modifyLast.go": "List.modifyLast.go",
+        "next?": "List.next?",
+        "ofFnNthVal": "List.ofFnNthVal",
+        "partialProds": "List.partialProds",
+        "partialSums": "List.partialSums",
+        "product": "List.product",
+        "productTR": "List.productTR",
+        "product_eq_productTR": "List.product_eq_productTR",
+        "pwFilter": "List.pwFilter",
+        "replaceF": "List.replaceF",
+        "replaceFTR": "List.replaceFTR",
+        "replaceFTR.go": "_private.Batteries.Data.List.Basic.0.List.replaceFTR.go",
+        "replaceF_eq_replaceFTR": "List.replaceF_eq_replaceFTR",
+        "replaceF_eq_replaceFTR.go": "_private.Batteries.Data.List.Basic.0.List.replaceF_eq_replaceFTR.go",
+        "revzip": "List.revzip",
+        "rotate": "List.rotate",
+        "rotate'": "List.rotate'",
+        "scanAuxM": "List.scanAuxM",
+        "scanAuxM.go": "_private.Batteries.Data.List.Basic.0.List.scanAuxM.go",
+        "sections": "List.sections",
+        "sectionsTR": "List.sectionsTR",
+        "sectionsTR.go": "_private.Batteries.Data.List.Basic.0.List.sectionsTR.go",
+        "sections_eq_nil_of_isEmpty": "List.sections_eq_nil_of_isEmpty",
+        "sections_eq_sectionsTR": "List.sections_eq_sectionsTR",
+        "sigmaTR": "List.sigmaTR",
+        "sigma_eq_sigmaTR": "List.sigma_eq_sigmaTR",
+        "splitAtD": "List.splitAtD",
+        "splitAtD.go": "_private.Batteries.Data.List.Basic.0.List.splitAtD.go",
+        "sublists": "List.sublists",
+        "sublists'": "List.sublists'",
+        "sublistsFast": "List.sublistsFast",
+        "sublists_eq_sublistsFast": "List.sublists_eq_sublistsFast",
+        "swap": "List.swap",
+        "swapAt": "List.swapAt",
+        "swapAtTR": "List.swapAtTR",
+        "swapAtTR.go": "_private.Batteries.Data.List.Basic.0.List.swapAtTR.go",
+        "swapAt_eq_swapAtTR": "List.swapAt_eq_swapAtTR",
+        "swapAt_eq_swapAtTR.go": "_private.Batteries.Data.List.Basic.0.List.swapAt_eq_swapAtTR.go",
+        "swapTR": "List.swapTR",
+        "swapTR.go": "_private.Batteries.Data.List.Basic.0.List.swapTR.go",
+        "swap_eq_swapTR": "List.swap_eq_swapTR",
+        "swap_eq_swapTR.go": "_private.Batteries.Data.List.Basic.0.List.swap_eq_swapTR.go",
+        "tails": "List.tails",
+        "tailsTR": "List.tailsTR",
+        "tailsTR.go": "_private.Batteries.Data.List.Basic.0.List.tailsTR.go",
+        "tails_eq_tailsTR": "List.tails_eq_tailsTR",
+        "takeD": "List.takeD",
+        "takeDTR": "List.takeDTR",
+        "takeDTR.go": "List.takeDTR.go",
+        "takeDTR_go_eq": "List.takeDTR_go_eq",
+        "takeD_eq_takeDTR": "List.takeD_eq_takeDTR",
+        "takeD_nil": "List.takeD_nil",
+        "takeD_succ": "List.takeD_succ",
+        "takeD_zero": "List.takeD_zero",
+        "takeList": "List.takeList",
+        "takeListTR": "List.takeListTR",
+        "takeListTR.go": "_private.Batteries.Data.List.Basic.0.List.takeListTR.go",
+        "takeList_eq_takeListTR": "List.takeList_eq_takeListTR",
+        "takeList_eq_takeListTR.go": "_private.Batteries.Data.List.Basic.0.List.takeList_eq_takeListTR.go",
+        "takeWhile\u2082": "List.takeWhile\u2082",
+        "takeWhile\u2082TR": "List.takeWhile\u2082TR",
+        "takeWhile\u2082TR.go": "_private.Batteries.Data.List.Basic.0.List.takeWhile\u2082TR.go",
+        "takeWhile\u2082_eq_takeWhile\u2082TR": "List.takeWhile\u2082_eq_takeWhile\u2082TR",
+        "takeWhile\u2082_eq_takeWhile\u2082TR.go": "_private.Batteries.Data.List.Basic.0.List.takeWhile\u2082_eq_takeWhile\u2082TR.go",
+        "toChunks": "List.toChunks",
+        "toChunks.go": "_private.Batteries.Data.List.Basic.0.List.toChunks.go",
+        "toChunksAux": "List.toChunksAux",
+        "transpose": "List.transpose",
+        "transpose.go": "_private.Batteries.Data.List.Basic.0.List.transpose.go",
+        "transpose.pop": "_private.Batteries.Data.List.Basic.0.List.transpose.pop",
+        "zipLeft": "List.zipLeft",
+        "zipLeft'": "List.zipLeft'",
+        "zipRight": "List.zipRight",
+        "zipRight'": "List.zipRight'",
+        "zipWithLeft": "List.zipWithLeft",
+        "zipWithLeft'": "List.zipWithLeft'",
+        "zipWithLeft'TR": "List.zipWithLeft'TR",
+        "zipWithLeft'TR.go": "_private.Batteries.Data.List.Basic.0.List.zipWithLeft'TR.go",
+        "zipWithLeft'_eq_zipWithLeft'TR": "List.zipWithLeft'_eq_zipWithLeft'TR",
+        "zipWithLeft'_eq_zipWithLeft'TR.go": "_private.Batteries.Data.List.Basic.0.List.zipWithLeft'_eq_zipWithLeft'TR.go",
+        "zipWithLeftTR": "List.zipWithLeftTR",
+        "zipWithLeftTR.go": "_private.Batteries.Data.List.Basic.0.List.zipWithLeftTR.go",
+        "zipWithLeft_eq_zipWithLeftTR": "List.zipWithLeft_eq_zipWithLeftTR",
+        "zipWithLeft_eq_zipWithLeftTR.go": "_private.Batteries.Data.List.Basic.0.List.zipWithLeft_eq_zipWithLeftTR.go",
+        "zipWithRight": "List.zipWithRight",
+        "zipWithRight'": "List.zipWithRight'",
+        "zipWith\u2083": "List.zipWith\u2083",
+        "zipWith\u2084": "List.zipWith\u2084",
+        "zipWith\u2085": "List.zipWith\u2085",
+        "\u00ab_aux_Batteries_Data_List_Basic___macroRules_List_term_<+~__1\u00bb": "List.\u00ab_aux_Batteries_Data_List_Basic___macroRules_List_term_<+~__1\u00bb",
+        "\u00abterm_<+~_\u00bb": "List.\u00abterm_<+~_\u00bb"
+      },
+      "show_unused_unresolved": [],
+      "show_unused_mapped_source_names": 146,
+      "leaner_mapped_source_names": 63,
+      "mapped_source_names": 147
+    },
+    "accepted_proof_reducer_names": [
+      "List.getRest",
+      "List.mapDiagM",
+      "List.mapWithComplement",
+      "List.mapWithPrefixSuffix",
+      "List.mapWithPrefixSuffixAux",
+      "List.ofFnNthVal",
+      "List.splitAtD",
+      "List.toChunksAux",
+      "List.zipWith\u2083",
+      "List.zipWith\u2084",
+      "List.zipWith\u2085",
+      "_private.Batteries.Data.List.Basic.0.List.mapDiagM.go",
+      "_private.Batteries.Data.List.Basic.0.List.splitAtD.go"
+    ],
+    "receipts": {
+      "build-leaner": [
+        {
+          "step": "build-leaner",
+          "exit_code": 0,
+          "wall_seconds": 37.1700398340472,
+          "peak_rss_bytes": 3634364416,
+          "log_sha256": "659731e52882c3aa539b6fad5ba2e3e63db7cd0e7d5f7106bb3bfd623a93f5c2"
+        }
+      ],
+      "show-unused": [
+        {
+          "step": "show-unused",
+          "exit_code": 0,
+          "wall_seconds": 1.2264380829874426,
+          "peak_rss_bytes": 534675456,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "step": "compile-show-unused",
+          "exit_code": 0,
+          "wall_seconds": 2.2449273340171203,
+          "peak_rss_bytes": 480133120,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "leaner-weed": [
+        {
+          "step": "leaner-weed",
+          "exit_code": 1,
+          "wall_seconds": 1.5152394580072723,
+          "peak_rss_bytes": 475168768,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "leaner-delete": [
+        {
+          "step": "leaner-delete",
+          "exit_code": 1,
+          "wall_seconds": 0.6155633750022389,
+          "peak_rss_bytes": 483033088,
+          "log_sha256": "fe1448ad58f6ef952d17e66970ab04dc5419a649d1af214c2bf29490fcb13d29"
+        }
+      ],
+      "build-leaner-output": [
+        {
+          "step": "build-leaner-output",
+          "exit_code": 1,
+          "wall_seconds": 0.6135726670036092,
+          "peak_rss_bytes": 370081792,
+          "log_sha256": "071fdc057406ec84760c0b83a5b80d4fdf9c1edc1346bbacc26c09e66ec762da"
+        }
+      ]
+    },
+    "raw_evidence_sha256": {
+      "result.json": "aa64fd8ca2a24d6cfb136c44a9c7fe985f856fc167a40bd3cd55e5dbc6e576dc",
+      "show-unused.jsonl": "04af20289f7ff03060fddc9c55d94e02d86ef8f258a54ef4661283d8be3ef134",
+      "leaner.json": "992c4bf0d2ba7a3fe37f655ebb67d10d04585e10777126625f7bef792c1c74ef"
+    }
+  },
+  "zeta23": {
+    "input_commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+    "targets": [
+      "two_thirds_on_critical_line",
+      "two_thirds_on_critical_line_cumulative",
+      "two_thirds_simple_on_critical_line",
+      "two_thirds_simple_on_critical_line_cumulative",
+      "five_sixths_distinct",
+      "five_sixths_distinct_cumulative",
+      "montgomery_taylor_on_critical_line",
+      "montgomery_taylor_simple_on_critical_line_mult",
+      "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+      "montgomery_taylor_distinct_mult",
+      "montgomery_taylor_distinct_mult_cumulative",
+      "dirichlet_two_thirds_on_critical_line",
+      "dirichlet_two_thirds_simple_on_critical_line",
+      "dirichlet_five_sixths_distinct",
+      "dirichlet_montgomery_taylor_on_critical_line",
+      "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+      "dirichlet_montgomery_taylor_distinct_mult"
+    ],
+    "baseline_source_sha256": "4be8516159d395ee5f7def210a0f09ec022e3bf72dac396d6e8845b17a6acc8b",
+    "leaner_commit": "4bbe793f7bcf69f6c74717b7a6290243de44cca4",
+    "show_unused_scope": "Solution",
+    "show_unused_wall_seconds_including_helper": 88.5003890991211,
+    "leaner_build_wall_seconds": 28.97169804573059,
+    "leaner_summary": "scanned 190 modules, 2973 candidates (2451 live, 522 dead)",
+    "leaner_findings": [
+      {
+        "column": 1,
+        "line": 141,
+        "module": "Zeta23.Analytic.RectangleLogDeriv",
+        "name": "Zeta23.Analytic.finite_zeros_rectangle"
+      },
+      {
+        "column": 1,
+        "line": 363,
+        "module": "Zeta23.Analytic.RectangleLogDeriv",
+        "name": "Zeta23.Analytic.rectangleIntegral'_mul_logDeriv'"
+      },
+      {
+        "column": 1,
+        "line": 279,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.Ffun_sub_le"
+      },
+      {
+        "column": 1,
+        "line": 287,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.Ffun_lam1_ge"
+      },
+      {
+        "column": 1,
+        "line": 308,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.Ffun_ge_near_one"
+      },
+      {
+        "column": 1,
+        "line": 569,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.eps_form_threeQuarters"
+      },
+      {
+        "column": 1,
+        "line": 578,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.eps_form_half"
+      },
+      {
+        "column": 1,
+        "line": 733,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.eventually_N_le"
+      },
+      {
+        "column": 1,
+        "line": 930,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.N_self"
+      },
+      {
+        "column": 1,
+        "line": 933,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.N0star_self"
+      },
+      {
+        "column": 1,
+        "line": 1344,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.Ffun_bounds"
+      },
+      {
+        "column": 1,
+        "line": 1371,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.thmBC_core_err"
+      },
+      {
+        "column": 1,
+        "line": 1510,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.thmBC_core"
+      },
+      {
+        "column": 1,
+        "line": 1527,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.thmB_abstract"
+      },
+      {
+        "column": 1,
+        "line": 1544,
+        "module": "Zeta23.Assembly",
+        "name": "Zeta23.Assembly.thmC_abstract"
+      },
+      {
+        "column": 1,
+        "line": 90,
+        "module": "Zeta23.Assembly.Certificate",
+        "name": "Zeta23.Assembly.count_lower_moment_c3"
+      },
+      {
+        "column": 1,
+        "line": 66,
+        "module": "Zeta23.Defs",
+        "name": "Zeta23.Iprime"
+      },
+      {
+        "column": 1,
+        "line": 69,
+        "module": "Zeta23.Defs",
+        "name": "Zeta23.Hfun_one"
+      },
+      {
+        "column": 1,
+        "line": 70,
+        "module": "Zeta23.Defs",
+        "name": "Zeta23.Ffun_one"
+      },
+      {
+        "column": 1,
+        "line": 256,
+        "module": "Zeta23.Defs",
+        "name": "Zeta23.Params.psi"
+      },
+      {
+        "column": 1,
+        "line": 31,
+        "module": "Zeta23.Defs.Profile",
+        "name": "Zeta23.exists_taperProfile"
+      },
+      {
+        "column": 1,
+        "line": 86,
+        "module": "Zeta23.ExplicitFormula",
+        "name": "Zeta23.EF.EF_paper"
+      },
+      {
+        "column": 1,
+        "line": 49,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.PaperInputs.of_literature"
+      },
+      {
+        "column": 1,
+        "line": 63,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmA"
+      },
+      {
+        "column": 1,
+        "line": 71,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmA_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 77,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmA_lam"
+      },
+      {
+        "column": 1,
+        "line": 85,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB"
+      },
+      {
+        "column": 1,
+        "line": 92,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 98,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB_lam"
+      },
+      {
+        "column": 1,
+        "line": 106,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC"
+      },
+      {
+        "column": 1,
+        "line": 112,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 118,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC_lam"
+      },
+      {
+        "column": 1,
+        "line": 154,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2083"
+      },
+      {
+        "column": 1,
+        "line": 161,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2083_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 168,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2083"
+      },
+      {
+        "column": 1,
+        "line": 175,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2083_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 207,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2082"
+      },
+      {
+        "column": 1,
+        "line": 212,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2082"
+      },
+      {
+        "column": 1,
+        "line": 217,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2082_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 222,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2082_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 258,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2081"
+      },
+      {
+        "column": 1,
+        "line": 263,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2081_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 268,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2081"
+      },
+      {
+        "column": 1,
+        "line": 273,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2081_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 305,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2080"
+      },
+      {
+        "column": 1,
+        "line": 310,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2080_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 315,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2080"
+      },
+      {
+        "column": 1,
+        "line": 320,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmC\u2080_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 329,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmA\u2083_N0"
+      },
+      {
+        "column": 1,
+        "line": 339,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2083_Nsimple"
+      },
+      {
+        "column": 1,
+        "line": 355,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmA\u2080_N0"
+      },
+      {
+        "column": 1,
+        "line": 360,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmB\u2080_Nsimple"
+      },
+      {
+        "column": 1,
+        "line": 367,
+        "module": "Zeta23.Final",
+        "name": "Zeta23.thmA_ofInputs"
+      },
+      {
+        "column": 1,
+        "line": 29,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "Complex.hasDerivAt_ofReal"
+      },
+      {
+        "column": 1,
+        "line": 32,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "Complex.deriv_ofReal"
+      },
+      {
+        "column": 1,
+        "line": 35,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "Complex.differentiableAt_ofReal"
+      },
+      {
+        "column": 1,
+        "line": 44,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "deriv.comp_ofReal"
+      },
+      {
+        "column": 1,
+        "line": 48,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "Differentiable.comp_ofReal"
+      },
+      {
+        "column": 1,
+        "line": 52,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "DifferentiableAt.ofReal_comp"
+      },
+      {
+        "column": 1,
+        "line": 56,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "Differentiable.ofReal_comp"
+      },
+      {
+        "column": 1,
+        "line": 61,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "HasDerivAt.of_hasDerivAt_ofReal_comp"
+      },
+      {
+        "column": 1,
+        "line": 72,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "DifferentiableAt.ofReal_comp_iff"
+      },
+      {
+        "column": 1,
+        "line": 78,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "Differentiable.ofReal_comp_iff"
+      },
+      {
+        "column": 1,
+        "line": 82,
+        "module": "Zeta23.FromPNTPlus.Auxiliary",
+        "name": "deriv.ofReal_comp"
+      },
+      {
+        "column": 1,
+        "line": 24,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "instCoeForallRealForallComplex_zeta23"
+      },
+      {
+        "column": 1,
+        "line": 42,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "hasDerivAt_e"
+      },
+      {
+        "column": 1,
+        "line": 49,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "fourierIntegral_deriv_aux2"
+      },
+      {
+        "column": 1,
+        "line": 72,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "fourierIntegral_self_add_deriv_deriv"
+      },
+      {
+        "column": 1,
+        "line": 85,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "tendsto_intervalIntegral_zero_of_uniform_norm_bound"
+      },
+      {
+        "column": 1,
+        "line": 97,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "tendsto_const_mul_log_add_two_div_add_two_atTop"
+      },
+      {
+        "column": 1,
+        "line": 109,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "norm_fourier_le_integral_deriv_div"
+      },
+      {
+        "column": 1,
+        "line": 138,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "norm_oscillatory_integral_le_integral_deriv_div"
+      },
+      {
+        "column": 1,
+        "line": 170,
+        "module": "Zeta23.FromPNTPlus.Fourier",
+        "name": "norm_oscillatory_integral_le_integral_deriv_div_abs"
+      },
+      {
+        "column": 1,
+        "line": 20,
+        "module": "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "name": "Real.tendsto_pow_log_div_pow_atTop"
+      },
+      {
+        "column": 1,
+        "line": 55,
+        "module": "Zeta23.FromPNTPlus.Mertens",
+        "name": "Mertens.sum_Ioc_one_eq_sum_Ioc_zero"
+      },
+      {
+        "column": 1,
+        "line": 60,
+        "module": "Zeta23.FromPNTPlus.Mertens",
+        "name": "Mertens.sum_log_eq"
+      },
+      {
+        "column": 1,
+        "line": 133,
+        "module": "Zeta23.FromPNTPlus.Mertens",
+        "name": "Mertens.sum_log_eq_log_factorial"
+      },
+      {
+        "column": 1,
+        "line": 151,
+        "module": "Zeta23.FromPNTPlus.Mertens",
+        "name": "Mertens.sum_mangoldt_div_eq"
+      },
+      {
+        "column": 1,
+        "line": 199,
+        "module": "Zeta23.FromPNTPlus.Mertens",
+        "name": "Mertens.E\u2081\u039b.bounded'"
+      },
+      {
+        "column": 1,
+        "line": 27,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "Rectangle.symm"
+      },
+      {
+        "column": 1,
+        "line": 30,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "Rectangle.symm_re"
+      },
+      {
+        "column": 1,
+        "line": 42,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "Square_apply"
+      },
+      {
+        "column": 1,
+        "line": 61,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "segment_reProdIm_segment_eq_convexHull"
+      },
+      {
+        "column": 1,
+        "line": 69,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "rectangle_in_convex"
+      },
+      {
+        "column": 1,
+        "line": 83,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "square_neg"
+      },
+      {
+        "column": 1,
+        "line": 98,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "left_mem_rect"
+      },
+      {
+        "column": 1,
+        "line": 100,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "right_mem_rect"
+      },
+      {
+        "column": 1,
+        "line": 102,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "rect_subset_iff"
+      },
+      {
+        "column": 1,
+        "line": 117,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "RectSubRect"
+      },
+      {
+        "column": 1,
+        "line": 126,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "RectSubRect'"
+      },
+      {
+        "column": 1,
+        "line": 142,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "rectangle_disjoint_singleton"
+      },
+      {
+        "column": 1,
+        "line": 162,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "rectangle_subset_punctured_rect"
+      },
+      {
+        "column": 1,
+        "line": 170,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "rectangleBorder_subset_punctured_rect"
+      },
+      {
+        "column": 1,
+        "line": 220,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "mapsTo_rectangle_left_re_NoP"
+      },
+      {
+        "column": 1,
+        "line": 226,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "mapsTo_rectangle_right_re_NoP"
+      },
+      {
+        "column": 1,
+        "line": 232,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "mapsTo_rectangle_left_im_NoP"
+      },
+      {
+        "column": 1,
+        "line": 238,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "mapsTo_rectangle_right_im_NoP"
+      },
+      {
+        "column": 1,
+        "line": 252,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "Complex.nhds_hasBasis_square"
+      },
+      {
+        "column": 1,
+        "line": 265,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "square_mem_nhds"
+      },
+      {
+        "column": 1,
+        "line": 272,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "square_subset_square"
+      },
+      {
+        "column": 1,
+        "line": 276,
+        "module": "Zeta23.FromPNTPlus.Rectangle",
+        "name": "SmallSquareInRectangle"
+      },
+      {
+        "column": 1,
+        "line": 37,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "HIntegral'"
+      },
+      {
+        "column": 1,
+        "line": 40,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "VIntegral'"
+      },
+      {
+        "column": 1,
+        "line": 43,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "HIntegral_symm"
+      },
+      {
+        "column": 1,
+        "line": 46,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "VIntegral_symm"
+      },
+      {
+        "column": 1,
+        "line": 79,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "verticalIntegral_split_three"
+      },
+      {
+        "column": 1,
+        "line": 89,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "DiffVertRect_eq_UpperLowerUs"
+      },
+      {
+        "column": 1,
+        "line": 106,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "existsDifferentiableOn_of_bddAbove"
+      },
+      {
+        "column": 1,
+        "line": 138,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "rectangleIntegral_symm"
+      },
+      {
+        "column": 1,
+        "line": 144,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "rectangleIntegral_symm_re"
+      },
+      {
+        "column": 1,
+        "line": 182,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ContinuousOn.rectangleBorderNoPIntegrable"
+      },
+      {
+        "column": 1,
+        "line": 188,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "HolomorphicOn.rectangleBorderIntegrable'"
+      },
+      {
+        "column": 1,
+        "line": 196,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectangleIntegralHSplit"
+      },
+      {
+        "column": 1,
+        "line": 242,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectangleIntegralHSplit'"
+      },
+      {
+        "column": 1,
+        "line": 254,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectangleIntegralVSplit"
+      },
+      {
+        "column": 1,
+        "line": 270,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectangleIntegralVSplit'"
+      },
+      {
+        "column": 1,
+        "line": 283,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectanglePullToNhdOfPole'"
+      },
+      {
+        "column": 1,
+        "line": 345,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectanglePullToNhdOfPole"
+      },
+      {
+        "column": 1,
+        "line": 360,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectanglePullToNhdOfPole''"
+      },
+      {
+        "column": 1,
+        "line": 368,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ResidueTheoremAtOrigin_aux1c"
+      },
+      {
+        "column": 1,
+        "line": 374,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ResidueTheoremAtOrigin_aux1c'"
+      },
+      {
+        "column": 1,
+        "line": 380,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ResidueTheoremAtOrigin_aux2c"
+      },
+      {
+        "column": 1,
+        "line": 386,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ResidueTheoremAtOrigin_aux2c'"
+      },
+      {
+        "column": 1,
+        "line": 392,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectangleIntegral.const_smul"
+      },
+      {
+        "column": 1,
+        "line": 396,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectangleIntegral.const_mul'"
+      },
+      {
+        "column": 1,
+        "line": 520,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ResidueTheoremAtOrigin"
+      },
+      {
+        "column": 1,
+        "line": 525,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ResidueTheoremOnRectangleWithSimplePole"
+      },
+      {
+        "column": 1,
+        "line": 575,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "BddAbove_on_rectangle_of_bdd_near"
+      },
+      {
+        "column": 1,
+        "line": 607,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "ResidueTheoremOnRectangleWithSimplePole'"
+      },
+      {
+        "column": 1,
+        "line": 639,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "HasSimplePolesOn.mono"
+      },
+      {
+        "column": 1,
+        "line": 670,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "residue_analyticAt_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 1083,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "RectangleIntegral'_eq_sumResiduesIn"
+      },
+      {
+        "column": 1,
+        "line": 1129,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "residue_eq_zero_of_not_pole_of_meromorphicAt"
+      },
+      {
+        "column": 1,
+        "line": 1138,
+        "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "name": "sumResiduesIn_inter_eq_of_set_eq"
+      },
+      {
+        "column": 3,
+        "line": 22,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.ext_iff"
+      },
+      {
+        "column": 1,
+        "line": 49,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "tendsto_funscale"
+      },
+      {
+        "column": 1,
+        "line": 79,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.continuous"
+      },
+      {
+        "column": 1,
+        "line": 86,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.hasDerivAt"
+      },
+      {
+        "column": 1,
+        "line": 89,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.deriv_apply"
+      },
+      {
+        "column": 1,
+        "line": 91,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.deriv_smul"
+      },
+      {
+        "column": 1,
+        "line": 101,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.deriv_scale"
+      },
+      {
+        "column": 1,
+        "line": 108,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.deriv_scale'"
+      },
+      {
+        "column": 1,
+        "line": 113,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.hasDerivAt_scale"
+      },
+      {
+        "column": 1,
+        "line": 117,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.tendsto_scale"
+      },
+      {
+        "column": 1,
+        "line": 121,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "CS.bounded"
+      },
+      {
+        "column": 1,
+        "line": 134,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "trunc.nonneg"
+      },
+      {
+        "column": 1,
+        "line": 151,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W1.continuous"
+      },
+      {
+        "column": 1,
+        "line": 153,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W1.differentiable"
+      },
+      {
+        "column": 1,
+        "line": 169,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W1.deriv"
+      },
+      {
+        "column": 1,
+        "line": 175,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W1.hasDerivAt"
+      },
+      {
+        "column": 1,
+        "line": 207,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W21.norm_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 229,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W21.hf"
+      },
+      {
+        "column": 1,
+        "line": 231,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W21.hf'"
+      },
+      {
+        "column": 1,
+        "line": 234,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W21.hf''"
+      },
+      {
+        "column": 1,
+        "line": 239,
+        "module": "Zeta23.FromPNTPlus.Sobolev",
+        "name": "W21_approximation"
+      },
+      {
+        "column": 1,
+        "line": 183,
+        "module": "Zeta23.FromPNTPlus.StrongPNTPrefix",
+        "name": "LogOfAnalyticFunction'"
+      },
+      {
+        "column": 1,
+        "line": 355,
+        "module": "Zeta23.FromPNTPlus.StrongPNTPrefix",
+        "name": "norm_fOfZero_le_norm_BlaschkeOfZero"
+      },
+      {
+        "column": 1,
+        "line": 414,
+        "module": "Zeta23.FromPNTPlus.StrongPNTPrefix",
+        "name": "BlaschkeNonzero"
+      },
+      {
+        "column": 1,
+        "line": 52,
+        "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+        "name": "Mathlib.Tactic.LinearCombinationPrime.pf_smul_c"
+      },
+      {
+        "column": 1,
+        "line": 53,
+        "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+        "name": "Mathlib.Tactic.LinearCombinationPrime.c_smul_pf"
+      },
+      {
+        "column": 1,
+        "line": 54,
+        "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+        "name": "Mathlib.Tactic.LinearCombinationPrime.smul_pf"
+      },
+      {
+        "column": 1,
+        "line": 131,
+        "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+        "name": "Mathlib.Tactic.LinearCombinationPrime.AdditiveCombination"
+      },
+      {
+        "column": 1,
+        "line": 33,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "one_div_cpow_eq_cpow_neg"
+      },
+      {
+        "column": 1,
+        "line": 39,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "div_rpow_neg_eq_rpow_div"
+      },
+      {
+        "column": 1,
+        "line": 43,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "div_rpow_eq_rpow_div_neg"
+      },
+      {
+        "column": 1,
+        "line": 50,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ResidueOfTendsTo"
+      },
+      {
+        "column": 1,
+        "line": 156,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "analyticAt_riemannZeta"
+      },
+      {
+        "column": 1,
+        "line": 161,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "differentiableAt_deriv_riemannZeta"
+      },
+      {
+        "column": 1,
+        "line": 165,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "riemannZetaResidue"
+      },
+      {
+        "column": 1,
+        "line": 174,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "deriv_eqOn_of_eqOn_punctured"
+      },
+      {
+        "column": 1,
+        "line": 184,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "analytic_deriv_bounded_near_point"
+      },
+      {
+        "column": 1,
+        "line": 199,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "derivative_const_plus_product"
+      },
+      {
+        "column": 1,
+        "line": 204,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "deriv_inv_sub"
+      },
+      {
+        "column": 1,
+        "line": 211,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "deriv_f_minus_A_inv_sub_clean"
+      },
+      {
+        "column": 1,
+        "line": 219,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "nonZeroOfBddAbove"
+      },
+      {
+        "column": 1,
+        "line": 277,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "logDerivResidue'"
+      },
+      {
+        "column": 1,
+        "line": 377,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "logDerivResidue"
+      },
+      {
+        "column": 1,
+        "line": 397,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "BddAbove_to_IsBigO"
+      },
+      {
+        "column": 1,
+        "line": 416,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "logDerivResidue''"
+      },
+      {
+        "column": 1,
+        "line": 425,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ResidueMult"
+      },
+      {
+        "column": 1,
+        "line": 476,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "riemannZetaLogDerivResidue"
+      },
+      {
+        "column": 1,
+        "line": 514,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "riemannZetaLogDerivResidueBigO"
+      },
+      {
+        "column": 1,
+        "line": 726,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Finset.Ioc_eq_Icc"
+      },
+      {
+        "column": 1,
+        "line": 729,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Finset.Icc_eq_Ico"
+      },
+      {
+        "column": 1,
+        "line": 840,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaBnd_aux1"
+      },
+      {
+        "column": 1,
+        "line": 851,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaBnd_aux1p"
+      },
+      {
+        "column": 1,
+        "line": 1180,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivZeta0EqDerivZeta"
+      },
+      {
+        "column": 1,
+        "line": 1192,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "le_trans\u2084"
+      },
+      {
+        "column": 1,
+        "line": 1195,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "lt_trans\u2084"
+      },
+      {
+        "column": 1,
+        "line": 1198,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "norm_add\u2085_le"
+      },
+      {
+        "column": 1,
+        "line": 1203,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "norm_add\u2086_le"
+      },
+      {
+        "column": 1,
+        "line": 1209,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "mul_le_mul\u2083"
+      },
+      {
+        "column": 1,
+        "line": 1214,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaBnd_aux2"
+      },
+      {
+        "column": 1,
+        "line": 1246,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "logt_gt_one"
+      },
+      {
+        "column": 1,
+        "line": 1249,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "UpperBnd_aux"
+      },
+      {
+        "column": 1,
+        "line": 1266,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "UpperBnd_aux2"
+      },
+      {
+        "column": 1,
+        "line": 1276,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "riemannZeta0_zero_aux"
+      },
+      {
+        "column": 1,
+        "line": 1290,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "UpperBnd_aux3"
+      },
+      {
+        "column": 1,
+        "line": 1319,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Nat.self_div_floor_bound"
+      },
+      {
+        "column": 1,
+        "line": 1330,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "UpperBnd_aux5"
+      },
+      {
+        "column": 1,
+        "line": 1336,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "UpperBnd_aux6"
+      },
+      {
+        "column": 1,
+        "line": 1361,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaUpperBnd'"
+      },
+      {
+        "column": 1,
+        "line": 1402,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaUpperBnd"
+      },
+      {
+        "column": 1,
+        "line": 1414,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "norm_complex_log_ofNat"
+      },
+      {
+        "column": 1,
+        "line": 1420,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Real.log_natCast_monotone"
+      },
+      {
+        "column": 1,
+        "line": 1428,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Finset.Icc0_eq"
+      },
+      {
+        "column": 1,
+        "line": 1437,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "harmonic_eq_sum_Icc0_aux"
+      },
+      {
+        "column": 1,
+        "line": 1444,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "harmonic_eq_sum_Icc0"
+      },
+      {
+        "column": 1,
+        "line": 1448,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux1"
+      },
+      {
+        "column": 1,
+        "line": 1482,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux2"
+      },
+      {
+        "column": 1,
+        "line": 1503,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux3"
+      },
+      {
+        "column": 1,
+        "line": 1518,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux4"
+      },
+      {
+        "column": 1,
+        "line": 1532,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux5"
+      },
+      {
+        "column": 1,
+        "line": 1558,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux6"
+      },
+      {
+        "column": 1,
+        "line": 1572,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_1"
+      },
+      {
+        "column": 1,
+        "line": 1580,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_2"
+      },
+      {
+        "column": 1,
+        "line": 1586,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_3"
+      },
+      {
+        "column": 1,
+        "line": 1601,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_3'"
+      },
+      {
+        "column": 1,
+        "line": 1608,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 1614,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_tendsto"
+      },
+      {
+        "column": 1,
+        "line": 1632,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_4"
+      },
+      {
+        "column": 1,
+        "line": 1640,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_5"
+      },
+      {
+        "column": 1,
+        "line": 1652,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7_integral_eq"
+      },
+      {
+        "column": 1,
+        "line": 1661,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "DerivUpperBnd_aux7"
+      },
+      {
+        "column": 1,
+        "line": 1709,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaDerivUpperBnd'"
+      },
+      {
+        "column": 1,
+        "line": 1799,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaDerivUpperBnd"
+      },
+      {
+        "column": 1,
+        "line": 1823,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Tendsto_nhdsWithin_punctured_map_add"
+      },
+      {
+        "column": 1,
+        "line": 1849,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Tendsto_nhdsWithin_punctured_add"
+      },
+      {
+        "column": 1,
+        "line": 1853,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "riemannZeta_isBigO_near_one_horizontal"
+      },
+      {
+        "column": 1,
+        "line": 1866,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaNear1BndFilter"
+      },
+      {
+        "column": 1,
+        "line": 1873,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaNear1BndExact"
+      },
+      {
+        "column": 1,
+        "line": 1919,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "norm_zeta_product_ge_one"
+      },
+      {
+        "column": 1,
+        "line": 1930,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound1_aux1"
+      },
+      {
+        "column": 1,
+        "line": 1936,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound1"
+      },
+      {
+        "column": 1,
+        "line": 1944,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound2"
+      },
+      {
+        "column": 1,
+        "line": 1949,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound3_aux1"
+      },
+      {
+        "column": 1,
+        "line": 1953,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound3_aux2"
+      },
+      {
+        "column": 1,
+        "line": 1959,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound3_aux3"
+      },
+      {
+        "column": 1,
+        "line": 1964,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound3_aux4"
+      },
+      {
+        "column": 1,
+        "line": 1971,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound3_aux5"
+      },
+      {
+        "column": 1,
+        "line": 1977,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBound3"
+      },
+      {
+        "column": 1,
+        "line": 2059,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaInvBound1"
+      },
+      {
+        "column": 1,
+        "line": 2081,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Ioi_union_Iio_mem_cocompact"
+      },
+      {
+        "column": 1,
+        "line": 2089,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "lt_abs_mem_cocompact"
+      },
+      {
+        "column": 1,
+        "line": 2093,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaInvBound2"
+      },
+      {
+        "column": 1,
+        "line": 2177,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "deriv_fun_re"
+      },
+      {
+        "column": 1,
+        "line": 2186,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Zeta_eq_int_derivZeta"
+      },
+      {
+        "column": 1,
+        "line": 2211,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "Zeta_diff_Bnd"
+      },
+      {
+        "column": 1,
+        "line": 2225,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaInvBnd_aux'"
+      },
+      {
+        "column": 1,
+        "line": 2229,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaInvBnd_aux"
+      },
+      {
+        "column": 1,
+        "line": 2232,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaInvBnd_aux2"
+      },
+      {
+        "column": 1,
+        "line": 2250,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaInvBnd"
+      },
+      {
+        "column": 1,
+        "line": 2330,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaLowerBnd"
+      },
+      {
+        "column": 1,
+        "line": 2457,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaZeroFree"
+      },
+      {
+        "column": 1,
+        "line": 2483,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "LogDerivZetaBnd"
+      },
+      {
+        "column": 1,
+        "line": 2541,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaNoZerosOn1Line"
+      },
+      {
+        "column": 1,
+        "line": 2547,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaCont"
+      },
+      {
+        "column": 1,
+        "line": 2554,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "ZetaNoZerosInBox"
+      },
+      {
+        "column": 1,
+        "line": 2662,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "LogDerivZetaHoloOn"
+      },
+      {
+        "column": 1,
+        "line": 2671,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "LogDerivZetaHolcSmallT"
+      },
+      {
+        "column": 1,
+        "line": 2709,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "LogDerivZetaHolcLargeT"
+      },
+      {
+        "column": 1,
+        "line": 2754,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "summable_complex_then_summable_real_part"
+      },
+      {
+        "column": 1,
+        "line": 2763,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "dlog_riemannZeta_bdd_on_vertical_lines_generalized"
+      },
+      {
+        "column": 1,
+        "line": 2811,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "triv_bound_zeta"
+      },
+      {
+        "column": 1,
+        "line": 2993,
+        "module": "Zeta23.FromPNTPlus.ZetaBounds",
+        "name": "LogDerivZetaBndUnif"
+      },
+      {
+        "column": 1,
+        "line": 36,
+        "module": "Zeta23.GammaFacts.StirlingVert",
+        "name": "Zeta23.StirlingVert.intervalIntegral_const_mul_C"
+      },
+      {
+        "column": 1,
+        "line": 178,
+        "module": "Zeta23.GammaFacts.StirlingVert",
+        "name": "Zeta23.StirlingVert.abs_im_le_norm_natp1"
+      },
+      {
+        "column": 1,
+        "line": 185,
+        "module": "Zeta23.GammaFacts.StirlingVert",
+        "name": "Zeta23.StirlingVert.natp1_cast"
+      },
+      {
+        "column": 1,
+        "line": 134,
+        "module": "Zeta23.Hypotheses.GzGp",
+        "name": "Zeta23.ZeroConfig.summable_Gsummand"
+      },
+      {
+        "column": 1,
+        "line": 189,
+        "module": "Zeta23.LinAlg.HermitianPosPart",
+        "name": "RHLinalg.rtrace_hermNegPart"
+      },
+      {
+        "column": 1,
+        "line": 192,
+        "module": "Zeta23.LinAlg.HermitianPosPart",
+        "name": "RHLinalg.rtrace_sub_decomp"
+      },
+      {
+        "column": 1,
+        "line": 199,
+        "module": "Zeta23.LinAlg.HermitianPosPart",
+        "name": "RHLinalg.frobSq_hermNegPart"
+      },
+      {
+        "column": 1,
+        "line": 48,
+        "module": "Zeta23.LinAlg.Inertia",
+        "name": "RHLinalg.posIndex_conj_le"
+      },
+      {
+        "column": 1,
+        "line": 44,
+        "module": "Zeta23.LinAlg.PosIndex",
+        "name": "RHLinalg.negIndex"
+      },
+      {
+        "column": 1,
+        "line": 53,
+        "module": "Zeta23.LinAlg.PosIndex",
+        "name": "RHLinalg.posIndex_le_card"
+      },
+      {
+        "column": 1,
+        "line": 51,
+        "module": "Zeta23.LinAlg.Sylvester",
+        "name": "RHLinalg.hermForm_conj"
+      },
+      {
+        "column": 1,
+        "line": 30,
+        "module": "Zeta23.MV.Eigen",
+        "name": "Zeta23.MV.eigen_identity"
+      },
+      {
+        "column": 1,
+        "line": 128,
+        "module": "Zeta23.MV.Spacing",
+        "name": "Zeta23.MV.Adm.abs_bounds_closed"
+      },
+      {
+        "column": 1,
+        "line": 85,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmB_of_lam"
+      },
+      {
+        "column": 1,
+        "line": 94,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmC_of_lam"
+      },
+      {
+        "column": 1,
+        "line": 108,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmB_cumulative_of_dyadic"
+      },
+      {
+        "column": 1,
+        "line": 114,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmC_cumulative_of_dyadic"
+      },
+      {
+        "column": 1,
+        "line": 205,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmB_lam_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 218,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmC_lam_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 234,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmB_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 240,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmB_cumulative_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 245,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmC_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 251,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmC_cumulative_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 273,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmA_final_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 286,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmA_std_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 297,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmB_std_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 306,
+        "module": "Zeta23.Main",
+        "name": "Zeta23.thmC_std_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 129,
+        "module": "Zeta23.PiFacts",
+        "name": "Zeta23.PiX_bound"
+      },
+      {
+        "column": 1,
+        "line": 189,
+        "module": "Zeta23.PiFacts",
+        "name": "Zeta23.B_sq_le"
+      },
+      {
+        "column": 1,
+        "line": 197,
+        "module": "Zeta23.PiFacts",
+        "name": "Zeta23.B_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 408,
+        "module": "Zeta23.PiFacts",
+        "name": "Zeta23.nuX_abs_le_window"
+      },
+      {
+        "column": 1,
+        "line": 132,
+        "module": "Zeta23.Poisson",
+        "name": "Zeta23.Poisson.gInt_integrable_prod"
+      },
+      {
+        "column": 1,
+        "line": 398,
+        "module": "Zeta23.Poisson",
+        "name": "Zeta23.Params.tsum_phiHatR_sq"
+      },
+      {
+        "column": 1,
+        "line": 182,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.Mform_const_mul_left"
+      },
+      {
+        "column": 1,
+        "line": 188,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.Mform_const_mul_right"
+      },
+      {
+        "column": 1,
+        "line": 327,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHyps.b_pos"
+      },
+      {
+        "column": 1,
+        "line": 332,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHyps.a_pos"
+      },
+      {
+        "column": 1,
+        "line": 334,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHyps.integral_Phi_sq_le"
+      },
+      {
+        "column": 1,
+        "line": 343,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHyps.PiX_le_on_I"
+      },
+      {
+        "column": 1,
+        "line": 660,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHypsCoreW.b_pos"
+      },
+      {
+        "column": 1,
+        "line": 664,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHypsCoreW.a_pos"
+      },
+      {
+        "column": 1,
+        "line": 667,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHypsCoreW.integral_Phi_sq_le"
+      },
+      {
+        "column": 1,
+        "line": 817,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHyps.Aphi_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 1109,
+        "module": "Zeta23.PrimeSideA.Basic",
+        "name": "Zeta23.PrimeSide.LocalHyps.phiHat_sq_mul_integrable_of_bdd"
+      },
+      {
+        "column": 1,
+        "line": 134,
+        "module": "Zeta23.PrimeSideA.Defs",
+        "name": "Zeta23.PrimeSide.GtildeA"
+      },
+      {
+        "column": 1,
+        "line": 82,
+        "module": "Zeta23.PrimeSideA.EndsCore",
+        "name": "Zeta23.PrimeSide.GentryA_eq_GentryNu"
+      },
+      {
+        "column": 1,
+        "line": 85,
+        "module": "Zeta23.PrimeSideA.EndsCore",
+        "name": "Zeta23.PrimeSide.MtotalA_eq_MtotalNu"
+      },
+      {
+        "column": 1,
+        "line": 195,
+        "module": "Zeta23.PrimeSideA.EndsCore",
+        "name": "Zeta23.PrimeSide.Bconst_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 344,
+        "module": "Zeta23.PrimeSideA.EndsCore",
+        "name": "Zeta23.PrimeSide.psiA_le_div_abs"
+      },
+      {
+        "column": 1,
+        "line": 518,
+        "module": "Zeta23.PrimeSideA.EndsCore",
+        "name": "Zeta23.PrimeSide.abs_phiHat_le_psiA"
+      },
+      {
+        "column": 1,
+        "line": 252,
+        "module": "Zeta23.PrimeSideA.EndsE1",
+        "name": "Zeta23.PrimeSide.abs_E1integrand_le"
+      },
+      {
+        "column": 1,
+        "line": 725,
+        "module": "Zeta23.PrimeSideA.EndsE1",
+        "name": "Zeta23.PrimeSide.calE1_maj_bound_L"
+      },
+      {
+        "column": 1,
+        "line": 351,
+        "module": "Zeta23.PrimeSideA.EndsE2",
+        "name": "Zeta23.PrimeSide.calE2_maj_bound_L"
+      },
+      {
+        "column": 1,
+        "line": 196,
+        "module": "Zeta23.PrimeSideA.EndsNu",
+        "name": "Zeta23.PrimeSide.nu_weight_bound_L"
+      },
+      {
+        "column": 1,
+        "line": 302,
+        "module": "Zeta23.PrimeSideA.EndsNu",
+        "name": "Zeta23.PrimeSide.Mnear_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 314,
+        "module": "Zeta23.PrimeSideA.EndsNu",
+        "name": "Zeta23.PrimeSide.Mfar_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 768,
+        "module": "Zeta23.PrimeSideA.EndsNu",
+        "name": "Zeta23.PrimeSide.nu_grid_bound_L"
+      },
+      {
+        "column": 1,
+        "line": 45,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.EvBound.isBigO"
+      },
+      {
+        "column": 1,
+        "line": 52,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.EvBound.of_isBigO"
+      },
+      {
+        "column": 1,
+        "line": 62,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.EvBound.iff_isBigO"
+      },
+      {
+        "column": 1,
+        "line": 65,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.EvBound.mono_right"
+      },
+      {
+        "column": 1,
+        "line": 102,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.EvBound.sub"
+      },
+      {
+        "column": 1,
+        "line": 131,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.EvBound.majorant_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 157,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.PaperParams.ell1_tendsto_atTop"
+      },
+      {
+        "column": 1,
+        "line": 186,
+        "module": "Zeta23.PrimeSideB",
+        "name": "Zeta23.PaperParams.eventually_ell1_le_two_l"
+      },
+      {
+        "column": 1,
+        "line": 63,
+        "module": "Zeta23.PrimeSideB.Concrete",
+        "name": "Zeta23.PrimeSide.GentryA_concrete"
+      },
+      {
+        "column": 1,
+        "line": 335,
+        "module": "Zeta23.RvM.Backlund",
+        "name": "Zeta23.RvM.backlund_horizontal_at"
+      },
+      {
+        "column": 1,
+        "line": 27,
+        "module": "Zeta23.RvM.BacklundDefs",
+        "name": "Zeta23.RvM.mem_reZeroSet"
+      },
+      {
+        "column": 1,
+        "line": 39,
+        "module": "Zeta23.RvM.Defs",
+        "name": "Zeta23.RvM.halfContour_add"
+      },
+      {
+        "column": 1,
+        "line": 80,
+        "module": "Zeta23.RvM.LocalCount",
+        "name": "Zeta23.RvM.norm_sub_center_le"
+      },
+      {
+        "column": 1,
+        "line": 356,
+        "module": "Zeta23.RvM.ReZeroCount",
+        "name": "Zeta23.RvM.reZeroSet_card_le_at"
+      },
+      {
+        "column": 1,
+        "line": 207,
+        "module": "Zeta23.RvM.ZetaGrowth",
+        "name": "Zeta23.RvM.two_sub_pi_sq_div_six_pos"
+      },
+      {
+        "column": 1,
+        "line": 221,
+        "module": "Zeta23.RvM.ZetaGrowth",
+        "name": "Zeta23.RvM.riemannZeta_ne_zero_of_two_le_re"
+      },
+      {
+        "column": 1,
+        "line": 136,
+        "module": "Zeta23.Statement",
+        "name": "Zeta23.RH_implies_on_line"
+      },
+      {
+        "column": 1,
+        "line": 141,
+        "module": "Zeta23.Statement",
+        "name": "Zeta23.RH_implies_all_on_line"
+      },
+      {
+        "column": 1,
+        "line": 154,
+        "module": "Zeta23.Statement",
+        "name": "Zeta23.trivial_chain"
+      },
+      {
+        "column": 1,
+        "line": 178,
+        "module": "Zeta23.Statement",
+        "name": "Zeta23.ThmA_statement"
+      },
+      {
+        "column": 1,
+        "line": 182,
+        "module": "Zeta23.Statement",
+        "name": "Zeta23.ThmB_statement"
+      },
+      {
+        "column": 1,
+        "line": 186,
+        "module": "Zeta23.Statement",
+        "name": "Zeta23.ThmC_statement"
+      },
+      {
+        "column": 1,
+        "line": 40,
+        "module": "Zeta23.Statement.SeamClosed",
+        "name": "Zeta23.trivial_chain\u2080"
+      },
+      {
+        "column": 1,
+        "line": 298,
+        "module": "Zeta23.Tail",
+        "name": "Zeta23.Tail.TailHyp.T_pos"
+      },
+      {
+        "column": 1,
+        "line": 311,
+        "module": "Zeta23.Tail",
+        "name": "Zeta23.Tail.TailHyp.K_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 20,
+        "module": "Zeta23.Tail.Basic",
+        "name": "Zeta23.Tail.distI_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 38,
+        "module": "Zeta23.Tail.Basic",
+        "name": "Zeta23.Tail.InTail_iff_not_mem_Ioc"
+      },
+      {
+        "column": 1,
+        "line": 55,
+        "module": "Zeta23.Tail.Basic",
+        "name": "Zeta23.Tail.T\u2080_pos"
+      },
+      {
+        "column": 1,
+        "line": 47,
+        "module": "Zeta23.Tail.RankOne",
+        "name": "Zeta23.Tail.traceNorm_def"
+      },
+      {
+        "column": 1,
+        "line": 166,
+        "module": "Zeta23.Tail.RankOne",
+        "name": "Zeta23.Tail.abs_eigenvalues_le_of_hasSum_vecMulVec"
+      },
+      {
+        "column": 1,
+        "line": 45,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.phiHat_ofReal"
+      },
+      {
+        "column": 1,
+        "line": 46,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.Phi_ofReal"
+      },
+      {
+        "column": 1,
+        "line": 47,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.phiHat_conj"
+      },
+      {
+        "column": 1,
+        "line": 51,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.Aphi_even"
+      },
+      {
+        "column": 1,
+        "line": 52,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.g_even"
+      },
+      {
+        "column": 1,
+        "line": 53,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.psi'_even"
+      },
+      {
+        "column": 1,
+        "line": 62,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.PhiR_continuous"
+      },
+      {
+        "column": 1,
+        "line": 68,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.phiHatR_zero_le"
+      },
+      {
+        "column": 1,
+        "line": 72,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.g_zero"
+      },
+      {
+        "column": 1,
+        "line": 73,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.Aphi_zero"
+      },
+      {
+        "column": 1,
+        "line": 75,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.phiHatR_sq_eq"
+      },
+      {
+        "column": 1,
+        "line": 78,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.PhiR_sq_eq"
+      },
+      {
+        "column": 1,
+        "line": 120,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.g_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 121,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.Aphi_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 123,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.g_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 125,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.Aphi_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 127,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.g_continuous"
+      },
+      {
+        "column": 1,
+        "line": 129,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.Aphi_continuous"
+      },
+      {
+        "column": 1,
+        "line": 149,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.psi'_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 156,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.integral_psi'_sq_mul_abs_le"
+      },
+      {
+        "column": 1,
+        "line": 164,
+        "module": "Zeta23.Taper",
+        "name": "Zeta23.Params.psi'_sq_mul_abs_integrable"
+      },
+      {
+        "column": 1,
+        "line": 41,
+        "module": "Zeta23.Taper.Basic",
+        "name": "Zeta23.TaperProfile.continuous"
+      },
+      {
+        "column": 1,
+        "line": 60,
+        "module": "Zeta23.Taper.Basic",
+        "name": "Zeta23.Taper.smoothstep"
+      },
+      {
+        "column": 1,
+        "line": 36,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.autocorr_even'"
+      },
+      {
+        "column": 1,
+        "line": 105,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.autocorr_eq_zero_of_support"
+      },
+      {
+        "column": 1,
+        "line": 166,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.Aphi_even"
+      },
+      {
+        "column": 1,
+        "line": 170,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.g_even"
+      },
+      {
+        "column": 1,
+        "line": 198,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.g_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 202,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.Aphi_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 206,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.g_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 212,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.Aphi_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 218,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.g_continuous"
+      },
+      {
+        "column": 1,
+        "line": 223,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.Aphi_continuous"
+      },
+      {
+        "column": 1,
+        "line": 397,
+        "module": "Zeta23.Taper.Decay",
+        "name": "Zeta23.Taper.psi_even"
+      },
+      {
+        "column": 1,
+        "line": 163,
+        "module": "Zeta23.Taper.Fourier",
+        "name": "Zeta23.Taper.autocorr_neg"
+      },
+      {
+        "column": 1,
+        "line": 332,
+        "module": "Zeta23.Taper.Fourier",
+        "name": "Zeta23.Taper.phiHat_conj"
+      },
+      {
+        "column": 1,
+        "line": 352,
+        "module": "Zeta23.Taper.Fourier",
+        "name": "Zeta23.Taper.PhiR_continuous"
+      },
+      {
+        "column": 1,
+        "line": 370,
+        "module": "Zeta23.Taper.Fourier",
+        "name": "Zeta23.Taper.phiHatR_zero_le"
+      },
+      {
+        "column": 1,
+        "line": 16,
+        "module": "Zeta23.Taper.Norms",
+        "name": "Zeta23.Taper.taperProfile_smoothstep"
+      },
+      {
+        "column": 1,
+        "line": 610,
+        "module": "Zeta23.Taper.Norms",
+        "name": "Zeta23.Taper.bConst_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 27,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_eq"
+      },
+      {
+        "column": 1,
+        "line": 28,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.a_eq"
+      },
+      {
+        "column": 1,
+        "line": 29,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.b_eq"
+      },
+      {
+        "column": 1,
+        "line": 30,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phiHat_eq"
+      },
+      {
+        "column": 1,
+        "line": 31,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phiHatR_eq"
+      },
+      {
+        "column": 1,
+        "line": 32,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.Phi_eq"
+      },
+      {
+        "column": 1,
+        "line": 33,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.PhiR_eq"
+      },
+      {
+        "column": 1,
+        "line": 34,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.g_eq"
+      },
+      {
+        "column": 1,
+        "line": 35,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.Aphi_eq"
+      },
+      {
+        "column": 1,
+        "line": 42,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.psi_eq_psi'"
+      },
+      {
+        "column": 1,
+        "line": 43,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.psi_eq"
+      },
+      {
+        "column": 1,
+        "line": 55,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_even'"
+      },
+      {
+        "column": 1,
+        "line": 60,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 61,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_le_one"
+      },
+      {
+        "column": 1,
+        "line": 62,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 64,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_eq_one"
+      },
+      {
+        "column": 1,
+        "line": 66,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_hasCompactSupport"
+      },
+      {
+        "column": 1,
+        "line": 79,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.phi_continuous"
+      },
+      {
+        "column": 1,
+        "line": 87,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.b_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 101,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.norm_phiHat_mul_sq_le"
+      },
+      {
+        "column": 1,
+        "line": 104,
+        "module": "Zeta23.Taper.Params",
+        "name": "Zeta23.Params.norm_phiHat_le"
+      },
+      {
+        "column": 1,
+        "line": 30,
+        "module": "Zeta23.ThmD.AssemblyD",
+        "name": "Zeta23.ThmD.cRatio_flat"
+      },
+      {
+        "column": 1,
+        "line": 53,
+        "module": "Zeta23.ThmD.AssemblyD",
+        "name": "Zeta23.ThmD.two_sub_inv_cStar"
+      },
+      {
+        "column": 1,
+        "line": 88,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD_simple_lam"
+      },
+      {
+        "column": 1,
+        "line": 95,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD_dist_lam"
+      },
+      {
+        "column": 1,
+        "line": 110,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD\u2080'"
+      },
+      {
+        "column": 1,
+        "line": 117,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD\u2080_simple"
+      },
+      {
+        "column": 1,
+        "line": 126,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD\u2080_dist"
+      },
+      {
+        "column": 1,
+        "line": 133,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD\u2080_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 138,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD\u2080_simple_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 144,
+        "module": "Zeta23.ThmD.Final",
+        "name": "Zeta23.ThmD.thmD\u2080_dist_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 120,
+        "module": "Zeta23.ThmD.Functional",
+        "name": "Zeta23.ThmD.cStar_lipschitzOn"
+      },
+      {
+        "column": 1,
+        "line": 460,
+        "module": "Zeta23.ThmD.Functional",
+        "name": "Zeta23.ThmD.theta_one"
+      },
+      {
+        "column": 1,
+        "line": 464,
+        "module": "Zeta23.ThmD.Functional",
+        "name": "Zeta23.ThmD.HD_one"
+      },
+      {
+        "column": 1,
+        "line": 106,
+        "module": "Zeta23.ThmD.Limit",
+        "name": "Zeta23.ThmD.eps_form_cStar"
+      },
+      {
+        "column": 1,
+        "line": 113,
+        "module": "Zeta23.ThmD.Limit",
+        "name": "Zeta23.ThmD.eps_form_twoCStar"
+      },
+      {
+        "column": 1,
+        "line": 440,
+        "module": "Zeta23.ThmD.Mult",
+        "name": "Zeta23.ThmD.thmD\u2080_simple_mult'"
+      },
+      {
+        "column": 1,
+        "line": 81,
+        "module": "Zeta23.ThmD.ParamsD",
+        "name": "Zeta23.Params.atD_b"
+      },
+      {
+        "column": 1,
+        "line": 35,
+        "module": "Zeta23.ThmD.PsiC",
+        "name": "Zeta23.PsiC.psi_even"
+      },
+      {
+        "column": 1,
+        "line": 82,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.two_w_le"
+      },
+      {
+        "column": 1,
+        "line": 105,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.sq_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 370,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.Av_even"
+      },
+      {
+        "column": 1,
+        "line": 372,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.gv_even"
+      },
+      {
+        "column": 1,
+        "line": 380,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.integrable_sq_mul_shift"
+      },
+      {
+        "column": 1,
+        "line": 401,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.Av_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 403,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.gv_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 406,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.Av_eq_zero"
+      },
+      {
+        "column": 1,
+        "line": 409,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.gv_continuous"
+      },
+      {
+        "column": 1,
+        "line": 412,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.Av_continuous"
+      },
+      {
+        "column": 1,
+        "line": 501,
+        "module": "Zeta23.ThmD.WindowCore",
+        "name": "Zeta23.AdmWindow.bv_nonneg"
+      },
+      {
+        "column": 1,
+        "line": 52,
+        "module": "Zeta23.ThmD.ZeroSideD",
+        "name": "Zeta23.ThmD.atD_tau_eq"
+      },
+      {
+        "column": 1,
+        "line": 79,
+        "module": "Zeta23.ThmD.ZeroSideD",
+        "name": "Zeta23.ThmD.eventually_aD_range"
+      },
+      {
+        "column": 1,
+        "line": 94,
+        "module": "Zeta23.ThmDE.Final",
+        "name": "Zeta23.ThmDE.thmE_D_simple_lam"
+      },
+      {
+        "column": 1,
+        "line": 104,
+        "module": "Zeta23.ThmDE.Final",
+        "name": "Zeta23.ThmDE.thmE_D_dist_lam"
+      },
+      {
+        "column": 1,
+        "line": 126,
+        "module": "Zeta23.ThmDE.Final",
+        "name": "Zeta23.ThmDE.thmE_D\u2080'"
+      },
+      {
+        "column": 1,
+        "line": 133,
+        "module": "Zeta23.ThmDE.Final",
+        "name": "Zeta23.ThmDE.thmE_D\u2080_simple"
+      },
+      {
+        "column": 1,
+        "line": 142,
+        "module": "Zeta23.ThmDE.Final",
+        "name": "Zeta23.ThmDE.thmE_D\u2080_dist"
+      },
+      {
+        "column": 1,
+        "line": 91,
+        "module": "Zeta23.ThmE.AssemblyQ",
+        "name": "Zeta23.ThmE.Ffun_lam1q_ge"
+      },
+      {
+        "column": 1,
+        "line": 133,
+        "module": "Zeta23.ThmE.AssemblyQ",
+        "name": "Zeta23.ThmE.eventually_N_le_chi"
+      },
+      {
+        "column": 1,
+        "line": 417,
+        "module": "Zeta23.ThmE.AssemblyQ",
+        "name": "Zeta23.ThmE.thmE_BC_core"
+      },
+      {
+        "column": 1,
+        "line": 276,
+        "module": "Zeta23.ThmE.BacklundChi",
+        "name": "Zeta23.ThmE.backlund_horizontalChi_of_count"
+      },
+      {
+        "column": 1,
+        "line": 292,
+        "module": "Zeta23.ThmE.ChebCoprime",
+        "name": "Zeta23.ThmE.chebyshevMertensCoprimeBounded"
+      },
+      {
+        "column": 1,
+        "line": 410,
+        "module": "Zeta23.ThmE.ChebCoprime",
+        "name": "Zeta23.ThmE.chebyshevMertensCoprime'"
+      },
+      {
+        "column": 1,
+        "line": 45,
+        "module": "Zeta23.ThmE.CountByIntegralChi",
+        "name": "Zeta23.ThmE.hasDerivAt_qpow"
+      },
+      {
+        "column": 1,
+        "line": 50,
+        "module": "Zeta23.ThmE.CountByIntegralChi",
+        "name": "Zeta23.ThmE.logDeriv_qpow"
+      },
+      {
+        "column": 1,
+        "line": 62,
+        "module": "Zeta23.ThmE.CountByIntegralChi",
+        "name": "Zeta23.ThmE.logDeriv_completedLSym"
+      },
+      {
+        "column": 1,
+        "line": 50,
+        "module": "Zeta23.ThmE.Final",
+        "name": "Zeta23.ThmE.thmE_B"
+      },
+      {
+        "column": 1,
+        "line": 65,
+        "module": "Zeta23.ThmE.Final",
+        "name": "Zeta23.ThmE.thmE_C"
+      },
+      {
+        "column": 1,
+        "line": 98,
+        "module": "Zeta23.ThmE.Final",
+        "name": "Zeta23.ThmE.thmE_B\u2080"
+      },
+      {
+        "column": 1,
+        "line": 104,
+        "module": "Zeta23.ThmE.Final",
+        "name": "Zeta23.ThmE.thmE_C\u2080"
+      },
+      {
+        "column": 1,
+        "line": 57,
+        "module": "Zeta23.ThmE.GzGpChi",
+        "name": "Zeta23.ZeroConfig.summable_Gsummand_chi"
+      },
+      {
+        "column": 1,
+        "line": 220,
+        "module": "Zeta23.ThmE.Hypotheses",
+        "name": "Zeta23.ThmE.GammaFactsChiBounded.toGammaFactsChi"
+      },
+      {
+        "column": 1,
+        "line": 235,
+        "module": "Zeta23.ThmE.Hypotheses",
+        "name": "Zeta23.ThmE.ChebyshevMertensCoprimeBounded.toChebyshevMertensCoprime"
+      },
+      {
+        "column": 1,
+        "line": 416,
+        "module": "Zeta23.ThmE.IntMuChi",
+        "name": "Zeta23.ThmE.IntMuChi.int_g_of_stirling"
+      },
+      {
+        "column": 1,
+        "line": 425,
+        "module": "Zeta23.ThmE.IntMuChi",
+        "name": "Zeta23.ThmE.IntMuChi.int_g_sq_of_stirling"
+      },
+      {
+        "column": 1,
+        "line": 255,
+        "module": "Zeta23.ThmE.LGrowth",
+        "name": "Zeta23.ThmE.LFunction_growth_right"
+      },
+      {
+        "column": 1,
+        "line": 317,
+        "module": "Zeta23.ThmE.LGrowth",
+        "name": "Zeta23.ThmE.norm_LFunction_le_of_two_le_re"
+      },
+      {
+        "column": 1,
+        "line": 90,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_B_lam_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 111,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_C_lam_of_traces"
+      },
+      {
+        "column": 1,
+        "line": 137,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_A_lam_of_traces'"
+      },
+      {
+        "column": 1,
+        "line": 151,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_B_lam_of_traces'"
+      },
+      {
+        "column": 1,
+        "line": 164,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_C_lam_of_traces'"
+      },
+      {
+        "column": 1,
+        "line": 199,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_A_lam_final"
+      },
+      {
+        "column": 1,
+        "line": 213,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_B_lam_final"
+      },
+      {
+        "column": 1,
+        "line": 226,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_C_lam_final"
+      },
+      {
+        "column": 1,
+        "line": 242,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_A_lam\u2082"
+      },
+      {
+        "column": 1,
+        "line": 252,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_B_lam\u2082"
+      },
+      {
+        "column": 1,
+        "line": 261,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_C_lam\u2082"
+      },
+      {
+        "column": 1,
+        "line": 313,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_A_lam\u2081"
+      },
+      {
+        "column": 1,
+        "line": 325,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_B_lam\u2081"
+      },
+      {
+        "column": 1,
+        "line": 336,
+        "module": "Zeta23.ThmE.Main",
+        "name": "Zeta23.ThmE.thmE_C_lam\u2081"
+      },
+      {
+        "column": 1,
+        "line": 193,
+        "module": "Zeta23.ThmE.PrimeSideChi",
+        "name": "Zeta23.ThmE.integral_phiHat_sq_re_twist_core"
+      },
+      {
+        "column": 1,
+        "line": 303,
+        "module": "Zeta23.ThmE.ReZeroCountChi",
+        "name": "Zeta23.ThmE.reZeroSetL_card_le"
+      },
+      {
+        "column": 1,
+        "line": 325,
+        "module": "Zeta23.ThmE.ReZeroCountChi",
+        "name": "Zeta23.ThmE.backlund_horizontalChi"
+      },
+      {
+        "column": 1,
+        "line": 118,
+        "module": "Zeta23.ThmE.Statement",
+        "name": "Zeta23.ThmE.trivial_chainL"
+      },
+      {
+        "column": 1,
+        "line": 294,
+        "module": "Zeta23.ThmE.TracesChi",
+        "name": "Zeta23.ThmE.GentryChiA_concrete"
+      },
+      {
+        "column": 1,
+        "line": 44,
+        "module": "Zeta23.TracesBoundsE",
+        "name": "Zeta23.TracesBoundsE.toTracesBounds"
+      },
+      {
+        "column": 1,
+        "line": 48,
+        "module": "Zeta23.TracesBoundsE",
+        "name": "Zeta23.ThmTracesHypE"
+      },
+      {
+        "column": 1,
+        "line": 52,
+        "module": "Zeta23.TracesBoundsE",
+        "name": "Zeta23.thmTracesHyp_iff_E"
+      },
+      {
+        "column": 1,
+        "line": 30,
+        "module": "Zeta23.Unconditional",
+        "name": "Zeta23.two_thirds_on_critical_line"
+      },
+      {
+        "column": 1,
+        "line": 35,
+        "module": "Zeta23.Unconditional",
+        "name": "Zeta23.two_thirds_on_critical_line_cumulative"
+      },
+      {
+        "column": 1,
+        "line": 40,
+        "module": "Zeta23.Unconditional",
+        "name": "Zeta23.half_simple_on_critical_line"
+      },
+      {
+        "column": 1,
+        "line": 45,
+        "module": "Zeta23.Unconditional",
+        "name": "Zeta23.three_quarters_distinct"
+      },
+      {
+        "column": 1,
+        "line": 29,
+        "module": "Zeta23.WeilEF.ZeroSummability",
+        "name": "Zeta23.WeilEF.abs_gammaOf_im_lt"
+      },
+      {
+        "column": 1,
+        "line": 230,
+        "module": "Zeta23.WeilEF.ZeroSummability",
+        "name": "Zeta23.WeilEF.zero_sum_inv_sq"
+      },
+      {
+        "column": 1,
+        "line": 79,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.posIndex_le_rank"
+      },
+      {
+        "column": 1,
+        "line": 213,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.ZeroBlockData.pairRepsOfLinearOrder"
+      },
+      {
+        "column": 1,
+        "line": 333,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.ZeroBlockData.blockA_transpose"
+      },
+      {
+        "column": 1,
+        "line": 338,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.ZeroBlockData.star_blockA_apply"
+      },
+      {
+        "column": 1,
+        "line": 477,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.ZeroBlockData.star_blockP_apply"
+      },
+      {
+        "column": 1,
+        "line": 536,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.ZeroBlockData.star_blockQ_apply"
+      },
+      {
+        "column": 1,
+        "line": 777,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.ncard_offLine_eq"
+      },
+      {
+        "column": 1,
+        "line": 840,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.star_Az_apply"
+      },
+      {
+        "column": 1,
+        "line": 857,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.hat_Az_isHermitian"
+      },
+      {
+        "column": 1,
+        "line": 896,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.star_hatP_apply"
+      },
+      {
+        "column": 1,
+        "line": 939,
+        "module": "Zeta23.ZeroSide",
+        "name": "Zeta23.ZeroSide.star_hatQ_apply"
+      },
+      {
+        "column": 1,
+        "line": 31,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.L_pos"
+      },
+      {
+        "column": 1,
+        "line": 33,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.aLsq_pos"
+      },
+      {
+        "column": 1,
+        "line": 45,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.blockInputs_of_hwL"
+      },
+      {
+        "column": 1,
+        "line": 50,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.tendsto_L_atTop"
+      },
+      {
+        "column": 1,
+        "line": 56,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.blockInputs"
+      },
+      {
+        "column": 1,
+        "line": 62,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.eventually_blockInputs"
+      },
+      {
+        "column": 1,
+        "line": 72,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.prop_block_i_posIndex"
+      },
+      {
+        "column": 1,
+        "line": 77,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.prop_block_i_rank"
+      },
+      {
+        "column": 1,
+        "line": 82,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.prop_block_ii_decomp"
+      },
+      {
+        "column": 1,
+        "line": 87,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.prop_block_ii_P_posSemidef"
+      },
+      {
+        "column": 1,
+        "line": 91,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.prop_block_ii_rank_P"
+      },
+      {
+        "column": 1,
+        "line": 95,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.prop_block_ii_trace_P"
+      },
+      {
+        "column": 1,
+        "line": 99,
+        "module": "Zeta23.ZeroSide.Final",
+        "name": "Zeta23.ZeroSide.prop_block_ii_posIndex_Q"
+      },
+      {
+        "column": 1,
+        "line": 41,
+        "module": "Zeta23.ZeroSide.RankTraceMult",
+        "name": "Zeta23.ZeroSide.RankTraceMult.gc_ge"
+      }
+    ],
+    "leaner_output_builds": false,
+    "overlap": {
+      "leaner_count": 522,
+      "leaner_intersection_accepted": [
+        "BddAbove_on_rectangle_of_bdd_near",
+        "BddAbove_to_IsBigO",
+        "BlaschkeNonzero",
+        "CS.bounded",
+        "CS.continuous",
+        "CS.deriv_apply",
+        "CS.deriv_scale",
+        "CS.deriv_scale'",
+        "CS.deriv_smul",
+        "CS.hasDerivAt",
+        "CS.hasDerivAt_scale",
+        "CS.tendsto_scale",
+        "Complex.deriv_ofReal",
+        "Complex.nhds_hasBasis_square",
+        "DerivUpperBnd_aux1",
+        "DerivUpperBnd_aux2",
+        "DerivUpperBnd_aux3",
+        "DerivUpperBnd_aux4",
+        "DerivUpperBnd_aux5",
+        "DerivUpperBnd_aux6",
+        "DerivZeta0EqDerivZeta",
+        "DiffVertRect_eq_UpperLowerUs",
+        "Differentiable.comp_ofReal",
+        "Differentiable.ofReal_comp",
+        "Differentiable.ofReal_comp_iff",
+        "DifferentiableAt.ofReal_comp",
+        "DifferentiableAt.ofReal_comp_iff",
+        "Finset.Icc0_eq",
+        "Finset.Icc_eq_Ico",
+        "Finset.Ioc_eq_Icc",
+        "HIntegral_symm",
+        "HasSimplePolesOn.mono",
+        "HolomorphicOn.rectangleBorderIntegrable'",
+        "Ioi_union_Iio_mem_cocompact",
+        "LogDerivZetaBnd",
+        "LogDerivZetaBndUnif",
+        "LogDerivZetaHolcLargeT",
+        "LogDerivZetaHolcSmallT",
+        "LogDerivZetaHoloOn",
+        "LogOfAnalyticFunction'",
+        "Mertens.E\u2081\u039b.bounded'",
+        "Mertens.sum_Ioc_one_eq_sum_Ioc_zero",
+        "Mertens.sum_log_eq",
+        "Mertens.sum_log_eq_log_factorial",
+        "Mertens.sum_mangoldt_div_eq",
+        "Nat.self_div_floor_bound",
+        "RHLinalg.frobSq_hermNegPart",
+        "RHLinalg.negIndex",
+        "RHLinalg.posIndex_conj_le",
+        "RHLinalg.posIndex_le_card",
+        "RHLinalg.rtrace_hermNegPart",
+        "Real.log_natCast_monotone",
+        "Rectangle.symm",
+        "Rectangle.symm_re",
+        "RectangleIntegral'_eq_sumResiduesIn",
+        "RectangleIntegral.const_mul'",
+        "RectangleIntegral.const_smul",
+        "RectanglePullToNhdOfPole",
+        "RectanglePullToNhdOfPole''",
+        "ResidueMult",
+        "ResidueOfTendsTo",
+        "ResidueTheoremAtOrigin",
+        "ResidueTheoremAtOrigin_aux1c",
+        "ResidueTheoremAtOrigin_aux1c'",
+        "ResidueTheoremAtOrigin_aux2c",
+        "ResidueTheoremAtOrigin_aux2c'",
+        "ResidueTheoremOnRectangleWithSimplePole",
+        "ResidueTheoremOnRectangleWithSimplePole'",
+        "SmallSquareInRectangle",
+        "Square_apply",
+        "Tendsto_nhdsWithin_punctured_add",
+        "Tendsto_nhdsWithin_punctured_map_add",
+        "UpperBnd_aux",
+        "UpperBnd_aux2",
+        "UpperBnd_aux3",
+        "UpperBnd_aux5",
+        "UpperBnd_aux6",
+        "VIntegral'",
+        "VIntegral_symm",
+        "W1.continuous",
+        "W1.deriv",
+        "W1.differentiable",
+        "W1.hasDerivAt",
+        "W21.hf''",
+        "W21.norm_nonneg",
+        "W21_approximation",
+        "Zeta23.AdmWindow.Av_continuous",
+        "Zeta23.AdmWindow.Av_eq_zero",
+        "Zeta23.AdmWindow.Av_nonneg",
+        "Zeta23.AdmWindow.bv_nonneg",
+        "Zeta23.AdmWindow.gv_continuous",
+        "Zeta23.AdmWindow.gv_eq_zero",
+        "Zeta23.AdmWindow.integrable_sq_mul_shift",
+        "Zeta23.AdmWindow.sq_eq_zero",
+        "Zeta23.AdmWindow.two_w_le",
+        "Zeta23.Analytic.finite_zeros_rectangle",
+        "Zeta23.Analytic.rectangleIntegral'_mul_logDeriv'",
+        "Zeta23.Assembly.Ffun_bounds",
+        "Zeta23.Assembly.Ffun_ge_near_one",
+        "Zeta23.Assembly.Ffun_lam1_ge",
+        "Zeta23.Assembly.Ffun_sub_le",
+        "Zeta23.Assembly.N0star_self",
+        "Zeta23.Assembly.N_self",
+        "Zeta23.Assembly.count_lower_moment_c3",
+        "Zeta23.Assembly.eps_form_half",
+        "Zeta23.Assembly.eps_form_threeQuarters",
+        "Zeta23.Assembly.eventually_N_le",
+        "Zeta23.Assembly.thmBC_core",
+        "Zeta23.Assembly.thmBC_core_err",
+        "Zeta23.Assembly.thmB_abstract",
+        "Zeta23.Assembly.thmC_abstract",
+        "Zeta23.B_nonneg",
+        "Zeta23.B_sq_le",
+        "Zeta23.EF.EF_paper",
+        "Zeta23.EvBound.iff_isBigO",
+        "Zeta23.EvBound.isBigO",
+        "Zeta23.EvBound.majorant_nonneg",
+        "Zeta23.EvBound.mono_right",
+        "Zeta23.EvBound.of_isBigO",
+        "Zeta23.EvBound.sub",
+        "Zeta23.Ffun_one",
+        "Zeta23.Hfun_one",
+        "Zeta23.Iprime",
+        "Zeta23.MV.eigen_identity",
+        "Zeta23.PaperInputs.of_literature",
+        "Zeta23.PaperParams.ell1_tendsto_atTop",
+        "Zeta23.PaperParams.eventually_ell1_le_two_l",
+        "Zeta23.Params.Aphi_continuous",
+        "Zeta23.Params.Aphi_eq",
+        "Zeta23.Params.Aphi_eq_zero",
+        "Zeta23.Params.Aphi_even",
+        "Zeta23.Params.Aphi_nonneg",
+        "Zeta23.Params.Aphi_zero",
+        "Zeta23.Params.PhiR_continuous",
+        "Zeta23.Params.PhiR_eq",
+        "Zeta23.Params.PhiR_sq_eq",
+        "Zeta23.Params.Phi_eq",
+        "Zeta23.Params.Phi_ofReal",
+        "Zeta23.Params.a_eq",
+        "Zeta23.Params.atD_b",
+        "Zeta23.Params.b_eq",
+        "Zeta23.Params.b_nonneg",
+        "Zeta23.Params.g_continuous",
+        "Zeta23.Params.g_eq",
+        "Zeta23.Params.g_eq_zero",
+        "Zeta23.Params.g_even",
+        "Zeta23.Params.g_nonneg",
+        "Zeta23.Params.g_zero",
+        "Zeta23.Params.integral_psi'_sq_mul_abs_le",
+        "Zeta23.Params.norm_phiHat_le",
+        "Zeta23.Params.norm_phiHat_mul_sq_le",
+        "Zeta23.Params.phiHatR_eq",
+        "Zeta23.Params.phiHatR_sq_eq",
+        "Zeta23.Params.phiHatR_zero_le",
+        "Zeta23.Params.phiHat_conj",
+        "Zeta23.Params.phiHat_eq",
+        "Zeta23.Params.phiHat_ofReal",
+        "Zeta23.Params.phi_continuous",
+        "Zeta23.Params.phi_eq",
+        "Zeta23.Params.phi_eq_one",
+        "Zeta23.Params.phi_eq_zero",
+        "Zeta23.Params.phi_even'",
+        "Zeta23.Params.phi_hasCompactSupport",
+        "Zeta23.Params.phi_le_one",
+        "Zeta23.Params.phi_nonneg",
+        "Zeta23.Params.psi'_even",
+        "Zeta23.Params.psi'_nonneg",
+        "Zeta23.Params.psi'_sq_mul_abs_integrable",
+        "Zeta23.Params.psi_eq",
+        "Zeta23.Params.psi_eq_psi'",
+        "Zeta23.Params.tsum_phiHatR_sq",
+        "Zeta23.PiX_bound",
+        "Zeta23.Poisson.gInt_integrable_prod",
+        "Zeta23.PrimeSide.Bconst_nonneg",
+        "Zeta23.PrimeSide.GentryA_concrete",
+        "Zeta23.PrimeSide.GentryA_eq_GentryNu",
+        "Zeta23.PrimeSide.GtildeA",
+        "Zeta23.PrimeSide.LocalHyps.Aphi_nonneg",
+        "Zeta23.PrimeSide.LocalHyps.PiX_le_on_I",
+        "Zeta23.PrimeSide.LocalHyps.a_pos",
+        "Zeta23.PrimeSide.LocalHyps.b_pos",
+        "Zeta23.PrimeSide.LocalHyps.integral_Phi_sq_le",
+        "Zeta23.PrimeSide.LocalHyps.phiHat_sq_mul_integrable_of_bdd",
+        "Zeta23.PrimeSide.LocalHypsCoreW.integral_Phi_sq_le",
+        "Zeta23.PrimeSide.Mfar_nonneg",
+        "Zeta23.PrimeSide.Mform_const_mul_left",
+        "Zeta23.PrimeSide.Mform_const_mul_right",
+        "Zeta23.PrimeSide.Mnear_nonneg",
+        "Zeta23.PrimeSide.MtotalA_eq_MtotalNu",
+        "Zeta23.PrimeSide.abs_E1integrand_le",
+        "Zeta23.PrimeSide.abs_phiHat_le_psiA",
+        "Zeta23.PrimeSide.calE1_maj_bound_L",
+        "Zeta23.PrimeSide.calE2_maj_bound_L",
+        "Zeta23.PrimeSide.nu_grid_bound_L",
+        "Zeta23.PrimeSide.nu_weight_bound_L",
+        "Zeta23.PrimeSide.psiA_le_div_abs",
+        "Zeta23.PsiC.psi_even",
+        "Zeta23.RH_implies_all_on_line",
+        "Zeta23.RH_implies_on_line",
+        "Zeta23.RvM.backlund_horizontal_at",
+        "Zeta23.RvM.halfContour_add",
+        "Zeta23.RvM.mem_reZeroSet",
+        "Zeta23.RvM.norm_sub_center_le",
+        "Zeta23.RvM.reZeroSet_card_le_at",
+        "Zeta23.RvM.riemannZeta_ne_zero_of_two_le_re",
+        "Zeta23.RvM.two_sub_pi_sq_div_six_pos",
+        "Zeta23.StirlingVert.abs_im_le_norm_natp1",
+        "Zeta23.StirlingVert.intervalIntegral_const_mul_C",
+        "Zeta23.StirlingVert.natp1_cast",
+        "Zeta23.Tail.InTail_iff_not_mem_Ioc",
+        "Zeta23.Tail.TailHyp.K_nonneg",
+        "Zeta23.Tail.TailHyp.T_pos",
+        "Zeta23.Tail.T\u2080_pos",
+        "Zeta23.Tail.abs_eigenvalues_le_of_hasSum_vecMulVec",
+        "Zeta23.Tail.distI_nonneg",
+        "Zeta23.Taper.Aphi_continuous",
+        "Zeta23.Taper.Aphi_eq_zero",
+        "Zeta23.Taper.Aphi_even",
+        "Zeta23.Taper.Aphi_nonneg",
+        "Zeta23.Taper.PhiR_continuous",
+        "Zeta23.Taper.autocorr_neg",
+        "Zeta23.Taper.bConst_nonneg",
+        "Zeta23.Taper.g_continuous",
+        "Zeta23.Taper.g_eq_zero",
+        "Zeta23.Taper.g_even",
+        "Zeta23.Taper.g_nonneg",
+        "Zeta23.Taper.phiHatR_zero_le",
+        "Zeta23.Taper.phiHat_conj",
+        "Zeta23.Taper.psi_even",
+        "Zeta23.Taper.smoothstep",
+        "Zeta23.Taper.taperProfile_smoothstep",
+        "Zeta23.ThmA_statement",
+        "Zeta23.ThmB_statement",
+        "Zeta23.ThmC_statement",
+        "Zeta23.ThmD.HD_one",
+        "Zeta23.ThmD.cRatio_flat",
+        "Zeta23.ThmD.cStar_lipschitzOn",
+        "Zeta23.ThmD.eps_form_cStar",
+        "Zeta23.ThmD.eps_form_twoCStar",
+        "Zeta23.ThmD.eventually_aD_range",
+        "Zeta23.ThmD.theta_one",
+        "Zeta23.ThmD.thmD_dist_lam",
+        "Zeta23.ThmD.thmD_simple_lam",
+        "Zeta23.ThmD.thmD\u2080'",
+        "Zeta23.ThmD.thmD\u2080_cumulative",
+        "Zeta23.ThmD.thmD\u2080_dist",
+        "Zeta23.ThmD.thmD\u2080_dist_cumulative",
+        "Zeta23.ThmD.thmD\u2080_simple",
+        "Zeta23.ThmD.thmD\u2080_simple_cumulative",
+        "Zeta23.ThmD.thmD\u2080_simple_mult'",
+        "Zeta23.ThmD.two_sub_inv_cStar",
+        "Zeta23.ThmDE.thmE_D_dist_lam",
+        "Zeta23.ThmDE.thmE_D_simple_lam",
+        "Zeta23.ThmDE.thmE_D\u2080'",
+        "Zeta23.ThmDE.thmE_D\u2080_dist",
+        "Zeta23.ThmDE.thmE_D\u2080_simple",
+        "Zeta23.ThmE.ChebyshevMertensCoprimeBounded.toChebyshevMertensCoprime",
+        "Zeta23.ThmE.Ffun_lam1q_ge",
+        "Zeta23.ThmE.GammaFactsChiBounded.toGammaFactsChi",
+        "Zeta23.ThmE.GentryChiA_concrete",
+        "Zeta23.ThmE.IntMuChi.int_g_of_stirling",
+        "Zeta23.ThmE.IntMuChi.int_g_sq_of_stirling",
+        "Zeta23.ThmE.LFunction_growth_right",
+        "Zeta23.ThmE.backlund_horizontalChi",
+        "Zeta23.ThmE.backlund_horizontalChi_of_count",
+        "Zeta23.ThmE.chebyshevMertensCoprime'",
+        "Zeta23.ThmE.chebyshevMertensCoprimeBounded",
+        "Zeta23.ThmE.eventually_N_le_chi",
+        "Zeta23.ThmE.hasDerivAt_qpow",
+        "Zeta23.ThmE.integral_phiHat_sq_re_twist_core",
+        "Zeta23.ThmE.logDeriv_completedLSym",
+        "Zeta23.ThmE.logDeriv_qpow",
+        "Zeta23.ThmE.norm_LFunction_le_of_two_le_re",
+        "Zeta23.ThmE.reZeroSetL_card_le",
+        "Zeta23.ThmE.thmE_A_lam_final",
+        "Zeta23.ThmE.thmE_A_lam_of_traces'",
+        "Zeta23.ThmE.thmE_A_lam\u2081",
+        "Zeta23.ThmE.thmE_A_lam\u2082",
+        "Zeta23.ThmE.thmE_B",
+        "Zeta23.ThmE.thmE_BC_core",
+        "Zeta23.ThmE.thmE_B_lam_final",
+        "Zeta23.ThmE.thmE_B_lam_of_traces",
+        "Zeta23.ThmE.thmE_B_lam_of_traces'",
+        "Zeta23.ThmE.thmE_B_lam\u2081",
+        "Zeta23.ThmE.thmE_B_lam\u2082",
+        "Zeta23.ThmE.thmE_B\u2080",
+        "Zeta23.ThmE.thmE_C",
+        "Zeta23.ThmE.thmE_C_lam_final",
+        "Zeta23.ThmE.thmE_C_lam_of_traces",
+        "Zeta23.ThmE.thmE_C_lam_of_traces'",
+        "Zeta23.ThmE.thmE_C_lam\u2081",
+        "Zeta23.ThmE.thmE_C_lam\u2082",
+        "Zeta23.ThmE.thmE_C\u2080",
+        "Zeta23.ThmE.trivial_chainL",
+        "Zeta23.ThmTracesHypE",
+        "Zeta23.TracesBoundsE.toTracesBounds",
+        "Zeta23.WeilEF.abs_gammaOf_im_lt",
+        "Zeta23.WeilEF.zero_sum_inv_sq",
+        "Zeta23.ZeroConfig.summable_Gsummand",
+        "Zeta23.ZeroConfig.summable_Gsummand_chi",
+        "Zeta23.ZeroSide.L_pos",
+        "Zeta23.ZeroSide.RankTraceMult.gc_ge",
+        "Zeta23.ZeroSide.ZeroBlockData.blockA_transpose",
+        "Zeta23.ZeroSide.ZeroBlockData.star_blockA_apply",
+        "Zeta23.ZeroSide.ZeroBlockData.star_blockP_apply",
+        "Zeta23.ZeroSide.ZeroBlockData.star_blockQ_apply",
+        "Zeta23.ZeroSide.aLsq_pos",
+        "Zeta23.ZeroSide.blockInputs",
+        "Zeta23.ZeroSide.blockInputs_of_hwL",
+        "Zeta23.ZeroSide.eventually_blockInputs",
+        "Zeta23.ZeroSide.hat_Az_isHermitian",
+        "Zeta23.ZeroSide.ncard_offLine_eq",
+        "Zeta23.ZeroSide.posIndex_le_rank",
+        "Zeta23.ZeroSide.prop_block_i_posIndex",
+        "Zeta23.ZeroSide.prop_block_i_rank",
+        "Zeta23.ZeroSide.prop_block_ii_P_posSemidef",
+        "Zeta23.ZeroSide.prop_block_ii_posIndex_Q",
+        "Zeta23.ZeroSide.prop_block_ii_rank_P",
+        "Zeta23.ZeroSide.prop_block_ii_trace_P",
+        "Zeta23.ZeroSide.star_Az_apply",
+        "Zeta23.ZeroSide.star_hatP_apply",
+        "Zeta23.ZeroSide.star_hatQ_apply",
+        "Zeta23.ZeroSide.tendsto_L_atTop",
+        "Zeta23.exists_taperProfile",
+        "Zeta23.half_simple_on_critical_line",
+        "Zeta23.nuX_abs_le_window",
+        "Zeta23.thmA",
+        "Zeta23.thmA_cumulative",
+        "Zeta23.thmA_lam",
+        "Zeta23.thmA_ofInputs",
+        "Zeta23.thmA_std_of_traces",
+        "Zeta23.thmA\u2080_N0",
+        "Zeta23.thmA\u2083_N0",
+        "Zeta23.thmB",
+        "Zeta23.thmB_cumulative",
+        "Zeta23.thmB_cumulative_of_dyadic",
+        "Zeta23.thmB_cumulative_of_traces",
+        "Zeta23.thmB_lam",
+        "Zeta23.thmB_lam_of_traces",
+        "Zeta23.thmB_of_lam",
+        "Zeta23.thmB_of_traces",
+        "Zeta23.thmB_std_of_traces",
+        "Zeta23.thmB\u2080",
+        "Zeta23.thmB\u2080_Nsimple",
+        "Zeta23.thmB\u2080_cumulative",
+        "Zeta23.thmB\u2081",
+        "Zeta23.thmB\u2081_cumulative",
+        "Zeta23.thmB\u2082",
+        "Zeta23.thmB\u2082_cumulative",
+        "Zeta23.thmB\u2083",
+        "Zeta23.thmB\u2083_Nsimple",
+        "Zeta23.thmB\u2083_cumulative",
+        "Zeta23.thmC",
+        "Zeta23.thmC_cumulative",
+        "Zeta23.thmC_cumulative_of_dyadic",
+        "Zeta23.thmC_cumulative_of_traces",
+        "Zeta23.thmC_lam",
+        "Zeta23.thmC_lam_of_traces",
+        "Zeta23.thmC_of_lam",
+        "Zeta23.thmC_of_traces",
+        "Zeta23.thmC_std_of_traces",
+        "Zeta23.thmC\u2080",
+        "Zeta23.thmC\u2080_cumulative",
+        "Zeta23.thmC\u2081",
+        "Zeta23.thmC\u2081_cumulative",
+        "Zeta23.thmC\u2082",
+        "Zeta23.thmC\u2082_cumulative",
+        "Zeta23.thmC\u2083",
+        "Zeta23.thmC\u2083_cumulative",
+        "Zeta23.thmTracesHyp_iff_E",
+        "Zeta23.three_quarters_distinct",
+        "Zeta23.trivial_chain",
+        "Zeta23.trivial_chain\u2080",
+        "ZetaBnd_aux1",
+        "ZetaBnd_aux1p",
+        "ZetaBnd_aux2",
+        "ZetaCont",
+        "ZetaDerivUpperBnd",
+        "ZetaDerivUpperBnd'",
+        "ZetaInvBnd",
+        "ZetaInvBnd_aux",
+        "ZetaInvBnd_aux'",
+        "ZetaInvBnd_aux2",
+        "ZetaInvBound1",
+        "ZetaInvBound2",
+        "ZetaLowerBnd",
+        "ZetaLowerBound1",
+        "ZetaLowerBound1_aux1",
+        "ZetaLowerBound2",
+        "ZetaLowerBound3",
+        "ZetaLowerBound3_aux1",
+        "ZetaLowerBound3_aux2",
+        "ZetaLowerBound3_aux3",
+        "ZetaLowerBound3_aux4",
+        "ZetaLowerBound3_aux5",
+        "ZetaNear1BndExact",
+        "ZetaNear1BndFilter",
+        "ZetaNoZerosInBox",
+        "ZetaNoZerosOn1Line",
+        "ZetaUpperBnd",
+        "ZetaUpperBnd'",
+        "ZetaZeroFree",
+        "Zeta_diff_Bnd",
+        "analytic_deriv_bounded_near_point",
+        "deriv.comp_ofReal",
+        "deriv.ofReal_comp",
+        "deriv_eqOn_of_eqOn_punctured",
+        "deriv_f_minus_A_inv_sub_clean",
+        "deriv_inv_sub",
+        "derivative_const_plus_product",
+        "div_rpow_eq_rpow_div_neg",
+        "div_rpow_neg_eq_rpow_div",
+        "existsDifferentiableOn_of_bddAbove",
+        "fourierIntegral_deriv_aux2",
+        "fourierIntegral_self_add_deriv_deriv",
+        "harmonic_eq_sum_Icc0",
+        "harmonic_eq_sum_Icc0_aux",
+        "hasDerivAt_e",
+        "le_trans\u2084",
+        "logDerivResidue",
+        "logDerivResidue'",
+        "logDerivResidue''",
+        "lt_abs_mem_cocompact",
+        "lt_trans\u2084",
+        "mapsTo_rectangle_left_im_NoP",
+        "mapsTo_rectangle_left_re_NoP",
+        "mapsTo_rectangle_right_im_NoP",
+        "mapsTo_rectangle_right_re_NoP",
+        "mul_le_mul\u2083",
+        "nonZeroOfBddAbove",
+        "norm_add\u2085_le",
+        "norm_add\u2086_le",
+        "norm_complex_log_ofNat",
+        "norm_fOfZero_le_norm_BlaschkeOfZero",
+        "norm_fourier_le_integral_deriv_div",
+        "norm_oscillatory_integral_le_integral_deriv_div",
+        "norm_oscillatory_integral_le_integral_deriv_div_abs",
+        "norm_zeta_product_ge_one",
+        "one_div_cpow_eq_cpow_neg",
+        "rectangleIntegral_symm",
+        "rectangleIntegral_symm_re",
+        "rectangle_in_convex",
+        "residue_analyticAt_eq_zero",
+        "residue_eq_zero_of_not_pole_of_meromorphicAt",
+        "riemannZeta0_zero_aux",
+        "riemannZetaLogDerivResidue",
+        "riemannZetaLogDerivResidueBigO",
+        "riemannZetaResidue",
+        "riemannZeta_isBigO_near_one_horizontal",
+        "segment_reProdIm_segment_eq_convexHull",
+        "square_mem_nhds",
+        "square_neg",
+        "square_subset_square",
+        "sumResiduesIn_inter_eq_of_set_eq",
+        "tendsto_const_mul_log_add_two_div_add_two_atTop",
+        "tendsto_intervalIntegral_zero_of_uniform_norm_bound",
+        "triv_bound_zeta",
+        "trunc.nonneg",
+        "verticalIntegral_split_three"
+      ],
+      "leaner_only": [
+        "CS.ext_iff",
+        "Complex.differentiableAt_ofReal",
+        "Complex.hasDerivAt_ofReal",
+        "ContinuousOn.rectangleBorderNoPIntegrable",
+        "DerivUpperBnd_aux7",
+        "DerivUpperBnd_aux7_1",
+        "DerivUpperBnd_aux7_2",
+        "DerivUpperBnd_aux7_3",
+        "DerivUpperBnd_aux7_3'",
+        "DerivUpperBnd_aux7_4",
+        "DerivUpperBnd_aux7_5",
+        "DerivUpperBnd_aux7_integral_eq",
+        "DerivUpperBnd_aux7_nonneg",
+        "DerivUpperBnd_aux7_tendsto",
+        "HIntegral'",
+        "HasDerivAt.of_hasDerivAt_ofReal_comp",
+        "Mathlib.Tactic.LinearCombinationPrime.AdditiveCombination",
+        "Mathlib.Tactic.LinearCombinationPrime.c_smul_pf",
+        "Mathlib.Tactic.LinearCombinationPrime.pf_smul_c",
+        "Mathlib.Tactic.LinearCombinationPrime.smul_pf",
+        "RHLinalg.hermForm_conj",
+        "RHLinalg.rtrace_sub_decomp",
+        "Real.tendsto_pow_log_div_pow_atTop",
+        "RectSubRect",
+        "RectSubRect'",
+        "RectangleIntegralHSplit",
+        "RectangleIntegralHSplit'",
+        "RectangleIntegralVSplit",
+        "RectangleIntegralVSplit'",
+        "RectanglePullToNhdOfPole'",
+        "W21.hf",
+        "W21.hf'",
+        "Zeta23.AdmWindow.Av_even",
+        "Zeta23.AdmWindow.gv_even",
+        "Zeta23.MV.Adm.abs_bounds_closed",
+        "Zeta23.Params.psi",
+        "Zeta23.PrimeSide.LocalHypsCoreW.a_pos",
+        "Zeta23.PrimeSide.LocalHypsCoreW.b_pos",
+        "Zeta23.Tail.traceNorm_def",
+        "Zeta23.Taper.autocorr_eq_zero_of_support",
+        "Zeta23.Taper.autocorr_even'",
+        "Zeta23.TaperProfile.continuous",
+        "Zeta23.ThmD.atD_tau_eq",
+        "Zeta23.ZeroSide.ZeroBlockData.pairRepsOfLinearOrder",
+        "Zeta23.ZeroSide.prop_block_ii_decomp",
+        "Zeta23.thmA_final_of_traces",
+        "Zeta23.two_thirds_on_critical_line",
+        "Zeta23.two_thirds_on_critical_line_cumulative",
+        "Zeta_eq_int_derivZeta",
+        "analyticAt_riemannZeta",
+        "deriv_fun_re",
+        "differentiableAt_deriv_riemannZeta",
+        "dlog_riemannZeta_bdd_on_vertical_lines_generalized",
+        "instCoeForallRealForallComplex_zeta23",
+        "left_mem_rect",
+        "logt_gt_one",
+        "rect_subset_iff",
+        "rectangleBorder_subset_punctured_rect",
+        "rectangle_disjoint_singleton",
+        "rectangle_subset_punctured_rect",
+        "right_mem_rect",
+        "summable_complex_then_summable_real_part",
+        "tendsto_funscale"
+      ],
+      "accepted_only": [
+        "CS.deriv",
+        "CS.scale",
+        "HasSimplePolesOn",
+        "HolomorphicOn.rectangleBorderIntegrable",
+        "LowerUIntegral",
+        "Square",
+        "UpperUIntegral",
+        "VerticalIntegral",
+        "VerticalIntegral'",
+        "Zeta23.ThmE.NsimpleL",
+        "_private.Zeta23.Chebyshev.0.Zeta23.Cheb.defect_bounded",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.HIntegral_congr_codiscreteWithin",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.VIntegral_congr_codiscreteWithin",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.holoPart_holomorphicOn",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.horizontalPath_not_eventuallyConst",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.intervalIntegral_congr_ae_of_codiscreteWithin_along_path",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.meromorphicOrderAt_eq_neg_one_of_simplePole",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.meromorphicOrderAt_sub_principalPart_nonneg",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.principalPart_borderIntegrable",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.principalPart_meromorphicOn",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.rectangleIntegral'_sum_div_sub",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.rectangleIntegral'_toMeromorphicNFOn_eq",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.rectangle_mem_nhds_of_interior",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.residue_toMeromorphicNFOn_eq_residue",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.sub_principalPart_analyticAt_of_not_mem_poles",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.sum_div_rectangleBorderIntegrable",
+        "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.toMeromorphicNFOn_add_integral",
+        "mapsTo_rectangle_left_im",
+        "mapsTo_rectangle_left_re",
+        "mapsTo_rectangle_right_im",
+        "mapsTo_rectangle_right_re",
+        "residue",
+        "residue_eq_of_tendsto",
+        "simplePole_sub_residue_isBigO_one",
+        "sumResiduesIn",
+        "verticalPath_not_eventuallyConst"
+      ],
+      "show_unused_count": 0,
+      "show_unused_names": [],
+      "show_unused_intersection_accepted": [],
+      "leaner_and_show_unused": [],
+      "show_unused_resolution": {},
+      "show_unused_unresolved": [],
+      "show_unused_mapped_source_names": 0,
+      "leaner_mapped_source_names": 520,
+      "mapped_source_names": 3123
+    },
+    "accepted_proof_reducer_names": [
+      "BddAbove_on_rectangle_of_bdd_near",
+      "BddAbove_to_IsBigO",
+      "BlaschkeNonzero",
+      "CS.bounded",
+      "CS.continuous",
+      "CS.deriv",
+      "CS.deriv_apply",
+      "CS.deriv_scale",
+      "CS.deriv_scale'",
+      "CS.deriv_smul",
+      "CS.hasDerivAt",
+      "CS.hasDerivAt_scale",
+      "CS.scale",
+      "CS.tendsto_scale",
+      "Complex.deriv_ofReal",
+      "Complex.nhds_hasBasis_square",
+      "DerivUpperBnd_aux1",
+      "DerivUpperBnd_aux2",
+      "DerivUpperBnd_aux3",
+      "DerivUpperBnd_aux4",
+      "DerivUpperBnd_aux5",
+      "DerivUpperBnd_aux6",
+      "DerivZeta0EqDerivZeta",
+      "DiffVertRect_eq_UpperLowerUs",
+      "Differentiable.comp_ofReal",
+      "Differentiable.ofReal_comp",
+      "Differentiable.ofReal_comp_iff",
+      "DifferentiableAt.ofReal_comp",
+      "DifferentiableAt.ofReal_comp_iff",
+      "Finset.Icc0_eq",
+      "Finset.Icc_eq_Ico",
+      "Finset.Ioc_eq_Icc",
+      "HIntegral_symm",
+      "HasSimplePolesOn",
+      "HasSimplePolesOn.mono",
+      "HolomorphicOn.rectangleBorderIntegrable",
+      "HolomorphicOn.rectangleBorderIntegrable'",
+      "Ioi_union_Iio_mem_cocompact",
+      "LogDerivZetaBnd",
+      "LogDerivZetaBndUnif",
+      "LogDerivZetaHolcLargeT",
+      "LogDerivZetaHolcSmallT",
+      "LogDerivZetaHoloOn",
+      "LogOfAnalyticFunction'",
+      "LowerUIntegral",
+      "Mertens.E\u2081\u039b.bounded'",
+      "Mertens.sum_Ioc_one_eq_sum_Ioc_zero",
+      "Mertens.sum_log_eq",
+      "Mertens.sum_log_eq_log_factorial",
+      "Mertens.sum_mangoldt_div_eq",
+      "Nat.self_div_floor_bound",
+      "RHLinalg.frobSq_hermNegPart",
+      "RHLinalg.negIndex",
+      "RHLinalg.posIndex_conj_le",
+      "RHLinalg.posIndex_le_card",
+      "RHLinalg.rtrace_hermNegPart",
+      "Real.log_natCast_monotone",
+      "Rectangle.symm",
+      "Rectangle.symm_re",
+      "RectangleIntegral'_eq_sumResiduesIn",
+      "RectangleIntegral.const_mul'",
+      "RectangleIntegral.const_smul",
+      "RectanglePullToNhdOfPole",
+      "RectanglePullToNhdOfPole''",
+      "ResidueMult",
+      "ResidueOfTendsTo",
+      "ResidueTheoremAtOrigin",
+      "ResidueTheoremAtOrigin_aux1c",
+      "ResidueTheoremAtOrigin_aux1c'",
+      "ResidueTheoremAtOrigin_aux2c",
+      "ResidueTheoremAtOrigin_aux2c'",
+      "ResidueTheoremOnRectangleWithSimplePole",
+      "ResidueTheoremOnRectangleWithSimplePole'",
+      "SmallSquareInRectangle",
+      "Square",
+      "Square_apply",
+      "Tendsto_nhdsWithin_punctured_add",
+      "Tendsto_nhdsWithin_punctured_map_add",
+      "UpperBnd_aux",
+      "UpperBnd_aux2",
+      "UpperBnd_aux3",
+      "UpperBnd_aux5",
+      "UpperBnd_aux6",
+      "UpperUIntegral",
+      "VIntegral'",
+      "VIntegral_symm",
+      "VerticalIntegral",
+      "VerticalIntegral'",
+      "W1.continuous",
+      "W1.deriv",
+      "W1.differentiable",
+      "W1.hasDerivAt",
+      "W21.hf''",
+      "W21.norm_nonneg",
+      "W21_approximation",
+      "Zeta23.AdmWindow.Av_continuous",
+      "Zeta23.AdmWindow.Av_eq_zero",
+      "Zeta23.AdmWindow.Av_nonneg",
+      "Zeta23.AdmWindow.bv_nonneg",
+      "Zeta23.AdmWindow.gv_continuous",
+      "Zeta23.AdmWindow.gv_eq_zero",
+      "Zeta23.AdmWindow.integrable_sq_mul_shift",
+      "Zeta23.AdmWindow.sq_eq_zero",
+      "Zeta23.AdmWindow.two_w_le",
+      "Zeta23.Analytic.finite_zeros_rectangle",
+      "Zeta23.Analytic.rectangleIntegral'_mul_logDeriv'",
+      "Zeta23.Assembly.Ffun_bounds",
+      "Zeta23.Assembly.Ffun_ge_near_one",
+      "Zeta23.Assembly.Ffun_lam1_ge",
+      "Zeta23.Assembly.Ffun_sub_le",
+      "Zeta23.Assembly.N0star_self",
+      "Zeta23.Assembly.N_self",
+      "Zeta23.Assembly.count_lower_moment_c3",
+      "Zeta23.Assembly.eps_form_half",
+      "Zeta23.Assembly.eps_form_threeQuarters",
+      "Zeta23.Assembly.eventually_N_le",
+      "Zeta23.Assembly.thmBC_core",
+      "Zeta23.Assembly.thmBC_core_err",
+      "Zeta23.Assembly.thmB_abstract",
+      "Zeta23.Assembly.thmC_abstract",
+      "Zeta23.B_nonneg",
+      "Zeta23.B_sq_le",
+      "Zeta23.EF.EF_paper",
+      "Zeta23.EvBound.iff_isBigO",
+      "Zeta23.EvBound.isBigO",
+      "Zeta23.EvBound.majorant_nonneg",
+      "Zeta23.EvBound.mono_right",
+      "Zeta23.EvBound.of_isBigO",
+      "Zeta23.EvBound.sub",
+      "Zeta23.Ffun_one",
+      "Zeta23.Hfun_one",
+      "Zeta23.Iprime",
+      "Zeta23.MV.eigen_identity",
+      "Zeta23.PaperInputs.of_literature",
+      "Zeta23.PaperParams.ell1_tendsto_atTop",
+      "Zeta23.PaperParams.eventually_ell1_le_two_l",
+      "Zeta23.Params.Aphi_continuous",
+      "Zeta23.Params.Aphi_eq",
+      "Zeta23.Params.Aphi_eq_zero",
+      "Zeta23.Params.Aphi_even",
+      "Zeta23.Params.Aphi_nonneg",
+      "Zeta23.Params.Aphi_zero",
+      "Zeta23.Params.PhiR_continuous",
+      "Zeta23.Params.PhiR_eq",
+      "Zeta23.Params.PhiR_sq_eq",
+      "Zeta23.Params.Phi_eq",
+      "Zeta23.Params.Phi_ofReal",
+      "Zeta23.Params.a_eq",
+      "Zeta23.Params.atD_b",
+      "Zeta23.Params.b_eq",
+      "Zeta23.Params.b_nonneg",
+      "Zeta23.Params.g_continuous",
+      "Zeta23.Params.g_eq",
+      "Zeta23.Params.g_eq_zero",
+      "Zeta23.Params.g_even",
+      "Zeta23.Params.g_nonneg",
+      "Zeta23.Params.g_zero",
+      "Zeta23.Params.integral_psi'_sq_mul_abs_le",
+      "Zeta23.Params.norm_phiHat_le",
+      "Zeta23.Params.norm_phiHat_mul_sq_le",
+      "Zeta23.Params.phiHatR_eq",
+      "Zeta23.Params.phiHatR_sq_eq",
+      "Zeta23.Params.phiHatR_zero_le",
+      "Zeta23.Params.phiHat_conj",
+      "Zeta23.Params.phiHat_eq",
+      "Zeta23.Params.phiHat_ofReal",
+      "Zeta23.Params.phi_continuous",
+      "Zeta23.Params.phi_eq",
+      "Zeta23.Params.phi_eq_one",
+      "Zeta23.Params.phi_eq_zero",
+      "Zeta23.Params.phi_even'",
+      "Zeta23.Params.phi_hasCompactSupport",
+      "Zeta23.Params.phi_le_one",
+      "Zeta23.Params.phi_nonneg",
+      "Zeta23.Params.psi'_even",
+      "Zeta23.Params.psi'_nonneg",
+      "Zeta23.Params.psi'_sq_mul_abs_integrable",
+      "Zeta23.Params.psi_eq",
+      "Zeta23.Params.psi_eq_psi'",
+      "Zeta23.Params.tsum_phiHatR_sq",
+      "Zeta23.PiX_bound",
+      "Zeta23.Poisson.gInt_integrable_prod",
+      "Zeta23.PrimeSide.Bconst_nonneg",
+      "Zeta23.PrimeSide.GentryA_concrete",
+      "Zeta23.PrimeSide.GentryA_eq_GentryNu",
+      "Zeta23.PrimeSide.GtildeA",
+      "Zeta23.PrimeSide.LocalHyps.Aphi_nonneg",
+      "Zeta23.PrimeSide.LocalHyps.PiX_le_on_I",
+      "Zeta23.PrimeSide.LocalHyps.a_pos",
+      "Zeta23.PrimeSide.LocalHyps.b_pos",
+      "Zeta23.PrimeSide.LocalHyps.integral_Phi_sq_le",
+      "Zeta23.PrimeSide.LocalHyps.phiHat_sq_mul_integrable_of_bdd",
+      "Zeta23.PrimeSide.LocalHypsCoreW.integral_Phi_sq_le",
+      "Zeta23.PrimeSide.Mfar_nonneg",
+      "Zeta23.PrimeSide.Mform_const_mul_left",
+      "Zeta23.PrimeSide.Mform_const_mul_right",
+      "Zeta23.PrimeSide.Mnear_nonneg",
+      "Zeta23.PrimeSide.MtotalA_eq_MtotalNu",
+      "Zeta23.PrimeSide.abs_E1integrand_le",
+      "Zeta23.PrimeSide.abs_phiHat_le_psiA",
+      "Zeta23.PrimeSide.calE1_maj_bound_L",
+      "Zeta23.PrimeSide.calE2_maj_bound_L",
+      "Zeta23.PrimeSide.nu_grid_bound_L",
+      "Zeta23.PrimeSide.nu_weight_bound_L",
+      "Zeta23.PrimeSide.psiA_le_div_abs",
+      "Zeta23.PsiC.psi_even",
+      "Zeta23.RH_implies_all_on_line",
+      "Zeta23.RH_implies_on_line",
+      "Zeta23.RvM.backlund_horizontal_at",
+      "Zeta23.RvM.halfContour_add",
+      "Zeta23.RvM.mem_reZeroSet",
+      "Zeta23.RvM.norm_sub_center_le",
+      "Zeta23.RvM.reZeroSet_card_le_at",
+      "Zeta23.RvM.riemannZeta_ne_zero_of_two_le_re",
+      "Zeta23.RvM.two_sub_pi_sq_div_six_pos",
+      "Zeta23.StirlingVert.abs_im_le_norm_natp1",
+      "Zeta23.StirlingVert.intervalIntegral_const_mul_C",
+      "Zeta23.StirlingVert.natp1_cast",
+      "Zeta23.Tail.InTail_iff_not_mem_Ioc",
+      "Zeta23.Tail.TailHyp.K_nonneg",
+      "Zeta23.Tail.TailHyp.T_pos",
+      "Zeta23.Tail.T\u2080_pos",
+      "Zeta23.Tail.abs_eigenvalues_le_of_hasSum_vecMulVec",
+      "Zeta23.Tail.distI_nonneg",
+      "Zeta23.Taper.Aphi_continuous",
+      "Zeta23.Taper.Aphi_eq_zero",
+      "Zeta23.Taper.Aphi_even",
+      "Zeta23.Taper.Aphi_nonneg",
+      "Zeta23.Taper.PhiR_continuous",
+      "Zeta23.Taper.autocorr_neg",
+      "Zeta23.Taper.bConst_nonneg",
+      "Zeta23.Taper.g_continuous",
+      "Zeta23.Taper.g_eq_zero",
+      "Zeta23.Taper.g_even",
+      "Zeta23.Taper.g_nonneg",
+      "Zeta23.Taper.phiHatR_zero_le",
+      "Zeta23.Taper.phiHat_conj",
+      "Zeta23.Taper.psi_even",
+      "Zeta23.Taper.smoothstep",
+      "Zeta23.Taper.taperProfile_smoothstep",
+      "Zeta23.ThmA_statement",
+      "Zeta23.ThmB_statement",
+      "Zeta23.ThmC_statement",
+      "Zeta23.ThmD.HD_one",
+      "Zeta23.ThmD.cRatio_flat",
+      "Zeta23.ThmD.cStar_lipschitzOn",
+      "Zeta23.ThmD.eps_form_cStar",
+      "Zeta23.ThmD.eps_form_twoCStar",
+      "Zeta23.ThmD.eventually_aD_range",
+      "Zeta23.ThmD.theta_one",
+      "Zeta23.ThmD.thmD_dist_lam",
+      "Zeta23.ThmD.thmD_simple_lam",
+      "Zeta23.ThmD.thmD\u2080'",
+      "Zeta23.ThmD.thmD\u2080_cumulative",
+      "Zeta23.ThmD.thmD\u2080_dist",
+      "Zeta23.ThmD.thmD\u2080_dist_cumulative",
+      "Zeta23.ThmD.thmD\u2080_simple",
+      "Zeta23.ThmD.thmD\u2080_simple_cumulative",
+      "Zeta23.ThmD.thmD\u2080_simple_mult'",
+      "Zeta23.ThmD.two_sub_inv_cStar",
+      "Zeta23.ThmDE.thmE_D_dist_lam",
+      "Zeta23.ThmDE.thmE_D_simple_lam",
+      "Zeta23.ThmDE.thmE_D\u2080'",
+      "Zeta23.ThmDE.thmE_D\u2080_dist",
+      "Zeta23.ThmDE.thmE_D\u2080_simple",
+      "Zeta23.ThmE.ChebyshevMertensCoprimeBounded.toChebyshevMertensCoprime",
+      "Zeta23.ThmE.Ffun_lam1q_ge",
+      "Zeta23.ThmE.GammaFactsChiBounded.toGammaFactsChi",
+      "Zeta23.ThmE.GentryChiA_concrete",
+      "Zeta23.ThmE.IntMuChi.int_g_of_stirling",
+      "Zeta23.ThmE.IntMuChi.int_g_sq_of_stirling",
+      "Zeta23.ThmE.LFunction_growth_right",
+      "Zeta23.ThmE.NsimpleL",
+      "Zeta23.ThmE.backlund_horizontalChi",
+      "Zeta23.ThmE.backlund_horizontalChi_of_count",
+      "Zeta23.ThmE.chebyshevMertensCoprime'",
+      "Zeta23.ThmE.chebyshevMertensCoprimeBounded",
+      "Zeta23.ThmE.eventually_N_le_chi",
+      "Zeta23.ThmE.hasDerivAt_qpow",
+      "Zeta23.ThmE.integral_phiHat_sq_re_twist_core",
+      "Zeta23.ThmE.logDeriv_completedLSym",
+      "Zeta23.ThmE.logDeriv_qpow",
+      "Zeta23.ThmE.norm_LFunction_le_of_two_le_re",
+      "Zeta23.ThmE.reZeroSetL_card_le",
+      "Zeta23.ThmE.thmE_A_lam_final",
+      "Zeta23.ThmE.thmE_A_lam_of_traces'",
+      "Zeta23.ThmE.thmE_A_lam\u2081",
+      "Zeta23.ThmE.thmE_A_lam\u2082",
+      "Zeta23.ThmE.thmE_B",
+      "Zeta23.ThmE.thmE_BC_core",
+      "Zeta23.ThmE.thmE_B_lam_final",
+      "Zeta23.ThmE.thmE_B_lam_of_traces",
+      "Zeta23.ThmE.thmE_B_lam_of_traces'",
+      "Zeta23.ThmE.thmE_B_lam\u2081",
+      "Zeta23.ThmE.thmE_B_lam\u2082",
+      "Zeta23.ThmE.thmE_B\u2080",
+      "Zeta23.ThmE.thmE_C",
+      "Zeta23.ThmE.thmE_C_lam_final",
+      "Zeta23.ThmE.thmE_C_lam_of_traces",
+      "Zeta23.ThmE.thmE_C_lam_of_traces'",
+      "Zeta23.ThmE.thmE_C_lam\u2081",
+      "Zeta23.ThmE.thmE_C_lam\u2082",
+      "Zeta23.ThmE.thmE_C\u2080",
+      "Zeta23.ThmE.trivial_chainL",
+      "Zeta23.ThmTracesHypE",
+      "Zeta23.TracesBoundsE.toTracesBounds",
+      "Zeta23.WeilEF.abs_gammaOf_im_lt",
+      "Zeta23.WeilEF.zero_sum_inv_sq",
+      "Zeta23.ZeroConfig.summable_Gsummand",
+      "Zeta23.ZeroConfig.summable_Gsummand_chi",
+      "Zeta23.ZeroSide.L_pos",
+      "Zeta23.ZeroSide.RankTraceMult.gc_ge",
+      "Zeta23.ZeroSide.ZeroBlockData.blockA_transpose",
+      "Zeta23.ZeroSide.ZeroBlockData.star_blockA_apply",
+      "Zeta23.ZeroSide.ZeroBlockData.star_blockP_apply",
+      "Zeta23.ZeroSide.ZeroBlockData.star_blockQ_apply",
+      "Zeta23.ZeroSide.aLsq_pos",
+      "Zeta23.ZeroSide.blockInputs",
+      "Zeta23.ZeroSide.blockInputs_of_hwL",
+      "Zeta23.ZeroSide.eventually_blockInputs",
+      "Zeta23.ZeroSide.hat_Az_isHermitian",
+      "Zeta23.ZeroSide.ncard_offLine_eq",
+      "Zeta23.ZeroSide.posIndex_le_rank",
+      "Zeta23.ZeroSide.prop_block_i_posIndex",
+      "Zeta23.ZeroSide.prop_block_i_rank",
+      "Zeta23.ZeroSide.prop_block_ii_P_posSemidef",
+      "Zeta23.ZeroSide.prop_block_ii_posIndex_Q",
+      "Zeta23.ZeroSide.prop_block_ii_rank_P",
+      "Zeta23.ZeroSide.prop_block_ii_trace_P",
+      "Zeta23.ZeroSide.star_Az_apply",
+      "Zeta23.ZeroSide.star_hatP_apply",
+      "Zeta23.ZeroSide.star_hatQ_apply",
+      "Zeta23.ZeroSide.tendsto_L_atTop",
+      "Zeta23.exists_taperProfile",
+      "Zeta23.half_simple_on_critical_line",
+      "Zeta23.nuX_abs_le_window",
+      "Zeta23.thmA",
+      "Zeta23.thmA_cumulative",
+      "Zeta23.thmA_lam",
+      "Zeta23.thmA_ofInputs",
+      "Zeta23.thmA_std_of_traces",
+      "Zeta23.thmA\u2080_N0",
+      "Zeta23.thmA\u2083_N0",
+      "Zeta23.thmB",
+      "Zeta23.thmB_cumulative",
+      "Zeta23.thmB_cumulative_of_dyadic",
+      "Zeta23.thmB_cumulative_of_traces",
+      "Zeta23.thmB_lam",
+      "Zeta23.thmB_lam_of_traces",
+      "Zeta23.thmB_of_lam",
+      "Zeta23.thmB_of_traces",
+      "Zeta23.thmB_std_of_traces",
+      "Zeta23.thmB\u2080",
+      "Zeta23.thmB\u2080_Nsimple",
+      "Zeta23.thmB\u2080_cumulative",
+      "Zeta23.thmB\u2081",
+      "Zeta23.thmB\u2081_cumulative",
+      "Zeta23.thmB\u2082",
+      "Zeta23.thmB\u2082_cumulative",
+      "Zeta23.thmB\u2083",
+      "Zeta23.thmB\u2083_Nsimple",
+      "Zeta23.thmB\u2083_cumulative",
+      "Zeta23.thmC",
+      "Zeta23.thmC_cumulative",
+      "Zeta23.thmC_cumulative_of_dyadic",
+      "Zeta23.thmC_cumulative_of_traces",
+      "Zeta23.thmC_lam",
+      "Zeta23.thmC_lam_of_traces",
+      "Zeta23.thmC_of_lam",
+      "Zeta23.thmC_of_traces",
+      "Zeta23.thmC_std_of_traces",
+      "Zeta23.thmC\u2080",
+      "Zeta23.thmC\u2080_cumulative",
+      "Zeta23.thmC\u2081",
+      "Zeta23.thmC\u2081_cumulative",
+      "Zeta23.thmC\u2082",
+      "Zeta23.thmC\u2082_cumulative",
+      "Zeta23.thmC\u2083",
+      "Zeta23.thmC\u2083_cumulative",
+      "Zeta23.thmTracesHyp_iff_E",
+      "Zeta23.three_quarters_distinct",
+      "Zeta23.trivial_chain",
+      "Zeta23.trivial_chain\u2080",
+      "ZetaBnd_aux1",
+      "ZetaBnd_aux1p",
+      "ZetaBnd_aux2",
+      "ZetaCont",
+      "ZetaDerivUpperBnd",
+      "ZetaDerivUpperBnd'",
+      "ZetaInvBnd",
+      "ZetaInvBnd_aux",
+      "ZetaInvBnd_aux'",
+      "ZetaInvBnd_aux2",
+      "ZetaInvBound1",
+      "ZetaInvBound2",
+      "ZetaLowerBnd",
+      "ZetaLowerBound1",
+      "ZetaLowerBound1_aux1",
+      "ZetaLowerBound2",
+      "ZetaLowerBound3",
+      "ZetaLowerBound3_aux1",
+      "ZetaLowerBound3_aux2",
+      "ZetaLowerBound3_aux3",
+      "ZetaLowerBound3_aux4",
+      "ZetaLowerBound3_aux5",
+      "ZetaNear1BndExact",
+      "ZetaNear1BndFilter",
+      "ZetaNoZerosInBox",
+      "ZetaNoZerosOn1Line",
+      "ZetaUpperBnd",
+      "ZetaUpperBnd'",
+      "ZetaZeroFree",
+      "Zeta_diff_Bnd",
+      "_private.Zeta23.Chebyshev.0.Zeta23.Cheb.defect_bounded",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.HIntegral_congr_codiscreteWithin",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.VIntegral_congr_codiscreteWithin",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.holoPart_holomorphicOn",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.horizontalPath_not_eventuallyConst",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.intervalIntegral_congr_ae_of_codiscreteWithin_along_path",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.meromorphicOrderAt_eq_neg_one_of_simplePole",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.meromorphicOrderAt_sub_principalPart_nonneg",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.principalPart_borderIntegrable",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.principalPart_meromorphicOn",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.rectangleIntegral'_sum_div_sub",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.rectangleIntegral'_toMeromorphicNFOn_eq",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.rectangle_mem_nhds_of_interior",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.residue_toMeromorphicNFOn_eq_residue",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.sub_principalPart_analyticAt_of_not_mem_poles",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.sum_div_rectangleBorderIntegrable",
+      "_private.Zeta23.FromPNTPlus.ResidueCalcOnRectangles.0.toMeromorphicNFOn_add_integral",
+      "analytic_deriv_bounded_near_point",
+      "deriv.comp_ofReal",
+      "deriv.ofReal_comp",
+      "deriv_eqOn_of_eqOn_punctured",
+      "deriv_f_minus_A_inv_sub_clean",
+      "deriv_inv_sub",
+      "derivative_const_plus_product",
+      "div_rpow_eq_rpow_div_neg",
+      "div_rpow_neg_eq_rpow_div",
+      "existsDifferentiableOn_of_bddAbove",
+      "fourierIntegral_deriv_aux2",
+      "fourierIntegral_self_add_deriv_deriv",
+      "harmonic_eq_sum_Icc0",
+      "harmonic_eq_sum_Icc0_aux",
+      "hasDerivAt_e",
+      "le_trans\u2084",
+      "logDerivResidue",
+      "logDerivResidue'",
+      "logDerivResidue''",
+      "lt_abs_mem_cocompact",
+      "lt_trans\u2084",
+      "mapsTo_rectangle_left_im",
+      "mapsTo_rectangle_left_im_NoP",
+      "mapsTo_rectangle_left_re",
+      "mapsTo_rectangle_left_re_NoP",
+      "mapsTo_rectangle_right_im",
+      "mapsTo_rectangle_right_im_NoP",
+      "mapsTo_rectangle_right_re",
+      "mapsTo_rectangle_right_re_NoP",
+      "mul_le_mul\u2083",
+      "nonZeroOfBddAbove",
+      "norm_add\u2085_le",
+      "norm_add\u2086_le",
+      "norm_complex_log_ofNat",
+      "norm_fOfZero_le_norm_BlaschkeOfZero",
+      "norm_fourier_le_integral_deriv_div",
+      "norm_oscillatory_integral_le_integral_deriv_div",
+      "norm_oscillatory_integral_le_integral_deriv_div_abs",
+      "norm_zeta_product_ge_one",
+      "one_div_cpow_eq_cpow_neg",
+      "rectangleIntegral_symm",
+      "rectangleIntegral_symm_re",
+      "rectangle_in_convex",
+      "residue",
+      "residue_analyticAt_eq_zero",
+      "residue_eq_of_tendsto",
+      "residue_eq_zero_of_not_pole_of_meromorphicAt",
+      "riemannZeta0_zero_aux",
+      "riemannZetaLogDerivResidue",
+      "riemannZetaLogDerivResidueBigO",
+      "riemannZetaResidue",
+      "riemannZeta_isBigO_near_one_horizontal",
+      "segment_reProdIm_segment_eq_convexHull",
+      "simplePole_sub_residue_isBigO_one",
+      "square_mem_nhds",
+      "square_neg",
+      "square_subset_square",
+      "sumResiduesIn",
+      "sumResiduesIn_inter_eq_of_set_eq",
+      "tendsto_const_mul_log_add_two_div_add_two_atTop",
+      "tendsto_intervalIntegral_zero_of_uniform_norm_bound",
+      "triv_bound_zeta",
+      "trunc.nonneg",
+      "verticalIntegral_split_three",
+      "verticalPath_not_eventuallyConst"
+    ],
+    "receipts": {
+      "build-leaner": [
+        {
+          "step": "build-leaner",
+          "exit_code": 0,
+          "wall_seconds": 28.970756333030295,
+          "peak_rss_bytes": 3493724160,
+          "log_sha256": "f963ad083b0a38904743850b8b4d88ec0625cb72b3a7b6e9cf750ac546eea2f4"
+        }
+      ],
+      "show-unused": [
+        {
+          "step": "show-unused",
+          "exit_code": 0,
+          "wall_seconds": 88.49897716601845,
+          "peak_rss_bytes": 6422872064,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "leaner-weed": [
+        {
+          "step": "leaner-weed",
+          "exit_code": 1,
+          "wall_seconds": 108.17796845798148,
+          "peak_rss_bytes": 6497878016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "leaner-delete": [
+        {
+          "step": "leaner-delete",
+          "exit_code": 1,
+          "wall_seconds": 163.20695374999195,
+          "peak_rss_bytes": 6558121984,
+          "log_sha256": "82f953661b8ec2e6f542c6caaf374486edfe32a306273a1497c44f6a56dbed63"
+        }
+      ],
+      "build-leaner-output": [
+        {
+          "step": "build-leaner-output",
+          "exit_code": 1,
+          "wall_seconds": 480.9459192499635,
+          "peak_rss_bytes": 18268340224,
+          "log_sha256": "ce59273d83b25f9db01dc6a68f150f1e74ce03f90a24f37b8b04b9ac80bdf1b0"
+        }
+      ]
+    },
+    "raw_evidence_sha256": {
+      "result.json": "d9be80e67860862a7e3a9ab046e1f58d1f6988157c6e4871da81af455fd0a741",
+      "show-unused.jsonl": "89bcd6cb794a52fa91eb6594fd60b7b42c74cac391f4b9bb14ad64420edfbb87",
+      "leaner.json": "418b4aa038a594d398f62b6b3ed28e89aae9b56d7c38a58b50137081a7b900ee"
+    }
+  }
+}
