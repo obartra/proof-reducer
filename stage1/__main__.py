@@ -683,7 +683,14 @@ def trim(args):
             # This first cut uses the module import graph, never a proof-term cone.
             # The frozen trusted challenge remains in the retained baseline.
             protected = set()
-            proposed_modules, closure = module_plan(index, sources, owners.values())
+            from .review import environment_keep, keep_owners
+            keep_names=environment_keep()
+            kept_modules=keep_owners(index,keep_names)
+            cone_roots=set(owners.values()) | set(kept_modules.values())
+            proposed_modules, closure = module_plan(index, sources, cone_roots)
+            if getattr(args,'no_module_cut',False):
+                proposed_modules=[]
+                closure=set(full_modules)
             atomic(out / "module-plan.json", {
                 "closure": sorted(closure), "protected_challenge": sorted(protected),
                 "outside_closure": [asdict(e) for e in proposed_modules],
@@ -752,7 +759,17 @@ def trim(args):
                         raise ValueError("retained cone copy differs")
                     receipt = {**receipt, "source_evidence": receipt["evidence"], "evidence": reused.name}
                 else:
-                    reach, receipt = adapter.cone(search_root, set(owners.values()), mode)
+                    original_targets=getattr(adapter,"targets",targets)
+                    if keep_names and mode!='stream':
+                        raise ValueError('--keep requires stream cone mode')
+                    try:
+                        if keep_names:
+                            adapter.targets=list(dict.fromkeys([*original_targets,*keep_names]))
+                        reach, receipt = adapter.cone(search_root, cone_roots, mode)
+                    finally:
+                        if keep_names:
+                            adapter.targets=original_targets
+                    receipt['protected_declarations']=keep_names
             checkpoint("plan", mode=mode, cone_receipt=receipt)
             if getattr(args, "cone_only", False):
                 atomic(out / "plan.json", {"edits": []})
@@ -911,6 +928,7 @@ def main():
     cmd.add_argument("--toolchain-check", action="store_true")
     cmd.add_argument("--scope-module", help="build and edit only this module and its Lake import closure")
     cmd.add_argument("--baseline-only", action="store_true", help="publish the gated unpruned copy")
+    cmd.add_argument("--no-module-cut", action="store_true", help=argparse.SUPPRESS)
     cmd.add_argument("--module-only", action="store_true", help="stop after the gated module closure pass")
     cmd.add_argument("--cone-only", action="store_true", help="freeze the cone without declaration edits")
     cmd.add_argument("--fresh-kernel-replay", action="store_true",

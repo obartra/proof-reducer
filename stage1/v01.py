@@ -24,7 +24,7 @@ SUPPORTED = {PIN: 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc',
              PIN433RC2: 'd8b18978322de05a8f3dba51ef03cf5461676c17',
              PIN4330: 'd8b18978322de05a8f3dba51ef03cf5461676c17'}
 PASS_ORDER=('baseline','module-closure','closure-baseline','cone','inventories',
-            'classify','sweep','references','reference-A-generated-audit','emit')
+            'classify','sweep','references','reference-A-generated-audit','patches','emit')
 
 
 def emission_inventory_plan(index, mapping, aggregator):
@@ -287,8 +287,15 @@ class Pipeline:
             self.active_runner.stop()
         signal.signal(signal.SIGTERM, stop)
         signal.signal(signal.SIGINT, stop)
+        from .review import read_keep
+        self.keep_names = read_keep(getattr(args, 'keep', None))
+        keep_path=self.state/'keep.json'
+        self.review_scope=getattr(args,'command','trim')=='report' or bool(getattr(args,'emit_patches',None))
         identity = {'input': args.project, 'targets': args.target, 'subdir': args.subdir,
                     'jobs': args.jobs, 'memory_gib': args.memory_gib}
+        if self.keep_names or self.review_scope:
+            identity.update(command=getattr(args,'command','trim'),keep=self.keep_names,
+                            emit_patches=str(getattr(args,'emit_patches',None)))
         self.checkpoint = json_read(self.state / 'checkpoint.json') if args.resume else {
             'schema': 1, 'identity': identity, 'passes': {}, 'attempts': {}, 'complete': False,
             'started_at': self.started, 'interventions': []}
@@ -298,6 +305,8 @@ class Pipeline:
                                            'workspace':shutil.disk_usage(self.state).free}
         if self.checkpoint['identity'] != identity:
             raise ValueError('--resume arguments differ from the original run')
+        atomic(keep_path,self.keep_names)
+        os.environ['PROOF_REDUCER_KEEP_FILE']=str(keep_path)
         self.save('starting',error=None)
 
     def save(self, phase, **kw):
@@ -334,7 +343,7 @@ class Pipeline:
             raise
         artifacts = {str(p): sha(p) for p in result.iterdir() if p.name in {
             'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json',
-            'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json'}}
+            'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
         artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
         if (result/'emitted-artifacts.json').is_file():
             artifacts[str(result/'emitted-artifacts.json')]=sha(result/'emitted-artifacts.json')
@@ -489,6 +498,10 @@ class Pipeline:
         challenge = config['challenge_module'] if config else None
         build_paths = {m:p for m,p in paths.items() if m != challenge}
         candidates=target_candidates(build_paths, targets, config)
+        if self.keep_names or self.review_scope:
+            # Review complete source ownership; keep names may belong to otherwise
+            # unimported modules, including definitions rather than theorems.
+            candidates=set(build_paths)
         adapter.closure_build=True
         builds = adapter.build(root, {m:build_paths[m] for m in candidates})
         closure=set()
@@ -499,6 +512,8 @@ class Pipeline:
         compiled_paths={m:p for m,p in build_paths.items() if m in closure}
         index = adapter.index(root, compiled_paths)
         owners = target_owners(index, targets, challenge)
+        from .review import keep_owners
+        keep_owners(index,self.keep_names)
         gate = adapter.gate(root, compiled_paths, owners, versions, builds=builds)
         gate = adapter.compare(root, root, owners, gate, gate)
         # Include challenge inventories for the historical retained format only.
@@ -527,7 +542,7 @@ class Pipeline:
             '--out',out,'--resume-verified',baseline,flag,'--cone','stream','--tier','kernel',
             '--isolate-packages','--closure-copy','--max-seconds',self.remaining(),
             '--baseline-seconds',1200,'--module-seconds',7200,'--cone-seconds',7200,
-            '--cleanup-failed-candidates'])
+            '--cleanup-failed-candidates',*(['--no-module-cut'] if self.review_scope else [])])
         if not json_read(out/'checkpoint.json').get('complete'):
             raise ValueError('Stage 1 pass did not complete')
         return out
@@ -584,8 +599,14 @@ class Pipeline:
                 '--targets',','.join(self.args.target),'--out',out,'--max-seconds',self.remaining()]
 
     def run(self):
-        source=self.source(); self.toolchain(compiler_pin(source))
+        source=self.source()
+        if getattr(self.args,'emit_patches',None):
+            from .review import validate_patch_input
+            validate_patch_input(source)
+        self.toolchain(compiler_pin(source))
         baseline=self.phase('baseline',lambda out:self.baseline(source,out))
+        if getattr(self.args,'command','trim')=='report':
+            return self.run_review(baseline)
         module=self.phase('module-closure',lambda out:self.legacy_trim(baseline,out,'--module-only'))
         closed=self.phase('closure-baseline',lambda out:self.promote(module,out))
         cone=self.phase('cone',lambda out:self.legacy_trim(closed,out,'--cone-only'))
@@ -614,6 +635,21 @@ class Pipeline:
         gate=json_read(final/'gate.json')
         if not gate.get('passed') or gate.get('tier')!='kernel':
             raise ValueError('Final result has no passing mandatory kernel gate')
+        if getattr(self.args,'emit_patches',None):
+            from .review import emit_patches,destination_parent
+            patches=self.phase('patches',lambda out:emit_patches(self,source,baseline,final,out))
+            summary=json_read(patches/'patch-summary.json')
+            if not self.args.emit_patches.exists():
+                self.runner.check(destination_parent(self.args.emit_patches))
+                self.args.emit_patches.parent.mkdir(parents=True,exist_ok=True)
+                self.args.emit_patches.symlink_to(os.path.relpath(patches/'series',self.args.emit_patches.parent),target_is_directory=True)
+            if self.args.emit_patches.resolve()!=(patches/'series').resolve():
+                raise ValueError('Patch output path changed after its gate')
+            for row in summary['patches']:
+                if sha(self.args.emit_patches/row['file'])!=row['sha256']:
+                    raise ValueError('Published patch bytes changed after their gate')
+            if json_read(self.args.emit_patches/'summary.json')!=summary:
+                raise ValueError('Patch summary changed after its gate')
         self.phase('emit', lambda out:self.emit(final, out))
         emitted=Path(self.checkpoint['passes']['emit']['path'])
         destination=(emitted/'result').resolve()
@@ -632,6 +668,20 @@ class Pipeline:
         for name in ('report.md','report.json'):
             shutil.copy2(self.state/name,self.out/name)
         print(f'kernel tier passed: {self.out}\nReport: {self.state / "report.md"}')
+
+    def run_review(self, baseline):
+        from .review import write_review
+        cone=self.phase('cone',lambda out:self.legacy_trim(baseline,out,'--cone-only'))
+        inventories=self.phase('inventories',lambda out:self.inventory(baseline,out))
+        def classify(out):
+            self.command('classify','stage1.classify',self.retained_args(baseline,cone,cone,out)+['--inventory-from',inventories])
+            return out
+        classification=self.phase('classify',classify)
+        def references(out):
+            self.command('references','stage1.reference_classify',self.retained_args(baseline,cone,cone,out)+['--original-classification',classification])
+            return out
+        refs=self.phase('references',references)
+        write_review(self,baseline,classification,refs)
 
     def emit(self, final, receipt_dir):
         from .__main__ import clone_baseline, target_owners
@@ -752,6 +802,9 @@ class Pipeline:
                'minimum_internal_free_bytes':minimum_internal,
                'free_before':self.checkpoint.get('free_before'),
                'free_after':{'internal':shutil.disk_usage(Path.home()).free,'workspace':shutil.disk_usage(self.state).free}}
+        patch_record=self.checkpoint['passes'].get('patches')
+        if patch_record:
+            value['patches']=json_read(Path(patch_record['path'])/'patch-summary.json')
         atomic(self.state/'report.json',value)
         text=['# proof-reducer trim report','',f'Status: {value["status"]}; gate tier: {value["gate_tier"] or "pending"}.','',
               '| Pass | Files before → after | Lines before → after | Tokens before → after | Wall seconds | Tier |',
@@ -766,10 +819,12 @@ class Pipeline:
 
     def resume_command(self):
         import shlex
-        argv=['proof-reducer','trim',self.args.project]
+        argv=['proof-reducer',getattr(self.args,'command','trim'),self.args.project]
         for target in self.args.target:argv+=['--target',target]
         argv+=['--out',str(self.out),'--resume','--jobs',str(self.args.jobs),'--memory-gib',str(self.args.memory_gib),
                '--max-seconds',str(self.args.max_seconds),'--build-growth-bytes',str(self.args.build_growth_bytes)]
+        if getattr(self.args,'keep',None):argv+=['--keep',str(self.args.keep)]
+        if getattr(self.args,'emit_patches',None):argv+=['--emit-patches',str(self.args.emit_patches)]
         if self.args.subdir:argv+=['--subdir',self.args.subdir]
         if self.args.toolchain_dir:argv+=['--toolchain-dir',str(self.args.toolchain_dir)]
         return shlex.join(argv)
@@ -778,15 +833,27 @@ class Pipeline:
 def main(argv=None):
     p=argparse.ArgumentParser(prog='proof-reducer')
     sub=p.add_subparsers(dest='command',required=True)
-    trim=sub.add_parser('trim',help='run the complete Stage 1 kernel-tier pipeline')
-    trim.add_argument('project');trim.add_argument('--target',action='append',required=True)
-    trim.add_argument('--out',type=Path,required=True);trim.add_argument('--resume',action='store_true')
     jobs,memory=defaults()
-    trim.add_argument('--jobs',type=int,default=jobs);trim.add_argument('--memory-gib',type=int,default=memory)
-    trim.add_argument('--max-seconds',type=int,default=43200)
-    trim.add_argument('--build-growth-bytes',type=int,default=4_000_000_000)
-    trim.add_argument('--subdir',default='');trim.add_argument('--toolchain-dir',type=Path)
+    for command in ('trim','report'):
+        parser=sub.add_parser(command,help='kernel-gated trim' if command=='trim' else 'read-only declaration review')
+        parser.add_argument('project');parser.add_argument('--target',action='append',required=True)
+        parser.add_argument('--out',type=Path,required=command=='trim')
+        parser.add_argument('--resume',action='store_true')
+        parser.add_argument('--jobs',type=int,default=jobs);parser.add_argument('--memory-gib',type=int,default=memory)
+        parser.add_argument('--max-seconds',type=int,default=43200)
+        parser.add_argument('--build-growth-bytes',type=int,default=4_000_000_000)
+        parser.add_argument('--subdir',default='');parser.add_argument('--toolchain-dir',type=Path)
+        parser.add_argument('--keep',type=Path,help='UTF-8 file of fully qualified declaration names, one per line')
+        if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
     args=p.parse_args(argv)
+    if args.out is None:
+        local=Path(args.project).expanduser()
+        args.out=(local.resolve().with_name(local.resolve().name+'-report')
+                  if local.is_dir() else Path.cwd()/'proof-reducer-report')
+    if getattr(args,'emit_patches',None):
+        requested=args.emit_patches.expanduser().absolute()
+        args.emit_patches=requested.parent.resolve()/requested.name
+    if args.keep:args.keep=args.keep.expanduser().resolve()
     if args.toolchain_dir:
         args.toolchain_dir=args.toolchain_dir.expanduser().resolve()
     if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0:

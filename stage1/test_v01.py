@@ -12,6 +12,38 @@ from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_cand
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
 
 class PackagingTests(unittest.TestCase):
+    def test_review_export_admission_before_output_exists_without_volume_guard(self):
+        from .review import admit_destination
+        from .runtime import Runner
+        with tempfile.TemporaryDirectory() as d,patch('stage1.volume_guard.active',return_value=None):
+            root=Path(d);ev=root/'evidence';ev.mkdir()
+            runner=Runner(ev,60)
+            row=admit_destination(runner,'export-review',root/'missing'/'nested',1024,basis='regression: output is not created yet')
+            self.assertTrue(row['admitted']);self.assertFalse((root/'missing').exists())
+
+    def test_keep_policy_exact_names_and_unknown_rejection(self):
+        from .review import read_keep,keep_owners
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'keep';p.write_text('# comment\n_root_.N.foo\nN.foo # reason\n')
+            self.assertEqual(read_keep(p),['N.foo'])
+            index=[dict(module='M',declarations=[dict(name='N.foo',canonical_module='Owner')])]
+            self.assertEqual(keep_owners(index,read_keep(p)),{'N.foo':'Owner'})
+            with self.assertRaisesRegex(ValueError,'not found'):keep_owners(index,['missing'])
+            p.write_text('two names')
+            with self.assertRaisesRegex(ValueError,'one fully qualified'):read_keep(p)
+
+    def test_patch_input_requires_clean_commit(self):
+        from .review import validate_patch_input
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            subprocess.run(['git','init','--quiet',str(root)],check=True)
+            (root/'A.lean').write_text('theorem a : True := .intro\n')
+            subprocess.run(['git','add','.'],cwd=root,check=True)
+            subprocess.run(['git','-c','user.name=Fixture','-c','user.email=','commit','--quiet','-m','fixture'],cwd=root,check=True)
+            self.assertEqual(validate_patch_input(root)[1],'')
+            (root/'A.lean').write_text('changed')
+            with self.assertRaisesRegex(ValueError,'clean committed'):validate_patch_input(root)
+
     def test_missing_emitted_artifact_refuses_gate_with_receipt(self):
         from .v01 import emitted_artifacts
         with tempfile.TemporaryDirectory() as d:
@@ -202,6 +234,54 @@ class PackagingTests(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE')=='1','opt-in full native pipeline')
 class NativePipelineTests(unittest.TestCase):
+    def test_report_keep_and_directory_patches_end_to_end(self):
+        from .runtime import manifest
+        root=Path(tempfile.mkdtemp(prefix='v02-review-'));source=root/'input';source.mkdir()
+        print('Review fixture evidence: '+str(root),flush=True)
+        from .adapter import PIN
+        (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
+        (source/'lakefile.toml').write_text('name = "Fixture"\ndefaultTargets = ["Fixture"]\n[[lean_lib]]\nname = "Fixture"\nglobs = ["Fixture.*"]\n')
+        (source/'Fixture').mkdir()
+        (source/'Fixture/A.lean').write_text('def needed : Nat := 0\ntheorem spare : True := .intro\n')
+        (source/'Fixture/Extra.lean').write_text('def keepDependency : Nat := 7\ndef maintainerKept : Nat := keepDependency\ntheorem spareExtra : True := .intro\n')
+        (source/'Fixture.lean').write_text('import Fixture.A\ntheorem used : needed = 0 := rfl\ntheorem spareRoot : True := .intro\n')
+        subprocess.run(['git','init','--quiet',str(source)],check=True)
+        subprocess.run(['git','add','.'],cwd=source,check=True)
+        subprocess.run(['git','-c','user.name=Fixture','-c','user.email=','commit','--quiet','-m','input'],cwd=source,check=True)
+        before=manifest(source);keep=root/'keep.txt';keep.write_text('maintainerKept\n')
+        common=[str(source),'--target','used','--jobs','1','--keep',str(keep)]
+        report=root/'review'
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','report',*common,'--out',str(report)],capture_output=True,text=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        review=json.loads((report/'report.json').read_text())
+        names={n for r in review['removable_declarations'] for n in r['names']}
+        self.assertIn('spare',names);self.assertNotIn('maintainerKept',names);self.assertNotIn('keepDependency',names)
+        self.assertFalse(review['input_edited']);self.assertIsNone(review['proposal_gate_tier'])
+        self.assertEqual(before,manifest(source))
+        out=root/'trimmed';patches=root/'patches'
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--emit-patches',str(patches)],capture_output=True,text=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        summary=json.loads((patches/'summary.json').read_text())
+        self.assertEqual(summary['gate_tier'],'kernel');self.assertGreaterEqual(summary['patch_count'],2)
+        for row in summary['patches']:
+            subprocess.run(['git','apply','--check',str(patches/row['file'])],cwd=source,check=True)
+        self.assertIn('maintainerKept',(out/'Fixture/Extra.lean').read_text())
+        self.assertIn('keepDependency',(out/'Fixture/Extra.lean').read_text())
+        self.assertEqual(before,manifest(source))
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        row=summary['patches'][0];patch_file=patches/row['file'];saved=patch_file.read_bytes()
+        patch_file.write_bytes(saved+b'\n# tampered\n')
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
+        self.assertNotEqual(run.returncode,0);self.assertIn('patch bytes changed',run.stderr)
+        patch_file.write_bytes(saved)
+        ordinary=root/'ordinary'
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(ordinary)],capture_output=True,text=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        self.assertIn('maintainerKept',(ordinary/'Fixture/Extra.lean').read_text())
+        self.assertIn('keepDependency',(ordinary/'Fixture/Extra.lean').read_text())
+        self.assertEqual(before,manifest(source))
+
     def test_end_to_end_and_resume(self):
         from .fixture import create_project
         from .runtime import manifest, sha

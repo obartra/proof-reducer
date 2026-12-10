@@ -157,3 +157,37 @@ See [Stage 1](stage1/README.md), [Stage 2](stage2/README.md), and the [archive g
 This fresh-history source distribution excludes project archives, compiled baselines, caches and raw credentials. Evidence locations use portable placeholders. Sanitized evidence is a rendering: original hashes remain historical provenance, and EXPORT-MANIFEST.json maps original bytes to exported bytes. Re-run gates against the pinned inputs for independent validation.
 
 Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+### Maintainer review and patches
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --keep ./keep.txt --emit-patches ./patches
+```
+
+`report` writes `report.md` and `report.json` with declaration names, source files,
+line ranges, kinds and reference-based reasons. It builds a private baseline and
+never edits the input. These are candidates, not a claim that every proposed
+removal will elaborate: source reference data can omit namespace opens and other
+elaboration dependencies. The patched-project kernel gate decides acceptance.
+
+A keep file contains one fully qualified declaration name per line; blank lines
+and `#` comments are allowed. Kept declarations and their compiled dependencies
+are added to the protected cone, including definitions in otherwise unused modules.
+Unknown names fail rather than silently losing protection.
+
+Patch mode requires a clean committed Git input. It retains the original Lake
+configuration and module layout while running the declaration passes; module
+extraction is disabled so the patches remain suitable for the original repository.
+It writes one patch per directory, `series`, and Markdown/JSON summaries. Every
+patch is checked against the input commit independently. The complete series is
+applied to a private copy and must pass build, stock kernel replay, axiom audit,
+exact target statement diff and the source-exact/generated-audit inventory policy.
+Only that complete series is verified; arbitrary subsets are not gate claims.
+Both commands support `--resume`, compiler selection and the same resource limits
+as `trim`. Report mode also accepts `--keep`.
+
+The patch destination must not exist. It becomes a relative link to the sealed
+patch series only after its gate passes, so an interrupted export can resume
+without overwriting partial output.
