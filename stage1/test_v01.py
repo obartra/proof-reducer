@@ -84,6 +84,75 @@ class PackagingTests(unittest.TestCase):
             (root/'lean-toolchain').write_text('leanprover/lean4:v4.28.0')
             with self.assertRaisesRegex(ValueError,'Unsupported Lean'):
                 compiler_pin(root)
+    def test_private_git_cache_context_preserves_identity(self):
+        from .v01 import preserve_git_context
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);source=state/'input';source.mkdir();root=state/'work';root.mkdir()
+            for folder in (source,root):(folder/'Tracked.lean').write_text('theorem t : True := True.intro\n')
+            subprocess.run(['git','init','-q',str(source)],check=True)
+            subprocess.run(['git','add','.'],cwd=source,check=True)
+            subprocess.run(['git','-c','user.name=Fixture','-c','user.email=','commit','-qm','fixture'],cwd=source,check=True)
+            def git(folder,*args):return subprocess.check_output(['git',*args],cwd=folder,text=True).strip()
+            before=git(source,'status','--porcelain')
+            class LocalRunner:
+                def run(self,label,args,cwd):subprocess.run(args,cwd=cwd,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                def admit(self,*args,**kwargs):pass
+            preserve_git_context(source,root,state,LocalRunner())
+            self.assertEqual(git(root,'rev-parse','HEAD'),git(source,'rev-parse','HEAD'))
+            self.assertEqual(git(root,'status','--porcelain'),'')
+            self.assertEqual(git(source,'status','--porcelain'),before)
+            self.assertFalse((root/'.git/objects/info/alternates').exists())
+            preserve_git_context(source,root,state,LocalRunner())
+
+    def test_configured_challenge_metadata_never_imports_with_solution(self):
+        from .adapter import PIN
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'lean-toolchain').write_text(PIN)
+            runner=type('Runner',(),{'evidence':root})()
+            adapter=adapter_for(root,runner,{'challenge_module':'Challenge'},['used'],'kernel')
+            calls=[]
+            def native(root,label,args,payload):
+                calls.append(payload['modules'])
+                return ([{'module':m,'declarations':[]} for m in payload['modules']],{})
+            adapter.native=native
+            rows=adapter.index(root,['Solution','Challenge'])
+            self.assertEqual({r['module'] for r in rows},{'Solution','Challenge'})
+            self.assertEqual(calls,[['Solution'],['Challenge']])
+            calls.clear();adapter.config=None;adapter.index(root,['Solution','Challenge'])
+            self.assertEqual(calls,[['Challenge','Solution']])
+
+    def test_ilean_v6_and_v5_preserve_reference_identities_and_ranges(self):
+        from .ilean import normalize
+        entry={'definition':None,'usages':[[1,2,1,4,'α']]}
+        old={'version':5,'module':'M','decls':{'foo':[0,0,1,4,0,4,0,7]},'directImports':[['D',False]],'references':{json.dumps({'c':{'m':'D','n':'D.foo'}},separators=(',',':')):entry,json.dumps({'f':{'m':'M','i':'x'}},separators=(',',':')):entry}}
+        new={**old,'version':6,'references':[[0,'D','D.foo'],entry,[1,'M','x'],entry]}
+        before,after=normalize(old,'M'),normalize(new,'M')
+        self.assertEqual(before['references'],after['references'])
+        self.assertEqual(before['decls'],after['decls'])
+        self.assertEqual(after['wire_version'],6)
+        self.assertEqual(len(after['references']),2)
+        from copy import deepcopy
+        cases=[{**new,'version':7},{**new,'module':'Other'},{**new,'references':[[0,'D','f']]},{**new,'references':[[2,'D','f'],entry]},{**new,'references':[[True,'D','f'],entry]},{**new,'references':[[0,'D','f'],entry,[0,'D','f'],entry]},{**new,'references':[[0,'D','f'],[]]}]
+        for value in cases:
+            with self.subTest(value=value),self.assertRaises(ValueError):normalize(value,'M')
+
+    def test_compiler_registry_is_cli_interface(self):
+        from .adapter import COMPILERS, ExportKernelAdapter
+        from .v01 import SUPPORTED
+        self.assertEqual(SUPPORTED,{pin:spec.commit for pin,spec in COMPILERS.items()})
+        for spec in COMPILERS.values():self.assertEqual(spec.release_candidate,'-rc' in spec.version)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);runner=type('Runner',(),{'evidence':root})()
+            for version in ('4.36.0','4.37.0-rc1'):
+                pin='leanprover/lean4:v'+version
+                (root/'lean-toolchain').write_text(pin)
+                adapter=adapter_for(root,runner,None,[],'kernel')
+                self.assertIsInstance(adapter,ExportKernelAdapter)
+                self.assertEqual(adapter.version,version)
+                self.assertEqual(adapter.commit,SUPPORTED[compiler_pin(root)])
+            self.assertTrue(COMPILERS[pin].release_candidate)
+
     def test_unsupported_source_precedes_full_inventory(self):
         from argparse import Namespace
         with tempfile.TemporaryDirectory() as d:
@@ -245,6 +314,13 @@ class NativePipelineTests(unittest.TestCase):
         (source/'Fixture/A.lean').write_text('def needed : Nat := 0\ntheorem spare : True := .intro\n')
         (source/'Fixture/Extra.lean').write_text('def keepDependency : Nat := 7\ndef maintainerKept : Nat := keepDependency\ntheorem spareExtra : True := .intro\n')
         (source/'Fixture.lean').write_text('import Fixture.A\ntheorem used : needed = 0 := rfl\ntheorem spareRoot : True := .intro\n')
+        # Keep a separately compiled challenge with the same theorem name.
+        with (source/'lakefile.toml').open('a') as cfg:cfg.write('[[lean_lib]]\nname = "Challenge"\n')
+        (source/'Challenge.lean').write_text('import Fixture.A\naxiom used : needed = 0\n')
+        (source/'comparator.json').write_text(json.dumps(dict(challenge_module='Challenge',solution_module='Fixture',theorem_names=['used'],definition_names=[],permitted_axioms=['propext','Quot.sound','Classical.choice'])))
+        # A committed lockfile makes the private snapshot initially identical to HEAD.
+        (source/'.gitignore').write_text('.lake/\n')
+        subprocess.run(['lake','update'],cwd=source,check=True,stdout=subprocess.DEVNULL)
         subprocess.run(['git','init','--quiet',str(source)],check=True)
         subprocess.run(['git','add','.'],cwd=source,check=True)
         subprocess.run(['git','-c','user.name=Fixture','-c','user.email=','commit','--quiet','-m','input'],cwd=source,check=True)

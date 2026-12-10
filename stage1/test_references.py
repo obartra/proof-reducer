@@ -430,6 +430,7 @@ class ReferenceMechanics(unittest.TestCase):
             p.write_text(
                 json.dumps(
                     dict(
+                        version=5, module="Use",
                         references={
                             json.dumps(dict(c=dict(m="Defs", n="base"))): dict(
                                 usages=[[0, a, 0, a + 4, "unused"]]

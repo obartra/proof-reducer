@@ -116,6 +116,56 @@ jobs:
           STAGE1_TEST_STREAM: "1"
         run: python3 -m unittest -v stage1.fixture.StreamFixture
 
+  kernel-436:
+    name: Lean 4.36.0 kernel
+    if: ${{ inputs.checks_only != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      STAGE1_FIXTURE_PIN: leanprover/lean4:v4.36.0
+      STAGE1_FIXTURE_TIER: kernel
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup-lean
+        with:
+          version: 4.36.0
+          sha256: 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+      - name: Kernel fixtures
+        run: python3 -m unittest -v stage1.fixture.IntegrationFixtures
+      - name: v0.1 unattended command and resume
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: python3 -m unittest -v stage1.test_v01
+      - name: Compare streamed and imported cones
+        env:
+          STAGE1_TEST_STREAM: "1"
+        run: python3 -m unittest -v stage1.fixture.StreamFixture
+
+  kernel-437:
+    name: Lean 4.37.0-rc1 kernel
+    if: ${{ inputs.checks_only != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      STAGE1_FIXTURE_PIN: leanprover/lean4:v4.37.0-rc1
+      STAGE1_FIXTURE_TIER: kernel
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup-lean
+        with:
+          version: 4.37.0-rc1
+          sha256: 2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d
+      - name: Kernel fixtures
+        run: python3 -m unittest -v stage1.fixture.IntegrationFixtures
+      - name: v0.1 unattended command and resume
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: python3 -m unittest -v stage1.test_v01
+      - name: Compare streamed and imported cones
+        env:
+          STAGE1_TEST_STREAM: "1"
+        run: python3 -m unittest -v stage1.fixture.StreamFixture
+
   full:
     name: Full tier
     if: ${{ inputs.checks_only != true }}

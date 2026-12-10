@@ -15,14 +15,10 @@ import sys
 import time
 import urllib.request
 
-from .adapter import PIN, PIN433, PIN433RC2, PIN4330, PIN434, adapter_for, target_spec
+from .adapter import PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
 
-SUPPORTED = {PIN: 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc',
-             PIN434: '5045d0056413266e57c625dcd7c365b10e377c52',
-             PIN433: '819816b2e0a3bf405af45ae5c7af2491d8f5bee6',
-             PIN433RC2: 'd8b18978322de05a8f3dba51ef03cf5461676c17',
-             PIN4330: 'd8b18978322de05a8f3dba51ef03cf5461676c17'}
+SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
 PASS_ORDER=('baseline','module-closure','closure-baseline','cone','inventories',
             'classify','sweep','references','reference-A-generated-audit','patches','emit')
 
@@ -81,6 +77,25 @@ def measured_rows(rows):
         if 'whole_package' in scopes:
             row['total']={k:scopes['whole_package'][k] for k in ('before','after')}
     return rows
+
+
+def preserve_git_context(source, root, state, runner):
+    """Private Git identity for content-addressed project caches; input stays read-only.
+
+    Mathlib-based projects can cache their own outputs only when HEAD, tracked
+    source and lockfiles agree. Copying source without Git silently loses that
+    identity. A private clone supplies objects and index without sharing mutable
+    Git state or changing the source working tree.
+    """
+    if (root/'.git').exists() or not (source/'.git').exists():
+        return
+    context=state/'baseline-git-context'
+    if not (context/'.git').exists():
+        runner.run('private-git-context',['git','clone','--no-checkout','--no-hardlinks',
+                   str(source),str(context)],state)
+    runner.admit('private-git-context-export',root,65536,basis='rename private Git metadata')
+    (context/'.git').rename(root/'.git')
+    runner.run('private-git-index',['git','reset','--mixed','--quiet','HEAD'],root)
 
 
 def compiler_pin(project):
@@ -477,6 +492,7 @@ class Pipeline:
         for rel, digest in files.items():
             if rel != 'lake-manifest.json' and sha(root/rel) != digest:
                 raise ValueError('Baseline source changed: '+rel)
+        preserve_git_context(source,root,self.state,self.runner)
         out.mkdir(parents=True)
         ev = out/'evidence'; ev.mkdir()
         runner = Runner(ev, self.remaining(), minimum_free=15_000_000_000)
@@ -549,7 +565,7 @@ class Pipeline:
 
     def promote(self, previous, out):
         """Rebase the already gated module result; no source/build/proof changes."""
-        from .__main__ import report
+        from .__main__ import git_rev, report
         root = (previous/'result').resolve()
         out.mkdir(); (out/'evidence').mkdir()
         targets, config = target_spec(','.join(self.args.target), root)
@@ -568,7 +584,7 @@ class Pipeline:
                 raise ValueError('Promoted gate export differs')
             ref['path'] = dest.name
         files = manifest(root)
-        identity = dict(files=files, source_tree_sha256=tree_sha(files), git_revision=None,
+        identity = dict(files=files, source_tree_sha256=tree_sha(files), git_revision=git_rev(root),
                         toolchain=compiler_pin(root),manifest_sha256=files.get('lake-manifest.json'),targets=targets)
         atomic(out/'identity.json',identity); atomic(out/'evidence/baseline.json',gate)
         (out/'work').symlink_to(os.path.relpath(root,out),target_is_directory=True)

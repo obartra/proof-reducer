@@ -59,7 +59,7 @@ verification if necessary, resolves pinned dependencies, fetches the Mathlib
 cache when present, and builds the target modules and their import closure.
 A failed cache download falls back automatically to a source build.
 
-Supported pins: Lean 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1 and 4.35.0. Other versions fail
+Supported pins: Lean 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1 (release candidate). Other versions fail
 before baseline copying or building. Compiler identity is checked against the
 pinned upstream commit. `--toolchain-dir` selects an already installed matching
 release; it never changes the project's toolchain.
@@ -191,3 +191,15 @@ as `trim`. Report mode also accepts `--keep`.
 The patch destination must not exist. It becomes a relative link to the sealed
 patch series only after its gate passes, so an interrupted export can resume
 without overwriting partial output.
+
+
+Compiler pins share the `CompilerSpec` registry in `stage1/adapter.py`.
+A new pin needs its official compiler commit and SDK SHA-256, a compatible
+native-helper/stock-replay protocol and compiled-metadata codec, and a separate CI job certifying the
+kernel, streamed-cone and unattended command fixtures. A compiler ABI change
+belongs in a protocol implementation rather than corpus-specific code.
+The 4.36.0 and 4.37.0-rc1 pins currently claim the kernel tier only.
+
+The shared `.ilean` reader accepts wire formats 5 and 6, preserving reference
+identities and locations. Unknown formats fail closed; no reference is dropped
+to make a new pin pass. Newer-pin support here is for the Stage 1 CLI.

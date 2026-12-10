@@ -11,6 +11,8 @@ import hashlib
 import json
 import re
 
+from .ilean import read as read_ilean
+
 from .core import metrics
 from .fastmap import Positions
 from .leanlean_tokens import remove_lean_comments
@@ -496,7 +498,7 @@ def graph(
                 for c in eligible
             )
             continue
-        ilean = json.loads(path.read_text())
+        ilean = read_ilean(path,module)
         evidence[module] = dict(path=str(path), sha256=artifact["sha256"])
         for encoded, reference in ilean.get("references", {}).items():
             try:

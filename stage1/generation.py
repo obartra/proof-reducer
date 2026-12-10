@@ -11,6 +11,8 @@ from collections import defaultdict
 import json
 import re
 
+from .ilean import read as read_ilean
+
 from .fastmap import Positions
 from .runtime import sha
 
@@ -57,7 +59,7 @@ def potential_realizers(mapping, root, eligible, absent=(), runner=None):
         expected = mapping["ilean_evidence"][module]["sha256"]
         if sha(path) != expected:
             raise ValueError("generated-family source reference artifact changed")
-        ilean = json.loads(path.read_text())
+        ilean = read_ilean(path,module)
         for encoded, reference in ilean.get("references", {}).items():
             ident = json.loads(encoded).get("c")
             if not ident or ident["n"] not in names:

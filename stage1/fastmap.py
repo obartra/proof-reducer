@@ -15,6 +15,8 @@ from pathlib import Path
 import random
 import re
 
+from .ilean import read as read_ilean
+
 from .core import Edit, metrics, overlay
 from .leanlean_tokens import remove_lean_comments
 from .runtime import atomic, sha
@@ -139,7 +141,7 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None):
             info[module] = {"error": "missing regular .ilean artifact"}
             lookups[module] = {}
             continue
-        ilean = json.loads(artifact.read_text())
+        ilean = read_ilean(artifact)
         if ilean.get("version") != 5 or ilean.get("module") != module:
             info[module] = {"error": "unsupported .ilean version or module identity"}
             lookups[module] = {}
@@ -200,7 +202,7 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None):
             except (ValueError, TypeError, KeyError):
                 # Corrupt reference metadata makes the entire module ineligible.
                 invalid["<reference>"] = "invalid reference metadata"
-        info[module] = {"path": str(artifact), "sha256": sha(artifact),
+        info[module] = {"path": str(artifact), "sha256": sha(artifact), "wire_version": ilean["wire_version"],
                         "invalid_ranges": invalid, "mapped_anchors": len(lookup)}
         if invalid:
             for cid in by_local.values():

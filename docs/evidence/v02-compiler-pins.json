@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "pins": [
+    {
+      "pin": "leanprover/lean4:v4.36.0",
+      "upstream_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "release_candidate": false,
+      "ilean_wire_version": 5,
+      "kernel_protocol": "stock leanexport + leanchecker --from-export",
+      "tier_claim": "kernel only",
+      "official_release": "https://github.com/leanprover/lean4/releases/tag/v4.36.0",
+      "macos_archive_sha256_verified": "49acada8749ad1343eff1224a3d2510ac61ed53363d37b5e738e8c587e7deabd",
+      "linux_archive_sha256_for_CI": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+      "upstream_source_sha256": {
+        "src/lean/Lean/Data/Lsp/Internal.lean": "ebcd1850babf4c78f50d03f76d7d1b15b0bd1f3506a8fb8b29db39682a53f6c2",
+        "src/lean/Lean/Server/References.lean": "dd50dee7b2e8443e1a435eaa3f2eb41335aee41ad45b47c98f9a409cd2d0bbc1",
+        "src/lean/lake/Lake/CLI/Check.lean": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b"
+      }
+    },
+    {
+      "pin": "leanprover/lean4:v4.37.0-rc1",
+      "upstream_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+      "release_candidate": true,
+      "ilean_wire_version": 6,
+      "kernel_protocol": "stock leanexport + leanchecker --from-export",
+      "tier_claim": "kernel only",
+      "official_release": "https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc1",
+      "macos_archive_sha256_verified": "2d0d5d7fb6b6aef18bdb46f70354156d8c1071723d26ec55c12babbec5ddec93",
+      "linux_archive_sha256_for_CI": "2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d",
+      "upstream_source_sha256": {
+        "src/lean/Lean/Data/Lsp/Internal.lean": "dc528748a5f25c161daf6a3c17c0e88e7de970b3fa66c102cde5f7d92e505506",
+        "src/lean/Lean/Server/References.lean": "21e1604b584aad4b2c248c0437985be06ef0d511671f1f2f2f6a01f5224a0dd1",
+        "src/lean/lake/Lake/CLI/Check.lean": "d238969376d98e3c408487b31ae5b82f5cdefab6e8f03d0217071954e2e9a1fb"
+      }
+    }
+  ],
+  "metadata_policy": "Single CompilerSpec registry and shared .ilean decoder; v6 alternating references normalize without dropping constants or locals. Original wire version and raw artifact hashes retained. Unknown versions, malformed tags, duplicate identities and identity mismatches fail closed. Source anchors, unknown inventory, kernel replay, axiom audit and exact target statements are unchanged.",
+  "newer_pin_scope": "Stage 1 trim/report; experimental Stage 2 tools are not certified on these pins."
+}
