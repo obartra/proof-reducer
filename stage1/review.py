@@ -10,6 +10,17 @@ import subprocess
 from .runtime import atomic, manifest, sha
 
 
+def destination_parent(path):
+    """Admission must work before an output directory exists on every platform."""
+    parent=Path(path).parent
+    while not parent.exists():parent=parent.parent
+    return parent
+
+
+def admit_destination(runner,step,path,need,*,basis):
+    return runner.admit(step,destination_parent(path),need,basis=basis)
+
+
 def read_keep(path):
     if path is None:
         return []
@@ -75,7 +86,7 @@ def write_review(pipeline,baseline,classification,refs):
     from .runtime import tree_sha
     if tree_sha(manifest(Path(pipeline.checkpoint['source']),allow_internal_file_links=True))!=pipeline.checkpoint['source_manifest_sha256']:
         raise ValueError('Input changed during report')
-    pipeline.runner.admit('export-declaration-review',pipeline.out,8_000_000,basis='Markdown and JSON review receipts')
+    admit_destination(pipeline.runner,'export-declaration-review',pipeline.out,8_000_000,basis='Markdown and JSON review receipts')
     pipeline.out.mkdir(exist_ok=True)
     pipeline.save('done',complete=True,result=str(pipeline.out),gate_tier=None)
     pipeline.report()
@@ -121,7 +132,7 @@ def emit_patches(pipeline,source,baseline,final,out):
     for protected in (source.resolve(),pipeline.out.resolve(),pipeline.state.resolve()):
         if destination==protected or destination.is_relative_to(protected) or protected.is_relative_to(destination):
             raise ValueError('--emit-patches must be disjoint from input, output and run state')
-    pipeline.runner.check(destination)
+    pipeline.runner.check(destination_parent(destination))
     if destination.exists() or destination.is_symlink():
         raise ValueError('patch destination must not exist; existing evidence is preserved')
     before=(baseline/'work').resolve();after=(final/'result').resolve()
@@ -158,7 +169,7 @@ def emit_patches(pipeline,source,baseline,final,out):
             else:path.unlink()
         groups=defaultdict(list)
         for name in changed:groups[Path(prefix+name).parent.as_posix()].append(name)
-        pipeline.runner.admit('export-patch-series',destination,
+        admit_destination(pipeline.runner,'export-patch-series',destination,
             sum((before/name).stat().st_size for name in changed if (before/name).is_file())*2+8_000_000,
             basis='patch text plus sealed summary')
         staging=out/'series';staging.mkdir()

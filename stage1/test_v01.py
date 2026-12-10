@@ -12,6 +12,15 @@ from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_cand
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
 
 class PackagingTests(unittest.TestCase):
+    def test_review_export_admission_before_output_exists_without_volume_guard(self):
+        from .review import admit_destination
+        from .runtime import Runner
+        with tempfile.TemporaryDirectory() as d,patch('stage1.volume_guard.active',return_value=None):
+            root=Path(d);ev=root/'evidence';ev.mkdir()
+            runner=Runner(ev,60)
+            row=admit_destination(runner,'export-review',root/'missing'/'nested',1024,basis='regression: output is not created yet')
+            self.assertTrue(row['admitted']);self.assertFalse((root/'missing').exists())
+
     def test_keep_policy_exact_names_and_unknown_rejection(self):
         from .review import read_keep,keep_owners
         with tempfile.TemporaryDirectory() as d:

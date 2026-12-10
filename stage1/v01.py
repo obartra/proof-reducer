@@ -636,11 +636,11 @@ class Pipeline:
         if not gate.get('passed') or gate.get('tier')!='kernel':
             raise ValueError('Final result has no passing mandatory kernel gate')
         if getattr(self.args,'emit_patches',None):
-            from .review import emit_patches
+            from .review import emit_patches,destination_parent
             patches=self.phase('patches',lambda out:emit_patches(self,source,baseline,final,out))
             summary=json_read(patches/'patch-summary.json')
             if not self.args.emit_patches.exists():
-                self.runner.check(self.args.emit_patches)
+                self.runner.check(destination_parent(self.args.emit_patches))
                 self.args.emit_patches.parent.mkdir(parents=True,exist_ok=True)
                 self.args.emit_patches.symlink_to(os.path.relpath(patches/'series',self.args.emit_patches.parent),target_is_directory=True)
             if self.args.emit_patches.resolve()!=(patches/'series').resolve():
