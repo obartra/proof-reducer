@@ -188,7 +188,17 @@ class Lean435:
         return receipts
 
     def index(self, root, modules):
-        return self.native(root, "index", ["index"], {"modules": sorted(modules)})[0]
+        names = sorted(modules)
+        challenge = self.config.get("challenge_module") if self.config else None
+        if challenge in names and len(names) > 1:
+            # A trusted statement stub can repeat solution names. Inspect its
+            # metadata separately; never import it into the solution environment.
+            live = self.native(root, "index", ["index"],
+                               {"modules": [m for m in names if m != challenge]})[0]
+            frozen = self.native(root, "challenge-index", ["index"],
+                                 {"modules": [challenge]})[0]
+            return live + frozen
+        return self.native(root, "index", ["index"], {"modules": names})[0]
 
     def inspect(self, root, module, source):
         setup = self.new_path("setup")
@@ -396,10 +406,44 @@ class Lean4330(Lean433RC2):
     version = "4.33.0"
 
 
+class ExportKernelAdapter(Lean435):
+    """Shared stock-export protocol for newer pins; no untested full-tier claim."""
+    def gate_preflight(self, root):
+        if self.tier == "full" or self.nanoda:
+            raise ValueError(f"{self.version} supports stock kernel tier only")
+        self.run(root, "check-help", "help", "check")
+
+    def compare(self, root, baseline_root, owners, baseline, result):
+        return {**result, "comparator": {"status": "not run", "reason":
+                f"{self.version} kernel tier; Comparator not validated for this pin"}}
+
+
+# One registry is shared by CLI admission and native adapters. Adding a pin to
+# a compatible protocol needs metadata and fixture certification, not a class.
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class CompilerSpec:
+    version: str
+    commit: str
+    protocol: type
+    release_candidate: bool = False
+
+COMPILERS = {
+    cls.pin: CompilerSpec(cls.version, cls.commit, cls, "-rc" in cls.version)
+    for cls in (Lean435, Lean434, Lean433, Lean433RC2, Lean4330)
+}
+COMPILERS.update({
+    "leanprover/lean4:v4.36.0": CompilerSpec("4.36.0", "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", ExportKernelAdapter),
+    "leanprover/lean4:v4.37.0-rc1": CompilerSpec("4.37.0-rc1", "0b77e12952ad39077d80d8bd6b66d601f225c321", ExportKernelAdapter, True),
+})
+
+
 def adapter_for(project, *args):
     pin = (project / "lean-toolchain").read_text().strip()
-    adapters = {PIN: Lean435, PIN434: Lean434, PIN433: Lean433,
-                PIN433RC2: Lean433RC2, PIN4330: Lean4330}
-    if pin not in adapters:
+    if pin not in COMPILERS:
         raise ValueError(f"Stage 1 has no adapter for {pin}")
-    return adapters[pin](*args)
+    spec = COMPILERS[pin]
+    adapter = spec.protocol(*args)
+    adapter.pin, adapter.version, adapter.commit = pin, spec.version, spec.commit
+    return adapter

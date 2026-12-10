@@ -8,6 +8,12 @@ from .runtime import atomic, sha
 HELPER = Path(__file__).with_name("ReferenceSyntax.lean")
 
 
+def parser_modules(ctx):
+    """One proof-side import environment for parser execution and receipt replay."""
+    return sorted({r["module"] for r in ctx["index"]} -
+                  {(ctx.get("config") or {}).get("challenge_module")})
+
+
 def consumer_commands(ctx, mapping, tentative):
     relevant = {
         tentative["references"][i]["consumer"]
@@ -43,7 +49,9 @@ def parse_consumers(ctx, mapping, tentative, runner, out):
     )
     atomic(
         request,
-        dict(modules=sorted({r["module"] for r in ctx["index"]}), commands=commands),
+        # Parse using the solution's syntax environment. A separate challenge
+        # stub may repeat its names; it is metadata, never a solution import.
+        dict(modules=parser_modules(ctx), commands=commands),
     )
     receipt = runner.run(
         "parse-reference-syntax",
@@ -80,7 +88,7 @@ def load_syntax(evidence, ctx=None, mapping=None):
     rows = json.loads(Path(evidence["output"]).read_text())
     request = json.loads(Path(evidence["request"]).read_text())
     if ctx is not None:
-        if request["modules"] != sorted({r["module"] for r in ctx["index"]}):
+        if request["modules"] != parser_modules(ctx):
             raise ValueError("parser import environment differs")
         commands = {c["id"]: c for c in mapping["commands"]}
         for item in request["commands"]:

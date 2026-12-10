@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import re
 
+from .ilean import read as read_ilean
+
 from .expected_inventory import digest, inventory
 
 RULE = "source-exact-generated-audit-v1"
@@ -65,7 +67,7 @@ def dependency_sources(artifacts):
         if 'hashes' in spec and bound['hashes'] != spec['hashes']:
             raise ValueError('dependency source anchor artifacts changed')
         data = paths['source'].read_bytes(); positions = Positions(data)
-        info = json.loads(paths['ilean'].read_text())
+        info = read_ilean(paths['ilean'],spec['module'])
         if info.get('version') != 5 or info.get('module') != spec['module']:
             raise ValueError('dependency .ilean identity differs')
         names = []

@@ -23,9 +23,13 @@ resolved links, classifications and SHA-256 receipt are retained with the run.
 ## Proposed erase list, awaiting explicit approval
 
 Paths below are relative to the external `stage1-runs` tree. Exact per-file
-allowlists and identity metadata are retained privately. No proposal includes a
-baseline, published result, current-link target, Mathlib/helper cache, setup file,
-log, receipt, provenance or evidence child. Export manifests have separate copies.
+allowlists and identity metadata are retained privately. Baselines, published
+results, current-link targets and Mathlib/helper caches are excluded. E001 and
+E002 are entire superseded duplicate source/export copies: they contain duplicated
+evidence, while original run records and the canonical published evidence remain.
+Their export manifests have separate retained copies. E005–E007 are compiled-file
+allowlists and exclude every setup, log, receipt, provenance and evidence child.
+No unique run record is proposed for erasure.
 
 | ID | Proposed payload | What supersedes it | Allocated upper bound, bytes |
 |---|---|---|---:|

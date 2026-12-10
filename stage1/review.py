@@ -162,7 +162,7 @@ def emit_patches(pipeline,source,baseline,final,out):
         git('patch-init','init','--quiet')
         # Stage exactly the source manifest, including normally ignored sources.
         for i in range(0,len(left),200):git('patch-add','add','--force','--',*list(left)[i:i+200])
-        git('patch-baseline','-c','core.hooksPath=/dev/null','commit','--quiet','-m','Input source snapshot')
+        git('patch-baseline','-c','core.hooksPath=/dev/null','commit','--allow-empty','--quiet','-m','Input source snapshot')
         for name in changed:
             path=candidate/name
             if name in right:path.write_bytes((after/name).read_bytes())
