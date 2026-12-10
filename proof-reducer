@@ -1,0 +1,18 @@
+#!/bin/sh
+# A checkout-local entry point; installable entry point is in pyproject.toml.
+PROOF_REDUCER_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PYTHONPATH="$PROOF_REDUCER_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+if [ -z "${PROOF_REDUCER_PYTHON:-}" ]; then
+  for PROOF_REDUCER_CANDIDATE in python3.13 python3.12 python3.11 python3 /opt/homebrew/bin/python3.13; do
+    if command -v "$PROOF_REDUCER_CANDIDATE" >/dev/null 2>&1 &&
+       "$PROOF_REDUCER_CANDIDATE" -c 'import sys; raise SystemExit(sys.version_info < (3,11))' 2>/dev/null; then
+      PROOF_REDUCER_PYTHON=$PROOF_REDUCER_CANDIDATE
+      break
+    fi
+  done
+fi
+if [ -z "${PROOF_REDUCER_PYTHON:-}" ]; then
+  printf '%s\n' 'proof-reducer requires Python 3.11 or newer' >&2
+  exit 2
+fi
+exec "$PROOF_REDUCER_PYTHON" -B -m stage1.v01 "$@"

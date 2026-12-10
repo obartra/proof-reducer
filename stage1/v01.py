@@ -1,0 +1,804 @@
+"""Unattended orchestration of the existing Stage 1 passes (kernel tier)."""
+from __future__ import annotations
+import argparse
+import copy
+import gzip
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import urllib.request
+
+from .adapter import PIN, PIN433, PIN433RC2, PIN4330, PIN434, adapter_for, target_spec
+from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
+
+SUPPORTED = {PIN: 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc',
+             PIN434: '5045d0056413266e57c625dcd7c365b10e377c52',
+             PIN433: '819816b2e0a3bf405af45ae5c7af2491d8f5bee6',
+             PIN433RC2: 'd8b18978322de05a8f3dba51ef03cf5461676c17',
+             PIN4330: 'd8b18978322de05a8f3dba51ef03cf5461676c17'}
+PASS_ORDER=('baseline','module-closure','closure-baseline','cone','inventories',
+            'classify','sweep','references','reference-A-generated-audit','emit')
+
+
+def emission_inventory_plan(index, mapping, aggregator):
+    """Freeze the existing generated-audit policy before the output build.
+
+    The only planned module addition is an empty import-only library. Authored
+    anchors and unknown records retain the same exactness as declaration passes.
+    """
+    from .generated_inventory import prepare
+    if aggregator in {row['module'] for row in index}:
+        raise ValueError('output library already exists in retained inventory')
+    baseline = [*index, {'module': aggregator, 'declarations': []}]
+    return baseline, prepare(baseline, [], mapping)
+
+
+def emitted_artifacts(root, modules, receipt):
+    """Require materialized compiler outputs before any emitted-project gate."""
+    rows=[]; missing=[]
+    for module in sorted(modules):
+        outputs={}
+        for suffix in ('.olean','.ilean'):
+            path=root/'.lake/build/lib/lean'/Path(*module.split('.')).with_suffix(suffix)
+            if not path.is_file():
+                missing.append(str(path.relative_to(root)))
+            else:
+                outputs[suffix]={'path':str(path.relative_to(root)),'sha256':sha(path)}
+        rows.append({'module':module,'outputs':outputs})
+    data={'passed':not missing,'before_gate':True,'modules':rows,'missing':missing}
+    atomic(receipt,data)
+    if missing:
+        raise ValueError('Emitted compiler artifacts missing before gate: '+', '.join(missing))
+    return data
+
+
+def measured_rows(rows):
+    """Present sequential deltas, preserving immutable original pass reports."""
+    rows=sorted(copy.deepcopy(rows),key=lambda row:PASS_ORDER.index(row['pass']))
+    module=next((row for row in rows if row['pass']=='module-closure'),None)
+    previous={}
+    for row in rows:
+        scopes=row.get('scopes') or {}
+        if row['pass']=='baseline' and module:
+            # The bootstrap's historical baseline report includes unbuilt root
+            # sources. The compiled module pass supplies the exact target scope.
+            value=module['scopes']['closure']['before']
+            scopes['closure']={'before':copy.deepcopy(value),'after':copy.deepcopy(value)}
+        for scope,counts in scopes.items():
+            if scope in previous:counts['before']=copy.deepcopy(previous[scope])
+            previous[scope]=copy.deepcopy(counts['after'])
+            before,after=counts['before'],counts['after']
+            scopes[scope]={'before':before,'after':after,'reduction':{
+                key:before.get(key)-after.get(key) if isinstance(before.get(key),int) and isinstance(after.get(key),int) else None
+                for key in ('files','lines','leanlean_tokens','declarations')}}
+        if 'whole_package' in scopes:
+            row['total']={k:scopes['whole_package'][k] for k in ('before','after')}
+    return rows
+
+
+def compiler_pin(project):
+    pin = (project / 'lean-toolchain').read_text().strip()
+    if pin not in SUPPORTED:
+        raise ValueError(f'Unsupported Lean toolchain {pin}. Supported: ' + ', '.join(SUPPORTED))
+    return pin
+
+
+def validate_local_dependencies(project):
+    """Apply the existing trimmer's copied-workspace boundary before Lake."""
+    import tomllib
+    for filename in ('lake-manifest.json','lakefile.toml'):
+        path=project/filename
+        if not path.exists():continue
+        data=json_read(path) if filename.endswith('.json') else tomllib.loads(path.read_text())
+        for dependency in data.get('packages',[]) if filename.endswith('.json') else data.get('require',[]):
+            value=dependency.get('dir') or dependency.get('path')
+            if value and not (project/value).resolve().is_relative_to(project.resolve()):
+                raise ValueError('Local dependency escapes the copied project: '+str(value))
+
+
+def defaults(memory=None, cpus=None):
+    if memory is None:
+        if sys.platform == 'darwin':
+            memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize']))
+        else:
+            memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
+    gib = min(36, max(1, int(memory / 2**30 * .65)))
+    return min(4, cpus or os.cpu_count() or 1, max(1, gib // 8)), gib
+
+
+def json_read(p):
+    return json.loads(p.read_text())
+
+
+def target_candidates(paths, targets, config=None):
+    """Source hints select build roots; compiled ownership remains authoritative.
+
+    This never authorizes a deletion. Ambiguous hints build all matching roots;
+    missing/incorrect hints fail before any output is accepted.
+    """
+    if config:
+        return {config['solution_module']}
+    from .leanlean_tokens import remove_lean_comments
+    result=set()
+    for target in targets:
+        parent,_,name=target.rpartition('.')
+        matches=[]; qualified=[]
+        for mod,path in paths.items():
+            raw=path.read_text()
+            if (name or target) not in raw:
+                continue
+            source=remove_lean_comments(raw,mask_strings=True)
+            if re.search(r'\b(?:theorem|lemma)\s+'+re.escape(target)+r'(?![\w\'.])',source):
+                qualified.append(mod)
+            if re.search(r'\b(?:theorem|lemma)\s+'+re.escape(name or target)+r'(?![\w\'.])',source):
+                matches.append(mod)
+                if parent and re.search(r'\bnamespace\s+'+re.escape(parent)+r'(?![\w\'.])',source):
+                    qualified.append(mod)
+        chosen=qualified or matches
+        # Comparator challenges deliberately repeat the same names with sorry.
+        # Prefer proof-bearing source roots, then authenticate with the compiled
+        # target inventory and axiom audit. A sorry-only target still fails.
+        proved=[]
+        for mod in chosen:
+            source=remove_lean_comments(paths[mod].read_text(),mask_strings=True)
+            marker=re.search(r'\b(?:theorem|lemma)\s+(?:'+re.escape(target)+'|'+re.escape(name or target)+r')(?![\w\'.])',source)
+            tail=source[marker.end():] if marker else ''
+            body=re.split(r'(?m)^\s*(?:theorem|lemma|def|end)\b',tail,maxsplit=1)[0]
+            if not re.search(r'\bsorry\b',body):proved.append(mod)
+        chosen=proved or chosen
+        if not chosen:
+            raise ValueError('Cannot locate source theorem '+target)
+        result.update(chosen)
+    if not result <= paths.keys():
+        raise ValueError('Target module is absent from the Lake source roots')
+    return result
+
+
+def configure_output(root, owners, evidence):
+    """Make bare `lake build` select a generated import-only result library.
+
+    Keep dependency hooks, package options and custom facets. Existing source
+    commands are never rewritten here; the config delta is separately planned.
+    """
+    import tomllib
+    from .leanlean_tokens import remove_lean_comments
+    lean=root/'lakefile.lean';toml=root/'lakefile.toml'
+    original_config=(lean if lean.exists() else toml).read_text()
+    name='ProofReducerTrimmed'
+    for suffix in range(1000):
+        name='ProofReducerTrimmed'+(str(suffix) if suffix else '')
+        if not (root/(name+'.lean')).exists() and name not in original_config:break
+    if lean.exists():
+        before=lean.read_text();masked=remove_lean_comments(before,mask_strings=True)
+        edits=[]
+        for match in re.finditer(r'@\[([^\]]*)\]',masked):
+            if re.search(r'\bdefault_target\b',match.group(1)):
+                entries=[s.strip() for s in before[match.start()+2:match.end()-1].split(',') if s.strip()!='default_target']
+                edits.append((match.start(),match.end(),'@['+', '.join(entries)+']' if entries else ''))
+        after=before
+        for start,end,replacement in reversed(edits):after=after[:start]+replacement+after[end:]
+        after+=f'\n-- proof-reducer: default build covers the emitted result.\n@[default_target]\nlean_lib {name} where\n  roots := #[`{name}]\n  globs := #[.one `{name}]\n'
+        lean.write_text(after);path=lean
+        # Lean packages can use a non-default srcDir. The resolved config is
+        # queried below by the caller before the aggregator is materialized.
+    else:
+        before=toml.read_text();data=tomllib.loads(before)
+        after=re.sub(r'(?m)^defaultTargets\s*=\s*\[[^\]]*\]',f'defaultTargets = ["{name}"]',before,count=1)
+        if 'defaultTargets' not in data:after=f'defaultTargets = ["{name}"]\n'+after
+        after+=f'\n[[lean_lib]]\nname = "{name}"\nroots = ["{name}"]\nglobs = ["{name}"]\n'
+        expected=copy.deepcopy(data);expected['defaultTargets']=[name]
+        expected.setdefault('lean_lib',[]).append({'name':name,'roots':[name],'globs':[name]})
+        if tomllib.loads(after)!=expected:raise ValueError('Output Lake configuration edit was not exact')
+        toml.write_text(after);path=toml
+    atomic(evidence/'output-config-provenance.json',{'path':path.name,'before':before,'after':after,
+            'aggregator':name,'imports':sorted(set(owners.values()))})
+    return name
+
+
+def external_environment(path):
+    """Bind the actual mount identity before creating any run state."""
+    path=path.expanduser().resolve()
+    parent = path
+    while not parent.exists():
+        parent = parent.parent
+    if sys.platform == 'darwin' and str(path).startswith('/Volumes/') and not os.getenv('STAGE1_EXTERNAL_VOLUME'):
+        import plistlib
+        mount=Path('/Volumes')/path.parts[2]
+        if (not mount.is_dir() or mount.is_symlink() or
+                mount.stat().st_dev==mount.parent.stat().st_dev):
+            raise ValueError('External volume is absent; refusing internal fallback')
+        info = plistlib.loads(subprocess.check_output(['/usr/sbin/diskutil', 'info', '-plist', str(mount)]))
+        if info.get('MountPoint')!=str(mount):
+            raise ValueError('External mount point differs from the requested volume')
+        if not info.get('GlobalPermissionsEnabled'):
+            raise ValueError('External volume must have Owners Enabled')
+        os.environ['STAGE1_EXTERNAL_VOLUME'] = info['MountPoint']
+        os.environ['STAGE1_EXTERNAL_UUID'] = info['VolumeUUID']
+    from .volume_guard import active
+    guard = active()
+    if guard:
+        guard.check(path)
+
+
+class Pipeline:
+    def __init__(self, args):
+        self.args = args
+        requested=args.out.expanduser().absolute()
+        # Resolve parent aliases such as ~/stage1-runs, but preserve our output
+        # leaf symlink so --resume still finds its original sibling checkpoint.
+        self.out = requested.parent.resolve()/requested.name
+        self.state = self.out.with_name(self.out.name + '.proof-reducer')
+        local=Path(args.project).expanduser()
+        if local.is_dir():
+            local=local.resolve()
+            for destination in (self.out.resolve(),self.state.resolve()):
+                if local==destination or destination.is_relative_to(local) or local.is_relative_to(destination):
+                    raise ValueError('Input and output/state must be disjoint')
+        external_environment(self.state)
+        if self.out.exists() and not args.resume:
+            raise ValueError('--out must not exist; use --resume for this exact run')
+        if self.state.exists() and not args.resume:
+            raise ValueError('run state exists; use --resume (old evidence is preserved)')
+        if args.resume and not (self.state / 'checkpoint.json').is_file():
+            raise ValueError('--resume requires the original checkpoint')
+        self.state.mkdir(parents=True, exist_ok=True)
+        for name in ('evidence', 'tmp', 'cache', 'passes'):
+            (self.state / name).mkdir(exist_ok=True)
+        os.environ['TMPDIR'] = str(self.state / 'tmp')
+        os.environ['XDG_CACHE_HOME'] = str(self.state / 'cache')
+        os.environ['MATHLIB_CACHE_DIR'] = str(self.state / 'cache/mathlib')
+        os.environ['LAKE_CACHE_DIR'] = str(self.state / 'cache/lake')
+        # Lake's leanArts cache may return cached artifacts without copying an
+        # unimported root's outputs into build/lib/lean. Stock replay/indexing
+        # uses the filesystem search path, so materialization is mandatory.
+        os.environ['LAKE_RESTORE_ARTIFACTS'] = 'true'
+        os.environ['CLANG_MODULE_CACHE_PATH'] = str(self.state / 'cache/clang')
+        self.previous_elan_home=Path(os.getenv('ELAN_HOME',str(Path.home()/'.elan')))
+        os.environ['ELAN_HOME']=str(self.state/'cache/elan')
+        os.environ['STAGE1_STREAM_CACHE'] = str(self.state / 'cache/native-helpers')
+        os.environ['LEAN_NUM_THREADS'] = str(args.jobs)
+        os.environ['PROOF_REDUCER_RSS_KIB'] = str(args.memory_gib * 1024**2)
+        os.environ['PROOF_REDUCER_ATTEMPT_ID'] = self.state.name
+        os.environ['PROOF_REDUCER_JOB_RECORD'] = str(self.state / 'checkpoint.json')
+        os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+        os.environ['PYTHONPATH'] = str(Path(__file__).resolve().parent.parent) + os.pathsep + os.environ.get('PYTHONPATH','')
+        self.runner = Runner(self.state / 'evidence', args.max_seconds, minimum_free=15_000_000_000)
+        # Child pass supervisors have their own 45-second stop transaction.
+        # Keep this outer owner alive until they have reaped their native jobs.
+        self.runner.shutdown_grace_seconds = 120
+        import fcntl
+        lockpath=Path(os.getenv('PROOF_REDUCER_HEAVY_LOCK',str(self.state.parent/'.proof-reducer-heavy.lock')))
+        self.heavy_lock=lockpath.open('a')
+        try:
+            fcntl.flock(self.heavy_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError('Another proof-reducer heavy job holds '+str(lockpath)) from exc
+        self.started = time.time()
+        self.active_runner = self.runner
+        def stop(*args):
+            self.runner.stop()
+            self.active_runner.stop()
+        signal.signal(signal.SIGTERM, stop)
+        signal.signal(signal.SIGINT, stop)
+        identity = {'input': args.project, 'targets': args.target, 'subdir': args.subdir,
+                    'jobs': args.jobs, 'memory_gib': args.memory_gib}
+        self.checkpoint = json_read(self.state / 'checkpoint.json') if args.resume else {
+            'schema': 1, 'identity': identity, 'passes': {}, 'attempts': {}, 'complete': False,
+            'started_at': self.started, 'interventions': []}
+        self.runner.deadline -= max(0,time.time()-self.checkpoint['started_at'])
+        if 'free_before' not in self.checkpoint:
+            self.checkpoint['free_before']={'internal':shutil.disk_usage(Path.home()).free,
+                                           'workspace':shutil.disk_usage(self.state).free}
+        if self.checkpoint['identity'] != identity:
+            raise ValueError('--resume arguments differ from the original run')
+        self.save('starting',error=None)
+
+    def save(self, phase, **kw):
+        self.checkpoint.update(phase=phase, updated_at=time.time(), pid=os.getpid(), **kw)
+        atomic(self.state / 'checkpoint.json', self.checkpoint)
+        atomic(self.state / 'status.json', {k: self.checkpoint.get(k) for k in
+               ('phase', 'updated_at', 'pid', 'complete', 'error', 'passes')})
+
+    def remaining(self):
+        seconds = int(self.runner.deadline - time.monotonic())
+        if seconds < 30:
+            raise BudgetExceeded('overall wall budget exhausted')
+        return min(27000, seconds)
+
+    def phase(self, name, action):
+        previous = self.checkpoint['passes'].get(name)
+        if previous:
+            for path, digest in previous.get('artifacts', {}).items():
+                if sha(Path(path)) != digest:
+                    raise ValueError(f'checkpoint artifact changed: {path}')
+            return Path(previous['path'])
+        number = self.checkpoint['attempts'].get(name, 0) + 1
+        self.checkpoint['attempts'][name] = number
+        out = self.state / 'passes' / f'{name}-{number:02d}'
+        self.save(name)
+        began = time.time()
+        atomic(self.state/'evidence'/f'{name}-{number:02d}-engine.json',
+               {'modules':{p.name:sha(p) for p in Path(__file__).parent.glob('*.py')},
+                'at':began})
+        try:
+            result = action(out)
+        except BaseException:
+            self.clean_failed_scratch(out)
+            raise
+        artifacts = {str(p): sha(p) for p in result.iterdir() if p.name in {
+            'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json',
+            'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json'}}
+        artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
+        if (result/'emitted-artifacts.json').is_file():
+            artifacts[str(result/'emitted-artifacts.json')]=sha(result/'emitted-artifacts.json')
+        if (result/'source-manifest.json').is_file():
+            artifacts[str(result/'source-manifest.json')]=sha(result/'source-manifest.json')
+        self.checkpoint['passes'][name] = {'path': str(result), 'wall_seconds': time.time()-began,
+                                         'artifacts': artifacts}
+        self.save(name + ':complete')
+        return result
+
+    def clean_failed_scratch(self, out):
+        # Internal erases require Os's explicit erase; this block's automatic
+        # cleanup is limited to our failed generated scratch on the drive.
+        if not self.runner.external or not out.exists():
+            return
+        from .__main__ import cleanup_candidate
+        protected={(p.parent/p.readlink()).resolve() for p in self.state.glob('passes/**/result') if p.is_symlink()}
+        for name in ('candidate','module-candidate'):
+            for path in out.rglob(name):
+                if path.is_dir() and not path.is_symlink() and path.resolve() not in protected:
+                    (path.parent/'evidence').mkdir(exist_ok=True)
+                    cleanup_candidate(path,path.parent,self.state/'baseline-work')
+
+    def command(self, label, module, argv, *, cwd=None):
+        return self.runner.run(label, [sys.executable, '-B', '-m', module, *map(str, argv)],
+                               cwd or self.state)
+
+    def source(self):
+        if Path(self.args.subdir).is_absolute() or '..' in Path(self.args.subdir).parts:
+            raise ValueError('--subdir must stay inside the input project')
+        source = Path(self.args.project).expanduser()
+        if source.is_dir():
+            source = source.resolve()
+        else:
+            match = re.fullmatch(r'(https://[^\s]+|git@[^\s]+)@([0-9a-fA-F]{7,40})', self.args.project)
+            if not match:
+                raise ValueError('Input must be a local project or a git URL@commit (7–40 hexadecimal characters)')
+            url, rev = match.groups()
+            source = self.state / 'checkout'
+            if not source.exists():
+                self.runner.run('git-clone', ['git', 'clone', '--no-checkout', '--filter=blob:none', url, str(source)], self.state)
+            self.runner.run('git-checkout', ['git', 'checkout', '--detach', rev], source)
+            actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
+            if not actual.startswith(rev.lower()):
+                raise ValueError('Git checkout does not match the requested commit')
+            atomic(self.state / 'input-pin.json', {'url': url, 'requested': rev, 'commit': actual})
+        if self.args.subdir:
+            selected=(source/self.args.subdir).resolve()
+            if not selected.is_relative_to(source):
+                raise ValueError('--subdir link escapes the input project')
+            source=selected
+        if source == self.out or self.out.is_relative_to(source) or source.is_relative_to(self.out):
+            raise ValueError('Input and output must be disjoint')
+        pin=compiler_pin(source)
+        files = manifest(source,allow_internal_file_links=True)
+        validate_local_dependencies(source)
+        links=[{'path':name,'target':(source/name).resolve().relative_to(source).as_posix(),
+                'sha256':digest} for name,digest in files.items() if (source/name).is_symlink()]
+        if links:
+            atomic(self.state/'input-file-links.json',{'policy':'dereference internal regular files only',
+                                                      'links':links,'input_edited':False})
+        old = self.checkpoint.get('source_manifest_sha256')
+        digest = tree_sha(files)
+        if old and old != digest:
+            raise ValueError('Input source changed since the checkpoint')
+        rev=subprocess.run(['git','rev-parse','HEAD'],cwd=source,capture_output=True,text=True)
+        commit=rev.stdout.strip() if rev.returncode==0 else None
+        if self.checkpoint.get('input_commit') and commit!=self.checkpoint['input_commit']:
+            raise ValueError('Input git revision changed since the checkpoint')
+        self.save('source', source_manifest_sha256=digest, source=str(source),
+                  pin=pin,input_commit=commit)
+        return source
+
+    def toolchain(self, pin):
+        version = pin.split(':v', 1)[1]
+        candidates = [self.args.toolchain_dir] if self.args.toolchain_dir else []
+        found = shutil.which('lean')
+        if found:
+            candidates.append(Path(found).resolve().parent.parent)
+        candidates += [getattr(self,'previous_elan_home',Path.home()/'.elan')/'toolchains'/pin.replace('/', '--').replace(':', '---')]
+        candidates += list((self.state / 'cache').glob(f'lean-{version}-*'))
+        for root in candidates:
+            # Do not execute an ambient elan shim: it can select/download the
+            # caller's default compiler rather than this project's pin.
+            if root and (root/'bin/lean').is_file() and (root/'lib/lean/Init.olean').is_file():
+                try:
+                    text = subprocess.check_output([str(root/'bin/lean'), '--version'], text=True,stderr=subprocess.STDOUT,timeout=30)
+                except (OSError,subprocess.SubprocessError):
+                    continue
+                if f'version {version},' in text and SUPPORTED[pin] in text:
+                    self.set_toolchain(root)
+                    return root
+        system = {'Darwin': 'darwin', 'Linux': 'linux'}.get(platform.system())
+        arch = 'aarch64' if platform.machine() in {'arm64', 'aarch64'} else ''
+        if system is None:
+            raise ValueError('Automatic Lean installation supports macOS and Linux')
+        suffix = system + ('_'+arch if arch else '')
+        name = f'lean-{version}-{suffix}.tar.zst'
+        self.runner.admit('download-toolchain', self.state, 7_000_000_000, basis='compiler archive + expanded distribution')
+        req = urllib.request.Request(f'https://api.github.com/repos/leanprover/lean4/releases/tags/v{version}', headers={'User-Agent':'proof-reducer/0.1'})
+        with urllib.request.urlopen(req, timeout=60) as response:
+            release = json.load(response)
+        asset = next((a for a in release['assets'] if a['name'] == name), None)
+        if not asset or not re.fullmatch('sha256:[0-9a-f]{64}', asset.get('digest', '')):
+            raise ValueError('Official Lean release has no SHA-256 for this platform')
+        archive = self.state / 'cache' / name
+        if not archive.exists() or sha(archive) != asset['digest'][7:]:
+            self.runner.run('download-toolchain', ['curl','--fail','--location','--retry','2','--max-time','900',asset['browser_download_url'],'-o',str(archive)], self.state)
+        if sha(archive) != asset['digest'][7:]:
+            raise ValueError('Lean archive SHA-256 mismatch')
+        root = self.state/'cache'/name.removesuffix('.tar.zst')
+        self.runner.run('extract-toolchain', ['tar','--zstd','-xf',str(archive),'-C',str(self.state/'cache')], self.state)
+        atomic(self.state/'compiler-download.json', {'asset':asset, 'archive_sha256':sha(archive), 'pin':pin})
+        self.set_toolchain(root)
+        return root
+
+    def set_toolchain(self, root):
+        os.environ['PATH'] = str(root/'bin') + os.pathsep + os.environ['PATH']
+        os.environ['LEAN_SYSROOT'] = str(root)
+        for key in ('ELAN_TOOLCHAIN','LEAN_PATH'):
+            os.environ.pop(key, None)
+
+    def baseline(self, source, out):
+        from .__main__ import copy_source, git_rev, report, target_owners
+        # Baseline is uniquely owned by this run. An interrupted build resumes
+        # the same Lake workspace rather than discarding its compiled prefix.
+        root = self.state/'baseline-work'
+        files = manifest(source,allow_internal_file_links=True)
+        if not root.exists():
+            copy_source(source, root, files, self.runner,allow_internal_file_links=True)
+        for rel, digest in files.items():
+            if rel != 'lake-manifest.json' and sha(root/rel) != digest:
+                raise ValueError('Baseline source changed: '+rel)
+        out.mkdir(parents=True)
+        ev = out/'evidence'; ev.mkdir()
+        runner = Runner(ev, self.remaining(), minimum_free=15_000_000_000)
+        self.active_runner = runner
+        targets, config = target_spec(','.join(self.args.target), root)
+        adapter = adapter_for(root, runner, config, targets, 'kernel', 'v0.1 kernel-tier command')
+        if not (root/'lake-manifest.json').exists():
+            adapter.run(root, 'dependencies', '--keep-toolchain', 'update')
+        # Lake fetches pinned dependencies automatically; cache failure is an
+        # automatic source-build fallback and is retained as a report finding.
+        versions = adapter.preflight(root)
+        package, paths, roots, packages_dir = adapter.discover(root)
+        resolved = json_read(root/'lake-manifest.json')
+        if any(p['name'] == 'mathlib' for p in resolved.get('packages', [])):
+            try:
+                adapter.run(root, 'mathlib-cache', 'exe', 'cache', 'get')
+            except CommandFailed as exc:
+                atomic(ev/'cache-fallback.json', {'reason':str(exc), 'automatic':True})
+        challenge = config['challenge_module'] if config else None
+        build_paths = {m:p for m,p in paths.items() if m != challenge}
+        candidates=target_candidates(build_paths, targets, config)
+        adapter.closure_build=True
+        builds = adapter.build(root, {m:build_paths[m] for m in candidates})
+        closure=set()
+        for module in sorted(candidates):
+            request=adapter.new_path('build-root','.txt');request.write_text(module)
+            imported,_=adapter.native(root,'build-root-closure',['closure',str(request)])
+            closure.update(imported)
+        compiled_paths={m:p for m,p in build_paths.items() if m in closure}
+        index = adapter.index(root, compiled_paths)
+        owners = target_owners(index, targets, challenge)
+        gate = adapter.gate(root, compiled_paths, owners, versions, builds=builds)
+        gate = adapter.compare(root, root, owners, gate, gate)
+        # Include challenge inventories for the historical retained format only.
+        if challenge in paths:
+            adapter.run(root, 'challenge-build', 'build', '+'+challenge)
+            index.extend(adapter.index(root, [challenge]))
+        identity_files = manifest(root)
+        identity = dict(files=identity_files, source_tree_sha256=tree_sha(identity_files),
+                        git_revision=git_rev(root), toolchain=compiler_pin(root),
+                        manifest_sha256=identity_files.get('lake-manifest.json'), targets=targets)
+        atomic(out/'identity.json', identity)
+        atomic(ev/'baseline.json', gate)
+        (out/'work').symlink_to(os.path.relpath(root, out), target_is_directory=True)
+        sources = {m:p.read_bytes() for m,p in paths.items()}
+        from .core import import_closure
+        report(out, package, index, sources, [], {}, {}, gate, None, [], source_paths=paths,
+               closure=import_closure(index,owners.values()))
+        atomic(out/'plan.json', {'edits':[]})
+        atomic(out/'checkpoint.json', {'complete':True,'baseline_passed':True,'phase':'done'})
+        (out/'result').symlink_to('work', target_is_directory=True)
+        self.active_runner = self.runner
+        return out
+
+    def legacy_trim(self, baseline, out, flag):
+        self.command(flag, 'stage1', ['trim','--project',baseline/'work', '--targets',','.join(self.args.target),
+            '--out',out,'--resume-verified',baseline,flag,'--cone','stream','--tier','kernel',
+            '--isolate-packages','--closure-copy','--max-seconds',self.remaining(),
+            '--baseline-seconds',1200,'--module-seconds',7200,'--cone-seconds',7200,
+            '--cleanup-failed-candidates'])
+        if not json_read(out/'checkpoint.json').get('complete'):
+            raise ValueError('Stage 1 pass did not complete')
+        return out
+
+    def promote(self, previous, out):
+        """Rebase the already gated module result; no source/build/proof changes."""
+        from .__main__ import report
+        root = (previous/'result').resolve()
+        out.mkdir(); (out/'evidence').mkdir()
+        targets, config = target_spec(','.join(self.args.target), root)
+        adapter = adapter_for(root, self.runner, config, targets, 'kernel')
+        package, paths, _, _ = adapter.discover(root)
+        rows = json_read(previous/'provenance.json')['modules']
+        index = [{**r, 'declarations':[{k:v for k,v in d.items() if k not in {'status','reason'}} for d in r['declarations']]}
+                 for r in rows if r['status'] != 'outside-closure']
+        index = [{k:v for k,v in r.items() if k not in {'status','reason'}} for r in index]
+        gate = copy.deepcopy(json_read(previous/'gate.json'))
+        for ref in gate.get('solution_exports', {}).values():
+            origin = previous/'evidence'/ref['path']
+            dest = out/'evidence'/origin.name
+            shutil.copy2(origin, dest)
+            if sha(dest) != ref['sha256']:
+                raise ValueError('Promoted gate export differs')
+            ref['path'] = dest.name
+        files = manifest(root)
+        identity = dict(files=files, source_tree_sha256=tree_sha(files), git_revision=None,
+                        toolchain=compiler_pin(root),manifest_sha256=files.get('lake-manifest.json'),targets=targets)
+        atomic(out/'identity.json',identity); atomic(out/'evidence/baseline.json',gate)
+        (out/'work').symlink_to(os.path.relpath(root,out),target_is_directory=True)
+        (out/'result').symlink_to('work',target_is_directory=True)
+        report(out,package,index,{m:p.read_bytes() for m,p in paths.items()},[],{},{},gate,None,[],source_paths=paths)
+        atomic(out/'plan.json',{'edits':[]})
+        atomic(out/'checkpoint.json',{'complete':True,'baseline_passed':True,'phase':'done',
+             'promoted_gate_sha256':sha(previous/'gate.json'),'source_manifest_sha256':tree_sha(files)})
+        return out
+
+    def inventory(self, baseline, out):
+        out.mkdir(); (out/'evidence').mkdir()
+        for rel in ('identity.json','evidence/baseline.json'):
+            shutil.copy2(baseline/rel,out/rel)
+        runner = Runner(out/'evidence',self.remaining())
+        self.active_runner = runner
+        root=(baseline/'work').resolve()
+        adapter=adapter_for(root,runner,None,self.args.target,'kernel')
+        _,paths,_,_=adapter.discover(root)
+        for mod,path in sorted(paths.items()):
+            adapter.inspect(root,mod,path)
+        atomic(out/'checkpoint.json',{'complete':True})
+        self.active_runner = self.runner
+        return out
+
+    def retained_args(self, baseline, accepted, cone, out):
+        return ['--resume-verified',baseline,'--accepted-run',accepted,'--reuse-cone-from',cone,
+                '--targets',','.join(self.args.target),'--out',out,'--max-seconds',self.remaining()]
+
+    def run(self):
+        source=self.source(); self.toolchain(compiler_pin(source))
+        baseline=self.phase('baseline',lambda out:self.baseline(source,out))
+        module=self.phase('module-closure',lambda out:self.legacy_trim(baseline,out,'--module-only'))
+        closed=self.phase('closure-baseline',lambda out:self.promote(module,out))
+        cone=self.phase('cone',lambda out:self.legacy_trim(closed,out,'--cone-only'))
+        inventories=self.phase('inventories',lambda out:self.inventory(closed,out))
+        def classify(out):
+            self.command('classify','stage1.classify',self.retained_args(closed,cone,cone,out)+['--inventory-from',inventories])
+            return out
+        classification=self.phase('classify',classify)
+        def sweep(out):
+            self.command('sweep','stage1.sweep',self.retained_args(closed,cone,cone,out)+
+                ['--classification',classification,'--max-rebuilds',48,'--gate-seconds',3600,'--rebuild-seconds',7200,'--final-rebuild-seconds',7200])
+            return out
+        swept=self.phase('sweep',sweep)
+        def references(out):
+            self.command('references','stage1.reference_classify',self.retained_args(closed,swept,cone,out)+
+                ['--original-classification',classification,'--sweep-run',swept])
+            return out
+        refs=self.phase('references',references)
+        def reference(out):
+            self.command('reference-A','stage1.reference_prune',self.retained_args(closed,swept,cone,out)+
+                ['--references',refs,'--only-class','A','--finish-class-a','--relax-generated-family',
+                 '--all-relaxed-a','--audit-generated-inventory','--build-growth-bytes',str(self.args.build_growth_bytes),
+                 '--max-rebuilds',48,'--rebuild-seconds',7200,'--final-rebuild-seconds',7200,'--gate-seconds',3600])
+            return out
+        final=self.phase('reference-A-generated-audit',reference)
+        gate=json_read(final/'gate.json')
+        if not gate.get('passed') or gate.get('tier')!='kernel':
+            raise ValueError('Final result has no passing mandatory kernel gate')
+        self.phase('emit', lambda out:self.emit(final, out))
+        emitted=Path(self.checkpoint['passes']['emit']['path'])
+        destination=(emitted/'result').resolve()
+        if not self.out.exists():
+            self.out.symlink_to(os.path.relpath(destination,self.out.parent),target_is_directory=True)
+        if self.out.resolve()!=destination:
+            raise ValueError('Output path changed since emission')
+        expected=json_read(emitted/'source-manifest.json')
+        actual=manifest(self.out)
+        for name in ('report.md','report.json'):
+            actual.pop(name,None)
+        if actual!=expected:
+            raise ValueError('Emitted source changed after its kernel gate')
+        self.save('done',complete=True,result=str(self.out),gate_tier='kernel')
+        self.report()
+        for name in ('report.md','report.json'):
+            shutil.copy2(self.state/name,self.out/name)
+        print(f'kernel tier passed: {self.out}\nReport: {self.state / "report.md"}')
+
+    def emit(self, final, receipt_dir):
+        from .__main__ import clone_baseline, target_owners
+        receipt_dir.mkdir(); (receipt_dir/'evidence').mkdir()
+        root=(final/'result').resolve()
+        targets,config=target_spec(','.join(self.args.target),root)
+        adapter=adapter_for(root,self.runner,config,targets,'kernel')
+        _,paths,_,packages=adapter.discover(root)
+        before=manifest(root)
+        candidate=receipt_dir/'candidate'
+        clone_baseline(root,candidate,self.runner,root/packages,isolate_shared=True)
+        if manifest(candidate)!=before:
+            raise ValueError('Emitted project differs from the gated source')
+        original_index=adapter.index(root,paths)
+        owners=target_owners(original_index,targets,config['challenge_module'] if config else None)
+        name=configure_output(candidate,owners,receipt_dir/'evidence')
+        # Freeze source ownership from the retained compiled data and .ilean
+        # ranges before building. Reuse PR G's audited generated-family rule;
+        # a name that merely looks generated is never a source-anchor exception.
+        from .fastmap import classify
+        from .generated_inventory import check as check_generated
+        mapping=classify(original_index,set(),{m:p.read_bytes() for m,p in paths.items()},
+                         paths,root,runner=self.runner)
+        inventory_before,expected=emission_inventory_plan(original_index,mapping,name)
+        atomic(receipt_dir/'emission-inventory-expected.json',expected)
+        for filename, data in [('emission-source-map.json.gz',mapping),
+                               ('emission-inventory-before.json.gz',inventory_before)]:
+            with gzip.open(receipt_dir/filename,'wt') as stream:
+                json.dump(data,stream,sort_keys=True)
+        adapter=adapter_for(candidate,self.runner,config,targets,'kernel')
+        _,modules,_,_=adapter.discover(candidate)
+        # Find the resolved package srcDir via the generated library path.
+        package_config=adapter.resolved_config
+        aggregator=candidate/package_config.get('srcDir','.')/(name+'.lean')
+        aggregator.parent.mkdir(parents=True,exist_ok=True)
+        aggregator.write_text(''.join('import '+m+'\n' for m in sorted(set(owners.values()))))
+        _,modules,_,_=adapter.discover(candidate)
+        # This explicitly checks the command users run, including default targets.
+        builds=adapter.build(candidate,modules)
+        artifacts=emitted_artifacts(candidate,modules,receipt_dir/'emitted-artifacts.json')
+        index=adapter.index(candidate,modules)
+        with gzip.open(receipt_dir/'emission-inventory-after.json.gz','wt') as stream:
+            json.dump(index,stream,sort_keys=True)
+        audit=check_generated(inventory_before,index,[],expected)
+        binding={p.name:sha(p) for p in receipt_dir.glob('emission-*')}
+        atomic(receipt_dir/'provenance.json',{'generated_inventory_audit':audit,
+               'inventory_artifacts':binding,'source_plan':'unchanged retained commands; empty import-only library',
+               'output_config_provenance':str(receipt_dir/'evidence/output-config-provenance.json')})
+        trusted=json_read(final/'gate.json')
+        owners=target_owners(index,targets,config['challenge_module'] if config else None)
+        gate=adapter.gate(candidate,modules,owners,trusted['versions'],baseline=trusted,builds=builds)
+        gate=adapter.compare(candidate,root,owners,trusted,gate)
+        gate['emission_inventory']={'rule':audit['rule'],'passed':True,
+            'provenance_sha256':sha(receipt_dir/'provenance.json'),
+            'artifacts':binding,'change_counts':audit['change_counts']}
+        gate['emitted_artifacts']={'passed':True,'before_gate':True,
+            'modules':len(artifacts['modules']),'sha256':sha(receipt_dir/'emitted-artifacts.json')}
+        atomic(receipt_dir/'gate.json',gate)
+        from .sizes import size_scopes
+        from .core import import_closure
+        before_scopes=size_scopes(original_index,{m:p.read_bytes() for m,p in paths.items()},
+                                 import_closure(original_index,owners.values()),[],[],source_paths=paths)
+        after_scopes=size_scopes(index,{m:p.read_bytes() for m,p in modules.items()},
+                                import_closure(index,owners.values()),[],[],source_paths=modules)
+        scopes={scope:{'before':before_scopes[scope]['before'],'after':after_scopes[scope]['after']}
+                for scope in ('closure','whole_package')}
+        atomic(receipt_dir/'size.json',{'scopes':scopes,'total':scopes['whole_package']})
+        files=manifest(candidate)
+        for reserved in ('report.md','report.json'):
+            files.pop(reserved,None)
+        atomic(receipt_dir/'source-manifest.json',files)
+        (receipt_dir/'result').symlink_to('candidate',target_is_directory=True)
+        return receipt_dir
+
+    def report(self):
+        old=json_read(self.state/'report.json') if (self.state/'report.json').is_file() else {}
+        rows=[]; peak=max(self.runner.peak*1024,old.get('peak_rss_bytes',0)); restores=[]
+        minimum_free=min(self.runner.minimum_free_bytes,old.get('minimum_free_bytes',self.runner.minimum_free_bytes))
+        minimum_internal=self.runner.external.minimum_internal_free if self.runner.external else self.runner.minimum_free_bytes
+        if old.get('minimum_internal_free_bytes') is not None:
+            minimum_internal=min(minimum_internal,old['minimum_internal_free_bytes'])
+        for name in PASS_ORDER:
+            if name not in self.checkpoint['passes']:continue
+            record=self.checkpoint['passes'][name]
+            path=Path(record['path'])
+            if (path/'size.json').is_file():
+                size=json_read(path/'size.json'); gate=json_read(path/'gate.json')
+                rows.append({'pass':name,'scopes':size.get('scopes'), 'total':size['total'],
+                             'wall_seconds':record['wall_seconds'],'gate_tier':gate['tier'],
+                             'gate_path':str(path/'gate.json'),
+                             'gate_sha256':sha(path/'gate.json'),
+                             'gate_results':{key:gate.get(key) for key in ('passed','tier','exact_statement_diff','comparator')},
+                             'mandatory_receipts':{'build':len(gate.get('build',[])),
+                                                   'stock_kernel_replay':len(gate.get('kernel_replay',[])),
+                                                   'axiom_audit':gate.get('axiom_audit')},
+                             'provenance_path':str(path/'provenance.json') if (path/'provenance.json').exists() else str(path/'evidence/output-config-provenance.json')})
+                peak=max(peak,gate.get('peak_rss_bytes',0))
+                if (path/'provenance.json').is_file():
+                    restores.extend(json_read(path/'provenance.json').get('restored_commands',[]))
+        for receipt in (self.state/'passes').glob('*/evidence/*.json'):
+            try:
+                data=json_read(receipt)
+                peak=max(peak,data.get('peak_rss_bytes',0))
+                minimum_free=min(minimum_free,data.get('minimum_free_bytes',minimum_free))
+            except (ValueError,TypeError,AttributeError):pass
+        rows=measured_rows(rows)
+        provenance_map={'schema':1,'input_commit':self.checkpoint.get('input_commit'),
+                        'passes':[{'pass':row['pass'],'path':row['provenance_path'],
+                                   'sha256':sha(Path(row['provenance_path']))} for row in rows]}
+        atomic(self.state/'provenance-map.json',provenance_map)
+        value={'schema':1,'complete':self.checkpoint['complete'],'status':self.checkpoint['phase'],
+               'error':self.checkpoint.get('error'),'target':self.args.target,'toolchain':self.checkpoint.get('pin'),
+               'passes':rows,'wall_seconds':time.time()-self.checkpoint['started_at'],'peak_rss_bytes':peak,
+               'restores':restores,'gate_tier':self.checkpoint.get('gate_tier'),
+               'provenance_map_path':str(self.state/'provenance-map.json'),
+               'interventions':self.checkpoint['interventions'],'resume_command':self.resume_command(),
+               'minimum_free_bytes':minimum_free,
+               'minimum_internal_free_bytes':minimum_internal,
+               'free_before':self.checkpoint.get('free_before'),
+               'free_after':{'internal':shutil.disk_usage(Path.home()).free,'workspace':shutil.disk_usage(self.state).free}}
+        atomic(self.state/'report.json',value)
+        text=['# proof-reducer trim report','',f'Status: {value["status"]}; gate tier: {value["gate_tier"] or "pending"}.','',
+              '| Pass | Files before → after | Lines before → after | Tokens before → after | Wall seconds | Tier |',
+              '|---|---:|---:|---:|---:|---|']
+        for row in rows:
+            b,a=row['total']['before'],row['total']['after']
+            text.append(f'| {row["pass"]} | {b["files"]} → {a["files"]} | {b["lines"]} → {a["lines"]} | {b["leanlean_tokens"]} → {a["leanlean_tokens"]} | {row["wall_seconds"]:.2f} | {row["gate_tier"]} |')
+        text += ['',f'Peak RSS: {peak} bytes. Restored commands: {len(restores)}.',
+                 f'Provenance: {value["provenance_map_path"]}',f'Error: {value["error"] or "none"}','',
+                 '```sh',value['resume_command'],'```','']
+        (self.state/'report.md').write_text('\n'.join(text))
+
+    def resume_command(self):
+        import shlex
+        argv=['proof-reducer','trim',self.args.project]
+        for target in self.args.target:argv+=['--target',target]
+        argv+=['--out',str(self.out),'--resume','--jobs',str(self.args.jobs),'--memory-gib',str(self.args.memory_gib),
+               '--max-seconds',str(self.args.max_seconds),'--build-growth-bytes',str(self.args.build_growth_bytes)]
+        if self.args.subdir:argv+=['--subdir',self.args.subdir]
+        if self.args.toolchain_dir:argv+=['--toolchain-dir',str(self.args.toolchain_dir)]
+        return shlex.join(argv)
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(prog='proof-reducer')
+    sub=p.add_subparsers(dest='command',required=True)
+    trim=sub.add_parser('trim',help='run the complete Stage 1 kernel-tier pipeline')
+    trim.add_argument('project');trim.add_argument('--target',action='append',required=True)
+    trim.add_argument('--out',type=Path,required=True);trim.add_argument('--resume',action='store_true')
+    jobs,memory=defaults()
+    trim.add_argument('--jobs',type=int,default=jobs);trim.add_argument('--memory-gib',type=int,default=memory)
+    trim.add_argument('--max-seconds',type=int,default=43200)
+    trim.add_argument('--build-growth-bytes',type=int,default=4_000_000_000)
+    trim.add_argument('--subdir',default='');trim.add_argument('--toolchain-dir',type=Path)
+    args=p.parse_args(argv)
+    if args.toolchain_dir:
+        args.toolchain_dir=args.toolchain_dir.expanduser().resolve()
+    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0:
+        p.error('positive budgets required; memory must be at most 36 GiB')
+    pipeline=None
+    try:
+        pipeline=Pipeline(args);pipeline.run()
+    except (ValueError,OSError,BudgetExceeded,CommandFailed,RuntimeError,subprocess.SubprocessError) as exc:
+        if pipeline:
+            pipeline.save('stopped',error=str(exc),complete=False,gate_tier=None);pipeline.report()
+        print(f'proof-reducer: {exc}',file=sys.stderr)
+        return 1
+    return 0
+
+if __name__=='__main__':raise SystemExit(main())

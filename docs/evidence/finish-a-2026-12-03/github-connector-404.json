@@ -1,0 +1,6 @@
+{
+  "operation": "get_repo",
+  "repository": "obartra/proof-reducer",
+  "response": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+  "fallback": "Authenticated local gh CLI; not an Actions API failure"
+}

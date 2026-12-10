@@ -1,0 +1,188 @@
+{
+  "declarations_scope": "exact for compiled closure; null when unbuilt modules exist",
+  "packages": {
+    "OAI": {
+      "after": {
+        "declarations": 52344,
+        "files": 2924,
+        "known_compiled_declarations": 52344,
+        "leanlean_tokens": 5771999,
+        "lines": 437063,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      }
+    }
+  },
+  "reference_passes": {
+    "A": {
+      "accepted_commands": 150,
+      "after": {
+        "declarations": 52344,
+        "files": 2924,
+        "leanlean_tokens": 5771999,
+        "lines": 437063
+      },
+      "attemptable_commands": 150,
+      "before": {
+        "declarations": 52496,
+        "files": 2924,
+        "leanlean_tokens": 5822589,
+        "lines": 439860
+      },
+      "free_after": 31622918144,
+      "proposed_commands": 2339,
+      "rebuilds_total": 1,
+      "resource_fallback": {
+        "affected_module_limit": 320,
+        "basis": "existing affected artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or physical occupancy",
+        "growth_allowance_bytes": 2000000000,
+        "missing_budget_basis_modules": [],
+        "module_limit": 64,
+        "original_commands": 2339,
+        "refusal": {
+          "failure_sha256": "ef5d1b01933d06e1c7231e21758540a9e0027903c2384fb76ad3882cb9c2ac55",
+          "previous": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune",
+          "prior_plan_sha256": "4f741846ecb7446253081dd561810ee9f17f32180e3415b9d45aff18b75a9bb2",
+          "reason": "refused build-closure: 33,799,061,504 free <= 40,000,000,000 required (hard floor + shutdown reserve + step growth)",
+          "reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1"
+        },
+        "selection": {
+          "affected_modules_upper_bound": 285,
+          "directly_edited_modules": 64,
+          "existing_artifact_and_source_logical_bytes": 1528135070,
+          "prefix_modules": 64,
+          "prospective_growth_bytes": 1995955461,
+          "selected_commands": 150
+        },
+        "source_dependencies_closed": true
+      },
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 1271.7970429999987
+    }
+  },
+  "scope": "root package Lake modules",
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 52344,
+        "files": 2924,
+        "known_compiled_declarations": 52344,
+        "leanlean_tokens": 5771999,
+        "lines": 437063,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 52344,
+        "files": 2924,
+        "known_compiled_declarations": 52344,
+        "leanlean_tokens": 5771999,
+        "lines": 437063,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 210,
+          "files": 0,
+          "leanlean_tokens": 70591,
+          "lines": 4033
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 52344,
+        "files": 2924,
+        "known_compiled_declarations": 52344,
+        "leanlean_tokens": 5771999,
+        "lines": 437063,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 52344,
+        "files": 2924,
+        "known_compiled_declarations": 52344,
+        "leanlean_tokens": 5771999,
+        "lines": 437063,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 210,
+          "files": 0,
+          "leanlean_tokens": 70591,
+          "lines": 4033
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    }
+  },
+  "total": {
+    "after": {
+      "declarations": 52344,
+      "files": 2924,
+      "known_compiled_declarations": 52344,
+      "leanlean_tokens": 5771999,
+      "lines": 437063,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 52554,
+      "files": 2924,
+      "known_compiled_declarations": 52554,
+      "leanlean_tokens": 5842590,
+      "lines": 441096,
+      "modules_without_compiled_inventory": 0
+    }
+  },
+  "unchanged_unbuilt_modules": 0
+}

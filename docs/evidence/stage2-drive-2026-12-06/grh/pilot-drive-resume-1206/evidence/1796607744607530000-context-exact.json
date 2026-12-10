@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/runtime-grh-pilot-drive-resume-1206/runtime-bin/reader-4.35.0",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/contexts/0-request.json"
+  ],
+  "exit_code": 0,
+  "log": "1796607744607530000-context-exact.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 487690813440,
+  "peak_rss_bytes": 2906652672,
+  "step": "context-exact",
+  "stopped": null,
+  "wall_seconds": 2.0949767910024093
+}

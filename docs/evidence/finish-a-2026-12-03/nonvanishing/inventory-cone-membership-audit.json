@@ -1,0 +1,1248 @@
+{
+  "frozen_reference": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v9/references.json.gz",
+  "frozen_reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+  "classification": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/classification.json.gz",
+  "classification_sha256": "a3257ff436efb587ed6dad55accd9e4a8baeb46556fc0666ba5e81a8b08039b7",
+  "meaning": "Membership is by the exact frozen compiled key. Records may repeat in multiple module environments; a missing occurrence does not establish disappearance of the constant or mathematical necessity. An extra/missing pair can be ownership relocation. The unchanged whole-index gate rejects all discrepancies.",
+  "rows": [
+    {
+      "run": "nonvanishing-all-a",
+      "trial": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-all-a/evidence/trial-0001.json",
+      "trial_sha256": "0e4a89211cb2e8bf7ea273c3382e198313a6318d90b2c68813e478bd129a131d",
+      "diagnostics": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-all-a/evidence/inventory-diff-0001.json",
+      "diagnostics_sha256": "770ddc5921f2b71ef0f678bd99226ca88b299f50104e6cbc6a99be6ebb653887",
+      "commands": 2189,
+      "build_passed": true,
+      "counts": {
+        "extra": 20,
+        "extra_unknown_key": 10,
+        "extra_outside_cone_key": 7,
+        "extra_cone_key": 3,
+        "missing": 17,
+        "missing_cone_key": 6,
+        "missing_outside_cone_key": 11
+      },
+      "records": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.DyadicKernel",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "CompletedGauss",
+            "completedSmoothDyadicBlock",
+            "_proof_4"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.DyadicKernel",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "CompletedGauss",
+            "completedSmoothDyadicBlock",
+            "_proof_5"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.PrincipalDensity",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SecondPassIntegration",
+            "childEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Eisenstein.SeedDefects"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstChildWindowsPhysical",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstFamilyPhysicalRows",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalSourceEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.FirstOriginalProfileUniform",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstFamilyPhysicalRows",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalSourceEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.FirstOriginalProfileUniform",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstCanonicalSecondEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalPush",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstWholeMarkedColumns",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "primeMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.Completion",
+            "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+            "OAI.NumberTheory.DirichletL.Descent.Poisson",
+            "OAI.NumberTheory.DirichletL.Descent.SlotAssignments",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapFourier",
+            "OAI.NumberTheory.DirichletL.Inversion.PrincipalEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "normalizedGlobalPriorityWeight",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "global_priority_filtered_moving_radius_uniform_types",
+            "_simp_1_2"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "normalizedGlobalPriorityWeight",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "global_priority_filtered_moving_radius_uniform_types",
+            "_simp_1_1"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityOriginalEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+            "OAI.NumberTheory.DirichletL.Descent.OriginalCellPriority"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityRetainedAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityTailAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityOriginalEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+            "OAI.NumberTheory.DirichletL.Descent.OriginalCellPriority"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityRetainedAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityTailAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "primeMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.Completion",
+            "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+            "OAI.NumberTheory.DirichletL.Descent.Poisson",
+            "OAI.NumberTheory.DirichletL.Descent.SlotAssignments",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapFourier",
+            "OAI.NumberTheory.DirichletL.Inversion.PrincipalEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.Poisson",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "primeMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.Completion",
+            "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+            "OAI.NumberTheory.DirichletL.Descent.Poisson",
+            "OAI.NumberTheory.DirichletL.Descent.SlotAssignments",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapFourier",
+            "OAI.NumberTheory.DirichletL.Inversion.PrincipalEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.SecondAllModes",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "secondModeBranch",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.SecondAllModes",
+            "OAI.NumberTheory.DirichletL.Descent.SecondDeletedAllModes"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.SecondFreshMeasure",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "secondRootSchwartz",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.SecondFiniteMeasure",
+            "OAI.NumberTheory.DirichletL.Descent.SecondFreshMeasure"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Eisenstein.FixedThetaTwists",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "CompletedGauss",
+            "FreeReflection",
+            "sixReflectedBranch",
+            "_proof_12"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Eisenstein.FixedThetaTwists",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "CompletedGauss",
+            "FreeReflection",
+            "sixReflectedBranch",
+            "_proof_13"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Eisenstein.FixedThetaTwists",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "CompletedGauss",
+            "FreeReflection",
+            "sixReflectedBranch",
+            "_proof_14"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Eisenstein.SeedDefects",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SecondPassIntegration",
+            "childEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Eisenstein.SeedDefects"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Eisenstein.SourceMellinInversion",
+          "kind": "extra",
+          "key": [
+            "Complex",
+            "VerticalIntegrable",
+            "eq_1"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Mellin.ReflectedKernel"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Hecke.CharacterAnalytic",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckeTheta",
+            "completed",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Hecke.CharacterAnalytic"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Hecke.DetectorRelativePrime",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckeDetectorPrimeFamily",
+            "RowData",
+            "character",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Hecke.DetectorPhysicalBins",
+            "OAI.NumberTheory.DirichletL.Hecke.DetectorRelativePrime"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Hecke.Origin",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckeTheta",
+            "completed",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Hecke.CharacterAnalytic"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Hecke.Primitive",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckePrimitive",
+            "completedL_eq_gamma_mul_LFunction",
+            "_simp_1_9"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Hecke.Primitive",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckeTheta",
+            "completed",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Hecke.CharacterAnalytic"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Hecke.Primitive",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckePrimitive",
+            "completedL_eq_gamma_mul_LFunction",
+            "_simp_1_1"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Hecke.Primitive"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapIdealFourier",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "indexedIdealMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.CanonicalLongSource",
+            "OAI.NumberTheory.DirichletL.Inversion.CanonicalShortAttachment",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapIdealFourier"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Mellin.ReflectedKernel",
+          "kind": "missing",
+          "key": [
+            "Complex",
+            "VerticalIntegrable",
+            "eq_1"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Mellin.ReflectedKernel"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.PrincipalSignalComparison",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "PrincipalSignalComparison",
+            "actualSlotResidue",
+            "_proof_1"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.PrincipalSignalComparison",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "PrincipalSignalComparison",
+            "actualSlotResidue",
+            "_proof_2"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.AnnularRecursion",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "CanonicalQuadraticSieve",
+            "annularThirdNorm",
+            "_proof_1"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        }
+      ]
+    },
+    {
+      "run": "nonvanishing-small-a",
+      "trial": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-small-a/evidence/trial-0001.json",
+      "trial_sha256": "ecefd913a3f66c5120bbfe3644b314b589525a521cd0a455c03de05f9f9aa710",
+      "diagnostics": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-small-a/evidence/inventory-diff-0001.json",
+      "diagnostics_sha256": "0be7c4f9b48f0b0c4a31bf9b0bad11dcc5b9dbbc30c3edd1e6dc5f9cee319d07",
+      "commands": 23,
+      "build_passed": true,
+      "counts": {
+        "extra": 7,
+        "extra_cone_key": 3,
+        "missing": 10,
+        "missing_cone_key": 5,
+        "missing_outside_cone_key": 5,
+        "extra_unknown_key": 1,
+        "extra_outside_cone_key": 3
+      },
+      "records": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstChildWindowsPhysical",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstFamilyPhysicalRows",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalSourceEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.FirstOriginalProfileUniform",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstFamilyPhysicalRows",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalSourceEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.FirstOriginalProfileUniform",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstCanonicalSecondEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalPush",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstWholeMarkedColumns",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "primeMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.Completion",
+            "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+            "OAI.NumberTheory.DirichletL.Descent.Poisson",
+            "OAI.NumberTheory.DirichletL.Descent.SlotAssignments",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapFourier",
+            "OAI.NumberTheory.DirichletL.Inversion.PrincipalEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "normalizedGlobalPriorityWeight",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "global_priority_filtered_moving_radius_uniform_types",
+            "_simp_1_2"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "normalizedGlobalPriorityWeight",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "global_priority_filtered_moving_radius_uniform_types",
+            "_simp_1_1"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityOriginalEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+            "OAI.NumberTheory.DirichletL.Descent.OriginalCellPriority"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityRetainedAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityTailAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityOriginalEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+            "OAI.NumberTheory.DirichletL.Descent.OriginalCellPriority"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityRetainedAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityTailAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "primeMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.Completion",
+            "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+            "OAI.NumberTheory.DirichletL.Descent.Poisson",
+            "OAI.NumberTheory.DirichletL.Descent.SlotAssignments",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapFourier",
+            "OAI.NumberTheory.DirichletL.Inversion.PrincipalEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.SecondAllModes",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "secondModeBranch",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.SecondAllModes",
+            "OAI.NumberTheory.DirichletL.Descent.SecondDeletedAllModes"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapIdealFourier",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "indexedIdealMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.CanonicalLongSource",
+            "OAI.NumberTheory.DirichletL.Inversion.CanonicalShortAttachment",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapIdealFourier"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "nonvanishing-narrow-a",
+      "trial": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a/evidence/trial-0001.json",
+      "trial_sha256": "4cb2a0c5d0b93d9ef37c110b99dccd8020e5019e8fd848fd3d75f92d2c4928c5",
+      "diagnostics": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a/evidence/inventory-diff-0001.json",
+      "diagnostics_sha256": "14f27d9291e0c71631595b176a1fc5172e861ee0a9ac8d8b297a9d5af9b147d0",
+      "commands": 11,
+      "build_passed": true,
+      "counts": {
+        "missing": 6,
+        "missing_outside_cone_key": 4,
+        "extra": 5,
+        "extra_unknown_key": 1,
+        "extra_outside_cone_key": 3,
+        "missing_cone_key": 2,
+        "extra_cone_key": 1
+      },
+      "records": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "normalizedGlobalPriorityWeight",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "global_priority_filtered_moving_radius_uniform_types",
+            "_simp_1_2"
+          ],
+          "in_cone_states": [],
+          "baseline_record_modules": []
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "normalizedGlobalPriorityWeight",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "global_priority_filtered_moving_radius_uniform_types",
+            "_simp_1_1"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergyUniform"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityOriginalEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+            "OAI.NumberTheory.DirichletL.Descent.OriginalCellPriority"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityRetainedAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityTailAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityOriginalEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+            "OAI.NumberTheory.DirichletL.Descent.OriginalCellPriority"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityRetainedAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStepUniform",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "globalPriorityTailAggregate",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapIdealFourier",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "indexedIdealMark",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            false
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.CanonicalLongSource",
+            "OAI.NumberTheory.DirichletL.Inversion.CanonicalShortAttachment",
+            "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapIdealFourier"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "nonvanishing-three-a",
+      "trial": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-three-a/evidence/trial-0001.json",
+      "trial_sha256": "38c270d2d89a88606b6707faad2abf2af25b40372c786f343f6454c200cc71bd",
+      "diagnostics": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-three-a/evidence/inventory-diff-0001.json",
+      "diagnostics_sha256": "61b963ea2066da4af7e4af687e8c5cdc76a8ca8fc7c591701a9a4aabeb438215",
+      "commands": 3,
+      "build_passed": true,
+      "counts": {
+        "extra": 1,
+        "extra_cone_key": 1,
+        "missing": 2,
+        "missing_cone_key": 2
+      },
+      "records": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstChildWindowsPhysical",
+          "kind": "extra",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstFamilyPhysicalRows",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalSourceEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.FirstOriginalProfileUniform",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstFamilyPhysicalRows",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalSourceEnergy",
+            "OAI.NumberTheory.DirichletL.Descent.FirstOriginalProfileUniform",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalMovingEnergy"
+          ]
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy",
+          "kind": "missing",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "InverseMoment",
+            "firstCanonicalSecondEnergy",
+            "congr_simp"
+          ],
+          "in_cone_states": [
+            true
+          ],
+          "baseline_record_modules": [
+            "OAI.NumberTheory.DirichletL.Descent.FirstGlobalPush",
+            "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "grh",
+  "run": "${HOME}/stage1-runs/followup-1202/grh",
+  "old_alias_target": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/result",
+  "new_alias_target": "${HOME}/stage1-runs/followup-1202/grh/result",
+  "result": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+  "changed": true,
+  "new_accepted_declarations": 4,
+  "source_manifest_sha256": "80d775efd96d7e6bd25735b467bdadb9905149c129dd829ad296047393b09822",
+  "gate_sha256": "429616ed73cfe03a9be9f45c5cab10f02adda611f66395b4b5a4f63308d9d68f",
+  "source_matches_plan": true,
+  "statements_and_axioms_checked": true,
+  "baseline_build_performed": false,
+  "retained_inputs_erased": false,
+  "at": 1796216817.8475158
+}

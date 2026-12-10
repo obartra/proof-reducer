@@ -1,0 +1,79 @@
+{
+  "commands": [
+    {
+      "body_offset": 29,
+      "command_tokens": 11,
+      "compiled_unmapped_users": 0,
+      "compound": false,
+      "decorated": false,
+      "end": 66,
+      "id": 0,
+      "module": "F",
+      "name": "AliasFixture.target",
+      "path": "F.lean",
+      "source": "def target (n : Nat) : Nat := n",
+      "start": 35,
+      "theorem": false
+    },
+    {
+      "body_offset": 28,
+      "command_tokens": 12,
+      "compiled_unmapped_users": 0,
+      "compound": false,
+      "decorated": false,
+      "end": 104,
+      "id": 1,
+      "module": "F",
+      "name": "AliasFixture.alias",
+      "path": "F.lean",
+      "source": "def alias (n : Nat) : Nat := target n",
+      "start": 67,
+      "theorem": false
+    },
+    {
+      "body_offset": 28,
+      "command_tokens": 11,
+      "compiled_unmapped_users": 0,
+      "compound": false,
+      "decorated": false,
+      "end": 135,
+      "id": 2,
+      "module": "F",
+      "name": "AliasFixture.other",
+      "path": "F.lean",
+      "source": "def other (n : Nat) : Nat := n",
+      "start": 105,
+      "theorem": false
+    },
+    {
+      "body_offset": 42,
+      "command_tokens": 17,
+      "compiled_unmapped_users": 0,
+      "compound": false,
+      "decorated": false,
+      "end": 186,
+      "id": 3,
+      "module": "F",
+      "name": "AliasFixture.user",
+      "path": "F.lean",
+      "source": "def user (n : Nat) (target : Nat) : Nat := alias n",
+      "start": 136,
+      "theorem": false
+    },
+    {
+      "body_offset": 52,
+      "command_tokens": 16,
+      "compiled_unmapped_users": 0,
+      "compound": false,
+      "decorated": false,
+      "end": 243,
+      "id": 4,
+      "module": "F",
+      "name": "AliasFixture.goal",
+      "path": "F.lean",
+      "source": "theorem goal (n target : Nat) : user n target = n := rfl",
+      "start": 187,
+      "theorem": true
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "complete": true,
+  "error": null,
+  "passes": {
+    "baseline": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/checkpoint.json": "e2ef45f83d9c0b2802b52afadfaea6b01026cd09e458ee5f2e0f9bb8ba5b7a9a",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/gate.json": "f34f5b7dfbf00f93b57a3ddde109ab61b07585d8c2c3223453ca3867219e5cff",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/identity.json": "7140f675b13fd4e7afdcc5fb1d09676de811ec258655fcd2ce618d4d53567b63",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/plan.json": "4e50a9d08038901a05dd50e30280e1307ff526a974e2114e612df280da5f12cb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/provenance.json": "4482dfc9030cff8d6814595aa5a7d98f86b8ba5e136e84c082858036577ec344",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/size.json": "6751f07671658cd30c57c026542c2e67bc4cca173abbfff655802fda49a8c42b"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01",
+      "wall_seconds": 9.41305422782898
+    },
+    "classify": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/classify-01/classification.json.gz": "d0decf7b7a31d4bc274afb39c5b811e21892f4cb5e64810bfef0a7b77df06725",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/classify-01/identity.json": "f4fa7cb1025ef4fd82e4bbc0af935dac2b5553a7b8b53b759f697bc1e46c2b39",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/classify-01/sample-validation.json": "7c03eb67a55823cfafa763dabcab16e2b7913e526be0dfb805bb9fafcf9f7a6d"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/classify-01",
+      "wall_seconds": 1.466249942779541
+    },
+    "closure-baseline": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/checkpoint.json": "5a5659eaa0b09259c3c6f7b44725a358a0692e93fcfad8f7c6109b29fe887c1a",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/gate.json": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/identity.json": "f4fa7cb1025ef4fd82e4bbc0af935dac2b5553a7b8b53b759f697bc1e46c2b39",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/plan.json": "4e50a9d08038901a05dd50e30280e1307ff526a974e2114e612df280da5f12cb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/provenance.json": "ef93db896606730776e083caeb7aa56eff43c53b4e7461a8048f45c693467bda",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/size.json": "f9abe20af5d58f6ac655a383356ac2cb809ae63da9c92693706a4c0d85f57f07"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01",
+      "wall_seconds": 0.2765800952911377
+    },
+    "cone": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/checkpoint.json": "9bc044f1e4bd1f9e106c9d7a727d06dd97ad9acf13d56ad6fe2282823ab9ced0",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/gate.json": "e49dd46f8e3c60f56fd74b39e9c009aceeaa1042062c71555422bdd814b1f1c0",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/identity.json": "f4fa7cb1025ef4fd82e4bbc0af935dac2b5553a7b8b53b759f697bc1e46c2b39",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/plan.json": "4e50a9d08038901a05dd50e30280e1307ff526a974e2114e612df280da5f12cb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/provenance.json": "ef93db896606730776e083caeb7aa56eff43c53b4e7461a8048f45c693467bda",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/size.json": "f9abe20af5d58f6ac655a383356ac2cb809ae63da9c92693706a4c0d85f57f07"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01",
+      "wall_seconds": 9.526580810546875
+    },
+    "emit": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/gate.json": "77471edc8c9ae2dabeeb72b62fa8db082223d56b1d91bf1ec91bf642a37aa5ea",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/size.json": "e3a1d608c8baed23060e7b840e006dc811cfc2f24b3b9f182d75ac16ee766efe",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/source-manifest.json": "1bb05d8167fa45e936aabaf016625504ebe10d4fefbb3f95f5b3d07db1edebb2"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01",
+      "wall_seconds": 10.501875877380371
+    },
+    "inventories": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/inventories-01/checkpoint.json": "ad1ed6243ea081e7d97d9e7bf7443870a40e1ea693c6c7fb4a35354451f1de93",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/inventories-01/identity.json": "f4fa7cb1025ef4fd82e4bbc0af935dac2b5553a7b8b53b759f697bc1e46c2b39"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/inventories-01",
+      "wall_seconds": 3.160896062850952
+    },
+    "module-closure": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/checkpoint.json": "26ba16bc01d5a42377332104dcb0c2afe53f100ad08a7334ef72551a3792f83c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/gate.json": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/identity.json": "7140f675b13fd4e7afdcc5fb1d09676de811ec258655fcd2ce618d4d53567b63",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/plan.json": "727761c53d653443f7eb1a624361021c8fc1ef17db906bbef132080f8f472af3",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/provenance.json": "518780ce8fd5f57b9efa2a5590f694d8132f9ff12d5899c12fd7a596ada0a46b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/size.json": "9616b6e7f3699ce5c96472fd0857fe3b9533e4dd193892e4c7cf4469ca263711"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01",
+      "wall_seconds": 5.896971940994263
+    },
+    "reference-A-generated-audit": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/checkpoint.json": "6faa66c803abe0bed740db943ff2edbbd4a694725f845ca2dadea3550a9298c9",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/gate.json": "0036706964f1a34f84a8e3cc8178d388422bada31db983bb49df3b04f952f47b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/identity.json": "f4fa7cb1025ef4fd82e4bbc0af935dac2b5553a7b8b53b759f697bc1e46c2b39",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/plan.json": "5b370216cbfb12b79d41fe4e1d8a3c3944c9ceb092a3536be1a1b01088e1c3a7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/provenance.json": "07334bb74be7d499bee8d86208c89a669a1112fa674fcb90037e2e2ae08ff10f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/size.json": "7e8f924b2167ec7e8da1508d935ed62796a13cfb75e57edfc34d9865da7a56dc"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01",
+      "wall_seconds": 12.171609163284302
+    },
+    "references": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/references-01/identity.json": "f4fa7cb1025ef4fd82e4bbc0af935dac2b5553a7b8b53b759f697bc1e46c2b39",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/references-01/references.json.gz": "15f56863df3534a01f1e5a7bc1836e411bb7adbf64a6235dd32a1fdd26bac4b1"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/references-01",
+      "wall_seconds": 3.1294479370117188
+    },
+    "sweep": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/checkpoint.json": "c67854019a864c5188ef1be35f27fddaccb7a6330dee70127e9c8fcd7ff5cef2",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/gate.json": "48efe9a1e1b3993643bfc30081c6c798d8cb5ed50b9f4be41a6f5f50096a645b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/identity.json": "f4fa7cb1025ef4fd82e4bbc0af935dac2b5553a7b8b53b759f697bc1e46c2b39",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/plan.json": "97a55bb0c406e6c3e5accfe010381697e3e56d7065b13b3549adde4c7bfb43a9",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/provenance.json": "537e6df8867837f38345a5be7732dfaf46d943107dc7a18809c53edc3b563a11",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/size.json": "88e713306d955fd6b57f3decb5155a12a4e14d7268fea88dd078587fa51abeba"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01",
+      "wall_seconds": 80.25807595252991
+    }
+  },
+  "phase": "done",
+  "pid": 88589,
+  "updated_at": 1796865192.10925
+}

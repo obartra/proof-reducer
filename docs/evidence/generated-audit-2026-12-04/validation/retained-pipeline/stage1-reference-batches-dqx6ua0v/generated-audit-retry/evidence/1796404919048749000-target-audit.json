@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "--run",
+    "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/Native.lean",
+    "analyze",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/evidence/000007-target-audit-request.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/evidence/000006-target-audit.json"
+  ],
+  "exit_code": 0,
+  "log": "1796404919048749000-target-audit.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 28543549440,
+  "peak_rss_bytes": 1868300288,
+  "step": "target-audit",
+  "stopped": null,
+  "wall_seconds": 1.845683249994181
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "affected_module_limit": 3,
+    "affected_modules_upper_bound": 2,
+    "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth",
+    "build_and_inventory_passed": true,
+    "command_ids": [
+      0
+    ],
+    "directly_edited_modules": 1,
+    "existing_artifact_and_source_logical_bytes": 15284,
+    "finalization_growth_margin_bytes": 1500000000,
+    "free_after_bytes": 28574744576,
+    "free_before_bytes": 28547493888,
+    "growth_allowance_bytes": 268435456,
+    "invalidated_modules_requiring_rebuild": 0,
+    "missing_budget_basis_modules": [],
+    "number": 1,
+    "prospective_growth_bytes": 67259041,
+    "rebuilds_total": 1,
+    "remaining_commands": 1,
+    "selected_commands": 1,
+    "skipped_module_groups": [],
+    "source_dependencies_closed": true
+  }
+]

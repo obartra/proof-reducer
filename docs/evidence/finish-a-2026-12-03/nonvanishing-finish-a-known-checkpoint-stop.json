@@ -1,0 +1,12 @@
+{
+  "at": 1796295517.5362072,
+  "checkpoint_trial": 3,
+  "commands_build_checked": 368,
+  "published": false,
+  "reason": "Known owner checkpoint stop: forecast of 12 small batches still leaves1479commands; replace this unpublished attempt with one broader source-closed candidate after disk reassessment. No classification failure and no baseline restart.",
+  "recipient_supervisor_pid": 99045,
+  "requesting_controller_pid": 36456,
+  "restore_sha256": "f79c5843b0510527a911394ee0f0c7576e01ab24080ba5549647681544debd97",
+  "signal": 15,
+  "stage1_pid": 99056
+}

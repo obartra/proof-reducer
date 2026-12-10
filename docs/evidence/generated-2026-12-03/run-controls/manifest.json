@@ -1,0 +1,50 @@
+{
+  "at": 1796353483.771042,
+  "files": [
+    {
+      "path": "run-reference.py",
+      "sha256": "4445b695950fe7814eb67333fab2fb170ad24f302b374b3e3ba22d1b4bb75b41"
+    },
+    {
+      "path": "collect-result.py",
+      "sha256": "1d4543151ee74da55d5012958ce6320649cf17cfb41f222e7a5157852d340783"
+    },
+    {
+      "path": "package-classification.py",
+      "sha256": "c599c12acd4531d030ef513476bfbbf66a76660afa04449a177f2fea56234f89"
+    },
+    {
+      "path": "findings.py",
+      "sha256": "4cb0c240c69286f77fa912c069d5988c0c35510e661ceab3370990dd77fdf904"
+    },
+    {
+      "path": "current-accounting.py",
+      "sha256": "70aa31121da5659b79bfd15f0f5188573f95a8b4347063ae8e9144f9db6e5d94"
+    },
+    {
+      "path": "audit-accepted-policy.py",
+      "sha256": "29c962c6b381c1b2f9398dc00a61828e6ad82aae23efdd19fe0e676791784ec6"
+    },
+    {
+      "path": "audit-dispositions.py",
+      "sha256": "70706de4238cf0de5337e37a64278af5dc3175b008efff03fde373d9ac0eaac2"
+    },
+    {
+      "path": "copy-observations.py",
+      "sha256": "e54c8b3d0a33472a24db6fb6bea88c0a5863169084290fdde9b395d6d471dea4"
+    },
+    {
+      "path": "plan-tested-recovery.py",
+      "sha256": "8656f4b56414af6d491f843c770eb81213845bcc52c269e66db4511eaa50de72"
+    },
+    {
+      "path": "plan-refined-recovery.py",
+      "sha256": "12dd79645c30566a5c76a74cecbbb5a8f1d696f72327af50e2390d5e5f32405f"
+    },
+    {
+      "path": "block-policy.json",
+      "sha256": "c36cf25d420468091a8d6cf3fc22514d72623f4101caeb37db2e39bcff0d8253"
+    }
+  ],
+  "note": "Historical run controls and independent collectors. Absolute paths/deadline describe this block; use a new disjoint output and new authorized deadline for reproduction. Product CLI and unchanged gate are in stage1/."
+}

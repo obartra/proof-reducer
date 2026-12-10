@@ -1,0 +1,58 @@
+{
+  "free": 38853197824,
+  "wall_seconds": 0.15962275001220405,
+  "forecasts": [
+    {
+      "directly_edited_modules": 13,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 615,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 2807432611,
+      "prospective_growth_bytes": 3616704267,
+      "selected_commands": 22,
+      "growth_allowance_bytes": 10000000000,
+      "affected_module_limit": 640,
+      "source_dependencies_closed": true,
+      "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+    },
+    {
+      "directly_edited_modules": 24,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 972,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 4282797152,
+      "prospective_growth_bytes": 5484306296,
+      "selected_commands": 38,
+      "growth_allowance_bytes": 10000000000,
+      "affected_module_limit": 1200,
+      "source_dependencies_closed": true,
+      "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+    },
+    {
+      "directly_edited_modules": 25,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 1303,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 5667153959,
+      "prospective_growth_bytes": 7236444720,
+      "selected_commands": 41,
+      "growth_allowance_bytes": 10000000000,
+      "affected_module_limit": 1800,
+      "source_dependencies_closed": true,
+      "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+    },
+    {
+      "directly_edited_modules": 25,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 1303,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 5667153959,
+      "prospective_growth_bytes": 7236444720,
+      "selected_commands": 41,
+      "growth_allowance_bytes": 10000000000,
+      "affected_module_limit": 2924,
+      "source_dependencies_closed": true,
+      "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+    }
+  ]
+}

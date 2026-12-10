@@ -1,0 +1,19 @@
+{
+  "label": "org.proofreducer.rharchive",
+  "epoch": "v4",
+  "plist": "${HOME}/Library/LaunchAgents/org.proofreducer.rharchive.plist",
+  "plist_sha256": "d08d6a9c0e01035363357fbb8d1007d8a5c1373ba4501d8a48acb32510bc0892",
+  "bootstrap_sha256": "90aec4a588bded7e9af0e349d226d52ef8f2a5d7a93759a4ef6babfc9394e7b4",
+  "config_sha256": "94550be3eb13f9a85184691e4a072bc352bc8e214bedf094e2223b40a35d41b4",
+  "runtime_identity_sha256": "b825e11395da4f64451ef942386c3181d57190eddf027922b467faabf348c7c0",
+  "status_command": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v4/rh-service status",
+  "stop_command": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v4/rh-service stop all",
+  "internal_files": [
+    "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v4/bootstrap.py",
+    "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v4/config.json",
+    "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v4/rh-service",
+    "${HOME}/Library/LaunchAgents/org.proofreducer.rharchive.plist"
+  ],
+  "internal_free": 155429154816,
+  "external_free": 343865569280
+}

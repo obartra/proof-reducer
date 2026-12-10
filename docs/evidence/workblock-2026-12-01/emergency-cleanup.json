@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-01T20:01:54.451748+01:00",
+  "erases": [
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1-bounded/work/.lake/config",
+      "allocated_bytes_removed": 1503232,
+      "free_before": 26403729408,
+      "free_after": 26403729408,
+      "reason": "stopped approved grh-m1-bounded generated Lake configuration; retained successor grh-m1-recovered"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/fixture-refine/candidate",
+      "reason": "failed tool-generated fixture refinement, no published result",
+      "receipt": "${HOME}/stage1-runs/overnight-1201/fixture-refine/evidence/cleanup-candidate.json"
+    }
+  ],
+  "nonvanishing_build": "Preserved: retained/work resolves to nonvanishing-m1/work; no independent successor exists yet",
+  "prior_removed_build_directory_bytes": 17065267200,
+  "free_after": 26403852288
+}

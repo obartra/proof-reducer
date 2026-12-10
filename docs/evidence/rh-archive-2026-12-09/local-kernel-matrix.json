@@ -1,0 +1,84 @@
+{
+  "complete": true,
+  "minimum_internal_free": 173945835520,
+  "peak_rss_bytes": 3636051968,
+  "results": [
+    {
+      "pin": "4.35.0",
+      "receipt": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.13/bin/python3.13",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "stage1.fixture.IntegrationFixtures"
+        ],
+        "exit_code": 0,
+        "log": "1796719285700273000-local-kernel-4.35.log",
+        "log_sha256": "2cecaa76e148f9b6180ffa15088c6872f921883df52030e69d1cd7216300fd4d",
+        "minimum_free_bytes": 353109397504,
+        "peak_rss_bytes": 3609657344,
+        "rss_stop_bytes": 32212254720,
+        "step": "local-kernel-4.35.0",
+        "stopped": null,
+        "wall_seconds": 406.95078441700025
+      },
+      "tests": [
+        "stage1.fixture.IntegrationFixtures"
+      ]
+    },
+    {
+      "pin": "4.34.1",
+      "receipt": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.13/bin/python3.13",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "stage1.fixture.IntegrationFixtures"
+        ],
+        "exit_code": 0,
+        "log": "1796719692633753000-local-kernel-4.34.log",
+        "log_sha256": "053f8612c55d27d6f9e837c247e5bb38fd98db78a110af7e97e8f5f177ef64e0",
+        "minimum_free_bytes": 352949981184,
+        "peak_rss_bytes": 3636051968,
+        "rss_stop_bytes": 32212254720,
+        "step": "local-kernel-4.34.1",
+        "stopped": null,
+        "wall_seconds": 467.3589557919986
+      },
+      "tests": [
+        "stage1.fixture.IntegrationFixtures"
+      ]
+    },
+    {
+      "pin": "4.33.1",
+      "receipt": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.13/bin/python3.13",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "stage1.test_archive.ArchiveNativeFixtures",
+          "stage1.test_archive_cut.ArchiveCutNativeFixtures"
+        ],
+        "exit_code": 0,
+        "log": "1796720159990186000-local-kernel-4.33.log",
+        "log_sha256": "d23138120fbc25e5511d5aefde72bc2387026b0e8fb4fe3d2681d9125a617cfc",
+        "minimum_free_bytes": 352610541568,
+        "peak_rss_bytes": 3564830720,
+        "rss_stop_bytes": 32212254720,
+        "step": "local-kernel-4.33.1",
+        "stopped": null,
+        "wall_seconds": 267.32804587499413
+      },
+      "tests": [
+        "stage1.test_archive.ArchiveNativeFixtures",
+        "stage1.test_archive_cut.ArchiveCutNativeFixtures"
+      ]
+    }
+  ]
+}

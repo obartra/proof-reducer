@@ -1,0 +1,14 @@
+{
+  "caveat": "Successive, unpaired module samples. Larger import contexts, memory backoff and foreground pauses can extend completion. Job still stops at the block deadline.",
+  "hard_limit_gib": 36,
+  "observed_peak_rss_bytes": 25537576960,
+  "observed_seconds_per_module": 4.2674344446640475,
+  "observed_utc": "2026-12-08T08:40:03.490181+00:00",
+  "remaining_at_profile": 144569,
+  "stop_gib": 32,
+  "throttle_gib": 30,
+  "uninterrupted_projected_finish": "2026-12-15T12:02:22.220412+00:00",
+  "uninterrupted_remaining_seconds": 616938.7302306367,
+  "worker_reserve_gib": 7.25,
+  "workers": 4
+}

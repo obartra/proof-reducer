@@ -1,0 +1,272 @@
+﻿2026-12-07T02:28:08.9370793Z Current runner version: '2.338.2'
+2026-12-07T02:28:08.9401479Z ##[group]Runner Image Provisioner
+2026-12-07T02:28:08.9402714Z Hosted Compute Agent
+2026-12-07T02:28:08.9403378Z Version: 20261111.635
+2026-12-07T02:28:08.9404199Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T02:28:08.9405095Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T02:28:08.9405899Z Worker ID: {4a752265-68c1-4c9c-88f3-141dc41d35d9}
+2026-12-07T02:28:08.9406818Z Region: westus2
+2026-12-07T02:28:08.9407463Z Cloud: Azure
+2026-12-07T02:28:08.9408372Z ##[endgroup]
+2026-12-07T02:28:08.9410217Z ##[group]Operating System
+2026-12-07T02:28:08.9410984Z Ubuntu
+2026-12-07T02:28:08.9411737Z 26.04.1
+2026-12-07T02:28:08.9412480Z LTS
+2026-12-07T02:28:08.9413113Z ##[endgroup]
+2026-12-07T02:28:08.9413875Z ##[group]Runner Image
+2026-12-07T02:28:08.9414591Z Image: ubuntu-26.04
+2026-12-07T02:28:08.9415322Z Version: 20261129.15.1
+2026-12-07T02:28:08.9416966Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T02:28:08.9419232Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T02:28:08.9420454Z ##[endgroup]
+2026-12-07T02:28:08.9422072Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T02:28:08.9424314Z Contents: read
+2026-12-07T02:28:08.9425143Z Metadata: read
+2026-12-07T02:28:08.9425893Z ##[endgroup]
+2026-12-07T02:28:08.9428741Z Secret source: Actions
+2026-12-07T02:28:08.9429977Z Cache mode: write
+2026-12-07T02:28:08.9430879Z Prepare workflow directory
+2026-12-07T02:28:09.0053709Z Prepare all required actions
+2026-12-07T02:28:09.0135778Z Getting action download info
+2026-12-07T02:28:09.3654975Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-07T02:28:09.5671641Z Complete job name: planner
+2026-12-07T02:28:09.6446342Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-07T02:28:09.6447169Z with:
+2026-12-07T02:28:09.6447573Z   repository: obartra/proof-reducer
+2026-12-07T02:28:09.6451102Z   token: ***
+2026-12-07T02:28:09.6451459Z   ssh-strict: true
+2026-12-07T02:28:09.6451823Z   ssh-user: git
+2026-12-07T02:28:09.6452190Z   persist-credentials: true
+2026-12-07T02:28:09.6452594Z   clean: true
+2026-12-07T02:28:09.6452958Z   sparse-checkout-cone-mode: true
+2026-12-07T02:28:09.6453373Z   fetch-depth: 1
+2026-12-07T02:28:09.6453726Z   fetch-tags: false
+2026-12-07T02:28:09.6454086Z   show-progress: true
+2026-12-07T02:28:09.6454450Z   lfs: false
+2026-12-07T02:28:09.6454791Z   submodules: false
+2026-12-07T02:28:09.6455156Z   set-safe-directory: true
+2026-12-07T02:28:09.6455695Z env:
+2026-12-07T02:28:09.6456041Z   STAGE1_DISPOSABLE_FIXTURE: 1
+2026-12-07T02:28:09.6456439Z ##[endgroup]
+2026-12-07T02:28:10.1681837Z Syncing repository: obartra/proof-reducer
+2026-12-07T02:28:10.1683655Z ##[group]Getting Git version info
+2026-12-07T02:28:10.1684344Z Working directory is '${HOME}/work/proof-reducer/proof-reducer'
+2026-12-07T02:28:10.1685333Z [command]/usr/bin/git version
+2026-12-07T02:28:10.1685779Z git version 2.56.1
+2026-12-07T02:28:10.1687168Z ##[endgroup]
+2026-12-07T02:28:10.1691044Z Temporarily overriding HOME='${HOME}/work/_temp/883858d8-b0ba-4b8a-a34c-46804becaba4' before making global git config changes
+2026-12-07T02:28:10.1692262Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:28:10.1693295Z [command]/usr/bin/git config --global --add safe.directory ${HOME}/work/proof-reducer/proof-reducer
+2026-12-07T02:28:10.1822968Z Deleting the contents of '${HOME}/work/proof-reducer/proof-reducer'
+2026-12-07T02:28:10.1827050Z ##[group]Initializing the repository
+2026-12-07T02:28:10.1833133Z [command]/usr/bin/git init ${HOME}/work/proof-reducer/proof-reducer
+2026-12-07T02:28:10.1915009Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T02:28:10.1916455Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T02:28:10.1918159Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T02:28:10.1919071Z hint: call:
+2026-12-07T02:28:10.1919522Z hint:
+2026-12-07T02:28:10.1920254Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T02:28:10.1921396Z hint:
+2026-12-07T02:28:10.1923004Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T02:28:10.1924537Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T02:28:10.1925947Z hint:
+2026-12-07T02:28:10.1928691Z hint: 	git branch -m <name>
+2026-12-07T02:28:10.1929643Z hint:
+2026-12-07T02:28:10.1930720Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T02:28:10.1932492Z Initialized empty Git repository in ${HOME}/work/proof-reducer/proof-reducer/.git/
+2026-12-07T02:28:10.1936159Z [command]/usr/bin/git remote add origin https://github.com/obartra/proof-reducer
+2026-12-07T02:28:10.1983234Z ##[endgroup]
+2026-12-07T02:28:10.1984568Z ##[group]Disabling automatic garbage collection
+2026-12-07T02:28:10.1986385Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T02:28:10.2023659Z ##[endgroup]
+2026-12-07T02:28:10.2024943Z ##[group]Setting up auth
+2026-12-07T02:28:10.2028854Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:28:10.2077264Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:28:10.4683111Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:28:10.4718965Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:28:10.4966022Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T02:28:10.5008788Z ##[endgroup]
+2026-12-07T02:28:10.5010393Z ##[group]Fetching the repository
+2026-12-07T02:28:10.5019497Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +541cea516b48efec4c6f276e4c9671e79aff40b3:refs/remotes/origin/codex/stage2-folding
+2026-12-07T02:28:13.5637756Z From https://github.com/obartra/proof-reducer
+2026-12-07T02:28:13.5639115Z  * [new ref]         541cea516b48efec4c6f276e4c9671e79aff40b3 -> origin/codex/stage2-folding
+2026-12-07T02:28:13.5644007Z ##[endgroup]
+2026-12-07T02:28:13.5644763Z ##[group]Determining the checkout info
+2026-12-07T02:28:13.5645564Z ##[endgroup]
+2026-12-07T02:28:13.5646323Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T02:28:13.5695215Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T02:28:13.5734831Z ##[group]Checking out the ref
+2026-12-07T02:28:13.5741660Z [command]/usr/bin/git checkout --progress --force -B codex/stage2-folding refs/remotes/origin/codex/stage2-folding
+2026-12-07T02:28:14.1048130Z Switched to a new branch 'codex/stage2-folding'
+2026-12-07T02:28:14.1057151Z branch 'codex/stage2-folding' set up to track 'origin/codex/stage2-folding'.
+2026-12-07T02:28:14.1100251Z ##[endgroup]
+2026-12-07T02:28:14.1244193Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T02:28:14.1309614Z 541cea516b48efec4c6f276e4c9671e79aff40b3
+2026-12-07T02:28:14.1569182Z ##[group]Run python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory stage2.test_measure stage2.test_folding stage2.test_costs stage2.test_scheduling stage2.test_external
+2026-12-07T02:28:14.1570972Z [36;1mpython3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory stage2.test_measure stage2.test_folding stage2.test_costs stage2.test_scheduling stage2.test_external[0m
+2026-12-07T02:28:14.1604599Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:28:14.1604827Z env:
+2026-12-07T02:28:14.1605009Z   STAGE1_DISPOSABLE_FIXTURE: 1
+2026-12-07T02:28:14.1605216Z ##[endgroup]
+2026-12-07T02:28:14.7732221Z test_bisects_modules_then_commands (stage1.fixture.PlannerFixtures.test_bisects_modules_then_commands) ... ok
+2026-12-07T02:28:14.9259257Z test_candidate_uses_the_same_read_only_packages (stage1.fixture.PlannerFixtures.test_candidate_uses_the_same_read_only_packages) ... ok
+2026-12-07T02:28:14.9279005Z test_conservative_plan (stage1.fixture.PlannerFixtures.test_conservative_plan) ... ok
+2026-12-07T02:28:14.9292926Z test_planner_keeps_shared_theorem_copies (stage1.fixture.PlannerFixtures.test_planner_keeps_shared_theorem_copies) ... ok
+2026-12-07T02:28:14.9294861Z test_accounting_partitions_actual_retention_without_guessing_uninspected_syntax (stage1.test_mechanics.MechanicsFixtures.test_accounting_partitions_actual_retention_without_guessing_uninspected_syntax) ... ok
+2026-12-07T02:28:14.9315936Z test_audit_and_probe_refuse_nested_output_before_writing_a_verified_input (stage1.test_mechanics.MechanicsFixtures.test_audit_and_probe_refuse_nested_output_before_writing_a_verified_input) ... ok
+2026-12-07T02:28:14.9318784Z test_bounded_pilot_prefers_target_dependents_over_foundational_imports (stage1.test_mechanics.MechanicsFixtures.test_bounded_pilot_prefers_target_dependents_over_foundational_imports) ... ok
+2026-12-07T02:28:14.9353961Z test_bulk_frontier_preserves_canonical_owner_and_later_theorem_proof (stage1.test_mechanics.MechanicsFixtures.test_bulk_frontier_preserves_canonical_owner_and_later_theorem_proof) ... ok
+2026-12-07T02:28:14.9496542Z test_closure_copy_preserves_build_state_without_copying_unrelated_source (stage1.test_mechanics.MechanicsFixtures.test_closure_copy_preserves_build_state_without_copying_unrelated_source) ... ok
+2026-12-07T02:28:14.9499209Z test_failed_declaration_trial_preserves_verified_module_cut (stage1.test_mechanics.MechanicsFixtures.test_failed_declaration_trial_preserves_verified_module_cut)
+2026-12-07T02:28:15.0699295Z Simulate a rejection after the first cut; this is not a Lean gate test. ... ok
+2026-12-07T02:28:15.0700577Z test_import_graph_cycles_terminate (stage1.test_mechanics.MechanicsFixtures.test_import_graph_cycles_terminate) ... ok
+2026-12-07T02:28:15.0702514Z test_incomplete_retained_source_scope_cannot_supply_whole_package_totals (stage1.test_mechanics.MechanicsFixtures.test_incomplete_retained_source_scope_cannot_supply_whole_package_totals) ... ok
+2026-12-07T02:28:15.0704202Z test_module_aliases_count_one_source_file (stage1.test_mechanics.MechanicsFixtures.test_module_aliases_count_one_source_file) ... ok
+2026-12-07T02:28:15.0705664Z test_module_cut_ignores_outside_importers_and_needs_no_cone (stage1.test_mechanics.MechanicsFixtures.test_module_cut_ignores_outside_importers_and_needs_no_cone) ... ok
+2026-12-07T02:28:15.0774798Z test_nested_phase_budget_cannot_escape_outer_budget (stage1.test_mechanics.MechanicsFixtures.test_nested_phase_budget_cannot_escape_outer_budget) ... ok
+2026-12-07T02:28:15.0787549Z test_outside_cone_auxiliary_in_a_live_command_has_generated_family_reason (stage1.test_mechanics.MechanicsFixtures.test_outside_cone_auxiliary_in_a_live_command_has_generated_family_reason) ... ok
+2026-12-07T02:28:15.0803169Z test_probe_cli_preserves_configured_floor_and_fifteen_gb_default (stage1.test_mechanics.MechanicsFixtures.test_probe_cli_preserves_configured_floor_and_fifteen_gb_default) ... ok
+2026-12-07T02:28:15.0805934Z test_probe_maps_original_compiled_family_and_instances_last_but_never_touches_cone (stage1.test_mechanics.MechanicsFixtures.test_probe_maps_original_compiled_family_and_instances_last_but_never_touches_cone) ... ok
+2026-12-07T02:28:15.0807645Z test_probe_rebuild_budget_counts_transitive_dependents_and_import_cycles (stage1.test_mechanics.MechanicsFixtures.test_probe_rebuild_budget_counts_transitive_dependents_and_import_cycles) ... ok
+2026-12-07T02:28:15.0809755Z test_profiled_reader_changes_only_the_two_bounds_and_preserves_retained_helper (stage1.test_mechanics.MechanicsFixtures.test_profiled_reader_changes_only_the_two_bounds_and_preserves_retained_helper) ... ok
+2026-12-07T02:28:15.0811642Z test_removing_challenge_module_does_not_remove_solution_with_same_name (stage1.test_mechanics.MechanicsFixtures.test_removing_challenge_module_does_not_remove_solution_with_same_name) ... ok
+2026-12-07T02:28:15.0812743Z test_resumed_bucket_selection_keeps_instances_last_and_rejects_unknown_names (stage1.test_mechanics.MechanicsFixtures.test_resumed_bucket_selection_keeps_instances_last_and_rejects_unknown_names) ... ok
+2026-12-07T02:28:15.0910479Z test_reused_cone_refuses_changed_source_helper_cut_and_artifact (stage1.test_mechanics.MechanicsFixtures.test_reused_cone_refuses_changed_source_helper_cut_and_artifact) ... ok
+2026-12-07T02:28:15.0912459Z test_scope_and_pass_counts_do_not_label_unbuilt_declarations_as_known (stage1.test_mechanics.MechanicsFixtures.test_scope_and_pass_counts_do_not_label_unbuilt_declarations_as_known) ... ok
+2026-12-07T02:28:15.0968818Z test_scratch_cleanup_preserves_setup_state_and_evidence_subtrees (stage1.test_mechanics.MechanicsFixtures.test_scratch_cleanup_preserves_setup_state_and_evidence_subtrees) ... ok
+2026-12-07T02:28:15.1044228Z test_stream_bulk_ingestion_keeps_only_completed_modules_after_interruption (stage1.test_mechanics.MechanicsFixtures.test_stream_bulk_ingestion_keeps_only_completed_modules_after_interruption) ... ok
+2026-12-07T02:28:15.1046190Z test_trusted_challenge_is_not_a_second_solution_owner (stage1.test_mechanics.MechanicsFixtures.test_trusted_challenge_is_not_a_second_solution_owner) ... ok
+2026-12-07T02:28:15.1054147Z test_verified_whole_package_totals_match_recount_and_fallback (stage1.test_mechanics.MechanicsFixtures.test_verified_whole_package_totals_match_recount_and_fallback) ... ok
+2026-12-07T02:28:15.1665466Z test_build_capture_forwards_external_stop_and_reaps_its_group (stage1.test_sweep.SweepMechanics.test_build_capture_forwards_external_stop_and_reaps_its_group) ... ok
+2026-12-07T02:28:15.3028881Z test_build_capture_only_short_circuits_definite_compiler_errors (stage1.test_sweep.SweepMechanics.test_build_capture_only_short_circuits_definite_compiler_errors) ... ok
+2026-12-07T02:28:15.3041666Z test_checkpoint_requires_stopped_identical_mapping_and_exact_classified_subset (stage1.test_sweep.SweepMechanics.test_checkpoint_requires_stopped_identical_mapping_and_exact_classified_subset) ... ok
+2026-12-07T02:28:15.3050325Z test_full_sweep_and_classification_refuse_resolved_baseline_subtrees_before_writing (stage1.test_sweep.SweepMechanics.test_full_sweep_and_classification_refuse_resolved_baseline_subtrees_before_writing) ... ok
+2026-12-07T02:28:15.3065348Z test_imported_helper_uses_defining_file_and_counts_every_compiled_copy (stage1.test_sweep.SweepMechanics.test_imported_helper_uses_defining_file_and_counts_every_compiled_copy) ... ok
+2026-12-07T02:28:15.3067237Z test_module_leaves_first_then_command_bisection_restores_culprit (stage1.test_sweep.SweepMechanics.test_module_leaves_first_then_command_bisection_restores_culprit) ... ok
+2026-12-07T02:28:15.3088628Z test_permission_denial_requires_confirmed_absence_of_living_group_members (stage1.test_sweep.SweepMechanics.test_permission_denial_requires_confirmed_absence_of_living_group_members) ... ok
+2026-12-07T02:28:15.3108336Z test_unicode_lsp_positions_and_generated_family_retention (stage1.test_sweep.SweepMechanics.test_unicode_lsp_positions_and_generated_family_retention) ... ok
+2026-12-07T02:28:15.3113782Z test_wrappers_stop_at_namespace_and_include_only_contiguous_in_prefixes (stage1.test_sweep.SweepMechanics.test_wrappers_stop_at_namespace_and_include_only_contiguous_in_prefixes) ... ok
+2026-12-07T02:28:15.3357535Z test_admission_reserves_growth_and_shutdown_before_child_start (stage1.test_references.ReferenceMechanics.test_admission_reserves_growth_and_shutdown_before_child_start) ... ok
+2026-12-07T02:28:15.3373446Z test_b_retains_nonhint_references_from_restored_a_callers (stage1.test_references.ReferenceMechanics.test_b_retains_nonhint_references_from_restored_a_callers) ... ok
+2026-12-07T02:28:15.3408297Z test_batch_index_matches_reference_fixpoint_for_each_prefix (stage1.test_references.ReferenceMechanics.test_batch_index_matches_reference_fixpoint_for_each_prefix) ... ok
+2026-12-07T02:28:15.3432422Z test_batch_planner_skips_large_fanout_without_deleting_a_kept_dependency (stage1.test_references.ReferenceMechanics.test_batch_planner_skips_large_fanout_without_deleting_a_kept_dependency) ... ok
+2026-12-07T02:28:15.3436518Z test_compound_hint_and_aesop_add_are_whole_atomic_hint_entries (stage1.test_references.ReferenceMechanics.test_compound_hint_and_aesop_add_are_whole_atomic_hint_entries) ... ok
+2026-12-07T02:28:15.3454985Z test_copy_refuses_before_creating_destination_at_observed_low (stage1.test_references.ReferenceMechanics.test_copy_refuses_before_creating_destination_at_observed_low) ... ok
+2026-12-07T02:28:15.3472756Z test_descendant_requires_exact_frozen_ancestor_and_mapped_monotone_cuts (stage1.test_references.ReferenceMechanics.test_descendant_requires_exact_frozen_ancestor_and_mapped_monotone_cuts) ... ok
+2026-12-07T02:28:15.4824713Z test_disk_regression_9255538688_bytes_refuses_every_next_step (stage1.test_references.ReferenceMechanics.test_disk_regression_9255538688_bytes_refuses_every_next_step) ... ok
+2026-12-07T02:28:15.4828084Z test_empty_only_list_preserves_only_and_comments_unicode_offsets (stage1.test_references.ReferenceMechanics.test_empty_only_list_preserves_only_and_comments_unicode_offsets) ... ok
+2026-12-07T02:28:15.4854716Z test_explicit_relaxed_subset_keeps_excluded_consumers_as_anchors (stage1.test_references.ReferenceMechanics.test_explicit_relaxed_subset_keeps_excluded_consumers_as_anchors) ... ok
+2026-12-07T02:28:15.4876678Z test_failed_artifacts_are_budgeted_when_the_next_batch_edits_another_module (stage1.test_references.ReferenceMechanics.test_failed_artifacts_are_budgeted_when_the_next_batch_edits_another_module) ... ok
+2026-12-07T02:28:15.4917727Z test_failed_batch_cleanup_keeps_setup_logs_cache_and_unchanged_artifacts (stage1.test_references.ReferenceMechanics.test_failed_batch_cleanup_keeps_setup_logs_cache_and_unchanged_artifacts) ... ok
+2026-12-07T02:28:15.4948510Z test_failed_clone_cannot_fall_back_to_unadmitted_full_copy (stage1.test_references.ReferenceMechanics.test_failed_clone_cannot_fall_back_to_unadmitted_full_copy) ... ok
+2026-12-07T02:28:15.5082887Z test_finalization_margin_cannot_lower_the_hard_floor_or_go_negative (stage1.test_references.ReferenceMechanics.test_finalization_margin_cannot_lower_the_hard_floor_or_go_negative) ... ok
+2026-12-07T02:28:15.5085081Z test_fixpoint_ignores_dead_cycles_but_propagates_surviving_anchors (stage1.test_references.ReferenceMechanics.test_fixpoint_ignores_dead_cycles_but_propagates_surviving_anchors) ... ok
+2026-12-07T02:28:15.5112814Z test_frozen_helper_owner_protects_its_possible_source_creator (stage1.test_references.ReferenceMechanics.test_frozen_helper_owner_protects_its_possible_source_creator) ... ok
+2026-12-07T02:28:15.5114849Z test_generated_relaxation_keeps_source_anchors_and_drops_only_named_guards (stage1.test_references.ReferenceMechanics.test_generated_relaxation_keeps_source_anchors_and_drops_only_named_guards) ... ok
+2026-12-07T02:28:15.5117830Z test_generated_relaxation_never_removes_a_cone_owned_family_or_other_bucket (stage1.test_references.ReferenceMechanics.test_generated_relaxation_never_removes_a_cone_owned_family_or_other_bucket) ... ok
+2026-12-07T02:28:15.5120497Z test_generated_relaxation_separates_withdrawn_a_and_source_closed_new_a (stage1.test_references.ReferenceMechanics.test_generated_relaxation_separates_withdrawn_a_and_source_closed_new_a) ... ok
+2026-12-07T02:28:15.5125564Z test_hint_stripping_never_touches_statement_or_compound_term (stage1.test_references.ReferenceMechanics.test_hint_stripping_never_touches_statement_or_compound_term) ... ok
+2026-12-07T02:28:15.5131332Z test_host_delta_at_44978925568_bytes_is_not_an_allocation_cap (stage1.test_references.ReferenceMechanics.test_host_delta_at_44978925568_bytes_is_not_an_allocation_cap) ... ok
+2026-12-07T02:28:15.5133698Z test_inventory_partition_is_a_group_not_individual_blame (stage1.test_references.ReferenceMechanics.test_inventory_partition_is_a_group_not_individual_blame) ... ok
+2026-12-07T02:28:15.5168975Z test_inventory_recovery_binds_input_and_closes_restored_dependencies (stage1.test_references.ReferenceMechanics.test_inventory_recovery_binds_input_and_closes_restored_dependencies) ... ok
+2026-12-07T02:28:15.5179395Z test_inventory_rejection_cache_is_exact_and_never_accepts_or_caches_resource_failure (stage1.test_references.ReferenceMechanics.test_inventory_rejection_cache_is_exact_and_never_accepts_or_caches_resource_failure) ... ok
+2026-12-07T02:28:15.5181225Z test_lexical_probe_never_drops_resolved_source_edges_or_other_producers (stage1.test_references.ReferenceMechanics.test_lexical_probe_never_drops_resolved_source_edges_or_other_producers) ... ok
+2026-12-07T02:28:15.5198829Z test_private_warm_workspace_rejects_published_or_changed_source (stage1.test_references.ReferenceMechanics.test_private_warm_workspace_rejects_published_or_changed_source) ... ok
+2026-12-07T02:28:15.5200827Z test_quoted_templates_and_non_hint_lists_are_untouched (stage1.test_references.ReferenceMechanics.test_quoted_templates_and_non_hint_lists_are_untouched) ... ok
+2026-12-07T02:28:15.5220122Z test_reference_backstop_respects_compiled_binding_and_import_visibility (stage1.test_references.ReferenceMechanics.test_reference_backstop_respects_compiled_binding_and_import_visibility) ... ok
+2026-12-07T02:28:15.5231676Z test_resource_fallback_requires_same_completed_space_refusal (stage1.test_references.ReferenceMechanics.test_resource_fallback_requires_same_completed_space_refusal) ... ok
+2026-12-07T02:28:15.5233548Z test_restoring_a_caller_restores_its_transitive_a_dependencies (stage1.test_references.ReferenceMechanics.test_restoring_a_caller_restores_its_transitive_a_dependencies) ... ok
+2026-12-07T02:28:15.5252351Z test_same_path_retry_seeds_missing_payload_and_preserves_setup (stage1.test_references.ReferenceMechanics.test_same_path_retry_seeds_missing_payload_and_preserves_setup) ... ok
+2026-12-07T02:28:15.5269711Z test_space_prefix_closes_source_dependencies_and_bounds_import_fanout (stage1.test_references.ReferenceMechanics.test_space_prefix_closes_source_dependencies_and_bounds_import_fanout) ... ok
+2026-12-07T02:28:15.5271571Z test_a_cone_owning_referrer_never_becomes_eligible (stage1.test_reference_explain.ExplainMechanics.test_a_cone_owning_referrer_never_becomes_eligible) ... ok
+2026-12-07T02:28:15.5278473Z test_existing_evidence_and_input_trees_are_never_output (stage1.test_reference_explain.ExplainMechanics.test_existing_evidence_and_input_trees_are_never_output) ... ok
+2026-12-07T02:28:15.5280801Z test_lexical_relaxation_keeps_real_and_generation_dependencies (stage1.test_reference_explain.ExplainMechanics.test_lexical_relaxation_keeps_real_and_generation_dependencies) ... ok
+2026-12-07T02:28:15.5282533Z test_relaxed_syntax_referrer_with_a_cone_caller_still_anchors_c (stage1.test_reference_explain.ExplainMechanics.test_relaxed_syntax_referrer_with_a_cone_caller_still_anchors_c) ... ok
+2026-12-07T02:28:15.5284134Z test_relaxed_unreferenced_syntax_family_can_unlock_c (stage1.test_reference_explain.ExplainMechanics.test_relaxed_unreferenced_syntax_family_can_unlock_c) ... ok
+2026-12-07T02:28:15.5285985Z test_relaxing_one_of_two_independent_policies_does_not_unlock_c (stage1.test_reference_explain.ExplainMechanics.test_relaxing_one_of_two_independent_policies_does_not_unlock_c) ... ok
+2026-12-07T02:28:15.5287718Z test_successful_hint_relaxation_changes_only_authorized_b_hint_edges (stage1.test_reference_explain.ExplainMechanics.test_successful_hint_relaxation_changes_only_authorized_b_hint_edges) ... ok
+2026-12-07T02:28:15.5289599Z test_unmapped_policy_matches_the_source_mapping_bucket (stage1.test_reference_explain.ExplainMechanics.test_unmapped_policy_matches_the_source_mapping_bucket) ... ok
+2026-12-07T02:28:15.5291404Z test_withdrawn_a_is_held_fixed_when_another_policy_is_relaxed (stage1.test_reference_explain.ExplainMechanics.test_withdrawn_a_is_held_fixed_when_another_policy_is_relaxed) ... ok
+2026-12-07T02:28:15.5293133Z test_zero_constant_policy_referrers_are_included_and_keep_their_callers (stage1.test_reference_explain.ExplainMechanics.test_zero_constant_policy_referrers_are_included_and_keep_their_callers) ... ok
+2026-12-07T02:28:15.7463596Z test_changed_and_shorter_fresh_export_is_not_replaced_by_seed (stage1.test_export_capture.ExportCaptureFixtures.test_changed_and_shorter_fresh_export_is_not_replaced_by_seed) ... ok
+2026-12-07T02:28:15.8481310Z test_changed_seed_is_rejected_without_an_output (stage1.test_export_capture.ExportCaptureFixtures.test_changed_seed_is_rejected_without_an_output) ... ok
+2026-12-07T02:28:15.9455776Z test_existing_evidence_is_never_replaced (stage1.test_export_capture.ExportCaptureFixtures.test_existing_evidence_is_never_replaced) ... ok
+2026-12-07T02:28:16.0827018Z test_failed_export_never_has_a_complete_receipt (stage1.test_export_capture.ExportCaptureFixtures.test_failed_export_never_has_a_complete_receipt) ... ok
+2026-12-07T02:28:16.1739919Z test_identical_fresh_export_writes_no_proof_blocks (stage1.test_export_capture.ExportCaptureFixtures.test_identical_fresh_export_writes_no_proof_blocks) ... ok
+2026-12-07T02:28:16.2256219Z test_unknown_child_signal_propagates_and_cannot_be_retried_as_a_proof_failure (stage1.test_export_capture.ExportCaptureFixtures.test_unknown_child_signal_propagates_and_cannot_be_retried_as_a_proof_failure) ... ok
+2026-12-07T02:28:16.2258348Z test_accounting_uses_actual_surviving_copies (stage1.test_expected_inventory.ExpectedInventory.test_accounting_uses_actual_surviving_copies) ... ok
+2026-12-07T02:28:16.2261297Z test_disappearance_in_other_modules_and_owner_move (stage1.test_expected_inventory.ExpectedInventory.test_disappearance_in_other_modules_and_owner_move) ... ok
+2026-12-07T02:28:16.2263503Z test_manifest_binds_edits_and_baseline (stage1.test_expected_inventory.ExpectedInventory.test_manifest_binds_edits_and_baseline) ... ok
+2026-12-07T02:28:16.2330243Z test_publication_recomputes_allowance_and_checks_actual_hash (stage1.test_expected_inventory.ExpectedInventory.test_publication_recomputes_allowance_and_checks_actual_hash) ... ok
+2026-12-07T02:28:16.2339959Z test_retained_owner_cone_and_unrecognized_names_are_not_allowances (stage1.test_expected_inventory.ExpectedInventory.test_retained_owner_cone_and_unrecognized_names_are_not_allowances) ... ok
+2026-12-07T02:28:16.2341775Z test_source_authored_generated_looking_name_is_exact (stage1.test_expected_inventory.ExpectedInventory.test_source_authored_generated_looking_name_is_exact) ... ok
+2026-12-07T02:28:16.2343280Z test_unexpected_changes_still_fail (stage1.test_expected_inventory.ExpectedInventory.test_unexpected_changes_still_fail) ... ok
+2026-12-07T02:28:16.2344799Z test_authored_generated_looking_name_is_source_exact (stage1.test_expected_inventory.GeneratedAudit.test_authored_generated_looking_name_is_source_exact) ... ok
+2026-12-07T02:28:16.2346523Z test_cone_helpers_are_audited_not_source_exemptions (stage1.test_expected_inventory.GeneratedAudit.test_cone_helpers_are_audited_not_source_exemptions) ... ok
+2026-12-07T02:28:16.2363723Z test_dependency_helpers_are_bound_to_cached_source_anchors (stage1.test_expected_inventory.GeneratedAudit.test_dependency_helpers_are_bound_to_cached_source_anchors) ... ok
+2026-12-07T02:28:16.2366828Z test_module_private_match_copies_and_new_numbering (stage1.test_expected_inventory.GeneratedAudit.test_module_private_match_copies_and_new_numbering) ... ok
+2026-12-07T02:28:16.2369365Z test_retained_owner_churn_is_recorded (stage1.test_expected_inventory.GeneratedAudit.test_retained_owner_churn_is_recorded) ... ok
+2026-12-07T02:28:16.2379071Z test_unplanned_source_and_unknown_changes_fail (stage1.test_expected_inventory.GeneratedAudit.test_unplanned_source_and_unknown_changes_fail) ... ok
+2026-12-07T02:28:16.2380444Z test_default_argument (stage2.test_measure.Boundaries.test_default_argument) ... ok
+2026-12-07T02:28:16.2381612Z test_let_in_statement (stage2.test_measure.Boundaries.test_let_in_statement) ... ok
+2026-12-07T02:28:16.2382456Z test_proof_local_let (stage2.test_measure.Boundaries.test_proof_local_let) ... ok
+2026-12-07T02:28:16.2383249Z test_unicode (stage2.test_measure.Boundaries.test_unicode) ... ok
+2026-12-07T02:28:16.2472330Z test_active_workspace_restore_rewrites_original_bytes (stage2.test_folding.FoldingFixtures.test_active_workspace_restore_rewrites_original_bytes) ... ok
+2026-12-07T02:28:16.2474597Z test_complete_source_application (stage2.test_folding.FoldingFixtures.test_complete_source_application) ... ok
+2026-12-07T02:28:16.2476088Z test_disk_plan_uses_only_changes_relative_to_built_seed (stage2.test_folding.FoldingFixtures.test_disk_plan_uses_only_changes_relative_to_built_seed) ... ok
+2026-12-07T02:28:16.2477811Z test_global_capture_into_computational_caller_is_held (stage2.test_folding.FoldingFixtures.test_global_capture_into_computational_caller_is_held) ... ok
+2026-12-07T02:28:16.2487248Z test_identical_locals_and_inferred_have (stage2.test_folding.FoldingFixtures.test_identical_locals_and_inferred_have) ... ok
+2026-12-07T02:28:16.2488800Z test_kernel_failure_is_not_a_compiler_retry (stage2.test_folding.FoldingFixtures.test_kernel_failure_is_not_a_compiler_retry) ... ok
+2026-12-07T02:28:16.2490373Z test_multiline_statement_keeps_let_chain_at_one_margin (stage2.test_folding.FoldingFixtures.test_multiline_statement_keeps_let_chain_at_one_margin) ... ok
+2026-12-07T02:28:16.2491937Z test_original_default_binder_not_a_proof_boundary (stage2.test_folding.FoldingFixtures.test_original_default_binder_not_a_proof_boundary) ... ok
+2026-12-07T02:28:16.2493117Z test_overlap_refused (stage2.test_folding.FoldingFixtures.test_overlap_refused) ... ok
+2026-12-07T02:28:16.2494176Z test_partial_and_tactic_argument_refused (stage2.test_folding.FoldingFixtures.test_partial_and_tactic_argument_refused) ... ok
+2026-12-07T02:28:16.2503044Z test_pending_writes_do_not_count_replayed_modules_as_built (stage2.test_folding.FoldingFixtures.test_pending_writes_do_not_count_replayed_modules_as_built) ... ok
+2026-12-07T02:28:16.2504724Z test_private_generated_owner_preserves_source_guard (stage2.test_folding.FoldingFixtures.test_private_generated_owner_preserves_source_guard) ... ok
+2026-12-07T02:28:16.2514420Z test_setup_bound_accounts_for_each_relocated_import_path (stage2.test_folding.FoldingFixtures.test_setup_bound_accounts_for_each_relocated_import_path) ... ok
+2026-12-07T02:28:16.2515778Z test_signature_context (stage2.test_folding.FoldingFixtures.test_signature_context) ... ok
+2026-12-07T02:28:16.2548576Z test_wrapper_dot_desugaring (stage2.test_folding.FoldingFixtures.test_wrapper_dot_desugaring) ... ok
+2026-12-07T02:28:16.2566344Z test_legacy_timing_logs_use_the_external_location_view (stage2.test_costs.CostLedgerTests.test_legacy_timing_logs_use_the_external_location_view) ... ok
+2026-12-07T02:28:16.2578502Z test_module_timings_allocate_shared_wall_and_charge_retries (stage2.test_costs.CostLedgerTests.test_module_timings_allocate_shared_wall_and_charge_retries) ... ok
+2026-12-07T02:28:16.2606708Z test_published_partial_pilot_keeps_unfinished_commands_held (stage2.test_costs.CostLedgerTests.test_published_partial_pilot_keeps_unfinished_commands_held) ... ok
+2026-12-07T02:28:16.2609110Z test_restart_keeps_failed_controller_cost_in_scaling_guard (stage2.test_costs.CostLedgerTests.test_restart_keeps_failed_controller_cost_in_scaling_guard) ... ok
+2026-12-07T02:28:16.2620273Z test_retries_charged_to_changed_fold_and_restoration_work_preserved (stage2.test_costs.CostLedgerTests.test_retries_charged_to_changed_fold_and_restoration_work_preserved) ... ok
+2026-12-07T02:28:16.2649483Z test_successful_compiler_retries_do_not_count_as_restores (stage2.test_costs.CostLedgerTests.test_successful_compiler_retries_do_not_count_as_restores) ... ok
+2026-12-07T02:28:16.2651323Z test_admission_never_fragments_below_one_hundred (stage2.test_scheduling.SchedulingTests.test_admission_never_fragments_below_one_hundred) ... ok
+2026-12-07T02:28:16.2653423Z test_build_cannot_consume_the_inventory_and_gate_window (stage2.test_scheduling.SchedulingTests.test_build_cannot_consume_the_inventory_and_gate_window) ... ok
+2026-12-07T02:28:16.2697408Z test_cleanup_protects_published_current_and_setup_references (stage2.test_scheduling.SchedulingTests.test_cleanup_protects_published_current_and_setup_references) ... ok
+2026-12-07T02:28:16.2699406Z test_completed_copy_time_can_extend_build_without_spending_gate_reserve (stage2.test_scheduling.SchedulingTests.test_completed_copy_time_can_extend_build_without_spending_gate_reserve) ... ok
+2026-12-07T02:28:16.2701211Z test_current_coordinates_reject_changed_command (stage2.test_scheduling.SchedulingTests.test_current_coordinates_reject_changed_command) ... ok
+2026-12-07T02:28:16.2708641Z test_deadline_is_explicit_and_timezone_aware (stage2.test_scheduling.SchedulingTests.test_deadline_is_explicit_and_timezone_aware) ... ok
+2026-12-07T02:28:16.2789911Z test_fresh_calls_use_published_ranges_and_current_native_metadata (stage2.test_scheduling.SchedulingTests.test_fresh_calls_use_published_ranges_and_current_native_metadata) ... ok
+2026-12-07T02:28:16.2791873Z test_grh_remainder_is_not_lost_to_nonvanishing_batch_floor (stage2.test_scheduling.SchedulingTests.test_grh_remainder_is_not_lost_to_nonvanishing_batch_floor) ... ok
+2026-12-07T02:28:16.2834877Z test_module_groups_and_tail_rebalance (stage2.test_scheduling.SchedulingTests.test_module_groups_and_tail_rebalance) ... ok
+2026-12-07T02:28:16.2854466Z test_restart_keeps_frozen_cohort_final_restores_and_learned_forms (stage2.test_scheduling.SchedulingTests.test_restart_keeps_frozen_cohort_final_restores_and_learned_forms) ... ok
+2026-12-07T02:28:16.2856370Z test_shorter_pilot_window_keeps_every_finalization_reserve (stage2.test_scheduling.SchedulingTests.test_shorter_pilot_window_keeps_every_finalization_reserve) ... ok
+2026-12-07T02:28:16.2869490Z test_approved_alias_selects_drive_without_testing_target_existence (stage2.test_external.ExternalVolumeTests.test_approved_alias_selects_drive_without_testing_target_existence) ... ok
+2026-12-07T02:28:16.2872106Z test_disconnect_cannot_become_an_internal_directory_or_new_device (stage2.test_external.ExternalVolumeTests.test_disconnect_cannot_become_an_internal_directory_or_new_device) ... ok
+2026-12-07T02:28:16.2881642Z test_external_sixty_gb_and_internal_fifteen_gb_are_separate (stage2.test_external.ExternalVolumeTests.test_external_sixty_gb_and_internal_fifteen_gb_are_separate) ... ok
+2026-12-07T02:28:16.2902057Z test_fold_repair_preserves_published_wrappers (stage2.test_external.ExternalVolumeTests.test_fold_repair_preserves_published_wrappers) ... ok
+2026-12-07T02:28:16.4019818Z test_launch_rejects_internal_mount_replacement_before_creating_lock (stage2.test_external.ExternalVolumeTests.test_launch_rejects_internal_mount_replacement_before_creating_lock) ... ok
+2026-12-07T02:28:16.4039005Z test_location_view_never_rewrites_statement_literals (stage2.test_external.ExternalVolumeTests.test_location_view_never_rewrites_statement_literals) ... ok
+2026-12-07T02:28:16.4064139Z test_uuid_and_ownership_are_mandatory (stage2.test_external.ExternalVolumeTests.test_uuid_and_ownership_are_mandatory) ... ok
+2026-12-07T02:28:16.4064974Z 
+2026-12-07T02:28:16.4065470Z /tmp/stage1-simulated-rollback-oy_s417h/output/result
+2026-12-07T02:28:16.4066552Z ----------------------------------------------------------------------
+2026-12-07T02:28:16.4067183Z Ran 141 tests in 1.634s
+2026-12-07T02:28:16.4067501Z 
+2026-12-07T02:28:16.4067721Z OK
+2026-12-07T02:28:16.4403860Z Post job cleanup.
+2026-12-07T02:28:16.5132211Z [command]/usr/bin/git version
+2026-12-07T02:28:16.5170462Z git version 2.56.1
+2026-12-07T02:28:16.5235478Z Temporarily overriding HOME='${HOME}/work/_temp/f084feda-3abd-4e3d-8c8b-771796f90c73' before making global git config changes
+2026-12-07T02:28:16.5236666Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:28:16.5241199Z [command]/usr/bin/git config --global --add safe.directory ${HOME}/work/proof-reducer/proof-reducer
+2026-12-07T02:28:16.5281156Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:28:16.5316647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:28:16.5589769Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:28:16.5620477Z http.https://github.com/.extraheader
+2026-12-07T02:28:16.5629483Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T02:28:16.5664882Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:28:16.6053607Z Cleaning up orphan processes
+2026-12-07T02:28:16.6349231Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

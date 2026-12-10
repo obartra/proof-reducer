@@ -1,0 +1,26 @@
+{
+  "at": 1796340075.893464,
+  "source_files": [
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-new-a-soundness-findings.json.gz",
+      "sha256": "cc31a966121c730ec94bc681b5431dfaab8288c52ab3f6980b7eb56e68e0e751"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-new-a-known-checkpoint-stop.json",
+      "sha256": "beca6b3d87db65ebee1b7b258e6352568ca49d74e7c059262cb21b00cec6bd32"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/realization-mechanism-sources.json",
+      "sha256": "b4828ade31c4b4ac442ffabfff4c91e68a1fc4dd16d535fa05351df4efc9a9d4"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/first-realizer-source-examples.json",
+      "sha256": "0ef93add391e8d33fcc8765e751ac561185ae64dd586e6d71235f6a7f3ad6dc3"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-tested-recovery-plan.json",
+      "sha256": "0c83224a28275487569a611307583002496c88fe8ff6715ef37e26af7ae7937f"
+    }
+  ],
+  "note": "Source builds passed; inventory rejected both trials. Known owned stop; no proof result promoted. Setup payload remains protected, separate proposal pending."
+}

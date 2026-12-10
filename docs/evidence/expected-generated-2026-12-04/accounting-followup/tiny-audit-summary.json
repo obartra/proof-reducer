@@ -1,0 +1,215 @@
+{
+  "buckets": {
+    "decorated_or_attribute_referenced": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "generated_family_or_ownership_mismatch": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "instance": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "other": {
+      "count": 1,
+      "examples": [
+        {
+          "bucket": "other",
+          "key": [
+            "shadowDead"
+          ],
+          "module": "Left",
+          "name": "shadowDead",
+          "reason": "ordinary command retained by bounded plan or restored after a failed trial"
+        }
+      ],
+      "reasons": {
+        "ordinary command retained by bounded plan or restored after a failed trial": 1
+      }
+    },
+    "removed": {
+      "count": 2,
+      "examples": [
+        {
+          "bucket": "removed",
+          "key": [
+            "leftDead"
+          ],
+          "module": "Left",
+          "name": "leftDead",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "rightDead"
+          ],
+          "module": "Right",
+          "name": "rightDead",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        }
+      ],
+      "reasons": {
+        "outside target cone; deletion passed the unchanged gate": 2
+      }
+    },
+    "syntax_scoped_initialize": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "whole_module_import_rule": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    }
+  },
+  "closure_declarations": 4,
+  "closure_unique_keys": 4,
+  "dependency_inclusive_cone_keys": 3,
+  "inputs": {
+    "cone": {
+      "evidence": "${TMPDIR}",
+      "evidence_sha256": "da92f390555f0a7aab28e7cc86bd9a4d4c2935c4c615577cea56502288a2f249",
+      "identity_sha256": "a603b294af4625c9f051184646794527291e972630d8f1b328a1baab28718bd9",
+      "original_receipt": {
+        "batches": [
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1-generated/stage1/stream_capture.py",
+              "${TMPDIR}",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/5045d0056413266e57c625dcd7c365b10e377c52-Darwin-arm64-9f7a5672b4b9e02323f4890e3ca6a99f6880e5c44ff93ad54aaeb930f232f8ac",
+              "stream",
+              "${TMPDIR}",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796339874540729000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 41030451200,
+            "peak_rss_bytes": 300761088,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 1.229667084000539
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1-generated/stage1/stream_capture.py",
+              "${TMPDIR}",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/5045d0056413266e57c625dcd7c365b10e377c52-Darwin-arm64-9f7a5672b4b9e02323f4890e3ca6a99f6880e5c44ff93ad54aaeb930f232f8ac",
+              "stream",
+              "${TMPDIR}",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796339876942376000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 41017098240,
+            "peak_rss_bytes": 261537792,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 0.8207975840196013
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1-generated/stage1/stream_capture.py",
+              "${TMPDIR}",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/5045d0056413266e57c625dcd7c365b10e377c52-Darwin-arm64-9f7a5672b4b9e02323f4890e3ca6a99f6880e5c44ff93ad54aaeb930f232f8ac",
+              "stream",
+              "${TMPDIR}",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796339878388085000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 41017098240,
+            "peak_rss_bytes": 169443328,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 0.40859891701256856
+          }
+        ],
+        "child_seconds": 2.459063585032709,
+        "compile_seconds": 0.0014130420167930424,
+        "compressed_artifacts": true,
+        "database": "000006-stream-cone.sqlite",
+        "evidence": "000006-stream-cone.json",
+        "evidence_sha256": "da92f390555f0a7aab28e7cc86bd9a4d4c2935c4c615577cea56502288a2f249",
+        "frontier_seconds": 0.0010899580083787441,
+        "ingest_seconds": 2.075994541984983,
+        "modules_indexed": 652,
+        "peak_rss_bytes": 300761088,
+        "serialize_seconds": 0.0003440830041654408
+      },
+      "reused_from": "${TMPDIR}"
+    },
+    "cone_run": "${TMPDIR}",
+    "gate_sha256": "41f910e27ef6a8548c00515bbd8afb9514646da6d0113d001c052516b7b1a155",
+    "identity_sha256": "a603b294af4625c9f051184646794527291e972630d8f1b328a1baab28718bd9",
+    "inventory_artifacts": {
+      "Left": {
+        "artifact": "${TMPDIR}",
+        "receipt": "${TMPDIR}",
+        "receipt_sha256": "b39155dd94a35d9d33c0f455443b1ed6f124e388a1bb56ca7de1722980137715",
+        "sha256": "d733663d91942d0cc3f451536ebafd7d4e7c4e06a2188890279d54660fa4e0df",
+        "source": "${TMPDIR}"
+      },
+      "Right": {
+        "artifact": "${TMPDIR}",
+        "receipt": "${TMPDIR}",
+        "receipt_sha256": "2131f1efdafb0212fbca23b742d1af45c2b20876298e17930f6ba358e275c080",
+        "sha256": "870881cf90498158e0cd39181a13e648652c363e2df8f26f9976c3524ee708d7",
+        "source": "${TMPDIR}"
+      }
+    },
+    "inventory_from": "${TMPDIR}",
+    "published": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434",
+    "retained": "${TMPDIR}",
+    "selected": [
+      {
+        "end": 37,
+        "keys": [
+          [
+            "leftDead"
+          ]
+        ],
+        "module": "Left",
+        "start": 0,
+        "whole": false
+      },
+      {
+        "end": 38,
+        "keys": [
+          [
+            "rightDead"
+          ]
+        ],
+        "module": "Right",
+        "start": 0,
+        "whole": false
+      }
+    ]
+  },
+  "outside_cone": 3,
+  "outside_cone_kept": 1,
+  "outside_cone_kept_fraction": 0.25,
+  "records_sha256": "fba60810b998e2e2cbae4c4b08741eba4e20db5abba4beba359263e57a07e437",
+  "target_cone_declarations": 1,
+  "target_cone_unique_keys": 1,
+  "unit": "root-package compiled declaration records (module, Lean name); repeated copies counted",
+  "whole_module_rule_note": "Protects imported files, including empty files; does not itself protect declaration spans."
+}

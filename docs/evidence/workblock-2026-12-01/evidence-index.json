@@ -1,0 +1,103 @@
+{
+  "assembled_at": "2026-12-02T03:10:13.055061+01:00",
+  "branch": "stage1-trimmer",
+  "pull_request": "https://github.com/obartra/proof-reducer/pull/6",
+  "draft": true,
+  "merge_performed": false,
+  "code_ci_commit": "238bf521cea2e08f748fc3da0a1a33610c4b94ee",
+  "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+  "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+  "cost_usd": 0,
+  "rounded_runner_minutes": 57,
+  "runner_cap": 60,
+  "internal_free_floor_bytes": 15000000000,
+  "allocated_size_cap": null,
+  "rss_budget_bytes": 38654705664,
+  "minimum_recorded_post_emergency_free_bytes": 16124600320,
+  "erasure_receipts": [
+    "cleanup.json",
+    "emergency-cleanup.json",
+    "grh-live-cleanup.json",
+    "nonvanishing-full-copy-retirement.json",
+    "nonvanishing-extended-summary.json",
+    "archive-retirement-complete.json"
+  ],
+  "references": {
+    "accepted_sources": {
+      "path": "accepted-results-final-check.json",
+      "sha256": "852320f99847552ea7cbcdc5d211dd5cef4957bffe9c63a80d0a6d91d0ac334d"
+    },
+    "protected_original_grh": {
+      "path": "grh-original-final-fingerprint.json",
+      "sha256": "77e16cb9d1068fb7a717ad5edb72a7428b9fd8ed9697f6f852bd1da33ab53667"
+    },
+    "retained_closed_sources": {
+      "path": "retained-source-final-check.json",
+      "sha256": "287fa1249912c210858cb1d2a210f3ceca139448c3b1f16a666800a142c30ce0"
+    },
+    "core_cases": {
+      "path": "core-results.json",
+      "sha256": "3bc354839f40fd623e9fb6aa6c85c76004943c4e1ded7761f4de90fcca3f07db"
+    },
+    "final_case_summary": {
+      "path": "final-results.json",
+      "sha256": "686a322398f51d9778745cbdacc1b1bdd16bb035be4ebf2b8425893b590de0a9"
+    },
+    "extended_nonvanishing": {
+      "path": "nonvanishing-extended-summary.json",
+      "sha256": "6774f4096eec8a444f789d8882094844927daadae9533fc8350456bb1f622f8f"
+    },
+    "ci": {
+      "path": "ci-status.json",
+      "sha256": "863aa90e14cf4d55c637d4967109d3d67cb7a9e0f8a8691eb9e6baf9d18eb1dc"
+    },
+    "backup_copy": {
+      "path": "archive-copy-verified.json",
+      "sha256": "bf727ee64b056bb03caaf2d4e4e3c0bfa58eeb2553b6bdfdafa5c93e1bb6dc0d"
+    },
+    "backup_retirement": {
+      "path": "archive-retirement-complete.json",
+      "sha256": "99fb7e657066a2337fa8efd8dcf14909fb156cc037c0e6be661b8ad2a904ad5b"
+    },
+    "backup_location": {
+      "path": "archive-current-location.json",
+      "sha256": "c98d83d59ee1b79bd5cc0a81571eaa5ebb8be5882aa22cb96d60061e8bb4dc11"
+    },
+    "external_device": {
+      "path": "destination-device-confirmation.json",
+      "sha256": "bcd77d60e2cdda34f068bd27c9b021aa8f9ac6ace2a3f7ffbaf647396aaf4148"
+    },
+    "external_filesystem": {
+      "path": "external-filesystem-check.json",
+      "sha256": "eca06070852fc6389b6aa97f166eab1264370657783a55e855b97583bb652bc8"
+    },
+    "external_native_continuation": {
+      "path": "native-restore-continuation.json",
+      "sha256": "ad067d21e24b1fa7f155a93b861ce7e0114daf678a3c6a4e7b24910f8aa86116"
+    },
+    "inventory": {
+      "path": "inventory-final.json",
+      "sha256": "4026c0cdddfcbcd783473cda80bef4940139e796d2739574a5bc1f1397800a33"
+    },
+    "reader_experiment": {
+      "path": "grh-stream-experiment.json",
+      "sha256": "ad225c120e558785a3a63fb0e60ea6561314a0f6c6e865079169216701b0785b"
+    },
+    "frontier_experiment": {
+      "path": "grh-frontier-experiment.json",
+      "sha256": "84597eb6cb3eec91c97640403fe9019b0d4b5ce74dd9e96fd5339021ac2ef1c3"
+    },
+    "terminal_state": {
+      "path": "end-of-block.json",
+      "sha256": "6ae0933fa954b55daf1c2535f02dd21a6a2f007ce6a229746150f6fed776d03f"
+    },
+    "whole_job_rss_samples": {
+      "path": "rss-whole-job-samples.json",
+      "sha256": "6e39e0fa95caf86ff50b785fd896918f25459890e90249dc162c43a66b50b245"
+    }
+  },
+  "raw_run_root": "${HOME}/stage1-runs/overnight-1201",
+  "earlier_raw_inventories_preserved": true,
+  "production_reader_and_frontier_defaults_unmodified": true,
+  "end_of_block_snapshot_pending": false
+}

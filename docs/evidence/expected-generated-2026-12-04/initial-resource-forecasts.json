@@ -1,0 +1,42 @@
+{
+  "nonvanishing": {
+    "at": 1796379191.689858,
+    "free": 27169746944,
+    "commands": 3089,
+    "copy_budget": 3560505344,
+    "copy_basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "copy_required": 29560505344,
+    "copy_shortfall": 2390758401,
+    "whole_batch": {
+      "directly_edited_modules": 601,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 2890,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 12683329612,
+      "prospective_growth_bytes": 16110669919
+    },
+    "whole_batch_required": 42647540831,
+    "whole_batch_shortfall": 15477793888,
+    "gate_metadata_reserve": 536870912
+  },
+  "grh": {
+    "at": 1796379196.508307,
+    "free": 27157647360,
+    "commands": 177,
+    "copy_budget": 2693611520,
+    "copy_basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "copy_required": 28693611520,
+    "copy_shortfall": 1535964161,
+    "whole_batch": {
+      "directly_edited_modules": 89,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 707,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 7869602292,
+      "prospective_growth_bytes": 9950445681
+    },
+    "whole_batch_required": 42250445681,
+    "whole_batch_shortfall": 15092798322,
+    "gate_metadata_reserve": 6300000000
+  }
+}

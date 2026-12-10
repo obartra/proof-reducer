@@ -1,0 +1,21 @@
+{
+  "name": "nonvanishing-expected-A-resume1",
+  "workspace": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/candidate",
+  "manifest": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-expected-A-resume1-manifest.json",
+  "status": "complete",
+  "started_at": 1796419924.9409122,
+  "free_before": 36691468288,
+  "erased_files": 2924,
+  "erased_logical_bytes": 11369475905,
+  "kept_records": 629,
+  "kept_trace_files": 2924,
+  "kept_cache_trees": [
+    "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/candidate/.lake/packages",
+    "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/candidate/.lake/config"
+  ],
+  "authority": "Latest explicit user instruction: erase the two failed PR F build workspaces, keep records; current/baseline/published workspaces prohibited.",
+  "ended_at": 1796419925.9670851,
+  "free_after": 46538956800,
+  "host_free_change_bytes": 9847488512,
+  "measurement_note": "Observed host delta while other authorized jobs continue; APFS shared blocks and concurrent writes mean logical bytes do not equal recovered space."
+}

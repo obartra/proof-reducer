@@ -1,0 +1,214 @@
+{
+  "time": "2026-12-01T19:59:08.395574+01:00",
+  "root": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201",
+  "free_bytes": 2691145728,
+  "runs": [
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/fixture-refine",
+      "allocated_bytes": 131072,
+      "symlink": false,
+      "checkpoint.json": {
+        "complete": true
+      }
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-lean",
+      "allocated_bytes": 53964800,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-m1",
+      "allocated_bytes": 32288768,
+      "symlink": false,
+      "checkpoint.json": {
+        "phase": "baseline",
+        "complete": false,
+        "error": "lean-version failed, see 1796097477079868000-lean-version.log"
+      },
+      "identity.json": {
+        "git_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+        "targets": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ]
+      }
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-m1-bounded",
+      "allocated_bytes": 233504768,
+      "symlink": false,
+      "checkpoint.json": {
+        "phase": "baseline",
+        "complete": false,
+        "error": "index failed, see 1796105583480158000-index.log"
+      },
+      "identity.json": {
+        "git_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+        "targets": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ]
+      }
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-m1-live",
+      "allocated_bytes": 7831158784,
+      "symlink": false,
+      "checkpoint.json": {
+        "phase": "baseline",
+        "complete": false,
+        "error": "36 GiB aggregate RSS exceeded"
+      },
+      "identity.json": {
+        "git_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+        "targets": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ]
+      }
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-m1-recovered",
+      "allocated_bytes": 21832896512,
+      "symlink": false,
+      "checkpoint.json": {
+        "phase": "done",
+        "complete": true,
+        "baseline_passed": true,
+        "fallback": "Published the verified unpruned copy. wall budget exhausted",
+        "result": "work"
+      },
+      "gate.json": {
+        "fallback": "Published the verified unpruned copy. wall budget exhausted",
+        "tier": "kernel",
+        "passed": true,
+        "result": "work"
+      },
+      "identity.json": {
+        "git_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+        "targets": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ]
+      },
+      "report": "# Stage 1 result\n\nPublished the verified unpruned copy. wall budget exhausted\n\nGate tier: **kernel**. Comparator: not run (needs about 64 GB and Linux for the GRH Comparator setup).\n\nFiles 804 \u2192 804, LeanLean tokens 4512680 \u2192 4512680.\n\nRestored commands or modules after gate failures: 0.\n",
+      "result_link": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-m1-recovered/work"
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-m1-retry",
+      "allocated_bytes": 61198336,
+      "symlink": false,
+      "checkpoint.json": {
+        "phase": "baseline",
+        "complete": false,
+        "error": "lean-version failed, see 1796097524093494000-lean-version.log"
+      },
+      "identity.json": {
+        "git_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+        "targets": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ]
+      }
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-repair-src",
+      "allocated_bytes": 286720,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/grh-retained-stream",
+      "allocated_bytes": 880361472,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/mathlib-cache-434",
+      "allocated_bytes": 469360640,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/mathlib-cache-435",
+      "allocated_bytes": 473616384,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/native-helper-cache",
+      "allocated_bytes": 514420736,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/nonvanishing-m1",
+      "allocated_bytes": 25998233600,
+      "symlink": false,
+      "checkpoint.json": {
+        "phase": "baseline",
+        "complete": false,
+        "error": "index failed, see 1796115392510098000-index.log"
+      },
+      "identity.json": {
+        "git_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+        "targets": [
+          "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+        ]
+      }
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/nonvanishing-retained",
+      "allocated_bytes": 71446528,
+      "symlink": false,
+      "checkpoint.json": {
+        "phase": "done",
+        "complete": true,
+        "baseline_passed": true,
+        "fallback": "Published the verified unpruned copy. Internal disk headroom was insufficient for a pruned OAI rebuild.",
+        "result": "work"
+      },
+      "gate.json": {
+        "fallback": "Published the verified unpruned copy. Internal disk headroom was insufficient for a pruned OAI rebuild.",
+        "tier": "kernel",
+        "passed": true,
+        "result": "work"
+      },
+      "identity.json": {
+        "git_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+        "targets": [
+          "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+        ]
+      },
+      "report": "# Stage 1 result\n\nPublished the verified unpruned copy. Internal disk headroom was insufficient for a pruned OAI rebuild.\n\nGate tier: **kernel**. Comparator: not run (kernel tier approved on the native Mac runner).\n\nFiles 189309 \u2192 189309, LeanLean tokens 437103926 \u2192 437103926.\n\nRestored commands or modules after gate failures: 0.\n",
+      "work_link": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/nonvanishing-m1/work",
+      "result_link": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/nonvanishing-m1/work"
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/nonvanishing-setup",
+      "allocated_bytes": 28672,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/openai-math",
+      "allocated_bytes": 2832949248,
+      "symlink": false
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/overnight-1201/workblock-1201",
+      "allocated_bytes": 40960,
+      "symlink": false
+    }
+  ],
+  "sum_allocated_bytes": 61285888000
+}

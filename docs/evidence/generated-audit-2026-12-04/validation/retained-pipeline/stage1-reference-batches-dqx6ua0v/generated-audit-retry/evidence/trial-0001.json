@@ -1,0 +1,48 @@
+{
+  "build_passed": true,
+  "commands": 1,
+  "edits": [
+    {
+      "end": 37,
+      "keys": [
+        [
+          "leftDead"
+        ]
+      ],
+      "module": "Left",
+      "start": 0,
+      "whole": false
+    }
+  ],
+  "expected_generated_inventory": {
+    "actual": {
+      "path": "inventory-0001-actual.json.gz",
+      "sha256": "3c19faa18597576f08624cb16a8229f6b9fec1289610781cf5290adb954cd37f"
+    },
+    "check": {
+      "path": "inventory-0001-check.json",
+      "sha256": "ac79b44bb99def997b1563a80c2d029367860268c3c00e1f51ffb8440c49cc36"
+    },
+    "expected": {
+      "path": "inventory-0001-expected.json",
+      "sha256": "73c31b6fa247bdf31d8dc475283538b31e19e4f1c35afed5e96701a128c5f5b2"
+    },
+    "mapping_path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/mapping/classification.json.gz",
+    "origin": "fresh post-build inventory; pre-build allowance hash in trial receipt"
+  },
+  "free_after": 28574748672,
+  "full_gate": false,
+  "hints": [],
+  "initial_full_gate": false,
+  "inventory_passed": true,
+  "number": 1,
+  "passed": true,
+  "phase": "A",
+  "pre_build_expected_inventory": {
+    "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/evidence/inventory-0001-expected.json",
+    "sha256": "73c31b6fa247bdf31d8dc475283538b31e19e4f1c35afed5e96701a128c5f5b2"
+  },
+  "started_at": 1796404914.530936,
+  "verify": false,
+  "wall_seconds": 2.4688774999813177
+}

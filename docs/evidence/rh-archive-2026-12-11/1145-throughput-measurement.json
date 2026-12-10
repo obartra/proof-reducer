@@ -1,0 +1,60 @@
+{
+  "window": {
+    "start": "2026-12-09T10:24:59.675020+00:00",
+    "end": "2026-12-09T11:25:59.310439+00:00",
+    "wall_seconds": 3659.6089000701904,
+    "baseline_start": 6737,
+    "baseline_end": 6761,
+    "new_baseline_modules": 24,
+    "baseline_modules_per_hour": 23.60908019388161,
+    "new_component_replays": 0,
+    "new_component_source_builds": 0,
+    "new_B_source_builds": 0,
+    "all_active": true,
+    "profile_samples": 242,
+    "observed_replay_workers": {
+      "0": 3,
+      "1": 239
+    },
+    "owned_lean_mean_cpu_percent": 45.46487603305785,
+    "min_available_vnodes": 109778
+  },
+  "mix": {
+    "start": "2026-12-09T08:44:10.501550+00:00",
+    "end": "2026-12-09T11:48:53.081004+00:00",
+    "logged_hours": {
+      "active": 1.5976197475000011,
+      "idle": 1.2586185988888885
+    },
+    "logged_replay_worker_hours": {
+      "active": 1.5211163580555562,
+      "idle": 2.482944117222221
+    },
+    "idle_fraction": 0.4406560119466732,
+    "sample_covered_fraction": 0.9278036841223625
+  },
+  "conditional_eta": {
+    "remaining": 139671,
+    "measured_active_rate": 23.60908019388161,
+    "projected_idle_solo_four_worker_rate": 277.5281255964325,
+    "idle_rate_measured_at_two_workers": 137.0547665332093,
+    "new_epoch_idle_hours": 0,
+    "policy_blended_rate": 135.50003409827593,
+    "capacity_finish": "2027-01-21T10:35:48.383348+00:00",
+    "capacity_days": 42.94925118453566,
+    "with_same_observed_gap_fraction_rate": 125.71743083508615,
+    "with_same_observed_gap_fraction_finish": "2027-01-24T18:48:22.565204+00:00",
+    "active_only_finish": "2027-08-12T23:48:04.526075+00:00",
+    "limitations": "No v7 idle-only hour; four-worker idle capacity extrapolates older two-worker measured worker cost. Candidate and mapping/cleanup regime changes and larger future modules excluded; not completion commitments."
+  },
+  "snapshot": {
+    "baseline": 6769,
+    "component": 85,
+    "B_phase": "aborted-canary",
+    "free_internal": 135125614592,
+    "free_external": 338890375168,
+    "peak_rss_bytes": 11151032320,
+    "minimum_internal_free": 133138575360,
+    "minimum_external_free": 338890375168
+  }
+}

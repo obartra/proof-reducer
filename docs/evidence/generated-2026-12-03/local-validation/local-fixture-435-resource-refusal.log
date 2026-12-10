@@ -1,0 +1,16 @@
+test_reference_class_a_affected_batches_share_one_warm_workspace (stage1.fixture.IntegrationFixtures.test_reference_class_a_affected_batches_share_one_warm_workspace) ... FAIL
+
+======================================================================
+FAIL: test_reference_class_a_affected_batches_share_one_warm_workspace (stage1.fixture.IntegrationFixtures.test_reference_class_a_affected_batches_share_one_warm_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-generated/stage1/fixture.py", line 321, in test_reference_class_a_affected_batches_share_one_warm_workspace
+    self.assertEqual(proc.returncode,0,proc.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : stage1: refused build: 27,929,509,888 free <= 28,000,000,000 required (hard floor + shutdown reserve + step growth)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.623s
+
+FAILED (failures=1)

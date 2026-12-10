@@ -1,0 +1,79 @@
+[
+  {
+    "run": "grh",
+    "phase": "A",
+    "receipt": "${HOME}/stage1-runs/reference-1202/grh-prune/A/evidence/cleanup-candidate.json",
+    "path": "${HOME}/stage1-runs/reference-1202/grh-prune/A/candidate",
+    "free_before": 45040914432,
+    "free_after": 45037707264,
+    "observed_free_change": -3207168,
+    "protected_paths": 0,
+    "note": "Initial grh receipt was an empty placeholder; payload was held and restored. Allocated-before is not erased bytes."
+  },
+  {
+    "run": "grh-resumed",
+    "phase": "B",
+    "receipt": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/B/evidence/cleanup-candidate.json",
+    "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/B/candidate",
+    "free_before": 45530292224,
+    "free_after": 45572546560,
+    "observed_free_change": 42254336,
+    "protected_paths": 1040,
+    "note": "Tool-generated failed-candidate scratch; retained baselines/shared caches untouched. Copied dependency scratch was disposable; all protected logs/receipts/setup files preserved."
+  },
+  {
+    "run": "nonvanishing",
+    "phase": "A",
+    "receipt": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/A/evidence/cleanup-candidate.json",
+    "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/A/candidate",
+    "free_before": 37781544960,
+    "free_after": 37851459584,
+    "observed_free_change": 69914624,
+    "protected_paths": 3354,
+    "note": "Tool-generated failed-candidate scratch; retained baselines/shared caches untouched. Copied dependency scratch was disposable; all protected logs/receipts/setup files preserved."
+  },
+  {
+    "run": "nonvanishing",
+    "phase": "B",
+    "receipt": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/B/evidence/cleanup-candidate.json",
+    "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/B/candidate",
+    "free_before": 37591568384,
+    "free_after": 37681197056,
+    "observed_free_change": 89628672,
+    "protected_paths": 3354,
+    "note": "Tool-generated failed-candidate scratch; retained baselines/shared caches untouched. Copied dependency scratch was disposable; all protected logs/receipts/setup files preserved."
+  },
+  {
+    "run": "nonvanishing-fallback",
+    "phase": "A",
+    "receipt": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/A/evidence/cleanup-candidate.json",
+    "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/A/candidate",
+    "free_before": 33558306816,
+    "free_after": 34242756608,
+    "observed_free_change": 684449792,
+    "protected_paths": 3354,
+    "note": "Tool-generated failed-candidate scratch; retained baselines/shared caches untouched. Copied dependency scratch was disposable; all protected logs/receipts/setup files preserved."
+  },
+  {
+    "run": "nonvanishing-fallback",
+    "phase": "B",
+    "receipt": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/B/evidence/cleanup-candidate.json",
+    "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/B/candidate",
+    "free_before": 34323005440,
+    "free_after": 34400174080,
+    "observed_free_change": 77168640,
+    "protected_paths": 3354,
+    "note": "Tool-generated failed-candidate scratch; retained baselines/shared caches untouched. Copied dependency scratch was disposable; all protected logs/receipts/setup files preserved."
+  },
+  {
+    "run": "nonvanishing-v9-refusal",
+    "phase": "A",
+    "receipt": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/A/evidence/cleanup-candidate.json",
+    "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/A/candidate",
+    "free_before": 33776967680,
+    "free_after": 33846345728,
+    "observed_free_change": 69378048,
+    "protected_paths": 3354,
+    "note": "Tool-generated failed-candidate scratch; retained baselines/shared caches untouched. Copied dependency scratch was disposable; all protected logs/receipts/setup files preserved."
+  }
+]

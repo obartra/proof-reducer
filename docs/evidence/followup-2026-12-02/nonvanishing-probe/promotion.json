@@ -1,0 +1,16 @@
+{
+  "name": "nonvanishing",
+  "run": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+  "old_alias_target": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/result",
+  "new_alias_target": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/result",
+  "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+  "changed": true,
+  "new_accepted_declarations": 18,
+  "source_manifest_sha256": "5c6e50bb7b2d040efe6b8636d444aa4a6bb890c8631682c8a8340386b6f69125",
+  "gate_sha256": "f57575110581f6f1bcdf7e13d56f037042b93c9fa1b9caf75c9640f4d6e1f29a",
+  "source_matches_plan": true,
+  "statements_and_axioms_checked": true,
+  "baseline_build_performed": false,
+  "retained_inputs_erased": false,
+  "at": 1796215634.432852
+}

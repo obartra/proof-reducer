@@ -1,0 +1,157 @@
+{
+  "at": 1796314581.163987,
+  "scope": "READ-ONLY remaining frontier after retaining source groups from the narrow failed-inventory trial; no copy/build, no acceptance claim",
+  "retention": {
+    "previous": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a",
+    "groups": [
+      {
+        "modules": [
+          "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredEnergy",
+          "OAI.NumberTheory.DirichletL.Descent.GlobalPriorityFilteredStep",
+          "OAI.NumberTheory.DirichletL.Inversion.InitialOverlapIdealFourier"
+        ],
+        "failed_trial": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a/evidence/trial-0001.json",
+        "failed_trial_sha256": "4cb2a0c5d0b93d9ef37c110b99dccd8020e5019e8fd848fd3d75f92d2c4928c5",
+        "inventory_diff": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a/evidence/inventory-diff-0001.json",
+        "inventory_diff_sha256": "14f27d9291e0c71631595b176a1fc5172e861ee0a9ac8d8b297a9d5af9b147d0",
+        "reason": "unresolved compiled-inventory module group; conservative retention, no individual necessity claim"
+      }
+    ],
+    "previous_result_sha256": "69f717015250b1c40b98a231005f0b75bae04914469fe84371ea2cb063a0d224",
+    "previous_plan_sha256": "7e569987c2dd9376ae30b79e098742ddfeaccb5f3577e134033d3e5b5b3cd014",
+    "reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+    "directly_retained_commands": 5,
+    "retained_commands": 11,
+    "retry_commands": 76,
+    "individual_necessity_proved": false
+  },
+  "input": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+  "rows": [
+    {
+      "limit": 8,
+      "selected_commands": 0,
+      "command_ids": [],
+      "forecast": {
+        "directly_edited_modules": 0,
+        "invalidated_modules_requiring_rebuild": 0,
+        "affected_modules_upper_bound": 0,
+        "missing_budget_basis_modules": [],
+        "existing_artifact_and_source_logical_bytes": 0,
+        "prospective_growth_bytes": 67108864,
+        "selected_commands": 0,
+        "growth_allowance_bytes": 4000000000,
+        "affected_module_limit": 8,
+        "source_dependencies_closed": true,
+        "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+      }
+    },
+    {
+      "limit": 16,
+      "selected_commands": 0,
+      "command_ids": [],
+      "forecast": {
+        "directly_edited_modules": 0,
+        "invalidated_modules_requiring_rebuild": 0,
+        "affected_modules_upper_bound": 0,
+        "missing_budget_basis_modules": [],
+        "existing_artifact_and_source_logical_bytes": 0,
+        "prospective_growth_bytes": 67108864,
+        "selected_commands": 0,
+        "growth_allowance_bytes": 4000000000,
+        "affected_module_limit": 16,
+        "source_dependencies_closed": true,
+        "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+      }
+    },
+    {
+      "limit": 32,
+      "selected_commands": 0,
+      "command_ids": [],
+      "forecast": {
+        "directly_edited_modules": 0,
+        "invalidated_modules_requiring_rebuild": 0,
+        "affected_modules_upper_bound": 0,
+        "missing_budget_basis_modules": [],
+        "existing_artifact_and_source_logical_bytes": 0,
+        "prospective_growth_bytes": 67108864,
+        "selected_commands": 0,
+        "growth_allowance_bytes": 4000000000,
+        "affected_module_limit": 32,
+        "source_dependencies_closed": true,
+        "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+      }
+    },
+    {
+      "limit": 48,
+      "selected_commands": 0,
+      "command_ids": [],
+      "forecast": {
+        "directly_edited_modules": 0,
+        "invalidated_modules_requiring_rebuild": 0,
+        "affected_modules_upper_bound": 0,
+        "missing_budget_basis_modules": [],
+        "existing_artifact_and_source_logical_bytes": 0,
+        "prospective_growth_bytes": 67108864,
+        "selected_commands": 0,
+        "growth_allowance_bytes": 4000000000,
+        "affected_module_limit": 48,
+        "source_dependencies_closed": true,
+        "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+      }
+    },
+    {
+      "limit": 64,
+      "selected_commands": 0,
+      "command_ids": [],
+      "forecast": {
+        "directly_edited_modules": 0,
+        "invalidated_modules_requiring_rebuild": 0,
+        "affected_modules_upper_bound": 0,
+        "missing_budget_basis_modules": [],
+        "existing_artifact_and_source_logical_bytes": 0,
+        "prospective_growth_bytes": 67108864,
+        "selected_commands": 0,
+        "growth_allowance_bytes": 4000000000,
+        "affected_module_limit": 64,
+        "source_dependencies_closed": true,
+        "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+      }
+    },
+    {
+      "limit": 80,
+      "selected_commands": 0,
+      "command_ids": [],
+      "forecast": {
+        "directly_edited_modules": 0,
+        "invalidated_modules_requiring_rebuild": 0,
+        "affected_modules_upper_bound": 0,
+        "missing_budget_basis_modules": [],
+        "existing_artifact_and_source_logical_bytes": 0,
+        "prospective_growth_bytes": 67108864,
+        "selected_commands": 0,
+        "growth_allowance_bytes": 4000000000,
+        "affected_module_limit": 80,
+        "source_dependencies_closed": true,
+        "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+      }
+    },
+    {
+      "limit": 96,
+      "selected_commands": 0,
+      "command_ids": [],
+      "forecast": {
+        "directly_edited_modules": 0,
+        "invalidated_modules_requiring_rebuild": 0,
+        "affected_modules_upper_bound": 0,
+        "missing_budget_basis_modules": [],
+        "existing_artifact_and_source_logical_bytes": 0,
+        "prospective_growth_bytes": 67108864,
+        "selected_commands": 0,
+        "growth_allowance_bytes": 4000000000,
+        "affected_module_limit": 96,
+        "source_dependencies_closed": true,
+        "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+      }
+    }
+  ]
+}

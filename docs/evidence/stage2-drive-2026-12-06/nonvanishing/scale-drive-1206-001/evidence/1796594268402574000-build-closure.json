@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/runtime-nonvanishing-scale-drive-1206/stage1/build_capture.py",
+    "lake",
+    "build",
+    "+OAI.NumberTheory.DirichletL.Nonvanishing"
+  ],
+  "exit_code": 1,
+  "log": "1796594268402574000-build-closure.log",
+  "log_sha256": "ba7d486b62e6d6e2dfd037c5202da2436c0a94cfe7c1294edf6a5300eafc4625",
+  "minimum_free_bytes": 497021689856,
+  "peak_rss_bytes": 10648895488,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 497665101824,
+    "growth_budget_bytes": 3678603060,
+    "hard_floor_bytes": 60000000000,
+    "required_bytes": 74678603060,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-closure"
+  },
+  "step": "build-closure",
+  "stopped": null,
+  "wall_seconds": 490.04205316700063
+}

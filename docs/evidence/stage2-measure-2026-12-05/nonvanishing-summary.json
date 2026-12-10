@@ -1,0 +1,1088 @@
+{
+  "project": "nonvanishing",
+  "coverage": {
+    "source_commands": 20236,
+    "compiled_records": 44402,
+    "normalized_source_commands": 19985,
+    "normalization_errors": [
+      {
+        "id": 728,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 730,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 729,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1358,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1335,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1361,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1344,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1333,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1346,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1338,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1339,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1359,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1342,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1341,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1345,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1355,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1356,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1343,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1348,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1340,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1362,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1349,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1332,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1357,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1336,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1363,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1537,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1539,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1538,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1637,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1628,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1632,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1636,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1640,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1631,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1634,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1635,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1638,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1627,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 1633,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 2619,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 2651,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 3583,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6053,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6057,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6060,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6059,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6052,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6062,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6058,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6061,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6304,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6323,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6303,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6305,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6483,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6499,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6501,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6500,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6482,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6744,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6757,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6761,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6745,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 6800,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7046,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7042,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7047,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7044,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7041,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7048,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7045,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7043,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7346,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7350,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7349,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7347,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7348,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7356,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7363,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7424,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7426,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7425,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7481,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7480,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7482,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7502,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7505,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7513,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7541,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7511,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7534,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7510,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7522,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7506,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7540,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7512,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7528,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7523,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7519,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7517,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7520,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7508,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7539,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7521,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7525,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7507,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7524,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7538,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7527,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7518,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7533,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7531,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7509,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7504,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7543,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7526,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7493,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7532,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7492,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7516,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7503,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7693,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7876,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7884,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7875,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 7877,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8221,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8236,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8945,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8949,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8944,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8938,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8964,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8939,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8965,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8966,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 8950,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9056,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9060,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9079,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9088,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9091,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9092,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9093,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9094,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9104,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9105,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9106,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9107,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9115,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9122,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9127,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9128,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9230,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9255,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9256,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9260,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 9272,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13373,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13377,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13370,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13371,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13364,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13363,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13359,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13375,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13366,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13365,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13369,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13372,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13368,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13376,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13367,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 13374,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14381,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14700,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14699,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14738,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14822,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14967,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14963,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14965,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 14966,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 15193,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 15192,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16163,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16164,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16167,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16168,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16169,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16170,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16176,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16202,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16222,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16350,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16353,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16366,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16363,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 16364,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18942,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18940,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18948,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18934,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18946,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18933,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18935,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18930,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18945,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18941,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18936,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18939,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18943,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18932,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18947,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 18944,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19234,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19272,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19273,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19274,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19277,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19429,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19445,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19523,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19526,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19528,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19530,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19532,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19533,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19534,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19535,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19541,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19586,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19588,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19593,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19617,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19618,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19620,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19624,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19629,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19636,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19638,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19642,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19643,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19644,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19650,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19713,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19748,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19753,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19755,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      },
+      {
+        "id": 19795,
+        "error": "NORMALIZATION_SIZE_LIMIT expanded nodes (100000)"
+      }
+    ],
+    "source_without_compiled_record": 0,
+    "frozen_import_modules": 8596,
+    "external_type_modules_missing": []
+  },
+  "duplicate_clusters": 67,
+  "duplicate_members": 153,
+  "duplicate_proof_token_upper_bound": 4328,
+  "duplicate_cluster_dependent_shortest": 1,
+  "duplicate_existing_import_host_clusters": 58,
+  "duplicate_ready_alias_bound": 3247,
+  "wrappers": 164,
+  "wrapper_classes": {
+    "specialization": 77,
+    "identical": 65,
+    "other": 21,
+    "unresolved": 1
+  },
+  "wrapper_forms": {
+    "direct_application": 72,
+    "direct_reference": 69,
+    "exact_application": 8,
+    "simpa_using": 15
+  },
+  "wrapper_command_token_upper_bound": 5599,
+  "wrapper_simple_candidates": 50,
+  "wrapper_simple_tokens": 338,
+  "wrapper_excluded": {},
+  "single_use_lemmas": 8799,
+  "single_use_header_token_upper_bound": 1249116,
+  "single_body_undecorated": 8747,
+  "single_body_undecorated_header_tokens": 1247133,
+  "fanout": {
+    "min": 1,
+    "median": 570,
+    "max": 2856
+  },
+  "overlap": {
+    "S": 8724,
+    "W": 134,
+    "DS": 47,
+    "D": 103,
+    "WS": 27,
+    "DWS": 1,
+    "DW": 2
+  },
+  "category_sum_tokens": 1259043,
+  "one_transform_per_command_union_tokens": 1255993,
+  "duplicate_budget_removed": 3050,
+  "ready_order_W_D_S": [
+    {
+      "category": "W",
+      "marginal_tokens": 338,
+      "cumulative_tokens": 338
+    },
+    {
+      "category": "D",
+      "marginal_tokens": 3241,
+      "cumulative_tokens": 3579
+    },
+    {
+      "category": "S",
+      "marginal_tokens": 1246494,
+      "cumulative_tokens": 1250073
+    }
+  ],
+  "alpha": {
+    "seed": 20261205,
+    "clusters_checked": 50,
+    "clusters_agreed": 50,
+    "member_comparisons": 68,
+    "negative_controls": 50,
+    "disagreements": 0,
+    "checker_sha256": "aeaf5bb572e21f157e3265b48665062fc433d78f3d1a555ececfe88a4ef62121"
+  },
+  "external_normalization_errors": []
+}

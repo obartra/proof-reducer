@@ -1,0 +1,16 @@
+{
+  "changes": [
+    {
+      "after": "rh-archive-1210/replay-v4",
+      "before": "rh-archive-1209/replay-v4",
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-replay-current"
+    },
+    {
+      "after": "../../../rh-archive-1210/replay-v4/progress.json",
+      "before": "../../../rh-archive-1209/replay-v4/progress.json",
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/current-progress.json"
+    }
+  ],
+  "database_unchanged": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/kernel.sqlite3",
+  "observed_at": "2026-12-08T18:49:18.463120+00:00"
+}

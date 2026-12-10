@@ -1,0 +1,240 @@
+{
+  "after": {
+    "files": 803,
+    "leanlean_tokens": 4485418,
+    "lines": 298503
+  },
+  "before": {
+    "files": 803,
+    "leanlean_tokens": 4492258,
+    "lines": 298537
+  },
+  "build_passed": true,
+  "compiler_failed_commands": [
+    1726,
+    1741,
+    14286,
+    14287,
+    14292,
+    14294,
+    14295,
+    17303,
+    17776,
+    17777,
+    20673,
+    21022,
+    21097,
+    21099,
+    22239
+  ],
+  "finished": 1796609417.479819,
+  "free_after": 483239976960,
+  "free_before": 490272378880,
+  "generated_changes": {
+    "appearance": 214,
+    "disappearance": 244
+  },
+  "label": "pilot-drive-resume-1206",
+  "minimum_free_bytes": 483212079104,
+  "net_compiled_records_removed": 118,
+  "passed": true,
+  "peak_rss_bytes": 19656900608,
+  "plans": [
+    17776,
+    17777,
+    17782,
+    17781,
+    17559,
+    1726,
+    1741,
+    14292,
+    20673,
+    14294,
+    1615,
+    14287,
+    14286,
+    13903,
+    13900,
+    13896,
+    13913,
+    13890,
+    13893,
+    17303,
+    14848,
+    14870,
+    5391,
+    5393,
+    14037,
+    5390,
+    14855,
+    14038,
+    14872,
+    21099,
+    21097,
+    21046,
+    21045,
+    1706,
+    14785,
+    14790,
+    14779,
+    14789,
+    2644,
+    18671,
+    18779,
+    21227,
+    15908,
+    15905,
+    19175,
+    18168,
+    18185,
+    11319,
+    14468,
+    8587,
+    8582,
+    13656,
+    14879,
+    6540,
+    6542,
+    6489,
+    6494,
+    6653,
+    10957,
+    10770,
+    10513,
+    10515,
+    10964,
+    10502,
+    10504,
+    9777,
+    7436,
+    6478,
+    8800,
+    7429,
+    9772,
+    8805,
+    6482,
+    7432,
+    3864,
+    2766,
+    6121,
+    2761,
+    2762,
+    3919,
+    3800,
+    4218,
+    7411,
+    11026,
+    10834,
+    11017,
+    4191,
+    10060
+  ],
+  "published": true,
+  "rebuild_count": 12,
+  "restored_commands": [
+    {
+      "errors": [
+        {
+          "column": 27,
+          "exact_inline": true,
+          "folds": [
+            14295
+          ],
+          "line": 176,
+          "message": "expected ';' or line break",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 16,
+          "exact_inline": true,
+          "folds": [
+            14295
+          ],
+          "line": 176,
+          "message": "Type mismatch",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 82,
+          "exact_inline": true,
+          "folds": [
+            14295
+          ],
+          "line": 175,
+          "message": "invalid 'calc' step, right-hand side is",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 60,
+          "exact_inline": false,
+          "folds": [
+            14295
+          ],
+          "line": 173,
+          "message": "unsolved goals",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 53,
+          "exact_inline": false,
+          "folds": [
+            14295
+          ],
+          "line": 167,
+          "message": "unsolved goals",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        }
+      ],
+      "lemma": 14295,
+      "name": "New.Selmer.sum_half_pow_mul_log_le",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 70,
+          "exact_inline": true,
+          "folds": [
+            22239
+          ],
+          "line": 407,
+          "message": "unsolved goals",
+          "path": "src/New/UpperBound/Size/ArchimedeanSize.lean"
+        }
+      ],
+      "lemma": 22239,
+      "name": "New.Data.weylNormSq_restrictedChain_le",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 29,
+          "exact_inline": true,
+          "folds": [
+            21022
+          ],
+          "line": 135,
+          "message": "Function expected at",
+          "path": "src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean"
+        },
+        {
+          "column": 81,
+          "exact_inline": true,
+          "folds": [
+            21022
+          ],
+          "line": 135,
+          "message": "Type mismatch: After simplification, term",
+          "path": "src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean"
+        }
+      ],
+      "lemma": 21022,
+      "name": "New.Average.cast_multinomial_dvd_pow",
+      "reason": "typed-have proof failed under caller context"
+    }
+  ],
+  "source_commands_removed": 88,
+  "started": 1796605192.721121,
+  "wall_seconds": 4224.758697986603
+}

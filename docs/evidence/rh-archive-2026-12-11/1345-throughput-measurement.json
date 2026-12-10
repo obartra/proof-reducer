@@ -1,0 +1,116 @@
+{
+  "baseline_end": 6900,
+  "baseline_modules_per_hour": 67.46841201462892,
+  "baseline_new": 131,
+  "baseline_same_delivered_rate_finish": "2027-03-05T17:59:00.679290+00:00",
+  "baseline_start": 6769,
+  "component_conditional_etas": [
+    {
+      "assumptions": "linear import-context scaling of two large completed calls, current elapsed deducted, candidate target audit1696s; excludes changing contention and variable cleanup",
+      "finish_utc": "2026-12-10T00:51:08.334342+00:00",
+      "method": "mean-two-completions",
+      "remaining_seconds": 39945.31522593783
+    },
+    {
+      "assumptions": "linear import-context scaling of two large completed calls, current elapsed deducted, candidate target audit1696s; excludes changing contention and variable cleanup",
+      "finish_utc": "2026-12-10T02:26:24.498534+00:00",
+      "method": "slower-completion",
+      "remaining_seconds": 45661.479417737224
+    }
+  ],
+  "component_modules_per_hour": 1.0300520918263958,
+  "component_new": 2,
+  "component_replay_end": 87,
+  "component_replay_start": 85,
+  "decision_samples": 455,
+  "logged_seconds": {
+    "active": 6737.005409999999,
+    "idle": 213.96452799999997
+  },
+  "new_component_receipts": [
+    {
+      "context": 157676,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/1796811847728493000-rebuilt-kernel.checkpoint.json",
+      "receipt": {
+        "argv": [
+          "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+          "--tstack=400000",
+          "-DElab.async=false",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/1796811847728493000-rebuilt-kernel.lean"
+        ],
+        "exit_code": 0,
+        "log": "1796811847811086000-replay-rebuilt-chunk.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 338682916864,
+        "peak_rss_bytes": 8387887104,
+        "rss_stop_bytes": 31138512896,
+        "step": "replay-rebuilt-chunk",
+        "stopped": null,
+        "wall_seconds": 6496.029357166
+      },
+      "sha256": "003ea769ef251434a36cea33b6bffcb21b95cca38bf700d13ce99aec67aca723"
+    },
+    {
+      "context": 168616,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/1796818416236693000-rebuilt-kernel.checkpoint.json",
+      "receipt": {
+        "argv": [
+          "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+          "--tstack=400000",
+          "-DElab.async=false",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/1796818416236693000-rebuilt-kernel.lean"
+        ],
+        "exit_code": 0,
+        "log": "1796818416237531000-replay-rebuilt-chunk.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 336906285056,
+        "peak_rss_bytes": 7824375808,
+        "rss_stop_bytes": 31138512896,
+        "step": "replay-rebuilt-chunk",
+        "stopped": null,
+        "wall_seconds": 5154.712563832989
+      },
+      "sha256": "58016b4a41d0f6b854d8550df95f0f85120f57b67f68280f54396f91f30d22bb"
+    }
+  ],
+  "observed_replay_worker_seconds": 7119.194598000001,
+  "policy_switches": [
+    {
+      "hid": 611.872617916,
+      "observed": 1,
+      "reason": "HID idle",
+      "requested": 2,
+      "utc": "2026-12-09T13:41:49.054588+00:00"
+    }
+  ],
+  "remaining_component": [
+    {
+      "context": 168617,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow"
+    },
+    {
+      "context": 162299,
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin"
+    },
+    {
+      "context": 186187,
+      "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+    },
+    {
+      "context": 186192,
+      "module": "Supplements.Kernels.MainTheorems"
+    },
+    {
+      "context": 186198,
+      "module": "Supplements.Kernels.MainTheoremsAll"
+    },
+    {
+      "context": 186200,
+      "module": "Main"
+    }
+  ],
+  "source_new": 0,
+  "window_seconds": 6989.937748908997
+}

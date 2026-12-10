@@ -1,0 +1,44 @@
+[
+  {
+    "project": "formal-math/zeta23",
+    "authorship": "Anthropic",
+    "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+    "toolchain": "leanprover/lean4:v4.33.0-rc2",
+    "whole_files": 326,
+    "whole_physical_lines": 103032,
+    "source_import_closure_modules": 190,
+    "source_import_closure_physical_lines": 62119,
+    "closure_estimate": true,
+    "roots": [
+      "Solution"
+    ]
+  },
+  {
+    "project": "code-verification",
+    "authorship": "Google DeepMind",
+    "commit": "72cffaefbd014bdc9dea1765251eb851cf02914a",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "whole_files": 8360,
+    "whole_physical_lines": 6081332,
+    "source_import_closure_modules": 67,
+    "source_import_closure_physical_lines": 21847,
+    "closure_estimate": true,
+    "roots": [
+      "Symbolic.Theorems.ModelSecurity"
+    ]
+  },
+  {
+    "project": "batteries",
+    "authorship": "human",
+    "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "whole_files": 271,
+    "whole_physical_lines": 35645,
+    "source_import_closure_modules": 1,
+    "source_import_closure_physical_lines": 1118,
+    "closure_estimate": true,
+    "roots": [
+      "Batteries.Data.List.Basic"
+    ]
+  }
+]

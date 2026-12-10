@@ -1,0 +1,30 @@
+{
+  "at": 1796602110.3503308,
+  "legacy_run_paths": 0,
+  "processes": [
+    {
+      "drive_path_examples": [
+        "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001/candidate",
+        "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/CantorScheme.olean",
+        "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/CantorScheme.olean.server"
+      ],
+      "drive_run_paths": 7156,
+      "legacy_run_paths": [],
+      "pid": 78837,
+      "toolchain_paths": 2836
+    },
+    {
+      "drive_path_examples": [
+        "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001/candidate",
+        "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/CantorScheme.olean",
+        "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/CantorScheme.olean.server"
+      ],
+      "drive_run_paths": 7363,
+      "legacy_run_paths": [],
+      "pid": 78838,
+      "toolchain_paths": 2628
+    }
+  ],
+  "scope": "live retained/candidate run artifacts; installed read-only compiler/stdlib is excluded from legacy run counts",
+  "trial": "wrappers-drive-final-1206-001"
+}

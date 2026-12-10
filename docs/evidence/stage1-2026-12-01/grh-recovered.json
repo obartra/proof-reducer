@@ -1,0 +1,319 @@
+{
+  "approval_receipt_sha256": "83ea4a0287bf1e2168d219e27e4b0baad9ceb5d9eaea4686c0d4c67509e7e60e",
+  "baseline": {
+    "axiom_audit": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_bytes": 14002966528,
+      "peak_rss_bytes": 9090220032,
+      "step": "target-audit",
+      "stopped": null,
+      "wall_seconds": 17.32406174999778
+    },
+    "axioms_by_target": {
+      "LFunction_eq_zero_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LFunction_eq_zero_re_of_isPrimitive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LFunction_ne_zero_of_half_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riemannHypothesis": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riemannZeta_eq_zero_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "build": [
+      {
+        "exit_code": 0,
+        "log_sha256": "e7a57a22a3c26ed3e091128077721691ba0f6a63e019654f85b0ace6e662c129",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 838615040,
+        "step": "build",
+        "stopped": null,
+        "wall_seconds": 11.861149167001713
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "2da74991ef762c147bbfa14b09fa2d621bf5126dd18b6496c729b13735ef0c9d",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 830849024,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.60111054200388
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "cdebbeb9d1fa9e6e5b0a3e5706c717c433e34f11bbeb605604a77ba7c2843285",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 826589184,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.591524957999354
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "c702acf085711aebc179eefefa2807e1c41920d284821d8108156f70955b7b3e",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 833060864,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 5.0213679160078755
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "4d20d363fe15de080d6d8c245944fe1b4d1157b1d76cab5665788d3f94939c78",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 837009408,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.823262833990157
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "46504a45ff8b652bdd464e8528903dddf6118883604c7e52daf7b25e6908d946",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 833241088,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.798860583003261
+      }
+    ],
+    "comparator_reason": null,
+    "comparator_status": null,
+    "exact_statement_diff": "trusted baseline",
+    "kernel_replay": {
+      "checks": 1,
+      "passed": 1,
+      "receipts": [
+        {
+          "module": "Main",
+          "receipt": {
+            "exit_code": 0,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 10990645248,
+            "peak_rss_bytes": 7336017920,
+            "step": "kernel-replay",
+            "stopped": null,
+            "wall_seconds": 1087.283974541002
+          }
+        }
+      ],
+      "sha256_of_receipt_summary": "431ae4480806ccf76498f30e37d7928a28aae4a6be33a71a20450583ba615c2f"
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "passed": true,
+    "tier": "kernel",
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "baseline_published": true,
+  "complete": true,
+  "declaration_status": {
+    "kept": 64746
+  },
+  "disk": {
+    "minimum_free_bytes": 10974629888,
+    "packages_shared": true,
+    "peak_volume_bytes_delta": 3297447936,
+    "source": {
+      "apfs_clone_or_copy": 818
+    },
+    "volume_bytes_delta": 3297447936
+  },
+  "fallback": "Published the verified unpruned copy. wall budget exhausted",
+  "gate": {
+    "axiom_audit": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_bytes": 14002966528,
+      "peak_rss_bytes": 9090220032,
+      "step": "target-audit",
+      "stopped": null,
+      "wall_seconds": 17.32406174999778
+    },
+    "axioms_by_target": {
+      "LFunction_eq_zero_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LFunction_eq_zero_re_of_isPrimitive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LFunction_ne_zero_of_half_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riemannHypothesis": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "riemannZeta_eq_zero_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "build": [
+      {
+        "exit_code": 0,
+        "log_sha256": "e7a57a22a3c26ed3e091128077721691ba0f6a63e019654f85b0ace6e662c129",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 838615040,
+        "step": "build",
+        "stopped": null,
+        "wall_seconds": 11.861149167001713
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "2da74991ef762c147bbfa14b09fa2d621bf5126dd18b6496c729b13735ef0c9d",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 830849024,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.60111054200388
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "cdebbeb9d1fa9e6e5b0a3e5706c717c433e34f11bbeb605604a77ba7c2843285",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 826589184,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.591524957999354
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "c702acf085711aebc179eefefa2807e1c41920d284821d8108156f70955b7b3e",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 833060864,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 5.0213679160078755
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "4d20d363fe15de080d6d8c245944fe1b4d1157b1d76cab5665788d3f94939c78",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 837009408,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.823262833990157
+      },
+      {
+        "exit_code": 0,
+        "log_sha256": "46504a45ff8b652bdd464e8528903dddf6118883604c7e52daf7b25e6908d946",
+        "minimum_free_bytes": 14162141184,
+        "peak_rss_bytes": 833241088,
+        "step": "build-modules",
+        "stopped": null,
+        "wall_seconds": 4.798860583003261
+      }
+    ],
+    "comparator_reason": "needs about 64 GB and Linux for the GRH Comparator setup",
+    "comparator_status": "not run",
+    "exact_statement_diff": "trusted baseline",
+    "kernel_replay": {
+      "checks": 1,
+      "passed": 1,
+      "receipts": [
+        {
+          "module": "Main",
+          "receipt": {
+            "exit_code": 0,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 10990645248,
+            "peak_rss_bytes": 7336017920,
+            "step": "kernel-replay",
+            "stopped": null,
+            "wall_seconds": 1087.283974541002
+          }
+        }
+      ],
+      "sha256_of_receipt_summary": "431ae4480806ccf76498f30e37d7928a28aae4a6be33a71a20450583ba615c2f"
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "passed": true,
+    "tier": "kernel",
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "input": {
+    "git_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "manifest_sha256": "1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae",
+    "source_tree_sha256": "7cd045c7ba9a6aedf6f3e59c34e6a0339c0e87abc92f29c3657f14db4e7a162b",
+    "targets": [
+      "riemannHypothesis",
+      "riemannZeta_eq_zero_re",
+      "LFunction_ne_zero_of_half_lt_re",
+      "LFunction_eq_zero_re",
+      "LFunction_eq_zero_re_of_isPrimitive"
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "module_retention": {
+    "retained by conservative plan": 804
+  },
+  "module_status": {
+    "kept": 804
+  },
+  "peak_rss_bytes": 12792053760,
+  "phase": "done",
+  "restored_commands": 0,
+  "shared_generated_theorems": 229,
+  "size": {
+    "declarations_scope": "compiled modules in the selected build",
+    "packages": {
+      "GRH": {
+        "after": {
+          "declarations": 64746,
+          "files": 804,
+          "leanlean_tokens": 4512680,
+          "lines": 299913
+        },
+        "before": {
+          "declarations": 64746,
+          "files": 804,
+          "leanlean_tokens": 4512680,
+          "lines": 299913
+        }
+      }
+    },
+    "scope": "root package Lake modules",
+    "total": {
+      "after": {
+        "declarations": 64746,
+        "files": 804,
+        "leanlean_tokens": 4512680,
+        "lines": 299913
+      },
+      "before": {
+        "declarations": 64746,
+        "files": 804,
+        "leanlean_tokens": 4512680,
+        "lines": 299913
+      }
+    },
+    "unchanged_unbuilt_modules": 0
+  },
+  "wall_seconds": 1800.18758566599
+}

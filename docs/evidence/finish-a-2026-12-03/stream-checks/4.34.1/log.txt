@@ -1,0 +1,7 @@
+test_import_and_stream_have_identical_cones_and_owners (stage1.fixture.StreamFixture.test_import_and_stream_have_identical_cones_and_owners) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 14.913s
+
+OK
+{"import": {"declarations": 38, "subprocess_peak_rss_bytes": 1797636096, "wall_seconds": 7.152444374980405}, "stream": {"batches": 3, "declarations": 38, "reader_seconds": 2.4643527909647673, "sqlite_seconds": 1.986919126007706, "subprocess_peak_rss_bytes": 302399488, "wall_seconds": 4.464712625020184}}

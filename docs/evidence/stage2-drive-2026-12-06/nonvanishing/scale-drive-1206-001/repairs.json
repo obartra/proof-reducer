@@ -1,0 +1,689 @@
+{
+  "restored": [
+    {
+      "errors": [
+        {
+          "column": 35,
+          "exact_inline": true,
+          "folds": [
+            16001
+          ],
+          "line": 52,
+          "message": "Invalid field `val`: The environment does not contain `Sigma.val`, so it is not possible to project the field `val` from an expression",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondBlockHarmonicMass.lean"
+        },
+        {
+          "column": 67,
+          "exact_inline": true,
+          "folds": [
+            16001
+          ],
+          "line": 53,
+          "message": "Invalid field `property`: The environment does not contain `Sigma.property`, so it is not possible to project the field `property` from an expression",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondBlockHarmonicMass.lean"
+        },
+        {
+          "column": 60,
+          "exact_inline": true,
+          "folds": [
+            16001
+          ],
+          "line": 52,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondBlockHarmonicMass.lean"
+        }
+      ],
+      "lemma": 16001,
+      "name": "OAI.SevenEighths.CenteredMomentSecondBlockHarmonicMass.active_common_shell",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            16135
+          ],
+          "line": 32,
+          "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean"
+        },
+        {
+          "column": 2,
+          "exact_inline": false,
+          "folds": [
+            16135
+          ],
+          "line": 30,
+          "message": "Type mismatch: After simplification, term",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean"
+        }
+      ],
+      "lemma": 16135,
+      "name": "OAI.SevenEighths.CenteredMomentSecondExceptionalFamily.span_thirty_six_norm",
+      "reason": "nonpositive rendered token saving for typed have"
+    },
+    {
+      "errors": [
+        {
+          "column": 69,
+          "exact_inline": false,
+          "folds": [
+            3803
+          ],
+          "line": 65,
+          "message": "Application type mismatch: The argument",
+          "path": "OAI/NumberTheory/DirichletL/Detector/GaussianPhysicalMass.lean"
+        }
+      ],
+      "lemma": 3803,
+      "name": "OAI.SevenEighths.ProbePhysical.gaussianPhysicalFamily_mass_bound",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 6,
+          "exact_inline": true,
+          "folds": [
+            3702
+          ],
+          "line": 44,
+          "message": "`fun_prop` was unable to prove `DifferentiableAt \u2102",
+          "path": "OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean"
+        }
+      ],
+      "lemma": 3702,
+      "name": "OAI.SevenEighths.ProbeFiniteProductX.marked_differentiableAt_x",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 67,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 364,
+          "message": "unexpected token 'let'; expected ':=' or '|'",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 38,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 364,
+          "message": "Unknown identifier `s`",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 65,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 364,
+          "message": "Unknown identifier `s`",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 363,
+          "message": "Missing cases:",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 55,
+          "exact_inline": false,
+          "folds": [
+            5337
+          ],
+          "line": 358,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        }
+      ],
+      "lemma": 5337,
+      "name": "OAI.SevenEighths.ProbePrincipalTransport.source_initial_ordered_at_a",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 11,
+          "exact_inline": true,
+          "folds": [
+            4963
+          ],
+          "line": 41,
+          "message": "Tactic `cases` failed with a nested error:",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowUnselectedMass.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            4963
+          ],
+          "line": 40,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.64` is not an inductive datatype",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowUnselectedMass.lean"
+        }
+      ],
+      "lemma": 4963,
+      "name": "OAI.SevenEighths.ProbePhysical.canonical_slot_inverse_square",
+      "reason": "nonpositive rendered token saving for typed have"
+    },
+    {
+      "errors": [
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            5297,
+            5308,
+            5310
+          ],
+          "line": 510,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.363` is not an inductive datatype",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalRemainderBounds.lean"
+        }
+      ],
+      "lemma": 5308,
+      "name": "OAI.SevenEighths.ProbePrincipalRemainderBounds.source_w_scale_identity",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            5297,
+            5308,
+            5310
+          ],
+          "line": 510,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.363` is not an inductive datatype",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalRemainderBounds.lean"
+        }
+      ],
+      "lemma": 5310,
+      "name": "OAI.SevenEighths.ProbePrincipalRemainderBounds.source_z_scale_identity",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 84,
+          "exact_inline": true,
+          "folds": [
+            4706
+          ],
+          "line": 118,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        },
+        {
+          "column": 13,
+          "exact_inline": false,
+          "folds": [
+            4706
+          ],
+          "line": 116,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        },
+        {
+          "column": 43,
+          "exact_inline": false,
+          "folds": [
+            4706
+          ],
+          "line": 35,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            4706
+          ],
+          "line": 122,
+          "message": "unexpected identifier; expected command",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        }
+      ],
+      "lemma": 4706,
+      "name": "OAI.SevenEighths.ProbePhysical.low_compensated_sqrt_factor",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            5765
+          ],
+          "line": 89,
+          "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+          "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseMarkedUniform.lean"
+        }
+      ],
+      "lemma": 5765,
+      "name": "OAI.SevenEighths.DetectorDictionaryInverseMarkedUniform.fiber_inverse_energy_uniform",
+      "reason": "typed-have proof failed under caller context"
+    }
+  ],
+  "rounds": [
+    {
+      "restored": [],
+      "round": 0,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/0/failure-triage.json",
+      "source_sha256": "1b64e8f589b73f04a57781538fa2fc81722995b1c5b1819d7ab43d5857bb1114",
+      "typed_retry": [
+        14191,
+        14192
+      ]
+    },
+    {
+      "restored": [],
+      "round": 1,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/1/failure-triage.json",
+      "source_sha256": "d29ae27f789db4516240167593d6701c3e10cd03b1e2e59256c13ae32c93738c",
+      "typed_retry": [
+        13870,
+        13872
+      ]
+    },
+    {
+      "restored": [],
+      "round": 2,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/2/failure-triage.json",
+      "source_sha256": "10fc366cbeaeceff6f24ac8f812465db321e0fdf85148cf986a828f1ef9d6280",
+      "typed_retry": [
+        14853
+      ]
+    },
+    {
+      "restored": [],
+      "round": 3,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/3/failure-triage.json",
+      "source_sha256": "b94c277c4ce9da338f96a54d5a516b546facbe8c9bd075fb68c0093bb0e9a3ac",
+      "typed_retry": [
+        13865
+      ]
+    },
+    {
+      "restored": [],
+      "round": 4,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/4/failure-triage.json",
+      "source_sha256": "ba3914b13b5e1150e69b1bdc89ef41021395095a5ce578d0e505bfb43001d805",
+      "typed_retry": [
+        14921
+      ]
+    },
+    {
+      "restored": [],
+      "round": 5,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/5/failure-triage.json",
+      "source_sha256": "ffa77f77cf5153b053dd1092bd7d5ae1cde3ffc4781c0326b763c8eb6d1ca1ba",
+      "typed_retry": [
+        16001
+      ]
+    },
+    {
+      "restored": [
+        16001
+      ],
+      "round": 6,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/6/failure-triage.json",
+      "source_sha256": "ffaa97ec54dcf445e1731e2546717d50f6dad6d33d2aaa433849fd9c770990a3",
+      "typed_retry": []
+    },
+    {
+      "restored": [],
+      "round": 7,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/7/failure-triage.json",
+      "source_sha256": "bea1daeae993c6713f36d711f78a08e30637bb9c7c9dbfd92c0898834277bcb7",
+      "typed_retry": [
+        14518
+      ]
+    },
+    {
+      "restored": [
+        16135
+      ],
+      "round": 8,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/8/failure-triage.json",
+      "source_sha256": "7df05be6ff87d9c04eff1e54993c89dfeba9f2353bd67636372e9a68968a60f9",
+      "typed_retry": [
+        16132
+      ]
+    },
+    {
+      "restored": [],
+      "round": 9,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/9/failure-triage.json",
+      "source_sha256": "49e7eff8e03beeb45e7d6743f234330e460e557661d29ea97fe3459a64d4af56",
+      "typed_retry": [
+        16718
+      ]
+    },
+    {
+      "restored": [],
+      "round": 10,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/10/failure-triage.json",
+      "source_sha256": "1bf1b3f2585c75dd04e65c0e49894bc53853bb70a1303e414afdd05dd9a2b98e",
+      "typed_retry": [
+        16709
+      ]
+    },
+    {
+      "restored": [],
+      "round": 11,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/11/failure-triage.json",
+      "source_sha256": "d9202a16c73b1cd7707b8ae7efb41149fb377fcb8992590292cedf8c2ce3ede7",
+      "typed_retry": [
+        15458
+      ]
+    },
+    {
+      "restored": [],
+      "round": 12,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/12/failure-triage.json",
+      "source_sha256": "4f85549210c2fe922e13aa9c7befedb76c559a05531f4c373a531eca760550d7",
+      "typed_retry": [
+        14338
+      ]
+    },
+    {
+      "restored": [],
+      "round": 13,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/13/failure-triage.json",
+      "source_sha256": "eea00f9b99f408d12b4a9e57256efb344b1daba7fbccdb0485180b8520631f38",
+      "typed_retry": [
+        4955
+      ]
+    },
+    {
+      "restored": [],
+      "round": 14,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/14/failure-triage.json",
+      "source_sha256": "a82d3d3803a5578b9ba3f3c50ecd8d1fcbc824759cd60a14d83fbf7b3e198f1c",
+      "typed_retry": [
+        4087,
+        4088,
+        4091
+      ]
+    },
+    {
+      "restored": [],
+      "round": 15,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/15/failure-triage.json",
+      "source_sha256": "d4d23036d0bbe10a817251beaeaaa8b7b7e346f88cffe95c9adba0e142db612d",
+      "typed_retry": [
+        3952
+      ]
+    },
+    {
+      "restored": [],
+      "round": 16,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/16/failure-triage.json",
+      "source_sha256": "3782659f54952b3b6793e5690a0fb2ba2d68a9b995ba54d5dd9741d38175a48f",
+      "typed_retry": [
+        3929
+      ]
+    },
+    {
+      "restored": [],
+      "round": 17,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/17/failure-triage.json",
+      "source_sha256": "1882d3899d2da5f8683f54adfa79dd673f23c9709cd3ca3cf775bcece5765e8b",
+      "typed_retry": [
+        3845
+      ]
+    },
+    {
+      "restored": [],
+      "round": 18,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/18/failure-triage.json",
+      "source_sha256": "90f3ec692a3f8bd3d7eef0afce41e1fb8c9994d016e9739eb7b386ddad977aa6",
+      "typed_retry": [
+        3815
+      ]
+    },
+    {
+      "restored": [],
+      "round": 19,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/19/failure-triage.json",
+      "source_sha256": "5012781581c0be982b573b9ac8798aeaee6d9ffda38fcd20592da4b43fd616fd",
+      "typed_retry": [
+        4788
+      ]
+    },
+    {
+      "restored": [],
+      "round": 20,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/20/failure-triage.json",
+      "source_sha256": "1f37a755f2c820fc2a72762aa91c67346d76475822700131d9cc2284cfee136e",
+      "typed_retry": [
+        3803
+      ]
+    },
+    {
+      "restored": [
+        3803
+      ],
+      "round": 21,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/21/failure-triage.json",
+      "source_sha256": "fc3a32930f8c28721508ce1db705e448d56a5121d7c54b82c384ecacb2cf165b",
+      "typed_retry": []
+    },
+    {
+      "restored": [
+        3702
+      ],
+      "round": 22,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/22/failure-triage.json",
+      "source_sha256": "45e34fdd1fffe7a3ca3d8874303718544c8302b8057f0757e4c96e1c16b949f6",
+      "typed_retry": []
+    },
+    {
+      "restored": [],
+      "round": 23,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/23/failure-triage.json",
+      "source_sha256": "2fc431834d43feae197c67a5c7604302088ca0085f2398b643a092ccdf61a007",
+      "typed_retry": [
+        11358
+      ]
+    },
+    {
+      "restored": [
+        5337
+      ],
+      "round": 24,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/24/failure-triage.json",
+      "source_sha256": "4723cdfa86c7cf1f8850f164c941620fb8920d2a2007bf9fa8744c0e643e42f1",
+      "typed_retry": [
+        5328,
+        5331,
+        5333,
+        5334
+      ]
+    },
+    {
+      "restored": [],
+      "round": 25,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/25/failure-triage.json",
+      "source_sha256": "c93fc81e8feebdb41b88704ce3de44c4d76c981731b9bc58efe2b49a5602d1cd",
+      "typed_retry": [
+        10992
+      ]
+    },
+    {
+      "restored": [
+        4963
+      ],
+      "round": 26,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/26/failure-triage.json",
+      "source_sha256": "3f604edbf0cd0206a5589c05e84482d8df152573a62d2beb59b6f080ff82ca01",
+      "typed_retry": []
+    },
+    {
+      "restored": [
+        5308,
+        5310
+      ],
+      "round": 27,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/27/failure-triage.json",
+      "source_sha256": "41bd7d18fe653e7302cb9c76185de430c3c41945a5a378f3a7c800003be2fa09",
+      "typed_retry": [
+        5297
+      ]
+    },
+    {
+      "restored": [],
+      "round": 28,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/28/failure-triage.json",
+      "source_sha256": "bfa64d7eb4651bdf1d63cceefb7638be5b8496dc66af0fc3615ceca7e5255e31",
+      "typed_retry": [
+        4874
+      ]
+    },
+    {
+      "restored": [
+        4706
+      ],
+      "round": 29,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/29/failure-triage.json",
+      "source_sha256": "ebdcfb1d082d47ae4dbfd1d8bbefcd1c6ff307e7aa9a4da355009b8eebbad660",
+      "typed_retry": []
+    },
+    {
+      "restored": [],
+      "round": 30,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/30/failure-triage.json",
+      "source_sha256": "aacf15c9c9b36713f5be7aa908c91c961de1b0680090e1570ef71767f4213144",
+      "typed_retry": [
+        4757
+      ]
+    },
+    {
+      "restored": [],
+      "round": 31,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/31/failure-triage.json",
+      "source_sha256": "635eb8f36dfc3a6956a88f4d4217bf51a3167f33fa2ee9adf276ce794f3631fd",
+      "typed_retry": [
+        4713
+      ]
+    },
+    {
+      "restored": [],
+      "round": 32,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/32/failure-triage.json",
+      "source_sha256": "594ca84211eb1c523989e1631015f789033dd5a6e417441fca09b84645373b1d",
+      "typed_retry": [
+        12389,
+        12393
+      ]
+    },
+    {
+      "restored": [],
+      "round": 33,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/33/failure-triage.json",
+      "source_sha256": "ebd7f0ec142bd75e834a01377a91addb9374230faadc510770ad5fbbb1aea7e4",
+      "typed_retry": [
+        2679
+      ]
+    },
+    {
+      "restored": [],
+      "round": 34,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/34/failure-triage.json",
+      "source_sha256": "b5ab6f9b2501bad3f24f93ec5499f31e9e12f592d7a946969d3c6aa685cb4f8b",
+      "typed_retry": [
+        2950
+      ]
+    },
+    {
+      "restored": [],
+      "round": 35,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/35/failure-triage.json",
+      "source_sha256": "6aae28058254013416b882989947e9b4451b8d6bd3b37a2747d03092cffd5c0c",
+      "typed_retry": [
+        2573
+      ]
+    },
+    {
+      "restored": [],
+      "round": 36,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/36/failure-triage.json",
+      "source_sha256": "2d40de3bbf874edc7cf83443894fd98d3190db5064d13389addbfe8e6ecf4cd6",
+      "typed_retry": [
+        5765
+      ]
+    },
+    {
+      "restored": [
+        5765
+      ],
+      "round": 37,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/rounds/37/failure-triage.json",
+      "source_sha256": "9460e9fd52d8dd592de7af69ac2aa2f1f955791f13c00d8642486c02baf1fa7c",
+      "typed_retry": []
+    }
+  ],
+  "typed_retry": [
+    2573,
+    2679,
+    2950,
+    3803,
+    3815,
+    3845,
+    3929,
+    3952,
+    4087,
+    4088,
+    4091,
+    4713,
+    4757,
+    4788,
+    4874,
+    4955,
+    5297,
+    5328,
+    5331,
+    5333,
+    5334,
+    5765,
+    10992,
+    11358,
+    12389,
+    12393,
+    13865,
+    13870,
+    13872,
+    14191,
+    14192,
+    14338,
+    14518,
+    14853,
+    14921,
+    15458,
+    16001,
+    16132,
+    16709,
+    16718
+  ]
+}

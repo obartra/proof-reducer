@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+    "--tstack=400000",
+    "--run",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/NativeAudit73b12f7de0ee02e54915.lean",
+    "analyze",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/1796701430954849000-baseline-audit-request.json",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/1796701430954849000-baseline-audit.json"
+  ],
+  "exit_code": 0,
+  "log": "1796701430956610000-baseline-target-audit.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 353481900032,
+  "peak_rss_bytes": 18045534208,
+  "rss_stop_bytes": 34359738368,
+  "step": "baseline-target-audit",
+  "stopped": null,
+  "wall_seconds": 1691.686649958996
+}

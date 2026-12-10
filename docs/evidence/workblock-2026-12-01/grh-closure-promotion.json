@@ -1,0 +1,20 @@
+{
+  "accepted_source_unchanged": true,
+  "clones": {
+    "apfs_recursive_clone": 17,
+    "apfs_recursive_package_clone": 1
+  },
+  "complete": true,
+  "finished_utc": "2026-12-02T00:15:49.976112+00:00",
+  "free_after_bytes": 54757396480,
+  "free_before_bytes": 54912819200,
+  "gate_replayed_during_promotion": false,
+  "minimum_free_bytes": 54785757184,
+  "note": "This is a metadata/cache promotion of the completed stock kernel gate, not a second proof check. Next edited candidate still gets the unchanged full selected gate.",
+  "peak_rss_bytes": 8311029760,
+  "promotion_wall_seconds": 124.10100670799147,
+  "retained": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained",
+  "source_accepted_module_cut": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim/module-candidate",
+  "source_gate_sha256": "1005dc6d36a2551a96bc73aaa9b5375270d18de36c2544d5797449bce5d24a76",
+  "source_tree_sha256": "6f411f8653d51bc02e7e968104683562cd2558cb0cff78c68e701f40446e0538"
+}

@@ -1,0 +1,11 @@
+{
+  "sample": "${RUN_VOLUME}/stage1-runs/rh-archive-1212/logs/final-audit.sample.txt",
+  "sha256": "e2e8e4ae936dffecc81f9ab0859ea9bc801ccaa7180c41c0d8ffba92134fc56a",
+  "duration_seconds": 3,
+  "compute_stack_samples": 2203,
+  "observed_stack": "Lean.importModules -> lean_dec_ref_cold -> lean_del_core_other",
+  "scope": "three-second snapshot, not whole-audit attribution",
+  "audit_started": "2026-12-09T21:47:16Z",
+  "snapshot_utc": "2026-12-09T23:15:43Z",
+  "output_missing_at_snapshot": true
+}

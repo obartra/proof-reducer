@@ -1,0 +1,14 @@
+{
+  "watcher_pid": 21604,
+  "armed_at": 1796336233.936705,
+  "job": "nonvanishing-new-a",
+  "reason": "After first907command inventoryfailure in193modules, one module-halving control is allowed. If that also fails, preserve unchanged fallback and reuse hashed unstable-module evidence through existing recovery instead of repeated1800module rebuilds. No source/caches/setups/evidence deletion by watcher.",
+  "status": "sending known owned SIGTERM at failed inventory checkpoint",
+  "at": 1796339292.8307,
+  "signal": 15,
+  "recipient_controller_pid": 87641,
+  "expected_forwarded_child_pid": 87648,
+  "validated_controller_command": "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B ${HOME}/stage1-runs/relax-e-1203/run-reference.py nonvanishing-new-a",
+  "trial_sha256": "0123460aa6aea03e0381ceb33c64b0ee79b656eafbc9199597dae05b06daa612",
+  "trial_number": 2
+}

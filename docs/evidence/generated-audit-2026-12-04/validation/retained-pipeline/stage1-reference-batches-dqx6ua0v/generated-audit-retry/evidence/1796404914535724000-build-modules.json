@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/build_capture.py",
+    "lake",
+    "build",
+    "+Left",
+    "+Right",
+    "+Solution"
+  ],
+  "exit_code": 0,
+  "log": "1796404914535724000-build-modules.log",
+  "log_sha256": "75c9cdd6603c46913b43111b18c32bdfdb52a063f36bb9bb8763b96a8f73d1f9",
+  "minimum_free_bytes": 28543549440,
+  "peak_rss_bytes": 501121024,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 28547469312,
+    "growth_budget_bytes": 67259041,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 26067259041,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-modules"
+  },
+  "step": "build-modules",
+  "stopped": null,
+  "wall_seconds": 0.6203059580293484
+}

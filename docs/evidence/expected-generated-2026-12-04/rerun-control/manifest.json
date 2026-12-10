@@ -1,0 +1,95 @@
+{
+  "files": [
+    {
+      "archive": "block-policy.json",
+      "sha256": "fa0c9032d0d1e868b67c2b1a4c8959fe1c8dd80420cfc4f152cf89540133a120",
+      "source": "${HOME}/stage1-runs/expected-f-1204/block-policy.json"
+    },
+    {
+      "archive": "run-reference.py",
+      "sha256": "544296c65a3cb88b1ae1ec0dc44fc2d75be08d20fdb9635a6887acc300e0526c",
+      "source": "${HOME}/stage1-runs/expected-f-1204/run-reference.py"
+    },
+    {
+      "archive": "collect-result.py",
+      "sha256": "1f29a697c7ef12960f2553339cad2e9fe1c055a3b9959de87fd88218b6ded116",
+      "source": "${HOME}/stage1-runs/expected-f-1204/collect-result.py"
+    },
+    {
+      "archive": "analyze-failure.py",
+      "sha256": "fb0b61a05c6773b12344947564c927bddddf94eb905cd8325890ade0b2751ae4",
+      "source": "${HOME}/stage1-runs/expected-f-1204/analyze-failure.py"
+    },
+    {
+      "archive": "archive-reruns.py",
+      "sha256": "e5bd74c34ca6d4911ff33cb43207b7e75674d2b880eda83e1dedb4912d4bbd64",
+      "source": "${HOME}/stage1-runs/expected-f-1204/archive-reruns.py"
+    },
+    {
+      "archive": "archive-recovery2.py",
+      "sha256": "673e346e1dfef1963d0c2c724ba912cd9056df5f282f343f638939b673397d21",
+      "source": "${HOME}/stage1-runs/expected-f-1204/archive-recovery2.py"
+    },
+    {
+      "archive": "recovery-forecast-v2.py",
+      "sha256": "7eb0464137f3070d4181e5da240f4116faed228d7aa3b3ce25f4b59ff1318572",
+      "source": "${HOME}/stage1-runs/expected-f-1204/recovery-forecast-v2.py"
+    },
+    {
+      "archive": "rerun-cleanup-host-free-summary.json",
+      "sha256": "c3a8174f0b459851a9ab98770bb61ab24b8aca51fb596890b06d6a9a5a67d69b",
+      "source": "${HOME}/stage1-runs/expected-f-1204/rerun-cleanup-host-free-summary.json"
+    },
+    {
+      "archive": "nonvanishing-next-recovery-forecast-v2.json",
+      "sha256": "cd32c0b69dcd07398eb96a18c8677ac2a10a3e0285aae0c60ba86c294c8971b3",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-next-recovery-forecast-v2.json"
+    },
+    {
+      "archive": "grh-next-recovery-forecast-v2.json",
+      "sha256": "7870336007a9fa65f7eed66efa86553a3b7ece388be88c166c3215f7e59c379e",
+      "source": "${HOME}/stage1-runs/expected-f-1204/grh-next-recovery-forecast-v2.json"
+    },
+    {
+      "archive": "nonvanishing-first-compiled-proposal-ids.json",
+      "sha256": "e1df73bb7dd208fe4e695e9f654d81dee437fc2c884dbd25d9082ab8dd60823a",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-first-compiled-proposal-ids.json"
+    },
+    {
+      "archive": "nonvanishing-first-compiled-proposal-ids-v2.json",
+      "sha256": "740180ab1a4a958bb5bf7922a90ab52e29f4fa73bd1b12144fafd3b0a844cd8c",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-first-compiled-proposal-ids-v2.json"
+    },
+    {
+      "archive": "nonvanishing-recovery2-pre-result-hypothesis.json",
+      "sha256": "59b4effc195e08b33f8d787d78347694e261bf7effd5200d1782d4b17970c88e",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-recovery2-pre-result-hypothesis.json"
+    },
+    {
+      "archive": "nonvanishing-expected-A-recovery1-job.json",
+      "sha256": "d287aa0acaceb22522d9e62c95a8dc5bfc3e17150df060b138b4543093baf441",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery1-job.json"
+    },
+    {
+      "archive": "nonvanishing-expected-A-recovery1-spec.json",
+      "sha256": "8e2797f6331779853d05c9c25e6247a6f081711eb9d9b9978f99ca26506080fb",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery1-spec.json"
+    },
+    {
+      "archive": "nonvanishing-expected-A-recovery1.log",
+      "sha256": "943981e96f90912e52a331e6098baf29edbf169318695536b49c547f7f3abc76",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery1.log"
+    },
+    {
+      "archive": "nonvanishing-expected-A-recovery1-source-reference.json",
+      "sha256": "595c865cfd31b549f89cccf2316592896285656258a371e87b36e34cd4051019",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery1-source-reference.json"
+    }
+  ],
+  "notes": [
+    "All copied controls are stopped or immutable. Current handoff/job progress is separate.",
+    "Invalid schema-less proposal and failed-start log are preserved; v2 adds schema1 only.",
+    "v2 forecasts use explicit floor/reserve/margin constants; earlier unused GRH template forecast had a corrupted whole-required field and is excluded here.",
+    "Current product source is unchanged from fa402cd; no new CI run."
+  ]
+}

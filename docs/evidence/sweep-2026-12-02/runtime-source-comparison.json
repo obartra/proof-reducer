@@ -1,0 +1,146 @@
+{
+  "grh": {
+    "snapshot": "${HOME}/stage1-runs/sweep-1202/grh-source-snapshot",
+    "matching_current_files": [
+      "Native.lean",
+      "__main__.py",
+      "adapter.py",
+      "core.py",
+      "fastmap.py",
+      "leanlean_tokens.py",
+      "probe.py",
+      "provenance_html.py",
+      "reader.py",
+      "retained.py",
+      "runtime.py",
+      "sizes.py",
+      "stream.py",
+      "stream_capture.py",
+      "test_mechanics.py"
+    ],
+    "different_current_files": [
+      "accounting.py",
+      "audit.py",
+      "classify.py",
+      "fixture.py",
+      "sweep.py",
+      "test_sweep.py"
+    ]
+  },
+  "nonvanishing": {
+    "snapshot": "${HOME}/stage1-runs/sweep-1202/nonvanishing-source-snapshot",
+    "matching_current_files": [
+      "Native.lean",
+      "__main__.py",
+      "accounting.py",
+      "adapter.py",
+      "audit.py",
+      "classify.py",
+      "core.py",
+      "fastmap.py",
+      "leanlean_tokens.py",
+      "probe.py",
+      "provenance_html.py",
+      "reader.py",
+      "retained.py",
+      "runtime.py",
+      "sizes.py",
+      "stream.py",
+      "stream_capture.py",
+      "test_mechanics.py"
+    ],
+    "different_current_files": [
+      "build_capture.py",
+      "fixture.py",
+      "sweep.py",
+      "test_sweep.py"
+    ]
+  },
+  "nonvanishing-checkpoint": {
+    "snapshot": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-source-snapshot",
+    "matching_current_files": [
+      "Native.lean",
+      "__main__.py",
+      "accounting.py",
+      "adapter.py",
+      "audit.py",
+      "classify.py",
+      "core.py",
+      "fastmap.py",
+      "leanlean_tokens.py",
+      "probe.py",
+      "provenance_html.py",
+      "reader.py",
+      "retained.py",
+      "runtime.py",
+      "sizes.py",
+      "stream.py",
+      "stream_capture.py",
+      "test_mechanics.py"
+    ],
+    "different_current_files": [
+      "build_capture.py",
+      "fixture.py",
+      "sweep.py",
+      "test_sweep.py"
+    ]
+  },
+  "nonvanishing-resumed": {
+    "snapshot": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-source-snapshot",
+    "matching_current_files": [
+      "Native.lean",
+      "__main__.py",
+      "accounting.py",
+      "adapter.py",
+      "audit.py",
+      "classify.py",
+      "core.py",
+      "fastmap.py",
+      "leanlean_tokens.py",
+      "probe.py",
+      "provenance_html.py",
+      "reader.py",
+      "retained.py",
+      "runtime.py",
+      "sizes.py",
+      "stream.py",
+      "stream_capture.py",
+      "test_mechanics.py"
+    ],
+    "different_current_files": [
+      "build_capture.py",
+      "fixture.py",
+      "sweep.py",
+      "test_sweep.py"
+    ]
+  },
+  "nonvanishing-instances": {
+    "snapshot": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-source-snapshot",
+    "matching_current_files": [
+      "Native.lean",
+      "__main__.py",
+      "accounting.py",
+      "adapter.py",
+      "audit.py",
+      "classify.py",
+      "core.py",
+      "fastmap.py",
+      "fixture.py",
+      "leanlean_tokens.py",
+      "probe.py",
+      "provenance_html.py",
+      "reader.py",
+      "retained.py",
+      "runtime.py",
+      "sizes.py",
+      "stream.py",
+      "stream_capture.py",
+      "sweep.py",
+      "test_mechanics.py"
+    ],
+    "different_current_files": [
+      "build_capture.py",
+      "test_sweep.py"
+    ]
+  }
+}

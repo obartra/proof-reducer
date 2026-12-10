@@ -1,0 +1,7 @@
+{
+  "checks": 15,
+  "passed": true,
+  "command": "/opt/homebrew/bin/python3.13 -m unittest -v stage1.test_mechanics stage1.fixture.PlannerFixtures",
+  "wall_seconds": 0.471,
+  "scope": "pure mechanics and file-copy fixtures; no Lean gate claim"
+}

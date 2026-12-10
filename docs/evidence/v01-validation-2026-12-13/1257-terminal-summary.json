@@ -1,0 +1,1304 @@
+{
+  "snapshot": "2026-12-10T12:58:06.688736+00:00",
+  "service": "terminal complete; batteries/zeta23 exit0, deepmind exit1; no retries",
+  "free": {
+    "at": "2026-12-10T12:58:06.688736+00:00",
+    "internal": 128036552704,
+    "external": 303092584448
+  },
+  "minimum_sampled_internal_bytes": 128036552704,
+  "minimum_receipted_external_bytes": 302987018240,
+  "peak_rss_bytes": 19268698112,
+  "corpora": {
+    "batteries": {
+      "status": "done",
+      "complete": true,
+      "error": null,
+      "gate_tier": "kernel",
+      "wall_seconds": 1668.980789899826,
+      "peak_rss_bytes": 1907736576,
+      "minimum_free_bytes": 317236539392,
+      "minimum_internal_free_bytes": 129605423104,
+      "free_before": {
+        "internal": 129673482240,
+        "workspace": 318719643648
+      },
+      "free_after": {
+        "internal": 129605513216,
+        "workspace": 317236514816
+      },
+      "resume_command": "proof-reducer trim ${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/batteries --target 'List.headD_eq_head?' --out ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries --resume --jobs 3 --memory-gib 30 --toolchain-dir ${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64",
+      "provenance_map_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/provenance-map.json",
+      "intervention_count": 1,
+      "restored_entries": 18,
+      "passes": [
+        {
+          "pass": "baseline",
+          "gate_tier": "kernel",
+          "wall_seconds": 9.41305422782898,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": null,
+                "files": 270,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 229700,
+                "lines": 20548,
+                "modules_without_compiled_inventory": 269
+              },
+              "before": {
+                "declarations": null,
+                "files": 270,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 229700,
+                "lines": 20548,
+                "modules_without_compiled_inventory": 269
+              },
+              "reduction": {
+                "declarations": null,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/gate.json",
+          "gate_sha256": "f34f5b7dfbf00f93b57a3ddde109ab61b07585d8c2c3223453ca3867219e5cff",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/provenance.json"
+        },
+        {
+          "pass": "module-closure",
+          "gate_tier": "kernel",
+          "wall_seconds": 5.896971940994263,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": null,
+                "files": 270,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 229700,
+                "lines": 20548,
+                "modules_without_compiled_inventory": 269
+              },
+              "reduction": {
+                "declarations": null,
+                "files": 269,
+                "leanlean_tokens": 221981,
+                "lines": 20053
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/gate.json",
+          "gate_sha256": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/provenance.json"
+        },
+        {
+          "pass": "closure-baseline",
+          "gate_tier": "kernel",
+          "wall_seconds": 0.2765800952911377,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/gate.json",
+          "gate_sha256": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/provenance.json"
+        },
+        {
+          "pass": "cone",
+          "gate_tier": "kernel",
+          "wall_seconds": 9.526580810546875,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/gate.json",
+          "gate_sha256": "e49dd46f8e3c60f56fd74b39e9c009aceeaa1042062c71555422bdd814b1f1c0",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/provenance.json"
+        },
+        {
+          "pass": "sweep",
+          "gate_tier": "kernel",
+          "wall_seconds": 80.25807595252991,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 594,
+                "files": 1,
+                "known_compiled_declarations": 594,
+                "leanlean_tokens": 7366,
+                "lines": 474,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 19,
+                "files": 0,
+                "leanlean_tokens": 353,
+                "lines": 21
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 594,
+                "files": 1,
+                "known_compiled_declarations": 594,
+                "leanlean_tokens": 7366,
+                "lines": 474,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 613,
+                "files": 1,
+                "known_compiled_declarations": 613,
+                "leanlean_tokens": 7719,
+                "lines": 495,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 19,
+                "files": 0,
+                "leanlean_tokens": 353,
+                "lines": 21
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/gate.json",
+          "gate_sha256": "48efe9a1e1b3993643bfc30081c6c798d8cb5ed50b9f4be41a6f5f50096a645b",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/provenance.json"
+        },
+        {
+          "pass": "reference-A-generated-audit",
+          "gate_tier": "kernel",
+          "wall_seconds": 12.171609163284302,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 568,
+                "files": 1,
+                "known_compiled_declarations": 568,
+                "leanlean_tokens": 7010,
+                "lines": 453,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 594,
+                "files": 1,
+                "known_compiled_declarations": 594,
+                "leanlean_tokens": 7366,
+                "lines": 474,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 26,
+                "files": 0,
+                "leanlean_tokens": 356,
+                "lines": 21
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 568,
+                "files": 1,
+                "known_compiled_declarations": 568,
+                "leanlean_tokens": 7010,
+                "lines": 453,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 594,
+                "files": 1,
+                "known_compiled_declarations": 594,
+                "leanlean_tokens": 7366,
+                "lines": 474,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 26,
+                "files": 0,
+                "leanlean_tokens": 356,
+                "lines": 21
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/gate.json",
+          "gate_sha256": "0036706964f1a34f84a8e3cc8178d388422bada31db983bb49df3b04f952f47b",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/provenance.json"
+        },
+        {
+          "pass": "emit",
+          "gate_tier": "kernel",
+          "wall_seconds": 10.501875877380371,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 568,
+                "files": 1,
+                "known_compiled_declarations": 568,
+                "leanlean_tokens": 7010,
+                "lines": 453,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 568,
+                "files": 1,
+                "known_compiled_declarations": 568,
+                "leanlean_tokens": 7010,
+                "lines": 453,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 568,
+                "files": 2,
+                "known_compiled_declarations": 568,
+                "leanlean_tokens": 7010,
+                "lines": 454,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 568,
+                "files": 1,
+                "known_compiled_declarations": 568,
+                "leanlean_tokens": 7010,
+                "lines": 453,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": -1,
+                "leanlean_tokens": 0,
+                "lines": -1
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/gate.json",
+          "gate_sha256": "77471edc8c9ae2dabeeb72b62fa8db082223d56b1d91bf1ec91bf642a37aa5ea",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/evidence/output-config-provenance.json"
+        }
+      ],
+      "artifact_hashes": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/report.json": "0da66378ce87ef72576313ec9ca08382705e0d9d220aeadbff9a9aff6c5955ae",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/report.md": "a6fe995c6d90b36fc61713bdaf362b81ab5c4d832e228f68fa849f1dbb2de6a4",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/checkpoint.json": "c8df1174c80cdcc7714541020c962403ae74da9ed6fb5fa0286b009fa7929b0d",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/provenance-map.json": "b64d29dfae28375d2eb4feb9f1a1628d5b2f7704cd540e68142b1c98338f0c6e",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/gate.json": "f34f5b7dfbf00f93b57a3ddde109ab61b07585d8c2c3223453ca3867219e5cff",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/provenance.json": "4482dfc9030cff8d6814595aa5a7d98f86b8ba5e136e84c082858036577ec344",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/gate.json": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/provenance.json": "518780ce8fd5f57b9efa2a5590f694d8132f9ff12d5899c12fd7a596ada0a46b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/gate.json": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/provenance.json": "ef93db896606730776e083caeb7aa56eff43c53b4e7461a8048f45c693467bda",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/gate.json": "e49dd46f8e3c60f56fd74b39e9c009aceeaa1042062c71555422bdd814b1f1c0",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/provenance.json": "ef93db896606730776e083caeb7aa56eff43c53b4e7461a8048f45c693467bda",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/gate.json": "48efe9a1e1b3993643bfc30081c6c798d8cb5ed50b9f4be41a6f5f50096a645b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/provenance.json": "537e6df8867837f38345a5be7732dfaf46d943107dc7a18809c53edc3b563a11",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/gate.json": "0036706964f1a34f84a8e3cc8178d388422bada31db983bb49df3b04f952f47b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/provenance.json": "07334bb74be7d499bee8d86208c89a669a1112fa674fcb90037e2e2ae08ff10f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/gate.json": "77471edc8c9ae2dabeeb72b62fa8db082223d56b1d91bf1ec91bf642a37aa5ea",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/evidence/output-config-provenance.json": "c250236977598eb6d6be1e2994f8b635d53ece7bf2fab9b35d0bb9d267e30d8f"
+      }
+    },
+    "zeta23": {
+      "status": "done",
+      "complete": true,
+      "error": null,
+      "gate_tier": "kernel",
+      "wall_seconds": 32789.832521915436,
+      "peak_rss_bytes": 19268698112,
+      "minimum_free_bytes": 312810127360,
+      "minimum_internal_free_bytes": 128444628992,
+      "free_before": {
+        "internal": 129673482240,
+        "workspace": 318719582208
+      },
+      "free_after": {
+        "internal": 128834121728,
+        "workspace": 312956309504
+      },
+      "resume_command": "proof-reducer trim ${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/formal-math/zeta23 --target two_thirds_on_critical_line --target two_thirds_on_critical_line_cumulative --target two_thirds_simple_on_critical_line --target two_thirds_simple_on_critical_line_cumulative --target five_sixths_distinct --target five_sixths_distinct_cumulative --target montgomery_taylor_on_critical_line --target montgomery_taylor_simple_on_critical_line_mult --target montgomery_taylor_simple_on_critical_line_mult_cumulative --target montgomery_taylor_distinct_mult --target montgomery_taylor_distinct_mult_cumulative --target dirichlet_two_thirds_on_critical_line --target dirichlet_two_thirds_simple_on_critical_line --target dirichlet_five_sixths_distinct --target dirichlet_montgomery_taylor_on_critical_line --target dirichlet_montgomery_taylor_simple_on_critical_line_mult --target dirichlet_montgomery_taylor_distinct_mult --out ${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23 --resume --jobs 3 --memory-gib 30 --toolchain-dir ${RUN_VOLUME}/stage1-runs/v01-validation-1213/lean-4.33.0-rc2-darwin_aarch64",
+      "provenance_map_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/provenance-map.json",
+      "intervention_count": 2,
+      "restored_entries": 543,
+      "passes": [
+        {
+          "pass": "baseline",
+          "gate_tier": "kernel",
+          "wall_seconds": 3083.7918100357056,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": null,
+                "files": 323,
+                "known_compiled_declarations": 6195,
+                "leanlean_tokens": 1151257,
+                "lines": 80911,
+                "modules_without_compiled_inventory": 132
+              },
+              "before": {
+                "declarations": null,
+                "files": 323,
+                "known_compiled_declarations": 6195,
+                "leanlean_tokens": 1151257,
+                "lines": 80911,
+                "modules_without_compiled_inventory": 132
+              },
+              "reduction": {
+                "declarations": null,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/gate.json",
+          "gate_sha256": "b5bff988bbdaccd044c9629926f9934e4d1cb90d6e66e9843510e24b505b343b",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/provenance.json"
+        },
+        {
+          "pass": "module-closure",
+          "gate_tier": "kernel",
+          "wall_seconds": 3106.627923965454,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": null,
+                "files": 323,
+                "known_compiled_declarations": 6195,
+                "leanlean_tokens": 1151257,
+                "lines": 80911,
+                "modules_without_compiled_inventory": 132
+              },
+              "reduction": {
+                "declarations": null,
+                "files": 133,
+                "leanlean_tokens": 473607,
+                "lines": 31961
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/gate.json",
+          "gate_sha256": "2252662c914c0bd52257b973883a0d0b090634f29d6569d439cf7e642c233af7",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/provenance.json"
+        },
+        {
+          "pass": "closure-baseline",
+          "gate_tier": "kernel",
+          "wall_seconds": 1.6748640537261963,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/gate.json",
+          "gate_sha256": "2252662c914c0bd52257b973883a0d0b090634f29d6569d439cf7e642c233af7",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/provenance.json"
+        },
+        {
+          "pass": "cone",
+          "gate_tier": "kernel",
+          "wall_seconds": 181.05859184265137,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/gate.json",
+          "gate_sha256": "30972b218c3a9568dc546e94667d8cb4cb037c61843e3f96352f87b4ec74230e",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/provenance.json"
+        },
+        {
+          "pass": "sweep",
+          "gate_tier": "kernel",
+          "wall_seconds": 8659.143029928207,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 6150,
+                "files": 190,
+                "known_compiled_declarations": 6150,
+                "leanlean_tokens": 677168,
+                "lines": 48920,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 12,
+                "files": 0,
+                "leanlean_tokens": 482,
+                "lines": 30
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 6150,
+                "files": 190,
+                "known_compiled_declarations": 6150,
+                "leanlean_tokens": 677168,
+                "lines": 48920,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6162,
+                "files": 190,
+                "known_compiled_declarations": 6162,
+                "leanlean_tokens": 677650,
+                "lines": 48950,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 12,
+                "files": 0,
+                "leanlean_tokens": 482,
+                "lines": 30
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/gate.json",
+          "gate_sha256": "d544f1eecd28efb137592eca42aa724377f4e27694ce08aee461092ea6d4e3bd",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/provenance.json"
+        },
+        {
+          "pass": "reference-A-generated-audit",
+          "gate_tier": "kernel",
+          "wall_seconds": 8282.547673225403,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5305,
+                "files": 190,
+                "known_compiled_declarations": 5305,
+                "leanlean_tokens": 605192,
+                "lines": 43809,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6150,
+                "files": 190,
+                "known_compiled_declarations": 6150,
+                "leanlean_tokens": 677168,
+                "lines": 48920,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 845,
+                "files": 0,
+                "leanlean_tokens": 71976,
+                "lines": 5111
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 5305,
+                "files": 190,
+                "known_compiled_declarations": 5305,
+                "leanlean_tokens": 605192,
+                "lines": 43809,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 6150,
+                "files": 190,
+                "known_compiled_declarations": 6150,
+                "leanlean_tokens": 677168,
+                "lines": 48920,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 845,
+                "files": 0,
+                "leanlean_tokens": 71976,
+                "lines": 5111
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/reference-A-generated-audit-01/gate.json",
+          "gate_sha256": "45d2b32924f0b04c19d4d278be3b489962f7b530663655f06e3be35efaba1885",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/reference-A-generated-audit-01/provenance.json"
+        },
+        {
+          "pass": "emit",
+          "gate_tier": "kernel",
+          "wall_seconds": 3281.2955570220947,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5305,
+                "files": 190,
+                "known_compiled_declarations": 5305,
+                "leanlean_tokens": 605192,
+                "lines": 43809,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5305,
+                "files": 190,
+                "known_compiled_declarations": 5305,
+                "leanlean_tokens": 605192,
+                "lines": 43809,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 5305,
+                "files": 191,
+                "known_compiled_declarations": 5305,
+                "leanlean_tokens": 605192,
+                "lines": 43810,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5305,
+                "files": 190,
+                "known_compiled_declarations": 5305,
+                "leanlean_tokens": 605192,
+                "lines": 43809,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": -1,
+                "leanlean_tokens": 0,
+                "lines": -1
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/emit-01/gate.json",
+          "gate_sha256": "49a2d3a0f1d9648b9229989bfa1499e7593b1cb1d277f5c600a13eaac327eab8",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/emit-01/evidence/output-config-provenance.json"
+        }
+      ],
+      "artifact_hashes": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/report.json": "060809f565a1ec121db113d627731993dde602f8f311aab7531d419e6510d23e",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/report.md": "a57f8318ad0ef79d3d76d88ccf8f83e007529bf9667dcc61a4f33fbd3c58564c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/checkpoint.json": "0f05e97130e556303aa1c6169968ef25bd793dc0d11d384581d01a406d01fb8e",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/provenance-map.json": "c5791a5b2f38a654b538e1f859fce65a46d2cb8d694c1410a6c776aa8da5866a",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/gate.json": "b5bff988bbdaccd044c9629926f9934e4d1cb90d6e66e9843510e24b505b343b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/provenance.json": "9a1b92986a6b74921ab8e27a6ccbb4ddf37c5ba016a8f6106c8b09c18f81218f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/gate.json": "2252662c914c0bd52257b973883a0d0b090634f29d6569d439cf7e642c233af7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/provenance.json": "ff82c7e05c4aca465080c5efcfe575fe5d10c3f3660ac7efd00d089519e67453",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/gate.json": "2252662c914c0bd52257b973883a0d0b090634f29d6569d439cf7e642c233af7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/provenance.json": "f5aaefa728d4d4bd36ae9948276f90f9284f802c5d9645132ebfbda20da3b12f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/gate.json": "30972b218c3a9568dc546e94667d8cb4cb037c61843e3f96352f87b4ec74230e",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/provenance.json": "f5aaefa728d4d4bd36ae9948276f90f9284f802c5d9645132ebfbda20da3b12f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/gate.json": "d544f1eecd28efb137592eca42aa724377f4e27694ce08aee461092ea6d4e3bd",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/provenance.json": "7220346f7a84d363d8e9eef451708199d6b28c01efebeaa89dfc43abb863c7fb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/reference-A-generated-audit-01/gate.json": "45d2b32924f0b04c19d4d278be3b489962f7b530663655f06e3be35efaba1885",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/reference-A-generated-audit-01/provenance.json": "82dc29df4889e774d5c8a2bbe7fb0a2cc557ed9e4a013f6110b874b5ae57d889",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/emit-01/gate.json": "49a2d3a0f1d9648b9229989bfa1499e7593b1cb1d277f5c600a13eaac327eab8",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/emit-01/evidence/output-config-provenance.json": "6e6e3121f1999ecd85a319ba07135b4262739624278f6bfbd066bc220628aca6"
+      }
+    },
+    "deepmind": {
+      "status": "stopped",
+      "complete": false,
+      "error": "candidate compiled inventory differs from its edit plan: ['Symbolic.Proofs.DyWP.CompStepWP', 'Symbolic.Proofs.DyWP.ComposedWP', 'Symbolic.Proofs.Swarm.COMPOSED.CompPcsClosed', 'Symbolic.Proofs.Swarm.COMPOSED.CompPresTRExp', 'Symbolic.Proofs.Swarm.COMPOSED.CompSchedule', 'Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra']",
+      "gate_tier": null,
+      "wall_seconds": 3049.9295449256897,
+      "peak_rss_bytes": 5231804416,
+      "minimum_free_bytes": 302991757312,
+      "minimum_internal_free_bytes": 128436527104,
+      "free_before": {
+        "internal": 128834121728,
+        "workspace": 312955801600
+      },
+      "free_after": {
+        "internal": 129072316416,
+        "workspace": 303003918336
+      },
+      "resume_command": "proof-reducer trim ${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/code-verification --target Proven.ForwardSecrecy.forward_secrecy --out ${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind --resume --jobs 3 --memory-gib 30 --toolchain-dir ${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64",
+      "provenance_map_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/provenance-map.json",
+      "intervention_count": 0,
+      "restored_entries": 1042,
+      "passes": [
+        {
+          "pass": "baseline",
+          "gate_tier": "kernel",
+          "wall_seconds": 512.9680409431458,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": null,
+                "files": 7479,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 63035047,
+                "lines": 4809582,
+                "modules_without_compiled_inventory": 7412
+              },
+              "before": {
+                "declarations": null,
+                "files": 7479,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 63035047,
+                "lines": 4809582,
+                "modules_without_compiled_inventory": 7412
+              },
+              "reduction": {
+                "declarations": null,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/baseline-01/gate.json",
+          "gate_sha256": "9b93961a2231a931456c656858e636126ea11851b3c66592466f7980a01d5949",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/baseline-01/provenance.json"
+        },
+        {
+          "pass": "module-closure",
+          "gate_tier": "kernel",
+          "wall_seconds": 99.29556679725647,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": null,
+                "files": 7479,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 63035047,
+                "lines": 4809582,
+                "modules_without_compiled_inventory": 7412
+              },
+              "reduction": {
+                "declarations": null,
+                "files": 7412,
+                "leanlean_tokens": 62829682,
+                "lines": 4791877
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/module-closure-01/gate.json",
+          "gate_sha256": "e58c52524cea57972950afaeef740cad41f753bb95285e830e9b360ffaba0fa9",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/module-closure-01/provenance.json"
+        },
+        {
+          "pass": "closure-baseline",
+          "gate_tier": "kernel",
+          "wall_seconds": 1.7993340492248535,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/closure-baseline-01/gate.json",
+          "gate_sha256": "e58c52524cea57972950afaeef740cad41f753bb95285e830e9b360ffaba0fa9",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/closure-baseline-01/provenance.json"
+        },
+        {
+          "pass": "cone",
+          "gate_tier": "kernel",
+          "wall_seconds": 80.50211000442505,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/cone-01/gate.json",
+          "gate_sha256": "f189a7183afc9898bbf2be6555124d8e92852d85c8e953748530603fff020184",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/cone-01/provenance.json"
+        },
+        {
+          "pass": "sweep",
+          "gate_tier": "kernel",
+          "wall_seconds": 535.2730770111084,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/sweep-01/gate.json",
+          "gate_sha256": "a9f120e0d4859360712275b22c8b3d1f1183aa93496346a83cab7816139cc1c5",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/sweep-01/provenance.json"
+        },
+        {
+          "pass": "reference-A-generated-audit",
+          "gate_tier": "kernel",
+          "wall_seconds": 799.4458169937134,
+          "scopes": {
+            "closure": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            },
+            "whole_package": {
+              "after": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "before": {
+                "declarations": 5650,
+                "files": 67,
+                "known_compiled_declarations": 5650,
+                "leanlean_tokens": 205365,
+                "lines": 17705,
+                "modules_without_compiled_inventory": 0
+              },
+              "reduction": {
+                "declarations": 0,
+                "files": 0,
+                "leanlean_tokens": 0,
+                "lines": 0
+              }
+            }
+          },
+          "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/reference-A-generated-audit-01/gate.json",
+          "gate_sha256": "744631394306497276f3b1f4af022461248ee55f9f4cc888a98a0c0db35dc91e",
+          "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/reference-A-generated-audit-01/provenance.json"
+        }
+      ],
+      "artifact_hashes": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/report.json": "610515a98a86c5e59b2ef0197ae18f8c658d59a4ecb5c6c1d3eac1bd201652d9",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/report.md": "c617d796ff8a05c8d9b5637c9ee069cec6da8e17b50feb306c6302508c066194",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/checkpoint.json": "382a9ca2dd67f269c82b530440ec7f5eeeee09f9a4cfd1aa9a5a2fb24d87cbb7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/provenance-map.json": "31ff93dc06d395c28905dbd3fd053262dc0c4f2a9586d890ac2af83444e0f71b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/baseline-01/gate.json": "9b93961a2231a931456c656858e636126ea11851b3c66592466f7980a01d5949",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/baseline-01/provenance.json": "613cdc1455085942a4f4adff7f5ebb608bbc1bcc540994a5b51dd5d91ad177cc",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/module-closure-01/gate.json": "e58c52524cea57972950afaeef740cad41f753bb95285e830e9b360ffaba0fa9",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/module-closure-01/provenance.json": "38f22455c9fc95307297795fd8ac02ec2418c24d99840d43b657054d82824576",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/closure-baseline-01/gate.json": "e58c52524cea57972950afaeef740cad41f753bb95285e830e9b360ffaba0fa9",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/closure-baseline-01/provenance.json": "577b7fccae23b22f6a0f89486545c06149eb3a4f9e65ca36bf1a3071b618d150",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/cone-01/gate.json": "f189a7183afc9898bbf2be6555124d8e92852d85c8e953748530603fff020184",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/cone-01/provenance.json": "577b7fccae23b22f6a0f89486545c06149eb3a4f9e65ca36bf1a3071b618d150",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/sweep-01/gate.json": "a9f120e0d4859360712275b22c8b3d1f1183aa93496346a83cab7816139cc1c5",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/sweep-01/provenance.json": "429a83688d5efdbdf4ef1f6bda48f4a5e11c7cab33f67ccc2d3d520e1a5c03ec",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/reference-A-generated-audit-01/gate.json": "744631394306497276f3b1f4af022461248ee55f9f4cc888a98a0c0db35dc91e",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/reference-A-generated-audit-01/provenance.json": "8afbea9376369f3bd7b7e3fd419f978a48a4a0750627afd55c0d64420c201300"
+      }
+    }
+  }
+}

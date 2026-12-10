@@ -1,0 +1,14 @@
+{
+  "affected_upper_bound": 175,
+  "at": 1796604974.313916,
+  "built_entries": 69,
+  "elapsed_build_seconds": 896.5870430469513,
+  "initial_build_budget_seconds": 1886.6362713454764,
+  "not_a_compiler_or_kernel_failure": true,
+  "reason": "Replace over-tight GRH pilot allocation with remaining original block window and completed-preparation recycling; preserve full inventory/gate/publication reserve. Retry same 91-command cohort after private workspace cleanup.",
+  "recipient_command": "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -u -m stage2.pilot grh pilot-drive-1206 ${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-1206-plans.json",
+  "recipient_pid": 96247,
+  "remaining_seconds_at_observed_upper_bound_rate": 1377.365602361983,
+  "sender_pid": 6392,
+  "signal": "SIGTERM"
+}

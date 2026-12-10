@@ -1,0 +1,16 @@
+{
+  "changes": [
+    {
+      "link": "${RUN_VOLUME}/stage1-runs/rh-archive-replay-current",
+      "new": "rh-archive-1210/replay-v7",
+      "previous": "rh-archive-1210/replay-v4"
+    },
+    {
+      "link": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/current-progress.json",
+      "new": "../../../rh-archive-1210/replay-v7/progress.json",
+      "previous": "../../../rh-archive-1210/replay-v4/progress.json"
+    }
+  ],
+  "identity_sha256": "5dd0ee3bd13cdaf9693c89e0ef018fb42dd50a0e91e98719ac0539038d5eed03",
+  "publication_alias_changed": false
+}

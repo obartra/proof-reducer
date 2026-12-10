@@ -1,0 +1,55 @@
+{
+  "actual_job_wall_seconds": 670,
+  "at": 1796610274.947149,
+  "final_planner_cap_minutes": 2,
+  "final_planner_code": "541cea516b48efec4c6f276e4c9671e79aff40b3",
+  "final_planner_complete": true,
+  "final_planner_run": 47735791714,
+  "full_attempt_configured_cap": 22,
+  "full_timeout_annotation": "The job has exceeded the maximum execution time of 10m0s",
+  "hard_runner_minute_limit": 30,
+  "next_full_configured_cap": 30,
+  "next_full_run_started": false,
+  "reason": "first compiler kernel suite passed; ten-minute hosted job timed out during native setup, second compiler skipped",
+  "remaining_after_final_planner": 13,
+  "remaining_runner_minutes": 14,
+  "rounded_elapsed_runner_minutes": 16,
+  "rows": [
+    {
+      "name": "planner",
+      "rounded_runner_minutes": 1,
+      "run": 47689581933,
+      "seconds": 11
+    },
+    {
+      "name": "planner",
+      "rounded_runner_minutes": 1,
+      "run": 47691449262,
+      "seconds": 11
+    },
+    {
+      "name": "planner",
+      "rounded_runner_minutes": 1,
+      "run": 47692515978,
+      "seconds": 10
+    },
+    {
+      "name": "planner",
+      "rounded_runner_minutes": 1,
+      "run": 47733902958,
+      "seconds": 11
+    },
+    {
+      "name": "lean",
+      "rounded_runner_minutes": 11,
+      "run": 47733902958,
+      "seconds": 617
+    },
+    {
+      "name": "planner",
+      "rounded_runner_minutes": 1,
+      "run": 47735791714,
+      "seconds": 10
+    }
+  ]
+}

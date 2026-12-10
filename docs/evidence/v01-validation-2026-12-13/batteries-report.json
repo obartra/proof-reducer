@@ -1,0 +1,1362 @@
+{
+  "complete": true,
+  "error": null,
+  "free_after": {
+    "internal": 129605513216,
+    "workspace": 317236514816
+  },
+  "free_before": {
+    "internal": 129673482240,
+    "workspace": 318719643648
+  },
+  "gate_tier": "kernel",
+  "interventions": [
+    {
+      "at": "2026-12-10T01:00:22Z",
+      "cause": "legacy manifest rejected internal docs/README.md symlink; generic copier fix, no input edits",
+      "source_edits": false
+    }
+  ],
+  "minimum_free_bytes": 317236539392,
+  "minimum_internal_free_bytes": 129605423104,
+  "passes": [
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "v0.1 kernel-tier command",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "f34f5b7dfbf00f93b57a3ddde109ab61b07585d8c2c3223453ca3867219e5cff",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/evidence/000007-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/evidence/000006-target-audit.json"
+          ],
+          "evidence": "000006-target-audit.json",
+          "evidence_sha256": "cf82bf6239c7b6e2d7a738efd8c29b5ae2dc15f9f3ce43c04171fa2eac2cdc9a",
+          "exit_code": 0,
+          "log": "1796865062801734000-target-audit.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "minimum_free_bytes": 317501886464,
+          "peak_rss_bytes": 1723351040,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 1.6718505000171717
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "baseline",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": null,
+            "files": 270,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 229700,
+            "lines": 20548,
+            "modules_without_compiled_inventory": 269
+          },
+          "before": {
+            "declarations": null,
+            "files": 270,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 229700,
+            "lines": 20548,
+            "modules_without_compiled_inventory": 269
+          },
+          "reduction": {
+            "declarations": null,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": null,
+          "files": 270,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 229700,
+          "lines": 20548,
+          "modules_without_compiled_inventory": 269
+        },
+        "before": {
+          "declarations": null,
+          "files": 270,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 229700,
+          "lines": 20548,
+          "modules_without_compiled_inventory": 269
+        }
+      },
+      "wall_seconds": 9.41305422782898
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "kernel tier explicitly selected",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/evidence/000003-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/evidence/000002-target-audit.json"
+          ],
+          "evidence": "000002-target-audit.json",
+          "evidence_sha256": "cf82bf6239c7b6e2d7a738efd8c29b5ae2dc15f9f3ce43c04171fa2eac2cdc9a",
+          "exit_code": 0,
+          "log": "1796865067524986000-target-audit.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "minimum_free_bytes": 317500088320,
+          "peak_rss_bytes": 1846149120,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 1.6648330000170972
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "module-closure",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": null,
+            "files": 270,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 229700,
+            "lines": 20548,
+            "modules_without_compiled_inventory": 269
+          },
+          "reduction": {
+            "declarations": null,
+            "files": 269,
+            "leanlean_tokens": 221981,
+            "lines": 20053
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 613,
+          "files": 1,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 7719,
+          "lines": 495,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": null,
+          "files": 270,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 229700,
+          "lines": 20548,
+          "modules_without_compiled_inventory": 269
+        }
+      },
+      "wall_seconds": 5.896971940994263
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "kernel tier explicitly selected",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "1280887f0e9c7b44c29cb62a78c27dea3e77b04a988c8eb05e93c2b10ba4ce2c",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/evidence/000003-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/evidence/000002-target-audit.json"
+          ],
+          "evidence": "000002-target-audit.json",
+          "evidence_sha256": "cf82bf6239c7b6e2d7a738efd8c29b5ae2dc15f9f3ce43c04171fa2eac2cdc9a",
+          "exit_code": 0,
+          "log": "1796865067524986000-target-audit.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "minimum_free_bytes": 317500088320,
+          "peak_rss_bytes": 1846149120,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 1.6648330000170972
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "closure-baseline",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 613,
+          "files": 1,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 7719,
+          "lines": 495,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 613,
+          "files": 1,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 7719,
+          "lines": 495,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 0.2765800952911377
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "kernel tier explicitly selected",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "e49dd46f8e3c60f56fd74b39e9c009aceeaa1042062c71555422bdd814b1f1c0",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/evidence/000003-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/evidence/000002-target-audit.json"
+          ],
+          "evidence": "000002-target-audit.json",
+          "evidence_sha256": "cf82bf6239c7b6e2d7a738efd8c29b5ae2dc15f9f3ce43c04171fa2eac2cdc9a",
+          "exit_code": 0,
+          "log": "1796865067524986000-target-audit.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "minimum_free_bytes": 317500088320,
+          "peak_rss_bytes": 1846149120,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 1.6648330000170972
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "cone",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 613,
+          "files": 1,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 7719,
+          "lines": 495,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 613,
+          "files": 1,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 7719,
+          "lines": 495,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 9.526580810546875
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "opt-in full source-command sweep",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "48efe9a1e1b3993643bfc30081c6c798d8cb5ed50b9f4be41a6f5f50096a645b",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/000035-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/000034-target-audit.json"
+          ],
+          "evidence": "000034-target-audit.json",
+          "evidence_sha256": "cf82bf6239c7b6e2d7a738efd8c29b5ae2dc15f9f3ce43c04171fa2eac2cdc9a",
+          "exit_code": 0,
+          "log": "1796865163746522000-target-audit.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "minimum_free_bytes": 317247115264,
+          "peak_rss_bytes": 1870708736,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 1.6613607499748468
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "sweep",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 594,
+            "files": 1,
+            "known_compiled_declarations": 594,
+            "leanlean_tokens": 7366,
+            "lines": 474,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 19,
+            "files": 0,
+            "leanlean_tokens": 353,
+            "lines": 21
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 594,
+            "files": 1,
+            "known_compiled_declarations": 594,
+            "leanlean_tokens": 7366,
+            "lines": 474,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 19,
+            "files": 0,
+            "leanlean_tokens": 353,
+            "lines": 21
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 594,
+          "files": 1,
+          "known_compiled_declarations": 594,
+          "leanlean_tokens": 7366,
+          "lines": 474,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 613,
+          "files": 1,
+          "known_compiled_declarations": 613,
+          "leanlean_tokens": 7719,
+          "lines": 495,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 80.25807595252991
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "opt-in reference-aware pruning at the retained kernel tier",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "0036706964f1a34f84a8e3cc8178d388422bada31db983bb49df3b04f952f47b",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/evidence/000007-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/evidence/000006-target-audit.json"
+          ],
+          "evidence": "000006-target-audit.json",
+          "evidence_sha256": "cf82bf6239c7b6e2d7a738efd8c29b5ae2dc15f9f3ce43c04171fa2eac2cdc9a",
+          "exit_code": 0,
+          "log": "1796865178973429000-target-audit.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "minimum_free_bytes": 317239517184,
+          "peak_rss_bytes": 1711767552,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 1.676541583990911
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "reference-A-generated-audit",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 568,
+            "files": 1,
+            "known_compiled_declarations": 568,
+            "leanlean_tokens": 7010,
+            "lines": 453,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 594,
+            "files": 1,
+            "known_compiled_declarations": 594,
+            "leanlean_tokens": 7366,
+            "lines": 474,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 26,
+            "files": 0,
+            "leanlean_tokens": 356,
+            "lines": 21
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 568,
+            "files": 1,
+            "known_compiled_declarations": 568,
+            "leanlean_tokens": 7010,
+            "lines": 453,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 594,
+            "files": 1,
+            "known_compiled_declarations": 594,
+            "leanlean_tokens": 7366,
+            "lines": 474,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 26,
+            "files": 0,
+            "leanlean_tokens": 356,
+            "lines": 21
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 568,
+          "files": 1,
+          "known_compiled_declarations": 568,
+          "leanlean_tokens": 7010,
+          "lines": 453,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 594,
+          "files": 1,
+          "known_compiled_declarations": 594,
+          "leanlean_tokens": 7366,
+          "lines": 474,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 12.171609163284302
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "kernel tier explicitly selected",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "77471edc8c9ae2dabeeb72b62fa8db082223d56b1d91bf1ec91bf642a37aa5ea",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/evidence/000008-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/evidence/000007-target-audit.json"
+          ],
+          "evidence": "000007-target-audit.json",
+          "evidence_sha256": "cf82bf6239c7b6e2d7a738efd8c29b5ae2dc15f9f3ce43c04171fa2eac2cdc9a",
+          "exit_code": 0,
+          "log": "1796865189742816000-target-audit.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "minimum_free_bytes": 317237587968,
+          "peak_rss_bytes": 1759412224,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 1.679596208006842
+        },
+        "build": 2,
+        "stock_kernel_replay": 1
+      },
+      "pass": "emit",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/evidence/output-config-provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 568,
+            "files": 1,
+            "known_compiled_declarations": 568,
+            "leanlean_tokens": 7010,
+            "lines": 453,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 568,
+            "files": 1,
+            "known_compiled_declarations": 568,
+            "leanlean_tokens": 7010,
+            "lines": 453,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 568,
+            "files": 2,
+            "known_compiled_declarations": 568,
+            "leanlean_tokens": 7010,
+            "lines": 454,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 568,
+            "files": 1,
+            "known_compiled_declarations": 568,
+            "leanlean_tokens": 7010,
+            "lines": 453,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": -1,
+            "leanlean_tokens": 0,
+            "lines": -1
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 568,
+          "files": 2,
+          "known_compiled_declarations": 568,
+          "leanlean_tokens": 7010,
+          "lines": 454,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 568,
+          "files": 1,
+          "known_compiled_declarations": 568,
+          "leanlean_tokens": 7010,
+          "lines": 453,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 10.501875877380371
+    }
+  ],
+  "peak_rss_bytes": 1907736576,
+  "provenance_map_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/provenance-map.json",
+  "restores": [
+    {
+      "end": 6231,
+      "keys": [
+        [
+          "List",
+          "takeDTR_go_eq"
+        ],
+        [
+          "List",
+          "takeDTR_go_eq",
+          "_f"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0042: build-modules failed, see 1796865157981453000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865157981453000-build-modules.log",
+      "start": 6002,
+      "whole": false
+    },
+    {
+      "end": 12051,
+      "keys": [
+        [
+          "List",
+          "initsTR"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0040: build-modules failed, see 1796865155875358000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865155875358000-build-modules.log",
+      "start": 11884,
+      "whole": false
+    },
+    {
+      "end": 12729,
+      "keys": [
+        [
+          "List",
+          "tailsTR"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "tailsTR",
+          "go"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "tailsTR",
+          "go",
+          "_f"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "tailsTR",
+          "go",
+          "_sunfold"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "tailsTR",
+          "go",
+          "_unsafe_rec"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "tailsTR",
+          "go",
+          "eq_1"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "tailsTR",
+          "go",
+          "eq_2"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "tailsTR",
+          "go",
+          "eq_def"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0038: build-modules failed, see 1796865153797549000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865153797549000-build-modules.log",
+      "start": 12401,
+      "whole": false
+    },
+    {
+      "end": 14097,
+      "keys": [
+        [
+          "List",
+          "sublistsFast"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0037: build-modules failed, see 1796865152753420000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865152753420000-build-modules.log",
+      "start": 13813,
+      "whole": false
+    },
+    {
+      "end": 15616,
+      "keys": [
+        [
+          "List",
+          "all\u2082"
+        ],
+        [
+          "List",
+          "all\u2082",
+          "_f"
+        ],
+        [
+          "List",
+          "all\u2082",
+          "_sunfold"
+        ],
+        [
+          "List",
+          "all\u2082",
+          "_unsafe_rec"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0035: build-modules failed, see 1796865150671134000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865150671134000-build-modules.log",
+      "start": 15297,
+      "whole": false
+    },
+    {
+      "end": 17322,
+      "keys": [
+        [
+          "List",
+          "transpose"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "transpose",
+          "go"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "transpose",
+          "go",
+          "match_1"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0032: candidate compiled inventory differs from its edit plan: ['Batteries.Data.List.Basic']",
+      "start": 16174,
+      "whole": false
+    },
+    {
+      "end": 18195,
+      "keys": [
+        [
+          "List",
+          "sectionsTR"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "sectionsTR",
+          "go"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "sectionsTR",
+          "go",
+          "eq_1"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0031: build-modules failed, see 1796865144685738000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865144685738000-build-modules.log",
+      "start": 17663,
+      "whole": false
+    },
+    {
+      "end": 18454,
+      "keys": [
+        [
+          "List",
+          "sections_eq_nil_of_isEmpty"
+        ],
+        [
+          "List",
+          "sections_eq_nil_of_isEmpty",
+          "_f"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0029: build-modules failed, see 1796865142579611000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865142579611000-build-modules.log",
+      "start": 18197,
+      "whole": false
+    },
+    {
+      "end": 20095,
+      "keys": [
+        [
+          "List",
+          "productTR"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0027: build-modules failed, see 1796865140478464000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865140478464000-build-modules.log",
+      "start": 19900,
+      "whole": false
+    },
+    {
+      "end": 20857,
+      "keys": [
+        [
+          "List",
+          "sigmaTR"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0026: build-modules failed, see 1796865139422613000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865139422613000-build-modules.log",
+      "start": 20624,
+      "whole": false
+    },
+    {
+      "end": 26634,
+      "keys": [
+        [
+          "List",
+          "getRest"
+        ],
+        [
+          "List",
+          "getRest",
+          "_f"
+        ],
+        [
+          "List",
+          "getRest",
+          "_sunfold"
+        ],
+        [
+          "List",
+          "getRest",
+          "_unsafe_rec"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0019: candidate compiled inventory differs from its edit plan: ['Batteries.Data.List.Basic']",
+      "start": 26343,
+      "whole": false
+    },
+    {
+      "end": 27535,
+      "keys": [
+        [
+          "List",
+          "dropSlice_zero\u2082"
+        ],
+        [
+          "List",
+          "dropSlice_zero\u2082",
+          "_f"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0017: build-modules failed, see 1796865123425758000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865123425758000-build-modules.log",
+      "start": 27381,
+      "whole": false
+    },
+    {
+      "end": 35231,
+      "keys": [
+        [
+          "List",
+          "takeList"
+        ],
+        [
+          "List",
+          "takeList",
+          "_f"
+        ],
+        [
+          "List",
+          "takeList",
+          "_sunfold"
+        ],
+        [
+          "List",
+          "takeList",
+          "_unsafe_rec"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0015: build-modules failed, see 1796865121321047000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/evidence/1796865121321047000-build-modules.log",
+      "start": 34463,
+      "whole": false
+    },
+    {
+      "end": 36536,
+      "keys": [
+        [
+          "List",
+          "toChunksAux"
+        ],
+        [
+          "List",
+          "toChunksAux",
+          "_f"
+        ],
+        [
+          "List",
+          "toChunksAux",
+          "_sunfold"
+        ],
+        [
+          "List",
+          "toChunksAux",
+          "_unsafe_rec"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0014: candidate compiled inventory differs from its edit plan: ['Batteries.Data.List.Basic']",
+      "start": 36045,
+      "whole": false
+    },
+    {
+      "end": 37620,
+      "keys": [
+        [
+          "List",
+          "toChunks"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "toChunks",
+          "go"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "toChunks",
+          "go",
+          "_f"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "toChunks",
+          "go",
+          "_sunfold"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "toChunks",
+          "go",
+          "_unsafe_rec"
+        ],
+        [
+          "_private",
+          "Batteries",
+          "Data",
+          "List",
+          "Basic",
+          0,
+          "List",
+          "toChunks",
+          "go",
+          "match_1"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0012: candidate compiled inventory differs from its edit plan: ['Batteries.Data.List.Basic']",
+      "start": 36538,
+      "whole": false
+    },
+    {
+      "end": 38194,
+      "keys": [
+        [
+          "List",
+          "zipWith\u2083"
+        ],
+        [
+          "List",
+          "zipWith\u2083",
+          "_f"
+        ],
+        [
+          "List",
+          "zipWith\u2083",
+          "_sunfold"
+        ],
+        [
+          "List",
+          "zipWith\u2083",
+          "_unsafe_rec"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0009: candidate compiled inventory differs from its edit plan: ['Batteries.Data.List.Basic']",
+      "start": 37978,
+      "whole": false
+    },
+    {
+      "end": 38451,
+      "keys": [
+        [
+          "List",
+          "zipWith\u2084"
+        ],
+        [
+          "List",
+          "zipWith\u2084",
+          "_f"
+        ],
+        [
+          "List",
+          "zipWith\u2084",
+          "_sunfold"
+        ],
+        [
+          "List",
+          "zipWith\u2084",
+          "_unsafe_rec"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0008: candidate compiled inventory differs from its edit plan: ['Batteries.Data.List.Basic']",
+      "start": 38196,
+      "whole": false
+    },
+    {
+      "end": 38741,
+      "keys": [
+        [
+          "List",
+          "zipWith\u2085"
+        ],
+        [
+          "List",
+          "zipWith\u2085",
+          "_f"
+        ],
+        [
+          "List",
+          "zipWith\u2085",
+          "_sunfold"
+        ],
+        [
+          "List",
+          "zipWith\u2085",
+          "_unsafe_rec"
+        ]
+      ],
+      "module": "Batteries.Data.List.Basic",
+      "reason": "trial 0006: candidate compiled inventory differs from its edit plan: ['Batteries.Data.List.Basic']",
+      "start": 38453,
+      "whole": false
+    }
+  ],
+  "resume_command": "proof-reducer trim ${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/batteries --target 'List.headD_eq_head?' --out ${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries --resume --jobs 3 --memory-gib 30 --toolchain-dir ${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64",
+  "schema": 1,
+  "status": "done",
+  "target": [
+    "List.headD_eq_head?"
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "wall_seconds": 1668.980789899826
+}

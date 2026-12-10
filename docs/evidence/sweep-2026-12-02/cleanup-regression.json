@@ -1,0 +1,11 @@
+{
+  "observed_log": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/evidence/1796246815866498000-build-closure.log",
+  "log_sha256": "e2e0e561cdb5785953edc697e51f0877f00a38f7cf3429687f42ed2ae1ac2f6e",
+  "event": "post-exit os.killpg PermissionError during known phase-budget SIGTERM; no accepted instance cut",
+  "post_stop_owned_processes": [],
+  "simple_grandchild_reproducer_exit": -15,
+  "exact_kernel_group_state_at_error": "not retrospectively known",
+  "fix": "ignore PermissionError only after ps confirms no living member; unknown/live group still errors; ignore reentrant stop during owned cleanup",
+  "source_commit": "2b52dc6",
+  "validation": "37 mechanics tests and both pinned sweep/checkpoint/instance kernel fixtures pass"
+}

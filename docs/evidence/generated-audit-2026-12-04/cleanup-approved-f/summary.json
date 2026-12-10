@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-04T21:32:29.474641+00:00",
+  "approved_erases": [
+    {
+      "name": "nonvanishing-expected-A-recovery2",
+      "workspace": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/A/candidate",
+      "manifest": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-expected-A-recovery2-manifest.json",
+      "status": "complete",
+      "started_at": 1796419932.839801,
+      "free_before": 46530453504,
+      "erased_files": 2924,
+      "erased_logical_bytes": 11404836952,
+      "kept_records": 133,
+      "kept_trace_files": 2924,
+      "kept_cache_trees": [
+        "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/A/candidate/.lake/packages",
+        "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/A/candidate/.lake/config"
+      ],
+      "authority": "Latest explicit user instruction: erase the two failed PR F build workspaces, keep records; current/baseline/published workspaces prohibited.",
+      "ended_at": 1796419934.5101,
+      "free_after": 55155924992,
+      "host_free_change_bytes": 8625471488,
+      "measurement_note": "Observed host delta while other authorized jobs continue; APFS shared blocks and concurrent writes mean logical bytes do not equal recovered space."
+    },
+    {
+      "name": "nonvanishing-expected-A-resume1",
+      "workspace": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/candidate",
+      "manifest": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-expected-A-resume1-manifest.json",
+      "status": "complete",
+      "started_at": 1796419924.9409122,
+      "free_before": 36691468288,
+      "erased_files": 2924,
+      "erased_logical_bytes": 11369475905,
+      "kept_records": 629,
+      "kept_trace_files": 2924,
+      "kept_cache_trees": [
+        "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/candidate/.lake/packages",
+        "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/candidate/.lake/config"
+      ],
+      "authority": "Latest explicit user instruction: erase the two failed PR F build workspaces, keep records; current/baseline/published workspaces prohibited.",
+      "ended_at": 1796419925.9670851,
+      "free_after": 46538956800,
+      "host_free_change_bytes": 9847488512,
+      "measurement_note": "Observed host delta while other authorized jobs continue; APFS shared blocks and concurrent writes mean logical bytes do not equal recovered space."
+    }
+  ],
+  "kept_A3": {
+    "workspace": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A3/A/candidate",
+    "reason": "Active A4 same-path rebuild, not a finished unused workspace",
+    "references": [
+      "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A4-spec.json",
+      "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A4-job.json",
+      "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A4/A/clone.json",
+      "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A3/A/active-retry-receipt.json"
+    ]
+  },
+  "nonvanishing_current": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+  "grh_current": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+  "setup_scan": {
+    "retained_result_roots": 50,
+    "retained_setup_files": 25921,
+    "retained_setup_bytes": 112768577678,
+    "active_setup_files": 2924,
+    "failed_references": 0
+  },
+  "standing_rule": "After an unpublished attempt finishes, erase its build workspace before starting another attempt, preserving all records and caches. Never erase published/baseline/current-linked or actively reused workspaces.",
+  "free_now": 55142232064
+}

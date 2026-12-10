@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+    "--root=${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before",
+    "-o",
+    "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/.lake/build/lib/lean/F.olean",
+    "-i",
+    "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/.lake/build/lib/lean/F.ilean",
+    "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/F.lean"
+  ],
+  "exit_code": 0,
+  "log": "1796490020548047000-compile-wrapper-fixture.log",
+  "log_sha256": "b39eafb1a3bc85594b59566997f0b574eb67f0bbe4320460e6618c11996b079c",
+  "minimum_free_bytes": 29499908096,
+  "peak_rss_bytes": 30523392,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 29499936768,
+    "growth_budget_bytes": 2000000000,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 28000000000,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "compile-wrapper-fixture"
+  },
+  "step": "compile-wrapper-fixture",
+  "stopped": null,
+  "wall_seconds": 0.20618466701125726
+}

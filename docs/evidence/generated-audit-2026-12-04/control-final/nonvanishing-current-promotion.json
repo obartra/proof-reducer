@@ -1,0 +1,13 @@
+{
+  "at": 1796430340.479006,
+  "alias": "${HOME}/stage1-runs/nonvanishing-current",
+  "before": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/result",
+  "before_resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+  "after": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/result",
+  "after_resolved": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate",
+  "independent_validation": "${HOME}/repos/proof-reducer-stage1-generated-audit/docs/evidence/generated-audit-2026-12-04/nonvanishing/nonvanishing-generated-A5/independent-result-validation.json",
+  "validation_sha256": "51f405d799bfb6b4d63fc28a9a1ce76f10d22c5f9a3eb432e27ff9db825fc3a7",
+  "gate_sha256": "809730fcd90c7e2be0501fb373043aee7636fa3876fad51847e3976cc7b7089d",
+  "free_after": 52488335360,
+  "grh_current_unchanged": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+}

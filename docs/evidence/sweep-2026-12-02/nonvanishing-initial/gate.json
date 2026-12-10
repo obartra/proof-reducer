@@ -1,0 +1,218 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage1/stage1/Native.lean",
+      "analyze",
+      "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/evidence/000041-target-audit-request.json",
+      "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/evidence/000040-target-audit.json"
+    ],
+    "evidence": "000040-target-audit.json",
+    "evidence_sha256": "6269801941ca339f456dcd73baa9d0874d4502bda6493e0b98bea694201040c5",
+    "exit_code": 0,
+    "log": "1796211969585776000-target-audit.log",
+    "log_sha256": "d262fa7697bba1c17f374f6ab9766ede80aac46e2a3f9e34e05b027c3a50555c",
+    "minimum_free_bytes": 50054377472,
+    "peak_rss_bytes": 7870726144,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 28.67520941697876
+  },
+  "build": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 0,
+      "log": "1796211908280128000-build-closure.log",
+      "log_sha256": "e2cfe494d52926580c04404df081d2484238679206833fd77a39d5689cdd64fc",
+      "minimum_free_bytes": 50054377472,
+      "peak_rss_bytes": 1864450048,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 17.447327667003265
+    }
+  ],
+  "comparator": {
+    "reason": "bounded opt-in retained-declaration probe",
+    "status": "not run"
+  },
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "--fresh",
+          "OAI.NumberTheory.DirichletL.Nonvanishing"
+        ],
+        "exit_code": 0,
+        "log": "1796211998262422000-kernel-replay.log",
+        "log_sha256": "d262fa7697bba1c17f374f6ab9766ede80aac46e2a3f9e34e05b027c3a50555c",
+        "minimum_free_bytes": 50054377472,
+        "peak_rss_bytes": 7406714880,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 646.6524444999814
+      }
+    }
+  ],
+  "minimum_free_bytes": 19104702464,
+  "passed": true,
+  "peak_rss_bytes": 10570399744,
+  "probe": {
+    "decorated_or_attribute_referenced": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 0,
+      "proposed_declarations": 0,
+      "restored_commands": 0,
+      "status": "no eligible command"
+    },
+    "generated_family_or_ownership_mismatch": {
+      "accepted_commands": 4,
+      "accepted_declarations": 9,
+      "free_after": 52453011456,
+      "free_before": 52733145088,
+      "minimum_free_bytes": 50054377472,
+      "peak_rss_bytes": 9911959552,
+      "proposed_commands": 4,
+      "proposed_declarations": 9,
+      "restored_commands": 0,
+      "status": "passed unchanged gate and exact inventory"
+    },
+    "instance": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 4,
+      "proposed_declarations": 5,
+      "restored_commands": 0,
+      "status": "skipped: checkpoint stop requested"
+    },
+    "other": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "free_after": 49959034880,
+      "free_before": 52453011456,
+      "minimum_free_bytes": 49033338880,
+      "peak_rss_bytes": 10129899520,
+      "proposed_commands": 4,
+      "proposed_declarations": 4,
+      "reason": "SIGTERM received",
+      "restored_commands": 0,
+      "status": "stopped; previous verified result retained",
+      "withdrawn_unverified_commands": 4
+    },
+    "syntax_scoped_initialize": {
+      "accepted_commands": 3,
+      "accepted_declarations": 9,
+      "free_after": 52733149184,
+      "free_before": 50448568320,
+      "minimum_free_bytes": 50054377472,
+      "peak_rss_bytes": 9911959552,
+      "proposed_commands": 4,
+      "proposed_declarations": 12,
+      "restored_commands": 1,
+      "status": "passed unchanged gate and exact inventory"
+    },
+    "whole_module_import_rule": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 0,
+      "proposed_declarations": 0,
+      "restored_commands": 0,
+      "status": "no eligible command"
+    }
+  },
+  "retained_gate_reference": {
+    "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/gate.json",
+    "sha256": "f57575110581f6f1bcdf7e13d56f037042b93c9fa1b9caf75c9640f4d6e1f29a"
+  },
+  "solution_exports": {},
+  "statements": {
+    "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "name": "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re",
+      "type": "\u2200 {s : Complex},\n  @LT.lt.{0} Real Real.instLT\n      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n        (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast \u22ef))\n        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast \u22ef)))\n      s.re \u2192\n    @Ne.{1} Complex (riemannZeta s) (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))"
+    }
+  },
+  "sweep": {
+    "instances": {
+      "accepted_commands": 0,
+      "accepted_records": 0,
+      "free_after": 19261587456,
+      "minimum_free_bytes": 19104702464,
+      "peak_rss_bytes": 10570399744,
+      "proposed_commands": 17,
+      "proposed_records": 78,
+      "reason": "SIGTERM received",
+      "rebuilds_total": 22,
+      "status": "stopped; last verified result retained",
+      "wall_seconds": 3064.2890180410177
+    },
+    "ordinary": {
+      "accepted_commands": 0,
+      "accepted_records": 0,
+      "free_after": 19108564992,
+      "minimum_free_bytes": 19104702464,
+      "peak_rss_bytes": 10570399744,
+      "proposed_commands": 6571,
+      "proposed_records": 9916,
+      "rebuilds_total": 22,
+      "recovery_stop": "SIGTERM received",
+      "status": "no newly verified publication",
+      "wall_seconds": 3038.8263913330156
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796209486102787000-lake-version.log",
+      "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3",
+      "minimum_free_bytes": 51057475584,
+      "peak_rss_bytes": 77217792,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.2530296670156531
+    },
+    "lean": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796209465233127000-lean-version.log",
+      "log_sha256": "c256ee30e88a12e45382b7cccd37161be870b23fef1e10f02150362636013db8",
+      "minimum_free_bytes": 51057475584,
+      "peak_rss_bytes": 1759313920,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 20.869067583000287
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.34.1"
+  },
+  "wall_seconds": 3064.2910420830012
+}

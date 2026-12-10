@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "gate_tier": "kernel",
+  "error": null,
+  "wall_seconds": 19778.655792951584,
+  "peak_rss_bytes": 5231804416,
+  "minimum_free_bytes": 301967261696,
+  "minimum_internal_free_bytes": 125975154688,
+  "provenance_map_path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/provenance-map.json",
+  "successful_resume_seconds": 148.28326082229614,
+  "operator_fix_resume_count": 2,
+  "closure": {
+    "declarations": 5650,
+    "files": 67,
+    "known_compiled_declarations": 5650,
+    "leanlean_tokens": 205365,
+    "lines": 17705,
+    "modules_without_compiled_inventory": 0
+  },
+  "report_sha256": "fad3bd3dc34f2b7f298db8e25c3722b52e85beb4c4ce2eebb09eb0dec8c371fa",
+  "artifact_verification": "68modules materialized before gate,12ownerchanges audited"
+}

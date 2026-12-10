@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/write-rerun-report.py",
+      "archive": "write-rerun-report.py",
+      "sha256": "c1d41a8fd1d70db78696481aa56bda3d173b615663cc389e38039ec20735409b"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/rerun-cleanup-host-free-summary-v2.json",
+      "archive": "rerun-cleanup-host-free-summary-v2.json",
+      "sha256": "03a4dfee9aef223ebe0fd077e788613323456e1580a660e9ecce60eeecf9bcbf"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/rerun-report-resource-summary.json",
+      "archive": "rerun-report-resource-summary.json",
+      "sha256": "de67862df719e3760b06a9baaaa94bfc3605ed5bc96fb018ee8a4d8191576a0e"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/reruns-source-attestation.json",
+      "archive": "reruns-source-attestation.json",
+      "sha256": "e7c5fcb29526fecbb866eb4ef7b896fe637f43be23ced57c370c3dd44b97843b"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/post-report-admission-recheck1.json",
+      "archive": "post-report-admission-recheck1.json",
+      "sha256": "950ff80f68217e20b144471e75505692c8db18b0550968076ae77b209771dc53"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-next-recovery-proposal-ids-v2.json",
+      "archive": "nonvanishing-next-recovery-proposal-ids-v2.json",
+      "sha256": "ec843db3e09dec9ebf21918369663a76a5139aa466d7dac90400280fb6e6eb05"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/grh-next-recovery-proposal-ids-v2.json",
+      "archive": "grh-next-recovery-proposal-ids-v2.json",
+      "sha256": "7df36dbe6fb007bc7d92a0a8718f2a23f548d790e5b90458a9262f99ffcf85e8"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-minimal-proposal-ids-v2.json",
+      "archive": "nonvanishing-minimal-proposal-ids-v2.json",
+      "sha256": "53717ac705836a73716a3e857910d9a2bbe8bbeea407b5f7c964e80ed8a6b869"
+    },
+    {
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-minimal1-spec.json",
+      "archive": "nonvanishing-expected-A-minimal1-spec.json",
+      "sha256": "e0542d987924391d460aa50f6d5ff3b2964ee128cb5975f061e045abc0aac88c"
+    }
+  ],
+  "notes": "Prepared minimal candidate is not started. No source or protected payload erasure. Source tree matches tested accounting head."
+}

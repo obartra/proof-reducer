@@ -1,0 +1,9 @@
+{
+  "admitted": false,
+  "at": 1796277028.895147,
+  "heavy_seconds_remaining": 111.10485506057739,
+  "minimum_reserved_seconds": 1240,
+  "plan_sha256": "ee9f05a4f5bd13ee24fd417b1261b61d4b292330706c4b8385237c99ae4b9a55",
+  "reason": "Complete post-A B rebuild/inventory/kernel gate cannot fit before the reserved heavy cutoff. Retain the new A result; earlier B trials accepted0.",
+  "result": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate"
+}

@@ -1,0 +1,63 @@
+{
+  "eligible_shared_groups": 1609,
+  "eligible_shared_modules": 19142,
+  "experiments": 37,
+  "groups": [
+    {
+      "closure_modules": 4066,
+      "import_depth": 260,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCoeqPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColHensPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColUnivPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCompPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafDiagPf"
+      ]
+    },
+    {
+      "closure_modules": 10508,
+      "import_depth": 326,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.UnitaryConjugatorOfSplitIdempotents",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.EqZeroOfCompAtEqZero",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNatCongruenceLeOpenSubgroupGL",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsRealAdd",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FixedVectorOfMemIsotypicComponent"
+      ]
+    },
+    {
+      "closure_modules": 10749,
+      "import_depth": 342,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.CovolEqOfAedisjoint",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.ExistsScalarStableLatticeAutomorphismFundamental",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.IsSaturatedIsotropicFlagOfAdaptedBasis",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LatticeNonzeroVectorPairNormalForms",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LowersMulZero"
+      ]
+    },
+    {
+      "closure_modules": 12108,
+      "import_depth": 369,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CmExtensionIdeleConjMemFiniteUnitIdeles",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ConjQuotNsUnitsEqOne",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsOpenSubgroupAdicUnitsNoRootsOfUnity",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsPowEqOneOfPrincipalUnitIdeleNormOne",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.QuadraticHeckeCharCMEqIdeleInfiniteSignFiniteTri"
+      ]
+    },
+    {
+      "closure_modules": 19387,
+      "import_depth": 461,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupFirstLocusEqZero",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupSecondLocusEq",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.EqvTwistUnimodularUnitLocus",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschChernPowersOnUnitChart",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschUnitOnBlowupChart"
+      ]
+    }
+  ],
+  "sample_policy": "five import-depth quantiles of equal-import groups with context<=40000, five modules each; two deep censored points"
+}

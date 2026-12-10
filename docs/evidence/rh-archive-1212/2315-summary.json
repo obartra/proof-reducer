@@ -1,0 +1,672 @@
+{
+  "observed_utc": "2026-12-09T23:15:13.067710+00:00",
+  "baseline": 7760,
+  "required": 146440,
+  "counts": {
+    "A005": {
+      "phase": "audit",
+      "error": null,
+      "failure_window": null,
+      "built": 93,
+      "replayed": 93,
+      "source_worker_seconds": 36134.67056317201
+    },
+    "B": {
+      "phase": "aborted-canary",
+      "error": "build-affected-module failed, see builders/0221d5cd8f54de2947e7/1796837124011535000-build-affected-module.log",
+      "failure_window": {
+        "abort": true,
+        "canary": false,
+        "canary_modules": 19,
+        "end": 66,
+        "failures": 1,
+        "observed": 36,
+        "start": 19
+      },
+      "built": 54,
+      "replayed": 0,
+      "source_worker_seconds": 3125.6716629950097
+    }
+  },
+  "profile": {
+    "complete": true,
+    "per_declaration_agreement": true,
+    "speedup_shared": 3.2227141759105025,
+    "switch_admitted": true,
+    "totals": {
+      "stock": {
+        "modules": 25,
+        "wall_seconds": 2522.048045542004,
+        "peak_rss_bytes": 6956105728
+      },
+      "shared": {
+        "modules": 25,
+        "wall_seconds": 782.5850844589586,
+        "peak_rss_bytes": 5989253120
+      },
+      "lifetime": {
+        "modules": 25,
+        "wall_seconds": 3891.83280837402,
+        "peak_rss_bytes": 5986189312
+      }
+    }
+  },
+  "profile_rows": [
+    {
+      "step": "deep-0",
+      "complete": false,
+      "wall_seconds": 300.5340459579893,
+      "peak_rss_bytes": 3812229120,
+      "declarations": 0,
+      "modules": [
+        "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents"
+      ],
+      "read_ms": 0,
+      "load_ms": 0,
+      "check_ms": 0,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 300.5340459579893
+    },
+    {
+      "step": "deep-1",
+      "complete": false,
+      "wall_seconds": 300.8765871670039,
+      "peak_rss_bytes": 4353032192,
+      "declarations": 0,
+      "modules": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable"
+      ],
+      "read_ms": 6,
+      "load_ms": 0,
+      "check_ms": 0,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 300.8705871670039
+    },
+    {
+      "step": "lifetime-0-0",
+      "complete": true,
+      "wall_seconds": 3.108232250000583,
+      "peak_rss_bytes": 2523627520,
+      "declarations": 2,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCoeqPf"
+      ],
+      "read_ms": 0,
+      "load_ms": 2451,
+      "check_ms": 20,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.6372322500005829
+    },
+    {
+      "step": "lifetime-0-1",
+      "complete": true,
+      "wall_seconds": 3.3746927909960505,
+      "peak_rss_bytes": 2901327872,
+      "declarations": 3,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColHensPf"
+      ],
+      "read_ms": 0,
+      "load_ms": 2695,
+      "check_ms": 23,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.6566927909960505
+    },
+    {
+      "step": "lifetime-0-2",
+      "complete": true,
+      "wall_seconds": 3.1592064170108642,
+      "peak_rss_bytes": 2899165184,
+      "declarations": 1,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColUnivPf"
+      ],
+      "read_ms": 0,
+      "load_ms": 2568,
+      "check_ms": 12,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.5792064170108642
+    },
+    {
+      "step": "lifetime-0-3",
+      "complete": true,
+      "wall_seconds": 3.381014165992383,
+      "peak_rss_bytes": 1611251712,
+      "declarations": 3,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCompPf"
+      ],
+      "read_ms": 0,
+      "load_ms": 2649,
+      "check_ms": 9,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.723014165992383
+    },
+    {
+      "step": "lifetime-0-4",
+      "complete": true,
+      "wall_seconds": 3.330241791991284,
+      "peak_rss_bytes": 2898542592,
+      "declarations": 36,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafDiagPf"
+      ],
+      "read_ms": 0,
+      "load_ms": 2735,
+      "check_ms": 54,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.541241791991284
+    },
+    {
+      "step": "lifetime-1-0",
+      "complete": true,
+      "wall_seconds": 51.058591999986675,
+      "peak_rss_bytes": 5689491456,
+      "declarations": 2,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.UnitaryConjugatorOfSplitIdempotents"
+      ],
+      "read_ms": 1,
+      "load_ms": 49816,
+      "check_ms": 25,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 1.2165919999866759
+    },
+    {
+      "step": "lifetime-1-1",
+      "complete": true,
+      "wall_seconds": 27.700865082995733,
+      "peak_rss_bytes": 5636112384,
+      "declarations": 5,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.EqZeroOfCompAtEqZero"
+      ],
+      "read_ms": 2,
+      "load_ms": 26846,
+      "check_ms": 96,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.7568650829957342
+    },
+    {
+      "step": "lifetime-1-2",
+      "complete": true,
+      "wall_seconds": 15.28424162499141,
+      "peak_rss_bytes": 5736660992,
+      "declarations": 2,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNatCongruenceLeOpenSubgroupGL"
+      ],
+      "read_ms": 1,
+      "load_ms": 14563,
+      "check_ms": 22,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.6982416249914092
+    },
+    {
+      "step": "lifetime-1-3",
+      "complete": true,
+      "wall_seconds": 31.913598874991294,
+      "peak_rss_bytes": 5493981184,
+      "declarations": 7,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsRealAdd"
+      ],
+      "read_ms": 1,
+      "load_ms": 30965,
+      "check_ms": 169,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.7785988749912924
+    },
+    {
+      "step": "lifetime-1-4",
+      "complete": true,
+      "wall_seconds": 40.57273129100213,
+      "peak_rss_bytes": 5691637760,
+      "declarations": 4,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FixedVectorOfMemIsotypicComponent"
+      ],
+      "read_ms": 1,
+      "load_ms": 39601,
+      "check_ms": 55,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.9157312910021318
+    },
+    {
+      "step": "lifetime-2-0",
+      "complete": true,
+      "wall_seconds": 203.42269875001512,
+      "peak_rss_bytes": 4984193024,
+      "declarations": 38,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.CovolEqOfAedisjoint"
+      ],
+      "read_ms": 1,
+      "load_ms": 201834,
+      "check_ms": 298,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 1.2896987500151056
+    },
+    {
+      "step": "lifetime-2-1",
+      "complete": true,
+      "wall_seconds": 103.92051475000335,
+      "peak_rss_bytes": 5436211200,
+      "declarations": 72,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.ExistsScalarStableLatticeAutomorphismFundamental"
+      ],
+      "read_ms": 5,
+      "load_ms": 102445,
+      "check_ms": 411,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 1.0595147500033448
+    },
+    {
+      "step": "lifetime-2-2",
+      "complete": true,
+      "wall_seconds": 90.6218500410032,
+      "peak_rss_bytes": 5489475584,
+      "declarations": 5,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.IsSaturatedIsotropicFlagOfAdaptedBasis"
+      ],
+      "read_ms": 0,
+      "load_ms": 88086,
+      "check_ms": 129,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 2.406850041003196
+    },
+    {
+      "step": "lifetime-2-3",
+      "complete": true,
+      "wall_seconds": 259.22881654198864,
+      "peak_rss_bytes": 4677582848,
+      "declarations": 19,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LatticeNonzeroVectorPairNormalForms"
+      ],
+      "read_ms": 0,
+      "load_ms": 257729,
+      "check_ms": 685,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.8148165419886482
+    },
+    {
+      "step": "lifetime-2-4",
+      "complete": true,
+      "wall_seconds": 198.3349776250252,
+      "peak_rss_bytes": 5097390080,
+      "declarations": 25,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LowersMulZero"
+      ],
+      "read_ms": 0,
+      "load_ms": 196428,
+      "check_ms": 91,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 1.815977625025198
+    },
+    {
+      "step": "lifetime-3-0",
+      "complete": true,
+      "wall_seconds": 203.19643337500747,
+      "peak_rss_bytes": 5938511872,
+      "declarations": 1,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CmExtensionIdeleConjMemFiniteUnitIdeles"
+      ],
+      "read_ms": 1,
+      "load_ms": 200584,
+      "check_ms": 49,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 2.562433375007487
+    },
+    {
+      "step": "lifetime-3-1",
+      "complete": true,
+      "wall_seconds": 46.69932520799921,
+      "peak_rss_bytes": 5986189312,
+      "declarations": 7,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ConjQuotNsUnitsEqOne"
+      ],
+      "read_ms": 2,
+      "load_ms": 45892,
+      "check_ms": 48,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.7573252079992088
+    },
+    {
+      "step": "lifetime-3-2",
+      "complete": true,
+      "wall_seconds": 25.702483457978815,
+      "peak_rss_bytes": 5976997888,
+      "declarations": 10,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsOpenSubgroupAdicUnitsNoRootsOfUnity"
+      ],
+      "read_ms": 1,
+      "load_ms": 24841,
+      "check_ms": 84,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.7764834579788165
+    },
+    {
+      "step": "lifetime-3-3",
+      "complete": true,
+      "wall_seconds": 40.8482804170053,
+      "peak_rss_bytes": 5967101952,
+      "declarations": 1,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsPowEqOneOfPrincipalUnitIdeleNormOne"
+      ],
+      "read_ms": 1,
+      "load_ms": 40044,
+      "check_ms": 18,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.7852804170052963
+    },
+    {
+      "step": "lifetime-3-4",
+      "complete": true,
+      "wall_seconds": 40.12435833300697,
+      "peak_rss_bytes": 5972836352,
+      "declarations": 7,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.QuadraticHeckeCharCMEqIdeleInfiniteSignFiniteTri"
+      ],
+      "read_ms": 7,
+      "load_ms": 39228,
+      "check_ms": 133,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.7563583330069648
+    },
+    {
+      "step": "lifetime-4-0",
+      "complete": true,
+      "wall_seconds": 545.8120788750239,
+      "peak_rss_bytes": 5489377280,
+      "declarations": 12,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupFirstLocusEqZero"
+      ],
+      "read_ms": 2,
+      "load_ms": 538781,
+      "check_ms": 777,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 6.252078875023926
+    },
+    {
+      "step": "lifetime-4-1",
+      "complete": true,
+      "wall_seconds": 557.2989959999977,
+      "peak_rss_bytes": 4535828480,
+      "declarations": 17,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupSecondLocusEq"
+      ],
+      "read_ms": 8,
+      "load_ms": 541573,
+      "check_ms": 267,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 15.450995999997758
+    },
+    {
+      "step": "lifetime-4-2",
+      "complete": true,
+      "wall_seconds": 487.0326372089912,
+      "peak_rss_bytes": 5387436032,
+      "declarations": 34,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.EqvTwistUnimodularUnitLocus"
+      ],
+      "read_ms": 3,
+      "load_ms": 465531,
+      "check_ms": 452,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 21.04663720899123
+    },
+    {
+      "step": "lifetime-4-3",
+      "complete": true,
+      "wall_seconds": 468.2162127089978,
+      "peak_rss_bytes": 5282250752,
+      "declarations": 12,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschChernPowersOnUnitChart"
+      ],
+      "read_ms": 0,
+      "load_ms": 460244,
+      "check_ms": 844,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 7.128212708997751
+    },
+    {
+      "step": "lifetime-4-4",
+      "complete": true,
+      "wall_seconds": 438.48972879201756,
+      "peak_rss_bytes": 5105483776,
+      "declarations": 67,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschUnitOnBlowupChart"
+      ],
+      "read_ms": 1,
+      "load_ms": 425038,
+      "check_ms": 352,
+      "cleanup_ms": 1,
+      "unattributed_seconds": 13.097728792017563
+    },
+    {
+      "step": "shared-0",
+      "complete": true,
+      "wall_seconds": 3.3976962919987272,
+      "peak_rss_bytes": 2907815936,
+      "declarations": 45,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCoeqPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColHensPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColUnivPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCompPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafDiagPf"
+      ],
+      "read_ms": 3,
+      "load_ms": 2663,
+      "check_ms": 119,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.6126962919987271
+    },
+    {
+      "step": "shared-1",
+      "complete": true,
+      "wall_seconds": 35.30017149998457,
+      "peak_rss_bytes": 5753569280,
+      "declarations": 20,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.UnitaryConjugatorOfSplitIdempotents",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.EqZeroOfCompAtEqZero",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNatCongruenceLeOpenSubgroupGL",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsRealAdd",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FixedVectorOfMemIsotypicComponent"
+      ],
+      "read_ms": 12,
+      "load_ms": 34121,
+      "check_ms": 307,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 0.860171499984574
+    },
+    {
+      "step": "shared-2",
+      "complete": true,
+      "wall_seconds": 194.47149649998755,
+      "peak_rss_bytes": 4704124928,
+      "declarations": 159,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.CovolEqOfAedisjoint",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.ExistsScalarStableLatticeAutomorphismFundamental",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.IsSaturatedIsotropicFlagOfAdaptedBasis",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LatticeNonzeroVectorPairNormalForms",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LowersMulZero"
+      ],
+      "read_ms": 23,
+      "load_ms": 185612,
+      "check_ms": 1127,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 7.7094964999875515
+    },
+    {
+      "step": "shared-3",
+      "complete": true,
+      "wall_seconds": 43.42727254200145,
+      "peak_rss_bytes": 5989253120,
+      "declarations": 26,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CmExtensionIdeleConjMemFiniteUnitIdeles",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ConjQuotNsUnitsEqOne",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsOpenSubgroupAdicUnitsNoRootsOfUnity",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsPowEqOneOfPrincipalUnitIdeleNormOne",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.QuadraticHeckeCharCMEqIdeleInfiniteSignFiniteTri"
+      ],
+      "read_ms": 11,
+      "load_ms": 42390,
+      "check_ms": 205,
+      "cleanup_ms": 1,
+      "unattributed_seconds": 0.8202725420014474
+    },
+    {
+      "step": "shared-4",
+      "complete": true,
+      "wall_seconds": 505.9884476249863,
+      "peak_rss_bytes": 4760469504,
+      "declarations": 142,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupFirstLocusEqZero",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupSecondLocusEq",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.EqvTwistUnimodularUnitLocus",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschChernPowersOnUnitChart",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschUnitOnBlowupChart"
+      ],
+      "read_ms": 64,
+      "load_ms": 494066,
+      "check_ms": 904,
+      "cleanup_ms": 0,
+      "unattributed_seconds": 10.954447624986301
+    },
+    {
+      "step": "stock-0",
+      "complete": true,
+      "wall_seconds": 82.86015929200221,
+      "peak_rss_bytes": 3577675776,
+      "declarations": 45,
+      "modules": [
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCoeqPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColHensPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafColUnivPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafCompPf",
+        "Development.EtaleCohomology.CohomologicalPurity.LeafDiagPf"
+      ],
+      "read_ms": 135,
+      "load_ms": 79516,
+      "check_ms": 446,
+      "cleanup_ms": 2090,
+      "unattributed_seconds": 0.6731592920022109
+    },
+    {
+      "step": "stock-1",
+      "complete": true,
+      "wall_seconds": 347.08476950001204,
+      "peak_rss_bytes": 6115508224,
+      "declarations": 20,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.UnitaryConjugatorOfSplitIdempotents",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.EqZeroOfCompAtEqZero",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNatCongruenceLeOpenSubgroupGL",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsRealAdd",
+        "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FixedVectorOfMemIsotypicComponent"
+      ],
+      "read_ms": 53,
+      "load_ms": 336440,
+      "check_ms": 612,
+      "cleanup_ms": 9517,
+      "unattributed_seconds": 0.46276950001202977
+    },
+    {
+      "step": "stock-2",
+      "complete": true,
+      "wall_seconds": 237.82077820799896,
+      "peak_rss_bytes": 5859721216,
+      "declarations": 159,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.CovolEqOfAedisjoint",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.ExistsScalarStableLatticeAutomorphismFundamental",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.IsSaturatedIsotropicFlagOfAdaptedBasis",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LatticeNonzeroVectorPairNormalForms",
+        "Development.AbelianVarietyTheory.Proofs.FlagMeasures.LowersMulZero"
+      ],
+      "read_ms": 47,
+      "load_ms": 226056,
+      "check_ms": 1011,
+      "cleanup_ms": 10114,
+      "unattributed_seconds": 0.592778207998947
+    },
+    {
+      "step": "stock-3",
+      "complete": true,
+      "wall_seconds": 1283.1762917499873,
+      "peak_rss_bytes": 5294931968,
+      "declarations": 26,
+      "modules": [
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CmExtensionIdeleConjMemFiniteUnitIdeles",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ConjQuotNsUnitsEqOne",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIsOpenSubgroupAdicUnitsNoRootsOfUnity",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsPowEqOneOfPrincipalUnitIdeleNormOne",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.QuadraticHeckeCharCMEqIdeleInfiniteSignFiniteTri"
+      ],
+      "read_ms": 28,
+      "load_ms": 724571,
+      "check_ms": 1435,
+      "cleanup_ms": 555974,
+      "unattributed_seconds": 1.1682917499872474
+    },
+    {
+      "step": "stock-4",
+      "complete": true,
+      "wall_seconds": 571.1060467920033,
+      "peak_rss_bytes": 6956105728,
+      "declarations": 142,
+      "modules": [
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupFirstLocusEqZero",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.ChernClassPullbackBlowupSecondLocusEq",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.EqvTwistUnimodularUnitLocus",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschChernPowersOnUnitChart",
+        "Development.AutomorphicArithmetic.CommutativeAlgebra.LeraHirschUnitOnBlowupChart"
+      ],
+      "read_ms": 18,
+      "load_ms": 476359,
+      "check_ms": 840,
+      "cleanup_ms": 93051,
+      "unattributed_seconds": 0.838046792003297
+    }
+  ],
+  "internal_free": 129863405568,
+  "external_free": 335367917568,
+  "status_resource": {
+    "peak_rss_bytes": 13202751488,
+    "minimum_internal_free": 126961389568,
+    "minimum_external_free": 334862454784,
+    "rss_bytes": 9329491968,
+    "vnodes": {
+      "allocated": 524288,
+      "free": 216052,
+      "limit": 524288,
+      "reusable": 216052
+    },
+    "policy": "HID idle:4",
+    "enabled": {
+      "class-b": false,
+      "component": true,
+      "profile": true,
+      "replay": true
+    }
+  }
+}

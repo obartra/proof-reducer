@@ -1,0 +1,110 @@
+{
+  "other_suffixes": {
+    "_simp_1_1": 13,
+    "_simp_1_2": 8,
+    "_simp_1_3": 7,
+    "_simp_1_10": 2,
+    "eq_3": 8,
+    "eq_def": 2,
+    "splitter": 4,
+    "_simp_1_4": 3,
+    "_proof_2": 2,
+    "_proof_3": 2,
+    "_simp_1_8": 3,
+    "_proof_1_2": 2,
+    "_proof_1_3": 2,
+    "_simp_1_11": 1,
+    "_simp_1_9": 1
+  },
+  "examples": {
+    "eq_1": {
+      "trial": 1,
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.DetectorMomentPrimeGeometry",
+      "change": "extra",
+      "cone_explanation": "key already in frozen cone; graph omitted a source-to-realization/ownership condition",
+      "in_frozen_cone": true,
+      "individual_cause_proved": false,
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialDetectorSource",
+        "primeProfile",
+        "eq_1"
+      ],
+      "known_to_baseline": true,
+      "matching_removed_possible_realizers": [
+        {
+          "base_name": "OAI.SevenEighths.InverseInitialDetectorSource.primeProfile",
+          "consumer": 17366,
+          "frozen_edge_index": 356365,
+          "helper": {
+            "foreign": false,
+            "in_cone": true,
+            "key": [
+              "OAI",
+              "SevenEighths",
+              "InverseInitialDetectorSource",
+              "primeProfile",
+              "eq_1"
+            ],
+            "source_owner_command": 17366
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 74,
+          "module": "OAI.NumberTheory.DirichletL.Inversion.InitialDetectorSource",
+          "names": [
+            "OAI.SevenEighths.InverseInitialDetectorSource.physical_slot_norm_initial"
+          ],
+          "producer": 17367
+        }
+      ],
+      "mechanism": "per-module occurrence/canonical ownership relocation",
+      "module": "OAI.NumberTheory.DirichletL.Detector.DetectorMomentPrimeGeometry",
+      "names": [
+        "OAI.SevenEighths.InverseInitialDetectorSource.primeProfile.eq_1"
+      ],
+      "source_owners": [
+        {
+          "command_id": 17366,
+          "deleted": false,
+          "module": "OAI.NumberTheory.DirichletL.Inversion.InitialDetectorSource",
+          "names": [
+            "OAI.SevenEighths.InverseInitialDetectorSource.primeProfile"
+          ]
+        }
+      ]
+    },
+    "eq_2": {
+      "trial": 1,
+      "canonical_module": "OAI.NumberTheory.DirichletL.Energy.WidthInduction",
+      "change": "missing",
+      "cone_explanation": "key already in frozen cone; graph omitted a source-to-realization/ownership condition",
+      "in_frozen_cone": true,
+      "individual_cause_proved": false,
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentEnergyProfiles",
+        "lower",
+        "eq_2"
+      ],
+      "known_to_baseline": true,
+      "matching_removed_possible_realizers": [],
+      "mechanism": "record disappeared from module inventory",
+      "module": "OAI.NumberTheory.DirichletL.Energy.BackwardSourceRanges",
+      "names": [
+        "OAI.SevenEighths.CenteredMomentEnergyProfiles.lower.eq_2"
+      ],
+      "source_owners": [
+        {
+          "command_id": 13225,
+          "deleted": false,
+          "module": "OAI.NumberTheory.DirichletL.Energy.Profiles",
+          "names": [
+            "OAI.SevenEighths.CenteredMomentEnergyProfiles.lower"
+          ]
+        }
+      ]
+    }
+  }
+}

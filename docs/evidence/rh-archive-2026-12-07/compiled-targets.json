@@ -1,0 +1,29 @@
+{
+  "measurement_only": true,
+  "module": "Main",
+  "note": "Compiled target presence/kind confirmed without importing Main; not an exact statement or kernel gate.",
+  "output": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/measurement/1796624513876411000-compiled-targets.jsonl",
+  "output_sha256": "2b8518b5cffa4febf7ad341834e3eb4e64310f7b0067ad9ea733c77585b36c09",
+  "targets": [
+    {
+      "name": "riemannHypothesis",
+      "type_hash": 1861633140
+    },
+    {
+      "name": "riemannZeta_eq_zero_re",
+      "type_hash": 2328504431
+    },
+    {
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "type_hash": 556389678
+    },
+    {
+      "name": "LFunction_eq_zero_re",
+      "type_hash": 2817823469
+    },
+    {
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "type_hash": 2570636111
+    }
+  ]
+}

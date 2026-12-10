@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-07T21:56:08.622483+00:00",
+  "tier": "kernel",
+  "full_gate_passed": false,
+  "source_edits": 0,
+  "build_cache_freshness": {
+    "status": "pass",
+    "source_rebuilds_allowed": false,
+    "receipt": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/warm-build/warm-build.json"
+  },
+  "stock_kernel": {
+    "status": "interrupted; resumable",
+    "checked_modules": 1128,
+    "total_modules": 175187,
+    "checkpoint": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel",
+    "remaining_modules": 174059,
+    "compiled_module_records": 26695,
+    "checkpoint_audit_passed": true
+  },
+  "axiom_audit": {
+    "status": "not run",
+    "note": "Measured graph axiom records are not a gate audit."
+  },
+  "exact_statement_diff": {
+    "status": "not run",
+    "note": "Compiled target hashes are measurement metadata, not this gate."
+  },
+  "published_result": null,
+  "original_block_deadline_passed": true
+}

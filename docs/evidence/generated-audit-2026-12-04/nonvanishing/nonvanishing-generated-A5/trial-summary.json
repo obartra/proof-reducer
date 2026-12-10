@@ -1,0 +1,70 @@
+[
+  {
+    "build_passed": true,
+    "commands": 3089,
+    "expected_generated_inventory": {
+      "actual": {
+        "path": "inventory-0001-actual.json.gz",
+        "sha256": "7130199d28da5567f9bcaad8c6525356f49821b8c493c75a3d28b4076fe142cd"
+      },
+      "check": {
+        "path": "inventory-0001-check.json",
+        "sha256": "75fea7c3bbef87529312f5be7ee5457a80140ee5df053613c9bf5d6fbf587da6"
+      },
+      "expected": {
+        "path": "inventory-0001-expected.json",
+        "sha256": "61cc0aca36080b33fd1f2bfd4e664e8bb60a1a4fb77fc60483893b73e1bba8ca"
+      },
+      "mapping_path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/classification.json.gz",
+      "origin": "fresh post-build inventory; pre-build allowance hash in trial receipt"
+    },
+    "free_after": 51921936384,
+    "full_gate": false,
+    "initial_full_gate": false,
+    "inventory_passed": true,
+    "number": 1,
+    "passed": true,
+    "phase": "A",
+    "pre_build_expected_inventory": {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/evidence/inventory-0001-expected.json",
+      "sha256": "61cc0aca36080b33fd1f2bfd4e664e8bb60a1a4fb77fc60483893b73e1bba8ca"
+    },
+    "started_at": 1796423899.2902741,
+    "verify": false,
+    "wall_seconds": 5714.415300042019
+  },
+  {
+    "build_passed": true,
+    "commands": 3089,
+    "expected_generated_inventory": {
+      "actual": {
+        "path": "inventory-0002-actual.json.gz",
+        "sha256": "b464741a258a047c233446c5975068ce02436a484b3b8b914510536340f42e65"
+      },
+      "check": {
+        "path": "inventory-0002-check.json",
+        "sha256": "75fea7c3bbef87529312f5be7ee5457a80140ee5df053613c9bf5d6fbf587da6"
+      },
+      "expected": {
+        "path": "inventory-0002-expected.json",
+        "sha256": "61cc0aca36080b33fd1f2bfd4e664e8bb60a1a4fb77fc60483893b73e1bba8ca"
+      },
+      "mapping_path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/classification.json.gz",
+      "origin": "fresh post-build inventory; pre-build allowance hash in trial receipt"
+    },
+    "free_after": 52488028160,
+    "full_gate": true,
+    "initial_full_gate": false,
+    "inventory_passed": true,
+    "number": 2,
+    "passed": true,
+    "phase": "A",
+    "pre_build_expected_inventory": {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/evidence/inventory-0002-expected.json",
+      "sha256": "61cc0aca36080b33fd1f2bfd4e664e8bb60a1a4fb77fc60483893b73e1bba8ca"
+    },
+    "started_at": 1796429618.439921,
+    "verify": true,
+    "wall_seconds": 601.4929543340113
+  }
+]

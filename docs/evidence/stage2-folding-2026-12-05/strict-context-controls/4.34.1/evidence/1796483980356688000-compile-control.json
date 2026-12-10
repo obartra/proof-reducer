@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+    "--root=${HOME}/stage2-runs/fold-s2-1205/strict-context-controls/4.34.1/after",
+    "-o",
+    "${HOME}/stage2-runs/fold-s2-1205/strict-context-controls/4.34.1/after/F.olean",
+    "${HOME}/stage2-runs/fold-s2-1205/strict-context-controls/4.34.1/after/F.lean"
+  ],
+  "exit_code": 0,
+  "log": "1796483980356688000-compile-control.log",
+  "log_sha256": "dce75c17a8156c7c6628a6d302ea03f7047f25db59d7e70f988f114f3fa303cf",
+  "minimum_free_bytes": 42955202560,
+  "peak_rss_bytes": 24576000,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 42955231232,
+    "growth_budget_bytes": 2000000000,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 28000000000,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "compile-control"
+  },
+  "step": "compile-control",
+  "stopped": null,
+  "wall_seconds": 0.20692020800197497
+}

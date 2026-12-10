@@ -1,0 +1,28 @@
+{
+  "recovery_utc": "2026-12-07T21:50:27.843388+00:00",
+  "host_boot_utc": "2026-12-07T18:56:06+00:00",
+  "pmset_exit": 0,
+  "relevant_power_events": [
+    "2026-12-07 19:57:36 +0100 BatteryHealth       \tBattery health: Check Battery; was: Good                                   \t          "
+  ],
+  "archive_processes": "",
+  "replay_progress": {
+    "checked_modules": 1128,
+    "complete": false,
+    "error": null,
+    "full_gate_passed": false,
+    "invocation_wall_seconds": 15170.902457208002,
+    "minimum_external_free": 356419231744,
+    "minimum_internal_free": 182560800768,
+    "peak_rss_bytes": 8546942976,
+    "remaining_gates": [
+      "build freshness",
+      "five axiom audits",
+      "exact statement diff"
+    ],
+    "remaining_modules": 174059,
+    "total_modules": 175187
+  },
+  "last_chunk_has_receipt": false,
+  "note": "Host reboot is confirmed. No replay exit or stop receipt exists for the last chunk; earlier termination mechanism is not established."
+}

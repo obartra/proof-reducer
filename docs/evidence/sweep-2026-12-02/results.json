@@ -1,0 +1,1994 @@
+{
+  "grh": {
+    "accepted_input_results": [
+      "${HOME}/stage1-runs/followup-1202/grh/result"
+    ],
+    "after": {
+      "declarations": 64723,
+      "files": 803,
+      "known_compiled_declarations": 64723,
+      "leanlean_tokens": 4509749,
+      "lines": 299720,
+      "modules_without_compiled_inventory": 0
+    },
+    "attempt_limits": [
+      {
+        "attempt": "grh",
+        "reason": "not enough reserved time for rebuild and full gate"
+      }
+    ],
+    "attempt_names": [
+      "grh"
+    ],
+    "baseline_source_unchanged": true,
+    "before": {
+      "declarations": 64737,
+      "files": 803,
+      "leanlean_tokens": 4511762,
+      "lines": 299846
+    },
+    "classification": {
+      "already_removed": 4,
+      "buckets": {
+        "deletable": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.Adeles.SemilocalProducts",
+              "command_id": 294,
+              "in_cone": false,
+              "key": [
+                "New",
+                "evalAt_adeleOfLocal_of_notMem"
+              ],
+              "module": "Lib.Adelic.Adeles.SemilocalProducts",
+              "name": "New.evalAt_adeleOfLocal_of_notMem",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+              "command_id": 371,
+              "in_cone": false,
+              "key": [
+                "New",
+                "Space",
+                "toAlgForm_eq_toAlgFormFun"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+              "name": "New.Space.toAlgForm_eq_toAlgFormFun",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+              "command_id": 490,
+              "in_cone": false,
+              "key": [
+                "New",
+                "freeLevelEquiv_apply"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+              "name": "New.freeLevelEquiv_apply",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+              "command_id": 474,
+              "in_cone": false,
+              "key": [
+                "New",
+                "evalClassReps_apply"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+              "name": "New.evalClassReps_apply",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+              "command_id": 491,
+              "in_cone": false,
+              "key": [
+                "New",
+                "freeLevelEquiv_symm_apply"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+              "name": "New.freeLevelEquiv_symm_apply",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+              "command_id": 533,
+              "in_cone": false,
+              "key": [
+                "New",
+                "Rows",
+                "apply_eq_evalForm"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+              "name": "New.Rows.apply_eq_evalForm",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+              "command_id": 623,
+              "in_cone": false,
+              "key": [
+                "New",
+                "highestVector_cyclic"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+              "name": "New.highestVector_cyclic",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.Hecke.Basic",
+              "command_id": 673,
+              "in_cone": false,
+              "key": [
+                "New",
+                "card_classAut_mul_mul"
+              ],
+              "module": "Lib.Adelic.Hecke.Basic",
+              "name": "New.card_classAut_mul_mul",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.Hecke.Basic",
+              "command_id": 673,
+              "in_cone": false,
+              "key": [
+                "New",
+                "card_classAut_mul_mul",
+                "_simp_1_3"
+              ],
+              "module": "Lib.Adelic.Hecke.Basic",
+              "name": "New.card_classAut_mul_mul._simp_1_3",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "Lib.Adelic.Hecke.Basic",
+              "command_id": 673,
+              "in_cone": false,
+              "key": [
+                "New",
+                "card_classAut_mul_mul",
+                "_simp_1_1"
+              ],
+              "module": "Lib.Adelic.Hecke.Basic",
+              "name": "New.card_classAut_mul_mul._simp_1_1",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            }
+          ],
+          "reasons": {
+            "all mapped compiled constants of this ordinary command are outside cone": 647
+          },
+          "records": 647
+        },
+        "generated_helper_of_in_cone_command": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 22,
+              "in_cone": false,
+              "key": [
+                "New",
+                "ratAdeles",
+                "eq_1"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.ratAdeles.eq_1",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 26,
+              "in_cone": false,
+              "key": [
+                "New",
+                "IsCovolOneLattice",
+                "rec"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.IsCovolOneLattice.rec",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 2,
+              "in_cone": false,
+              "key": [
+                "New",
+                "vol\u00d4",
+                "eq_1"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.vol\u00d4.eq_1",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "New",
+                "exists_hasFundDomain",
+                "_simp_1_10"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.exists_hasFundDomain._simp_1_10",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 26,
+              "in_cone": false,
+              "key": [
+                "New",
+                "IsCovolOneLattice",
+                "mk",
+                "_flat_ctor"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.IsCovolOneLattice.mk._flat_ctor",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "New",
+                "exists_hasFundDomain",
+                "_simp_1_4"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.exists_hasFundDomain._simp_1_4",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "New",
+                "exists_hasFundDomain",
+                "_simp_1_7"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.exists_hasFundDomain._simp_1_7",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "New",
+                "exists_hasFundDomain",
+                "_simp_1_6"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.exists_hasFundDomain._simp_1_6",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "New",
+                "exists_hasFundDomain",
+                "_simp_1_5"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.exists_hasFundDomain._simp_1_5",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": 26,
+              "in_cone": false,
+              "key": [
+                "New",
+                "IsCovolOneLattice",
+                "casesOn"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "New.IsCovolOneLattice.casesOn",
+              "reason": "source command owns a cone constant"
+            }
+          ],
+          "reasons": {
+            "source command owns a cone constant": 13471
+          },
+          "records": 13471
+        },
+        "instance": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 55,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instCoe\ud835\udd38f"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.instCoe\ud835\udd38f",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 54,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instCoe\ud835\udd38OfPlaceEmbedding"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.instCoe\ud835\udd38OfPlaceEmbedding",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.Basic",
+              "command_id": 399,
+              "in_cone": false,
+              "key": [
+                "New",
+                "Space",
+                "instCoeFunFormForallGComplex"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.Basic",
+              "name": "New.Space.instCoeFunFormForallGComplex",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+              "command_id": 529,
+              "in_cone": false,
+              "key": [
+                "New",
+                "LevelPlaces",
+                "instCoeFunLevelFormForallGfForallWeylIndexInfinitePlaceComplex"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+              "name": "New.LevelPlaces.instCoeFunLevelFormForallGfForallWeylIndexInfinitePlaceComplex",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Unitary.Defs",
+              "command_id": 1611,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instPolishSpaceGeneralLinearGroup\ud835\udd38f"
+              ],
+              "module": "Lib.Adelic.Unitary.Defs",
+              "name": "New.instPolishSpaceGeneralLinearGroup\ud835\udd38f",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Unitary.Defs",
+              "command_id": 1580,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instCoeGfG"
+              ],
+              "module": "Lib.Adelic.Unitary.Defs",
+              "name": "New.instCoeGfG",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+              "command_id": 1711,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instStarRingResidueField_lib",
+                "_proof_1"
+              ],
+              "module": "Lib.Adelic.Witt.WittTheorem",
+              "name": "New.instStarRingResidueField_lib._proof_1",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+              "command_id": 1711,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instStarRingResidueField_lib"
+              ],
+              "module": "Lib.Adelic.Witt.WittTheorem",
+              "name": "New.instStarRingResidueField_lib",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+              "command_id": 1711,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instStarRingResidueField_lib",
+                "_proof_2"
+              ],
+              "module": "Lib.Adelic.Witt.WittTheorem",
+              "name": "New.instStarRingResidueField_lib._proof_2",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+              "command_id": 1711,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instStarRingResidueField_lib",
+                "_proof_3"
+              ],
+              "module": "Lib.Adelic.Witt.WittTheorem",
+              "name": "New.instStarRingResidueField_lib._proof_3",
+              "reason": "instance command; optional separate final pass"
+            }
+          ],
+          "reasons": {
+            "instance command; optional separate final pass": 21
+          },
+          "records": 21
+        },
+        "syntax_attribute_scoped_initialize": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 166,
+              "in_cone": false,
+              "key": [
+                "New",
+                "finAdele_neg_apply"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.finAdele_neg_apply",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 167,
+              "in_cone": false,
+              "key": [
+                "New",
+                "finAdele_one_apply"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.finAdele_one_apply",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 164,
+              "in_cone": false,
+              "key": [
+                "New",
+                "finAdele_add_apply"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.finAdele_add_apply",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 151,
+              "in_cone": false,
+              "key": [
+                "New",
+                "coe_algebraMap_\u00d4"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.coe_algebraMap_\u00d4",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 169,
+              "in_cone": false,
+              "key": [
+                "New",
+                "finAdele_natCast_apply"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.finAdele_natCast_apply",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 168,
+              "in_cone": false,
+              "key": [
+                "New",
+                "finAdele_pow_apply"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.finAdele_pow_apply",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": 170,
+              "in_cone": false,
+              "key": [
+                "New",
+                "finAdele_zero_apply"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "New.finAdele_zero_apply",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Adeles.SemilocalProducts",
+              "command_id": 284,
+              "in_cone": false,
+              "key": [
+                "New",
+                "adeleOfLocal_apply"
+              ],
+              "module": "Lib.Adelic.Adeles.SemilocalProducts",
+              "name": "New.adeleOfLocal_apply",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.Hecke.Basic",
+              "command_id": 660,
+              "in_cone": false,
+              "key": [
+                "New",
+                "instCoeFunRepForallEndV_lib"
+              ],
+              "module": "Lib.Adelic.Hecke.Basic",
+              "name": "New.instCoeFunRepForallEndV_lib",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+              "command_id": 771,
+              "in_cone": false,
+              "key": [
+                "New",
+                "lintegral_chosenCutoff_smul"
+              ],
+              "module": "Lib.Adelic.QuotientMeasure.Basic",
+              "name": "New.lintegral_chosenCutoff_smul",
+              "reason": "decorated/wrapped or referenced outside declaration ranges"
+            }
+          ],
+          "reasons": {
+            "decorated/wrapped or referenced outside declaration ranges": 76,
+            "non-ordinary or unrecognized source-command head": 77
+          },
+          "records": 153
+        },
+        "unmapped": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "AddMonoidHom",
+                "liftOfSurjective",
+                "congr_simp"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "AddMonoidHom.liftOfSurjective.congr_simp",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "AddMonoidHom",
+                "liftOfRightInverse",
+                "congr_simp"
+              ],
+              "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+              "name": "AddMonoidHom.liftOfRightInverse.congr_simp",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "Submonoid",
+                "ofClass",
+                "congr_simp"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "Submonoid.ofClass.congr_simp",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.Adeles.Basic",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "Module",
+                "Basis",
+                "traceDual",
+                "congr_simp"
+              ],
+              "module": "Lib.Adelic.Adeles.Basic",
+              "name": "Module.Basis.traceDual.congr_simp",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.Adeles.IdeleModulus",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "NumberField",
+                "classNumber",
+                "congr_simp"
+              ],
+              "module": "Lib.Adelic.Adeles.IdeleModulus",
+              "name": "NumberField.classNumber.congr_simp",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "Submodule",
+                "mk",
+                "hcongr_7"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+              "name": "Submodule.mk.hcongr_7",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "AddSubmonoid",
+                "mk",
+                "hcongr_4"
+              ],
+              "module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+              "name": "AddSubmonoid.mk.hcongr_4",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "New",
+                "lintegral_chosenAddCutoff_vadd"
+              ],
+              "module": "Lib.Adelic.QuotientMeasure.Basic",
+              "name": "New.lintegral_chosenAddCutoff_vadd",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "New",
+                "vaddAddSubgroupSelf",
+                "eq_1"
+              ],
+              "module": "Lib.Adelic.QuotientMeasure.Basic",
+              "name": "New.vaddAddSubgroupSelf.eq_1",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "New",
+                "HasAddCutoff",
+                "eq_1"
+              ],
+              "module": "Lib.Adelic.QuotientMeasure.Basic",
+              "name": "New.HasAddCutoff.eq_1",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            }
+          ],
+          "reasons": {
+            "no unique .ilean ancestor in canonical root-package owner": 484
+          },
+          "records": 484
+        }
+      },
+      "closure_current": {
+        "declarations": 64737,
+        "files": 803,
+        "leanlean_tokens": 4511762,
+        "lines": 299846
+      },
+      "closure_original": {
+        "declarations": 64741,
+        "files": 803,
+        "leanlean_tokens": 4512645,
+        "lines": 299902
+      },
+      "cone_records": 49961,
+      "deletable_commands": 415,
+      "deletable_physical_commands": 415,
+      "minimum_free_bytes": 35885580288,
+      "note": "Upper bound under conservative mapped-command retention; not an accepted proof result. Unmapped constants are excluded, not claimed unremovable. Generated copies are counted separately.",
+      "outside_cone_current": 14776,
+      "peak_rss_bytes": 832716800,
+      "sample_agreement": "196/200",
+      "unit": "root-package compiled records (module, Lean name)",
+      "upper_bound_after": {
+        "declarations": 64090,
+        "files": 803,
+        "leanlean_tokens": 4462899,
+        "lines": 296543
+      },
+      "upper_bound_removal": {
+        "declarations": 647,
+        "files": 0,
+        "leanlean_tokens": 48863,
+        "lines": 3303
+      },
+      "wall_seconds": 60.70523175000562
+    },
+    "classification_path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9",
+    "diagnostic_inventory_failures": 3,
+    "elapsed_span_seconds": 6369.297423839569,
+    "evidence_directory": "${HOME}/repos/proof-reducer-stage1/docs/evidence/sweep-2026-12-02/grh",
+    "exact_final_compiled_inventory": {
+      "artifact": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/000016-index.json",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/1796229425399269000-index.json",
+      "receipt_sha256": "d591c4c05adeb6011720dfa9ccb1aa99cc681f48227fb87640f5759e66f94ba4",
+      "sha256": "7d7c81246544f7d0fe1b9aedb657d601d779bc6f7152be200567bdedee65aa26",
+      "trial": 32
+    },
+    "fallback": "not enough reserved time for rebuild and full gate",
+    "free_after_bytes": 31810977792,
+    "free_before_bytes": 35166404608,
+    "gate_sha256": "3813eaf13987aece8b9bf18449c37150527ce810dd5be8d7e5fab0e715dac541",
+    "gate_tier": "kernel",
+    "minimum_free_bytes": 31811272704,
+    "new_commands": 11,
+    "new_kernel_gate": true,
+    "new_records": 14,
+    "no_baseline_build": true,
+    "peak_rss_bytes": 14329774080,
+    "phases": {
+      "01 grh/instances": {
+        "accepted_commands": 0,
+        "accepted_records": 0,
+        "free_after": 31857070080,
+        "minimum_free_bytes": 31811272704,
+        "peak_rss_bytes": 14311538688,
+        "proposed_commands": 18,
+        "proposed_records": 21,
+        "reason": "not enough reserved time for rebuild and full gate",
+        "rebuilds_total": 32,
+        "status": "stopped; last verified result retained",
+        "wall_seconds": 6356.461097791995
+      },
+      "01 grh/ordinary": {
+        "accepted_commands": 11,
+        "accepted_records": 14,
+        "free_after": 31857082368,
+        "minimum_free_bytes": 31811272704,
+        "peak_rss_bytes": 14311538688,
+        "proposed_commands": 415,
+        "proposed_records": 647,
+        "rebuilds_total": 32,
+        "recovery_stop": "rebuild count cap; final gate reserved",
+        "status": "passed unchanged full kernel gate",
+        "wall_seconds": 6356.448091291997
+      }
+    },
+    "proof_publication_run": "grh",
+    "protected_export_hashes_equal_original": {
+      "Main": true
+    },
+    "protected_exports": {
+      "Main": {
+        "path": "000020-solution-export.jsonl",
+        "sha256": "e107d244811595ff6c90d1c1adc8ece782554ba9a23fd4f3a8fb0380176b892c"
+      }
+    },
+    "rebuilds": 32,
+    "restored_commands": 422,
+    "run_name": "grh",
+    "run_path": "${HOME}/stage1-runs/sweep-1202/grh-sweep",
+    "runtime_matches_current_source": false,
+    "runtime_snapshot_verified": true,
+    "source_manifest_sha256": "4aa6cf87274c8f46dfc2cbd7bf6ee4a957b09e88902935962bf62afb96380413",
+    "source_result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+    "target_statement_and_axiom_checks": "pass",
+    "wall_seconds": 6369.297423839569
+  },
+  "nonvanishing": {
+    "accepted_input_results": [
+      "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/result",
+      "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/result",
+      "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/result",
+      "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/result"
+    ],
+    "after": {
+      "declarations": 52496,
+      "files": 2924,
+      "known_compiled_declarations": 52496,
+      "leanlean_tokens": 5822589,
+      "lines": 439860,
+      "modules_without_compiled_inventory": 0
+    },
+    "attempt_limits": [
+      {
+        "attempt": "nonvanishing",
+        "reason": "SIGTERM received"
+      },
+      {
+        "attempt": "nonvanishing-resumed",
+        "reason": "not enough reserved time for rebuild and full gate"
+      }
+    ],
+    "attempt_names": [
+      "nonvanishing",
+      "nonvanishing-checkpoint",
+      "nonvanishing-resumed",
+      "nonvanishing-instances"
+    ],
+    "baseline_source_unchanged": true,
+    "before": {
+      "declarations": 52534,
+      "files": 2924,
+      "leanlean_tokens": 5841852,
+      "lines": 441040
+    },
+    "classification": {
+      "already_removed": 20,
+      "buckets": {
+        "deletable": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 37,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_fourier_theta_row"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_fourier_theta_row",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 7,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "eisenstein_mul_conj"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.eisenstein_mul_conj",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 23,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "two_poisson_charge"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.two_poisson_charge",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 24,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "two_poisson_cost_identity",
+                "_simp_1_5"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.two_poisson_cost_identity._simp_1_5",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 10,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "DirichletTarget",
+                "_proof_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.DirichletTarget._proof_1",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 12,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "dirichletTarget_iff_open_strip",
+                "match_1_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.dirichletTarget_iff_open_strip.match_1_1",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 21,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "two_poisson_scale_substitution",
+                "_simp_1_6"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_6",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 21,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "two_poisson_scale_substitution",
+                "_simp_1_2"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_2",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 21,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "two_poisson_scale_substitution",
+                "_simp_1_7"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_7",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            },
+            {
+              "already_removed": false,
+              "bucket": "deletable",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 21,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraft",
+                "two_poisson_scale_substitution",
+                "_simp_1_4"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_4",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone"
+            }
+          ],
+          "reasons": {
+            "all mapped compiled constants of this ordinary command are outside cone": 9916
+          },
+          "records": 9916
+        },
+        "generated_helper_of_in_cone_command": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "active_zero_local_row",
+                "_simp_1_6"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_6",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "active_zero_local_row",
+                "_simp_1_4"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_4",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "active_zero_local_row",
+                "_simp_1_7"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_7",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 34,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "active_zero_local_row",
+                "_simp_1_5"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_5",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 33,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_fourth_mask",
+                "_simp_1_4"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_fourth_mask._simp_1_4",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 33,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_fourth_mask",
+                "_simp_1_7"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_fourth_mask._simp_1_7",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 33,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_fourth_mask",
+                "_simp_1_6"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_fourth_mask._simp_1_6",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+              "command_id": 42,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "EisensteinEmbedding",
+                "pb",
+                "eq_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+              "name": "OAI.EisensteinEmbedding.pb.eq_1",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+              "command_id": 43,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "EisensteinEmbedding",
+                "omega3",
+                "eq_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+              "name": "OAI.EisensteinEmbedding.omega3.eq_1",
+              "reason": "source command owns a cone constant"
+            },
+            {
+              "already_removed": false,
+              "bucket": "generated_helper_of_in_cone_command",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+              "command_id": 95,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "PrimitiveTrace",
+                "eisTraceModChar_breveE_ne_one",
+                "_simp_1_2"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+              "name": "OAI.PrimitiveTrace.eisTraceModChar_breveE_ne_one._simp_1_2",
+              "reason": "source command owns a cone constant"
+            }
+          ],
+          "reasons": {
+            "source command owns a cone constant": 5684
+          },
+          "records": 5684
+        },
+        "instance": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.FrequencyBlocks",
+              "command_id": 1306,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "SecondPassArithmetic",
+                "instInhabitedSecondSupportData"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.FrequencyBlocks",
+              "name": "OAI.SecondPassArithmetic.instInhabitedSecondSupportData",
+              "reason": "instance command; optional separate final pass"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "mk",
+                "injEq"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum.mk.injEq",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "divisor"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum.divisor",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "_sizeOf_inst"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum._sizeOf_inst",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "ctorIdx"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum.ctorIdx",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "mk",
+                "sizeOf_spec"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum.mk.sizeOf_spec",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "mk",
+                "inj"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum.mk.inj",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "recOn"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum.recOn",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "frequency"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum.frequency",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            },
+            {
+              "already_removed": false,
+              "bucket": "instance",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "command_id": 1917,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "InitialMeanSquare",
+                "Datum",
+                "_sizeOf_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+              "name": "OAI.InitialMeanSquare.Datum._sizeOf_1",
+              "reason": "command includes deriving-generated instances; retained as a whole"
+            }
+          ],
+          "reasons": {
+            "command includes deriving-generated instances; retained as a whole": 63,
+            "instance command; optional separate final pass": 15
+          },
+          "records": 78
+        },
+        "syntax_attribute_scoped_initialize": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 28,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_quadratic",
+                "_simp_1_3"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_3",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 25,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_exponent",
+                "_simp_1_4"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_4",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 25,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_exponent",
+                "_simp_1_6"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_6",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 25,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_exponent",
+                "_simp_1_2"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_2",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 25,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_exponent",
+                "_simp_1_7"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_7",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 28,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_quadratic",
+                "_simp_1_2"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_2",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 28,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_quadratic",
+                "_simp_1_4"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_4",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 28,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_quadratic",
+                "_simp_1_7"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_7",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 28,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_quadratic",
+                "_simp_1_6"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_6",
+              "reason": "non-ordinary or unrecognized source-command head"
+            },
+            {
+              "already_removed": false,
+              "bucket": "syntax_attribute_scoped_initialize",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "command_id": 28,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftLocal",
+                "sextic_character_quadratic",
+                "_simp_1_5"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+              "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_5",
+              "reason": "non-ordinary or unrecognized source-command head"
+            }
+          ],
+          "reasons": {
+            "decorated/wrapped or referenced outside declaration ranges": 3477,
+            "non-ordinary or unrecognized source-command head": 721
+          },
+          "records": 4198
+        },
+        "unmapped": {
+          "examples": [
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "Ideal",
+                "associatesMulEquivIsPrincipal",
+                "congr_simp"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+              "name": "Ideal.associatesMulEquivIsPrincipal.congr_simp",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "CenteredExceptionalCount",
+                0,
+                "OAI",
+                "SevenEighths",
+                "CenteredExceptionalCount",
+                "termO"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+              "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalCount.0.OAI.SevenEighths.CenteredExceptionalCount.termO",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "CenteredExceptionalCount",
+                0,
+                "OAI",
+                "SevenEighths",
+                "CenteredExceptionalCount",
+                "_aux_OAI_NumberTheory_DirichletL_CenteredExceptionalCount___unexpand_OAI_ActualEisensteinCubic_O_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+              "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalCount.0.OAI.SevenEighths.CenteredExceptionalCount._aux_OAI_NumberTheory_DirichletL_CenteredExceptionalCount___unexpand_OAI_ActualEisensteinCubic_O_1",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "CenteredExceptionalProfile",
+                0,
+                "OAI",
+                "SevenEighths",
+                "CenteredExceptionalProfile",
+                "_aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_ConcretePrimeRowBridge_goodLambda_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile._aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_ConcretePrimeRowBridge_goodLambda_1",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "CenteredExceptionalProfile",
+                0,
+                "OAI",
+                "SevenEighths",
+                "CenteredExceptionalProfile",
+                "_aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile._aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "CenteredExceptionalProfile",
+                0,
+                "OAI",
+                "SevenEighths",
+                "CenteredExceptionalProfile",
+                "term\u03bb\u2080"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile.\u00abterm\u03bb\u2080\u00bb",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "CenteredExceptionalProfile",
+                0,
+                "OAI",
+                "SevenEighths",
+                "CenteredExceptionalProfile",
+                "termO"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+              "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile.termO",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "ChineseRemainder",
+                "AdditiveCharacters",
+                0,
+                "OAI",
+                "ShortDraftCRT",
+                "crossDen",
+                "match_1",
+                "splitter"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+              "name": "_private.OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters.0.OAI.ShortDraftCRT.crossDen.match_1.splitter",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "OAI",
+                "ShortDraftCRT",
+                "local_epsilon_identity"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+              "name": "OAI.ShortDraftCRT.local_epsilon_identity",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            },
+            {
+              "already_removed": false,
+              "bucket": "unmapped",
+              "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+              "command_id": null,
+              "in_cone": false,
+              "key": [
+                "_private",
+                "OAI",
+                "NumberTheory",
+                "DirichletL",
+                "ChineseRemainder",
+                "AdditiveCharacters",
+                0,
+                "OAI",
+                "ShortDraftCRT",
+                "crossDen",
+                "match_1",
+                "eq_2"
+              ],
+              "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+              "name": "_private.OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters.0.OAI.ShortDraftCRT.crossDen.match_1.eq_2",
+              "reason": "no unique .ilean ancestor in canonical root-package owner"
+            }
+          ],
+          "reasons": {
+            "no unique .ilean ancestor in canonical root-package owner": 5885
+          },
+          "records": 5885
+        }
+      },
+      "closure_current": {
+        "declarations": 52534,
+        "files": 2924,
+        "leanlean_tokens": 5841852,
+        "lines": 441040
+      },
+      "closure_original": {
+        "declarations": 52554,
+        "files": 2924,
+        "leanlean_tokens": 5842590,
+        "lines": 441096
+      },
+      "cone_records": 26773,
+      "deletable_commands": 6571,
+      "deletable_physical_commands": 6571,
+      "minimum_free_bytes": 34887737344,
+      "note": "Upper bound under conservative mapped-command retention; not an accepted proof result. Unmapped constants are excluded, not claimed unremovable. Generated copies are counted separately.",
+      "outside_cone_current": 25761,
+      "peak_rss_bytes": 1819377664,
+      "sample_agreement": "189/200",
+      "unit": "root-package compiled records (module, Lean name)",
+      "upper_bound_after": {
+        "declarations": 42618,
+        "files": 2924,
+        "leanlean_tokens": 4078348,
+        "lines": 326582
+      },
+      "upper_bound_removal": {
+        "declarations": 9916,
+        "files": 0,
+        "leanlean_tokens": 1763504,
+        "lines": 114458
+      },
+      "wall_seconds": 60.98445841600187
+    },
+    "classification_path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instance-classification-v13",
+    "diagnostic_inventory_failures": 14,
+    "elapsed_span_seconds": 16078.596087932587,
+    "evidence_directory": "${HOME}/repos/proof-reducer-stage1/docs/evidence/sweep-2026-12-02/nonvanishing-instances",
+    "exact_final_compiled_inventory": {
+      "artifact": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/evidence/000036-index.json",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/evidence/1796244678752634000-index.json",
+      "receipt_sha256": "fb4b4e89c78b61694060aef1d2156762287880bfcf37f9f11e67880ce4c6c25b",
+      "sha256": "5c091dcad8e90deb3880176edcad608d9e7bdf2d5c3c3f48198564b91c0d27eb",
+      "trial": 35
+    },
+    "fallback": null,
+    "free_after_bytes": 31732580352,
+    "free_before_bytes": 33837584384,
+    "gate_sha256": "c35db52a4bde93a8ac1559426ab54d42746fb362466ecdabd36eebf7c364a947",
+    "gate_tier": "kernel",
+    "minimum_free_bytes": 19080724480,
+    "new_commands": 38,
+    "new_kernel_gate": true,
+    "new_records": 38,
+    "no_baseline_build": true,
+    "peak_rss_bytes": 10698719232,
+    "phases": {
+      "01 nonvanishing/instances": {
+        "accepted_commands": 0,
+        "accepted_records": 0,
+        "free_after": 19261587456,
+        "minimum_free_bytes": 19104702464,
+        "peak_rss_bytes": 10570399744,
+        "proposed_commands": 17,
+        "proposed_records": 78,
+        "reason": "SIGTERM received",
+        "rebuilds_total": 22,
+        "status": "stopped; last verified result retained",
+        "wall_seconds": 3064.2890180410177
+      },
+      "01 nonvanishing/ordinary": {
+        "accepted_commands": 0,
+        "accepted_records": 0,
+        "free_after": 19108564992,
+        "minimum_free_bytes": 19104702464,
+        "peak_rss_bytes": 10570399744,
+        "proposed_commands": 6571,
+        "proposed_records": 9916,
+        "rebuilds_total": 22,
+        "recovery_stop": "SIGTERM received",
+        "status": "no newly verified publication",
+        "wall_seconds": 3038.8263913330156
+      },
+      "02 nonvanishing-checkpoint/ordinary": {
+        "accepted_commands": 12,
+        "accepted_records": 12,
+        "free_after": 40385810432,
+        "minimum_free_bytes": 38350983168,
+        "peak_rss_bytes": 10328702976,
+        "proposed_commands": 12,
+        "proposed_records": 12,
+        "rebuilds_total": 1,
+        "status": "passed unchanged full kernel gate",
+        "wall_seconds": 1019.0657731670071
+      },
+      "03 nonvanishing-resumed/instances": {
+        "accepted_commands": 0,
+        "accepted_records": 0,
+        "free_after": 33790615552,
+        "minimum_free_bytes": 30109310976,
+        "peak_rss_bytes": 10698719232,
+        "proposed_commands": 17,
+        "proposed_records": 78,
+        "reason": "not enough reserved time for rebuild and full gate",
+        "rebuilds_total": 35,
+        "status": "stopped; last verified result retained",
+        "wall_seconds": 8270.485773666005
+      },
+      "03 nonvanishing-resumed/ordinary": {
+        "accepted_commands": 26,
+        "accepted_records": 26,
+        "free_after": 33790619648,
+        "minimum_free_bytes": 30109310976,
+        "peak_rss_bytes": 10698719232,
+        "proposed_commands": 6559,
+        "proposed_records": 9904,
+        "rebuilds_total": 35,
+        "recovery_stop": "reserved final rebuild/kernel gate time reached",
+        "status": "passed unchanged full kernel gate",
+        "wall_seconds": 8270.475158624991
+      },
+      "04 nonvanishing-instances/instances": {
+        "accepted_commands": 0,
+        "accepted_records": 0,
+        "free_after": 31413317632,
+        "minimum_free_bytes": 31288881152,
+        "peak_rss_bytes": 8378630144,
+        "proposed_commands": 17,
+        "proposed_records": 78,
+        "rebuilds_total": 9,
+        "recovery_stop": "reserved final rebuild/kernel gate time reached",
+        "status": "no newly verified publication",
+        "wall_seconds": 1080.2831319170073
+      }
+    },
+    "proof_publication_run": "nonvanishing-resumed",
+    "protected_export_hashes_equal_original": {},
+    "protected_exports": {},
+    "rebuilds": 67,
+    "restored_commands": 6550,
+    "run_name": "nonvanishing-instances",
+    "run_path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep",
+    "runtime_matches_current_source": true,
+    "runtime_snapshot_verified": true,
+    "source_manifest_sha256": "4de1078602bbbf7afcae30f945f0b31541cd292338f0b21ba9f767cdc58acad7",
+    "source_result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+    "target_statement_and_axiom_checks": "pass",
+    "wall_seconds": 13510.021437883377
+  }
+}

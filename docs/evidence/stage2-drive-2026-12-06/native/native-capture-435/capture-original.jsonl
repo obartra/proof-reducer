@@ -1,0 +1,3 @@
+{"binders":[],"body_deps":["Exists.intro","Nat","CaptureControl.f","rfl","Eq"],"context_equal":true,"context_policy":"structural-alpha-binder-annotations-v1","kind":"theorem","module":"F","name":"CaptureControl.helper","theorem":true,"type_deps":["Nat","CaptureControl.f","Exists","Eq"],"universe_params":[]}
+{"binders":["f"],"body_deps":["Nat","CaptureControl.f","Classical.choose","Eq","CaptureControl.helper"],"context_equal":true,"context_policy":"structural-alpha-binder-annotations-v1","kind":"def","module":"F","name":"CaptureControl.pick","theorem":false,"type_deps":["Nat"],"universe_params":[]}
+{"complete":"F","imports":["Init","Init","Init"]}

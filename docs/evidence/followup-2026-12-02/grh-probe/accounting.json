@@ -1,0 +1,331 @@
+{
+  "buckets": {
+    "decorated_or_attribute_referenced": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "generated_family_or_ownership_mismatch": {
+      "count": 1120,
+      "examples": [
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "NumberField",
+            "classNumber",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Adeles.IdeleModulus",
+          "name": "NumberField.classNumber.congr_simp",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "G",
+            "blockEmb",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.BlockPeriods",
+          "name": "New.G.blockEmb.congr_simp",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "HCParam",
+            "formalDegree",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+          "name": "New.HCParam.formalDegree.congr_simp",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "Space",
+            "toRatCoords",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Landherr",
+          "name": "New.Space.toRatCoords.eq_1",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "signedSpace",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Landherr",
+          "name": "New.signedSpace.eq_1",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "normNegOneIdele",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Landherr",
+          "name": "New.normNegOneIdele.congr_simp",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "stdSpace",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Landherr",
+          "name": "New.stdSpace.eq_1",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "groupAlgElem",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.TraceFormula.CuspidalType",
+          "name": "New.groupAlgElem.eq_1",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "signMatrix",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Unitary.ComponentsAndBlockSums",
+          "name": "New.signMatrix.congr_simp",
+          "reason": "shared generated declaration across compiled modules"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "New",
+            "signedSpace",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Unitary.RationalPoints",
+          "name": "New.signedSpace.eq_1",
+          "reason": "shared generated declaration across compiled modules"
+        }
+      ],
+      "reasons": {
+        "module source inventory and compiled ownership disagree": 854,
+        "shared generated declaration across compiled modules": 266
+      }
+    },
+    "instance": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "other": {
+      "count": 13656,
+      "examples": [
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "ratAdeles",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.ratAdeles.eq_1",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "IsCovolOneLattice",
+            "rec"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.IsCovolOneLattice.rec",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "vol\u00d4",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.vol\u00d4.eq_1",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_10"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_10",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "IsCovolOneLattice",
+            "mk",
+            "_flat_ctor"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.IsCovolOneLattice.mk._flat_ctor",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_4"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_4",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_7"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_7",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_6"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_6",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_5"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_5",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "New",
+            "IsCovolOneLattice",
+            "casesOn"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.IsCovolOneLattice.casesOn",
+          "reason": "source inventory planning budget exhausted; no edit proposed"
+        }
+      ],
+      "reasons": {
+        "source inventory planning budget exhausted; no edit proposed": 13656
+      }
+    },
+    "removed": {
+      "count": 4,
+      "examples": [
+        {
+          "bucket": "removed",
+          "key": [
+            "New",
+            "Rows",
+            "stdClassSum_gramForm_eq_zero_of_mem_falseLiftsAt"
+          ],
+          "module": "New.OneLift.ComparisonOperator.GluingMaps",
+          "name": "New.Rows.stdClassSum_gramForm_eq_zero_of_mem_falseLiftsAt",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "New",
+            "Rows",
+            "weilScalar_glueLattice"
+          ],
+          "module": "New.OneLift.ComparisonOperator.GluingMaps",
+          "name": "New.Rows.weilScalar_glueLattice",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "New",
+            "Data",
+            "coe_normalizedPoincare"
+          ],
+          "module": "New.Reduction.ShortAndEnough",
+          "name": "New.Data.coe_normalizedPoincare",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "New",
+            "tendsto_primeRemainder"
+          ],
+          "module": "New.Reduction.Zeros.PrimeNumberTheorem",
+          "name": "New.tendsto_primeRemainder",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        }
+      ],
+      "reasons": {
+        "outside target cone; deletion passed the unchanged gate": 4
+      }
+    },
+    "syntax_scoped_initialize": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "whole_module_import_rule": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    }
+  },
+  "closure_declarations": 64741,
+  "closure_unique_keys": 64456,
+  "dependency_inclusive_cone_keys": 219982,
+  "outside_cone": 14780,
+  "outside_cone_kept": 14776,
+  "outside_cone_kept_fraction": 0.22823249563645912,
+  "target_cone_declarations": 49961,
+  "target_cone_unique_keys": 49823,
+  "unit": "root-package compiled declaration records (module, Lean name); repeated copies counted",
+  "whole_module_rule_note": "Protects imported files, including empty files; does not itself protect declaration spans.",
+  "records_sha256": "f7e5b72f630e1367d2f56fc88e8ace060715c9736f1c00bc6ba4754bad273b49",
+  "raw_accounting": {
+    "path": "${HOME}/stage1-runs/followup-1202/grh/accounting-after.json",
+    "sha256": "f110be33324d66999de4f7cb37b2010cd596599553ce7b3bee8b064374b5d9e0"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "complete": true,
+  "source": "${HOME}/storage-audits/sandisk-migration-2026-11-27/internal-archive-backup",
+  "destination": "${RUN_VOLUME}/internal-archive-backup-20261201",
+  "source_manifest_sha256": "1927c06461531ea9df5a370bd4818eed745b7e9a0e446f15664025a8b324fe80",
+  "destination_hashes_sha256": "672205f4da77e129a2ea8b5ce79a6a9fe12e159728aebdcc1ef4799a94ce277b",
+  "counts": {
+    "allocated_bytes": 43792515072,
+    "directories": 8655,
+    "entries": 257333,
+    "files": 248660,
+    "logical_bytes": 43512276898,
+    "symlinks": 18
+  },
+  "verified_files": 248660,
+  "source_preserved": true,
+  "deletion_performed": false,
+  "strict_metadata_dry_runs": [
+    {
+      "raw_log": "${HOME}/storage-audits/sandisk-migration-2026-11-27/archive-return-20261201/archive-return-20261201-v1-final-payload.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination_only_provenance": []
+    },
+    {
+      "raw_log": "${HOME}/storage-audits/sandisk-migration-2026-11-27/archive-return-20261201/archive-return-20261201-v1-final-sidecars.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination_only_provenance": []
+    }
+  ],
+  "partition_changes_performed": false,
+  "binding": {
+    "archive_attempt_id": "9df0f586-c2b8-4afc-aba9-5c3c224fb1ba",
+    "archive_certificate_sha256": "63aec0bbfc7464441f3caa3472be2af64ca33e1240149a67f36e5bc9a732c799",
+    "archive_inventory_job": "${HOME}/repos/proof-reducer/data/jobs/sandisk-archive-restore-inventory-v2-20261130.json",
+    "archive_inventory_review": "${HOME}/storage-audits/sandisk-migration-2026-11-27/archive-restore-inventory-v2-independent-review.json",
+    "archive_inventory_review_sha256": "e0d6278c8ce0997a0731c594f7233bccf01910edb57edd8df6dfc4ebf5addd92",
+    "archive_job_id": "sandisk-internal-archive-backup-v2-20261130",
+    "archive_manifest_sha256": "124efd00db69d904260283f61252f348bcd98d973ce5ab3bce5615f677857953",
+    "archive_review_sha256": "f7f3843913c7ff8e50b0ce9753196645725bea6fabd32115bbf6e2ef56e4792f",
+    "archive_subset_sha256": "0a05cb448995568b1b040cd9800b0313f7d6f232598c8352132a0b9d8beb07ae",
+    "device": "disk4",
+    "paths": {
+      "archive_source": {
+        "path": "${HOME}/storage-audits/sandisk-migration-2026-11-27/internal-archive-backup/Extreme",
+        "read_only": false,
+        "uuid": "52A5A56B-6C0A-4ACE-9FB6-D086CC8E2E87"
+      },
+      "control": {
+        "path": "${RUN_VOLUME}",
+        "read_only": false,
+        "uuid": "87CC9374-77A6-468E-A57C-9C61C5B7B7EA"
+      },
+      "gogetink": {
+        "path": "${RUN_VOLUME}",
+        "read_only": false,
+        "uuid": "3ACD8C17-B922-4F9D-8378-BE8D8E748558"
+      },
+      "internal": {
+        "path": "${HOME}/storage-audits/sandisk-migration-2026-11-27",
+        "read_only": false,
+        "uuid": "52A5A56B-6C0A-4ACE-9FB6-D086CC8E2E87"
+      },
+      "source": {
+        "path": "${RUN_VOLUME}",
+        "read_only": true,
+        "uuid": "A8CDDCEB-2BFC-424D-B909-50E97098D3D9"
+      },
+      "staging": {
+        "path": "${RUN_VOLUME}",
+        "read_only": true,
+        "uuid": "32675178-D3A7-49CA-B68B-BDC8428F0B8E"
+      },
+      "target": {
+        "path": "${RUN_VOLUME}",
+        "read_only": false,
+        "uuid": "01AD14CE-3AFF-45CA-86D4-AEEB6D9F2506"
+      }
+    },
+    "phase": "copy",
+    "physical_registry_id": 4296804748,
+    "protected_container_uuid": "48159590-1388-4089-8A65-4114FD3B4F38",
+    "usb_location": "02200000"
+  },
+  "free_before_bytes": 24485380096,
+  "free_after_copy_bytes": 20530003968,
+  "external_free_after_bytes": 640105144320,
+  "wall_seconds": 7856.488668749982,
+  "rests": 23,
+  "peak_rss_bytes": 895221760,
+  "minimum_free_bytes": 16124600320,
+  "io_after": {
+    "registry_id": 4296804748,
+    "Bytes (Read)": 274995144704,
+    "Bytes (Write)": 105644052480,
+    "Errors (Read)": 0,
+    "Errors (Write)": 0,
+    "Latency Time (Read)": 0,
+    "Latency Time (Write)": 0,
+    "Operations (Read)": 7752354,
+    "Operations (Write)": 1771924,
+    "Retries (Read)": 0,
+    "Retries (Write)": 0,
+    "Total Time (Read)": 2156574730641,
+    "Total Time (Write)": 704299363414
+  },
+  "finished_utc": "2026-12-01T23:06:49.407275+00:00"
+}

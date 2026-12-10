@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-12-01T23:52:34.686115+01:00",
+  "source": "${HOME}/storage-audits/sandisk-migration-2026-11-27/internal-archive-backup",
+  "target": "${RUN_VOLUME}/internal-archive-backup-20261201",
+  "volumes": [
+    {
+      "query": "/System${RUN_VOLUME}",
+      "DeviceIdentifier": "disk3s5",
+      "VolumeName": "Data",
+      "VolumeUUID": "52A5A56B-6C0A-4ACE-9FB6-D086CC8E2E87",
+      "Internal": true,
+      "SolidState": true,
+      "APFSContainerReference": "disk3",
+      "ParentWholeDisk": "disk3",
+      "MediaName": ""
+    },
+    {
+      "query": "${RUN_VOLUME}",
+      "DeviceIdentifier": "disk5s2",
+      "VolumeName": "Extreme",
+      "VolumeUUID": "01AD14CE-3AFF-45CA-86D4-AEEB6D9F2506",
+      "Internal": false,
+      "SolidState": true,
+      "APFSContainerReference": "disk5",
+      "ParentWholeDisk": "disk5",
+      "MediaName": ""
+    },
+    {
+      "query": "disk4",
+      "DeviceIdentifier": "disk4",
+      "VolumeName": "",
+      "VolumeUUID": null,
+      "Internal": false,
+      "SolidState": true,
+      "APFSContainerReference": null,
+      "ParentWholeDisk": "disk4",
+      "MediaName": "Extreme V3"
+    }
+  ],
+  "source_device_id": 16777232,
+  "target_device_id": 16777242
+}

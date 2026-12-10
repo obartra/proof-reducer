@@ -1,0 +1,59 @@
+{
+  "build_passed": true,
+  "commands": 2,
+  "edits": [
+    {
+      "end": 37,
+      "keys": [
+        [
+          "leftDead"
+        ]
+      ],
+      "module": "Left",
+      "start": 0,
+      "whole": false
+    },
+    {
+      "end": 38,
+      "keys": [
+        [
+          "rightDead"
+        ]
+      ],
+      "module": "Right",
+      "start": 0,
+      "whole": false
+    }
+  ],
+  "expected_generated_inventory": {
+    "actual": {
+      "path": "inventory-0002-actual.json.gz",
+      "sha256": "daca154b93c67806a400ab36f95d8fbb9586e5e50a7f9f9976ab29ade78760d1"
+    },
+    "check": {
+      "path": "inventory-0002-check.json",
+      "sha256": "dc78aa8c79c3542a0580c644a2a5a9915d457e23b2a88c7c5a554858f6c1f9a4"
+    },
+    "expected": {
+      "path": "inventory-0002-expected.json",
+      "sha256": "a265e66e662286891f9e361fce4eb4130661fc668635362aa53a59281877252b"
+    },
+    "mapping_path": "${TMPDIR}",
+    "origin": "fresh post-build inventory; pre-build allowance hash in trial receipt"
+  },
+  "free_after": 27222597632,
+  "full_gate": true,
+  "hints": [],
+  "initial_full_gate": false,
+  "inventory_passed": true,
+  "number": 2,
+  "passed": true,
+  "phase": "A",
+  "pre_build_expected_inventory": {
+    "path": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/evidence/inventory-0002-expected.json",
+    "sha256": "a265e66e662286891f9e361fce4eb4130661fc668635362aa53a59281877252b"
+  },
+  "started_at": 1796379036.4113028,
+  "verify": true,
+  "wall_seconds": 5.334991667012218
+}

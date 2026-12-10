@@ -1,0 +1,217 @@
+test_bisects_modules_then_commands (stage1.fixture.PlannerFixtures.test_bisects_modules_then_commands) ... ok
+test_candidate_uses_the_same_read_only_packages (stage1.fixture.PlannerFixtures.test_candidate_uses_the_same_read_only_packages) ... ERROR
+test_conservative_plan (stage1.fixture.PlannerFixtures.test_conservative_plan) ... ok
+test_planner_keeps_shared_theorem_copies (stage1.fixture.PlannerFixtures.test_planner_keeps_shared_theorem_copies) ... ok
+test_accounting_partitions_actual_retention_without_guessing_uninspected_syntax (stage1.test_mechanics.MechanicsFixtures.test_accounting_partitions_actual_retention_without_guessing_uninspected_syntax) ... ok
+test_audit_and_probe_refuse_nested_output_before_writing_a_verified_input (stage1.test_mechanics.MechanicsFixtures.test_audit_and_probe_refuse_nested_output_before_writing_a_verified_input) ... ok
+test_bounded_pilot_prefers_target_dependents_over_foundational_imports (stage1.test_mechanics.MechanicsFixtures.test_bounded_pilot_prefers_target_dependents_over_foundational_imports) ... ok
+test_bulk_frontier_preserves_canonical_owner_and_later_theorem_proof (stage1.test_mechanics.MechanicsFixtures.test_bulk_frontier_preserves_canonical_owner_and_later_theorem_proof) ... ok
+test_closure_copy_preserves_build_state_without_copying_unrelated_source (stage1.test_mechanics.MechanicsFixtures.test_closure_copy_preserves_build_state_without_copying_unrelated_source) ... ok
+test_failed_declaration_trial_preserves_verified_module_cut (stage1.test_mechanics.MechanicsFixtures.test_failed_declaration_trial_preserves_verified_module_cut)
+Simulate a rejection after the first cut; this is not a Lean gate test. ... stage1: free space below 15,000,000,000-byte floor plus shutdown reserve
+FAIL
+test_import_graph_cycles_terminate (stage1.test_mechanics.MechanicsFixtures.test_import_graph_cycles_terminate) ... ok
+test_incomplete_retained_source_scope_cannot_supply_whole_package_totals (stage1.test_mechanics.MechanicsFixtures.test_incomplete_retained_source_scope_cannot_supply_whole_package_totals) ... ok
+test_module_aliases_count_one_source_file (stage1.test_mechanics.MechanicsFixtures.test_module_aliases_count_one_source_file) ... ok
+test_module_cut_ignores_outside_importers_and_needs_no_cone (stage1.test_mechanics.MechanicsFixtures.test_module_cut_ignores_outside_importers_and_needs_no_cone) ... ok
+test_nested_phase_budget_cannot_escape_outer_budget (stage1.test_mechanics.MechanicsFixtures.test_nested_phase_budget_cannot_escape_outer_budget) ... ERROR
+test_outside_cone_auxiliary_in_a_live_command_has_generated_family_reason (stage1.test_mechanics.MechanicsFixtures.test_outside_cone_auxiliary_in_a_live_command_has_generated_family_reason) ... ok
+test_probe_cli_preserves_configured_floor_and_fifteen_gb_default (stage1.test_mechanics.MechanicsFixtures.test_probe_cli_preserves_configured_floor_and_fifteen_gb_default) ... ok
+test_probe_maps_original_compiled_family_and_instances_last_but_never_touches_cone (stage1.test_mechanics.MechanicsFixtures.test_probe_maps_original_compiled_family_and_instances_last_but_never_touches_cone) ... ok
+test_probe_rebuild_budget_counts_transitive_dependents_and_import_cycles (stage1.test_mechanics.MechanicsFixtures.test_probe_rebuild_budget_counts_transitive_dependents_and_import_cycles) ... ok
+test_profiled_reader_changes_only_the_two_bounds_and_preserves_retained_helper (stage1.test_mechanics.MechanicsFixtures.test_profiled_reader_changes_only_the_two_bounds_and_preserves_retained_helper) ... ok
+test_removing_challenge_module_does_not_remove_solution_with_same_name (stage1.test_mechanics.MechanicsFixtures.test_removing_challenge_module_does_not_remove_solution_with_same_name) ... ok
+test_resumed_bucket_selection_keeps_instances_last_and_rejects_unknown_names (stage1.test_mechanics.MechanicsFixtures.test_resumed_bucket_selection_keeps_instances_last_and_rejects_unknown_names) ... ok
+test_reused_cone_refuses_changed_source_helper_cut_and_artifact (stage1.test_mechanics.MechanicsFixtures.test_reused_cone_refuses_changed_source_helper_cut_and_artifact) ... ok
+test_scope_and_pass_counts_do_not_label_unbuilt_declarations_as_known (stage1.test_mechanics.MechanicsFixtures.test_scope_and_pass_counts_do_not_label_unbuilt_declarations_as_known) ... ok
+test_scratch_cleanup_preserves_setup_state_and_evidence_subtrees (stage1.test_mechanics.MechanicsFixtures.test_scratch_cleanup_preserves_setup_state_and_evidence_subtrees) ... ok
+test_stream_bulk_ingestion_keeps_only_completed_modules_after_interruption (stage1.test_mechanics.MechanicsFixtures.test_stream_bulk_ingestion_keeps_only_completed_modules_after_interruption) ... ok
+test_trusted_challenge_is_not_a_second_solution_owner (stage1.test_mechanics.MechanicsFixtures.test_trusted_challenge_is_not_a_second_solution_owner) ... ok
+test_verified_whole_package_totals_match_recount_and_fallback (stage1.test_mechanics.MechanicsFixtures.test_verified_whole_package_totals_match_recount_and_fallback) ... ok
+test_build_capture_forwards_external_stop_and_reaps_its_group (stage1.test_sweep.SweepMechanics.test_build_capture_forwards_external_stop_and_reaps_its_group) ... ok
+test_build_capture_only_short_circuits_definite_compiler_errors (stage1.test_sweep.SweepMechanics.test_build_capture_only_short_circuits_definite_compiler_errors) ... ok
+test_checkpoint_requires_stopped_identical_mapping_and_exact_classified_subset (stage1.test_sweep.SweepMechanics.test_checkpoint_requires_stopped_identical_mapping_and_exact_classified_subset) ... ok
+test_full_sweep_and_classification_refuse_resolved_baseline_subtrees_before_writing (stage1.test_sweep.SweepMechanics.test_full_sweep_and_classification_refuse_resolved_baseline_subtrees_before_writing) ... ok
+test_imported_helper_uses_defining_file_and_counts_every_compiled_copy (stage1.test_sweep.SweepMechanics.test_imported_helper_uses_defining_file_and_counts_every_compiled_copy) ... ok
+test_module_leaves_first_then_command_bisection_restores_culprit (stage1.test_sweep.SweepMechanics.test_module_leaves_first_then_command_bisection_restores_culprit) ... ok
+test_permission_denial_requires_confirmed_absence_of_living_group_members (stage1.test_sweep.SweepMechanics.test_permission_denial_requires_confirmed_absence_of_living_group_members) ... ok
+test_unicode_lsp_positions_and_generated_family_retention (stage1.test_sweep.SweepMechanics.test_unicode_lsp_positions_and_generated_family_retention) ... ok
+test_wrappers_stop_at_namespace_and_include_only_contiguous_in_prefixes (stage1.test_sweep.SweepMechanics.test_wrappers_stop_at_namespace_and_include_only_contiguous_in_prefixes) ... ok
+test_admission_reserves_growth_and_shutdown_before_child_start (stage1.test_references.ReferenceMechanics.test_admission_reserves_growth_and_shutdown_before_child_start) ... ok
+test_b_retains_nonhint_references_from_restored_a_callers (stage1.test_references.ReferenceMechanics.test_b_retains_nonhint_references_from_restored_a_callers) ... ok
+test_batch_index_matches_reference_fixpoint_for_each_prefix (stage1.test_references.ReferenceMechanics.test_batch_index_matches_reference_fixpoint_for_each_prefix) ... ok
+test_batch_planner_skips_large_fanout_without_deleting_a_kept_dependency (stage1.test_references.ReferenceMechanics.test_batch_planner_skips_large_fanout_without_deleting_a_kept_dependency) ... ok
+test_compound_hint_and_aesop_add_are_whole_atomic_hint_entries (stage1.test_references.ReferenceMechanics.test_compound_hint_and_aesop_add_are_whole_atomic_hint_entries) ... ok
+test_copy_refuses_before_creating_destination_at_observed_low (stage1.test_references.ReferenceMechanics.test_copy_refuses_before_creating_destination_at_observed_low) ... ok
+test_descendant_requires_exact_frozen_ancestor_and_mapped_monotone_cuts (stage1.test_references.ReferenceMechanics.test_descendant_requires_exact_frozen_ancestor_and_mapped_monotone_cuts) ... ok
+test_disk_regression_9255538688_bytes_refuses_every_next_step (stage1.test_references.ReferenceMechanics.test_disk_regression_9255538688_bytes_refuses_every_next_step) ... ok
+test_empty_only_list_preserves_only_and_comments_unicode_offsets (stage1.test_references.ReferenceMechanics.test_empty_only_list_preserves_only_and_comments_unicode_offsets) ... ok
+test_explicit_relaxed_subset_keeps_excluded_consumers_as_anchors (stage1.test_references.ReferenceMechanics.test_explicit_relaxed_subset_keeps_excluded_consumers_as_anchors) ... ok
+test_failed_artifacts_are_budgeted_when_the_next_batch_edits_another_module (stage1.test_references.ReferenceMechanics.test_failed_artifacts_are_budgeted_when_the_next_batch_edits_another_module) ... ok
+test_failed_batch_cleanup_keeps_setup_logs_cache_and_unchanged_artifacts (stage1.test_references.ReferenceMechanics.test_failed_batch_cleanup_keeps_setup_logs_cache_and_unchanged_artifacts) ... ok
+test_failed_clone_cannot_fall_back_to_unadmitted_full_copy (stage1.test_references.ReferenceMechanics.test_failed_clone_cannot_fall_back_to_unadmitted_full_copy) ... ok
+test_finalization_margin_cannot_lower_the_hard_floor_or_go_negative (stage1.test_references.ReferenceMechanics.test_finalization_margin_cannot_lower_the_hard_floor_or_go_negative) ... ok
+test_fixpoint_ignores_dead_cycles_but_propagates_surviving_anchors (stage1.test_references.ReferenceMechanics.test_fixpoint_ignores_dead_cycles_but_propagates_surviving_anchors) ... ok
+test_frozen_helper_owner_protects_its_possible_source_creator (stage1.test_references.ReferenceMechanics.test_frozen_helper_owner_protects_its_possible_source_creator) ... ok
+test_generated_relaxation_keeps_source_anchors_and_drops_only_named_guards (stage1.test_references.ReferenceMechanics.test_generated_relaxation_keeps_source_anchors_and_drops_only_named_guards) ... ok
+test_generated_relaxation_never_removes_a_cone_owned_family_or_other_bucket (stage1.test_references.ReferenceMechanics.test_generated_relaxation_never_removes_a_cone_owned_family_or_other_bucket) ... ok
+test_generated_relaxation_separates_withdrawn_a_and_source_closed_new_a (stage1.test_references.ReferenceMechanics.test_generated_relaxation_separates_withdrawn_a_and_source_closed_new_a) ... ok
+test_hint_stripping_never_touches_statement_or_compound_term (stage1.test_references.ReferenceMechanics.test_hint_stripping_never_touches_statement_or_compound_term) ... ok
+test_host_delta_at_44978925568_bytes_is_not_an_allocation_cap (stage1.test_references.ReferenceMechanics.test_host_delta_at_44978925568_bytes_is_not_an_allocation_cap) ... ok
+test_inventory_partition_is_a_group_not_individual_blame (stage1.test_references.ReferenceMechanics.test_inventory_partition_is_a_group_not_individual_blame) ... ok
+test_inventory_recovery_binds_input_and_closes_restored_dependencies (stage1.test_references.ReferenceMechanics.test_inventory_recovery_binds_input_and_closes_restored_dependencies) ... ok
+test_inventory_rejection_cache_is_exact_and_never_accepts_or_caches_resource_failure (stage1.test_references.ReferenceMechanics.test_inventory_rejection_cache_is_exact_and_never_accepts_or_caches_resource_failure) ... ok
+test_lexical_probe_never_drops_resolved_source_edges_or_other_producers (stage1.test_references.ReferenceMechanics.test_lexical_probe_never_drops_resolved_source_edges_or_other_producers) ... ok
+test_private_warm_workspace_rejects_published_or_changed_source (stage1.test_references.ReferenceMechanics.test_private_warm_workspace_rejects_published_or_changed_source) ... ok
+test_quoted_templates_and_non_hint_lists_are_untouched (stage1.test_references.ReferenceMechanics.test_quoted_templates_and_non_hint_lists_are_untouched) ... ok
+test_reference_backstop_respects_compiled_binding_and_import_visibility (stage1.test_references.ReferenceMechanics.test_reference_backstop_respects_compiled_binding_and_import_visibility) ... ok
+test_resource_fallback_requires_same_completed_space_refusal (stage1.test_references.ReferenceMechanics.test_resource_fallback_requires_same_completed_space_refusal) ... ok
+test_restoring_a_caller_restores_its_transitive_a_dependencies (stage1.test_references.ReferenceMechanics.test_restoring_a_caller_restores_its_transitive_a_dependencies) ... ok
+test_space_prefix_closes_source_dependencies_and_bounds_import_fanout (stage1.test_references.ReferenceMechanics.test_space_prefix_closes_source_dependencies_and_bounds_import_fanout) ... ok
+test_a_cone_owning_referrer_never_becomes_eligible (stage1.test_reference_explain.ExplainMechanics.test_a_cone_owning_referrer_never_becomes_eligible) ... ok
+test_existing_evidence_and_input_trees_are_never_output (stage1.test_reference_explain.ExplainMechanics.test_existing_evidence_and_input_trees_are_never_output) ... ok
+test_lexical_relaxation_keeps_real_and_generation_dependencies (stage1.test_reference_explain.ExplainMechanics.test_lexical_relaxation_keeps_real_and_generation_dependencies) ... ok
+test_relaxed_syntax_referrer_with_a_cone_caller_still_anchors_c (stage1.test_reference_explain.ExplainMechanics.test_relaxed_syntax_referrer_with_a_cone_caller_still_anchors_c) ... ok
+test_relaxed_unreferenced_syntax_family_can_unlock_c (stage1.test_reference_explain.ExplainMechanics.test_relaxed_unreferenced_syntax_family_can_unlock_c) ... ok
+test_relaxing_one_of_two_independent_policies_does_not_unlock_c (stage1.test_reference_explain.ExplainMechanics.test_relaxing_one_of_two_independent_policies_does_not_unlock_c) ... ok
+test_successful_hint_relaxation_changes_only_authorized_b_hint_edges (stage1.test_reference_explain.ExplainMechanics.test_successful_hint_relaxation_changes_only_authorized_b_hint_edges) ... ok
+test_unmapped_policy_matches_the_source_mapping_bucket (stage1.test_reference_explain.ExplainMechanics.test_unmapped_policy_matches_the_source_mapping_bucket) ... ok
+test_withdrawn_a_is_held_fixed_when_another_policy_is_relaxed (stage1.test_reference_explain.ExplainMechanics.test_withdrawn_a_is_held_fixed_when_another_policy_is_relaxed) ... ok
+test_zero_constant_policy_referrers_are_included_and_keep_their_callers (stage1.test_reference_explain.ExplainMechanics.test_zero_constant_policy_referrers_are_included_and_keep_their_callers) ... ok
+test_changed_and_shorter_fresh_export_is_not_replaced_by_seed (stage1.test_export_capture.ExportCaptureFixtures.test_changed_and_shorter_fresh_export_is_not_replaced_by_seed) ... FAIL
+test_changed_seed_is_rejected_without_an_output (stage1.test_export_capture.ExportCaptureFixtures.test_changed_seed_is_rejected_without_an_output) ... ok
+test_existing_evidence_is_never_replaced (stage1.test_export_capture.ExportCaptureFixtures.test_existing_evidence_is_never_replaced) ... ok
+test_failed_export_never_has_a_complete_receipt (stage1.test_export_capture.ExportCaptureFixtures.test_failed_export_never_has_a_complete_receipt) ... FAIL
+test_identical_fresh_export_writes_no_proof_blocks (stage1.test_export_capture.ExportCaptureFixtures.test_identical_fresh_export_writes_no_proof_blocks) ... FAIL
+test_unknown_child_signal_propagates_and_cannot_be_retried_as_a_proof_failure (stage1.test_export_capture.ExportCaptureFixtures.test_unknown_child_signal_propagates_and_cannot_be_retried_as_a_proof_failure) ... FAIL
+test_accounting_uses_actual_surviving_copies (stage1.test_expected_inventory.ExpectedInventory.test_accounting_uses_actual_surviving_copies) ... ok
+test_disappearance_in_other_modules_and_owner_move (stage1.test_expected_inventory.ExpectedInventory.test_disappearance_in_other_modules_and_owner_move) ... ok
+test_manifest_binds_edits_and_baseline (stage1.test_expected_inventory.ExpectedInventory.test_manifest_binds_edits_and_baseline) ... ok
+test_publication_recomputes_allowance_and_checks_actual_hash (stage1.test_expected_inventory.ExpectedInventory.test_publication_recomputes_allowance_and_checks_actual_hash) ... ok
+test_retained_owner_cone_and_unrecognized_names_are_not_allowances (stage1.test_expected_inventory.ExpectedInventory.test_retained_owner_cone_and_unrecognized_names_are_not_allowances) ... ok
+test_source_authored_generated_looking_name_is_exact (stage1.test_expected_inventory.ExpectedInventory.test_source_authored_generated_looking_name_is_exact) ... ok
+test_unexpected_changes_still_fail (stage1.test_expected_inventory.ExpectedInventory.test_unexpected_changes_still_fail) ... ok
+
+======================================================================
+ERROR: test_candidate_uses_the_same_read_only_packages (stage1.fixture.PlannerFixtures.test_candidate_uses_the_same_read_only_packages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/fixture.py", line 136, in test_candidate_uses_the_same_read_only_packages
+    clone_baseline(baseline, candidate, Runner(root, 5), shared)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/__main__.py", line 158, in clone_baseline
+    runner.admit("copy-candidate-workspace", candidate.parent, need, basis=basis)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/runtime.py", line 200, in admit
+    raise BudgetExceeded(f"refused {step}: {free:,} free <= {required:,} required "
+                         "(hard floor + shutdown reserve + step growth)")
+stage1.runtime.BudgetExceeded: refused copy-candidate-workspace: 24,704,688,128 free <= 26,067,272,704 required (hard floor + shutdown reserve + step growth)
+
+======================================================================
+ERROR: test_nested_phase_budget_cannot_escape_outer_budget (stage1.test_mechanics.MechanicsFixtures.test_nested_phase_budget_cannot_escape_outer_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_mechanics.py", line 372, in test_nested_phase_budget_cannot_escape_outer_budget
+    runner.check(Path(folder))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/runtime.py", line 224, in check
+    raise BudgetExceeded(f"free space below {self.minimum_free:,}-byte floor plus shutdown reserve")
+stage1.runtime.BudgetExceeded: free space below 15,000,000,000-byte floor plus shutdown reserve
+
+======================================================================
+FAIL: test_failed_declaration_trial_preserves_verified_module_cut (stage1.test_mechanics.MechanicsFixtures.test_failed_declaration_trial_preserves_verified_module_cut)
+Simulate a rejection after the first cut; this is not a Lean gate test.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_mechanics.py", line 424, in test_failed_declaration_trial_preserves_verified_module_cut
+    self.assertEqual(main(), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_changed_and_shorter_fresh_export_is_not_replaced_by_seed (stage1.test_export_capture.ExportCaptureFixtures.test_changed_and_shorter_fresh_export_is_not_replaced_by_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_export_capture.py", line 84, in test_changed_and_shorter_fresh_export_is_not_replaced_by_seed
+    r = self.capture(b"a" * 2000000, b"b" * 1100000)
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_export_capture.py", line 68, in capture
+    self.assertEqual(proc.returncode, code, proc.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 133, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 33, in main
+    admission = runner.admit("copy-export-seed", output.parent, need, basis=basis)
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/runtime.py", line 200, in admit
+    raise BudgetExceeded(f"refused {step}: {free:,} free <= {required:,} required "
+                         "(hard floor + shutdown reserve + step growth)")
+stage1.runtime.BudgetExceeded: refused copy-export-seed: 24,701,435,904 free <= 26,067,125,248 required (hard floor + shutdown reserve + step growth)
+
+
+======================================================================
+FAIL: test_failed_export_never_has_a_complete_receipt (stage1.test_export_capture.ExportCaptureFixtures.test_failed_export_never_has_a_complete_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_export_capture.py", line 89, in test_failed_export_never_has_a_complete_receipt
+    self.capture(b"valid seed proof", b"partial", 7)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_export_capture.py", line 68, in capture
+    self.assertEqual(proc.returncode, code, proc.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 7 : Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 133, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 33, in main
+    admission = runner.admit("copy-export-seed", output.parent, need, basis=basis)
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/runtime.py", line 200, in admit
+    raise BudgetExceeded(f"refused {step}: {free:,} free <= {required:,} required "
+                         "(hard floor + shutdown reserve + step growth)")
+stage1.runtime.BudgetExceeded: refused copy-export-seed: 24,704,831,488 free <= 26,067,125,248 required (hard floor + shutdown reserve + step growth)
+
+
+======================================================================
+FAIL: test_identical_fresh_export_writes_no_proof_blocks (stage1.test_export_capture.ExportCaptureFixtures.test_identical_fresh_export_writes_no_proof_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_export_capture.py", line 80, in test_identical_fresh_export_writes_no_proof_blocks
+    r = self.capture(b"proof\n" * 250000, b"proof\n" * 250000)
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_export_capture.py", line 68, in capture
+    self.assertEqual(proc.returncode, code, proc.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 133, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 33, in main
+    admission = runner.admit("copy-export-seed", output.parent, need, basis=basis)
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/runtime.py", line 200, in admit
+    raise BudgetExceeded(f"refused {step}: {free:,} free <= {required:,} required "
+                         "(hard floor + shutdown reserve + step growth)")
+stage1.runtime.BudgetExceeded: refused copy-export-seed: 24,701,845,504 free <= 26,067,125,248 required (hard floor + shutdown reserve + step growth)
+
+
+======================================================================
+FAIL: test_unknown_child_signal_propagates_and_cannot_be_retried_as_a_proof_failure (stage1.test_export_capture.ExportCaptureFixtures.test_unknown_child_signal_propagates_and_cannot_be_retried_as_a_proof_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/test_export_capture.py", line 37, in test_unknown_child_signal_propagates_and_cannot_be_retried_as_a_proof_failure
+    self.assertEqual(p.returncode, -signal.SIGTERM, p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != -15 : Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 133, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/export_capture.py", line 33, in main
+    admission = runner.admit("copy-export-seed", output.parent, need, basis=basis)
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/runtime.py", line 200, in admit
+    raise BudgetExceeded(f"refused {step}: {free:,} free <= {required:,} required "
+                         "(hard floor + shutdown reserve + step growth)")
+stage1.runtime.BudgetExceeded: refused copy-export-seed: 24,704,847,872 free <= 26,067,125,248 required (hard floor + shutdown reserve + step growth)
+
+
+----------------------------------------------------------------------
+Ran 91 tests in 0.536s
+
+FAILED (failures=5, errors=2)

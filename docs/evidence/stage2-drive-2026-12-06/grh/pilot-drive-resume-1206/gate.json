@@ -1,0 +1,250 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--run",
+      "${RUN_VOLUME}/stage2-runs/fold-s2-1205/runtime-grh-pilot-drive-resume-1206/stage1/Native.lean",
+      "analyze",
+      "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/evidence/000004-target-audit-request.json",
+      "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/evidence/000003-target-audit.json"
+    ],
+    "evidence": "000003-target-audit.json",
+    "evidence_sha256": "d36f009a526331092cc9d157501bc6aec0004388c8627e948e8e7f974718f272",
+    "exit_code": 0,
+    "log": "1796607748919885000-target-audit.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 487689859072,
+    "peak_rss_bytes": 10808983552,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 18.998703166998894
+  },
+  "build": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${RUN_VOLUME}/stage2-runs/fold-s2-1205/runtime-grh-pilot-drive-resume-1206/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+Main"
+      ],
+      "exit_code": 0,
+      "log": "1796607649477084000-build-closure.log",
+      "log_sha256": "f261eb7e3de2495fe734b787c170247a97aca786102202a72807371223462b44",
+      "minimum_free_bytes": 487700525056,
+      "peak_rss_bytes": 10197057536,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 487722098688,
+        "growth_budget_bytes": 12161684152,
+        "hard_floor_bytes": 60000000000,
+        "required_bytes": 83161684152,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build-closure"
+      },
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 63.320938417000434
+    }
+  ],
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "export": {
+        "path": "000005-solution-export.jsonl",
+        "sha256": "e41b7a61cf1fe59892a8b61ccfaf904fbe81a5b551ddfd9b7e045a9843a98474"
+      },
+      "export_receipt": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.13/bin/python3.13",
+          "-B",
+          "${RUN_VOLUME}/stage2-runs/fold-s2-1205/runtime-grh-pilot-drive-resume-1206/stage1/export_capture.py",
+          "${RUN_VOLUME}/stage1-runs/reference-1202/grh-final-prune/evidence/000006-solution-export.jsonl",
+          "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/evidence/000005-solution-export.jsonl",
+          "edaeb059ad451ae6cf453e1d2ff599ece4eba1a85d6e46417774c2e90b68f536",
+          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/leanexport",
+          "Main",
+          "--",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive",
+          "LFunction_ne_zero_of_half_lt_re",
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "Nat.add",
+          "Nat.sub",
+          "Nat.mul",
+          "Nat.pow",
+          "Nat.gcd",
+          "Nat.div",
+          "Nat.mod",
+          "Nat.beq",
+          "Nat.ble",
+          "Nat.land",
+          "Nat.lor",
+          "Nat.xor",
+          "Nat.shiftLeft",
+          "Nat.shiftRight",
+          "String.ofList",
+          "Char.ofNat",
+          "List",
+          "eagerReduce",
+          "Nat",
+          "String",
+          "String.mk",
+          "Char",
+          "optParam",
+          "autoParam",
+          "semiOutParam",
+          "outParam",
+          "Quot",
+          "Quot.mk",
+          "Quot.lift",
+          "Quot.ind"
+        ],
+        "exit_code": 0,
+        "log": "1796607767920041000-kernel-export.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 483212083200,
+        "peak_rss_bytes": 13245956096,
+        "space_admission": {
+          "admitted": true,
+          "basis": "bounded proof export growth",
+          "free_bytes": 487689854976,
+          "growth_budget_bytes": 6500000000,
+          "hard_floor_bytes": 60000000000,
+          "required_bytes": 77500000000,
+          "shutdown_reserve_bytes": 11000000000,
+          "step": "kernel-export"
+        },
+        "step": "kernel-export",
+        "stopped": null,
+        "wall_seconds": 225.3718717920019
+      },
+      "module": "Main",
+      "replay": {
+        "argv": [
+          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/leanchecker",
+          "--silent",
+          "--from-export",
+          "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/evidence/000005-solution-export.jsonl"
+        ],
+        "exit_code": 0,
+        "log": "1796607993297143000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 483212079104,
+        "peak_rss_bytes": 6847102976,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 1346.3937818749982
+      }
+    }
+  ],
+  "passed": true,
+  "solution_exports": {
+    "Main": {
+      "path": "000005-solution-export.jsonl",
+      "sha256": "e41b7a61cf1fe59892a8b61ccfaf904fbe81a5b551ddfd9b7e045a9843a98474"
+    }
+  },
+  "statements": {
+    "LFunction_eq_zero_re": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "LFunction_eq_zero_re",
+      "type": "DirichletLZerosOnLine"
+    },
+    "LFunction_eq_zero_re_of_isPrimitive": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "type": "PrimitiveDirichletLZerosOnLine"
+    },
+    "LFunction_ne_zero_of_half_lt_re": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "type": "DirichletLNonvanishingRightOfHalf"
+    },
+    "riemannHypothesis": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "riemannHypothesis",
+      "type": "RiemannHypothesis"
+    },
+    "riemannZeta_eq_zero_re": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "riemannZeta_eq_zero_re",
+      "type": "RiemannZetaZerosOnLine"
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "export_capture_sha256": "2d8a0e9d79dba4b327ff6041721ed941aa7ee737178515e434509873cc37226a",
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796265486562390000-lake-version.log",
+      "log_sha256": "165f92ed239a8c7db772bf5ee9d58c59357b489951582a12c86dc9d8e06b23a2",
+      "minimum_free_bytes": 43843067904,
+      "peak_rss_bytes": 137854976,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.21252354100579396
+    },
+    "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796265481787149000-lean-version.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_bytes": 43843067904,
+      "peak_rss_bytes": 828538880,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 4.774735832994338
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.35.0",
+    "reference_syntax_helper_sha256": "70126034d8390f8462776bf5dd1901c82c69a20bb91c1278e0f084f16e0fe855",
+    "reference_transform_sha256": "cbfbbb96d7a959a5df04a29a45e5f029969d1ebabfdb44bde3258ee13815e52c",
+    "stage2_export_capture_sha256": "2d8a0e9d79dba4b327ff6041721ed941aa7ee737178515e434509873cc37226a",
+    "stage2_reader_binary_sha256": "853102bc6568c9dd6f5f9646b0d2f184092a48dabae7b74d4939068aa6ad9f3d",
+    "stage2_reader_sha256": "4ad3e73344588090765e559e561e89d6660ce842ead21bd8d4e3b6fcd58ddae6",
+    "stage2_transform_sha256": "75b9d9b011e412de1665d385ffec4af83a9c0c39beae22cbf2a1726610300ebd"
+  }
+}

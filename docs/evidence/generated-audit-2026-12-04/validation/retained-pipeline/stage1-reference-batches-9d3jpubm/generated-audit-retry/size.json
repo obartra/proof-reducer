@@ -1,0 +1,190 @@
+{
+  "declarations_scope": "exact for compiled closure; null when unbuilt modules exist",
+  "packages": {
+    "Batches": {
+      "after": {
+        "declarations": 3,
+        "files": 3,
+        "known_compiled_declarations": 3,
+        "leanlean_tokens": 26,
+        "lines": 7,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      }
+    }
+  },
+  "reference_passes": {
+    "A": {
+      "accepted_commands": 1,
+      "after": {
+        "declarations": 3,
+        "files": 3,
+        "leanlean_tokens": 26,
+        "lines": 7
+      },
+      "batch_mode": "one private warm workspace; exact inventory per batch; unchanged full kernel gate before publication",
+      "batches": [
+        {
+          "affected_module_limit": 3,
+          "affected_modules_upper_bound": 2,
+          "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth",
+          "build_and_inventory_passed": true,
+          "command_ids": [
+            0
+          ],
+          "directly_edited_modules": 1,
+          "existing_artifact_and_source_logical_bytes": 15284,
+          "finalization_growth_margin_bytes": 1500000000,
+          "free_after_bytes": 28619173888,
+          "free_before_bytes": 28619853824,
+          "growth_allowance_bytes": 268435456,
+          "invalidated_modules_requiring_rebuild": 0,
+          "missing_budget_basis_modules": [],
+          "number": 1,
+          "prospective_growth_bytes": 67259041,
+          "rebuilds_total": 1,
+          "remaining_commands": 1,
+          "selected_commands": 1,
+          "skipped_module_groups": [],
+          "source_dependencies_closed": true
+        }
+      ],
+      "before": {
+        "declarations": 4,
+        "files": 3,
+        "leanlean_tokens": 32,
+        "lines": 8
+      },
+      "free_after": 28616282112,
+      "proposed_commands": 1,
+      "rebuilds_total": 2,
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 10.120919375040103
+    }
+  },
+  "scope": "root package Lake modules",
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 3,
+        "files": 3,
+        "known_compiled_declarations": 3,
+        "leanlean_tokens": 26,
+        "lines": 7,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 3,
+        "files": 3,
+        "known_compiled_declarations": 3,
+        "leanlean_tokens": 26,
+        "lines": 7,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 1,
+          "files": 0,
+          "leanlean_tokens": 6,
+          "lines": 1
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 3,
+        "files": 3,
+        "known_compiled_declarations": 3,
+        "leanlean_tokens": 26,
+        "lines": 7,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 3,
+        "files": 3,
+        "known_compiled_declarations": 3,
+        "leanlean_tokens": 26,
+        "lines": 7,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 1,
+          "files": 0,
+          "leanlean_tokens": 6,
+          "lines": 1
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    }
+  },
+  "total": {
+    "after": {
+      "declarations": 3,
+      "files": 3,
+      "known_compiled_declarations": 3,
+      "leanlean_tokens": 26,
+      "lines": 7,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 4,
+      "files": 3,
+      "known_compiled_declarations": 4,
+      "leanlean_tokens": 32,
+      "lines": 8,
+      "modules_without_compiled_inventory": 0
+    }
+  },
+  "unchanged_unbuilt_modules": 0
+}

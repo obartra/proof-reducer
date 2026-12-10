@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-02T11:12:35.942000+00:00",
+  "source_commit": "65c745c6a830e0178b6d8d3d7106f98e543d4c48",
+  "projects": {
+    "nonvanishing": {
+      "passed": true,
+      "outside_cone_records_checked": 25781,
+      "all_examples_checked": true,
+      "buckets": {
+        "generated_family_or_ownership_mismatch": 530,
+        "other": 25249,
+        "removed": 2
+      },
+      "records_sha256": "f3b135cf43b1d8d482d558da7d3f7604a9fcbbd5b496931512fcc5443c9d7f85"
+    },
+    "grh": {
+      "passed": true,
+      "outside_cone_records_checked": 14780,
+      "all_examples_checked": true,
+      "buckets": {
+        "other": 14329,
+        "generated_family_or_ownership_mismatch": 451
+      },
+      "records_sha256": "f34af3bdca2d4a6761ddd5be7da74b3ee8faea0b98c577dfe6e0a99e8456abef"
+    }
+  }
+}

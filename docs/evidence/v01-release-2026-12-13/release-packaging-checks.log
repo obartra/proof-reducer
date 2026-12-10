@@ -1,0 +1,29 @@
+test_embedded_receipt_paths_remain_resolvable_and_fstrings_compile (stage1.test_release_export.ReleaseExportFixtures.test_embedded_receipt_paths_remain_resolvable_and_fstrings_compile) ... ok
+test_job_identifiers_are_not_api_keys_and_approval_text_is_not_auth (stage1.test_release_export.ReleaseExportFixtures.test_job_identifiers_are_not_api_keys_and_approval_text_is_not_auth) ... ok
+test_nested_compressed_evidence_is_scanned_as_text (stage1.test_release_export.ReleaseExportFixtures.test_nested_compressed_evidence_is_scanned_as_text) ... ok
+test_portable_code_keeps_absolute_external_alias_detection (stage1.test_release_export.ReleaseExportFixtures.test_portable_code_keeps_absolute_external_alias_detection) ... ok
+test_readme_uses_published_s2_and_separates_archive_tiers (stage1.test_release_export.ReleaseExportFixtures.test_readme_uses_published_s2_and_separates_archive_tiers) ... ok
+test_redaction_preserves_json_and_no_private_value_in_findings (stage1.test_release_export.ReleaseExportFixtures.test_redaction_preserves_json_and_no_private_value_in_findings) ... ok
+test_scanner_does_not_rewrite_its_own_patterns (stage1.test_release_export.ReleaseExportFixtures.test_scanner_does_not_rewrite_its_own_patterns) ... ok
+test_candidate_selection_excludes_sorry_challenge (stage1.test_v01.PackagingTests.test_candidate_selection_excludes_sorry_challenge) ... ok
+test_compiler_selection_does_not_execute_ambient_elan_shim (stage1.test_v01.PackagingTests.test_compiler_selection_does_not_execute_ambient_elan_shim) ... ok
+test_emission_audits_generated_owner_changes_but_not_source_or_unknown (stage1.test_v01.PackagingTests.test_emission_audits_generated_owner_changes_but_not_source_or_unknown) ... ok
+test_local_dependency_must_stay_in_copy (stage1.test_v01.PackagingTests.test_local_dependency_must_stay_in_copy) ... ok
+test_local_source_is_read_only (stage1.test_v01.PackagingTests.test_local_source_is_read_only) ... ok
+test_machine_defaults_and_hard_memory_cap (stage1.test_v01.PackagingTests.test_machine_defaults_and_hard_memory_cap) ... ok
+test_missing_external_mount_never_adopts_internal_parent (stage1.test_v01.PackagingTests.test_missing_external_mount_never_adopts_internal_parent) ... ok
+test_nested_output_fails_without_touching_input (stage1.test_v01.PackagingTests.test_nested_output_fails_without_touching_input) ... ok
+test_output_config_preserves_options_and_replaces_dead_defaults (stage1.test_v01.PackagingTests.test_output_config_preserves_options_and_replaces_dead_defaults) ... ok
+test_output_parent_alias_and_emitted_leaf_resume (stage1.test_v01.PackagingTests.test_output_parent_alias_and_emitted_leaf_resume) ... ok
+test_project_subdir_cannot_escape_pinned_source (stage1.test_v01.PackagingTests.test_project_subdir_cannot_escape_pinned_source) ... ok
+test_report_order_and_per_pass_deltas_after_resume (stage1.test_v01.PackagingTests.test_report_order_and_per_pass_deltas_after_resume) ... ok
+test_resume_rejects_artifact_mutation (stage1.test_v01.PackagingTests.test_resume_rejects_artifact_mutation) ... ok
+test_safe_file_link_copy_and_escape_rejection (stage1.test_v01.PackagingTests.test_safe_file_link_copy_and_escape_rejection) ... ok
+test_service_does_not_blindly_retry_failed_jobs (stage1.test_v01.PackagingTests.test_service_does_not_blindly_retry_failed_jobs) ... ok
+test_supported_rc2_and_fail_fast (stage1.test_v01.PackagingTests.test_supported_rc2_and_fail_fast) ... ok
+test_unsupported_source_precedes_full_inventory (stage1.test_v01.PackagingTests.test_unsupported_source_precedes_full_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.054s
+
+OK

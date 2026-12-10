@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+    "--run",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/runtime-grh-pilot-drive-resume-1206/stage1/Native.lean",
+    "analyze",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/evidence/000004-target-audit-request.json",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/evidence/000003-target-audit.json"
+  ],
+  "exit_code": 0,
+  "log": "1796607748919885000-target-audit.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 487689859072,
+  "peak_rss_bytes": 10808983552,
+  "step": "target-audit",
+  "stopped": null,
+  "wall_seconds": 18.998703166998894
+}

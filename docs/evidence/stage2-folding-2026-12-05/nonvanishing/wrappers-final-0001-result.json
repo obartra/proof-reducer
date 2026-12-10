@@ -1,0 +1,227 @@
+{
+  "accepted_total": 94,
+  "attempted_commands": 0,
+  "attempts": [],
+  "average_rebuild_seconds_per_new_accepted": null,
+  "cost_limit": 51.2564633381277,
+  "free_after": 28874731520,
+  "held": [
+    {
+      "actual_free": 28874743808,
+      "lemma": 11534,
+      "reason": "disk admission",
+      "required_free": 30787736248,
+      "shortfall": 1912992440
+    },
+    {
+      "actual_free": 28874743808,
+      "lemma": 11401,
+      "reason": "disk admission",
+      "required_free": 32227606152,
+      "shortfall": 3352862344
+    },
+    {
+      "actual_free": 28874743808,
+      "lemma": 11584,
+      "reason": "disk admission",
+      "required_free": 32435824911,
+      "shortfall": 3561081103
+    },
+    {
+      "available_seconds": 3822.278284072876,
+      "lemma": 11365,
+      "reason": "time admission",
+      "required_seconds": 3939.342477291997
+    },
+    {
+      "available_seconds": 3822.2611231803894,
+      "lemma": 8260,
+      "reason": "time admission",
+      "required_seconds": 9315.342477291997
+    },
+    {
+      "available_seconds": 3822.255569934845,
+      "lemma": 18957,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 3822.2448918819427,
+      "lemma": 18980,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 3822.23929810524,
+      "lemma": 18981,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 3822.2156989574432,
+      "lemma": 18092,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 3822.209909915924,
+      "lemma": 18108,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 3822.197953939438,
+      "lemma": 18111,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 3822.1926131248474,
+      "lemma": 1617,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 3822.1766080856323,
+      "lemma": 10639,
+      "reason": "time admission",
+      "required_seconds": 9342.342477291997
+    },
+    {
+      "available_seconds": 3822.170634031296,
+      "lemma": 10653,
+      "reason": "time admission",
+      "required_seconds": 9342.342477291997
+    },
+    {
+      "available_seconds": 3822.159269809723,
+      "lemma": 1196,
+      "reason": "time admission",
+      "required_seconds": 9348.342477291997
+    },
+    {
+      "available_seconds": 3822.1474781036377,
+      "lemma": 644,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 3822.1416890621185,
+      "lemma": 652,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 3822.112715959549,
+      "lemma": 653,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 3822.1072709560394,
+      "lemma": 18250,
+      "reason": "time admission",
+      "required_seconds": 9357.342477291997
+    },
+    {
+      "available_seconds": 3822.0957901477814,
+      "lemma": 13477,
+      "reason": "time admission",
+      "required_seconds": 9360.342477291997
+    },
+    {
+      "available_seconds": 3822.0897867679596,
+      "lemma": 18491,
+      "reason": "time admission",
+      "required_seconds": 9363.342477291997
+    },
+    {
+      "available_seconds": 3822.07324385643,
+      "lemma": 682,
+      "reason": "time admission",
+      "required_seconds": 9366.342477291997
+    },
+    {
+      "available_seconds": 3822.067435026169,
+      "lemma": 684,
+      "reason": "time admission",
+      "required_seconds": 9366.342477291997
+    },
+    {
+      "available_seconds": 3822.0556139945984,
+      "lemma": 692,
+      "reason": "time admission",
+      "required_seconds": 9366.342477291997
+    },
+    {
+      "available_seconds": 3822.0499279499054,
+      "lemma": 220,
+      "reason": "time admission",
+      "required_seconds": 9372.342477291997
+    },
+    {
+      "available_seconds": 3822.026888847351,
+      "lemma": 13547,
+      "reason": "time admission",
+      "required_seconds": 9375.342477291997
+    },
+    {
+      "available_seconds": 3822.0208098888397,
+      "lemma": 10530,
+      "reason": "time admission",
+      "required_seconds": 9384.342477291997
+    },
+    {
+      "available_seconds": 3822.008537054062,
+      "lemma": 10060,
+      "reason": "time admission",
+      "required_seconds": 9387.342477291997
+    },
+    {
+      "available_seconds": 3822.002624988556,
+      "lemma": 18115,
+      "reason": "time admission",
+      "required_seconds": 9396.342477291997
+    },
+    {
+      "available_seconds": 3821.985687017441,
+      "lemma": 18121,
+      "reason": "time admission",
+      "required_seconds": 9396.342477291997
+    },
+    {
+      "available_seconds": 3821.9795730113983,
+      "lemma": 10422,
+      "reason": "time admission",
+      "required_seconds": 9399.342477291997
+    },
+    {
+      "available_seconds": 3821.9672141075134,
+      "lemma": 10111,
+      "reason": "time admission",
+      "required_seconds": 9405.342477291997
+    },
+    {
+      "available_seconds": 3821.9547090530396,
+      "lemma": 11609,
+      "reason": "time admission",
+      "required_seconds": 9447.342477291997
+    },
+    {
+      "available_seconds": 3821.9484820365906,
+      "lemma": 11612,
+      "reason": "time admission",
+      "required_seconds": 9447.342477291997
+    }
+  ],
+  "latest_trial": "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-0002-001",
+  "mode": "wrapper",
+  "new_accepted": 0,
+  "project": "nonvanishing",
+  "rebuild_seconds": 0.0,
+  "rebuilds": 0,
+  "restore_rate": 0.0,
+  "restored_commands": [],
+  "retry_commands": 0,
+  "retry_rate": 0.0
+}

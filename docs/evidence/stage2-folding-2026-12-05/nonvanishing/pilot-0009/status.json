@@ -1,0 +1,404 @@
+{
+  "after": {
+    "files": 2924,
+    "leanlean_tokens": 4262713,
+    "lines": 338678
+  },
+  "before": {
+    "files": 2924,
+    "leanlean_tokens": 4268818,
+    "lines": 338757
+  },
+  "build_passed": true,
+  "compiler_failed_commands": [
+    2160,
+    2243,
+    2275,
+    2296,
+    2308,
+    2712,
+    2713,
+    2716,
+    3453,
+    3660,
+    3661,
+    5492,
+    5499,
+    5505,
+    5655,
+    5658,
+    5674,
+    5779,
+    5780,
+    5830,
+    5834,
+    5851,
+    5857,
+    9189,
+    9275,
+    9276,
+    9302,
+    9341,
+    9481,
+    9504,
+    9560,
+    9583,
+    9625,
+    9630,
+    9631,
+    12337,
+    12434,
+    12451,
+    12453,
+    12617,
+    12630,
+    12645,
+    12654,
+    12658,
+    12661,
+    12662,
+    12953,
+    17330,
+    17333,
+    17394,
+    17413,
+    17609,
+    17610,
+    17631,
+    17632
+  ],
+  "finished": 1796483863.362462,
+  "free_after": 43141197824,
+  "free_before": 45544030208,
+  "generated_changes": {
+    "appearance": 15,
+    "disappearance": 15
+  },
+  "label": "pilot-0009",
+  "minimum_free_bytes": 42646577152,
+  "net_compiled_records_removed": 92,
+  "passed": true,
+  "peak_rss_bytes": 10925441024,
+  "plans": [
+    3662,
+    3627,
+    3635,
+    9583,
+    5830,
+    5801,
+    5779,
+    5780,
+    9481,
+    9630,
+    9631,
+    5834,
+    5644,
+    5639,
+    5655,
+    5851,
+    5857,
+    3660,
+    3661,
+    9189,
+    9504,
+    9243,
+    9625,
+    9086,
+    17394,
+    5808,
+    5809,
+    9219,
+    3453,
+    12645,
+    12451,
+    12453,
+    12584,
+    12658,
+    12603,
+    12609,
+    12610,
+    12604,
+    2278,
+    2279,
+    12434,
+    17609,
+    17610,
+    2275,
+    5658,
+    9226,
+    12661,
+    12662,
+    14755,
+    2299,
+    17805,
+    2296,
+    2295,
+    12598,
+    9560,
+    17413,
+    9341,
+    14748,
+    9170,
+    9168,
+    12654,
+    16274,
+    9276,
+    9275,
+    12337,
+    13929,
+    9210,
+    13933,
+    2308,
+    17333,
+    2243,
+    2160,
+    3478,
+    2248,
+    14718,
+    14749,
+    9302,
+    16282,
+    12617,
+    5495,
+    5494,
+    5492,
+    12630,
+    2713,
+    2712,
+    2716,
+    14984,
+    14985,
+    15210,
+    15007,
+    16054,
+    16216
+  ],
+  "published": true,
+  "rebuild_count": 47,
+  "restored_commands": [
+    {
+      "errors": [
+        {
+          "column": 73,
+          "exact_inline": false,
+          "folds": [
+            5499,
+            5505
+          ],
+          "line": 270,
+          "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+          "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+        },
+        {
+          "column": 49,
+          "exact_inline": false,
+          "folds": [
+            5499,
+            5505
+          ],
+          "line": 270,
+          "message": "(deterministic) timeout at `\u00absynthesize pending MVars\u00bb`, maximum number of heartbeats (200000) has been reached",
+          "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+        },
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            5499,
+            5505
+          ],
+          "line": 169,
+          "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]",
+          "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+        }
+      ],
+      "lemma": 5499,
+      "name": "OAI.SevenEighths.ProbeRowReflectedAllocation.buffered_same_primitive_reflected",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 73,
+          "exact_inline": false,
+          "folds": [
+            5499,
+            5505
+          ],
+          "line": 270,
+          "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+          "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+        },
+        {
+          "column": 49,
+          "exact_inline": false,
+          "folds": [
+            5499,
+            5505
+          ],
+          "line": 270,
+          "message": "(deterministic) timeout at `\u00absynthesize pending MVars\u00bb`, maximum number of heartbeats (200000) has been reached",
+          "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+        },
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            5499,
+            5505
+          ],
+          "line": 169,
+          "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]",
+          "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+        }
+      ],
+      "lemma": 5505,
+      "name": "OAI.SevenEighths.ProbeRowReflectedAllocation.row_same_primitive_allocation",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            17330
+          ],
+          "line": 63,
+          "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+          "path": "OAI/NumberTheory/DirichletL/PrimeRows/CentralTargetCost.lean"
+        }
+      ],
+      "lemma": 17330,
+      "name": "OAI.SevenEighths.ProbeHighRowFamily.centralRemainingScalar_arithmetic_bound",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 95,
+          "exact_inline": false,
+          "folds": [
+            17631,
+            17632
+          ],
+          "line": 112,
+          "message": "Application type mismatch: The argument",
+          "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+        },
+        {
+          "column": 88,
+          "exact_inline": false,
+          "folds": [
+            17631,
+            17632
+          ],
+          "line": 116,
+          "message": "Application type mismatch: The argument",
+          "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+        },
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            17631,
+            17632
+          ],
+          "line": 20,
+          "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+          "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+        }
+      ],
+      "lemma": 17631,
+      "name": "OAI.SevenEighths.ProbeHighRowFamily.balanced_source_count_from_raw_moments",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 95,
+          "exact_inline": false,
+          "folds": [
+            17631,
+            17632
+          ],
+          "line": 112,
+          "message": "Application type mismatch: The argument",
+          "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+        },
+        {
+          "column": 88,
+          "exact_inline": false,
+          "folds": [
+            17631,
+            17632
+          ],
+          "line": 116,
+          "message": "Application type mismatch: The argument",
+          "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+        },
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            17631,
+            17632
+          ],
+          "line": 20,
+          "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+          "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+        }
+      ],
+      "lemma": 17632,
+      "name": "OAI.SevenEighths.ProbeHighRowFamily.high_source_count_from_raw_moments",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 68,
+          "exact_inline": false,
+          "folds": [
+            12953
+          ],
+          "line": 112,
+          "message": "Application type mismatch: The argument",
+          "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+        },
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            12953
+          ],
+          "line": 18,
+          "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+          "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+        }
+      ],
+      "lemma": 12953,
+      "name": "OAI.SevenEighths.InverseInitialZeroMode.marked_coefficient_mass",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 38,
+          "exact_inline": true,
+          "folds": [
+            5674
+          ],
+          "line": 24,
+          "message": "invalid 'by' tactic, expected type has not been provided",
+          "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseMarkedPhysicalRows.lean"
+        }
+      ],
+      "lemma": 5674,
+      "name": "OAI.SevenEighths.DetectorDictionaryInverseMarkedPhysicalRows.actualRow_injective",
+      "reason": "nonpositive rendered token saving for typed have"
+    }
+  ],
+  "source_commands_removed": 92,
+  "started": 1796480871.6110668,
+  "wall_seconds": 2991.751395225525
+}

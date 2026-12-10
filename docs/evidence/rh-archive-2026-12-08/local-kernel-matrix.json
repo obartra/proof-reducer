@@ -1,0 +1,71 @@
+{
+  "complete": true,
+  "results": [
+    {
+      "pin": "4.35.0",
+      "receipt": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.13/bin/python3.13",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "stage1.fixture.IntegrationFixtures"
+        ],
+        "exit_code": 0,
+        "log": "1796686489851149000-local-kernel-4.35.log",
+        "log_sha256": "c641405473f99a416f08e85037bda769971f7d4c6981ad17101bfeca2f118434",
+        "minimum_free_bytes": 358635327488,
+        "peak_rss_bytes": 3589308416,
+        "rss_stop_bytes": 34359738368,
+        "step": "local-kernel-4.35.0",
+        "stopped": null,
+        "wall_seconds": 391.2694777500001
+      }
+    },
+    {
+      "pin": "4.34.1",
+      "receipt": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.13/bin/python3.13",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "stage1.fixture.IntegrationFixtures"
+        ],
+        "exit_code": 0,
+        "log": "1796686881122621000-local-kernel-4.34.log",
+        "log_sha256": "2f3ff7fc66a2e00c41962e17a27c0b1a46639f5522d054735de532afd81fdb73",
+        "minimum_free_bytes": 358476197888,
+        "peak_rss_bytes": 3623665664,
+        "rss_stop_bytes": 34359738368,
+        "step": "local-kernel-4.34.1",
+        "stopped": null,
+        "wall_seconds": 449.6096566669985
+      }
+    },
+    {
+      "pin": "4.33.1",
+      "receipt": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.13/bin/python3.13",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "stage1.test_archive.ArchiveNativeFixtures"
+        ],
+        "exit_code": 0,
+        "log": "1796687330733413000-local-kernel-4.33.log",
+        "log_sha256": "4e251ed02c7ccfe619a39eff3534abe1567c1517ffb515bdb88e3b03e1aae15c",
+        "minimum_free_bytes": 358136635392,
+        "peak_rss_bytes": 3594256384,
+        "rss_stop_bytes": 34359738368,
+        "step": "local-kernel-4.33.1",
+        "stopped": null,
+        "wall_seconds": 154.3158038750007
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "compiled_family_coverage": "expected-generated-v1",
+  "edits": [
+    {
+      "end": 37,
+      "keys": [
+        [
+          "leftDead"
+        ]
+      ],
+      "module": "Left",
+      "start": 0,
+      "whole": false
+    },
+    {
+      "end": 38,
+      "keys": [
+        [
+          "rightDead"
+        ]
+      ],
+      "module": "Right",
+      "start": 0,
+      "whole": false
+    }
+  ],
+  "expected_generated_inventory": {
+    "actual": {
+      "path": "inventory-0002-actual.json.gz",
+      "sha256": "daca154b93c67806a400ab36f95d8fbb9586e5e50a7f9f9976ab29ade78760d1"
+    },
+    "check": {
+      "path": "inventory-0002-check.json",
+      "sha256": "dc78aa8c79c3542a0580c644a2a5a9915d457e23b2a88c7c5a554858f6c1f9a4"
+    },
+    "expected": {
+      "path": "inventory-0002-expected.json",
+      "sha256": "a265e66e662286891f9e361fce4eb4130661fc668635362aa53a59281877252b"
+    },
+    "mapping_path": "${TMPDIR}",
+    "origin": "fresh post-build inventory; pre-build allowance hash in trial receipt"
+  },
+  "generated_family_relaxation": {
+    "absent_commands": 0,
+    "accepted_plan_sha256": "d8a73217faf8a2c5f7cee75d9c4a929faad603e31d08b8a7d7766a4d22b60ba4",
+    "canonical_live_classes": {
+      "A": {
+        "assigned_compiled_records": 2,
+        "commands": 2,
+        "leanlean_tokens": 12,
+        "lines": 2
+      },
+      "B": {
+        "assigned_compiled_records": 0,
+        "commands": 0,
+        "leanlean_tokens": 0,
+        "lines": 0
+      },
+      "C": {
+        "assigned_compiled_records": 1,
+        "commands": 1,
+        "leanlean_tokens": 6,
+        "lines": 1
+      }
+    },
+    "cohort": "all-A",
+    "cohort_live_classes": {
+      "A": {
+        "assigned_compiled_records": 2,
+        "commands": 2,
+        "leanlean_tokens": 12,
+        "lines": 2
+      },
+      "B": {
+        "assigned_compiled_records": 0,
+        "commands": 0,
+        "leanlean_tokens": 0,
+        "lines": 0
+      },
+      "C": {
+        "assigned_compiled_records": 1,
+        "commands": 1,
+        "leanlean_tokens": 6,
+        "lines": 1
+      }
+    },
+    "dropped_edge_kinds": {},
+    "frozen_reference_sha256": "0cf897ddb3c7738f4513b2c8226f074a06eed4ef24a887ca2c9588c479c53f93",
+    "helper_sha256": "b37399afbe6446760cfb6a079ddcc1ca69edb4729b7492f8e947bc8171ee07fb",
+    "kept_cohort_anchor_ids": [],
+    "note": "classification only; no generated constant is exempted from the unchanged inventory/kernel gate",
+    "original_classification_sha256": "809930bd05c1eccf640f9fd6bf63188afe3f169782668141cb23cc9d269dbb08",
+    "proposed": {
+      "assigned_compiled_records": 2,
+      "commands": 2,
+      "leanlean_tokens": 12,
+      "lines": 2
+    },
+    "proposed_command_ids": [
+      0,
+      2
+    ],
+    "retained_previous_A": {
+      "assigned_compiled_records": 2,
+      "commands": 2,
+      "leanlean_tokens": 12,
+      "lines": 2
+    },
+    "rule": "generated-family-source-reference-v1",
+    "schema": 1
+  },
+  "hint_edits": [],
+  "original_classification_sha256": "809930bd05c1eccf640f9fd6bf63188afe3f169782668141cb23cc9d269dbb08",
+  "reference_input_sha256": "0cf897ddb3c7738f4513b2c8226f074a06eed4ef24a887ca2c9588c479c53f93",
+  "reference_removed_command_ids": [
+    0,
+    2
+  ],
+  "retention": {},
+  "source_transform_schema": "reference-hints-v1"
+}

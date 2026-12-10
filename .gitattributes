@@ -1,0 +1,7 @@
+docs/evidence/generated-2026-12-03/** linguist-generated=true
+docs/evidence/expected-generated-2026-12-04/** linguist-generated=true
+docs/evidence/generated-audit-2026-12-04/** linguist-generated=true
+# Preserve byte-exact CI/kernel logs, including their original whitespace.
+docs/evidence/generated-audit-2026-12-04/**/*.log -whitespace
+
+docs/evidence/stage2-measure-2026-12-05/** linguist-generated=true

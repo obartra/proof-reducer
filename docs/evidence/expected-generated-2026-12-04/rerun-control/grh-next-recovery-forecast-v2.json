@@ -1,0 +1,143 @@
+{
+  "schema": 2,
+  "at": 1796397678.36971,
+  "project": "grh",
+  "free_bytes": 29407772672,
+  "hard_floor_bytes": 15000000000,
+  "shutdown_reserve_bytes": 11000000000,
+  "finalization_margin_bytes": 6300000000,
+  "copy_budget_bytes": 2693611520,
+  "copy_required_bytes": 28693611520,
+  "copy_shortfall_bytes": 0,
+  "copy_basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+  "failed_runs": [
+    "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1"
+  ],
+  "recoveries": [
+    {
+      "previous": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1",
+      "groups": [
+        {
+          "modules": [
+            "New.Congruences.GaloisRepresentations.BaseLevelOfLabel",
+            "New.Derivatives.FormalGroup.Resolution",
+            "New.Derivatives.Vacuum.Scale",
+            "New.Derivatives.Vacuum.StandardDataProducts",
+            "New.OneLift.HeckeValues.TwistedRatio",
+            "New.Reduction.Data.Sizes",
+            "New.Spanning.Frames.QuadricVolumes",
+            "New.Spanning.RemainingTerms.LinkVectors",
+            "New.UpperBound.Divisibility.ColengthAtLevel",
+            "New.UpperBound.ElementaryDivisors.Edges"
+          ],
+          "failed_trial": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/trial-0001.json",
+          "failed_trial_sha256": "4313ccf48d5fc3ed764584c738240896adc91312031450ebb436adb43807ee2b",
+          "inventory_diff": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/inventory-diff-0001.json",
+          "inventory_diff_sha256": "7f40aebea41698c6cdb2e8ece06244558c3f2171db34a2b32f179a102cf3a082",
+          "reason": "unresolved compiled-inventory module group; conservative retention, no individual necessity claim"
+        },
+        {
+          "modules": [
+            "New.Derivatives.FormalGroup.Resolution",
+            "New.Derivatives.Vacuum.Scale",
+            "New.Derivatives.Vacuum.StandardDataProducts",
+            "New.Spanning.RemainingTerms.LinkVectors",
+            "New.UpperBound.Divisibility.ColengthAtLevel",
+            "New.UpperBound.ElementaryDivisors.Edges"
+          ],
+          "failed_trial": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/trial-0002.json",
+          "failed_trial_sha256": "e2b14475f7eabeadf1a7185adc8d1fb658450fc8ec6feaf5a9cd34cb7e0e4b32",
+          "inventory_diff": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/inventory-diff-0002.json",
+          "inventory_diff_sha256": "ee034287affba21aecbd65987b9ea67aba570b27d3f04c201a60a01e683db5ae",
+          "reason": "unresolved compiled-inventory module group; conservative retention, no individual necessity claim"
+        },
+        {
+          "modules": [
+            "New.Derivatives.FormalGroup.Resolution",
+            "New.Derivatives.Vacuum.Scale",
+            "New.Derivatives.Vacuum.StandardDataProducts",
+            "New.UpperBound.Divisibility.ColengthAtLevel",
+            "New.UpperBound.ElementaryDivisors.Edges"
+          ],
+          "failed_trial": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/trial-0003.json",
+          "failed_trial_sha256": "842c7c44122854e26667b611ced4b16bf57af839086239fa1d8e14cc1dcb5697",
+          "inventory_diff": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/inventory-diff-0003.json",
+          "inventory_diff_sha256": "c5bb54a3ed087a7e781c84e232a0eccc2253fc714e29981e09197905b10f3f91",
+          "reason": "unresolved compiled-inventory module group; conservative retention, no individual necessity claim"
+        },
+        {
+          "modules": [
+            "New.UpperBound.Divisibility.ColengthAtLevel",
+            "New.UpperBound.ElementaryDivisors.Edges"
+          ],
+          "failed_trial": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/trial-0004.json",
+          "failed_trial_sha256": "fd0c42e8ddf273a697d3704a5043576e5bba5a711030fa2f85ac91980b868c44",
+          "inventory_diff": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/inventory-diff-0004.json",
+          "inventory_diff_sha256": "fd7723d725adb91b0f2205f6675ff14da71e35fa285ae1adf40476c4b5a450a6",
+          "reason": "unresolved compiled-inventory module group; conservative retention, no individual necessity claim"
+        },
+        {
+          "modules": [
+            "New.UpperBound.Divisibility.ColengthAtLevel",
+            "New.UpperBound.ElementaryDivisors.Edges"
+          ],
+          "failed_trial": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/trial-0005.json",
+          "failed_trial_sha256": "4cb7e4fd906c44c0eafcbf8f156df1a11239d590ddb278ca2bbf066628665a9d",
+          "inventory_diff": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/inventory-diff-0005.json",
+          "inventory_diff_sha256": "fd7723d725adb91b0f2205f6675ff14da71e35fa285ae1adf40476c4b5a450a6",
+          "reason": "unresolved compiled-inventory module group; conservative retention, no individual necessity claim"
+        }
+      ],
+      "previous_result_sha256": "9bc97991beb0093747efb3452f1ece0fe15bf51e79da8ab52d1234b49d99286d",
+      "previous_plan_sha256": "8b1794ad6a8833eaed4e53bcb0645696d1f39f485decf7b2b773681ee7ca1c9f",
+      "reference_sha256": "5ffa76c3aed41e4023c9af9bf4855af78c68577e4ab843fd345e51b54bdd60e2",
+      "directly_retained_commands": 32,
+      "retained_commands": 33,
+      "retry_commands": 58,
+      "individual_necessity_proved": false
+    }
+  ],
+  "scoped_proposed_commands": 91,
+  "union_rejected_commands": 33,
+  "remaining_commands": 58,
+  "full_recovery_estimate": {
+    "directly_edited_modules": 31,
+    "invalidated_modules_requiring_rebuild": 0,
+    "affected_modules_upper_bound": 217,
+    "missing_budget_basis_modules": [],
+    "existing_artifact_and_source_logical_bytes": 2501318013,
+    "prospective_growth_bytes": 3207977692
+  },
+  "whole_required_bytes": 35507977692,
+  "current_disk_batch": {
+    "directly_edited_modules": 0,
+    "invalidated_modules_requiring_rebuild": 0,
+    "affected_modules_upper_bound": 0,
+    "missing_budget_basis_modules": [],
+    "existing_artifact_and_source_logical_bytes": 0,
+    "prospective_growth_bytes": 67108864,
+    "selected_commands": 0,
+    "growth_allowance_bytes": -2892227328,
+    "affected_module_limit": 100,
+    "source_dependencies_closed": true,
+    "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+  },
+  "current_disk_batch_command_ids": [],
+  "minimum_positive_source_closed_cohort": {
+    "command_ids": [
+      19057
+    ],
+    "estimate": {
+      "directly_edited_modules": 1,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 8,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 72864210,
+      "prospective_growth_bytes": 158713414
+    },
+    "required_free_bytes": 32458713414,
+    "shortfall_bytes": 3050940743
+  },
+  "read_only": true,
+  "no_candidate_created": true
+}

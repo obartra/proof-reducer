@@ -1,0 +1,2866 @@
+{
+  "at": 1796277132.271272,
+  "kept_workspaces": [
+    "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+    "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+    "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+    "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate"
+  ],
+  "rows": [
+    {
+      "path": "${HOME}/stage1-runs/followup-1202",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 35,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/followup-1202/grh",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 11,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/followup-1202/grh",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 1,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/followup-1202/grh",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 13,
+      "what": "superseded verified result",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate/.lake/packages",
+      "item_id": "W001"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 11,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-01-syntax_scoped_initialize",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 2,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-01-syntax_scoped_initialize/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 7,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-01-syntax_scoped_initialize/candidate/.lake/packages",
+      "item_id": "W002"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-01-syntax_scoped_initialize/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 1,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 7,
+      "what": "superseded verified result",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate/.lake/packages",
+      "item_id": "W003"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-04-other",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 1,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-04-other/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-04-other/candidate/.lake/packages",
+      "item_id": "W004"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-04-other/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/grh-current",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/nonvanishing-current",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 49,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/fixture-refine",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/fixture-refine",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": true,
+      "result": null,
+      "loose_files": 1,
+      "what": "prior fixture/roundtrip records and payload; propose non-record payload only, retain evidence",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/fixture-refine/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "loose_files": 7,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "loose_files": 13,
+      "what": "verified baseline/latest published workspace",
+      "superseded_by": null,
+      "disposition": "keep",
+      "packages_cache": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work/.lake/packages",
+      "item_id": "W005"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-lean",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-lean/grh",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-lean",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 14,
+      "what": "old attempt/input workspace",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": null,
+      "item_id": "W006"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-lean/grh-compact",
+      "kind": "workspace",
+      "project": "grh-compact",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-lean",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 12,
+      "what": "old attempt/input workspace",
+      "superseded_by": "distinct compact variant; no replacement asserted",
+      "disposition": "keep",
+      "packages_cache": null,
+      "item_id": "W007"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-m1",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": false,
+      "result": null,
+      "loose_files": 2,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1/work",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-m1",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": false,
+      "result": null,
+      "loose_files": 14,
+      "what": "old attempt/input workspace",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/overnight-1201/grh-m1/work/.lake/packages",
+      "item_id": "W008"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1-bounded",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-m1-bounded",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": false,
+      "result": null,
+      "loose_files": 2,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1-bounded/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1-bounded/work",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-m1-bounded",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": false,
+      "result": null,
+      "loose_files": 14,
+      "what": "old attempt/input workspace",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/overnight-1201/grh-m1-bounded/work/.lake/packages",
+      "item_id": "W009"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1-retry",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-m1-retry",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": false,
+      "result": null,
+      "loose_files": 2,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1-retry/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-m1-retry/work",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-m1-retry",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": false,
+      "result": null,
+      "loose_files": 14,
+      "what": "old attempt/input workspace",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/overnight-1201/grh-m1-retry/work/.lake/packages",
+      "item_id": "W010"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-repair-src",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 0,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-repair-src/stage1",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/grh-repair-src",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 15,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-repair-src/stage1/__pycache__",
+      "kind": "cache",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-retained-stream",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 408,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/mathlib-cache-434",
+      "kind": "cache",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/mathlib-cache-435",
+      "kind": "cache",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/native-helper-cache",
+      "kind": "cache",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "loose_files": 7,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "loose_files": 7,
+      "what": "verified baseline/latest published workspace",
+      "superseded_by": null,
+      "disposition": "keep",
+      "packages_cache": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work/.lake/packages",
+      "item_id": "W011"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": false,
+      "result": null,
+      "loose_files": 5,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-retained",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201/nonvanishing-retained",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": null,
+      "loose_files": 8,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-retained/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-retained/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": false
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-retained/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": false
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-setup",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 9,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/openai-math",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 6,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/openai-math/lean",
+      "kind": "workspace",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/openai-math",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 8,
+      "what": "old attempt/input workspace",
+      "superseded_by": null,
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": null,
+      "item_id": "W012"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 120,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/__pycache__",
+      "kind": "cache",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 1,
+      "what": "prior fixture/roundtrip records and payload; propose non-record payload only, retain evidence",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/control",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/control",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": true,
+      "result": null,
+      "loose_files": 13,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/old-control",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/old-control",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/partial",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/partial/link",
+      "kind": "link",
+      "target": "/nonexistent-absolute-target",
+      "disposition": "retain link/receipt",
+      "project": "unknown",
+      "target_exists": false
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/payload",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/payload/link",
+      "kind": "link",
+      "target": "/nonexistent-absolute-target",
+      "disposition": "retain link/receipt",
+      "project": "unknown",
+      "target_exists": false
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/review",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "prior fixture/roundtrip records and payload; propose non-record payload only, retain evidence",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0/destination",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 1,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0/destination/link",
+      "kind": "link",
+      "target": "/nonexistent-absolute-target",
+      "disposition": "retain link/receipt",
+      "project": "unknown",
+      "target_exists": false
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0/destination/sub",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0/destination",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 1,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0/review",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/compact-prepared-source",
+      "kind": "workspace",
+      "project": "grh-compact",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 12,
+      "what": "old attempt/input workspace",
+      "superseded_by": "distinct compact variant; no replacement asserted",
+      "disposition": "keep",
+      "packages_cache": null,
+      "item_id": "W013"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/external-filesystem-check",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/external-filesystem-check",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": true,
+      "result": null,
+      "loose_files": 4,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/external-filesystem-check/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-frontier-profile",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-frontier-profile",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": true,
+      "result": null,
+      "loose_files": 10,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-frontier-profile/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "loose_files": 9,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate",
+      "loose_files": 9,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate",
+      "loose_files": 7,
+      "what": "superseded verified result",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate/.lake/packages",
+      "item_id": "W014"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "loose_files": 8,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 110,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "loose_files": 11,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "loose_files": 1,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/candidate",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "loose_files": 13,
+      "what": "private build path backing the kept verified checkpoint",
+      "superseded_by": "required by kept GRH checkpoint setup state",
+      "disposition": "keep conservatively: recorded checkpoint backing path; complete setup dependency check pending",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/candidate/.lake/packages",
+      "item_id": "W015"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "loose_files": 1,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "loose_files": 13,
+      "what": "verified baseline/latest published workspace",
+      "superseded_by": null,
+      "disposition": "keep",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages",
+      "item_id": "W016"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/B",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "loose_files": 3,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/B/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 12,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/A",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 1,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/A/candidate",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 13,
+      "what": "failed unpublished scratch;2397compiled files now erased, diagnostic source/setup retained",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/grh-prune/A/candidate/.lake/packages",
+      "item_id": "W017"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-roles-v1",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-roles-v1/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v1",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v1",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v1/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v2",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v2",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v2/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v3",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v3",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v3/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v4",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v4",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v4/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v5",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v5",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v5/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v6",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v6",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 5,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v6/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v7",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v7",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v7/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v8",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-reference-v8",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-reference-v8/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 12,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/A",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 2,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/B",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 2,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/B/candidate",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/B/candidate/.lake/packages",
+      "item_id": "W018"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/B/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-classification-final-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 13,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/A",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 1,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/A/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/A/candidate/.lake/packages",
+      "item_id": "W019"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/B",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 1,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/B/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/B/candidate/.lake/packages",
+      "item_id": "W020"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/B/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "loose_files": 12,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "loose_files": 2,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "loose_files": 7,
+      "what": "verified baseline/latest published workspace",
+      "superseded_by": null,
+      "disposition": "keep",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate/.lake/packages",
+      "item_id": "W021"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 11,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/A",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 1,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/A/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/A/candidate/.lake/packages",
+      "item_id": "W022"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/B",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 2,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/B/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/B/candidate/.lake/packages",
+      "item_id": "W023"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/B/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-roles-v1",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-roles-v1/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v1",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v1",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v1/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v2",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v2",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v2/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v6",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v6",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v6/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v7",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v7",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v7/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v8",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v8",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v8/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v9",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v9",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v9/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 11,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/A",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 1,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/A/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/A/candidate/.lake/packages",
+      "item_id": "W024"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/A/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 215,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/__pycache__",
+      "kind": "cache",
+      "disposition": "keep",
+      "project": "unknown"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/before-instance-only-option",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 3,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/ci-snapshots",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 7,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 0,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v2",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-classification-v2",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v2/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v3",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-classification-v3",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v3/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v4",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-classification-v4",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v4/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v5",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-classification-v5",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v5/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v6",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-classification-v6",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v6/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v7",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 0,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v7/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v8",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 0,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v8/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 10,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/instances",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/instances/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary",
+      "kind": "container",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 2,
+      "what": "grh attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "kind": "workspace",
+      "project": "grh",
+      "owner": "${HOME}/stage1-runs/sweep-1202/grh-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "loose_files": 13,
+      "what": "superseded verified result",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate/.lake/packages",
+      "item_id": "W025"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "grh"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "grh",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+      "loose_files": 11,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+      "loose_files": 1,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+      "loose_files": 7,
+      "what": "superseded verified result",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate/.lake/packages",
+      "item_id": "W026"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v10",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 0,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v10/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v11",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 2,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v11/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v12",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v12",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v12/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v4",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v4",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v4/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v5",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v5",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v5/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v6",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v6",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v6/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instance-classification-v13",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instance-classification-v13",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 4,
+      "what": "classification/source-reference evidence; superseded versions retained as provenance",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instance-classification-v13/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 10,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/instances",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 2,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/instances/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/instances/candidate/.lake/packages",
+      "item_id": "W027"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/instances/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 10,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/instances",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 0,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/instances/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 2,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "loose_files": 7,
+      "what": "superseded verified result",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate/.lake/packages",
+      "item_id": "W028"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-source-snapshot",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 11,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/instances",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 0,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/instances/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/ordinary",
+      "kind": "container",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 2,
+      "what": "nonvanishing attempt/profile container; successor is retained baseline/current result; records retained",
+      "disposition": "keep container/control files"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/ordinary/candidate",
+      "kind": "workspace",
+      "project": "nonvanishing",
+      "owner": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep",
+      "gate_passed": true,
+      "tier": "kernel",
+      "checkpoint_complete": true,
+      "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "loose_files": 0,
+      "what": "failed candidate or protected scratch residue",
+      "superseded_by": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "disposition": "propose payload only; preserve all setup/cache/log/receipt/provenance/evidence children",
+      "packages_cache": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/ordinary/candidate/.lake/packages",
+      "item_id": "W029"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/ordinary/evidence",
+      "kind": "evidence/provenance",
+      "disposition": "keep",
+      "project": "nonvanishing"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/result",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/work",
+      "kind": "link",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "disposition": "retain link/receipt",
+      "project": "nonvanishing",
+      "target_exists": true
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/pueue-source",
+      "kind": "container",
+      "project": "unknown",
+      "owner": "${HOME}/stage1-runs/sweep-1202",
+      "gate_passed": null,
+      "tier": null,
+      "checkpoint_complete": null,
+      "result": null,
+      "loose_files": 8,
+      "what": "control/source/evidence container; retain records",
+      "disposition": "keep container/control files"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-02T02:50:15.090396+01:00",
+  "results": [
+    {
+      "case": "nonvanishing",
+      "alias": "${HOME}/stage1-runs/nonvanishing-current",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate",
+      "source_tree_sha256": "a2db9d9003f280b7416c593e69b0c3098b13c50c4766a8f83ffa04c9d13a87f6",
+      "matches_accepted": true,
+      "gate_passed": true,
+      "gate_sha256": "466fda514de9d3a37f1375e673fbb71dcc7561ba4a510445d6aa478b828b3002"
+    },
+    {
+      "case": "grh",
+      "alias": "${HOME}/stage1-runs/grh-current",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "source_tree_sha256": "6f411f8653d51bc02e7e968104683562cd2558cb0cff78c68e701f40446e0538",
+      "matches_accepted": true,
+      "gate_passed": true,
+      "gate_sha256": "9dc832b10eb60c91d886f5e60f8fdb767552965c457120fa11f86d2f6f33b952"
+    }
+  ]
+}

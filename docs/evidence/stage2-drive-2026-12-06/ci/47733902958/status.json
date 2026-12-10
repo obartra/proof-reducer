@@ -1,0 +1,168 @@
+{
+  "conclusion": "cancelled",
+  "headSha": "d166f4969c76b51c874b29e6b8e7feb84e6887e2",
+  "jobs": [
+    {
+      "completedAt": "2026-12-07T02:11:44Z",
+      "conclusion": "success",
+      "databaseId": 146349352048,
+      "name": "planner",
+      "startedAt": "2026-12-07T02:11:33Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:11:34Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:11:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:11:40Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 2,
+          "startedAt": "2026-12-07T02:11:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:11:42Z",
+          "conclusion": "success",
+          "name": "Run python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory stage2.test_measure stage2.test_folding stage2.test_costs stage2.test_scheduling stage2.test_external",
+          "number": 3,
+          "startedAt": "2026-12-07T02:11:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:11:43Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 6,
+          "startedAt": "2026-12-07T02:11:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:11:43Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-12-07T02:11:43Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/obartra/proof-reducer/actions/runs/47733902958/job/146349352048"
+    },
+    {
+      "completedAt": "2026-12-07T02:22:04Z",
+      "conclusion": "cancelled",
+      "databaseId": 146349437709,
+      "name": "lean",
+      "startedAt": "2026-12-07T02:11:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:11:49Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:11:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:11:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 2,
+          "startedAt": "2026-12-07T02:11:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:12:28Z",
+          "conclusion": "success",
+          "name": "Install pinned Lean",
+          "number": 3,
+          "startedAt": "2026-12-07T02:11:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:19:24Z",
+          "conclusion": "success",
+          "name": "Kernel fixtures",
+          "number": 4,
+          "startedAt": "2026-12-07T02:12:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:22:00Z",
+          "conclusion": "cancelled",
+          "name": "Stage 2 native folding and interface controls",
+          "number": 5,
+          "startedAt": "2026-12-07T02:19:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:22:00Z",
+          "conclusion": "skipped",
+          "name": "Compare streamed and imported cones",
+          "number": 6,
+          "startedAt": "2026-12-07T02:22:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:22:00Z",
+          "conclusion": "skipped",
+          "name": "Prepare Bubblewrap on the disposable runner",
+          "number": 7,
+          "startedAt": "2026-12-07T02:22:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:22:00Z",
+          "conclusion": "skipped",
+          "name": "Full fixtures",
+          "number": 8,
+          "startedAt": "2026-12-07T02:22:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:22:00Z",
+          "conclusion": "success",
+          "name": "Restore AppArmor setting if changed",
+          "number": 9,
+          "startedAt": "2026-12-07T02:22:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:22:01Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 18,
+          "startedAt": "2026-12-07T02:22:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:22:01Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-07T02:22:01Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/obartra/proof-reducer/actions/runs/47733902958/job/146349437709"
+    },
+    {
+      "completedAt": "2026-12-07T02:22:04Z",
+      "conclusion": "skipped",
+      "databaseId": 146353229723,
+      "name": "lean-434",
+      "startedAt": "2026-12-07T02:22:05Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/obartra/proof-reducer/actions/runs/47733902958/job/146353229723"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/obartra/proof-reducer/actions/runs/47733902958"
+}

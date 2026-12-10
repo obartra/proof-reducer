@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-01T20:32:42.447856+01:00",
+  "phase": "copy",
+  "baselines": [
+    {
+      "baseline": "nonvanishing-m1",
+      "root": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/.lake/build",
+      "entries": 23447,
+      "setup_json_files": 2924,
+      "metadata_sha256": "6f6be27be1f52c0f1e71dc1882a04ab7883ac6f22bde857f8723c3701f13911b"
+    },
+    {
+      "baseline": "grh-m1-recovered",
+      "root": "${HOME}/stage1-runs/overnight-1201/grh-m1-recovered/work/.lake/build",
+      "entries": 6729,
+      "setup_json_files": 804,
+      "metadata_sha256": "f4c5e03cefc89add6ad8a23771ce820d983fffc11313b05b50e20efd939fdd65"
+    }
+  ],
+  "free_bytes": 43796086784
+}

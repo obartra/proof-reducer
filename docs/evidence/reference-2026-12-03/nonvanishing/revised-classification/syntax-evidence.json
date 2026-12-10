@@ -1,0 +1,29 @@
+{
+  "commands": 13527,
+  "helper_sha256": "70126034d8390f8462776bf5dd1901c82c69a20bb91c1278e0f084f16e0fe855",
+  "no_source_elaboration": true,
+  "output": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v8/syntax-output.json",
+  "output_sha256": "8d43e74b6bed81f7ae1edcffe6e764c7f8e1fd1cac048b42e3bf5b2d7b55a88e",
+  "parsed": 10339,
+  "receipt": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage1-ref/stage1/ReferenceSyntax.lean",
+      "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v8/syntax-request.json",
+      "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v8/syntax-output.json"
+    ],
+    "exit_code": 0,
+    "log": "1796265319246396000-parse-reference-syntax.log",
+    "log_sha256": "c256ee30e88a12e45382b7cccd37161be870b23fef1e10f02150362636013db8",
+    "minimum_free_bytes": 43892293632,
+    "peak_rss_bytes": 11398053888,
+    "step": "parse-reference-syntax",
+    "stopped": null,
+    "wall_seconds": 53.50509874999989
+  },
+  "request": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v8/syntax-request.json",
+  "request_sha256": "d1206761e433711f75ad3e282f8108a1aa5701247da263a9fb6474ca5f789d11"
+}

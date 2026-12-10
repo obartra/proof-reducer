@@ -1,0 +1,18 @@
+{
+  "start_utc": "2026-12-08T00:28:43.039241+00:00",
+  "remaining_seconds": 24016.960759,
+  "job_budget_seconds": 18000,
+  "phase_budgets": {
+    "plan": 300,
+    "emit": 1800,
+    "build": 5000,
+    "replay": 5000,
+    "audit": 5000,
+    "coverage": 600
+  },
+  "per_module_and_audit_step_seconds": 2400,
+  "basis": "20 minute import-finalization timeout; bounded second attempt with 40 minute per import-heavy step. No source/statement/kernel gate change.",
+  "admitted": true,
+  "internal_free": 176175325184,
+  "external_free": 356863008768
+}

@@ -1,0 +1,318 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${RUN_VOLUME}/stage1-runs/v01-release-final-1213/runtime/stage1/Native.lean",
+      "analyze",
+      "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/evidence/000014-target-audit-request.json",
+      "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/evidence/000013-target-audit.json"
+    ],
+    "evidence": "000013-target-audit.json",
+    "evidence_sha256": "4b7526e15ffe95d85b74a39c0fa5fd7eb610e64648631ddbd438a4faa70608be",
+    "exit_code": 0,
+    "log": "1796915176447522000-target-audit.log",
+    "log_sha256": "c13cc011bfc18721b230bd830ee203d1ee20950e1edd8d5f82669ac75e35be09",
+    "minimum_free_bytes": 302051901440,
+    "peak_rss_bytes": 4289757184,
+    "rss_stop_bytes": 32212254720,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 10.348698584013619
+  },
+  "build": [
+    {
+      "argv": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "1796915145813492000-build.log",
+      "log_sha256": "43665452d1fb842cd1586aea93d17b1b8e4190328482fa0e81284e5029dbdda5",
+      "minimum_free_bytes": 302057021440,
+      "peak_rss_bytes": 823885824,
+      "rss_stop_bytes": 32212254720,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 302062653440,
+        "growth_budget_bytes": 2000000000,
+        "hard_floor_bytes": 60000000000,
+        "required_bytes": 73000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build"
+      },
+      "step": "build",
+      "stopped": null,
+      "wall_seconds": 10.539350500010187
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "+DyLeanLemmas.DY.ALaCarte.Basic",
+        "+DyLeanLemmas.DY.Actions.Network",
+        "+DyLeanLemmas.DY.Actions.PersistentGlobalState",
+        "+DyLeanLemmas.DY.Actions.PersistentLocalState",
+        "+DyLeanLemmas.DY.Actions.ProtocolEvent",
+        "+DyLeanLemmas.DY.Actions.Random",
+        "+DyLeanLemmas.DY.Bytes.AttackerKnowledge",
+        "+DyLeanLemmas.DY.Bytes.Basic",
+        "+DyLeanLemmas.DY.EquationalTheory.Concat",
+        "+DyLeanLemmas.DY.EquationalTheory.DiffieHellman",
+        "+DyLeanLemmas.DY.EquationalTheory.KdfExtract",
+        "+DyLeanLemmas.DY.EquationalTheory.Literal",
+        "+DyLeanLemmas.DY.EquationalTheory.Sign",
+        "+DyLeanLemmas.DY.Misc.Fixpoint",
+        "+DyLeanLemmas.DY.Trace.BaseAttackerKnowledge",
+        "+DyLeanLemmas.DY.Trace.Basic",
+        "+DyLeanLemmas.DY.Trace.Manipulation",
+        "+DyLeanLemmas.DY.Trace.Monad",
+        "+ProofReducerTrimmed",
+        "+Symbolic.Proofs.DyWP.CompStepWP",
+        "+Symbolic.Proofs.DyWP.ComposedWP",
+        "+Symbolic.Proofs.DyWP.Init",
+        "+Symbolic.Proofs.SpecLemmas.Model.EquationalTheory.Spqr",
+        "+Symbolic.Proofs.SpecLemmas.Model.EquationalTheory.TrWireMsg",
+        "+Symbolic.Proofs.SpecLemmas.Model.EquationalTheory.Trunc",
+        "+Symbolic.Proofs.SpecLemmas.Model.EquationalTheory.X25519",
+        "+Symbolic.Proofs.SpecLemmas.ModelProofDefs",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompCikOK",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompClosed",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompClosedInv",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompDhsOrigin",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompFsTop",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompHsClass",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompInv",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompInvDefs",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompKeyInversion",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompLineage",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPcsClosed",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPcsEngine",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPcsGlue",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPcsTop",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPresBob",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPresPQXDH",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPresTRExp",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompPubInv",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompSchedule",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompTightClosed",
+        "+Symbolic.Proofs.Swarm.COMPOSED.CompTrace",
+        "+Symbolic.Proofs.Swarm.SharedTactics",
+        "+Symbolic.Proofs.TopLevelHelpers.Composed.FS",
+        "+Symbolic.Proofs.TopLevelHelpers.Composed.Handshake",
+        "+Symbolic.Proofs.TopLevelHelpers.Composed.PCS",
+        "+Symbolic.Specifications.Model.Composed",
+        "+Symbolic.Specifications.Model.EquationalTheory.Kem",
+        "+Symbolic.Specifications.Model.EquationalTheory.Representable",
+        "+Symbolic.Specifications.Model.EquationalTheory.Spqr",
+        "+Symbolic.Specifications.Model.EquationalTheory.SymEnc",
+        "+Symbolic.Specifications.Model.EquationalTheory.TrWireMsg",
+        "+Symbolic.Specifications.Model.EquationalTheory.Trunc",
+        "+Symbolic.Specifications.Model.EquationalTheory.X25519",
+        "+Symbolic.Specifications.Model.Instance",
+        "+Symbolic.Specifications.Model.MsgKeys",
+        "+Symbolic.Specifications.Model.PQXDH",
+        "+Symbolic.Specifications.Model.TripleRatchet",
+        "+Symbolic.Specifications.Security.Model",
+        "+Symbolic.Specifications.Security.Queries",
+        "+Symbolic.Theorems.ModelSecurity"
+      ],
+      "exit_code": 0,
+      "log": "1796915156355010000-build-modules.log",
+      "log_sha256": "6916984bcf32609e4ba970c4b4e453d64050b13d7b829bf09a36c1c538530c73",
+      "minimum_free_bytes": 302054977536,
+      "peak_rss_bytes": 792199168,
+      "rss_stop_bytes": 32212254720,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 302057017344,
+        "growth_budget_bytes": 2000000000,
+        "hard_floor_bytes": 60000000000,
+        "required_bytes": 73000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build-modules"
+      },
+      "step": "build-modules",
+      "stopped": null,
+      "wall_seconds": 5.520803166989936
+    }
+  ],
+  "comparator": {
+    "reason": "kernel tier explicitly selected",
+    "status": "not run"
+  },
+  "emission_inventory": {
+    "artifacts": {
+      "emission-inventory-after.json.gz": "8fed3d77cbbb65d157a88441b1d726a94ee8ed832b815c71709cc96ed23119dc",
+      "emission-inventory-before.json.gz": "f5ac79213832ceeb85367724d9fa4dc339e3daf081e0567741092b7866db8b52",
+      "emission-inventory-expected.json": "16dd0980ba0bf0f6663fecd2c1fafbef56cde9b127db1e2a7fceff1a689b18d5",
+      "emission-source-map.json.gz": "5d6f4cfa39db940bd033b6e4a3509a3155102a304ac2fb2854a0f4dad0c87050"
+    },
+    "change_counts": {
+      "owner_change": 12
+    },
+    "passed": true,
+    "provenance_sha256": "5128a4430695c8b5d7f99e087cd5c6df24094793cadb6cb93c829fc550ea17be",
+    "rule": "source-exact-generated-audit-v1"
+  },
+  "emitted_artifacts": {
+    "before_gate": true,
+    "modules": 68,
+    "passed": true,
+    "sha256": "65f106658b35d9fea3495697a736efd68146aa2a0006752e35f24e80beeac92d"
+  },
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "export": {
+        "path": "000015-solution-export.jsonl",
+        "sha256": "15af70e3b08c57017a8a41dec19259228759a059189971726ebcb39747599ecf"
+      },
+      "export_receipt": {
+        "argv": [
+          "lake",
+          "env",
+          "leanexport",
+          "Symbolic.Theorems.ModelSecurity",
+          "--",
+          "Proven.ForwardSecrecy.forward_secrecy",
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "Nat.add",
+          "Nat.sub",
+          "Nat.mul",
+          "Nat.pow",
+          "Nat.gcd",
+          "Nat.div",
+          "Nat.mod",
+          "Nat.beq",
+          "Nat.ble",
+          "Nat.land",
+          "Nat.lor",
+          "Nat.xor",
+          "Nat.shiftLeft",
+          "Nat.shiftRight",
+          "String.ofList",
+          "Char.ofNat",
+          "List",
+          "eagerReduce",
+          "Nat",
+          "String",
+          "String.mk",
+          "Char",
+          "optParam",
+          "autoParam",
+          "semiOutParam",
+          "outParam",
+          "Quot",
+          "Quot.mk",
+          "Quot.lift",
+          "Quot.ind"
+        ],
+        "exit_code": 0,
+        "log": "1796915186798844000-kernel-export.log",
+        "log_sha256": "c13cc011bfc18721b230bd830ee203d1ee20950e1edd8d5f82669ac75e35be09",
+        "minimum_free_bytes": 301984047104,
+        "peak_rss_bytes": 2574254080,
+        "rss_stop_bytes": 32212254720,
+        "space_admission": {
+          "admitted": true,
+          "basis": "bounded proof export growth",
+          "free_bytes": 302051897344,
+          "growth_budget_bytes": 5500000000,
+          "hard_floor_bytes": 60000000000,
+          "required_bytes": 76500000000,
+          "shutdown_reserve_bytes": 11000000000,
+          "step": "kernel-export"
+        },
+        "step": "kernel-export",
+        "stopped": null,
+        "wall_seconds": 9.183469625015277
+      },
+      "module": "Symbolic.Theorems.ModelSecurity",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "--silent",
+          "--from-export",
+          "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/evidence/000015-solution-export.jsonl"
+        ],
+        "exit_code": 0,
+        "log": "1796915195989164000-kernel-replay.log",
+        "log_sha256": "c13cc011bfc18721b230bd830ee203d1ee20950e1edd8d5f82669ac75e35be09",
+        "minimum_free_bytes": 301967261696,
+        "peak_rss_bytes": 958136320,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 11.735281874978682
+      }
+    }
+  ],
+  "passed": true,
+  "solution_exports": {
+    "Symbolic.Theorems.ModelSecurity": {
+      "path": "000015-solution-export.jsonl",
+      "sha256": "15af70e3b08c57017a8a41dec19259228759a059189971726ebcb39747599ecf"
+    }
+  },
+  "statements": {
+    "Proven.ForwardSecrecy.forward_secrecy": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Symbolic.Theorems.ModelSecurity",
+      "name": "Proven.ForwardSecrecy.forward_secrecy",
+      "type": "\u2200 (tr : @DY.ExecTrace (@DY.Libsignal.Composed.HasExecTrace.traceExec DY.Libsignal.Composed.instHasExecTrace)),\n  @DY.Trace.Reachable (@DY.Libsignal.Composed.HasExecTrace.traceExec DY.Libsignal.Composed.instHasExecTrace)\n      (@DY.Libsignal.Composed.reachability DY.Libsignal.Composed.instHasExecTrace) tr \u2192\n    \u2200\n      (seed pqSalt :\n        @DY.Bytes\n          (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n            (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n              (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))),\n      @DY.Libsignal.TripleRatchet.Cheval.MessageSeedUsed DY.Libsignal.Composed.instHasExecTrace tr seed pqSalt \u2192\n        Or\n            (@DY.Bytes.AttackerKnows\n              (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n                (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                  (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n              (@DY.Libsignal.Composed.HasExecTrace.traceExec DY.Libsignal.Composed.instHasExecTrace)\n              (@DY.Libsignal.Composed.HasExecTrace.attBase DY.Libsignal.Composed.instHasExecTrace)\n              (@DY.Libsignal.TripleRatchet.HasExecBytes.att\n                (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                  (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n              seed tr)\n            (@DY.Bytes.AttackerKnows\n              (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n                (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                  (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n              (@DY.Libsignal.Composed.HasExecTrace.traceExec DY.Libsignal.Composed.instHasExecTrace)\n              (@DY.Libsignal.Composed.HasExecTrace.attBase DY.Libsignal.Composed.instHasExecTrace)\n              (@DY.Libsignal.TripleRatchet.HasExecBytes.att\n                (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                  (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n              (@DY.Libsignal.TripleRatchet.MessageKeys.cipherKey\n                (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n                  (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                    (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n                (@DY.Libsignal.TripleRatchet.trMsgKeys\n                  (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n                  (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesLen\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n                  (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc1\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n                  (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc2\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n                  (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc4\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace)))\n                  pqSalt seed))\n              tr) \u2192\n          Or (@DY.Libsignal.TripleRatchet.Cheval.CompromisedKey DY.Libsignal.Composed.instHasExecTrace tr seed)\n            (Or\n              (@Exists.{1}\n                (@DY.Bytes\n                  (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace))))\n                fun ck =>\n                And\n                  (@DY.Libsignal.TripleRatchet.DerivesMsgKey\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace))\n                    ck seed)\n                  (@DY.Libsignal.TripleRatchet.Cheval.CompromisedKey DY.Libsignal.Composed.instHasExecTrace tr ck))\n              (@Exists.{1}\n                (@DY.Bytes\n                  (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n                    (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                      (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace))))\n                fun rk =>\n                @Exists.{1}\n                  (@DY.Bytes\n                    (@DY.Libsignal.TripleRatchet.HasExecBytes.bytesFunc\n                      (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                        (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace))))\n                  fun ck =>\n                  And\n                    (@DY.Libsignal.TripleRatchet.DerivesChain\n                      (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                        (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace))\n                      rk ck)\n                    (And\n                      (@DY.Libsignal.TripleRatchet.DerivesMsgKey\n                        (@DY.Libsignal.TripleRatchet.HasExecTrace.toHasExecBytes\n                          (@DY.Libsignal.Composed.toTripleRatchet DY.Libsignal.Composed.instHasExecTrace))\n                        ck seed)\n                      (@DY.Libsignal.TripleRatchet.Cheval.CompromisedKey DY.Libsignal.Composed.instHasExecTrace tr\n                        rk))))"
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796895953719721000-lake-version.log",
+      "log_sha256": "165f92ed239a8c7db772bf5ee9d58c59357b489951582a12c86dc9d8e06b23a2",
+      "minimum_free_bytes": 303952900096,
+      "peak_rss_bytes": 55459840,
+      "rss_stop_bytes": 32212254720,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.20935804198961705
+    },
+    "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796895950443568000-lean-version.log",
+      "log_sha256": "c13cc011bfc18721b230bd830ee203d1ee20950e1edd8d5f82669ac75e35be09",
+      "minimum_free_bytes": 303952908288,
+      "peak_rss_bytes": 769458176,
+      "rss_stop_bytes": 32212254720,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 3.275212000007741
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.35.0"
+  }
+}

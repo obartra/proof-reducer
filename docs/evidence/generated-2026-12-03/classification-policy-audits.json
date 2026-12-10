@@ -1,0 +1,32 @@
+{
+  "at": 1796352308.4130292,
+  "checks": [
+    {
+      "project": "nonvanishing",
+      "proposed_commands": 3226,
+      "source_reference_violations": 0,
+      "cone_owner_violations": 0,
+      "surviving_conditional_edges": {
+        "other:potential_generated_realization": 2453,
+        "other:unresolved_generated_inventory_group": 126
+      },
+      "reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+      "mapping_sha256": "a3257ff436efb587ed6dad55accd9e4a8baeb46556fc0666ba5e81a8b08039b7",
+      "note": "Eligibility policy only; no build or kernel acceptance inferred"
+    },
+    {
+      "project": "grh",
+      "proposed_commands": 177,
+      "source_reference_violations": 0,
+      "cone_owner_violations": 0,
+      "surviving_conditional_edges": {
+        "other:observed_generated_realization": 2,
+        "other:potential_generated_realization": 189,
+        "other:unresolved_generated_inventory_group": 62
+      },
+      "reference_sha256": "5ffa76c3aed41e4023c9af9bf4855af78c68577e4ab843fd345e51b54bdd60e2",
+      "mapping_sha256": "afdfeb003214bc7599730a06bccded0e4cdb1de048367c98318652a6fc22d25b",
+      "note": "Eligibility policy only; no build or kernel acceptance inferred"
+    }
+  ]
+}

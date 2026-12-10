@@ -1,0 +1,286 @@
+"""Packaging invariants plus the end-to-end native entry-point fixture."""
+import json
+from contextlib import nullcontext
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_candidates, measured_rows, validate_local_dependencies, external_environment
+from .adapter import PIN433RC2, adapter_for, Lean433RC2
+
+class PackagingTests(unittest.TestCase):
+    def test_missing_emitted_artifact_refuses_gate_with_receipt(self):
+        from .v01 import emitted_artifacts
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);receipt=root/'artifacts.json'
+            with self.assertRaisesRegex(ValueError,'missing before gate'):
+                emitted_artifacts(root,{'Root':root/'Root.lean'},receipt)
+            self.assertFalse(json.loads(receipt.read_text())['passed'])
+    def test_emission_audits_generated_owner_changes_but_not_source_or_unknown(self):
+        from copy import deepcopy
+        from .test_expected_inventory import fixture
+        from .v01 import emission_inventory_plan
+        from .generated_inventory import check
+        before,_,mapping=fixture()
+        baseline,expected=emission_inventory_plan(before,mapping,'Output')
+        after=deepcopy(baseline)
+        after[2]['declarations'][0]['canonical_module']='Right'
+        audit=check(baseline,after,[],expected)
+        self.assertEqual(audit['change_counts'],{'owner_change':1})
+        self.assertEqual(audit['generated_changes'][0]['source_key'],['foo'])
+        for kind in ('source','unknown','source-looking-generated','new-module'):
+            bad=deepcopy(after);plan=expected
+            if kind=='source':bad[0]['declarations'][0]['canonical_module']='Right'
+            elif kind=='unknown':bad[0]['declarations'].append(dict(key=['unknown'],canonical_module='Base',theorem=True))
+            elif kind=='new-module':bad.append(dict(module='Unplanned',declarations=[]))
+            else:
+                authored=deepcopy(mapping)
+                authored['commands'].append(dict(id=2,anchors=['foo.congr_simp']))
+                _,plan=emission_inventory_plan(before,authored,'Output')
+            with self.subTest(kind=kind),self.assertRaises(ValueError):
+                check(baseline,bad,[],plan)
+
+    def test_supported_rc2_and_fail_fast(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); (root/'lean-toolchain').write_text(PIN433RC2)
+            self.assertEqual(compiler_pin(root),PIN433RC2)
+            runner=type('Runner',(),{'evidence':root})()
+            self.assertEqual(adapter_for(root,runner,None,[], 'kernel').__class__,Lean433RC2)
+            (root/'lean-toolchain').write_text('leanprover/lean4:v4.28.0')
+            with self.assertRaisesRegex(ValueError,'Unsupported Lean'):
+                compiler_pin(root)
+    def test_unsupported_source_precedes_full_inventory(self):
+        from argparse import Namespace
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'input';source.mkdir()
+            (source/'lean-toolchain').write_text('leanprover/lean4:v4.28.0')
+            p=object.__new__(Pipeline);p.args=Namespace(project=str(source),subdir='');p.out=root/'output'
+            with patch('stage1.v01.manifest',side_effect=AssertionError('should not inventory')):
+                with self.assertRaisesRegex(ValueError,'Unsupported Lean'):p.source()
+    def test_project_subdir_cannot_escape_pinned_source(self):
+        from argparse import Namespace
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'input';source.mkdir();other=root/'other';other.mkdir()
+            (source/'alias').symlink_to(other,target_is_directory=True)
+            p=object.__new__(Pipeline);p.args=Namespace(project=str(source),subdir='../other')
+            with self.assertRaisesRegex(ValueError,'inside the input'):p.source()
+            p.args.subdir='alias'
+            with self.assertRaisesRegex(ValueError,'escapes the input'):p.source()
+    def test_compiler_selection_does_not_execute_ambient_elan_shim(self):
+        from argparse import Namespace
+        from .adapter import PIN
+        from .v01 import SUPPORTED
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);shim=root/'elan';(shim/'bin').mkdir(parents=True)
+            (shim/'bin/lean').write_text('must not run')
+            state=root/'state';cached=state/'cache/lean-4.35.0-unit'
+            (cached/'bin').mkdir(parents=True);(cached/'bin/lean').write_text('compiler')
+            (cached/'lib/lean').mkdir(parents=True);(cached/'lib/lean/Init.olean').write_text('init')
+            p=object.__new__(Pipeline);p.args=Namespace(toolchain_dir=None);p.state=state
+            p.set_toolchain=__import__('unittest.mock',fromlist=['Mock']).Mock()
+            with patch('stage1.v01.shutil.which',return_value=str(shim/'bin/lean')),patch('stage1.v01.Path.home',return_value=root/'home'),patch('stage1.v01.subprocess.check_output',return_value='Lean version 4.35.0, '+SUPPORTED[PIN]) as version:
+                self.assertEqual(p.toolchain(PIN),cached)
+                self.assertEqual(version.call_args.args[0][0],str(cached/'bin/lean'))
+                self.assertEqual(version.call_count,1)
+    def test_machine_defaults_and_hard_memory_cap(self):
+        self.assertEqual(defaults(64*2**30,12),(4,36))
+        self.assertEqual(defaults(8*2**30,2),(1,5))
+    def test_local_dependency_must_stay_in_copy(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/'lakefile.toml').write_text('name="test"\n[[require]]\nname="dep"\npath="../external"\n')
+            with self.assertRaisesRegex(ValueError,'escapes the copied project'):
+                validate_local_dependencies(root)
+            (root/'lakefile.toml').write_text('name="test"\n[[require]]\nname="dep"\npath="vendor/dep"\n')
+            validate_local_dependencies(root)
+    def test_report_order_and_per_pass_deltas_after_resume(self):
+        rows=[{'pass':name,'scopes':{'closure':{'before':{'lines':100},'after':{'lines':after}},
+                                  'whole_package':{'before':{'lines':100},'after':{'lines':after}}}}
+              for name,after in [('reference-A-generated-audit',70),('sweep',80),('baseline',100),('module-closure',100)]]
+        result=measured_rows(rows)
+        self.assertEqual([r['pass'] for r in result],['baseline','module-closure','sweep','reference-A-generated-audit'])
+        self.assertEqual(result[-1]['scopes']['closure']['before']['lines'],80)
+        self.assertEqual(rows[0]['scopes']['closure']['before']['lines'],100)
+    def test_nested_output_fails_without_touching_input(self):
+        from argparse import Namespace
+        with tempfile.TemporaryDirectory() as d:
+            source=Path(d)
+            with self.assertRaisesRegex(ValueError,'disjoint'):
+                Pipeline(Namespace(project=str(source),out=source/'out'))
+            self.assertEqual(list(source.iterdir()),[])
+    def test_missing_external_mount_never_adopts_internal_parent(self):
+        path=Path('/Volumes')/'ProofReducerMissingUnitFixtureNeverCreated'/'output'
+        with patch.dict(os.environ,{},clear=True),patch('stage1.v01.sys.platform','darwin'),patch('stage1.v01.subprocess.check_output') as query:
+            with self.assertRaisesRegex(ValueError,'refusing internal fallback'):
+                external_environment(path)
+            query.assert_not_called()
+    def test_output_parent_alias_and_emitted_leaf_resume(self):
+        from argparse import Namespace
+        import signal
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'input';source.mkdir();physical=root/'physical';physical.mkdir()
+            alias=root/'alias';alias.symlink_to(physical,target_is_directory=True)
+            args=Namespace(project=str(source),out=alias/'output',resume=False,target=['t'],subdir='',jobs=1,memory_gib=8,max_seconds=60)
+            signals={s:signal.getsignal(s) for s in (signal.SIGTERM,signal.SIGINT)}
+            try:
+                with patch.dict(os.environ,dict(os.environ)),patch('stage1.v01.external_environment'):
+                    first=Pipeline(args);first.heavy_lock.close()
+                    self.assertEqual(first.out,physical.resolve()/'output')
+                    candidate=first.state/'candidate';candidate.mkdir()
+                    first.out.symlink_to(candidate,target_is_directory=True)
+                    args.resume=True
+                    second=Pipeline(args);second.heavy_lock.close()
+                    self.assertEqual(second.state,first.state)
+                    self.assertEqual(second.out,first.out)
+            finally:
+                for s,handler in signals.items():signal.signal(s,handler)
+    def test_output_config_preserves_options_and_replaces_dead_defaults(self):
+        import tomllib
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'evidence').mkdir()
+            (root/'lakefile.toml').write_text('name="fixture"\ndefaultTargets=["Dead"]\n[leanOptions]\nautoImplicit=false\n[[lean_lib]]\nname="Dead"\n')
+            name=configure_output(root,{'t':'Kept'},root/'evidence')
+            data=tomllib.loads((root/'lakefile.toml').read_text())
+            self.assertEqual(data['defaultTargets'],[name])
+            self.assertEqual(data['leanOptions'],{'autoImplicit':False})
+            self.assertEqual(data['lean_lib'][0]['name'],'Dead')
+    def test_candidate_selection_excludes_sorry_challenge(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);paths={}
+            for name,proof in [('Challenge','sorry'),('Solution','True.intro')]:
+                paths[name]=root/(name+'.lean')
+                paths[name].write_text('namespace Demo\ntheorem t : True := '+proof+'\nend Demo\n')
+            self.assertEqual(target_candidates(paths,['Demo.t']),{'Solution'})
+    def test_safe_file_link_copy_and_escape_rejection(self):
+        from .runtime import manifest,Runner
+        from .__main__ import copy_source
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'source';source.mkdir();(root/'evidence').mkdir()
+            (source/'README.md').write_text('human-written control\n')
+            (source/'docs').mkdir();link=source/'docs/README.md';link.symlink_to('../README.md')
+            with self.assertRaisesRegex(ValueError,'non-regular'):manifest(source)
+            files=manifest(source,allow_internal_file_links=True)
+            out=root/'copy';copy_source(source,out,files,Runner(root/'evidence',60),allow_internal_file_links=True)
+            self.assertTrue(link.is_symlink())
+            self.assertFalse((out/'docs/README.md').is_symlink())
+            self.assertEqual(manifest(out),files)
+            (source/'escape').symlink_to(root/'evidence',target_is_directory=True)
+            with self.assertRaisesRegex(ValueError,'inside the input'):
+                manifest(source,allow_internal_file_links=True)
+    def test_resume_rejects_artifact_mutation(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); artifact=root/'gate.json'; artifact.write_text('{}')
+            from .runtime import sha
+            p=object.__new__(Pipeline)
+            p.checkpoint={'passes':{'test':{'path':str(root),'artifacts':{str(artifact):sha(artifact)}}}}
+            self.assertEqual(p.phase('test',lambda _:self.fail('reran completed phase')),root)
+            artifact.write_text('{"passed":false}')
+            with self.assertRaisesRegex(ValueError,'artifact changed'):
+                p.phase('test',lambda _:None)
+    def test_local_source_is_read_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); source=root/'source'; source.mkdir();(source/'lean-toolchain').write_text(PIN433RC2)
+            p=object.__new__(Pipeline);p.args=type('Args',(),{'project':str(source),'subdir':''})()
+            p.out=root/'out';p.checkpoint={};p.save=lambda phase,**kw:p.checkpoint.update(**kw)
+            self.assertEqual(p.source(),source.resolve())
+            (source/'Extra.lean').write_text('theorem t : True := .intro')
+            with self.assertRaisesRegex(ValueError,'Input source changed'):p.source()
+    def test_service_does_not_blindly_retry_failed_jobs(self):
+        from .v01_service import main
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'logs').mkdir()
+            config=root/'queue.json'
+            config.write_text(json.dumps({'root':str(root),'source':str(root),'heavy_lock':str(root/'heavy.lock'),
+                                          'jobs':[{'name':'failed','argv':['must-not-run'],'out':str(root/'out')}]}))
+            (root/'service-status.json').write_text(json.dumps({'pid':os.getpid(),'jobs':{'failed':{'exit_code':1}}}))
+            with patch('stage1.v01_service.external_environment'),patch('stage1.v01_service.subprocess.Popen') as child:
+                main(['--config',str(config),'run'])
+                child.assert_not_called()
+
+@unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE')=='1','opt-in full native pipeline')
+class NativePipelineTests(unittest.TestCase):
+    def test_end_to_end_and_resume(self):
+        from .fixture import create_project
+        from .runtime import manifest, sha
+        # Native receipts survive failures for diagnosis and gate reproducibility.
+        with nullcontext(tempfile.mkdtemp(prefix='v01-native-')) as d:
+            print('Native fixture evidence: '+d, flush=True)
+            root=Path(d); source=root/'source';source.mkdir();create_project(source)
+            (source/'lakefile.toml').write_text((source/'lakefile.toml').read_text().replace('["Fixture"]','["Fixture", "Extra"]')+'\n[[lean_lib]]\nname="Extra"\n')
+            (source/'Extra.lean').write_text('theorem irrelevantExtra : True := .intro\n')
+            if os.getenv('PROOF_REDUCER_TEST_LEAN_CONFIG')=='1':
+                (source/'lakefile.toml').unlink()
+                (source/'lakefile.lean').write_text('import Lake\nopen Lake DSL\npackage Fixture\ndef retainedConfigSentinel : Nat := 42\n@[default_target]\nlean_lib Fixture where\n  globs := #[.one `Fixture, .submodules `Fixture]\n@[default_target]\nlean_lib Extra\n')
+            (source/'README.md').write_text('control fixture\n');(source/'docs').mkdir()
+            (source/'docs/README.md').symlink_to('../README.md')
+            before=manifest(source,allow_internal_file_links=True);out=root/'out'
+            argv=[sys.executable,'-B','-m','stage1.v01','trim',str(source),
+                  '--target','used','--out',str(out),'--jobs','1','--max-seconds','43200']
+            result=subprocess.run(argv,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            self.assertEqual(before,manifest(source,allow_internal_file_links=True))
+            self.assertTrue((source/'docs/README.md').is_symlink())
+            self.assertFalse((out/'docs/README.md').is_symlink())
+            self.assertFalse((out/'Fixture/Unused.lean').exists())
+            report=json.loads((out/'report.json').read_text())
+            self.assertEqual(report['gate_tier'],'kernel')
+            self.assertTrue(report['complete'])
+            emitted=out.with_name(out.name+'.proof-reducer')/'passes/emit-01'
+            checked=json.loads((emitted/'emitted-artifacts.json').read_text())
+            self.assertTrue(checked['passed']);self.assertTrue(checked['before_gate'])
+            self.assertTrue(any(row['module'].startswith('ProofReducerTrimmed') for row in checked['modules']))
+            for row in checked['modules']:
+                artifact=out/row['outputs']['.olean']['path']
+                self.assertTrue(artifact.is_file(),str(artifact))
+                self.assertEqual(sha(artifact),row['outputs']['.olean']['sha256'])
+            gate=json.loads((emitted/'gate.json').read_text())
+            self.assertTrue(gate['emitted_artifacts']['before_gate'])
+            baseline=next(row for row in report['passes'] if row['pass']=='baseline')
+            self.assertLess(baseline['scopes']['closure']['before']['files'],baseline['total']['before']['files'])
+            self.assertTrue((out.with_name(out.name+'.proof-reducer')/'input-file-links.json').is_file())
+            if os.getenv('PROOF_REDUCER_TEST_LEAN_CONFIG')=='1':
+                self.assertIn('retainedConfigSentinel',(out/'lakefile.lean').read_text())
+            result=subprocess.run([*argv,'--resume'],capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            with (out/'Fixture.lean').open('a') as file:
+                file.write('\ntheorem unplannedOutputChange : True := .intro\n')
+            result=subprocess.run([*argv,'--resume'],capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            report=json.loads((out.with_name(out.name+'.proof-reducer')/'report.json').read_text())
+            self.assertFalse(report['complete'])
+            self.assertIsNone(report['gate_tier'])
+
+    def test_warm_cached_unimported_root_is_materialized_before_gate(self):
+        """Resume at emission into fresh scratch using the first run's cache."""
+        from .fixture import create_project
+        # Keep every fixture run and its receipts for diagnosis.
+        root=Path(tempfile.mkdtemp(prefix='v01-warm-root-'))
+        source=root/'source';source.mkdir();create_project(source)
+        config=source/'lakefile.toml'
+        config.write_text('enableArtifactCache = true\n'+config.read_text())
+        for number in (1,2):
+            out=root/f'out{number}'
+            argv=[sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','used',
+                  '--out',str(out),'--jobs','1','--max-seconds','43200']
+            state=root/(out.name+'.proof-reducer')
+            if number==2:
+                first=root/'out1.proof-reducer'
+                checkpoint=json.loads((first/'checkpoint.json').read_text())
+                checkpoint['passes'].pop('emit');checkpoint['attempts']['emit']=0
+                checkpoint.update(complete=False,gate_tier=None,phase='emit')
+                (state/'cache').mkdir(parents=True)
+                (state/'cache/lake').symlink_to(first/'cache/lake',target_is_directory=True)
+                (state/'checkpoint.json').write_text(json.dumps(checkpoint))
+                argv.append('--resume')
+            run=subprocess.run(argv,capture_output=True,text=True)
+            self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+            check=json.loads((state/'passes/emit-01/emitted-artifacts.json').read_text())
+            for row in check['modules']:
+                self.assertTrue((out/row['outputs']['.olean']['path']).is_file())
+            if number==2:
+                trace=out/'.lake/build/lib/lean/ProofReducerTrimmed.trace'
+                self.assertTrue(json.loads(trace.read_text()).get('synthetic'),
+                                'regression must actually exercise a Lake artifact-cache hit')

@@ -1,0 +1,8 @@
+{
+  "pid": 52769,
+  "command": "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B ${RUN_VOLUME}/stage1-runs/rh-archive-1209/run-component-candidate.py --candidate A005-source-restored --cohort ${RUN_VOLUME}/stage1-runs/rh-archive-1209/components/source-restored-cohort.json --until-utc 2026-12-08T15:41:18Z --build-until-utc 2026-12-08T12:51:18Z",
+  "sender": "this block coordinator",
+  "signal": "SIGTERM",
+  "reason": "time re-admission refuses remaining gate after import-context measurement",
+  "observed_utc": "2026-12-08T10:26:36.988036+00:00"
+}

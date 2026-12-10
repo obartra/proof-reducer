@@ -1,0 +1,23 @@
+{
+  "name": "warm-g-434-v5",
+  "started": 1796416423.6832361,
+  "free_before": 36207812608,
+  "minimum_free": 36092301312,
+  "peak_rss": 1937719296,
+  "floor": 15000000000,
+  "stop": 27000000000,
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "stage1.fixture.IntegrationFixtures.test_reference_class_a_affected_batches_share_one_warm_workspace"
+  ],
+  "free": 36092301312,
+  "elapsed": 113.24173378944397,
+  "exit_code": 0,
+  "free_after": 36092248064,
+  "wall_seconds": 113.74615979194641,
+  "sources_unchanged": true
+}

@@ -1,0 +1,216 @@
+{
+  "accepted_total": 247,
+  "attempted_commands": 4,
+  "attempts": [
+    {
+      "compiler_restored_commands": [],
+      "error": null,
+      "failure_phase": null,
+      "new_commands": [
+        11534,
+        11401,
+        11584,
+        11365
+      ],
+      "passed": true,
+      "predicted_seconds": 6036.0,
+      "seconds_per_affected_module": 3.0,
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001"
+    }
+  ],
+  "average_rebuild_seconds_per_new_accepted": 733.4928823959999,
+  "cost_limit": 51.2564633381277,
+  "free_after": 490200371200,
+  "held": [
+    {
+      "available_seconds": 7262.982787132263,
+      "lemma": 8260,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11412.0
+    },
+    {
+      "available_seconds": 7262.97744011879,
+      "lemma": 18957,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11430.0
+    },
+    {
+      "available_seconds": 7262.966380119324,
+      "lemma": 18980,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11430.0
+    },
+    {
+      "available_seconds": 7262.960952281952,
+      "lemma": 18981,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11430.0
+    },
+    {
+      "available_seconds": 7262.939488172531,
+      "lemma": 18092,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11436.0
+    },
+    {
+      "available_seconds": 7262.934393167496,
+      "lemma": 18108,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11436.0
+    },
+    {
+      "available_seconds": 7262.924119234085,
+      "lemma": 18111,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11436.0
+    },
+    {
+      "available_seconds": 7262.919064283371,
+      "lemma": 1617,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11436.0
+    },
+    {
+      "available_seconds": 7262.903635025024,
+      "lemma": 10639,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11439.0
+    },
+    {
+      "available_seconds": 7262.898527145386,
+      "lemma": 10653,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11439.0
+    },
+    {
+      "available_seconds": 7262.888325214386,
+      "lemma": 1196,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11445.0
+    },
+    {
+      "available_seconds": 7262.878061294556,
+      "lemma": 644,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11451.0
+    },
+    {
+      "available_seconds": 7262.873046159744,
+      "lemma": 652,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11451.0
+    },
+    {
+      "available_seconds": 7262.846125125885,
+      "lemma": 653,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11451.0
+    },
+    {
+      "available_seconds": 7262.841044187546,
+      "lemma": 18250,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11454.0
+    },
+    {
+      "available_seconds": 7262.830439329147,
+      "lemma": 13477,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11457.0
+    },
+    {
+      "available_seconds": 7262.824865102768,
+      "lemma": 18491,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11460.0
+    },
+    {
+      "available_seconds": 7262.808640241623,
+      "lemma": 682,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11463.0
+    },
+    {
+      "available_seconds": 7262.803369045258,
+      "lemma": 684,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11463.0
+    },
+    {
+      "available_seconds": 7262.792005300522,
+      "lemma": 692,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11463.0
+    },
+    {
+      "available_seconds": 7262.7858691215515,
+      "lemma": 220,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11469.0
+    },
+    {
+      "available_seconds": 7262.762233257294,
+      "lemma": 13547,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11472.0
+    },
+    {
+      "available_seconds": 7262.755782365799,
+      "lemma": 10530,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11481.0
+    },
+    {
+      "available_seconds": 7262.744093418121,
+      "lemma": 10060,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11484.0
+    },
+    {
+      "available_seconds": 7262.738687038422,
+      "lemma": 18115,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11493.0
+    },
+    {
+      "available_seconds": 7262.722705364227,
+      "lemma": 18121,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11493.0
+    },
+    {
+      "available_seconds": 7262.717182159424,
+      "lemma": 10422,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11496.0
+    },
+    {
+      "available_seconds": 7262.706191301346,
+      "lemma": 10111,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11502.0
+    },
+    {
+      "available_seconds": 7262.695169210434,
+      "lemma": 11609,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11544.0
+    },
+    {
+      "available_seconds": 7262.689861297607,
+      "lemma": 11612,
+      "reason": "whole-batch time admission",
+      "required_seconds": 11544.0
+    }
+  ],
+  "latest_trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-final-1206-001",
+  "mode": "wrapper",
+  "new_accepted": 4,
+  "project": "nonvanishing",
+  "rebuild_seconds": 2933.9715295839997,
+  "rebuilds": 1,
+  "restore_rate": null,
+  "restored_commands": [],
+  "retry_commands": 0,
+  "retry_rate": 0.0
+}

@@ -1,0 +1,174 @@
+{
+  "at": "2026-12-10T04:05:12.800785+00:00",
+  "baseline_passed": true,
+  "module_pass_gate_sha256": "2252662c914c0bd52257b973883a0d0b090634f29d6569d439cf7e642c233af7",
+  "module_pass": {
+    "declarations_scope": "exact for compiled closure; null when unbuilt modules exist",
+    "packages": {
+      "Zeta23": {
+        "after": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": null,
+          "files": 323,
+          "known_compiled_declarations": 6195,
+          "leanlean_tokens": 1151257,
+          "lines": 80911,
+          "modules_without_compiled_inventory": 132
+        }
+      }
+    },
+    "scope": "root package Lake modules",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 6162,
+          "files": 190,
+          "known_compiled_declarations": 6162,
+          "leanlean_tokens": 677650,
+          "lines": 48950,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": null,
+          "files": 323,
+          "known_compiled_declarations": 6195,
+          "leanlean_tokens": 1151257,
+          "lines": 80911,
+          "modules_without_compiled_inventory": 132
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          },
+          "module_pass": {
+            "declarations": null,
+            "files": 133,
+            "leanlean_tokens": 473607,
+            "lines": 31961
+          }
+        }
+      }
+    },
+    "total": {
+      "after": {
+        "declarations": 6162,
+        "files": 190,
+        "known_compiled_declarations": 6162,
+        "leanlean_tokens": 677650,
+        "lines": 48950,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": null,
+        "files": 323,
+        "known_compiled_declarations": 6195,
+        "leanlean_tokens": 1151257,
+        "lines": 80911,
+        "modules_without_compiled_inventory": 132
+      }
+    },
+    "unchanged_unbuilt_modules": 0
+  },
+  "timings": {
+    "baseline": 3083.7918100357056,
+    "module-closure": 3106.627923965454,
+    "cone": 181.05859184265137,
+    "inventories": 3539.488228082657,
+    "classify": 10.243515253067017
+  },
+  "classification": {
+    "cone_records": 3489,
+    "outside_cone_current": 2673,
+    "deletable_commands": 554,
+    "upper_bound_removal": {
+      "declarations": 980,
+      "files": 0,
+      "leanlean_tokens": 77459,
+      "lines": 5521
+    },
+    "sample_agreement": "189/200"
+  },
+  "bucket_record_counts": {
+    "deletable": 980,
+    "generated_helper_of_in_cone_command": 1564,
+    "instance": 19,
+    "syntax_attribute_scoped_initialize": 101,
+    "unmapped": 9
+  },
+  "independent_sample_passed": true,
+  "declaration_result": "pending; no final savings claimed"
+}

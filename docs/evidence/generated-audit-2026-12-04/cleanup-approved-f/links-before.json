@@ -1,0 +1,859 @@
+{
+  "links": [
+    {
+      "path": "${HOME}/stage1-runs/nonvanishing-current",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/result",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/grh-current",
+      "target": "${HOME}/stage1-runs/reference-1202/grh-final-prune/result",
+      "resolved": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/result",
+      "target": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "resolved": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/result",
+      "target": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/A/candidate",
+      "resolved": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/work",
+      "target": "${TMPDIR}",
+      "resolved": "${TMPDIR}"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-resume-434/result",
+      "target": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/A/candidate",
+      "resolved": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-resume-434/work",
+      "target": "${TMPDIR}",
+      "resolved": "${TMPDIR}"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/result",
+      "target": "work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-retained/result",
+      "target": "work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-retained/work",
+      "target": "../nonvanishing-m1/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-return-roundtrip-_b0ulhc0/destination/link",
+      "target": "/nonexistent-absolute-target",
+      "resolved": "/nonexistent-absolute-target"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/result",
+      "target": "work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/partial/link",
+      "target": "/nonexistent-absolute-target",
+      "resolved": "/nonexistent-absolute-target"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/archive-adoption-fixture-e2tah3or/payload/link",
+      "target": "/nonexistent-absolute-target",
+      "resolved": "/nonexistent-absolute-target"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations/result",
+      "target": "work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/result",
+      "target": "work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/result",
+      "target": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "resolved": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/followup-1202/grh/result",
+      "target": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "resolved": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/result",
+      "target": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "resolved": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/result",
+      "target": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "resolved": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-resumed-prune/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/grh-prune/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A1/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A1/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-relaxation-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-relaxation-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-relaxation-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-relaxation-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/lexical-probe/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/lexical-probe/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/lexical-probe/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/lexical-probe/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/finished/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/finished/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/finished/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/finished/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/accepted/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/accepted/evidence",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/evidence",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/evidence"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-audit-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-audit-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-relaxation-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-relaxation-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-relaxation-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-relaxation-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/finished/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/finished/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/finished/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/finished/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/accepted/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/accepted/evidence",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/evidence",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/evidence"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/warm-stopped/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-generated-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-generated-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-relaxation-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-relaxation-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-relaxation-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-relaxation-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/lexical-probe/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/lexical-probe/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/lexical-probe/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/lexical-probe/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/finished/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/finished/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/finished/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/finished/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/accepted/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/accepted/evidence",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/evidence",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/evidence"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-generated-retry-correct-path/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-stopped/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-stopped/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-generated-retry-correct-path/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-stopped/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-relaxation-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-relaxation-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-relaxation-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-relaxation-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/finished/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/finished/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/finished/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/finished/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/accepted/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/accepted/evidence",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/evidence",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/evidence"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-audit-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-audit-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-relaxation-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-relaxation-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-relaxation-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-relaxation-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/finished/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/finished/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/finished/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/finished/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/accepted/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/accepted/evidence",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/evidence",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/evidence"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/warm-generated-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/warm-generated-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-relaxation-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-relaxation-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-relaxation-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-relaxation-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/finished/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/finished/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/finished/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/finished/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/accepted/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/accepted/evidence",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/evidence",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/evidence"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/warm-generated-retry-correct-path/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/warm-generated-retry-correct-path/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/warm-stopped/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/warm-generated-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/warm-generated-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-relaxation-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-relaxation-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-relaxation-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-relaxation-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/result",
+      "target": "candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/finished/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/finished/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/finished/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/finished/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/accepted/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/accepted/evidence",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/evidence",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/evidence"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/work",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/warm-stopped/result",
+      "target": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/A/candidate",
+      "resolved": "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A2/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A2/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A3/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A3/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A4/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/grh-new-a/result",
+      "target": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "resolved": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/grh-new-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-tested-recovery/result",
+      "target": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+      "resolved": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-tested-recovery/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-new-a/result",
+      "target": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+      "resolved": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-new-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-lexical-small/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-lexical-small/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-retained-a/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-retained-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/result",
+      "target": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+      "resolved": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a/result",
+      "target": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+      "resolved": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/result",
+      "target": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+      "resolved": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-three-a/result",
+      "target": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+      "resolved": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-three-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-all-a/result",
+      "target": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "resolved": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-all-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-small-a/result",
+      "target": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+      "resolved": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-small-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-finish-a/result",
+      "target": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+      "resolved": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-finish-a/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/result",
+      "target": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+      "resolved": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/result",
+      "target": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+      "resolved": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202/grh-sweep/work",
+      "target": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work",
+      "resolved": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/work"
+    }
+  ],
+  "publication_markers": [
+    "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/A/published-workspace.json",
+    "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-relaxation-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/lexical-probe/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/finished/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-audit-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-relaxation-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/finished/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-relaxation-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/lexical-probe/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/finished/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-stopped/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-relaxation-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/finished/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-audit-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-relaxation-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/finished/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-relaxation-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/finished/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-relaxation-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/finished/A/published-workspace.json",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/A/published-workspace.json",
+    "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/published-workspace.json",
+    "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/published-workspace.json"
+  ]
+}

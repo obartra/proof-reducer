@@ -1,0 +1,7 @@
+{"binders":["x"],"body_deps":["Nat"],"context_equal":true,"kind":"def","module":"F","name":"ContextFixture.renamed","theorem":false,"type_deps":["Nat"],"universe_params":[]}
+{"binders":["n"],"body_deps":["Bool.true","Nat"],"context_equal":false,"kind":"def","module":"F","name":"ContextFixture.statement","theorem":false,"type_deps":["Nat","Bool"],"universe_params":[]}
+{"binders":["n"],"body_deps":["Nat"],"context_equal":true,"kind":"def","module":"F","name":"ContextFixture.implicit","theorem":false,"type_deps":["Nat"],"universe_params":[]}
+{"binders":["n"],"body_deps":["Nat"],"context_equal":true,"kind":"def","module":"F","name":"ContextFixture.unchanged","theorem":false,"type_deps":["Nat"],"universe_params":[]}
+{"binders":["α","inst"],"body_deps":["Inhabited","Inhabited.default"],"context_equal":true,"kind":"def","module":"F","name":"ContextFixture.instanceBinder","theorem":false,"type_deps":["Inhabited"],"universe_params":[]}
+{"binders":["α","β","a._@._internal._hyg.0"],"body_deps":[],"context_equal":false,"kind":"def","module":"F","name":"ContextFixture.levelOrder","theorem":false,"type_deps":[],"universe_params":["v","u"]}
+{"complete":"F","imports":["Init","Init","Init"]}

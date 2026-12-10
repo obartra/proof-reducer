@@ -1,0 +1,23 @@
+{
+  "service-state.json": {
+    "first_service_start_time": 1796752027.572782,
+    "last_completed_transaction": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+      "phase": "replay",
+      "wall_seconds": 5155.378051374981
+    },
+    "minimum_external_free": 336906285056,
+    "minimum_internal_free": 133138423808,
+    "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+    "observed_utc": "2026-12-09T13:39:30.991145+00:00",
+    "peak_rss_bytes": 13862191104,
+    "phase": "replay",
+    "started_utc": "2026-12-09T13:39:31.460384+00:00"
+  },
+  "rebuilt-replay-progress.json": {
+    "checked_modules": 87,
+    "complete": false,
+    "error": null,
+    "required_modules": 93
+  }
+}

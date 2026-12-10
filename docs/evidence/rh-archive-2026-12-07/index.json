@@ -1,0 +1,80 @@
+{
+  "at": 1796680568.622483,
+  "run_root": "${RUN_VOLUME}/stage1-runs/rh-archive-1207",
+  "artifacts": {
+    "size.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/measurement/size.json",
+      "sha256": "ad7de293b391511220b76581a11ea8cbe5988622bab141a7e2317b4f353948d9"
+    },
+    "cache-verification.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/cache-verify/cache-verification.json",
+      "sha256": "4a3fc463299df71b105d0c622644c13f03b85fbd957da492403bb9945b28557e"
+    },
+    "compiled-targets.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/measurement/compiled-targets.json",
+      "sha256": "5b01b2a60b73e640872cefd4a6fe1d3a93e8699bf5f146f372c71556b18cd895"
+    },
+    "cache-identity.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/cache-identity.json",
+      "sha256": "bbbc63b8a44fa66260236b2db428c22f169ffbdc5931677a3c275e5da1192c21"
+    },
+    "archive-pins.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/archive-pins.json",
+      "sha256": "394cb4e1b00a50a8977f9c5b6b239fc614a96ccb562d95d7a848a4180766eb63"
+    },
+    "pinned-checker.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/pinned-checker.json",
+      "sha256": "245a599bb354f0e130b2dbe59f77335a440ed776738ba686c4b29e8e3b932967"
+    },
+    "source-cache-links.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/source-cache-links.json",
+      "sha256": "12393824c214291941a092465db942bb936e867dd4d516b9b28f19be03bcfc97"
+    },
+    "ci-jobs.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/ci-47754545038-jobs.json",
+      "sha256": "cb639f06fcbf251d778affb7d1c644d5f7b2961c7b66f484ef04d24b84d30334"
+    },
+    "module-closure.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/measurement/module-closure.json",
+      "sha256": "101be982d7d6cb1aba4d9545b2157d9f540d5131e4c85259af71b9ddf1b3209b"
+    },
+    "warm-build.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/warm-build/warm-build.json",
+      "sha256": "8d2902eed7c54607413406c663efb47963146ee9794fca8a0c1163e801079dcd"
+    },
+    "ci-annotations.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/ci-47754545038-annotations.json",
+      "sha256": "20881e8c90ab2ae1457dce1024df34b861cf977da21671371560fb01876d2030"
+    },
+    "kernel-canary.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/kernel-canary-summary.json",
+      "sha256": "50b6367ea7eb1a21864aedb71da39c74628915827b1468c0249c3dcc850036d6"
+    },
+    "recovery.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/recovery-20261207.json",
+      "sha256": "11caf8078c9a35cde06aa9ded550e7796b565c5753eb8953be5ac4b42af14c5b"
+    },
+    "recovery-checkpoint-audit.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/recovery-checkpoint-audit.json",
+      "sha256": "4f406114096a0d048745ce21d1796e20010269ab3e778fe32a7204df18bde136"
+    },
+    "kernel-final.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/evidence/kernel-recovered-summary.json",
+      "sha256": "2efe365b195eccc58a46c56e015bd5cf8ae78263f5373408190f2fc19b4bc282"
+    },
+    "resource-final.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/block-recovery-final.json",
+      "sha256": "1928bcd7faa6d20d50a93f1794f4c6cf989798158d4e61c8cc24a6497cb28811"
+    },
+    "gate-status.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/gate-status.json",
+      "sha256": "57fda5ee7977da89eee4e404607536bd6308b17d3f792aed42af6df093499c05"
+    },
+    "resume-command-v11.json": {
+      "retained_path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/resume-command-v11.json",
+      "sha256": "91ccb7354af12538268c2797de237bf30ac43a3b6dd8fb8d76cd2c5dd457c770"
+    }
+  },
+  "no_source_changes": true,
+  "archive_kernel_gate_passed": false
+}

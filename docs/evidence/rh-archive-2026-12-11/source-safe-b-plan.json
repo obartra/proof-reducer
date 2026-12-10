@@ -1,0 +1,34 @@
+{
+  "archive_token_fraction": 0.03144010765752529,
+  "canary": 21,
+  "edited": 301,
+  "estimate": {
+    "active_one_worker_seconds": 364799.664790278,
+    "finalization_seconds": 4600.0,
+    "ideal_four_worker_seconds": 94649.9161975695,
+    "kernel_worker_seconds": 307537.60910903773,
+    "max_import_context": 186200,
+    "memory_adjusted_four_worker_seconds": 252273.61913188396,
+    "projected": true,
+    "rebuild_modules": 1035,
+    "source_worker_seconds": 52662.05568124027
+  },
+  "net": {
+    "bytes": 33120800,
+    "lines": 464981,
+    "modules": 7389,
+    "physical_lines": 510580,
+    "tokens": 7455174
+  },
+  "payload": {
+    "bytes": 33873579,
+    "lines": 473017,
+    "modules": 7389,
+    "physical_lines": 518616,
+    "tokens": 7455174
+  },
+  "plan_sha256": "fc942ea0bd8f73319a71f27715a66e23084230b6b170a2e08a040dc3e7322e88",
+  "rebuild": 1035,
+  "wall_seconds": 6.054396082996391,
+  "window": 52
+}

@@ -1,0 +1,13 @@
+{
+  "clone_file_entries": 1016518,
+  "baseline_logical_bytes": 108956133509,
+  "clone_metadata_budget": 16721739776,
+  "rebuild_outputs_existing_bytes": 76406785991,
+  "by_type": {
+    ".c": 766328088,
+    ".ilean": 3473764023,
+    ".olean": 72166693880
+  },
+  "candidate_growth_estimate": 178125246350,
+  "method": "APFS clone 16KiB per recorded file + 64MiB, twice existing rebuilt outputs for pending+promoted copies, 8GiB inventory/audit reserve; estimate, not allocated-size usage cap"
+}

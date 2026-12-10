@@ -1,0 +1,652 @@
+{
+  "observed_utc": "2026-12-09T08:05:56.790600+00:00",
+  "scope": "owned project coordinators only; no other host writers investigated",
+  "checks": [
+    {
+      "pid": 30540,
+      "environment": {
+        "TMPDIR": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/tmp",
+        "XDG_CACHE_HOME": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/cache",
+        "LAKE_CACHE_DIR": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/cache/lake",
+        "LEAN_SYSROOT": "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64",
+        "STAGE1_STREAM_CACHE": "${RUN_VOLUME}/stage1-runs/overnight-1201/native-helper-cache",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "writable_open_paths": [
+        {
+          "fd": "1",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796802533991512000-component.log"
+        },
+        {
+          "fd": "2",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796802533991512000-component.log"
+        },
+        {
+          "fd": "3",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/heavy.lock"
+        },
+        {
+          "fd": "4",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/heavy.lock"
+        },
+        {
+          "fd": "5",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/service-transaction.lock"
+        },
+        {
+          "fd": "6",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/rebuilt-replay.sqlite3"
+        },
+        {
+          "fd": "7",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/rebuilt-replay.sqlite3-wal"
+        },
+        {
+          "fd": "8",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/rebuilt-replay.sqlite3-shm"
+        },
+        {
+          "fd": "9",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/1796802534863678000-replay-rebuilt-chunk.log"
+        },
+        {
+          "fd": "10",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/1796802534860598000-rebuilt-kernel.stdout"
+        }
+      ]
+    },
+    {
+      "pid": 67774,
+      "environment": {
+        "TMPDIR": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/tmp",
+        "XDG_CACHE_HOME": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/cache",
+        "LAKE_CACHE_DIR": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/cache/lake",
+        "LEAN_SYSROOT": "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64",
+        "STAGE1_STREAM_CACHE": "${RUN_VOLUME}/stage1-runs/overnight-1201/native-helper-cache",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "writable_open_paths": [
+        {
+          "fd": "1",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796755391371288000-scheduler.log"
+        },
+        {
+          "fd": "2",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796755391371288000-scheduler.log"
+        },
+        {
+          "fd": "3",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/scheduler.lock"
+        },
+        {
+          "fd": "4",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/heavy.lock"
+        },
+        {
+          "fd": "5",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796755391719488000-component.log"
+        },
+        {
+          "fd": "6",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796755391722927000-baseline-replay.log"
+        },
+        {
+          "fd": "7",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796757824274841000-component.log"
+        },
+        {
+          "fd": "8",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796760075311668000-component.log"
+        },
+        {
+          "fd": "9",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796761752825381000-component.log"
+        },
+        {
+          "fd": "10",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796764621827218000-component.log"
+        },
+        {
+          "fd": "11",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796768345769098000-component.log"
+        },
+        {
+          "fd": "12",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796771565163694000-component.log"
+        },
+        {
+          "fd": "13",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796774671579907000-component.log"
+        },
+        {
+          "fd": "14",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796777190454646000-component.log"
+        },
+        {
+          "fd": "15",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796779980067559000-component.log"
+        },
+        {
+          "fd": "16",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796782918376834000-component.log"
+        },
+        {
+          "fd": "17",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796785992209618000-component.log"
+        },
+        {
+          "fd": "18",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789124814624000-component.log"
+        },
+        {
+          "fd": "19",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789295434495000-component.log"
+        },
+        {
+          "fd": "20",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789302121101000-component.log"
+        },
+        {
+          "fd": "21",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789448305254000-component.log"
+        },
+        {
+          "fd": "22",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789479510373000-component.log"
+        },
+        {
+          "fd": "23",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789511157459000-component.log"
+        },
+        {
+          "fd": "24",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789542924626000-component.log"
+        },
+        {
+          "fd": "25",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789574720681000-component.log"
+        },
+        {
+          "fd": "26",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789608794226000-component.log"
+        },
+        {
+          "fd": "27",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789637716523000-component.log"
+        },
+        {
+          "fd": "28",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789668450570000-component.log"
+        },
+        {
+          "fd": "29",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789702679399000-component.log"
+        },
+        {
+          "fd": "30",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789726198714000-component.log"
+        },
+        {
+          "fd": "31",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789752588270000-component.log"
+        },
+        {
+          "fd": "32",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789806796845000-component.log"
+        },
+        {
+          "fd": "33",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789856450859000-component.log"
+        },
+        {
+          "fd": "34",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789905751834000-component.log"
+        },
+        {
+          "fd": "35",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796789951449438000-component.log"
+        },
+        {
+          "fd": "36",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790001318057000-component.log"
+        },
+        {
+          "fd": "37",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790041932447000-component.log"
+        },
+        {
+          "fd": "38",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790086178183000-component.log"
+        },
+        {
+          "fd": "39",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790146056091000-component.log"
+        },
+        {
+          "fd": "40",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790201397257000-component.log"
+        },
+        {
+          "fd": "41",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790265166359000-component.log"
+        },
+        {
+          "fd": "42",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790308327438000-component.log"
+        },
+        {
+          "fd": "43",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790338894518000-component.log"
+        },
+        {
+          "fd": "44",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790369425931000-component.log"
+        },
+        {
+          "fd": "45",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790407672624000-component.log"
+        },
+        {
+          "fd": "46",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790449703402000-component.log"
+        },
+        {
+          "fd": "47",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790486958151000-component.log"
+        },
+        {
+          "fd": "48",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790529915520000-component.log"
+        },
+        {
+          "fd": "49",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790566921721000-component.log"
+        },
+        {
+          "fd": "50",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790601011627000-component.log"
+        },
+        {
+          "fd": "51",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790638519650000-component.log"
+        },
+        {
+          "fd": "52",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790681643873000-component.log"
+        },
+        {
+          "fd": "53",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790723640462000-component.log"
+        },
+        {
+          "fd": "54",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790760254915000-component.log"
+        },
+        {
+          "fd": "55",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790799375860000-component.log"
+        },
+        {
+          "fd": "56",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790838897758000-component.log"
+        },
+        {
+          "fd": "57",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790884168063000-component.log"
+        },
+        {
+          "fd": "58",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790923055606000-component.log"
+        },
+        {
+          "fd": "59",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796790972222015000-component.log"
+        },
+        {
+          "fd": "60",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791047366271000-component.log"
+        },
+        {
+          "fd": "61",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791146896629000-component.log"
+        },
+        {
+          "fd": "62",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791363412685000-component.log"
+        },
+        {
+          "fd": "63",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791601440492000-component.log"
+        },
+        {
+          "fd": "64",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791693297685000-component.log"
+        },
+        {
+          "fd": "65",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791772861725000-component.log"
+        },
+        {
+          "fd": "66",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791838510134000-component.log"
+        },
+        {
+          "fd": "67",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796791984522780000-component.log"
+        },
+        {
+          "fd": "68",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796792093946104000-component.log"
+        },
+        {
+          "fd": "69",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796792171669898000-component.log"
+        },
+        {
+          "fd": "70",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796792263456157000-component.log"
+        },
+        {
+          "fd": "71",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796792377805264000-component.log"
+        },
+        {
+          "fd": "72",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796792520518916000-component.log"
+        },
+        {
+          "fd": "73",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796792631473585000-component.log"
+        },
+        {
+          "fd": "74",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796792849386068000-component.log"
+        },
+        {
+          "fd": "75",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796793064862589000-component.log"
+        },
+        {
+          "fd": "76",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796793174290337000-component.log"
+        },
+        {
+          "fd": "77",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796793400207959000-component.log"
+        },
+        {
+          "fd": "78",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796793815489012000-component.log"
+        },
+        {
+          "fd": "79",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796794220641108000-component.log"
+        },
+        {
+          "fd": "80",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796794667323389000-component.log"
+        },
+        {
+          "fd": "81",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796795218269128000-component.log"
+        },
+        {
+          "fd": "82",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796795743954760000-component.log"
+        },
+        {
+          "fd": "83",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796796287491377000-component.log"
+        },
+        {
+          "fd": "84",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796796565538318000-component.log"
+        },
+        {
+          "fd": "85",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796796787533066000-component.log"
+        },
+        {
+          "fd": "86",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796797180279603000-component.log"
+        },
+        {
+          "fd": "87",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796797531006592000-component.log"
+        },
+        {
+          "fd": "88",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796797795286364000-component.log"
+        },
+        {
+          "fd": "89",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796798057481012000-component.log"
+        },
+        {
+          "fd": "90",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796798320627880000-component.log"
+        },
+        {
+          "fd": "91",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796798411373972000-component.log"
+        },
+        {
+          "fd": "92",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796798460180983000-component.log"
+        },
+        {
+          "fd": "93",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796798600990577000-component.log"
+        },
+        {
+          "fd": "94",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796798858836385000-component.log"
+        },
+        {
+          "fd": "95",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796799230312862000-component.log"
+        },
+        {
+          "fd": "96",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796799829489589000-component.log"
+        },
+        {
+          "fd": "97",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796800400451186000-component.log"
+        },
+        {
+          "fd": "98",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796800611360335000-component.log"
+        },
+        {
+          "fd": "99",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796800856445172000-component.log"
+        },
+        {
+          "fd": "100",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796801755615195000-component.log"
+        },
+        {
+          "fd": "101",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796802533991512000-component.log"
+        }
+      ]
+    },
+    {
+      "pid": 67881,
+      "environment": {
+        "TMPDIR": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/tmp",
+        "XDG_CACHE_HOME": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/cache",
+        "LAKE_CACHE_DIR": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/cache/lake",
+        "LEAN_SYSROOT": "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64",
+        "STAGE1_STREAM_CACHE": "${RUN_VOLUME}/stage1-runs/overnight-1201/native-helper-cache",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "writable_open_paths": [
+        {
+          "fd": "1",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796755391722927000-baseline-replay.log"
+        },
+        {
+          "fd": "2",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/logs/1796755391722927000-baseline-replay.log"
+        },
+        {
+          "fd": "3",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/coordinator.lock"
+        },
+        {
+          "fd": "4",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/heavy.lock"
+        },
+        {
+          "fd": "5",
+          "access": "w",
+          "path": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/heavy.lock"
+        },
+        {
+          "fd": "6",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/kernel.sqlite3"
+        },
+        {
+          "fd": "7",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/kernel.sqlite3-wal"
+        },
+        {
+          "fd": "8",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/kernel.sqlite3-shm"
+        },
+        {
+          "fd": "10",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/native-copy/copy.sqlite3-wal"
+        },
+        {
+          "fd": "11",
+          "access": "u",
+          "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/native-copy/copy.sqlite3-shm"
+        }
+      ]
+    }
+  ],
+  "internal_free": 143510855680,
+  "external_free": 343535382528
+}

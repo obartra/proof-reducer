@@ -1,0 +1,3353 @@
+{
+  "candidate_sha256": "ce6be7e30a0c4e84c9fafde3fa36b4cc450e7a2df80252c7021e1ec71f4585d0",
+  "canonical_owner_changes": [],
+  "expected_sha256": "c8a681e89adf86e646eb3fde950a5511badb348ccf4ca8f23e164438192f1eef",
+  "passed": true,
+  "records_after": 49092,
+  "records_before": 52554,
+  "removed_helper_copies": [
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+      "key": [
+        "OAI",
+        "ConcreteTraceCRT",
+        "ringOfIntegersEquivCoordinateSubring",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+      "key": [
+        "OAI",
+        "ConcreteTraceCRT",
+        "ringOfIntegersEquivCoordinateSubring",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.LatticeCount",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Arithmetic",
+        "LatticeCount",
+        0,
+        "OAI",
+        "AnalyticBridge",
+        "CRTChoice",
+        "childPair",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Arithmetic.LatticeCount"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+      "key": [
+        "OAI",
+        "ShortDraftTrace",
+        "eisensteinSubring",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+      "key": [
+        "OAI",
+        "ShortDraftTrace",
+        "eisensteinSubring",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+      "key": [
+        "OAI",
+        "ShortDraftTrace",
+        "eisensteinSubring",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+      "key": [
+        "OAI",
+        "ShortDraftTrace",
+        "eisensteinSubring",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+      "key": [
+        "OAI",
+        "ShortDraftTrace",
+        "eisensteinSubring",
+        "_proof_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+      "key": [
+        "OAI",
+        "ShortDraftTrace",
+        "lamEis",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.CrossFactorization",
+      "key": [
+        "OAI",
+        "QuadraticMainBoundaryFibers",
+        "boundaryCoefficient",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.CrossFactorization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.CrossFactorization",
+      "key": [
+        "OAI",
+        "QuadraticMainBoundaryFibers",
+        "productIdeal",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.CrossFactorization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.CrossFactorization",
+      "key": [
+        "OAI",
+        "QuadraticMainBoundaryFibers",
+        "productIdeal",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.CrossFactorization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.CubeLabels",
+      "key": [
+        "OAI",
+        "QuadraticDivisorCancellation",
+        "normalizedRow",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.CubeLabels"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.CubeLabels",
+      "key": [
+        "OAI",
+        "QuadraticDivisorCancellation",
+        "normalizedRow",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.CubeLabels"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+      "key": [
+        "OAI",
+        "InitialMeanSquare",
+        "newLabel",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+      "key": [
+        "OAI",
+        "InitialMeanSquare",
+        "newLabel",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+      "key": [
+        "OAI",
+        "InitialMeanSquare",
+        "newRow",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+      "key": [
+        "OAI",
+        "InitialMeanSquare",
+        "oldCommon",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.QuantitativePassage",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "canonicalCubeFirstBlock",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.QuantitativePassage"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.QuantitativePassage",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "canonicalCubeFirstBlock",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.QuantitativePassage"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.ResidualSectors",
+      "key": [
+        "OAI",
+        "SecondPassIntegration",
+        "residualColumnScale",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.ResidualSectors"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "firstCoreSquarefreeBudget",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "firstCoreSquarefreeBudget",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "firstCoreSquarefreeBudget",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "firstCoreSquarefreeBudget",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "firstCoreSquarefreeBudget",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer",
+      "key": [
+        "OAI",
+        "SecondPassArithmetic",
+        "secondSquarefreeLogNormalizedEnergy",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.CubicSieve.SquarefreeTransfer"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Cusp.ResiduesModThree",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "unitCuspIndexEquiv",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Cusp.ResiduesModThree"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Cusp.ResiduesModThree",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "unitCuspIndexEquiv",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Cusp.ResiduesModThree"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Cusp.ResiduesModThree",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "unitCuspIndexEquiv",
+        "_simp_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Cusp.ResiduesModThree"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Descent.FirstMarkedColumns",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "wholeMarkedTest",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Descent.FirstMarkedColumns"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Descent.FirstMarkedZero",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "wholeMarkedTest",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Descent.FirstMarkedZero"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Descent.Hybrid",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "doubleMaskDivisorTerm",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Descent.Hybrid"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Descent.SecondSourceAttachment",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "secondSourceParentEquiv",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Descent.SecondSourceAttachment"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Descent.WholePriorityPrincipal",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "wholePriorityPrincipalEnergy",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Descent.WholePriorityPrincipal"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Descent.WholePriorityPrincipal",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "wholePriorityPrincipalEnergy",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Descent.WholePriorityPrincipal"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Descent.WholePriorityPrincipal",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "wholePriorityPrincipalEnergy",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Descent.WholePriorityPrincipal"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.CanonicalSlots",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "idealSlotOfPrimary",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.CanonicalSlots"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.CanonicalSlots",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "idealSlotOfPrimary",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.CanonicalSlots"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.FinalAssemblyMomentInput",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeFinalAssembly",
+        "RawMomentInput",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.FinalAssemblyMomentInput"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.FiniteProductBounds",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeFiniteProductBounds",
+        "selectedBound",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.FiniteProductBounds"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.FiniteProductBounds",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeFiniteProductBounds",
+        "selectedMultiplier",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.FiniteProductBounds"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.GaussianSeminorm",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianDyadicSchwartz",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianSeminorm"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowGramBaseWindow",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowGramSchwartz",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowGramSchwartz",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowGramSchwartz",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowGramHeight"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Detector.LowRow",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "wholeIdealMask",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowRow"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "kernelLevelHomeomorph",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "kernelLevelHomeomorph",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "kernelLevelHomeomorph",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "kernelLevelUnitary",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.ConjugateLevelAction"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.CubeEigenrelation",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeCommonLeg",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.CubeEigenrelation"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.FullFrequencyExpansion",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "fixedCuspRepresentative",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.FullFrequencyExpansion"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.FullFrequencyExpansion",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "fixedCuspSector",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.FullFrequencyExpansion"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeCoverMatrix",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeCoverMatrix",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeCoverMatrix",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeCoverMatrix",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_7"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_8"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Correspondence",
+        "_proof_9"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence",
+      "key": [
+        "OAI",
+        "CubicKubota",
+        "cubeInverseL2Pullback",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.InverseCorrespondence"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.RamifiedNormWeights",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "unitsRingEquiv",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.RamifiedNormWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.SmoothTests",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "kernelDefectSmoothTest",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.SmoothTests"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Eisenstein.SourceCuspKernels",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "finiteReflectedSourceTerm",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Eisenstein.SourceCuspKernels"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GammaDetectorExpansion",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "GammaDetectorExpansion",
+        "pairTail",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GammaDetectorExpansion"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.CompletedDyadicRows",
+      "key": [
+        "OAI",
+        "CompletedGauss",
+        "normalizedCuspAmplitude",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.CompletedDyadicRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.CompletedDyadicRows",
+      "key": [
+        "OAI",
+        "CompletedGauss",
+        "normalizedCuspAmplitude",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.CompletedDyadicRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "LocalProductAssembly",
+        0,
+        "OAI",
+        "ActualEisensteinCubic",
+        "localA5Kernel",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "LocalProductAssembly",
+        0,
+        "OAI",
+        "ActualEisensteinCubic",
+        "localA5Kernel",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "LocalProductAssembly",
+        0,
+        "OAI",
+        "ActualEisensteinCubic",
+        "localA5Output",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "LocalProductAssembly",
+        0,
+        "OAI",
+        "ActualEisensteinCubic",
+        "localA5Output",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.LocalProductAssembly"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.QuadraticTrace",
+      "key": [
+        "OAI",
+        "ActualEisensteinCubic",
+        "quadraticGammaRational",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.QuadraticTrace"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.QuadraticTrace",
+      "key": [
+        "OAI",
+        "ActualEisensteinCubic",
+        "quadraticGammaRational",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.QuadraticTrace"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase",
+      "key": [
+        "OAI",
+        "ActualEisensteinCubic",
+        "quadraticGammaNegTraceLambda",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase",
+      "key": [
+        "OAI",
+        "PoissonFirstLocal",
+        "newFactorRing",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase",
+      "key": [
+        "OAI",
+        "PoissonFirstLocal",
+        "oldFactorRing",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase",
+      "key": [
+        "OAI",
+        "PoissonFirstLocal",
+        "quotientUnitMask",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "RamifiedTracePhase",
+        0,
+        "OAI",
+        "ShortDraftCusp",
+        "cuspMatrix",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "RamifiedTracePhase",
+        0,
+        "OAI",
+        "ShortDraftCusp",
+        "unramifiedH",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "RamifiedTracePhase",
+        0,
+        "OAI",
+        "ShortDraftCusp",
+        "unramifiedHInv",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.SecondPoissonScale",
+      "key": [
+        "OAI",
+        "ConcretePrimeRowBridge",
+        "residualSexticRow",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.SecondPoissonScale"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.SecondPoissonScale",
+      "key": [
+        "OAI",
+        "ConcretePrimeRowBridge",
+        "residualSexticRow",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.SecondPoissonScale"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization",
+      "key": [
+        "OAI",
+        "ConcreteBreveE",
+        "normalizedTraceGaussProduct",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization",
+      "key": [
+        "OAI",
+        "ConcreteBreveE",
+        "normalizedTraceGaussProduct",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization",
+      "key": [
+        "OAI",
+        "ConcreteBreveE",
+        "normalizedTraceGaussProduct",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization",
+      "key": [
+        "OAI",
+        "ConcreteBreveE",
+        "normalizedTraceGaussProduct",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization",
+      "key": [
+        "OAI",
+        "ConcreteBreveE",
+        "normalizedTraceGaussProduct",
+        "_proof_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows",
+      "key": [
+        "OAI",
+        "thetaGammaSeven",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows",
+      "key": [
+        "OAI",
+        "thetaGammaSeven",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows",
+      "key": [
+        "OAI",
+        "thetaGammaSeven",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "ThetaLocalRows",
+        0,
+        "OAI",
+        "PSeven",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "GaussSum",
+        "ThetaLocalRows",
+        0,
+        "OAI",
+        "pSeven",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.GaussSum.ThetaLocalRows"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Hecke.DetectorAmplitudeFirst",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeDetectorAmplitudeFirst",
+        "classWitness",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Hecke.DetectorAmplitudeFirst"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Hecke.DetectorAmplitudeFirst",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeDetectorAmplitudeFirst",
+        "classWitness",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Hecke.DetectorAmplitudeFirst"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Hecke.DetectorAmplitudeFirst",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeDetectorAmplitudeFirst",
+        "classWitness",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Hecke.DetectorAmplitudeFirst"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Hecke.LocalEulerIdentities",
+      "key": [
+        "OAI",
+        "ShortDraftHeckeBridge",
+        "prefixCoeff",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Hecke.LocalEulerIdentities"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialExcludedGeometry",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialExcludedGeometry",
+        "adjustedLength",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialExcludedGeometry"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialExcludedGeometry",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialExcludedGeometry",
+        "adjustedLength",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialExcludedGeometry"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialExcludedGeometry",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialExcludedGeometry",
+        "adjustedLength",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialExcludedGeometry"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialOverlap",
+        "overlapEquiv",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialOverlap",
+        "overlapEquiv",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialOverlap",
+        "overlapEquiv",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialOverlap",
+        "overlapEquiv",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialOverlap",
+        "overlapEquiv",
+        "_proof_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialOverlap",
+        "overlapEquiv",
+        "_proof_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialOverlap"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.PrincipalEnergy",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InversePrincipalEnergy",
+        "outsideCutoff",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.PrincipalEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.TerminalWidths",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseTerminalWidths",
+        "canonicalDualWidth",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.TerminalWidths"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseWholePriorityRapidTail",
+        "wholeFreshError",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseWholePriorityRapidTail",
+        "wholePriorityTailEnergy",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseWholePriorityRapidTail",
+        "wholePriorityTailEnergy",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseWholePriorityRapidTail",
+        "wholePriorityTailEnergy",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseWholePriorityRapidTail",
+        "wholePriorityTailEnergy",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Inversion.WholePriorityRapidTail"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.MeanSquare.TransformedColumns",
+      "key": [
+        "OAI",
+        "InitialMeanSquare",
+        "transformedColumn",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.MeanSquare.TransformedColumns"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.MeanSquare.TransformedColumns",
+      "key": [
+        "OAI",
+        "InitialMeanSquare",
+        "transformedColumn",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.MeanSquare.TransformedColumns"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_7"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_8"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "eq_9"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_7"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_8"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "eq_9"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1",
+        "splitter"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstCoeff",
+        "match_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_7"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_8"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "firstLogs",
+        "eq_9"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "eq_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "eq_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "eq_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "eq_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "eq_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "eq_7"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "eq_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "eq_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "eq_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "eq_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "eq_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "eq_7"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1",
+        "splitter"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondCoeff",
+        "match_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondLogs",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondLogs",
+        "eq_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondLogs",
+        "eq_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondLogs",
+        "eq_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondLogs",
+        "eq_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondLogs",
+        "eq_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights",
+      "key": [
+        "_private",
+        "OAI",
+        "NumberTheory",
+        "DirichletL",
+        "Mellin",
+        "CompactWeights",
+        0,
+        "OAI",
+        "TwoPassProfiles",
+        "secondLogs",
+        "eq_7"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.CompactWeights"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.ExponentialSmoothing",
+      "key": [
+        "OAI",
+        "AnalyticBridge",
+        "finalExponent1",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.ExponentialSmoothing"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.ExponentialSmoothing",
+      "key": [
+        "OAI",
+        "AnalyticBridge",
+        "localExponent",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.ExponentialSmoothing"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.ExponentialSmoothing",
+      "key": [
+        "OAI",
+        "ShortDraftMellin",
+        "mobiusExpSum",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.ExponentialSmoothing"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.LocalNonvanishing",
+      "key": [
+        "OAI",
+        "TargetLocalReduction",
+        "LocalExponentialMobiusBound",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.LocalNonvanishing"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.LocalNonvanishing",
+      "key": [
+        "OAI",
+        "TargetLocalReduction",
+        "LocalExponentialMobiusBound",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.LocalNonvanishing"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.LogProfiles",
+      "key": [
+        "OAI",
+        "ShortDraftMellin",
+        "ExponentialMobiusPowerBound",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.LogProfiles"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Mellin.LogProfiles",
+      "key": [
+        "OAI",
+        "ShortDraftMellin",
+        "ExponentialMobiusPowerBound",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Mellin.LogProfiles"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentCommonRadiusSaving",
+        "errorLoss",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentCommonRadiusSaving",
+        "errorLoss",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentCommonRadiusSaving",
+        "errorLoss",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentCommonRadiusSaving",
+        "errorLoss",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentCommonRadiusSaving",
+        "errorLoss",
+        "_proof_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentCommonRadiusSaving",
+        "errorLoss",
+        "_proof_6"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentCommonRadiusSaving",
+        "errorLoss",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.CommonRadiusSaving"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.DetectorPlainSlotProfile",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentDetectorPlainSlotProfile",
+        "slotSchwartz",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.DetectorPlainSlotProfile"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.DetectorPlainSlotProfile",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentDetectorPlainSlotProfile",
+        "slotSchwartz",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.DetectorPlainSlotProfile"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.DetectorPlainSlotProfile",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentDetectorPlainSlotProfile",
+        "slotSchwartz",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.DetectorPlainSlotProfile"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentDivisorBoundary",
+        "extractedProduct",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentDivisorBoundary",
+        "extractedProduct",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentDivisorBoundary",
+        "formalReduction",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentDivisorBoundary",
+        "formalReduction",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.DivisorBoundary"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FiniteProfileExceptionalStability",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFiniteProfileExceptional",
+        "logWindowMultiply",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FiniteProfileExceptionalStability"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FiniteProfileExceptionalStability",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFiniteProfileExceptional",
+        "logWindowMultiply",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FiniteProfileExceptionalStability"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FiniteProfileExceptionalStability",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFiniteProfileExceptional",
+        "logWindowMultiply",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FiniteProfileExceptionalStability"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstMaskedFamily",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstMaskedFamily",
+        "rayHeight",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstMaskedFamily"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstMixedAllowance",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstMixedAllowance",
+        "columnSaving",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstMixedAllowance"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "allocatedPolynomial",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "leftChild",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "leftChild",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "rightChild",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceCanonicalData"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceFixedEnergy",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "rightChild",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceFixedEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "commonWindow",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "commonWindow",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "commonWindow",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "commonWindow",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindow"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindowColumns",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalSource",
+        "commonWindow",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalSourceWindowColumns"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorEnergy",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstSectorEnergy",
+        "fixedFirstSum",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorEnergy",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstSectorEnergy",
+        "fixedFirstSum",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstSectorEnergy",
+        "fixedFirstSum",
+        "congr_simp"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstSectorTransform",
+        "sectorFixedTransform",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstSectorTransform",
+        "sectorFixedTransform",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstSectorTransform",
+        "sectorFixedTransform",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstSectorTransform"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.NaturalFixedRaySourcePrimeGate",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentNaturalFixedRaySource",
+        "relativeBase",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.NaturalFixedRaySourcePrimeGate"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.OriginalReflectionErrorMass",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentOriginalReflectionErrorMass",
+        "remainingMultiplier",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.OriginalReflectionErrorMass"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.SecondBlockCount",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentSecondBlockCount",
+        "commonSubsetLabel",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.SecondBlockCount"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Moments.SecondInputCapacitySource",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentSecondInputCapacitySource",
+        "fixedLoss",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Moments.SecondInputCapacitySource"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Poisson.LatticeEnvelopes",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "InequivalentCusps",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Poisson.LatticeEnvelopes"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Poisson.LatticeEnvelopes",
+      "key": [
+        "OAI",
+        "CubicEisenstein",
+        "cuspHoroball",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Poisson.LatticeEnvelopes"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeCounting.RayAsymptotic",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "PNT",
+        "RayAsymptotic",
+        "classCoeff",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeCounting.RayAsymptotic"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeCounting.RayAsymptotic",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "PNT",
+        "RayAsymptotic",
+        "remainder",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeCounting.RayAsymptotic"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeRows.CentralFiniteError",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "finiteCentralRectangleRows",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CentralFiniteError"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeRows.CentralFiniteError",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "finiteCentralRectangleRows",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CentralFiniteError"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeRows.CentralFiniteError",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "finiteCentralRectangleRows",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CentralFiniteError"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeRows.Origin",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "continuedHighSeries",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.Origin"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeRows.Origin",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "continuedHighSeries",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.Origin"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeRows.Series",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "continuedSeries",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.Series"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrimeRows.Series",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "continuedSeries",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.Series"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.PrincipalMellinGrowth",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "PrincipalMellinGrowth",
+        "zAmplitude",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.PrincipalMellinGrowth"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.GcdReduction",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "rayGramMatrix",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.GcdReduction"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.GcdReduction",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "thirdNorm",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.GcdReduction"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.GcdReduction",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "thirdNorm",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.GcdReduction"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.LogarithmicSectors",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "dualPrincipalErrorSum",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.LogarithmicSectors"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.LogarithmicSectors",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "lowPrincipalErrorSum",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.LogarithmicSectors"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.LogarithmicSectors",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "lowPrincipalErrorSum",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.LogarithmicSectors"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference",
+      "key": [
+        "OAI",
+        "QuadraticMainTermDifference",
+        "divisorSum",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference",
+      "key": [
+        "OAI",
+        "QuadraticMainTermDifference",
+        "normCutoff",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference",
+      "key": [
+        "OAI",
+        "QuadraticMainTermDifference",
+        "normCutoff",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference",
+      "key": [
+        "OAI",
+        "QuadraticMainTermDifference",
+        "normCutoff",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.MainTermDifference"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "dualMiddleConstant",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "originalMiddleConstant",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "originalMiddleConstant",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "originalMiddleConstant",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives",
+      "key": [
+        "OAI",
+        "CanonicalQuadraticSieve",
+        "originalMiddleConstant",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.SpatialDerivatives"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "activeTupleReflectedRow",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "activeTupleReflectedRow",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "activeTupleReflectedRow",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "activeTupleReflectedRow",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "activeTupleReflectedRow",
+        "_proof_5"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.ActiveProducts"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.CanonicalPool",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "canonicalFrozenFamily",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.CanonicalPool"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.CanonicalPool",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "canonicalFrozenFamily",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.CanonicalPool"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.CanonicalPool",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "canonicalFrozenFamily",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.CanonicalPool"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.FixedLevel",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "reflectionSourceConductor",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.FixedLevel"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.FixedLevel",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "reflectionSourceConductor",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.FixedLevel"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.FixedLevel",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "reflectionSourceConductor",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.FixedLevel"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "markedCuspSource",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "markedCuspSource",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "markedRowExponent",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "markedRowExponent",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.MarkedActualSource"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.MarkedLevel",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "markedRowExponent",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.MarkedLevel"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "originalCanonicalControlled",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "originalCanonicalControlled",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "originalCanonicalControlled",
+        "_proof_3"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseReflectedPhase",
+        "originalCanonicalControlled",
+        "_proof_4"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Reflection.OriginalTransport"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy",
+      "key": [
+        "OAI",
+        "CompletedGauss",
+        "fractionalThetaPoint",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy",
+      "key": [
+        "OAI",
+        "CompletedGauss",
+        "normalizedThetaAmplitude",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy",
+      "key": [
+        "OAI",
+        "CompletedGauss",
+        "normalizedThetaAmplitude",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy",
+      "key": [
+        "OAI",
+        "CompletedGauss",
+        "paperFractionalThetaPoint",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.CompletedEnergy"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.FixedCuspBranches",
+      "key": [
+        "OAI",
+        "CanonicalRowCompletion",
+        "goodMaskNonresidualPool",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.FixedCuspBranches"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.FixedCuspBranches",
+      "key": [
+        "OAI",
+        "CanonicalRowCompletion",
+        "goodMaskNonresidualPool",
+        "eq_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.FixedCuspBranches"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.RowAmplitudes",
+      "key": [
+        "OAI",
+        "CanonicalRowCompletion",
+        "HasFixedShellModels",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.RowAmplitudes"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.RowAmplitudes",
+      "key": [
+        "OAI",
+        "CanonicalRowCompletion",
+        "HasFixedShellModels",
+        "_proof_2"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.RowAmplitudes"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.RowCompletion.ZeroFreeRegion",
+      "key": [
+        "OAI",
+        "CanonicalRowCompletion",
+        "actualReflectionScale",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.RowCompletion.ZeroFreeRegion"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.TraceConductor",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "TraceConductor",
+        "PrimitivePresentation",
+        "fourier",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.TraceConductor"
+    },
+    {
+      "canonical_module": "OAI.NumberTheory.DirichletL.TraceConductor",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "TraceConductor",
+        "PrimitivePresentation",
+        "gauss",
+        "_proof_1"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.TraceConductor"
+    }
+  ],
+  "rule": "expected-generated-inventory-v1",
+  "schema": 1
+}

@@ -1,0 +1,30 @@
+{
+  "stage1_source": "6c5fe42a15071df003888435c9c301b6aff7ce45",
+  "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+  "projects": [
+    {
+      "project": "nonvanishing",
+      "frozen_reference": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v9/references.json.gz",
+      "frozen_reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+      "mapping_sha256": "a3257ff436efb587ed6dad55accd9e4a8baeb46556fc0666ba5e81a8b08039b7",
+      "cone": {
+        "evidence": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations/evidence/000002-stream-cone.json",
+        "evidence_sha256": "4f549b569a74bd2e0d38fc2b2d5fd3ab7ec25176d14b688250cf920f6de384b7",
+        "identity_sha256": "e0ed7f01204d638248162fd3aa95ec2d054a54d4d91efa43e5b97b27310bbbb1",
+        "reused_from": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations"
+      }
+    },
+    {
+      "project": "grh",
+      "frozen_reference": "${HOME}/stage1-runs/reference-1202/grh-reference-v8/references.json.gz",
+      "frozen_reference_sha256": "5ffa76c3aed41e4023c9af9bf4855af78c68577e4ab843fd345e51b54bdd60e2",
+      "mapping_sha256": "afdfeb003214bc7599730a06bccded0e4cdb1de048367c98318652a6fc22d25b",
+      "cone": {
+        "evidence": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000002-stream-cone.json",
+        "evidence_sha256": "df5b5adbe16884dcc89461f2e8331a5441e8b2f5d7acdf53b0788f401256fc38",
+        "identity_sha256": "852d036605581d018ba80ee673da0acdb07c3504a82f5c5210a210b067be7cee",
+        "reused_from": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded"
+      }
+    }
+  ]
+}

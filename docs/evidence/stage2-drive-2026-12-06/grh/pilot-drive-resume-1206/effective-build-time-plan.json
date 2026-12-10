@@ -1,0 +1,12 @@
+{
+  "available_seconds": 5948.526090778694,
+  "cap_seconds": 4200,
+  "effective_build_seconds": 3258.526090778694,
+  "initial_build_seconds": 2511.2791680286937,
+  "reserved_tail": {
+    "gate": 1900,
+    "inventory": 600,
+    "publish": 180
+  },
+  "rule": "recycle only completed copy/source time; full inventory/gate/publication tail reserved"
+}

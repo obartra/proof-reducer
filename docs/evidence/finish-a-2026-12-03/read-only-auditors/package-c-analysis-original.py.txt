@@ -1,0 +1,62 @@
+"""Package a completed read-only C ledger and audit exact frozen-edge coverage."""
+from pathlib import Path
+import gzip,hashlib,json,shutil,subprocess,sys,time
+F=Path(__file__).parent
+D=Path('${HOME}/repos/proof-reducer-stage1-finish-a')
+project=sys.argv[1];assert project in {'grh','nonvanishing'}
+name=project+'-c-explanation';run=F/name
+job=json.loads((F/(name+'-job.json')).read_text());spec=json.loads((F/(name+'-spec.json')).read_text())
+assert job['status']=='done' and job['exit_code']==0 and job['baseline_builds'] is False
+info=json.loads((run/'summary.json').read_text())
+ledger=json.load(gzip.open(run/'class-c-ledger.json.gz','rt'))
+refpath=Path(info['frozen_reference']);ref=json.load(gzip.open(refpath,'rt'))
+mapfile=Path(info['original_classification']);mapping=json.load(gzip.open(mapfile,'rt'))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+assert info['analysis_helper_sha256']==job['analysis_helper_sha256']==sha(D/'stage1/reference_explain.py')
+assert hashlib.sha256(subprocess.check_output(['git','show',job['source_commit']+':stage1/reference_explain.py'],cwd=D)).hexdigest()==info['analysis_helper_sha256']
+assert sha(refpath)==info['frozen_reference_sha256']
+assert sha(mapfile)==info['original_classification_sha256']
+accepted=Path(info['accepted_run']);plan=json.loads((accepted/'plan.json').read_text())
+assert sha(accepted/'plan.json')==info['accepted_plan_sha256']
+assert sha(accepted/'gate.json')==info['accepted_gate_sha256']
+byalias={}
+for e in plan['edits']:byalias.setdefault(e['module'],[]).append(e)
+absent={c['id'] for c in mapping['commands'] if any(e['start']<=c['start'] and c['end']<=e['end'] for a in c['aliases'] for e in byalias.get(a,[]))}
+cs={r['command_id'] for r in ref['commands'] if r['classification']=='C'}
+rows={r['command_id']:r for r in ledger['commands']};assert len(rows)==len(ledger['commands'])
+assert set(rows)==cs and len(cs)=={'grh':252,'nonvanishing':4057}[project]
+expected={cid:set() for cid in cs}
+for i,e in enumerate(ref['references']):
+ if e['producer'] in cs-absent and e['consumer'] not in absent:expected[e['producer']].add(i)
+references=0
+for cid,row in rows.items():
+ assert row['currently_removed']==(cid in absent)
+ found=set()
+ for group in row['referrers']:
+  consumer=group['consumer_id'];assert consumer not in absent
+  assert str(consumer) in ledger['referrers']
+  for i in group['edge_indices']:
+   e=ref['references'][i];assert e['producer']==cid and e['consumer']==consumer
+   assert i not in found;found.add(i)
+ for guard in row['noncommand_guards']:
+  i=guard['edge_index'];e=ref['references'][i]
+  assert e['producer']==cid and e['consumer'] is None and i not in found;found.add(i)
+ assert found==expected[cid],cid
+ references+=len(found)
+ if cid not in absent:assert row['ultimate_anchor_rules']
+assert len(cs-absent)==info['live_c']['commands']
+checks=dict(project=project,at=time.time(),canonical_commands=len(cs),live_commands=len(cs-absent),historical_removed_commands=len(cs&absent),complete_exact_frozen_edge_coverage=True,covered_surviving_edges=references,missing_or_extra_edges=0,all_live_rows_have_ultimate_anchor=True,checker_sha256=sha(Path(__file__)),summary_sha256=sha(run/'summary.json'),ledger_sha256=sha(run/'class-c-ledger.json.gz'),baseline_builds=0)
+out=D/'docs/evidence/finish-a-2026-12-03'/project/'class-c-explanation';assert not out.exists();out.mkdir(parents=True)
+v=shutil.disk_usage(out).free
+copy_files=[run/n for n in ['summary.json','class-c-ledger.json.gz','extended-reference-edges.json.gz','REPORT.md']]+[F/(name+'-'+n+'.json') for n in ['job','spec']]
+growth=sum(p.stat().st_size for p in copy_files)+len(copy_files)*65536
+assert v>15_000_000_000+11_000_000_000+growth
+checks.update(copy_free_before_bytes=v,copy_estimated_growth_bytes=growth)
+for n in ['summary.json','class-c-ledger.json.gz','extended-reference-edges.json.gz','REPORT.md']:shutil.copy2(run/n,out/n)
+for suffix in ['job','spec']:shutil.copy2(F/(name+'-'+suffix+'.json'),out/(suffix+'.json'))
+checks['copy_free_after_bytes']=shutil.disk_usage(out).free
+(out/'coverage-audit.json').write_text(json.dumps(checks,indent=2)+'\n')
+inputs=json.loads((F/'published-input-locations.json').read_text())[project]
+(out/'frozen-inputs.json').write_text(json.dumps(inputs,indent=2)+'\n')
+(out/'README.md').write_text('# Class C ledger\n\n`REPORT.md` contains the aggregate policy-relaxation table and top20referrers. `class-c-ledger.json.gz` lists every canonical command and every surviving source referrer, with original source byte ranges, reasons and exact edge indices. Five Nonvanishing rows are explicitly historical absences. `coverage-audit.json` independently checks the complete edge partition against the frozen graph and final accepted plan.\n\nReference quality is explicit: resolved .ilean uses, possible lexical bindings and conditional generated-family dependencies are distinct. Top20scores count direct distinct C command lines, not exclusive necessity. Counterfactuals account for retained referrers own callers; syntax/attribute effects outside constant references remain outside this syntactic graph. No hypothetical removal is proof-verified.\n\n`frozen-inputs.json` names existing SHA-bound repository copies of both frozen inputs; those large payloads are not duplicated here. Raw logs and evidence remain in '+str(run)+'.\n')
+print(json.dumps(checks))

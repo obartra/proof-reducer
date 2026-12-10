@@ -1,0 +1,21 @@
+{
+  "at": 1796610395.1188438,
+  "folding_sha256": "ccc8855264b55b26ff7b26b454338edeefe513e8dcfd5a6e47cd7d5335307c19",
+  "rows": [
+    {
+      "exit_code": 0,
+      "log": "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-capture-435.log",
+      "log_sha256": "b99a725f168a1c6435aed570201622e15e4a157446f7c423b03a12f81a5107c5",
+      "pin": "4.35.0",
+      "wall_seconds": 108.20612502098083
+    },
+    {
+      "exit_code": 124,
+      "log": "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-capture-434.log",
+      "log_sha256": "ee8024964878156b9dd26421fb2a87662727984ab4f47febe0273f6501c21545",
+      "pin": "4.34.1",
+      "wall_seconds": 71.94158411026001
+    }
+  ],
+  "test_sha256": "679913a89596290294a258433eea76e9dc7f1cf802e597356668e6463fe811ea"
+}

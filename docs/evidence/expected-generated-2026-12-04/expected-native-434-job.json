@@ -1,0 +1,22 @@
+{
+  "name": "expected-native-434",
+  "started": 1796378645.275425,
+  "free_before": 27224457216,
+  "minimum_free": 27222331392,
+  "peak_rss": 3612016640,
+  "floor": 15000000000,
+  "stop": 27000000000,
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "stage1.fixture.IntegrationFixtures.test_expected_generated_inventory_cross_module_disappearance"
+  ],
+  "free": 27223838720,
+  "elapsed": 43.35654091835022,
+  "exit_code": 0,
+  "free_after": 27223220224,
+  "wall_seconds": 43.86208415031433
+}

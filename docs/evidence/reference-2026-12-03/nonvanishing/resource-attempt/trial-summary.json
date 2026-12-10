@@ -1,0 +1,40 @@
+[
+  {
+    "build_passed": true,
+    "commands": 625,
+    "free_after": 33672499200,
+    "initial_full_gate": true,
+    "inventory_difference": "${HOME}/stage1-runs/reference-1202/nonvanishing-fallback-prune/evidence/inventory-diff-0001.json",
+    "number": 1,
+    "passed": false,
+    "phase": "A",
+    "reason": "trial 0001: candidate compiled inventory differs from its edit plan: ['OAI.NumberTheory.DirichletL.Detector.GramCommonPhase', 'OAI.NumberTheory.DirichletL.Energy.CanonicalChildBound', 'OAI.NumberTheory.DirichletL.Energy.CapacityRemoval', 'OAI.NumberTheory.DirichletL.Energy.Profiles', 'OAI.NumberTheory.DirichletL.Moments.AmplifiedChildWidth', 'OAI.NumberTheory.DirichletL.Moments.CommonExceptionalCanonicalWindow', 'OAI.NumberTheory.DirichletL.Moments.FiniteProfileExceptionalPhysicalSaved', 'OAI.NumberTheory.DirichletL.Moments.FirstLocalization', 'OAI.NumberTheory.DirichletL.Moments.FirstSectorLocalization', 'OAI.NumberTheory.DirichletL.Moments.NaturalCoreFloor', 'OAI.NumberTheory.DirichletL.Moments.NaturalRadialCutoff', 'OAI.NumberTheory.DirichletL.Moments.SupportedZeroEnergy', 'OAI.NumberTheory.DirichletL.Moments.ZeroMeanBridge', 'OAI.NumberTheory.DirichletL.PrimeRows.CubeFloorDyadic']",
+    "started_at": 1796272649.6049669,
+    "verify": true,
+    "wall_seconds": 1643.6634812080301
+  },
+  {
+    "commands": 594,
+    "free_after": 33498808320,
+    "initial_full_gate": true,
+    "number": 2,
+    "passed": false,
+    "phase": "A",
+    "reason": "trial 0002: reference candidate rebuild time budget exhausted",
+    "started_at": 1796274293.4722948,
+    "verify": true,
+    "wall_seconds": 252.38232279097429
+  },
+  {
+    "commands": 7,
+    "free_after": 34324439040,
+    "initial_full_gate": true,
+    "number": 3,
+    "passed": false,
+    "phase": "B",
+    "reason": "trial 0003: SIGTERM received",
+    "started_at": 1796274626.2697442,
+    "verify": true,
+    "wall_seconds": 31.219143124995753
+  }
+]

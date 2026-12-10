@@ -1,0 +1,1666 @@
+[
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          1706
+        ],
+        "line": 149,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/Analytic/Primes.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": false,
+        "folds": [
+          1706
+        ],
+        "line": 148,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.793` is not an inductive datatype",
+        "path": "src/Lib/Analytic/Primes.lean"
+      }
+    ],
+    "restored": [],
+    "round": 0,
+    "suspects": [
+      1706
+    ],
+    "typed_retry": [
+      1706
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          6121
+        ],
+        "line": 517,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/Lib/GaloisRep/BaseChange/GlobalRoot.lean"
+      },
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          6121
+        ],
+        "line": 518,
+        "message": "No goals to be solved",
+        "path": "src/Lib/GaloisRep/BaseChange/GlobalRoot.lean"
+      }
+    ],
+    "restored": [],
+    "round": 1,
+    "suspects": [
+      6121
+    ],
+    "typed_retry": [
+      6121
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 41,
+        "exact_inline": true,
+        "folds": [
+          17559
+        ],
+        "line": 900,
+        "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+        "path": "src/New/Reduction/Data/Existence.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          17559
+        ],
+        "line": 905,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.362` is not an inductive datatype",
+        "path": "src/New/Reduction/Data/Existence.lean"
+      }
+    ],
+    "restored": [],
+    "round": 2,
+    "suspects": [
+      17559
+    ],
+    "typed_retry": [
+      17559
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          10834
+        ],
+        "line": 248,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/Lib/Shimura/TraceFormula/DefiniteTrace.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          10834
+        ],
+        "line": 253,
+        "message": "No goals to be solved",
+        "path": "src/Lib/Shimura/TraceFormula/DefiniteTrace.lean"
+      }
+    ],
+    "restored": [],
+    "round": 3,
+    "suspects": [
+      10834
+    ],
+    "typed_retry": [
+      10834
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9772
+        ],
+        "line": 215,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/PadicHodge/Limit/TraceLimit.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          9777,
+          9772
+        ],
+        "line": 213,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.328` is not an inductive datatype",
+        "path": "src/Lib/PadicHodge/Limit/TraceLimit.lean"
+      }
+    ],
+    "restored": [],
+    "round": 4,
+    "suspects": [
+      9772,
+      9777
+    ],
+    "typed_retry": [
+      9777,
+      9772
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          3800
+        ],
+        "line": 156,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/Lib/Cohomology/Hodge/Kunneth.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          3800
+        ],
+        "line": 157,
+        "message": "No goals to be solved",
+        "path": "src/Lib/Cohomology/Hodge/Kunneth.lean"
+      }
+    ],
+    "restored": [],
+    "round": 5,
+    "suspects": [
+      3800
+    ],
+    "typed_retry": [
+      3800
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          4111
+        ],
+        "line": 215,
+        "message": "`grind` failed",
+        "path": "src/Lib/Cohomology/ProperBaseChange/LineCharts.lean"
+      }
+    ],
+    "restored": [],
+    "round": 6,
+    "suspects": [
+      4111
+    ],
+    "typed_retry": [
+      4111
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          4111
+        ],
+        "line": 216,
+        "message": "`grind` failed",
+        "path": "src/Lib/Cohomology/ProperBaseChange/LineCharts.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 8,
+            "exact_inline": true,
+            "folds": [
+              4111
+            ],
+            "line": 216,
+            "message": "`grind` failed",
+            "path": "src/Lib/Cohomology/ProperBaseChange/LineCharts.lean"
+          }
+        ],
+        "lemma": 4111,
+        "name": "_private.Lib.Cohomology.ProperBaseChange.LineCharts.0.New.Variety.Icc_subset_Icc_union_Icc_union_Icc",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 7,
+    "suspects": [
+      4111
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          6482
+        ],
+        "line": 432,
+        "message": "Type mismatch: After simplification, term",
+        "path": "src/Lib/GaloisRep/Main/QuadraticStep.lean"
+      }
+    ],
+    "restored": [],
+    "round": 8,
+    "suspects": [
+      6482
+    ],
+    "typed_retry": [
+      6482
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          10504
+        ],
+        "line": 435,
+        "message": "invalid {...} notation, expected type is not of the form (C ...)",
+        "path": "src/Lib/Shimura/IntegralModel/PELDataExistence.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          10504
+        ],
+        "line": 438,
+        "message": "No goals to be solved",
+        "path": "src/Lib/Shimura/IntegralModel/PELDataExistence.lean"
+      }
+    ],
+    "restored": [],
+    "round": 9,
+    "suspects": [
+      10504
+    ],
+    "typed_retry": [
+      10504
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          3919
+        ],
+        "line": 866,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/Lib/Cohomology/PointClass/ProjectiveNonvanishing.lean"
+      },
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          3919
+        ],
+        "line": 868,
+        "message": "No goals to be solved",
+        "path": "src/Lib/Cohomology/PointClass/ProjectiveNonvanishing.lean"
+      }
+    ],
+    "restored": [],
+    "round": 10,
+    "suspects": [
+      3919
+    ],
+    "typed_retry": [
+      3919
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 21,
+        "exact_inline": true,
+        "folds": [
+          4218
+        ],
+        "line": 218,
+        "message": "unsolved goals",
+        "path": "src/Lib/Cohomology/SmoothBaseChange.lean"
+      },
+      {
+        "column": 6,
+        "exact_inline": false,
+        "folds": [
+          4218
+        ],
+        "line": 217,
+        "message": "Type mismatch: After simplification, term",
+        "path": "src/Lib/Cohomology/SmoothBaseChange.lean"
+      }
+    ],
+    "restored": [],
+    "round": 11,
+    "suspects": [
+      4218
+    ],
+    "typed_retry": [
+      4218
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          3864
+        ],
+        "line": 406,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/Cohomology/PointClass/LinearIndependence.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          3862,
+          3864
+        ],
+        "line": 403,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.103` is not an inductive datatype",
+        "path": "src/Lib/Cohomology/PointClass/LinearIndependence.lean"
+      }
+    ],
+    "restored": [],
+    "round": 12,
+    "suspects": [
+      3862,
+      3864
+    ],
+    "typed_retry": [
+      3862,
+      3864
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 72,
+        "exact_inline": true,
+        "folds": [
+          3862
+        ],
+        "line": 482,
+        "message": "unsolved goals",
+        "path": "src/Lib/Cohomology/PointClass/LinearIndependence.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 72,
+            "exact_inline": true,
+            "folds": [
+              3862
+            ],
+            "line": 482,
+            "message": "unsolved goals",
+            "path": "src/Lib/Cohomology/PointClass/LinearIndependence.lean"
+          }
+        ],
+        "lemma": 3862,
+        "name": "New.Variety.exists_etale_projection",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 13,
+    "suspects": [
+      3862
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          8800
+        ],
+        "line": 144,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "src/Lib/PadicComparison/CrystallineFrobenius.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          8805
+        ],
+        "line": 213,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/PadicComparison/CrystallineFrobenius.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          8805
+        ],
+        "line": 209,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.261` is not an inductive datatype",
+        "path": "src/Lib/PadicComparison/CrystallineFrobenius.lean"
+      }
+    ],
+    "restored": [],
+    "round": 14,
+    "suspects": [
+      8800,
+      8805
+    ],
+    "typed_retry": [
+      8800,
+      8805
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          11017
+        ],
+        "line": 114,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/Shimura/Uniformisation/AppellHumbert.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          11017
+        ],
+        "line": 113,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.319 hf` is not an inductive datatype",
+        "path": "src/Lib/Shimura/Uniformisation/AppellHumbert.lean"
+      }
+    ],
+    "restored": [],
+    "round": 15,
+    "suspects": [
+      11017
+    ],
+    "typed_retry": [
+      11017
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 30,
+        "exact_inline": true,
+        "folds": [
+          7432
+        ],
+        "line": 127,
+        "message": "Application type mismatch: The argument",
+        "path": "src/Lib/General/Geometry/SmoothnessCriterion.lean"
+      },
+      {
+        "column": 35,
+        "exact_inline": true,
+        "folds": [
+          7432
+        ],
+        "line": 128,
+        "message": "Application type mismatch: The argument",
+        "path": "src/Lib/General/Geometry/SmoothnessCriterion.lean"
+      }
+    ],
+    "restored": [],
+    "round": 16,
+    "suspects": [
+      7432
+    ],
+    "typed_retry": [
+      7432
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          8570
+        ],
+        "line": 782,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          8570
+        ],
+        "line": 784,
+        "message": "No goals to be solved",
+        "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+      }
+    ],
+    "restored": [],
+    "round": 17,
+    "suspects": [
+      8570
+    ],
+    "typed_retry": [
+      8570
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          8587
+        ],
+        "line": 801,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          8587,
+          8582,
+          8570
+        ],
+        "line": 790,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.503` is not an inductive datatype",
+        "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 13,
+            "exact_inline": true,
+            "folds": [
+              8587
+            ],
+            "line": 801,
+            "message": "Tactic `cases` failed with a nested error:",
+            "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+          },
+          {
+            "column": 9,
+            "exact_inline": false,
+            "folds": [
+              8587,
+              8582,
+              8570
+            ],
+            "line": 790,
+            "message": "Tactic `rcases` failed: `x\u271d : ?m.503` is not an inductive datatype",
+            "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+          }
+        ],
+        "lemma": 8570,
+        "name": "New.exists_monovary_card_fiber",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 18,
+    "suspects": [
+      8570,
+      8582,
+      8587
+    ],
+    "typed_retry": [
+      8587,
+      8582
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          6489
+        ],
+        "line": 140,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          6489
+        ],
+        "line": 141,
+        "message": "No goals to be solved",
+        "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          6494
+        ],
+        "line": 260,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          6494
+        ],
+        "line": 257,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.390` is not an inductive datatype",
+        "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean"
+      }
+    ],
+    "restored": [],
+    "round": 19,
+    "suspects": [
+      6489,
+      6494
+    ],
+    "typed_retry": [
+      6489,
+      6494
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          6542
+        ],
+        "line": 535,
+        "message": "Type mismatch: After simplification, term",
+        "path": "src/Lib/GaloisRep/Main/SplitCase.lean"
+      },
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          6540
+        ],
+        "line": 603,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/GaloisRep/Main/SplitCase.lean"
+      }
+    ],
+    "restored": [],
+    "round": 20,
+    "suspects": [
+      6540,
+      6542
+    ],
+    "typed_retry": [
+      6540,
+      6542
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          14878
+        ],
+        "line": 189,
+        "message": "No goals to be solved",
+        "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          14878
+        ],
+        "line": 195,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          14878
+        ],
+        "line": 197,
+        "message": "No goals to be solved",
+        "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+      }
+    ],
+    "restored": [],
+    "round": 21,
+    "suspects": [
+      14878
+    ],
+    "typed_retry": [
+      14878
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          14878
+        ],
+        "line": 193,
+        "message": "No goals to be solved",
+        "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+      },
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          14879
+        ],
+        "line": 247,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          14878,
+          14879
+        ],
+        "line": 225,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.1092` is not an inductive datatype",
+        "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 8,
+            "exact_inline": true,
+            "folds": [
+              14878
+            ],
+            "line": 193,
+            "message": "No goals to be solved",
+            "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+          },
+          {
+            "column": 10,
+            "exact_inline": true,
+            "folds": [
+              14879
+            ],
+            "line": 247,
+            "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+            "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+          },
+          {
+            "column": 9,
+            "exact_inline": false,
+            "folds": [
+              14878,
+              14879
+            ],
+            "line": 225,
+            "message": "Tactic `rcases` failed: `x\u271d : ?m.1092` is not an inductive datatype",
+            "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+          }
+        ],
+        "lemma": 14878,
+        "name": "New.Selmer.exists_discreteLog",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 22,
+    "suspects": [
+      14878,
+      14879
+    ],
+    "typed_retry": [
+      14879
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 15,
+        "exact_inline": true,
+        "folds": [
+          14785
+        ],
+        "line": 151,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/New/Congruences/Lifting/TameCharts.lean"
+      },
+      {
+        "column": 96,
+        "exact_inline": false,
+        "folds": [
+          14785
+        ],
+        "line": 144,
+        "message": "unsolved goals",
+        "path": "src/New/Congruences/Lifting/TameCharts.lean"
+      },
+      {
+        "column": 88,
+        "exact_inline": true,
+        "folds": [
+          14786
+        ],
+        "line": 543,
+        "message": "unsolved goals",
+        "path": "src/New/Congruences/Lifting/TameCharts.lean"
+      },
+      {
+        "column": 2,
+        "exact_inline": false,
+        "folds": [
+          14790,
+          14789,
+          14786
+        ],
+        "line": 572,
+        "message": "Type mismatch",
+        "path": "src/New/Congruences/Lifting/TameCharts.lean"
+      }
+    ],
+    "restored": [],
+    "round": 23,
+    "suspects": [
+      14785,
+      14786,
+      14789,
+      14790
+    ],
+    "typed_retry": [
+      14785,
+      14790,
+      14789,
+      14786
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 90,
+        "exact_inline": true,
+        "folds": [
+          14786
+        ],
+        "line": 549,
+        "message": "unsolved goals",
+        "path": "src/New/Congruences/Lifting/TameCharts.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 90,
+            "exact_inline": true,
+            "folds": [
+              14786
+            ],
+            "line": 549,
+            "message": "unsolved goals",
+            "path": "src/New/Congruences/Lifting/TameCharts.lean"
+          }
+        ],
+        "lemma": 14786,
+        "name": "New.Lift.exists_chart_untilt_varpiFlat_eq",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 24,
+    "suspects": [
+      14786
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          2644
+        ],
+        "line": 189,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/Lib/ClassField/GreenbergWiles/CocycleCounts.lean"
+      }
+    ],
+    "restored": [],
+    "round": 25,
+    "suspects": [
+      2644
+    ],
+    "typed_retry": [
+      2644
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          18185
+        ],
+        "line": 106,
+        "message": "Type mismatch: After simplification, term",
+        "path": "src/New/Spanning/Bessel/SobolevBound.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          18168
+        ],
+        "line": 389,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/New/Spanning/Bessel/SobolevBound.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          18168
+        ],
+        "line": 384,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.378` is not an inductive datatype",
+        "path": "src/New/Spanning/Bessel/SobolevBound.lean"
+      }
+    ],
+    "restored": [],
+    "round": 26,
+    "suspects": [
+      18168,
+      18185
+    ],
+    "typed_retry": [
+      18168,
+      18185
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 40,
+        "exact_inline": true,
+        "folds": [
+          18125
+        ],
+        "line": 334,
+        "message": "unexpected token '('; expected ')', ',' or ':'",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": true,
+        "folds": [
+          18125
+        ],
+        "line": 334,
+        "message": "Type mismatch",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      },
+      {
+        "column": 49,
+        "exact_inline": false,
+        "folds": [
+          18125
+        ],
+        "line": 333,
+        "message": "unsolved goals",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      },
+      {
+        "column": 42,
+        "exact_inline": false,
+        "folds": [
+          18125
+        ],
+        "line": 331,
+        "message": "unsolved goals",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      }
+    ],
+    "restored": [],
+    "round": 27,
+    "suspects": [
+      18125
+    ],
+    "typed_retry": [
+      18125
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          14855
+        ],
+        "line": 489,
+        "message": "Tactic `grewrite` failed: `?m.747` is not a relation",
+        "path": "src/New/Congruences/LocalLoss/CrystallineDefect.lean"
+      },
+      {
+        "column": 16,
+        "exact_inline": true,
+        "folds": [
+          14848
+        ],
+        "line": 554,
+        "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+        "path": "src/New/Congruences/LocalLoss/CrystallineDefect.lean"
+      }
+    ],
+    "restored": [],
+    "round": 28,
+    "suspects": [
+      14848,
+      14855
+    ],
+    "typed_retry": [
+      14848,
+      14855
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 45,
+        "exact_inline": true,
+        "folds": [
+          18125
+        ],
+        "line": 335,
+        "message": "expected ';' or line break",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      },
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          18125
+        ],
+        "line": 335,
+        "message": "Type mismatch",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      },
+      {
+        "column": 65,
+        "exact_inline": true,
+        "folds": [
+          18125
+        ],
+        "line": 334,
+        "message": "'calc' expression has type",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      },
+      {
+        "column": 49,
+        "exact_inline": false,
+        "folds": [
+          18125
+        ],
+        "line": 333,
+        "message": "unsolved goals",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      },
+      {
+        "column": 42,
+        "exact_inline": false,
+        "folds": [
+          18125
+        ],
+        "line": 331,
+        "message": "unsolved goals",
+        "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 45,
+            "exact_inline": true,
+            "folds": [
+              18125
+            ],
+            "line": 335,
+            "message": "expected ';' or line break",
+            "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+          },
+          {
+            "column": 13,
+            "exact_inline": true,
+            "folds": [
+              18125
+            ],
+            "line": 335,
+            "message": "Type mismatch",
+            "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+          },
+          {
+            "column": 65,
+            "exact_inline": true,
+            "folds": [
+              18125
+            ],
+            "line": 334,
+            "message": "'calc' expression has type",
+            "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+          },
+          {
+            "column": 49,
+            "exact_inline": false,
+            "folds": [
+              18125
+            ],
+            "line": 333,
+            "message": "unsolved goals",
+            "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+          },
+          {
+            "column": 42,
+            "exact_inline": false,
+            "folds": [
+              18125
+            ],
+            "line": 331,
+            "message": "unsolved goals",
+            "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+          }
+        ],
+        "lemma": 18125,
+        "name": "New.gramDiscReal_le_pow",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 29,
+    "suspects": [
+      18125
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 29,
+        "exact_inline": true,
+        "folds": [
+          19175
+        ],
+        "line": 225,
+        "message": "unsolved goals",
+        "path": "src/New/Spanning/RemainingTerms/ColumnLattice.lean"
+      }
+    ],
+    "restored": [],
+    "round": 30,
+    "suspects": [
+      19175
+    ],
+    "typed_retry": [
+      19175
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          13890
+        ],
+        "line": 451,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean"
+      },
+      {
+        "column": 2,
+        "exact_inline": false,
+        "folds": [
+          13903,
+          13890,
+          13893
+        ],
+        "line": 449,
+        "message": "expected a term of the shape `\u2200 xs, \u2203 a, p xs a` or `\u2200 xs, p xs \u2227 q xs`",
+        "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          13896
+        ],
+        "line": 841,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          13896
+        ],
+        "line": 840,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.453` is not an inductive datatype",
+        "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          13900
+        ],
+        "line": 1194,
+        "message": "don't know how to synthesize implicit argument `\u03b1`",
+        "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean"
+      },
+      {
+        "column": 39,
+        "exact_inline": true,
+        "folds": [
+          13900
+        ],
+        "line": 1189,
+        "message": "unsolved goals",
+        "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          13900
+        ],
+        "line": 1189,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.149` is not an inductive datatype",
+        "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean"
+      }
+    ],
+    "restored": [],
+    "round": 31,
+    "suspects": [
+      13890,
+      13893,
+      13896,
+      13900,
+      13903
+    ],
+    "typed_retry": [
+      13903,
+      13900,
+      13896,
+      13890,
+      13893
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          18885
+        ],
+        "line": 180,
+        "message": "Type mismatch: After simplification, term",
+        "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+      },
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          18885
+        ],
+        "line": 181,
+        "message": "Type mismatch: After simplification, term",
+        "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+      },
+      {
+        "column": 57,
+        "exact_inline": false,
+        "folds": [
+          18885
+        ],
+        "line": 183,
+        "message": "unsolved goals",
+        "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 8,
+            "exact_inline": true,
+            "folds": [
+              18885
+            ],
+            "line": 180,
+            "message": "Type mismatch: After simplification, term",
+            "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+          },
+          {
+            "column": 8,
+            "exact_inline": true,
+            "folds": [
+              18885
+            ],
+            "line": 181,
+            "message": "Type mismatch: After simplification, term",
+            "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+          },
+          {
+            "column": 57,
+            "exact_inline": false,
+            "folds": [
+              18885
+            ],
+            "line": 183,
+            "message": "unsolved goals",
+            "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+          }
+        ],
+        "lemma": 18885,
+        "name": "New.pairwise_half_le_norm_squareCorner_sub",
+        "reason": "nonpositive rendered token saving for typed have"
+      }
+    ],
+    "round": 32,
+    "suspects": [
+      18885
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 40,
+        "exact_inline": true,
+        "folds": [
+          11319
+        ],
+        "line": 180,
+        "message": "unsolved goals",
+        "path": "src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean"
+      }
+    ],
+    "restored": [],
+    "round": 33,
+    "suspects": [
+      11319
+    ],
+    "typed_retry": [
+      11319
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 15,
+        "exact_inline": true,
+        "folds": [
+          18779
+        ],
+        "line": 97,
+        "message": "don't know how to synthesize implicit argument `x\u2080`",
+        "path": "src/New/Spanning/Frames/TopCorrelation.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": false,
+        "folds": [
+          18779
+        ],
+        "line": 95,
+        "message": "don't know how to synthesize implicit argument `x`",
+        "path": "src/New/Spanning/Frames/TopCorrelation.lean"
+      },
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          18779
+        ],
+        "line": 96,
+        "message": "unsolved goals",
+        "path": "src/New/Spanning/Frames/TopCorrelation.lean"
+      }
+    ],
+    "restored": [],
+    "round": 34,
+    "suspects": [
+      18779
+    ],
+    "typed_retry": [
+      18779
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          13656
+        ],
+        "line": 494,
+        "message": "typeclass instance problem is stuck",
+        "path": "src/New/Appendix/DiscreteSeries/Localization.lean"
+      }
+    ],
+    "restored": [],
+    "round": 35,
+    "suspects": [
+      13656
+    ],
+    "typed_retry": [
+      13656
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 33,
+        "exact_inline": true,
+        "folds": [
+          4595
+        ],
+        "line": 337,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 33,
+            "exact_inline": true,
+            "folds": [
+              4595
+            ],
+            "line": 337,
+            "message": "invalid 'by' tactic, expected type has not been provided",
+            "path": "src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean"
+          }
+        ],
+        "lemma": 4595,
+        "name": "New.Floors.measurePreserving_half_add",
+        "reason": "nonpositive rendered token saving for typed have"
+      }
+    ],
+    "round": 36,
+    "suspects": [
+      4595
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          18674
+        ],
+        "line": 703,
+        "message": "Tactic `grewrite` failed: `?m.812` is not a relation",
+        "path": "src/New/Spanning/Frames/RealPlaceGauge.lean"
+      }
+    ],
+    "restored": [],
+    "round": 37,
+    "suspects": [
+      18674
+    ],
+    "typed_retry": [
+      18674
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          18674
+        ],
+        "line": 703,
+        "message": "Tactic `grewrite` failed: `let R := L ^ j;",
+        "path": "src/New/Spanning/Frames/RealPlaceGauge.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 11,
+            "exact_inline": true,
+            "folds": [
+              18674
+            ],
+            "line": 703,
+            "message": "Tactic `grewrite` failed: `let R := L ^ j;",
+            "path": "src/New/Spanning/Frames/RealPlaceGauge.lean"
+          }
+        ],
+        "lemma": 18674,
+        "name": "New.Floors.norm_unitary_conjTranspose_mulVec_le",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 38,
+    "suspects": [
+      18674
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 46,
+        "exact_inline": false,
+        "folds": [
+          21227
+        ],
+        "line": 289,
+        "message": "typeclass instance problem is stuck",
+        "path": "src/New/UpperBound/Kernels/DefiniteKernelSize.lean"
+      }
+    ],
+    "restored": [],
+    "round": 39,
+    "suspects": [
+      21227
+    ],
+    "typed_retry": [
+      21227
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 26,
+        "exact_inline": true,
+        "folds": [
+          5393
+        ],
+        "line": 119,
+        "message": "Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.468` is a value of type",
+        "path": "src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean"
+      },
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          5393
+        ],
+        "line": 121,
+        "message": "`simp` made no progress",
+        "path": "src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean"
+      }
+    ],
+    "restored": [],
+    "round": 40,
+    "suspects": [
+      5393
+    ],
+    "typed_retry": [
+      5393
+    ]
+  }
+]

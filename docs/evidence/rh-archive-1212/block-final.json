@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-12-09T23:28:12.005614+00:00",
+  "published_A005": true,
+  "A005_phase": "published",
+  "baseline": 7792,
+  "required": 146440,
+  "actual_rebuilt_kernel_savings": {
+    "bytes": 265306,
+    "compiled_records": 919,
+    "lines": 4534,
+    "modules": 71,
+    "physical_lines": 5526,
+    "tokens": 74838
+  },
+  "internal_free": 130064523264,
+  "external_free": 334900793344,
+  "services_left_running": [
+    "replay",
+    "component"
+  ],
+  "B_disabled": true,
+  "peak_service_rss_bytes": 20705492992,
+  "minimum_internal_free": 126893461504,
+  "minimum_external_free": 334419001344,
+  "service_strategy": "stock-per-module-one-worker",
+  "service_switch_admitted": false,
+  "cohort_benchmark_qualified": true,
+  "source_result_sha256": "2d503d00a789537cc1d408444d15a389e88072bd32bb8820bac56058caa1a84d",
+  "minimum_external_free_basis": "minimum includes final export-completion observation after the service snapshot"
+}

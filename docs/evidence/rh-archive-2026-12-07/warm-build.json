@@ -1,0 +1,31 @@
+{
+  "note": "Stock Lake warm build check only; kernel replay, axioms and exact statement checks are separate.",
+  "passed": true,
+  "receipt": {
+    "argv": [
+      "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lake",
+      "build",
+      "--no-build",
+      "+Main"
+    ],
+    "exit_code": 0,
+    "log": "1796629578918189000-build-cache-freshness.log",
+    "log_sha256": "cf395f7165503c758ee6285f1825f32e8c749733d7f4ba2394fbc935f7eea063",
+    "minimum_free_bytes": 356432580608,
+    "peak_rss_bytes": 4217110528,
+    "space_admission": {
+      "admitted": true,
+      "basis": "bounded incremental build growth",
+      "free_bytes": 358785863680,
+      "growth_budget_bytes": 16966369280,
+      "hard_floor_bytes": 60000000000,
+      "required_bytes": 87966369280,
+      "shutdown_reserve_bytes": 11000000000,
+      "step": "build-cache-freshness"
+    },
+    "step": "build-cache-freshness",
+    "stopped": null,
+    "wall_seconds": 790.1651099169976
+  },
+  "source_rebuilds_allowed": false
+}

@@ -1,0 +1,132 @@
+name: Stage 1 fixtures
+
+# Public release: bounded standard Ubuntu CI; private hosting remains disabled.
+# Repository-wide disable also protects older branches until this change lands.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      checks_only:
+        description: Run pure checks without compiler jobs
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage1-fixtures-${{ github.ref }}
+  cancel-in-progress: true
+
+# The tiny disposable Linux fixture has a separate 8 GB test profile. Retained
+# reference runs and every Mac run enforce the production 15 GB hard floor.
+env:
+  STAGE1_DISPOSABLE_FIXTURE: "1"
+
+jobs:
+  planner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory stage1.test_archive stage1.test_archive_modules stage1.test_archive_cut stage1.test_archive_tiers stage1.test_archive_service stage1.test_archive_source_refs stage1.test_archive_namespaces stage1.test_archive_build_pool stage1.test_archive_profile stage1.test_release_export stage2.test_measure stage2.test_folding stage2.test_costs stage2.test_scheduling stage2.test_external stage1.test_v01.PackagingTests
+
+  lean:
+    needs: planner
+    if: ${{ inputs.checks_only != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"
+          curl --fail --location --retry 2 --max-time 150 \
+            https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+            -o "$archive"
+          printf '%s  %s\n' 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel fixtures
+        env:
+          STAGE1_FIXTURE_TIER: kernel
+        run: python3 -m unittest -v stage1.fixture.IntegrationFixtures
+      - name: v0.1 unattended command and resume
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: python3 -m unittest -v stage1.test_v01
+      - name: Stage 2 native folding and interface controls
+        env:
+          STAGE2_TEST_NATIVE: "1"
+        run: python3 -m unittest -v stage2.test_native
+      - name: Compare streamed and imported cones
+        env:
+          STAGE1_TEST_STREAM: "1"
+        run: python3 -m unittest -v stage1.fixture.StreamFixture
+      - name: Prepare Bubblewrap on the disposable runner
+        shell: bash
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends bubblewrap
+          probe() {
+            bwrap --unshare-all --ro-bind / / --proc /proc --dev /dev -- /bin/true
+          }
+          if ! probe; then
+            if [[ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null || true)" != 1 ]]; then
+              echo '::error::Bubblewrap namespace probe failed and the Ubuntu AppArmor userns restriction is not enabled'
+              exit 1
+            fi
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            touch "$RUNNER_TEMP/stage1-apparmor-changed"
+            probe
+          fi
+      - name: Full fixtures
+        env:
+          STAGE1_FIXTURE_TIER: full
+        run: python3 -m unittest -v stage1.fixture.IntegrationFixtures
+      - name: Restore AppArmor setting if changed
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/stage1-apparmor-changed" ]]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
+          fi
+
+  lean-434:
+    # Keep one compiler job at a time; total timeout budget stays 30 runner min (2 + 14 + 14).
+    needs: lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean 4.34.1
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/lean-4.34.1-linux.tar.zst"
+          curl --fail --location --retry 2 --max-time 150 \
+            https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst \
+            -o "$archive"
+          printf '%s  %s\n' 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel fixtures
+        env:
+          STAGE1_FIXTURE_PIN: leanprover/lean4:v4.34.1
+          STAGE1_FIXTURE_TIER: kernel
+        run: python3 -m unittest -v stage1.fixture.IntegrationFixtures
+      - name: Stage 2 native folding and interface controls
+        env:
+          STAGE2_TEST_NATIVE: "1"
+        run: python3 -m unittest -v stage2.test_native
+      - name: Compare streamed and imported cones
+        env:
+          STAGE1_FIXTURE_PIN: leanprover/lean4:v4.34.1
+          STAGE1_TEST_STREAM: "1"
+        run: python3 -m unittest -v stage1.fixture.StreamFixture
+      - name: Build pinned standalone Comparator and exporter
+        run: bash stage1/ci-standalone.sh
+      - name: Full fixture with a separate trusted challenge
+        run: python3 -m unittest -v stage1.fixture.StandaloneFixture

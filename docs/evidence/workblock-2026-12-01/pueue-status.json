@@ -1,0 +1,219 @@
+{
+  "groups": {
+    "bridge-smoke": {
+      "status": "Paused",
+      "parallel_tasks": 1
+    },
+    "default": {
+      "status": "Running",
+      "parallel_tasks": 1
+    },
+    "heavy": {
+      "status": "Paused",
+      "parallel_tasks": 1
+    }
+  },
+  "tasks": [
+    {
+      "id": "0",
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-26T18:36:06.503857+01:00",
+          "start": "2026-11-26T18:36:06.523338+01:00",
+          "end": "2026-11-26T18:36:06.825076+01:00",
+          "result": "Success"
+        }
+      },
+      "label": null
+    },
+    {
+      "id": "1",
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-26T18:36:06.509779+01:00",
+          "start": "2026-11-26T18:36:06.826484+01:00",
+          "end": "2026-11-26T18:36:07.129303+01:00",
+          "result": "Success"
+        }
+      },
+      "label": null
+    },
+    {
+      "id": "2",
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-26T18:36:06.516060+01:00",
+          "start": "2026-11-26T18:36:07.130724+01:00",
+          "end": "2026-11-26T18:36:07.432652+01:00",
+          "result": {
+            "Failed": 1
+          }
+        }
+      },
+      "label": null
+    },
+    {
+      "id": "3",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": null
+    },
+    {
+      "id": "4",
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-26T21:13:55.000858+01:00",
+          "start": "2026-11-26T21:13:55.087307+01:00",
+          "end": "2026-11-26T21:28:15.843309+01:00",
+          "result": {
+            "Failed": 1
+          }
+        }
+      },
+      "label": "source-cross-validation-50"
+    },
+    {
+      "id": "5",
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-26T21:19:26.607219+01:00",
+          "start": "2026-11-26T21:40:00.466573+01:00",
+          "end": "2026-11-26T22:09:17.237655+01:00",
+          "result": {
+            "Failed": 1
+          }
+        }
+      },
+      "label": "workset-source-3000:chunk-01"
+    },
+    {
+      "id": "6",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-02"
+    },
+    {
+      "id": "7",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-03"
+    },
+    {
+      "id": "8",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-04"
+    },
+    {
+      "id": "9",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-05"
+    },
+    {
+      "id": "10",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-06"
+    },
+    {
+      "id": "11",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-07"
+    },
+    {
+      "id": "12",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-08"
+    },
+    {
+      "id": "13",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-09"
+    },
+    {
+      "id": "14",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-source-3000:chunk-10"
+    },
+    {
+      "id": "15",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "workset-rebuild-calibration"
+    },
+    {
+      "id": "16",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "archive-compiled-2000"
+    },
+    {
+      "id": "17",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "archive-cap-retry-2000"
+    },
+    {
+      "id": "18",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "literature-compiled-577"
+    },
+    {
+      "id": "19",
+      "status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "label": "literature-cap-retry-577"
+    }
+  ]
+}

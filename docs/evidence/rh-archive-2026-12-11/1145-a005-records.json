@@ -1,0 +1,23 @@
+{
+  "service-state.json": {
+    "first_service_start_time": 1796752027.572782,
+    "last_completed_transaction": {
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+      "phase": "replay",
+      "wall_seconds": 2111.8169580830145
+    },
+    "minimum_external_free": 341361774592,
+    "minimum_internal_free": 136936263680,
+    "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+    "observed_utc": "2026-12-09T10:10:54.171490+00:00",
+    "peak_rss_bytes": 13862191104,
+    "phase": "replay",
+    "started_utc": "2026-12-09T10:23:59.619293+00:00"
+  },
+  "rebuilt-replay-progress.json": {
+    "checked_modules": 85,
+    "complete": false,
+    "error": "replay-rebuilt-chunk failed, see 1796810406416601000-replay-rebuilt-chunk.log",
+    "required_modules": 93
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "axiom_audit": "pass",
+  "exact_statement_diff": "pass",
+  "full_gate_passed": false,
+  "helper": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/NativeAudit73b12f7de0ee02e54915.lean",
+  "helper_source_sha256": "73b12f7de0ee02e54915294c13ed2167dfb94e865520dd415dd36c7f899a98ff",
+  "import_memory_policy": "process lifetime",
+  "results": {
+    "baseline": {
+      "receipt": {
+        "argv": [
+          "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+          "--tstack=400000",
+          "--run",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/NativeAudit73b12f7de0ee02e54915.lean",
+          "analyze",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/1796701430954849000-baseline-audit-request.json",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/1796701430954849000-baseline-audit.json"
+        ],
+        "exit_code": 0,
+        "log": "1796701430956610000-baseline-target-audit.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 353481900032,
+        "peak_rss_bytes": 18045534208,
+        "rss_stop_bytes": 34359738368,
+        "step": "baseline-target-audit",
+        "stopped": null,
+        "wall_seconds": 1691.686649958996
+      },
+      "sha256": "e41390942e139aba5fea2cf012ff70182d53b6d26c74a114b33029c8c65a16c5",
+      "targets": {
+        "LFunction_eq_zero_re": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "LFunction_eq_zero_re",
+          "type": "DirichletLZerosOnLine"
+        },
+        "LFunction_eq_zero_re_of_isPrimitive": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "LFunction_eq_zero_re_of_isPrimitive",
+          "type": "PrimitiveDirichletLZerosOnLine"
+        },
+        "LFunction_ne_zero_of_half_lt_re": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "LFunction_ne_zero_of_half_lt_re",
+          "type": "DirichletLNonvanishingRightOfHalf"
+        },
+        "riemannHypothesis": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "riemannHypothesis",
+          "type": "RiemannHypothesis"
+        },
+        "riemannZeta_eq_zero_re": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "riemannZeta_eq_zero_re",
+          "type": "RiemannZetaZerosOnLine"
+        }
+      }
+    },
+    "candidate": {
+      "receipt": {
+        "argv": [
+          "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+          "--tstack=400000",
+          "--run",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/NativeAudit73b12f7de0ee02e54915.lean",
+          "analyze",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/1796703122704360000-candidate-audit-request.json",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/1796703122704360000-candidate-audit.json"
+        ],
+        "exit_code": 0,
+        "log": "1796703122706086000-candidate-target-audit.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 353481900032,
+        "peak_rss_bytes": 18930581504,
+        "rss_stop_bytes": 34359738368,
+        "step": "candidate-target-audit",
+        "stopped": null,
+        "wall_seconds": 1696.377507833
+      },
+      "sha256": "e41390942e139aba5fea2cf012ff70182d53b6d26c74a114b33029c8c65a16c5",
+      "targets": {
+        "LFunction_eq_zero_re": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "LFunction_eq_zero_re",
+          "type": "DirichletLZerosOnLine"
+        },
+        "LFunction_eq_zero_re_of_isPrimitive": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "LFunction_eq_zero_re_of_isPrimitive",
+          "type": "PrimitiveDirichletLZerosOnLine"
+        },
+        "LFunction_ne_zero_of_half_lt_re": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "LFunction_ne_zero_of_half_lt_re",
+          "type": "DirichletLNonvanishingRightOfHalf"
+        },
+        "riemannHypothesis": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "riemannHypothesis",
+          "type": "RiemannHypothesis"
+        },
+        "riemannZeta_eq_zero_re": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "module": "Main",
+          "name": "riemannZeta_eq_zero_re",
+          "type": "RiemannZetaZerosOnLine"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "approval_receipt_sha256": "069caf04a1f445a0e68165df4ee81a56a527b71389c2da423095577f155c5fc7",
+  "complete": false,
+  "failed_step": {
+    "exit_code": 1,
+    "log_sha256": "296c773f1f7de85f0520b5fdda4bbaed990a5aab103adbe93e56a2caf2057527",
+    "minimum_free_bytes": 11916730368,
+    "peak_rss_bytes": 7681933312,
+    "step": "index",
+    "stopped": null,
+    "wall_seconds": 29.43924637499731
+  },
+  "imports": 8596,
+  "input": {
+    "git_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+    "source_tree_sha256": "814b4f3eaf5f4fd66dab5463d02bb3acfdc4ca5eb44f327d1f0b0e19ed93a985",
+    "targets": [
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "toolchain": "leanprover/lean4:v4.34.1"
+  },
+  "local_modules": 2924,
+  "phase": "baseline",
+  "solution_module": "OAI.NumberTheory.DirichletL.Nonvanishing"
+}

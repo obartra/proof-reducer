@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "frozen_reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+  "command_ids": [
+    3075
+  ],
+  "basis": "Smallest measured nonempty source-consumer-closed remainder after both actual PR F inventory failures; all other source commands retained. Fresh complete kernel gate mandatory.",
+  "failed_runs": [
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1",
+      "trial_summary_sha256": "5c12f09585c241d7957336a0ca2ee5db69c6cc2b21958547468a8b278f1ff10a"
+    },
+    {
+      "path": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2",
+      "trial_summary_sha256": "afd3c6b94d257933443523f6395fa486713566700ebc67afac46fcd94fd729a9"
+    }
+  ]
+}

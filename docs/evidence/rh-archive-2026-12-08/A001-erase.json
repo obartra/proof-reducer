@@ -1,0 +1,18 @@
+{
+  "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A001/work",
+  "reason": "Stopped unpublished A001; first module timed out, no accepted result; standing finished-attempt workspace cleanup",
+  "protected_links": {
+    "${RUN_VOLUME}/stage1-runs/nonvanishing-current": "${RUN_VOLUME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate",
+    "${RUN_VOLUME}/stage1-runs/grh-current": "${RUN_VOLUME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+  },
+  "logical_copy_bytes": 108956133509,
+  "kept_records": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A001/records",
+  "started_utc": "2026-12-08T00:26:14.416884+00:00",
+  "before_internal_free": 176286658560,
+  "before_external_free": 356501573632,
+  "after_internal_free": 176253710336,
+  "after_external_free": 356863176704,
+  "finished_utc": "2026-12-08T00:28:19.266572+00:00",
+  "external_free_change": 361603072,
+  "internal_free_change": -32948224
+}

@@ -1,0 +1,623 @@
+{
+  "after": {
+    "declarations": 64723,
+    "files": 803,
+    "leanlean_tokens": 4509749,
+    "lines": 299720
+  },
+  "before": {
+    "declarations": 64723,
+    "files": 803,
+    "leanlean_tokens": 4509749,
+    "lines": 299720
+  },
+  "classes": {
+    "A": {
+      "already_removed": 11,
+      "commands": 311,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 294,
+          "compiled_records": 1,
+          "end": 9350,
+          "leanlean_tokens": 34,
+          "lines": 2,
+          "module": "Lib.Adelic.Adeles.SemilocalProducts",
+          "names": [
+            "New.evalAt_adeleOfLocal_of_notMem"
+          ],
+          "path": "src/Lib/Adelic/Adeles/SemilocalProducts.lean",
+          "start": 9209,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 371,
+          "compiled_records": 1,
+          "end": 15030,
+          "leanlean_tokens": 58,
+          "lines": 4,
+          "module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+          "names": [
+            "New.Space.toAlgForm_eq_toAlgFormFun"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean",
+          "start": 14345,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 474,
+          "compiled_records": 1,
+          "end": 5925,
+          "leanlean_tokens": 50,
+          "lines": 4,
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "names": [
+            "New.evalClassReps_apply"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean",
+          "start": 5702,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 490,
+          "compiled_records": 1,
+          "end": 15426,
+          "leanlean_tokens": 82,
+          "lines": 6,
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "names": [
+            "New.freeLevelEquiv_apply"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean",
+          "start": 15004,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 491,
+          "compiled_records": 1,
+          "end": 15918,
+          "leanlean_tokens": 88,
+          "lines": 7,
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "names": [
+            "New.freeLevelEquiv_symm_apply"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean",
+          "start": 15428,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 623,
+          "compiled_records": 1,
+          "end": 22139,
+          "leanlean_tokens": 102,
+          "lines": 6,
+          "module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+          "names": [
+            "New.highestVector_cyclic"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
+          "start": 21225,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 673,
+          "compiled_records": 8,
+          "end": 7880,
+          "leanlean_tokens": 195,
+          "lines": 9,
+          "module": "Lib.Adelic.Hecke.Basic",
+          "names": [
+            "New.card_classAut_mul_mul"
+          ],
+          "path": "src/Lib/Adelic/Hecke/Basic.lean",
+          "start": 6996,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 674,
+          "compiled_records": 1,
+          "end": 8799,
+          "leanlean_tokens": 211,
+          "lines": 10,
+          "module": "Lib.Adelic.Hecke.Basic",
+          "names": [
+            "New.classSum_eq_finsum_of_rep"
+          ],
+          "path": "src/Lib/Adelic/Hecke/Basic.lean",
+          "start": 7882,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 1624,
+          "compiled_records": 1,
+          "end": 25666,
+          "leanlean_tokens": 25,
+          "lines": 1,
+          "module": "Lib.Adelic.Unitary.Defs",
+          "names": [
+            "New.Space.vecAtPoint_apply"
+          ],
+          "path": "src/Lib/Adelic/Unitary/Defs.lean",
+          "start": 25570,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 1689,
+          "compiled_records": 2,
+          "end": 15640,
+          "leanlean_tokens": 583,
+          "lines": 32,
+          "module": "Lib.Adelic.Witt.IwasawaDecomposition",
+          "names": [
+            "New.Space.card_eq_of_perp_subset"
+          ],
+          "path": "src/Lib/Adelic/Witt/IwasawaDecomposition.lean",
+          "start": 12950,
+          "surviving_references": []
+        }
+      ],
+      "leanlean_tokens": 44064,
+      "lines": 3000,
+      "live_commands": 300,
+      "live_leanlean_tokens": 42051,
+      "live_lines": 2874
+    },
+    "B": {
+      "already_removed": 0,
+      "commands": 37,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 1112,
+          "compiled_records": 1,
+          "end": 6060,
+          "leanlean_tokens": 39,
+          "lines": 2,
+          "module": "Lib.Adelic.TraceFormula.FibreIntegral",
+          "names": [
+            "New.TestFunction.setIndicator_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/FibreIntegral.lean",
+          "start": 5803,
+          "surviving_references": [
+            3
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 1345,
+          "compiled_records": 1,
+          "end": 2670,
+          "leanlean_tokens": 33,
+          "lines": 2,
+          "module": "Lib.Adelic.TraceFormula.OffPlace",
+          "names": [
+            "New.offPlace_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/OffPlace.lean",
+          "start": 2364,
+          "surviving_references": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 1391,
+          "compiled_records": 1,
+          "end": 8144,
+          "leanlean_tokens": 71,
+          "lines": 3,
+          "module": "Lib.Adelic.TraceFormula.ReduciblePolynomials",
+          "names": [
+            "New.Space.geometricSide_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/ReduciblePolynomials.lean",
+          "start": 7806,
+          "surviving_references": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 2749,
+          "compiled_records": 1,
+          "end": 46875,
+          "leanlean_tokens": 16,
+          "lines": 1,
+          "module": "Lib.ClassField.Global.CMSplittingCharacters",
+          "names": [
+            "_private.Lib.ClassField.Global.CMSplittingCharacters.0.New.idOrConjInv_false"
+          ],
+          "path": "src/Lib/ClassField/Global/CMSplittingCharacters.lean",
+          "start": 46796,
+          "surviving_references": [
+            23
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 2768,
+          "compiled_records": 1,
+          "end": 3428,
+          "leanlean_tokens": 43,
+          "lines": 3,
+          "module": "Lib.ClassField.Global.ExistenceTheorem",
+          "names": [
+            "New.val_ideleAt_principalIdele"
+          ],
+          "path": "src/Lib/ClassField/Global/ExistenceTheorem.lean",
+          "start": 3165,
+          "surviving_references": [
+            24
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 2943,
+          "compiled_records": 1,
+          "end": 18185,
+          "leanlean_tokens": 31,
+          "lines": 2,
+          "module": "Lib.ClassField.Grunwald",
+          "names": [
+            "_private.Lib.ClassField.Grunwald.0.New.QZChar.symmetrise_val_apply"
+          ],
+          "path": "src/Lib/ClassField/Grunwald.lean",
+          "start": 17984,
+          "surviving_references": [
+            25
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 4348,
+          "compiled_records": 1,
+          "end": 4467,
+          "leanlean_tokens": 12,
+          "lines": 1,
+          "module": "Lib.Cohomology.ProjectiveLine.PerfectLine",
+          "names": [
+            "New.Variety.PerfectLine.pointOrTorus_true"
+          ],
+          "path": "src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean",
+          "start": 4395,
+          "surviving_references": [
+            65
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 4349,
+          "compiled_records": 1,
+          "end": 4555,
+          "leanlean_tokens": 13,
+          "lines": 1,
+          "module": "Lib.Cohomology.ProjectiveLine.PerfectLine",
+          "names": [
+            "New.Variety.PerfectLine.pointOrTorus_false"
+          ],
+          "path": "src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean",
+          "start": 4469,
+          "surviving_references": [
+            64
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 5589,
+          "compiled_records": 1,
+          "end": 6425,
+          "leanlean_tokens": 45,
+          "lines": 2,
+          "module": "Lib.DiscreteSeries.Haar.GramCoordinates",
+          "names": [
+            "New.mul_toCol"
+          ],
+          "path": "src/Lib/DiscreteSeries/Haar/GramCoordinates.lean",
+          "start": 6288,
+          "surviving_references": [
+            76
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 5591,
+          "compiled_records": 1,
+          "end": 7028,
+          "leanlean_tokens": 54,
+          "lines": 2,
+          "module": "Lib.DiscreteSeries.Haar.GramCoordinates",
+          "names": [
+            "New.toCorner_symm_apply"
+          ],
+          "path": "src/Lib/DiscreteSeries/Haar/GramCoordinates.lean",
+          "start": 6773,
+          "surviving_references": [
+            80
+          ]
+        }
+      ],
+      "leanlean_tokens": 1352,
+      "lines": 82,
+      "live_commands": 37,
+      "live_leanlean_tokens": 1352,
+      "live_lines": 82
+    },
+    "C": {
+      "already_removed": 0,
+      "commands": 67,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 533,
+          "compiled_records": 1,
+          "end": 28571,
+          "leanlean_tokens": 18,
+          "lines": 1,
+          "module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+          "names": [
+            "New.Rows.apply_eq_evalForm"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean",
+          "start": 28484,
+          "surviving_references": [
+            299,
+            300,
+            304,
+            306,
+            307,
+            308,
+            434,
+            435
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 1103,
+          "compiled_records": 1,
+          "end": 3173,
+          "leanlean_tokens": 22,
+          "lines": 1,
+          "module": "Lib.Adelic.TraceFormula.FibreIntegral",
+          "names": [
+            "New.TestFunction.eval_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/FibreIntegral.lean",
+          "start": 3089,
+          "surviving_references": [
+            1,
+            2
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 1206,
+          "compiled_records": 1,
+          "end": 15058,
+          "leanlean_tokens": 62,
+          "lines": 3,
+          "module": "Lib.Adelic.TraceFormula.LevelCut",
+          "names": [
+            "New.coe_cutInclusion_meanAt_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/LevelCut.lean",
+          "start": 14698,
+          "surviving_references": [
+            4
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 1318,
+          "compiled_records": 1,
+          "end": 25555,
+          "leanlean_tokens": 14,
+          "lines": 2,
+          "module": "Lib.Adelic.TraceFormula.LineStabiliser",
+          "names": [
+            "New.asAlgebraHom_sphericalMeanElement"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/LineStabiliser.lean",
+          "start": 25443,
+          "surviving_references": [
+            5
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 2006,
+          "compiled_records": 1,
+          "end": 3667,
+          "leanlean_tokens": 29,
+          "lines": 2,
+          "module": "Lib.CM.FormalGroup.IntegralParameter",
+          "names": [
+            "New.constantCoeff_seriesToCp"
+          ],
+          "path": "src/Lib/CM/FormalGroup/IntegralParameter.lean",
+          "start": 3534,
+          "surviving_references": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3646,
+          "compiled_records": 1,
+          "end": 21999,
+          "leanlean_tokens": 42,
+          "lines": 3,
+          "module": "Lib.Cohomology.Etale.Basic",
+          "names": [
+            "_private.Lib.Cohomology.Etale.Basic.0.New.Variety.reprBy_map_down"
+          ],
+          "path": "src/Lib/Cohomology/Etale/Basic.lean",
+          "start": 21758,
+          "surviving_references": [
+            47
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3734,
+          "compiled_records": 1,
+          "end": 10543,
+          "leanlean_tokens": 14,
+          "lines": 2,
+          "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+          "names": [
+            "New.Variety.witnessed.universalClass_zero"
+          ],
+          "path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+          "start": 10466,
+          "surviving_references": [
+            50,
+            57
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3735,
+          "compiled_records": 1,
+          "end": 10701,
+          "leanlean_tokens": 26,
+          "lines": 4,
+          "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+          "names": [
+            "New.Variety.witnessed.universalClass_succ"
+          ],
+          "path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+          "start": 10545,
+          "surviving_references": [
+            49,
+            56
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3737,
+          "compiled_records": 1,
+          "end": 11258,
+          "leanlean_tokens": 33,
+          "lines": 3,
+          "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+          "names": [
+            "New.Variety.witnessed.cocycleClass_apply"
+          ],
+          "path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+          "start": 11119,
+          "surviving_references": [
+            48,
+            55
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3796,
+          "compiled_records": 1,
+          "end": 13884,
+          "leanlean_tokens": 31,
+          "lines": 2,
+          "module": "Lib.Cohomology.Etale.DenseSubfunctors",
+          "names": [
+            "_private.Lib.Cohomology.Etale.DenseSubfunctors.0.New.Variety.H.mapHom_apply"
+          ],
+          "path": "src/Lib/Cohomology/Etale/DenseSubfunctors.lean",
+          "start": 13775,
+          "surviving_references": [
+            51
+          ]
+        }
+      ],
+      "leanlean_tokens": 3447,
+      "lines": 221,
+      "live_commands": 67,
+      "live_leanlean_tokens": 3447,
+      "live_lines": 221
+    }
+  },
+  "free_after": 44917284864,
+  "last_verified_result": "${HOME}/stage1-runs/sweep-1202/grh-sweep/ordinary/candidate",
+  "minimum_free_bytes": 44978925568,
+  "peak_rss_bytes": 15146500096,
+  "phases": {
+    "A": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 64723,
+        "files": 803,
+        "leanlean_tokens": 4509749,
+        "lines": 299720
+      },
+      "before": {
+        "declarations": 64723,
+        "files": 803,
+        "leanlean_tokens": 4509749,
+        "lines": 299720
+      },
+      "free_after": 45040926720,
+      "proposed_commands": 300,
+      "reason": "step growth budget and host-change allowance exhausted; stopping before hard floor",
+      "rebuilds_total": 1,
+      "status": "stopped; retained prior verified result",
+      "wall_seconds": 3589.898447290994
+    }
+  },
+  "rebuilds": 1,
+  "removed_commands": 0,
+  "stripped_hints": 0,
+  "wall_seconds": 3690.7160840000142
+}

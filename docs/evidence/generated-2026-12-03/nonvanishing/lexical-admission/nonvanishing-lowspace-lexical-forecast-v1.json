@@ -1,0 +1,19 @@
+{
+  "free": 28005707776,
+  "wall_seconds": 0.03269200003705919,
+  "forecasts": [
+    {
+      "directly_edited_modules": 11,
+      "invalidated_modules_requiring_rebuild": 0,
+      "affected_modules_upper_bound": 120,
+      "missing_budget_basis_modules": [],
+      "existing_artifact_and_source_logical_bytes": 643757196,
+      "prospective_growth_bytes": 879669679,
+      "selected_commands": 11,
+      "growth_allowance_bytes": 954491392,
+      "affected_module_limit": 2924,
+      "source_dependencies_closed": true,
+      "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth"
+    }
+  ]
+}

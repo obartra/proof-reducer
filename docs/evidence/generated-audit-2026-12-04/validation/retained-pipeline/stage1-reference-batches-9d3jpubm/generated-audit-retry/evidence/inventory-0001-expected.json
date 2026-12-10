@@ -1,0 +1,43 @@
+{
+  "baseline_sha256": "e10385e67b5b7f43f6d06c0d30c4b19eacb1c56010c194bb71e6fac0cd68e8f6",
+  "edits_sha256": "b347711a43fb0192dcb0887805834bc2f20bb4ae1ad0e2e2990ffbad4c130fb4",
+  "generated": [],
+  "mapping_sha256": "04c5da0f2dccd8c348cda6c92eb93884acc066a852105d47007b67d1adc1cced",
+  "policy": "source and unknown inventory exact; generated appearances, disappearances, owner and kind changes audited, including retained source owners",
+  "rule": "source-exact-generated-audit-v1",
+  "schema": 1,
+  "source_anchors": [
+    {
+      "command_ids": [
+        0
+      ],
+      "key": [
+        "leftDead"
+      ]
+    },
+    {
+      "command_ids": [
+        3
+      ],
+      "key": [
+        "proof"
+      ]
+    },
+    {
+      "command_ids": [
+        2
+      ],
+      "key": [
+        "rightDead"
+      ]
+    },
+    {
+      "command_ids": [
+        1
+      ],
+      "key": [
+        "shadowDead"
+      ]
+    }
+  ]
+}

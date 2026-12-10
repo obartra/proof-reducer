@@ -1,0 +1,370 @@
+{
+  "at": 1796349476.680489,
+  "project": "nonvanishing",
+  "run": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery",
+  "source_plan_sha256": "5ca90984f3f3a8d6afc7fb102f41c1fdbe552cdcc7a6a292333e5d8317282193",
+  "gate_sha256": "eb316f12a46ecc772d97530c07bb055f17d1b55ed4cfc58ad1fe548b610c31b2",
+  "reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+  "mapping_sha256": "a3257ff436efb587ed6dad55accd9e4a8baeb46556fc0666ba5e81a8b08039b7",
+  "canonical_live_classes": {
+    "A": {
+      "commands": 3089,
+      "lines": 60272,
+      "leanlean_tokens": 918652,
+      "assigned_compiled_records": 4436
+    },
+    "B": {
+      "commands": 71,
+      "lines": 547,
+      "leanlean_tokens": 7703,
+      "assigned_compiled_records": 142
+    },
+    "C": {
+      "commands": 853,
+      "lines": 11628,
+      "leanlean_tokens": 182767,
+      "assigned_compiled_records": 1896
+    }
+  },
+  "new_cohort_classes": {
+    "A": {
+      "commands": 2958,
+      "lines": 57219,
+      "leanlean_tokens": 866347,
+      "assigned_compiled_records": 4200
+    },
+    "B": {
+      "commands": 79,
+      "lines": 636,
+      "leanlean_tokens": 9130,
+      "assigned_compiled_records": 164
+    },
+    "C": {
+      "commands": 889,
+      "lines": 12445,
+      "leanlean_tokens": 196420,
+      "assigned_compiled_records": 1986
+    }
+  },
+  "old_A": {
+    "commands": 87,
+    "lines": 2147,
+    "leanlean_tokens": 37225,
+    "assigned_compiled_records": 124
+  },
+  "remaining_compiled_records": 49092,
+  "remaining_cone_records": 26773,
+  "remaining_outside_cone_records": 22319,
+  "remaining_buckets": {
+    "deletable": 6474,
+    "syntax_attribute_scoped_initialize": 4198,
+    "generated_helper_of_in_cone_command": 5684,
+    "unmapped": 5885,
+    "instance": 78
+  },
+  "examples": {
+    "A": [
+      {
+        "command_id": 10,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraft.DirichletTarget"
+        ],
+        "lines": 4,
+        "leanlean_tokens": 54
+      },
+      {
+        "command_id": 11,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraft.dirichlet_target_of_one_le_re"
+        ],
+        "lines": 5,
+        "leanlean_tokens": 59
+      },
+      {
+        "command_id": 19,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraft.zero_free_of_analytic_identity"
+        ],
+        "lines": 22,
+        "leanlean_tokens": 292
+      },
+      {
+        "command_id": 20,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraft.zero_free_of_regularized_analytic_identity"
+        ],
+        "lines": 21,
+        "leanlean_tokens": 254
+      },
+      {
+        "command_id": 29,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraftLocal.sextic_inversion_sum"
+        ],
+        "lines": 22,
+        "leanlean_tokens": 312
+      },
+      {
+        "command_id": 30,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraftLocal.sextic_inversion_gaussSum"
+        ],
+        "lines": 6,
+        "leanlean_tokens": 95
+      },
+      {
+        "command_id": 31,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraftLocal.sextic_local_row"
+        ],
+        "lines": 8,
+        "leanlean_tokens": 142
+      },
+      {
+        "command_id": 37,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraftLocal.sextic_fourier_theta_row"
+        ],
+        "lines": 33,
+        "leanlean_tokens": 366
+      },
+      {
+        "command_id": 76,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+        "names": [
+          "OAI.ConcreteBreveE.gauss_sum_breveE_actual_O"
+        ],
+        "lines": 23,
+        "leanlean_tokens": 252
+      },
+      {
+        "command_id": 87,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+        "names": [
+          "OAI.ActualEisensteinCubic.canonical_A5_jone"
+        ],
+        "lines": 21,
+        "leanlean_tokens": 290
+      }
+    ],
+    "B": [
+      {
+        "command_id": 863,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.ConjugateProfiles",
+        "names": [
+          "OAI.SecondPassArithmetic.secondNormalizedExpansionWeight_after_scale"
+        ],
+        "lines": 18,
+        "leanlean_tokens": 294
+      },
+      {
+        "command_id": 1060,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.DensityBudgets",
+        "names": [
+          "OAI.SecondPassArithmetic.paddedCanonicalRatio"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 62
+      },
+      {
+        "command_id": 1064,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.DensityBudgets",
+        "names": [
+          "OAI.SecondPassArithmetic.canonicalRatio_exp_loss"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 41
+      },
+      {
+        "command_id": 1715,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.LogSeparation",
+        "names": [
+          "OAI.SecondPassArithmetic.childLabelRotation_norm"
+        ],
+        "lines": 5,
+        "leanlean_tokens": 74
+      },
+      {
+        "command_id": 1718,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.LogSeparation",
+        "names": [
+          "OAI.SecondPassArithmetic.idealChildRow_eq_rotated"
+        ],
+        "lines": 7,
+        "leanlean_tokens": 106
+      },
+      {
+        "command_id": 2095,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.RadialWindows",
+        "names": [
+          "OAI.FirstPassCubeLabels.cubeActiveSupport_swap"
+        ],
+        "lines": 8,
+        "leanlean_tokens": 102
+      },
+      {
+        "command_id": 2314,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.ReopeningSeparation",
+        "names": [
+          "OAI.SecondPassArithmetic.normPhase_add"
+        ],
+        "lines": 5,
+        "leanlean_tokens": 49
+      },
+      {
+        "command_id": 2318,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.ReopeningSeparation",
+        "names": [
+          "OAI.SecondPassArithmetic.normHeightTwist_twice"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 43
+      },
+      {
+        "command_id": 2326,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.ReopeningSeparation",
+        "names": [
+          "OAI.SecondPassArithmetic.fixedChildRow_secondTest_normPhase"
+        ],
+        "lines": 13,
+        "leanlean_tokens": 146
+      },
+      {
+        "command_id": 2327,
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.ReopeningSeparation",
+        "names": [
+          "OAI.SecondPassIntegration.childEnergy_normHeight"
+        ],
+        "lines": 9,
+        "leanlean_tokens": 130
+      }
+    ],
+    "C": [
+      {
+        "command_id": 9,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraft.eisenstein_norm_eq_zero_iff"
+        ],
+        "lines": 14,
+        "leanlean_tokens": 85
+      },
+      {
+        "command_id": 14,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "_private.OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates.0.OAI.ShortDraft.square_le_two_squares"
+        ],
+        "lines": 8,
+        "leanlean_tokens": 100
+      },
+      {
+        "command_id": 15,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraft.finite_row_extraction"
+        ],
+        "lines": 30,
+        "leanlean_tokens": 354
+      },
+      {
+        "command_id": 16,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+        "names": [
+          "OAI.ShortDraft.complex_row_extraction"
+        ],
+        "lines": 19,
+        "leanlean_tokens": 264
+      },
+      {
+        "command_id": 231,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.IdealMobius",
+        "names": [
+          "OAI.CompletedGauss.columnWeight_zero_of_mask"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 44
+      },
+      {
+        "command_id": 253,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.LatticeCount",
+        "names": [
+          "OAI.ShortDraftLatticeCount.qO_pos"
+        ],
+        "lines": 10,
+        "leanlean_tokens": 102
+      },
+      {
+        "command_id": 256,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.LatticeCount",
+        "names": [
+          "OAI.ShortDraftLatticeCount.qNat_pos"
+        ],
+        "lines": 5,
+        "leanlean_tokens": 37
+      },
+      {
+        "command_id": 257,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.LatticeCount",
+        "names": [
+          "OAI.ShortDraftLatticeCount.finite_multiples_count"
+        ],
+        "lines": 17,
+        "leanlean_tokens": 182
+      },
+      {
+        "command_id": 261,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.LatticeCount",
+        "names": [
+          "OAI.ShortDraftLatticeCount.finite_divisible_count"
+        ],
+        "lines": 29,
+        "leanlean_tokens": 264
+      },
+      {
+        "command_id": 266,
+        "module": "OAI.NumberTheory.DirichletL.Arithmetic.LatticeCount",
+        "names": [
+          "OAI.ActualEisensteinCubic.prime_sixth_row_approx"
+        ],
+        "lines": 35,
+        "leanlean_tokens": 375
+      }
+    ]
+  },
+  "lexical_retry": {
+    "requested_original_cases": 211,
+    "already_removed": 0,
+    "remaining_cases": 211,
+    "scoped_classes": {
+      "A": {
+        "commands": 208,
+        "lines": 4117,
+        "leanlean_tokens": 59614,
+        "assigned_compiled_records": 542
+      },
+      "B": {
+        "commands": 0,
+        "lines": 0,
+        "leanlean_tokens": 0,
+        "assigned_compiled_records": 0
+      },
+      "C": {
+        "commands": 3,
+        "lines": 12,
+        "leanlean_tokens": 257,
+        "assigned_compiled_records": 13
+      }
+    },
+    "selection": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-lexical-live-5ca90984f3f3.json",
+    "selection_sha256": "ffa8752e408c070ec4ddacbea0e1485bc6e4eed3c222effbb5abc73a5b5349ea"
+  }
+}

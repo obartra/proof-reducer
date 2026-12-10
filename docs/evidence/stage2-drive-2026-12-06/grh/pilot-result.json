@@ -1,0 +1,2052 @@
+{
+  "actual_tokens": 0,
+  "cohort": 100,
+  "commands": 0,
+  "compiler_rejected_commands": 51,
+  "cost": {
+    "average_seconds": null,
+    "import_graph_sha256": "4f87e169ff29b14a8660069a9114e478d84bc7e249338b189b9505538b9f709b",
+    "median_seconds": null,
+    "per_fold_seconds": {},
+    "policy": "Lake wall time allocated in proportion to logged built/failed module durations, split among finally accepted folds whose import fan-out reaches that module; failed-restored-only modules and unlogged work shared across active accepted folds",
+    "policy_version": 2,
+    "rebuild_count": 42,
+    "receipts": [
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Analytic.Primes",
+            "reported_seconds": 44.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484088546833000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 65.68789504200686
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Analytic.Primes",
+            "reported_seconds": 37.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.GlobalRoot",
+            "reported_seconds": 38.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484170614218000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 49.43882533302531
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Reduction.Data.Existence",
+            "reported_seconds": 32.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484232946588000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 43.7714106659987
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Reduction.Data.Existence",
+            "reported_seconds": 31.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.GlobalRoot",
+            "reported_seconds": 31.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.TraceFormula.DefiniteTrace",
+            "reported_seconds": 18.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484291784180000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 61.932927749992814
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.TraceFormula.DefiniteTrace",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicHodge.Limit.TraceLimit",
+            "reported_seconds": 30.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484366724369000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 41.69483495800523
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.TwistedTraceIdentity",
+            "reported_seconds": 36.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicHodge.Limit.TraceLimit",
+            "reported_seconds": 37.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.PrimeDegreeTransfer",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.CuspidalTypes",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.IwahoriEigenforms",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.Hodge.Kunneth",
+            "reported_seconds": 18.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484426745920000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 87.23144425003557
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.Hodge.Kunneth",
+            "reported_seconds": 29.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProperBaseChange.LineCharts",
+            "reported_seconds": 37.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484527416432000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 49.47502395900665
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.Hodge.FixedPointFormula",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProperBaseChange.LineCharts",
+            "reported_seconds": 39.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484592240131000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 49.10136375000002
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.AbelianScheme.IsogenyFlatness",
+            "reported_seconds": 25.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProperBaseChange.LineCharts",
+            "reported_seconds": 26.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.HeckeTower.Model",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.Grunwald",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Transfer.Lefschetz",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProperBaseChange.Theorem",
+            "reported_seconds": 28.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.CongruenceRelation.KernelReduction",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.QuadraticStep",
+            "reported_seconds": 20.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484653569288000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 109.51142958301352
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.QuadraticStep",
+            "reported_seconds": 25.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProjectiveLine.TiltedLineFormula",
+            "reported_seconds": 26.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.Duality.GoodPairs",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.PELDataExistence",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.PELDataExistence",
+            "reported_seconds": 22.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484776933536000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 59.8642416659859
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProjectiveLine.ConstantLineFormula",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.PointClass.ProjectiveNonvanishing",
+            "reported_seconds": 35.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484849170996000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 45.490432291000616
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.SmoothBaseChange",
+            "reported_seconds": 29.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484909451337000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 40.08841162500903
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.SmoothBaseChange",
+            "reported_seconds": 36.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.PointClass.ProjectiveNonvanishing",
+            "reported_seconds": 52.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.CongruenceRelation.EichlerShimura",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.PointClass.LinearIndependence",
+            "reported_seconds": 15.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796484961979515000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 81.68982291698921
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.PointClass.LinearIndependence",
+            "reported_seconds": 27.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485059244271000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 38.428239208005834
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.PointClass.LinearIndependence",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.Primitive.ComparisonTheorem",
+            "reported_seconds": 26.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.WoodsHole",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.HodgeTate.PeriodMap",
+            "reported_seconds": 30.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.PELDataExistence",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.General.Geometry.SerreTheorem",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.CrystallineFrobenius",
+            "reported_seconds": 30.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485108538951000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 97.76519129204098
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Uniformisation.AppellHumbert",
+            "reported_seconds": 21.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485221579988000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 31.732626209035516
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Uniformisation.AppellHumbert",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.CrystallineFrobenius",
+            "reported_seconds": 34.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Uniformisation.TorusModel",
+            "reported_seconds": 26.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.General.Geometry.SmoothnessCriterion",
+            "reported_seconds": 17.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485265682714000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 75.32541029097047
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Uniformisation.ModelExists",
+            "reported_seconds": 60.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Eigenspace",
+            "reported_seconds": 77.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.UniversalFamily",
+            "reported_seconds": 25.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.General.Geometry.SmoothnessCriterion",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Deformation.TangentCount",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.BallImmersion",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.CongruenceRelation.HeckeNeighbours",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.TowerExistence",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Deformation.TangentBound",
+            "reported_seconds": 34.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.TraceFormula.TestFunction",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.ThetaModuli.FamilyFromPoints",
+            "reported_seconds": 35.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.TraceFormula.MarkedDefiniteSums",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.WeightCongruence",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.ThetaModuli.UniversalFamily",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Transfer.WeightOccurs",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.LocalGL.Iwahori.SortedExponents",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.LocalGL.Iwahori.SortedExponents",
+            "reported_seconds": 20.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485357365741000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 249.55025745899184
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.LocalGL.Iwahori.SortedExponents",
+            "reported_seconds": 20.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485619798435000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 31.270741250016727
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.LocalGL.Iwahori.SortedExponents",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.SeedRepresentation",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.SeedRepresentation",
+            "reported_seconds": 27.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485666771387000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 39.45010358397849
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.OnePrime",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.SeedRepresentation",
+            "reported_seconds": 31.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.SplitCase",
+            "reported_seconds": 17.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485720110840000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 59.76042070897529
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.SplitCase",
+            "reported_seconds": 28.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.ShintaniLift",
+            "reported_seconds": 34.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.OddRank",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.AuxiliaryPrimes",
+            "reported_seconds": 16.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485795934836000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 63.75534625002183
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.AuxiliaryPrimes",
+            "reported_seconds": 28.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485872835570000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 39.25023191701621
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.AuxiliaryPrimes",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.Avatar.LocalGlobalCompatibility",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.EvenClasses",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.AllRanks",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.TateTwistCocycles",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.TaylorWiles",
+            "reported_seconds": 31.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.LocalGlobal.IwahoriCompatibility",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.CupProductBound",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.LocalGlobal.LabelCompatibility",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.TiedTraces",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.TameCharts",
+            "reported_seconds": 18.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796485928085600000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 136.49569291697117
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.SelmerHypotheses",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+            "reported_seconds": 30.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.HeckeStrings",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.AttachedRepresentations",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.TameCharts",
+            "reported_seconds": 18.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486077231086000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 72.67199924995657
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.TameCharts",
+            "reported_seconds": 28.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.GreenbergWiles.CocycleCounts",
+            "reported_seconds": 20.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486164791141000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 60.090041082992684
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.GreenbergWiles.CocycleCounts",
+            "reported_seconds": 29.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.SidePoints",
+            "reported_seconds": 38.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.GreenbergWiles.Relations",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.SafeMoves",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.LongGap",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.GreenbergWiles.RelationsModL",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.DeepPoints",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.CutExponentBounds",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.KummerMaps",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.BaseLevelOfLabel",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.FewLowJumps",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.TrianglePrimes",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.CupOrthogonalityBounds",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.SobolevBound",
+            "reported_seconds": 19.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486235830701000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 163.0617031250149
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.SobolevBound",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.LocalLoss.CrystallineCocycles",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.LocalLoss.TateDualBound",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.OpenCellBound",
+            "reported_seconds": 20.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486414689262000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 53.5654981660191
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.LocalLoss.LocalLattices",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.LocalLoss.CrystallineDefect",
+            "reported_seconds": 25.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.LocalLoss.CrystallineDefect",
+            "reported_seconds": 25.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486481096967000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 36.161516749998555
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.LocalLoss.CrystallineDefect",
+            "reported_seconds": 25.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.OpenCellBound",
+            "reported_seconds": 27.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486532619186000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 38.58669079199899
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.OpenCellBound",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.TraceRelations",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.OpenCellPairing",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.RibetElement",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.RemainingTerms.ColumnLattice",
+            "reported_seconds": 16.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486584042660000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 69.15963466704125
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.RemainingTerms.ColumnLattice",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.DenominatorBound",
+            "reported_seconds": 18.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486668087005000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 28.619358125026338
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.RemainingTerms.SchurOrbit",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.DenominatorBound",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.MainTerm.Frequencies",
+            "reported_seconds": 14.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486708758986000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 46.60403129196493
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.MainTerm.Frequencies",
+            "reported_seconds": 14.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.RemainingTerms.Size",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.MainTerm.BadTypes",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.SiegelWeil.OneVector.SiegelClassSum",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.SiegelWeil.OneVector.SiegelClassSum",
+            "reported_seconds": 18.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486770241109000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 43.33740229101386
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.TopCorrelation",
+            "reported_seconds": 16.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486825923521000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 27.033613792038523
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.TopCorrelation",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.SiegelWeil.OneVector.SiegelClassSum",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.TopFloor",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.MainTerm.GlobalToLocal",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.RemainingTerms.Sum",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.MainTerm.SiegelTopBound",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.SquareExpansion",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.MainTerm.FiniteSieveSystem",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Appendix.DiscreteSeries.Localization",
+            "reported_seconds": 17.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486864579740000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 100.38752450002357
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Appendix.DiscreteSeries.Localization",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.MainTerm.EnergyEstimate",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.MomentBounds",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Appendix.DiscreteSeries.Periods",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Appendix.DiscreteSeries.PositionGroup",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.Moments",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.LargeFunction",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.CutTailBound",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.PoincareSeries",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.SchurBound",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.DiscreteSeries.Bruhat.FloorFibre",
+            "reported_seconds": 16.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796486980326708000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 128.9893608749844
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.DiscreteSeries.Bruhat.FloorFibre",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.BesselFormula",
+            "reported_seconds": 25.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.RealPlaceGauge",
+            "reported_seconds": 19.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796487121440288000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 46.20809870795347
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.SelmerData",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.RealPlaceGauge",
+            "reported_seconds": 21.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796487182465012000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 31.90411841700552
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.Count",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.RealPlaceGauge",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.Mirror",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.OneSystem",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.RealShells",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.StickelbergerSystems",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.Descent",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.Untied",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.StickelbergerLine",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Frames.RealBandLimits",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.Line",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Bessel.FillingData",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.GeneralTheorem",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.FrameMass",
+            "reported_seconds": 15.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.UpperBound.Kernels.DefiniteKernelSize",
+            "reported_seconds": 18.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796487226829555000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 148.10608854197199
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "New.UpperBound.Kernels.DefiniteKernelSize",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.FillingAdmissible",
+            "reported_seconds": 30.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.OneLift.HeckeValues.PeriodAtOne",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.OneLift.ComparisonOperator.FirstFactors",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.MainSummands",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.Unfolding.SeriesPeriod",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.OneLift.ComparisonOperator.ThreeExchanges",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Spanning.SecondMoment.SpanningTheorem",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.OneLift.HeckeValues.AlgebraicPartIntegrality",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.RowsFromEigensystems",
+            "reported_seconds": 26.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.ClassSums",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Determinant.AuxiliaryForms.DeepLevelVanishing",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.LValueSystems",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Determinant.AuxiliaryForms.FirstPath",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.TwistingTheorem",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Determinant.AuxiliaryForms.SpanningForms",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp",
+            "reported_seconds": 27.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-0002/evidence/1796487389335165000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 227.1261536249658
+      },
+      {
+        "fallback_equal_allocation": true,
+        "module_timings": [
+          {
+            "charged_folds": [],
+            "module": "Lib.Analytic.Primes",
+            "reported_seconds": 69.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.GlobalRoot",
+            "reported_seconds": 71.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.TraceFormula.DefiniteTrace",
+            "reported_seconds": 16.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Reduction.Data.Existence",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.TwistedTraceIdentity",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicHodge.Limit.TraceLimit",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.PrimeDegreeTransfer",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.CuspidalTypes",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.IwahoriEigenforms",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.Hodge.Kunneth",
+            "reported_seconds": 25.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProperBaseChange.Theorem",
+            "reported_seconds": 29.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.Hodge.FixedPointFormula",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.AbelianScheme.IsogenyFlatness",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProjectiveLine.TiltedLineFormula",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.Grunwald",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.HeckeTower.Model",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.ProjectiveLine.ConstantLineFormula",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.Duality.GoodPairs",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.QuadraticStep",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.PointClass.ProjectiveNonvanishing",
+            "reported_seconds": 33.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Transfer.Lefschetz",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.CongruenceRelation.KernelReduction",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.SmoothBaseChange",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.PointClass.LinearIndependence",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.PELDataExistence",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.General.Geometry.SerreTheorem",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.CongruenceRelation.EichlerShimura",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.Primitive.ComparisonTheorem",
+            "reported_seconds": 26.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Cohomology.WoodsHole",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Uniformisation.AppellHumbert",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.HodgeTate.PeriodMap",
+            "reported_seconds": 30.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Uniformisation.TorusModel",
+            "reported_seconds": 28.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.PadicComparison.CrystallineFrobenius",
+            "reported_seconds": 31.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Uniformisation.ModelExists",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.General.Geometry.SmoothnessCriterion",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.UniversalFamily",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Deformation.TangentCount",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Eigenspace",
+            "reported_seconds": 39.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.BallImmersion",
+            "reported_seconds": 36.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.CongruenceRelation.HeckeNeighbours",
+            "reported_seconds": 35.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.IntegralModel.TowerExistence",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Deformation.TangentBound",
+            "reported_seconds": 40.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.TraceFormula.TestFunction",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.ThetaModuli.FamilyFromPoints",
+            "reported_seconds": 38.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.TraceFormula.MarkedDefiniteSums",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.WeightCongruence",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.ThetaModuli.UniversalFamily",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.Shimura.Transfer.WeightOccurs",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.LocalGL.Iwahori.SortedExponents",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.OnePrime",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.SeedRepresentation",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.SplitCase",
+            "reported_seconds": 19.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.BaseChange.ShintaniLift",
+            "reported_seconds": 26.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.OddRank",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Selmer.AuxiliaryPrimes",
+            "reported_seconds": 17.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.ClassField.Avatar.LocalGlobalCompatibility",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.EvenClasses",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.Main.AllRanks",
+            "reported_seconds": 21.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.TateTwistCocycles",
+            "reported_seconds": 20.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.LocalGlobal.IwahoriCompatibility",
+            "reported_seconds": 24.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.TaylorWiles",
+            "reported_seconds": 32.0
+          },
+          {
+            "charged_folds": [],
+            "module": "Lib.GaloisRep.LocalGlobal.LabelCompatibility",
+            "reported_seconds": 18.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.TiedTraces",
+            "reported_seconds": 23.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.SelmerHypotheses",
+            "reported_seconds": 22.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+            "reported_seconds": 31.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.FirstOrder.HeckeStrings",
+            "reported_seconds": 27.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.AttachedRepresentations",
+            "reported_seconds": 28.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.Lifting.CupProductBound",
+            "reported_seconds": 34.0
+          },
+          {
+            "charged_folds": [],
+            "module": "New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels",
+            "reported_seconds": 23.0
+          }
+        ],
+        "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-1206/evidence/1796604077726865000-build-closure.json",
+        "timing_log_hash_matches_receipt": true,
+        "wall_seconds": 896.6590410839999
+      }
+    ],
+    "total_rebuild_seconds": 3866.034199960064
+  },
+  "failed_commands": 9,
+  "failure_policy": "ultimately restored after all fallback forms; incomplete resource-held commands are separate",
+  "failure_rate": 0.09,
+  "held_incomplete_commands": [
+    1615,
+    1706,
+    1726,
+    1741,
+    2644,
+    2761,
+    2762,
+    2766,
+    3800,
+    3864,
+    3919,
+    4191,
+    4218,
+    5390,
+    5391,
+    5393,
+    6121,
+    6478,
+    6482,
+    6489,
+    6494,
+    6540,
+    6542,
+    6653,
+    7411,
+    7429,
+    7432,
+    7436,
+    8582,
+    8587,
+    8800,
+    8805,
+    9772,
+    9777,
+    10060,
+    10502,
+    10504,
+    10513,
+    10515,
+    10770,
+    10834,
+    10957,
+    10964,
+    11017,
+    11026,
+    11319,
+    13656,
+    13890,
+    13893,
+    13896,
+    13900,
+    13903,
+    13913,
+    14037,
+    14038,
+    14286,
+    14287,
+    14292,
+    14294,
+    14295,
+    14468,
+    14779,
+    14785,
+    14789,
+    14790,
+    14848,
+    14855,
+    14870,
+    14872,
+    14879,
+    15905,
+    15908,
+    17303,
+    17559,
+    17776,
+    17777,
+    17781,
+    17782,
+    18168,
+    18185,
+    18671,
+    18779,
+    19175,
+    20673,
+    21022,
+    21045,
+    21046,
+    21097,
+    21099,
+    21227,
+    22239
+  ],
+  "passed": false,
+  "reason": "BudgetExceeded('SIGTERM received')",
+  "rebuilds": 42,
+  "recoveries": [],
+  "restore_rate": 0.09,
+  "restored": [
+    {
+      "errors": [
+        {
+          "column": 72,
+          "exact_inline": true,
+          "folds": [
+            3862
+          ],
+          "line": 482,
+          "message": "unsolved goals",
+          "path": "src/Lib/Cohomology/PointClass/LinearIndependence.lean"
+        }
+      ],
+      "lemma": 3862,
+      "name": "New.Variety.exists_etale_projection",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            4111
+          ],
+          "line": 216,
+          "message": "`grind` failed",
+          "path": "src/Lib/Cohomology/ProperBaseChange/LineCharts.lean"
+        }
+      ],
+      "lemma": 4111,
+      "name": "_private.Lib.Cohomology.ProperBaseChange.LineCharts.0.New.Variety.Icc_subset_Icc_union_Icc_union_Icc",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 33,
+          "exact_inline": true,
+          "folds": [
+            4595
+          ],
+          "line": 337,
+          "message": "invalid 'by' tactic, expected type has not been provided",
+          "path": "src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean"
+        }
+      ],
+      "lemma": 4595,
+      "name": "New.Floors.measurePreserving_half_add",
+      "reason": "nonpositive rendered token saving for typed have"
+    },
+    {
+      "errors": [
+        {
+          "column": 13,
+          "exact_inline": true,
+          "folds": [
+            8587
+          ],
+          "line": 801,
+          "message": "Tactic `cases` failed with a nested error:",
+          "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            8587,
+            8582,
+            8570
+          ],
+          "line": 790,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.503` is not an inductive datatype",
+          "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+        }
+      ],
+      "lemma": 8570,
+      "name": "New.exists_monovary_card_fiber",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 90,
+          "exact_inline": true,
+          "folds": [
+            14786
+          ],
+          "line": 549,
+          "message": "unsolved goals",
+          "path": "src/New/Congruences/Lifting/TameCharts.lean"
+        }
+      ],
+      "lemma": 14786,
+      "name": "New.Lift.exists_chart_untilt_varpiFlat_eq",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            14878
+          ],
+          "line": 193,
+          "message": "No goals to be solved",
+          "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+        },
+        {
+          "column": 10,
+          "exact_inline": true,
+          "folds": [
+            14879
+          ],
+          "line": 247,
+          "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+          "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            14878,
+            14879
+          ],
+          "line": 225,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.1092` is not an inductive datatype",
+          "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+        }
+      ],
+      "lemma": 14878,
+      "name": "New.Selmer.exists_discreteLog",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 45,
+          "exact_inline": true,
+          "folds": [
+            18125
+          ],
+          "line": 335,
+          "message": "expected ';' or line break",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 13,
+          "exact_inline": true,
+          "folds": [
+            18125
+          ],
+          "line": 335,
+          "message": "Type mismatch",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 65,
+          "exact_inline": true,
+          "folds": [
+            18125
+          ],
+          "line": 334,
+          "message": "'calc' expression has type",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 49,
+          "exact_inline": false,
+          "folds": [
+            18125
+          ],
+          "line": 333,
+          "message": "unsolved goals",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 42,
+          "exact_inline": false,
+          "folds": [
+            18125
+          ],
+          "line": 331,
+          "message": "unsolved goals",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        }
+      ],
+      "lemma": 18125,
+      "name": "New.gramDiscReal_le_pow",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 11,
+          "exact_inline": true,
+          "folds": [
+            18674
+          ],
+          "line": 703,
+          "message": "Tactic `grewrite` failed: `let R := L ^ j;",
+          "path": "src/New/Spanning/Frames/RealPlaceGauge.lean"
+        }
+      ],
+      "lemma": 18674,
+      "name": "New.Floors.norm_unitary_conjTranspose_mulVec_le",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            18885
+          ],
+          "line": 180,
+          "message": "Type mismatch: After simplification, term",
+          "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+        },
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            18885
+          ],
+          "line": 181,
+          "message": "Type mismatch: After simplification, term",
+          "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+        },
+        {
+          "column": 57,
+          "exact_inline": false,
+          "folds": [
+            18885
+          ],
+          "line": 183,
+          "message": "unsolved goals",
+          "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+        }
+      ],
+      "lemma": 18885,
+      "name": "New.pairwise_half_le_norm_squareCorner_sub",
+      "reason": "nonpositive rendered token saving for typed have"
+    }
+  ],
+  "restored_commands": [
+    3862,
+    4111,
+    4595,
+    8570,
+    14786,
+    14878,
+    18125,
+    18674,
+    18885
+  ],
+  "result": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-1206",
+  "retry_commands": 49,
+  "retry_rate": 0.49,
+  "s1_estimate": 0,
+  "scale_admitted": false,
+  "scale_cost_admitted": false,
+  "scale_cost_limit_seconds": null,
+  "scale_quality_admitted": false
+}

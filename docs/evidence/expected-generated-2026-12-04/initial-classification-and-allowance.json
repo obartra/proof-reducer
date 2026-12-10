@@ -1,0 +1,433 @@
+{
+  "nonvanishing": {
+    "canonical_classes": {
+      "A": {
+        "commands": 3089,
+        "lines": 60272,
+        "leanlean_tokens": 918652,
+        "assigned_compiled_records": 4436
+      },
+      "B": {
+        "commands": 71,
+        "lines": 547,
+        "leanlean_tokens": 7703,
+        "assigned_compiled_records": 142
+      },
+      "C": {
+        "commands": 853,
+        "lines": 11628,
+        "leanlean_tokens": 182767,
+        "assigned_compiled_records": 1896
+      }
+    },
+    "proposed": {
+      "commands": 3089,
+      "lines": 60272,
+      "leanlean_tokens": 918652,
+      "assigned_compiled_records": 4436
+    },
+    "extra_edits": 3089,
+    "expected_helper_keys": 827,
+    "expected_helper_copies": 830,
+    "helper_keys_not_already_in_global_key_plan": 0,
+    "helper_examples": [
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product",
+          "_proof_1"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product"
+        ],
+        "command_id": 15245,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product",
+          "_proof_2"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product"
+        ],
+        "command_id": 15245,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product",
+          "_proof_3"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product"
+        ],
+        "command_id": 15245,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product",
+          "_proof_4"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product"
+        ],
+        "command_id": 15245,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product",
+          "_proof_5"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product"
+        ],
+        "command_id": 15245,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product",
+          "_proof_6"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product"
+        ],
+        "command_id": 15245,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product",
+          "_proof_7"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "breveGamma2Product"
+        ],
+        "command_id": 15245,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.SexticNormalization"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "quadraticGammaNegTraceLambda",
+          "_proof_1"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "quadraticGammaNegTraceLambda"
+        ],
+        "command_id": 14892,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.RamifiedTracePhase"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "quadraticGammaRational",
+          "_proof_1"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "quadraticGammaRational"
+        ],
+        "command_id": 14860,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.QuadraticTrace"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "quadraticGammaRational",
+          "_proof_2"
+        ],
+        "source_key": [
+          "OAI",
+          "ActualEisensteinCubic",
+          "quadraticGammaRational"
+        ],
+        "command_id": 14860,
+        "modules": [
+          "OAI.NumberTheory.DirichletL.GaussSum.QuadraticTrace"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      }
+    ],
+    "expected_manifest": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-full-prebuild-allowance.json"
+  },
+  "grh": {
+    "canonical_classes": {
+      "A": {
+        "commands": 177,
+        "lines": 1711,
+        "leanlean_tokens": 24874,
+        "assigned_compiled_records": 333
+      },
+      "B": {
+        "commands": 37,
+        "lines": 82,
+        "leanlean_tokens": 1352,
+        "assigned_compiled_records": 37
+      },
+      "C": {
+        "commands": 65,
+        "lines": 201,
+        "leanlean_tokens": 3133,
+        "assigned_compiled_records": 68
+      }
+    },
+    "proposed": {
+      "commands": 177,
+      "lines": 1711,
+      "leanlean_tokens": 24874,
+      "assigned_compiled_records": 333
+    },
+    "extra_edits": 177,
+    "expected_helper_keys": 29,
+    "expected_helper_copies": 29,
+    "helper_keys_not_already_in_global_key_plan": 0,
+    "helper_examples": [
+      {
+        "key": [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy",
+          "_proof_1"
+        ],
+        "source_key": [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy"
+        ],
+        "command_id": 2970,
+        "modules": [
+          "Lib.ClassField.HeckeCharacter.AlgebraicValues"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy",
+          "_simp_1"
+        ],
+        "source_key": [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy"
+        ],
+        "command_id": 2970,
+        "modules": [
+          "Lib.ClassField.HeckeCharacter.AlgebraicValues"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy",
+          "eq_1"
+        ],
+        "source_key": [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy"
+        ],
+        "command_id": 2970,
+        "modules": [
+          "Lib.ClassField.HeckeCharacter.AlgebraicValues"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "Filling",
+          "latticeStabilizerH",
+          "_proof_1"
+        ],
+        "source_key": [
+          "New",
+          "Filling",
+          "latticeStabilizerH"
+        ],
+        "command_id": 21637,
+        "modules": [
+          "New.Spanning.Unfolding.ReducedGroups"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "Filling",
+          "latticeStabilizerH",
+          "_proof_2"
+        ],
+        "source_key": [
+          "New",
+          "Filling",
+          "latticeStabilizerH"
+        ],
+        "command_id": 21637,
+        "modules": [
+          "New.Spanning.Unfolding.ReducedGroups"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_1"
+        ],
+        "source_key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH"
+        ],
+        "command_id": 21639,
+        "modules": [
+          "New.Spanning.Unfolding.ReducedGroups"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_2"
+        ],
+        "source_key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH"
+        ],
+        "command_id": 21639,
+        "modules": [
+          "New.Spanning.Unfolding.ReducedGroups"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_3"
+        ],
+        "source_key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH"
+        ],
+        "command_id": 21639,
+        "modules": [
+          "New.Spanning.Unfolding.ReducedGroups"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_4"
+        ],
+        "source_key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH"
+        ],
+        "command_id": 21639,
+        "modules": [
+          "New.Spanning.Unfolding.ReducedGroups"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      },
+      {
+        "key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_5"
+        ],
+        "source_key": [
+          "New",
+          "Filling",
+          "toReducedImageBesselH"
+        ],
+        "command_id": 21639,
+        "modules": [
+          "New.Spanning.Unfolding.ReducedGroups"
+        ],
+        "reason": "generated family of a deleted source declaration"
+      }
+    ],
+    "expected_manifest": "${HOME}/stage1-runs/expected-f-1204/grh-full-prebuild-allowance.json"
+  },
+  "wall_seconds": 7.605658769607544
+}

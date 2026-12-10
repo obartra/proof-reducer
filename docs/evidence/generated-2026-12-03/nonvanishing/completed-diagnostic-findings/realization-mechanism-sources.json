@@ -1,0 +1,31 @@
+{
+  "compiler_pin": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "source_files": [
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/src/lean/Lean/Meta/CongrTheorems.lean",
+      "sha256": "2a24eae0954ff67bab815eab23dd595be020c0320086f070bae846947413d2db",
+      "line_start": 399,
+      "line_end": 481
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/src/lean/Lean/Meta/Basic.lean",
+      "sha256": "942fef8c68f6076188691c4698e83789e695e8a59dfadafc38c658f3ab03a7b4",
+      "line_start": 2682,
+      "line_end": 2727
+    },
+    {
+      "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/src/lean/Lean/Environment.lean",
+      "sha256": "ee364e4788ce0560c87f621eeb3c4c3dfec62e8db4e15e099fd80e6adc533b86",
+      "line_start": 2700,
+      "line_end": 2760
+    },
+    {
+      "path": "${HOME}/repos/proof-reducer-stage1-generated/stage1/Native.lean",
+      "sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+      "line_start": 1,
+      "line_end": 35
+    }
+  ],
+  "observation": "First trial passed source build; exact inventory found realized helper ownership/module occurrence drift. Cone helper keys existed already.",
+  "inference": "Generated realization effects are not source caller references in the compiled expression dependency graph. Individual caller necessity is not established by a group failure."
+}

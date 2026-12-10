@@ -1,0 +1,57 @@
+{
+  "at": 1796606276.327907,
+  "note": "Actual shared-container free-space pairs, including concurrent writers; not APFS allocated-size sums or exclusive-block estimates. Internal migration payload erases: 0.",
+  "observed_sum": 4654768128,
+  "rows": [
+    {
+      "free_after": 502423900160,
+      "free_before": 501427679232,
+      "observed_gain": 996220928,
+      "preserved_entries": 11993,
+      "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/disk-canary-1206/workspace-cleaned.json",
+      "receipt_sha256": "2e90bac54cca7e2b6347f176adccab57d2a4e0eb4130ba22b46ebb7298cc753d",
+      "removed_files": 188442,
+      "trial": "nonvanishing/disk-canary-1206"
+    },
+    {
+      "free_after": 495683674112,
+      "free_before": 495500652544,
+      "observed_gain": 183021568,
+      "preserved_entries": 11993,
+      "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-001/workspace-cleaned.json",
+      "receipt_sha256": "8b439f0860bab3e6145c86dd0501d1944942bb6520db8fd22514c123d4ade66d",
+      "removed_files": 188436,
+      "trial": "nonvanishing/wrappers-drive-1206-001"
+    },
+    {
+      "free_after": 495592083456,
+      "free_before": 493398814720,
+      "observed_gain": 2193268736,
+      "preserved_entries": 11993,
+      "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002/workspace-cleaned.json",
+      "receipt_sha256": "3786ef493e995a733cb5af75ac812c52fafc817bdd9236e76c89852d76be4815",
+      "removed_files": 188436,
+      "trial": "nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "free_after": 495521275904,
+      "free_before": 495188582400,
+      "observed_gain": 332693504,
+      "preserved_entries": 11993,
+      "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-small-drive-1206-001/workspace-cleaned.json",
+      "receipt_sha256": "44ce2adb38c9c1cb52b5451bd101de6adf58cf59486072510b192233c9003947",
+      "removed_files": 188436,
+      "trial": "nonvanishing/wrappers-small-drive-1206-001"
+    },
+    {
+      "free_after": 490291822592,
+      "free_before": 489342259200,
+      "observed_gain": 949563392,
+      "preserved_entries": 9906,
+      "receipt": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-1206/workspace-cleaned.json",
+      "receipt_sha256": "7860732d45241012048891938980379adc2b24a8bb9b6276cafa7c8d4b03e8ba",
+      "removed_files": 145351,
+      "trial": "grh/pilot-drive-1206"
+    }
+  ]
+}

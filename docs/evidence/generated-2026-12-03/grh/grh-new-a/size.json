@@ -1,0 +1,166 @@
+{
+  "declarations_scope": "exact for compiled closure; null when unbuilt modules exist",
+  "packages": {
+    "GRH": {
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      }
+    }
+  },
+  "reference_passes": {
+    "A": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "leanlean_tokens": 4492258,
+        "lines": 298537
+      },
+      "batch_mode": "one private warm workspace; exact inventory per batch; unchanged full kernel gate before publication",
+      "batches": [],
+      "before": {
+        "declarations": 64528,
+        "files": 803,
+        "leanlean_tokens": 4492258,
+        "lines": 298537
+      },
+      "free_after": 30587813888,
+      "proposed_commands": 177,
+      "rebuilds_total": 0,
+      "recovery_stop": "no build write allowance above floor, shutdown reserve and configured gate/metadata margin",
+      "status": "no new verified result",
+      "wall_seconds": 99.03855333302636
+    }
+  },
+  "scope": "root package Lake modules",
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 213,
+          "files": 0,
+          "leanlean_tokens": 20387,
+          "lines": 1365
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 213,
+          "files": 0,
+          "leanlean_tokens": 20387,
+          "lines": 1365
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    }
+  },
+  "total": {
+    "after": {
+      "declarations": 64528,
+      "files": 803,
+      "known_compiled_declarations": 64528,
+      "leanlean_tokens": 4492258,
+      "lines": 298537,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 64741,
+      "files": 803,
+      "known_compiled_declarations": 64741,
+      "leanlean_tokens": 4512645,
+      "lines": 299902,
+      "modules_without_compiled_inventory": 0
+    }
+  },
+  "unchanged_unbuilt_modules": 0
+}

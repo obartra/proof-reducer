@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "cloned_files": 5328413,
+    "copied_unique_files": 628850,
+    "files_verified": 5957263,
+    "logical_bytes_verified": 693780846220,
+    "symlinks": 447,
+    "unique_bytes_written": 128840600484
+  },
+  "external_free_after": 504256368640,
+  "external_free_before": 640118046720,
+  "finished": 1796588724.357404,
+  "internal_free_after": 48954183680,
+  "internal_free_before": 50802008064,
+  "manifest_sha256": "7a91b7209c44bab6d699ef26764e79ac8179c6f7e26c4836ea64bc43792a62ff",
+  "passed": true,
+  "source_trees_untouched": true,
+  "started": 1796582909.388779,
+  "symlinks": "relative; absolute targets within source trees retargeted to external copies; external dependencies listed in manifest",
+  "trees": {
+    "${HOME}/stage1-runs": {
+      "bytes": 631760648020,
+      "directories": 258389,
+      "files": 5241934,
+      "symlinks": 411
+    },
+    "${HOME}/stage2-runs": {
+      "bytes": 62020198200,
+      "directories": 71557,
+      "files": 715329,
+      "symlinks": 36
+    }
+  },
+  "volume_uuid": "D0DCBEDE-E931-47B9-8A61-95E5E535EC06",
+  "wall_seconds": 5814.968625068665
+}

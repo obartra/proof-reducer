@@ -1,0 +1,134 @@
+{
+  "run": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted",
+  "result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+  "source_manifest_sha256": "5c6e50bb7b2d040efe6b8636d444aa4a6bb890c8631682c8a8340386b6f69125",
+  "verified_source_matches_plan": true,
+  "exact_statements_match": true,
+  "artifacts": {
+    "gate.json": "f57575110581f6f1bcdf7e13d56f037042b93c9fa1b9caf75c9640f4d6e1f29a",
+    "size.json": "82123844bfa801279a1704482c1a44b51a5084793705abc46ba319797e453b18",
+    "probe-results.json": "647b77afcd60ff7fedbf12ed46e763361d81768ca31547bd13e1354c577d3445"
+  },
+  "probe": {
+    "buckets": {
+      "decorated_or_attribute_referenced": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 0,
+        "proposed_declarations": 0,
+        "restored_commands": 0,
+        "status": "no eligible command"
+      },
+      "generated_family_or_ownership_mismatch": {
+        "accepted_commands": 4,
+        "accepted_declarations": 9,
+        "free_after": 52453011456,
+        "free_before": 52733145088,
+        "minimum_free_bytes": 50054377472,
+        "peak_rss_bytes": 9911959552,
+        "proposed_commands": 4,
+        "proposed_declarations": 9,
+        "restored_commands": 0,
+        "status": "passed unchanged gate and exact inventory"
+      },
+      "instance": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 4,
+        "proposed_declarations": 5,
+        "restored_commands": 0,
+        "status": "skipped: checkpoint stop requested"
+      },
+      "other": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "free_after": 49959034880,
+        "free_before": 52453011456,
+        "minimum_free_bytes": 49033338880,
+        "peak_rss_bytes": 10129899520,
+        "proposed_commands": 4,
+        "proposed_declarations": 4,
+        "reason": "SIGTERM received",
+        "restored_commands": 0,
+        "status": "stopped; previous verified result retained",
+        "withdrawn_unverified_commands": 4
+      },
+      "syntax_scoped_initialize": {
+        "accepted_commands": 3,
+        "accepted_declarations": 9,
+        "free_after": 52733149184,
+        "free_before": 50448568320,
+        "minimum_free_bytes": 50054377472,
+        "peak_rss_bytes": 9911959552,
+        "proposed_commands": 4,
+        "proposed_declarations": 12,
+        "restored_commands": 1,
+        "status": "passed unchanged gate and exact inventory"
+      },
+      "whole_module_import_rule": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 0,
+        "proposed_declarations": 0,
+        "restored_commands": 0,
+        "status": "no eligible command"
+      }
+    },
+    "initial_accepted_commands": 2,
+    "initial_accepted_declarations": 2,
+    "last_verified_result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+    "minimum_free_bytes": 49033338880,
+    "new_accepted_declarations": 18,
+    "peak_rss_bytes": 10129899520,
+    "trials": 14,
+    "wall_seconds": 4889.714092666982
+  },
+  "whole_package_before": {
+    "declarations": null,
+    "files": 189309,
+    "known_compiled_declarations": 52554,
+    "leanlean_tokens": 437103926,
+    "lines": 27659537,
+    "modules_without_compiled_inventory": 186642
+  },
+  "closure_before": {
+    "declarations": 52554,
+    "files": 2924,
+    "known_compiled_declarations": 52554,
+    "leanlean_tokens": 5842590,
+    "lines": 441096,
+    "modules_without_compiled_inventory": 0
+  },
+  "after_module_pass": {
+    "declarations": 52554,
+    "files": 2924,
+    "known_compiled_declarations": 52554,
+    "leanlean_tokens": 5842590,
+    "lines": 441096,
+    "modules_without_compiled_inventory": 0
+  },
+  "before_followup": {
+    "declarations": 52552,
+    "files": 2924,
+    "known_compiled_declarations": 52552,
+    "leanlean_tokens": 5842447,
+    "lines": 441085,
+    "modules_without_compiled_inventory": 0
+  },
+  "after_followup": {
+    "declarations": 52534,
+    "files": 2924,
+    "known_compiled_declarations": 52534,
+    "leanlean_tokens": 5841852,
+    "lines": 441040,
+    "modules_without_compiled_inventory": 0
+  },
+  "new_gate_performed": true,
+  "owned_peak_rss_bytes": 10129899520,
+  "minimum_free_bytes": 49033338880,
+  "wall_seconds": 4902.017790317535,
+  "job_status": "interrupted-with-verified-fallback",
+  "free_before": 51154079744,
+  "free_after": 54371246080,
+  "peak_observed_volume_decrease": 2120740864
+}

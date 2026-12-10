@@ -1,0 +1,11 @@
+{
+  "error": "build-affected-module failed, see 1796721435748853000-build-affected-module.log",
+  "kind": "compiler",
+  "minimum_external_free": 350919368704,
+  "minimum_internal_free": 173219172352,
+  "peak_rss_bytes": 7099056128,
+  "phase": "build",
+  "published": false,
+  "traceback": "Traceback (most recent call last):\n  File \"${RUN_VOLUME}/stage1-runs/rh-archive-1209/run-component-candidate.py\", line 37, in <module>\n    with r.phase('build with reserved finalization',max(1,build_stop-time.time())):build(work,T,E,plan,r,3600)\n                                                                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"${RUN_VOLUME}/stage1-runs/rh-archive-1209/runtime-v4/stage1/archive_cut.py\", line 205, in build\n    with runner.phase('single affected module',module_seconds):receipt=runner.run('build-affected-module',args,project)\n                                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"${RUN_VOLUME}/stage1-runs/rh-archive-1209/runtime-v4/stage1/runtime.py\", line 306, in run\n    raise CommandFailed(receipt)\nstage1.runtime.CommandFailed: build-affected-module failed, see 1796721435748853000-build-affected-module.log\n",
+  "wall_seconds": 468.2374472080046
+}

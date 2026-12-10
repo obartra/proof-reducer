@@ -1,0 +1,18 @@
+Proof Reducer
+Copyright 2026 Proof Reducer contributors
+
+This distribution contains the Stage 1 and Stage 2 proof reduction tools,
+measurement reports, and sanitized evidence derived from their recorded runs.
+
+stage2/vendor/ProofReducer/Normalize.lean and stage2/vendor/alpha.py originate
+in the earlier Proof Reducer revision ac026f495ec39e641236beb3bb7f59249e8d7194.
+Their source hashes and provenance are recorded in
+docs/evidence/stage2-measure-2026-12-05/vendor-provenance.json.
+
+Lean, Mathlib, Comparator, project archives, compiled baselines and dependency
+caches are not bundled. Their own licenses and notices apply separately.
+
+The release exporter changes local locations and sensitive identifiers in
+evidence copies. EXPORT-MANIFEST.json records the original and exported hashes.
+Original evidence hashes are historical provenance, not hashes of redacted
+receipts; re-run the documented gates to obtain independent verification.

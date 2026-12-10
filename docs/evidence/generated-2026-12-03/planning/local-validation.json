@@ -1,0 +1,17 @@
+{
+  "source_commit": "6c5fe42a15071df003888435c9c301b6aff7ce45",
+  "tests": [
+    {
+      "path": "local-pure-tests.log",
+      "sha256": "e935cb649dcc6997fe2db1d773d107634918a3685d917e8dfa33f46ccb4a36dc",
+      "passed": true
+    },
+    {
+      "path": "local-fixture-435.log",
+      "sha256": "5912ee8285511382336258885aee61aef1f5557aad1c96742bb6f8d4b84591bc",
+      "passed": true
+    }
+  ],
+  "local434_targeted": "passed61.374seconds, before final indexed-planner source freeze; final434 source covered by hosted CI later",
+  "production_hard_floor_bytes": 15000000000
+}

@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-03T05:50:54.263705+00:00",
+  "steps_1_to_4_reported": true,
+  "real_root": "${HOME}/stage1-runs",
+  "free_before": 32053510144,
+  "root_entries": [
+    {
+      "path": "${HOME}/stage1-runs/followup-1202",
+      "kind": "directory",
+      "target": null
+    },
+    {
+      "path": "${HOME}/stage1-runs/grh-current",
+      "kind": "symlink",
+      "target": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/nonvanishing-current",
+      "kind": "symlink",
+      "target": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate"
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201",
+      "kind": "directory",
+      "target": null
+    },
+    {
+      "path": "${HOME}/stage1-runs/reference-1202",
+      "kind": "directory",
+      "target": null
+    },
+    {
+      "path": "${HOME}/stage1-runs/sweep-1202",
+      "kind": "directory",
+      "target": null
+    }
+  ]
+}

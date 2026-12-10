@@ -1,0 +1,192 @@
+{
+  "actions_api": "HTTP 200 via local CLI; enabled and workflow active",
+  "connector_pr_api": "HTTP 404 Not Found",
+  "code_review": "HTTP 404: GitHub could not complete the request",
+  "billing_api": "HTTP 404; token lacks user scope",
+  "dispatch": "2026-12-01T18:55:14Z",
+  "previous_run": "https://github.com/obartra/proof-reducer/actions/runs/46572363598",
+  "source_pins": {
+    "stock-435-compare.lean": {
+      "sha256": "0281630a33b8f08a9f3f40f229cd843c02441a0cd4d8a6d8548dc2bb8ded4c68"
+    },
+    "stock-435-check.lean": {
+      "sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b"
+    }
+  },
+  "raw_evidence": {
+    "stock-435-compare.lean": {
+      "sha256": "0281630a33b8f08a9f3f40f229cd843c02441a0cd4d8a6d8548dc2bb8ded4c68",
+      "bytes": 4028,
+      "disposition": "retained locally; ignored by Git"
+    },
+    "stock-435-check.lean": {
+      "sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+      "bytes": 30904,
+      "disposition": "retained locally; ignored by Git"
+    },
+    "ci-435-previous.log": {
+      "sha256": "2434b12b4cb79d09a8db4643df9798cb36c56bc5318ab6a3a0d8701d610edb09",
+      "bytes": 22567,
+      "disposition": "retained locally; ignored by Git"
+    },
+    "ci-434-previous.log": {
+      "sha256": "3a601727e423682edb86e7fcd5caa60b1955f903c9113a6a046e409698bc3a57",
+      "bytes": 16197,
+      "disposition": "retained locally; ignored by Git"
+    },
+    "ci-434-current.log": {
+      "sha256": "8c97ac94e4f9fb80d2e0bef93e2d46535d8478b12a4316a7e6ab990e7d0ba5f5",
+      "bytes": 19212,
+      "disposition": "retained locally; ignored by Git"
+    },
+    "ci-435-current.log": {
+      "sha256": "531bf9cbd520fd0e18f47db5606e56771caecee8874eed42d9346002f6bd492a",
+      "bytes": 19052,
+      "disposition": "retained locally; ignored by Git"
+    }
+  },
+  "stock_sources": [
+    "https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/lake/Lake/CLI/Check.lean",
+    "https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/lake/Lake/Check/Compare.lean"
+  ],
+  "zero_cost_confirmation": "Os: Free quota or $0 limit confirmed",
+  "current_run": "https://github.com/obartra/proof-reducer/actions/runs/46720332220",
+  "current_head": "9bdc5f9393ecf5c85f5d85c1333218e619981b04",
+  "authorized_runner_minute_cap": 60,
+  "dispatch_worst_case_runner_minutes": 21,
+  "current_run_result": {
+    "planner": "pass",
+    "lean435": {
+      "kernel": "pass",
+      "stream_import": "pass",
+      "full": "pass"
+    },
+    "lean434": {
+      "kernel": "pass",
+      "stream_import": "pass",
+      "full": "failed: ambiguous target owner for proof; trusted challenge was counted as a second solution module"
+    }
+  },
+  "fix": "Exclude configured trusted challenge from target owner selection; pure regression passes; second bounded workflow pending",
+  "second_run": "https://github.com/obartra/proof-reducer/actions/runs/46723493379",
+  "second_head": "cc8e9c5",
+  "first_run_rounded_runner_minutes": 7,
+  "second_run_max_runner_minutes": 21,
+  "remaining_runner_minute_cap": 53,
+  "runner_ledger": [
+    {
+      "id": "46720332220",
+      "rounded_runner_minutes": 7,
+      "conclusion": "failure"
+    },
+    {
+      "id": "46723493379",
+      "rounded_runner_minutes": 7,
+      "conclusion": "failure"
+    },
+    {
+      "id": "46724521926",
+      "rounded_runner_minutes": 9,
+      "conclusion": "success"
+    },
+    {
+      "id": "46725406046",
+      "rounded_runner_minutes": 9,
+      "conclusion": "success"
+    },
+    {
+      "id": "46729656060",
+      "rounded_runner_minutes": 9,
+      "conclusion": "success"
+    },
+    {
+      "id": "46739770426",
+      "rounded_runner_minutes": 7,
+      "conclusion": "failure"
+    },
+    {
+      "id": "46742963505",
+      "rounded_runner_minutes": 9,
+      "conclusion": "success"
+    }
+  ],
+  "rounded_runner_minutes_used": 57,
+  "third_dispatch_max_runner_minutes": 21,
+  "second_run_result": {
+    "planner": "pass",
+    "lean434": {
+      "kernel": "pass",
+      "stream_import": "pass",
+      "full": "pass"
+    },
+    "lean435": {
+      "kernel": "test telemetry assertion failed; proof gate passed",
+      "stream_import": "skipped",
+      "full": "skipped"
+    }
+  },
+  "next_fix": "Global RSS includes driver peaks between child processes; fixture now checks command-receipt maximum is a lower bound, and global peak remains within 36 GiB.",
+  "third_run": "https://github.com/obartra/proof-reducer/actions/runs/46724521926",
+  "third_head": "e91c2a3",
+  "maximum_total_runner_minutes_after_third": 35,
+  "third_run_result": {
+    "planner": "pass",
+    "lean435": {
+      "kernel": "pass",
+      "stream_import": "pass",
+      "full": "pass"
+    },
+    "lean434": {
+      "kernel": "pass",
+      "stream_import": "pass",
+      "full": "pass"
+    }
+  },
+  "fourth_dispatch_reason": "Validate final scratch cleanup guard preserving setup.json and evidence subtrees",
+  "fourth_dispatch_max_runner_minutes": 21,
+  "final_ci_run": "https://github.com/obartra/proof-reducer/actions/runs/46742963505",
+  "final_ci_head": "238bf521cea2e08f748fc3da0a1a33610c4b94ee",
+  "final_ci_status": "success",
+  "final_tiers": {
+    "lean": "success",
+    "lean-434": "success",
+    "planner": "success"
+  },
+  "final_logs": {
+    "lean": {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/ci-final-lean-142984831790.log",
+      "sha256": "5d219cdd391d4440e5b5e21df3c905a081f63780683b579d2fe2f56052b09266",
+      "bytes": 28829
+    },
+    "lean-434": {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/ci-final-lean-434-142984832320.log",
+      "sha256": "48fd9eff17e6194557941235d216c1252a5c159e8d3cf8f3b1fba88f575315a8",
+      "bytes": 29559
+    },
+    "planner": {
+      "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/ci-final-planner-142984832464.log",
+      "sha256": "db1f71982e30c4ae949f4e5d3abc93e8ecd6e9d761138b2459aee9d769266b4b",
+      "bytes": 23109
+    }
+  },
+  "fifth_dispatch_reason": "Validate source-path deduplication for Lake module aliases; active Nonvanishing whole source cache was independently validated against 189309 unique paths",
+  "fifth_dispatch_max_runner_minutes": 21,
+  "maximum_total_after_fifth": 53,
+  "sixth_dispatch": {
+    "id": "46739770426",
+    "head": "04c92d9",
+    "purpose": "Verified cone resume, near-target bounded declaration pilots; kernel/full fixtures unchanged",
+    "runner_minutes_max": 19,
+    "prior_rounded_minutes": 41,
+    "maximum_cumulative_minutes": 60,
+    "status": "failure",
+    "reason": "New fixture input lacked a resolved Lake manifest; identity guard correctly refused. All other kernel fixtures passed."
+  },
+  "seventh_dispatch": {
+    "id": "46742963505",
+    "runner_minutes_max": 12,
+    "actual_rounded_runner_minutes": 9,
+    "maximum_cumulative_minutes": 60,
+    "status": "success"
+  }
+}

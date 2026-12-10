@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${HOME}/repos/proof-reducer-stage2-folding/stage2/launch.py", line 14, in <module>
+    if free<=28_000_000_000:raise RuntimeError('runtime copy admission refused: '+str(free)+' free <= 28000000000 required')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: runtime copy admission refused: 19023728640 free <= 28000000000 required

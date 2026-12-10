@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "--run",
+    "${RUN_VOLUME}/stage1-runs/v01-release-1213/runtime/stage1/Native.lean",
+    "index",
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/evidence/000009-index-request.json",
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/evidence/000008-index.json"
+  ],
+  "exit_code": 1,
+  "log": "1796913328370818000-index.log",
+  "log_sha256": "0a21a34a6ed5bf487fbb83e42574fe49510804caf6886532f4372085dd060f21",
+  "minimum_free_bytes": 302663110656,
+  "peak_rss_bytes": 4180738048,
+  "rss_stop_bytes": 32212254720,
+  "step": "index",
+  "stopped": null,
+  "wall_seconds": 7.836909915989963
+}

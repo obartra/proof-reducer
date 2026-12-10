@@ -1,0 +1,113 @@
+lean-434	Kernel fixtures	﻿2026-12-02T13:13:20.7170600Z ##[group]Run python3 -m unittest -v stage1.fixture.IntegrationFixtures
+lean-434	Kernel fixtures	2026-12-02T13:13:20.7171192Z ^[[36;1mpython3 -m unittest -v stage1.fixture.IntegrationFixtures^[[0m
+lean-434	Kernel fixtures	2026-12-02T13:13:20.7211016Z shell: /usr/bin/bash -e {0}
+lean-434	Kernel fixtures	2026-12-02T13:13:20.7211359Z env:
+lean-434	Kernel fixtures	2026-12-02T13:13:20.7211629Z   STAGE1_FIXTURE_PIN: leanprover/lean4:v4.34.1
+lean-434	Kernel fixtures	2026-12-02T13:13:20.7211999Z   STAGE1_FIXTURE_TIER: kernel
+lean-434	Kernel fixtures	2026-12-02T13:13:20.7212274Z ##[endgroup]
+lean-434	Kernel fixtures	2026-12-02T13:13:29.2651854Z test_compiled_index_retains_both_generated_theorem_copies (stage1.fixture.IntegrationFixtures.test_compiled_index_retains_both_generated_theorem_copies) ... ok
+lean-434	Kernel fixtures	2026-12-02T13:13:40.6056320Z test_completed_cone_resumes_without_reindexing (stage1.fixture.IntegrationFixtures.test_completed_cone_resumes_without_reindexing) ... ok
+lean-434	Kernel fixtures	2026-12-02T13:14:16.5104911Z test_exact_trim_and_restore (stage1.fixture.IntegrationFixtures.test_exact_trim_and_restore) ... ok
+lean-434	Kernel fixtures	2026-12-02T13:14:18.2606004Z test_failed_baseline_unpublished (stage1.fixture.IntegrationFixtures.test_failed_baseline_unpublished) ... ok
+lean-434	Kernel fixtures	2026-12-02T13:14:33.7673745Z test_module_pass_removes_an_unrelated_default_library_with_initialization (stage1.fixture.IntegrationFixtures.test_module_pass_removes_an_unrelated_default_library_with_initialization) ... ok
+lean-434	Kernel fixtures	2026-12-02T13:15:09.8354260Z test_module_pass_removes_unrelated_unbuilt_modules (stage1.fixture.IntegrationFixtures.test_module_pass_removes_unrelated_unbuilt_modules) ... ok
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0818240Z test_opt_in_probe_reuses_build_and_restores_a_required_instance (stage1.fixture.IntegrationFixtures.test_opt_in_probe_reuses_build_and_restores_a_required_instance) ... FAIL
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0819797Z trim: 35.902 s, evidence in /tmp/stage1-trim-i9pb0zjs
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0820406Z 
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0823040Z Disk telemetry: {'candidate': {'copy': 29}, 'candidate_allocated_before_rebuild': 385024, 'candidate_volume_bytes_delta': 385024, 'minimum_free_bytes': 11361689600, 'module_candidate': {'copy': 30}, 'module_candidate_allocated_after_gate': 385024, 'module_candidate_allocated_before_edits': 389120, 'module_candidate_volume_bytes_delta': 389120, 'packages_isolated': False, 'packages_shared': False, 'peak_candidate_allocated_bytes': 364544, 'peak_volume_bytes_delta': 1523712, 'source': {'copy': 5}, 'volume_bytes_delta': 1527808}
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0826455Z baseline-fail: 1.749 s, evidence in /tmp/stage1-baseline-fail-x09t4l_q
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0827158Z scoped: 36.067 s, evidence in /tmp/stage1-scoped-0u7gtcpt
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0945253Z ======================================================================
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0965546Z FAIL: test_opt_in_probe_reuses_build_and_restores_a_required_instance (stage1.fixture.IntegrationFixtures.test_opt_in_probe_reuses_build_and_restores_a_required_instance)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0967519Z ----------------------------------------------------------------------
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0969717Z Traceback (most recent call last):
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0971361Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/fixture.py", line 190, in test_opt_in_probe_reuses_build_and_restores_a_required_instance
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0972639Z     self.assertEqual(proc.returncode, 0, proc.stderr)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0973259Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0973875Z AssertionError: 1 != 0 : Traceback (most recent call last):
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0974955Z   File "<frozen runpy>", line 198, in _run_module_as_main
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0975613Z   File "<frozen runpy>", line 88, in _run_code
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0976443Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/__main__.py", line 921, in <module>
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0977227Z     raise SystemExit(main())
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0977617Z                      ~~~~^^
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0978273Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/__main__.py", line 832, in main
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0978997Z     return probe_main(sys.argv[2:])
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0979676Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/probe.py", line 287, in main
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0980746Z     run(args)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0981053Z     ~~~^^^^^^
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0981616Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/probe.py", line 90, in run
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0982348Z     versions = adapter.preflight(baseline)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0982957Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/adapter.py", line 87, in preflight
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0983563Z     lean = self.run(root, "lean-version", "env", "lean", "--version", output=version)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0984735Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/adapter.py", line 79, in run
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0985603Z     return self.runner.run(label, ["lake", *args], root, output=output)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0986232Z            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0986724Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/runtime.py", line 187, in run
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0987174Z     self.check(cwd)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0987414Z     ~~~~~~~~~~^^^^^
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0987809Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/runtime.py", line 178, in check
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0988490Z     raise BudgetExceeded(f"free space below {self.minimum_free:,}-byte floor plus shutdown reserve")
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0989171Z stage1.runtime.BudgetExceeded: free space below 15,000,000,000-byte floor plus shutdown reserve
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0989534Z 
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0989547Z 
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0989743Z ----------------------------------------------------------------------
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0990103Z Ran 7 tests in 138.738s
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0990261Z 
+lean-434	Kernel fixtures	2026-12-02T13:15:41.0990364Z FAILED (failures=1)
+lean-434	Kernel fixtures	2026-12-02T13:15:41.1000115Z ##[error]Process completed with exit code 1.
+lean	Kernel fixtures	﻿2026-12-02T13:13:34.5450625Z ##[group]Run python3 -m unittest -v stage1.fixture.IntegrationFixtures
+lean	Kernel fixtures	2026-12-02T13:13:34.5451076Z ^[[36;1mpython3 -m unittest -v stage1.fixture.IntegrationFixtures^[[0m
+lean	Kernel fixtures	2026-12-02T13:13:34.5483008Z shell: /usr/bin/bash -e {0}
+lean	Kernel fixtures	2026-12-02T13:13:34.5483218Z env:
+lean	Kernel fixtures	2026-12-02T13:13:34.5483388Z   STAGE1_FIXTURE_TIER: kernel
+lean	Kernel fixtures	2026-12-02T13:13:34.5483592Z ##[endgroup]
+lean	Kernel fixtures	2026-12-02T13:13:40.9427421Z test_compiled_index_retains_both_generated_theorem_copies (stage1.fixture.IntegrationFixtures.test_compiled_index_retains_both_generated_theorem_copies) ... ok
+lean	Kernel fixtures	2026-12-02T13:13:52.4591117Z test_completed_cone_resumes_without_reindexing (stage1.fixture.IntegrationFixtures.test_completed_cone_resumes_without_reindexing) ... ok
+lean	Kernel fixtures	2026-12-02T13:14:18.5852584Z test_exact_trim_and_restore (stage1.fixture.IntegrationFixtures.test_exact_trim_and_restore) ... ok
+lean	Kernel fixtures	2026-12-02T13:14:20.4845427Z test_failed_baseline_unpublished (stage1.fixture.IntegrationFixtures.test_failed_baseline_unpublished) ... ok
+lean	Kernel fixtures	2026-12-02T13:14:32.9296432Z test_module_pass_removes_an_unrelated_default_library_with_initialization (stage1.fixture.IntegrationFixtures.test_module_pass_removes_an_unrelated_default_library_with_initialization) ... ok
+lean	Kernel fixtures	2026-12-02T13:15:00.1707406Z test_module_pass_removes_unrelated_unbuilt_modules (stage1.fixture.IntegrationFixtures.test_module_pass_removes_unrelated_unbuilt_modules) ... ok
+lean	Kernel fixtures	2026-12-02T13:15:27.3211088Z test_opt_in_probe_reuses_build_and_restores_a_required_instance (stage1.fixture.IntegrationFixtures.test_opt_in_probe_reuses_build_and_restores_a_required_instance) ... FAIL
+lean	Kernel fixtures	2026-12-02T13:15:27.3212582Z 
+lean	Kernel fixtures	2026-12-02T13:15:27.3212773Z trim: 26.124 s, evidence in /tmp/stage1-trim-55ob2jkb
+lean	Kernel fixtures	2026-12-02T13:15:27.3213468Z ======================================================================
+lean	Kernel fixtures	2026-12-02T13:15:27.3215798Z Disk telemetry: {'candidate': {'copy': 29}, 'candidate_allocated_before_rebuild': 380928, 'candidate_volume_bytes_delta': 380928, 'minimum_free_bytes': 11174133760, 'module_candidate': {'copy': 30}, 'module_candidate_allocated_after_gate': 380928, 'module_candidate_allocated_before_edits': 385024, 'module_candidate_volume_bytes_delta': 385024, 'packages_isolated': False, 'packages_shared': False, 'peak_candidate_allocated_bytes': 364544, 'peak_volume_bytes_delta': 4595712, 'source': {'copy': 5}, 'volume_bytes_delta': 4599808}
+lean	Kernel fixtures	2026-12-02T13:15:27.3310723Z FAIL: test_opt_in_probe_reuses_build_and_restores_a_required_instance (stage1.fixture.IntegrationFixtures.test_opt_in_probe_reuses_build_and_restores_a_required_instance)
+lean	Kernel fixtures	2026-12-02T13:15:27.3311956Z baseline-fail: 1.899 s, evidence in /tmp/stage1-baseline-fail-7h4j2bot
+lean	Kernel fixtures	2026-12-02T13:15:27.3329832Z ----------------------------------------------------------------------
+lean	Kernel fixtures	2026-12-02T13:15:27.3330454Z scoped: 27.240 s, evidence in /tmp/stage1-scoped-oc0iddwa
+lean	Kernel fixtures	2026-12-02T13:15:27.3335470Z Traceback (most recent call last):
+lean	Kernel fixtures	2026-12-02T13:15:27.3340392Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/fixture.py", line 190, in test_opt_in_probe_reuses_build_and_restores_a_required_instance
+lean	Kernel fixtures	2026-12-02T13:15:27.3341739Z     self.assertEqual(proc.returncode, 0, proc.stderr)
+lean	Kernel fixtures	2026-12-02T13:15:27.3342317Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lean	Kernel fixtures	2026-12-02T13:15:27.3342939Z AssertionError: 1 != 0 : Traceback (most recent call last):
+lean	Kernel fixtures	2026-12-02T13:15:27.3343600Z   File "<frozen runpy>", line 198, in _run_module_as_main
+lean	Kernel fixtures	2026-12-02T13:15:27.3344331Z   File "<frozen runpy>", line 88, in _run_code
+lean	Kernel fixtures	2026-12-02T13:15:27.3345093Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/__main__.py", line 921, in <module>
+lean	Kernel fixtures	2026-12-02T13:15:27.3345869Z     raise SystemExit(main())
+lean	Kernel fixtures	2026-12-02T13:15:27.3346299Z                      ~~~~^^
+lean	Kernel fixtures	2026-12-02T13:15:27.3346940Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/__main__.py", line 832, in main
+lean	Kernel fixtures	2026-12-02T13:15:27.3347654Z     return probe_main(sys.argv[2:])
+lean	Kernel fixtures	2026-12-02T13:15:27.3348314Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/probe.py", line 287, in main
+lean	Kernel fixtures	2026-12-02T13:15:27.3348956Z     run(args)
+lean	Kernel fixtures	2026-12-02T13:15:27.3349812Z     ~~~^^^^^^
+lean	Kernel fixtures	2026-12-02T13:15:27.3350247Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/probe.py", line 90, in run
+lean	Kernel fixtures	2026-12-02T13:15:27.3350809Z     versions = adapter.preflight(baseline)
+lean	Kernel fixtures	2026-12-02T13:15:27.3351381Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/adapter.py", line 87, in preflight
+lean	Kernel fixtures	2026-12-02T13:15:27.3352082Z     lean = self.run(root, "lean-version", "env", "lean", "--version", output=version)
+lean	Kernel fixtures	2026-12-02T13:15:27.3352754Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/adapter.py", line 79, in run
+lean	Kernel fixtures	2026-12-02T13:15:27.3353415Z     return self.runner.run(label, ["lake", *args], root, output=output)
+lean	Kernel fixtures	2026-12-02T13:15:27.3353896Z            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lean	Kernel fixtures	2026-12-02T13:15:27.3354464Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/runtime.py", line 187, in run
+lean	Kernel fixtures	2026-12-02T13:15:27.3354970Z     self.check(cwd)
+lean	Kernel fixtures	2026-12-02T13:15:27.3355140Z     ~~~~~~~~~~^^^^^
+lean	Kernel fixtures	2026-12-02T13:15:27.3355462Z   File "${HOME}/work/proof-reducer/proof-reducer/stage1/runtime.py", line 178, in check
+lean	Kernel fixtures	2026-12-02T13:15:27.3355960Z     raise BudgetExceeded(f"free space below {self.minimum_free:,}-byte floor plus shutdown reserve")
+lean	Kernel fixtures	2026-12-02T13:15:27.3356453Z stage1.runtime.BudgetExceeded: free space below 15,000,000,000-byte floor plus shutdown reserve
+lean	Kernel fixtures	2026-12-02T13:15:27.3356734Z 
+lean	Kernel fixtures	2026-12-02T13:15:27.3356750Z 
+lean	Kernel fixtures	2026-12-02T13:15:27.3356874Z ----------------------------------------------------------------------
+lean	Kernel fixtures	2026-12-02T13:15:27.3357143Z Ran 7 tests in 112.590s
+lean	Kernel fixtures	2026-12-02T13:15:27.3357267Z 
+lean	Kernel fixtures	2026-12-02T13:15:27.3357338Z FAILED (failures=1)
+lean	Kernel fixtures	2026-12-02T13:15:27.3365215Z ##[error]Process completed with exit code 1.

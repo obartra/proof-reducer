@@ -1,0 +1,343 @@
+{
+  "at": 1796349497.769151,
+  "project": "grh",
+  "run": "${HOME}/stage1-runs/relax-e-1203/grh-new-a",
+  "source_plan_sha256": "445ecd11ab3590033982f6c1961415b44ce3e8b9b8070ad865f867e2679a5865",
+  "gate_sha256": "e6f102b1911c39ad75752f4568dff931e309b72209ca28e66b0cbf24c94ceeb3",
+  "reference_sha256": "5ffa76c3aed41e4023c9af9bf4855af78c68577e4ab843fd345e51b54bdd60e2",
+  "mapping_sha256": "afdfeb003214bc7599730a06bccded0e4cdb1de048367c98318652a6fc22d25b",
+  "canonical_live_classes": {
+    "A": {
+      "commands": 177,
+      "lines": 1711,
+      "leanlean_tokens": 24874,
+      "assigned_compiled_records": 333
+    },
+    "B": {
+      "commands": 37,
+      "lines": 82,
+      "leanlean_tokens": 1352,
+      "assigned_compiled_records": 37
+    },
+    "C": {
+      "commands": 65,
+      "lines": 201,
+      "leanlean_tokens": 3133,
+      "assigned_compiled_records": 68
+    }
+  },
+  "new_cohort_classes": {
+    "A": {
+      "commands": 177,
+      "lines": 1711,
+      "leanlean_tokens": 24874,
+      "assigned_compiled_records": 333
+    },
+    "B": {
+      "commands": 37,
+      "lines": 82,
+      "leanlean_tokens": 1352,
+      "assigned_compiled_records": 37
+    },
+    "C": {
+      "commands": 65,
+      "lines": 201,
+      "leanlean_tokens": 3133,
+      "assigned_compiled_records": 68
+    }
+  },
+  "old_A": {
+    "commands": 0,
+    "lines": 0,
+    "leanlean_tokens": 0,
+    "assigned_compiled_records": 0
+  },
+  "remaining_compiled_records": 64528,
+  "remaining_cone_records": 49961,
+  "remaining_outside_cone_records": 14567,
+  "remaining_buckets": {
+    "generated_helper_of_in_cone_command": 13471,
+    "unmapped": 484,
+    "instance": 21,
+    "syntax_attribute_scoped_initialize": 153,
+    "deletable": 438
+  },
+  "examples": {
+    "A": [
+      {
+        "command_id": 294,
+        "module": "Lib.Adelic.Adeles.SemilocalProducts",
+        "names": [
+          "New.evalAt_adeleOfLocal_of_notMem"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 34
+      },
+      {
+        "command_id": 371,
+        "module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+        "names": [
+          "New.Space.toAlgForm_eq_toAlgFormFun"
+        ],
+        "lines": 4,
+        "leanlean_tokens": 58
+      },
+      {
+        "command_id": 491,
+        "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+        "names": [
+          "New.freeLevelEquiv_symm_apply"
+        ],
+        "lines": 7,
+        "leanlean_tokens": 88
+      },
+      {
+        "command_id": 673,
+        "module": "Lib.Adelic.Hecke.Basic",
+        "names": [
+          "New.card_classAut_mul_mul"
+        ],
+        "lines": 9,
+        "leanlean_tokens": 195
+      },
+      {
+        "command_id": 674,
+        "module": "Lib.Adelic.Hecke.Basic",
+        "names": [
+          "New.classSum_eq_finsum_of_rep"
+        ],
+        "lines": 10,
+        "leanlean_tokens": 211
+      },
+      {
+        "command_id": 1702,
+        "module": "Lib.Adelic.Witt.IwasawaDecomposition",
+        "names": [
+          "New.Space.Splitting.exists_mem_maxCompact_actsOnFrame_and_eq_one"
+        ],
+        "lines": 37,
+        "leanlean_tokens": 521
+      },
+      {
+        "command_id": 2366,
+        "module": "Lib.CM.Sigma.Basic",
+        "names": [
+          "New.IsAppellHumbert.thetaSpace_two_eq_span"
+        ],
+        "lines": 7,
+        "leanlean_tokens": 105
+      },
+      {
+        "command_id": 2487,
+        "module": "Lib.ClassField.Avatar.HeckeBaseChange",
+        "names": [
+          "New.AutChar.HasWeight.spaceChar_apply_of_snd_eq_one"
+        ],
+        "lines": 5,
+        "leanlean_tokens": 97
+      },
+      {
+        "command_id": 2743,
+        "module": "Lib.ClassField.Global.CMSplittingCharacters",
+        "names": [
+          "New.Cohomology.\u03c5_star_eq_inv_and_apply_eq"
+        ],
+        "lines": 9,
+        "leanlean_tokens": 187
+      },
+      {
+        "command_id": 2819,
+        "module": "Lib.ClassField.GreenbergWiles.CocycleCounts",
+        "names": [
+          "New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_isHigmanProjective"
+        ],
+        "lines": 11,
+        "leanlean_tokens": 181
+      }
+    ],
+    "B": [
+      {
+        "command_id": 1112,
+        "module": "Lib.Adelic.TraceFormula.FibreIntegral",
+        "names": [
+          "New.TestFunction.setIndicator_apply"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 39
+      },
+      {
+        "command_id": 1345,
+        "module": "Lib.Adelic.TraceFormula.OffPlace",
+        "names": [
+          "New.offPlace_apply"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 33
+      },
+      {
+        "command_id": 1391,
+        "module": "Lib.Adelic.TraceFormula.ReduciblePolynomials",
+        "names": [
+          "New.Space.geometricSide_apply"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 71
+      },
+      {
+        "command_id": 2749,
+        "module": "Lib.ClassField.Global.CMSplittingCharacters",
+        "names": [
+          "_private.Lib.ClassField.Global.CMSplittingCharacters.0.New.idOrConjInv_false"
+        ],
+        "lines": 1,
+        "leanlean_tokens": 16
+      },
+      {
+        "command_id": 2768,
+        "module": "Lib.ClassField.Global.ExistenceTheorem",
+        "names": [
+          "New.val_ideleAt_principalIdele"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 43
+      },
+      {
+        "command_id": 2943,
+        "module": "Lib.ClassField.Grunwald",
+        "names": [
+          "_private.Lib.ClassField.Grunwald.0.New.QZChar.symmetrise_val_apply"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 31
+      },
+      {
+        "command_id": 4348,
+        "module": "Lib.Cohomology.ProjectiveLine.PerfectLine",
+        "names": [
+          "New.Variety.PerfectLine.pointOrTorus_true"
+        ],
+        "lines": 1,
+        "leanlean_tokens": 12
+      },
+      {
+        "command_id": 4349,
+        "module": "Lib.Cohomology.ProjectiveLine.PerfectLine",
+        "names": [
+          "New.Variety.PerfectLine.pointOrTorus_false"
+        ],
+        "lines": 1,
+        "leanlean_tokens": 13
+      },
+      {
+        "command_id": 5589,
+        "module": "Lib.DiscreteSeries.Haar.GramCoordinates",
+        "names": [
+          "New.mul_toCol"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 45
+      },
+      {
+        "command_id": 5591,
+        "module": "Lib.DiscreteSeries.Haar.GramCoordinates",
+        "names": [
+          "New.toCorner_symm_apply"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 54
+      }
+    ],
+    "C": [
+      {
+        "command_id": 533,
+        "module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+        "names": [
+          "New.Rows.apply_eq_evalForm"
+        ],
+        "lines": 1,
+        "leanlean_tokens": 18
+      },
+      {
+        "command_id": 1103,
+        "module": "Lib.Adelic.TraceFormula.FibreIntegral",
+        "names": [
+          "New.TestFunction.eval_apply"
+        ],
+        "lines": 1,
+        "leanlean_tokens": 22
+      },
+      {
+        "command_id": 1206,
+        "module": "Lib.Adelic.TraceFormula.LevelCut",
+        "names": [
+          "New.coe_cutInclusion_meanAt_apply"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 62
+      },
+      {
+        "command_id": 1318,
+        "module": "Lib.Adelic.TraceFormula.LineStabiliser",
+        "names": [
+          "New.asAlgebraHom_sphericalMeanElement"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 14
+      },
+      {
+        "command_id": 2006,
+        "module": "Lib.CM.FormalGroup.IntegralParameter",
+        "names": [
+          "New.constantCoeff_seriesToCp"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 29
+      },
+      {
+        "command_id": 3646,
+        "module": "Lib.Cohomology.Etale.Basic",
+        "names": [
+          "_private.Lib.Cohomology.Etale.Basic.0.New.Variety.reprBy_map_down"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 42
+      },
+      {
+        "command_id": 3734,
+        "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+        "names": [
+          "New.Variety.witnessed.universalClass_zero"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 14
+      },
+      {
+        "command_id": 3735,
+        "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+        "names": [
+          "New.Variety.witnessed.universalClass_succ"
+        ],
+        "lines": 4,
+        "leanlean_tokens": 26
+      },
+      {
+        "command_id": 3737,
+        "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+        "names": [
+          "New.Variety.witnessed.cocycleClass_apply"
+        ],
+        "lines": 3,
+        "leanlean_tokens": 33
+      },
+      {
+        "command_id": 3796,
+        "module": "Lib.Cohomology.Etale.DenseSubfunctors",
+        "names": [
+          "_private.Lib.Cohomology.Etale.DenseSubfunctors.0.New.Variety.H.mapHom_apply"
+        ],
+        "lines": 2,
+        "leanlean_tokens": 31
+      }
+    ]
+  }
+}

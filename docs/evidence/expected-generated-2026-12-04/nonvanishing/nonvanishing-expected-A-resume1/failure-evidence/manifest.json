@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "archive": "inventory-0001-expected.json.gz",
+      "archive_bytes": 18338,
+      "archive_sha256": "93930486c3354aafe607c2eaf35a7c51bf03893a8a880d294a801f0cd9e04441",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/inventory-0001-expected.json",
+      "source_bytes": 252856,
+      "source_sha256": "66cc7f6fbbe2b67a23c3744c23dcafc91e420fed66d90b9683391144821a02fb"
+    },
+    {
+      "archive": "inventory-0002-expected.json.gz",
+      "archive_bytes": 15771,
+      "archive_sha256": "01bfa97648eaa355bd422a577a4e9f4bbdbe26efe9f30782b297ffd4354f2699",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/inventory-0002-expected.json",
+      "source_bytes": 218720,
+      "source_sha256": "89f9432123a97fbbd97c5269af1e05a7a99ace1f16a2eded876109a3138e3424"
+    },
+    {
+      "archive": "inventory-diff-0001.json.gz",
+      "archive_bytes": 10260,
+      "archive_sha256": "9568942c5540fc5a363ddef24348930e3f1844708493848940aee83b7e5ee374",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/inventory-diff-0001.json",
+      "source_bytes": 177410,
+      "source_sha256": "7e0c26784b65438eabf8798b284e136e60db452ee6220b7fa392965f2041511f"
+    },
+    {
+      "archive": "failed-artifact-cleanup-0002.json.gz",
+      "archive_bytes": 301,
+      "archive_sha256": "a9725088cc043c77937762a50e7a06936e50dfa723275cb06e4748f5fbe16762",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/failed-artifact-cleanup-0002.json",
+      "source_bytes": 378,
+      "source_sha256": "7bc64900d56a3e6f174f9a16aa8c0b3e060d8546b14754f7504c4e5d3695862d"
+    },
+    {
+      "archive": "failed-artifact-cleanup-0001.json.gz",
+      "archive_bytes": 341346,
+      "archive_sha256": "4670055e8b2a29a68b4801f21ce8b8eddcef127bf7f7b8fb1a2767f7963f3138",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/failed-artifact-cleanup-0001.json",
+      "source_bytes": 3260255,
+      "source_sha256": "a17207e1a378b4c6167fa02a2f3b4ed144d615f1a80b2365cbfdc561f7320f58"
+    },
+    {
+      "archive": "cleanup-candidate.json.gz",
+      "archive_bytes": 39794,
+      "archive_sha256": "c11b06c40770829b684d24a00e0fae0472222d09b7f0af6a84d0ced693a42469",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/evidence/cleanup-candidate.json",
+      "source_bytes": 582049,
+      "source_sha256": "d90e288ba5e028971604fe9c0d22b053ff68dd0227580c8a58f64c77ac7ea85b"
+    },
+    {
+      "archive": "000002-index.json.gz",
+      "archive_bytes": 754579,
+      "archive_sha256": "0582fa5fd309001a81ac1409c59467b7154da84c7eba7ad35c6a71fcee3a5a0c",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/000002-index.json",
+      "source_bytes": 14688056,
+      "source_sha256": "412e8893d62e98dfdc8f7027d70dfa15f37cfdd9f45f4d56b55464f8d93420dd"
+    },
+    {
+      "archive": "nonvanishing-expected-A-resume1-trial-0001-inventory-analysis.json.gz",
+      "archive_bytes": 33322,
+      "archive_sha256": "a18b4fe036b33f7c3e3db824857df3e52407d4bf210c192c3a86dc3f17e8049a",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1-trial-0001-inventory-analysis.json",
+      "source_bytes": 804675,
+      "source_sha256": "bc096cad3913699ad27b45e2a7f222c72c8c0a5a9e87f70c017b3be844e6484f"
+    }
+  ],
+  "scope": "Pre-build allowances, actual parsed inventories, rejected differences, read-only analysis and failed-scratch erasure manifests; no trust is assigned to failed candidates.",
+  "source_run": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1"
+}

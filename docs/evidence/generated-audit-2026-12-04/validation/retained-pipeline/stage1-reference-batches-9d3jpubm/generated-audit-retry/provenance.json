@@ -1,0 +1,92 @@
+{
+  "generated_inventory_audit": {
+    "candidate_sha256": "dcc9d4029d4682e1d4643583baba4037730f42dba21e9593a62a60190202e51b",
+    "change_counts": {},
+    "expected_sha256": "4db607beb82511627b65e6c619846a64a94cbcf9204d89f90e2979b062e6a728",
+    "family_counts": {},
+    "generated_changes": [],
+    "passed": true,
+    "records_after": 3,
+    "records_before": 4,
+    "rule": "source-exact-generated-audit-v1",
+    "schema": 1
+  },
+  "modules": [
+    {
+      "declarations": [
+        {
+          "canonical_module": "Left",
+          "key": [
+            "leftDead"
+          ],
+          "name": "leftDead",
+          "reason": "outside target cone and passed the gate",
+          "status": "removed",
+          "theorem": true
+        },
+        {
+          "canonical_module": "Left",
+          "key": [
+            "shadowDead"
+          ],
+          "name": "shadowDead",
+          "reason": "retained by conservative plan",
+          "status": "kept",
+          "theorem": true
+        }
+      ],
+      "imports": [
+        "Init",
+        "Init"
+      ],
+      "module": "Left",
+      "reason": "retained by conservative plan",
+      "status": "kept"
+    },
+    {
+      "declarations": [
+        {
+          "canonical_module": "Right",
+          "key": [
+            "rightDead"
+          ],
+          "name": "rightDead",
+          "reason": "retained by conservative plan",
+          "status": "kept",
+          "theorem": true
+        }
+      ],
+      "imports": [
+        "Init",
+        "Init"
+      ],
+      "module": "Right",
+      "reason": "retained by conservative plan",
+      "status": "kept"
+    },
+    {
+      "declarations": [
+        {
+          "canonical_module": "Solution",
+          "key": [
+            "proof"
+          ],
+          "name": "proof",
+          "reason": "retained by conservative plan",
+          "status": "kept",
+          "theorem": true
+        }
+      ],
+      "imports": [
+        "Init",
+        "Init",
+        "Left",
+        "Right"
+      ],
+      "module": "Solution",
+      "reason": "retained by conservative plan",
+      "status": "kept"
+    }
+  ],
+  "restored_commands": []
+}

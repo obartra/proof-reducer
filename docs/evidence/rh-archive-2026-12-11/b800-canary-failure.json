@@ -1,0 +1,17 @@
+{
+  "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MuPowLambdaProductCoeffMuVariablePencilEmbedding",
+  "error": "Unknown identifier GlobalTheory.psco_t_core",
+  "line": 29,
+  "removed_owner": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.PscoTCore",
+  "owner_source_sha256": "a49fda88704693cdee1ee9d106018c5d4632d06dc1e059750d198771b745e658",
+  "owner_removed": true,
+  "mechanism": "retained source command GlobalTheory.PsCo.Pc1.A.core has direct term alias to a declaration in a deleted outside-cone module; compiler target-owner cone did not retain this source elaboration reference",
+  "attempts": 1,
+  "failures": 1,
+  "successful_builds": 0,
+  "abort": "strict >1% of observed canary; 1/1=100%",
+  "bisection": false,
+  "restarted": false,
+  "kernel_or_statement_failure": false,
+  "future_requirement": "source-reference retention/import-frontier repair before a separately authorized successor; not a retry of this aborted plan"
+}

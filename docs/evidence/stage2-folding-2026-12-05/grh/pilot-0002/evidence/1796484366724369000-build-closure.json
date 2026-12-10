@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "${HOME}/stage2-runs/fold-s2-1205/runtime-grh-pilot-0002/stage1/build_capture.py",
+    "lake",
+    "build",
+    "+Main"
+  ],
+  "exit_code": 1,
+  "log": "1796484366724369000-build-closure.log",
+  "log_sha256": "cf57347ed87b33f9b4118039e0be4cebccc71d6e8ba096596b373cea3e9e485c",
+  "minimum_free_bytes": 42879455232,
+  "peak_rss_bytes": 13799964672,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 42898010112,
+    "growth_budget_bytes": 14323600934,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 40323600934,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-closure"
+  },
+  "step": "build-closure",
+  "stopped": null,
+  "wall_seconds": 41.69483495800523
+}

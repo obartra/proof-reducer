@@ -1,0 +1,10 @@
+{
+  "source": "existing retained GRH comparison; no new heavy profile run",
+  "wall_seconds": 379.3677007919905,
+  "reader_seconds": 299.02080133600975,
+  "sqlite_ingest_seconds": 40.38591524405638,
+  "other_seconds": 39.96098421192437,
+  "modules": 11779,
+  "improvement": "Compile/reuse the native reader, and skip per-module source elaboration where every compiled declaration is already retained. Add explicit reader/ingest/frontier/serialization timing for future runs.",
+  "unmeasured": "The 39.96 s remainder mixes setup, graph resolution and final serialization; do not attribute it to one component."
+}

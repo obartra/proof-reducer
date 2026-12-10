@@ -1,0 +1,171 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/Native.lean",
+      "analyze",
+      "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/evidence/000007-target-audit-request.json",
+      "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/evidence/000006-target-audit.json"
+    ],
+    "evidence": "000006-target-audit.json",
+    "evidence_sha256": "635f1d94bd413f5d89e11995e1a83cf9937db6f601bed0e970f7c5b0fb44a3f5",
+    "exit_code": 0,
+    "log": "1796404919048749000-target-audit.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 28543549440,
+    "peak_rss_bytes": 1868300288,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 1.845683249994181
+  },
+  "build": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+Left",
+        "+Right",
+        "+Solution"
+      ],
+      "exit_code": 0,
+      "log": "1796404917003333000-build-modules.log",
+      "log_sha256": "57b6e188e255be0096b3cda5965104e9fda3dc9461e67851ad4eef2e50ec95ea",
+      "minimum_free_bytes": 28543549440,
+      "peak_rss_bytes": 28246016,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 28574871552,
+        "growth_budget_bytes": 268435456,
+        "hard_floor_bytes": 15000000000,
+        "required_bytes": 26268435456,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build-modules"
+      },
+      "step": "build-modules",
+      "stopped": null,
+      "wall_seconds": 0.202268916007597
+    }
+  ],
+  "comparator": {
+    "reason": "opt-in reference-aware pruning at the retained kernel tier",
+    "status": "not run"
+  },
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "module": "Left",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Left"
+        ],
+        "exit_code": 0,
+        "log": "1796404920895398000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 28543549440,
+        "peak_rss_bytes": 183795712,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 0.617923540994525
+      }
+    },
+    {
+      "module": "Right",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Right"
+        ],
+        "exit_code": 0,
+        "log": "1796404921513767000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 28543549440,
+        "peak_rss_bytes": 205225984,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 0.618084000016097
+      }
+    },
+    {
+      "module": "Solution",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Solution"
+        ],
+        "exit_code": 0,
+        "log": "1796404922132151000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 28543549440,
+        "peak_rss_bytes": 192643072,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 0.6128089579869993
+      }
+    }
+  ],
+  "passed": true,
+  "solution_exports": {},
+  "statements": {
+    "proof": {
+      "axioms": [],
+      "module": "Solution",
+      "name": "proof",
+      "type": "True"
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796404912600061000-lake-version.log",
+      "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3",
+      "minimum_free_bytes": 28543549440,
+      "peak_rss_bytes": 23068672,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.20833508297801018
+    },
+    "lean": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796404912392045000-lean-version.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_bytes": 28543553536,
+      "peak_rss_bytes": 22757376,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 0.2068982920027338
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.34.1",
+    "reference_batch_helper_sha256": "313bf140984e3d4da2f26d04a93cd0539b4872e27d04300b5d1403211541765f",
+    "reference_resource_helper_sha256": "612ae5462fe9dc6b09fc22a17b4469bc5b3286847439f43280b9927162b5d132",
+    "reference_syntax_helper_sha256": "70126034d8390f8462776bf5dd1901c82c69a20bb91c1278e0f084f16e0fe855",
+    "reference_transform_sha256": "cbfbbb96d7a959a5df04a29a45e5f029969d1ebabfdb44bde3258ee13815e52c"
+  }
+}

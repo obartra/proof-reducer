@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "stage1.fixture.PlannerFixtures",
+    "stage1.test_mechanics",
+    "stage1.test_sweep",
+    "stage1.test_references",
+    "stage1.test_reference_explain",
+    "stage1.test_export_capture",
+    "stage1.test_expected_inventory",
+    "stage1.test_archive",
+    "stage1.test_archive_modules",
+    "stage1.test_archive_cut",
+    "stage1.test_archive_tiers",
+    "stage2.test_measure",
+    "stage2.test_folding",
+    "stage2.test_costs",
+    "stage2.test_scheduling",
+    "stage2.test_external"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 1.4389748750036233,
+  "observed_utc": "2026-12-08T09:33:54.040029+00:00",
+  "fixture_environment": "external production policy unset only in mocked pure tests; TMPDIR external"
+}

@@ -1,0 +1,247 @@
+{
+  "accepted_total": 243,
+  "attempted_commands": 34,
+  "attempts": [
+    {
+      "compiler_restored_commands": [],
+      "error": "CommandFailed('build-closure failed, see 1796597285041099000-build-closure.log')",
+      "failure_phase": "build",
+      "new_commands": [
+        11534,
+        11401,
+        11584,
+        11365,
+        8260,
+        18957,
+        18980,
+        18981,
+        18092,
+        18108,
+        18111,
+        1617,
+        10639,
+        10653,
+        1196,
+        644,
+        652,
+        653,
+        18250,
+        13477,
+        18491,
+        682,
+        684,
+        692,
+        220,
+        13547,
+        10530,
+        10060,
+        18115,
+        18121,
+        10422,
+        10111,
+        11609,
+        11612
+      ],
+      "passed": false,
+      "predicted_seconds": 11544.0,
+      "seconds_per_affected_module": 3.0,
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-001"
+    },
+    {
+      "compiler_restored_commands": [],
+      "error": "BudgetExceeded('SIGTERM received')",
+      "failure_phase": "build",
+      "new_commands": [
+        11534,
+        11401,
+        11584,
+        11365,
+        8260,
+        18957,
+        18980,
+        18981,
+        18092,
+        18108,
+        18111,
+        1617,
+        10639,
+        10653,
+        1196,
+        644,
+        652
+      ],
+      "passed": false,
+      "predicted_seconds": 11454.0,
+      "seconds_per_affected_module": 3.0,
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    }
+  ],
+  "average_rebuild_seconds_per_new_accepted": null,
+  "cost_limit": 51.2564633381277,
+  "free_after": 495592079360,
+  "held": [
+    {
+      "lemma": 11534,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 11401,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 11584,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 11365,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 8260,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 18957,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 18980,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 18981,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 18092,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 18108,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 18111,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 1617,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 10639,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 10653,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 1196,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 644,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 652,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-002"
+    },
+    {
+      "lemma": 653,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18250,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 13477,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18491,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 682,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 684,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 692,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 220,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 13547,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10530,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10060,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18115,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18121,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10422,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10111,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 11609,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 11612,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    }
+  ],
+  "latest_trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001",
+  "mode": "wrapper",
+  "new_accepted": 0,
+  "project": "nonvanishing",
+  "rebuild_seconds": 2068.770548749997,
+  "rebuilds": 2,
+  "restore_rate": null,
+  "restored_commands": [],
+  "retry_commands": 0,
+  "retry_rate": 0.0
+}

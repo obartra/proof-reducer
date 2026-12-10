@@ -1,0 +1,162 @@
+{
+  "decision": {
+    "candidate_blocked": {
+      "class-b": "disabled"
+    },
+    "candidate_workers": {
+      "class-b": 0,
+      "component": 1
+    },
+    "hid_idle_seconds": 5350.539425416,
+    "local_time": "2026-12-09T10:47:12.928310+01:00",
+    "reason": "HID idle",
+    "replay_floor": 2,
+    "replay_observed_workers": 2,
+    "replay_requested": 2,
+    "rss_bytes": 14534017024,
+    "timezone": "Europe/Madrid",
+    "utc": "2026-12-09T09:47:12.931108+00:00",
+    "workers": 4
+  },
+  "enabled": {
+    "class-b": false,
+    "component": true,
+    "replay": true
+  },
+  "external_free": 342091354112,
+  "hid_idle_seconds": 5350.539425416,
+  "idle_mix": {
+    "active_seconds": 22138.557172875007,
+    "idle_fraction": 0.6228482755485671,
+    "idle_seconds": 36560.782476374996
+  },
+  "internal_free": 144136290304,
+  "jobs": {
+    "class-b": {
+      "blocked_reason": "disabled",
+      "built": 0,
+      "module": null,
+      "phase": "aborted-canary",
+      "replayed": 0,
+      "state": {
+        "build_attempts": [
+          false
+        ],
+        "error": "build-affected-module failed, see 1796806659120954000-build-affected-module.log",
+        "failed_phase": "build",
+        "failure_window": {
+          "abort": true,
+          "canary": true,
+          "canary_modules": 32,
+          "end": 32,
+          "failures": 1,
+          "observed": 1,
+          "start": 0
+        },
+        "first_service_start_time": 1796805850.783299,
+        "last_completed_transaction": {
+          "module": null,
+          "phase": "prepare",
+          "wall_seconds": 57.14183966701967
+        },
+        "minimum_external_free": 342376681472,
+        "minimum_internal_free": 143132745728,
+        "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.MuPowLambdaProductCoeffMuVariablePencilEmbedding",
+        "observed_utc": "2026-12-09T09:01:34.978650+00:00",
+        "peak_rss_bytes": 5452365824,
+        "phase": "aborted-canary",
+        "started_utc": "2026-12-09T08:57:38.723128+00:00"
+      },
+      "total": 1556,
+      "workers": 0
+    },
+    "component": {
+      "blocked_reason": null,
+      "built": 93,
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+      "phase": "replay",
+      "replayed": 84,
+      "state": {
+        "first_service_start_time": 1796752027.572782,
+        "last_completed_transaction": {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents",
+          "phase": "replay",
+          "wall_seconds": 1934.7440125419816
+        },
+        "minimum_external_free": 342315216896,
+        "minimum_internal_free": 136936263680,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+        "observed_utc": "2026-12-09T09:16:25.505090+00:00",
+        "peak_rss_bytes": 13862191104,
+        "phase": "replay",
+        "started_utc": "2026-12-09T09:16:26.133656+00:00"
+      },
+      "total": 93,
+      "workers": 1
+    }
+  },
+  "memory_policy": {
+    "chunk_size": 4,
+    "worker_cap": 4
+  },
+  "minimum_external_free": 342091354112,
+  "minimum_internal_free": 142917373952,
+  "observed_utc": "2026-12-09T09:47:12.931108+00:00",
+  "peak_rss_bytes": 17692278784,
+  "pid": 36363,
+  "policy": "HID idle:4",
+  "reason": null,
+  "replay": {
+    "active": [
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.AdicCompletionQuotientRingEquivStatement",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.AevalTotalDegreeLe",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.AlgebraMapNormCoeff",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.AlgebraMapToZModEq"
+        ],
+        "pid": 52117,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/replay-v5/1796809532726839000-kernel.lean"
+      },
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.AssociatedPrimeLocalizationDvr",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.AssociatedPrimeLocalizationDvrStatement",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.BaseChangeInfLatticeEqSubspace",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.BaseChangeInfLatticeEqSubspaceStatement"
+        ],
+        "pid": 52118,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/replay-v5/1796809533140150000-kernel.lean"
+      }
+    ],
+    "active_wall_seconds": 3735.83757837498,
+    "active_workers": 2,
+    "baseline_total_checked": 6866,
+    "checked_modules": 6676,
+    "coverage_policy": "proof-owner-cone-plus-rebuilt-v1",
+    "effective_worker_limit": 4,
+    "error": null,
+    "eta_policy": "reserved replay capacity at observed active/idle mix; candidate slots already excluded",
+    "eta_utc": "2027-01-30T03:04:07.458089+00:00",
+    "events": [],
+    "invocation_wall_seconds": 3735.883598000015,
+    "minimum_external_free": 342091403264,
+    "minimum_internal_free": 142912819200,
+    "new_modules": 144,
+    "observed_utc": "2026-12-09T09:47:10.322628+00:00",
+    "peak_rss_bytes": 12274155520,
+    "peak_workers": 2,
+    "projected_remaining_seconds": 3625941.6896111155,
+    "remaining_modules": 139764,
+    "requested_workers": 2,
+    "required_modules": 146440,
+    "seconds_per_module": 25.943316516492914,
+    "status": "running",
+    "worker_seconds": 7471.67515674996,
+    "worker_seconds_per_module": 51.88663303298583
+  },
+  "rss_bytes": 14534017024,
+  "timestamp": 1796809632.932105,
+  "total_running_workers": 3,
+  "worker_limit": 4
+}

@@ -1,0 +1,20 @@
+{
+  "at": 1796352065.199903,
+  "source_plan_sha256": "5ca90984f3f3a8d6afc7fb102f41c1fdbe552cdcc7a6a292333e5d8317282193",
+  "gate_sha256": "eb316f12a46ecc772d97530c07bb055f17d1b55ed4cfc58ad1fe548b610c31b2",
+  "reference_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+  "mapping_sha256": "a3257ff436efb587ed6dad55accd9e4a8baeb46556fc0666ba5e81a8b08039b7",
+  "accepted_commands": 268,
+  "surviving_nonexempt_source_edges": 0,
+  "ignored_conditional_edges": {
+    "other:potential_generated_realization": 277
+  },
+  "accepted_source_kinds": {
+    "lemma": 65,
+    "theorem": 192,
+    "def": 11
+  },
+  "cone_owned_accepted_commands": 0,
+  "kept_instances_syntax_attributes_unmapped": true,
+  "method": "Independent edge scan over exact source-plan absences; does not call fixed_point or relax; full gate and source reconstruction validated separately"
+}

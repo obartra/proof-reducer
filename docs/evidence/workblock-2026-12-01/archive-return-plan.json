@@ -1,0 +1,54 @@
+{
+  "status": "prepared; waiting for the local heavy slot",
+  "plan": "${HOME}/storage-audits/sandisk-migration-2026-11-27/archive-return-20261201/PLAN.json",
+  "fixture_result": {
+    "passed": true,
+    "checks": [
+      "spaces and newline filenames",
+      "raw AppleDouble bytes",
+      "broken absolute symlink preserved without following",
+      "exact selected path set",
+      "independent paced destination SHA-256",
+      "existing destination refused before copy"
+    ],
+    "guard_checks": 4,
+    "test_data_only": true,
+    "external_write_performed": false,
+    "finished_utc": "2026-12-01T20:28:55.633673+00:00"
+  },
+  "fresh_source_verification": "${HOME}/storage-audits/sandisk-migration-2026-11-27/payload-erasure-review-20261201/verification.json",
+  "fresh_source_manifest_sha256": "1927c06461531ea9df5a370bd4818eed745b7e9a0e446f15664025a8b324fe80",
+  "current_free_bytes": 25701220352,
+  "internal_payload_deleted": false,
+  "original_download_warning": "The Lean tarball and community cache sources are documented, but do not restore the unrelated Hall/gogetink archive. User instead asked to return the backup to the external drive.",
+  "partition_changes_performed": false,
+  "hardware_preflight": {
+    "passed": true,
+    "copy_performed": false,
+    "erase_performed": false,
+    "partition_changes_performed": false,
+    "certificate_and_review_checked": true,
+    "mount_UUIDs_and_access_checked": true,
+    "physical_epoch": 4296804748,
+    "io": {
+      "registry_id": 4296804748,
+      "Bytes (Read)": 229890881536,
+      "Bytes (Write)": 61311557632,
+      "Errors (Read)": 0,
+      "Errors (Write)": 0,
+      "Latency Time (Read)": 0,
+      "Latency Time (Write)": 0,
+      "Operations (Read)": 7161850,
+      "Operations (Write)": 1446241,
+      "Retries (Read)": 0,
+      "Retries (Write)": 0,
+      "Total Time (Read)": 1924528976937,
+      "Total Time (Write)": 586027880868
+    },
+    "internal_free_bytes": 24611983360,
+    "external_free_bytes": 684212011008,
+    "wall_seconds": 0.16952391699305736,
+    "finished_utc": "2026-12-01T20:48:04.036305+00:00"
+  },
+  "worker_code_sha256": "09e7325c3447580cedde4617499677eddf6eb4e88749b31941731222e9daa577"
+}

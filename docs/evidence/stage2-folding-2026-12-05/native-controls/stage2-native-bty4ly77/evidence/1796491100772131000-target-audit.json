@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+    "--run",
+    "${HOME}/repos/proof-reducer-stage2-folding/stage1/Native.lean",
+    "analyze",
+    "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/evidence/000002-target-audit-request.json",
+    "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/evidence/000001-target-audit.json"
+  ],
+  "exit_code": 0,
+  "log": "1796491100772131000-target-audit.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 29132603392,
+  "peak_rss_bytes": 1785872384,
+  "step": "target-audit",
+  "stopped": null,
+  "wall_seconds": 6.127529791963752
+}

@@ -1,0 +1,59 @@
+{
+  "source_commit": "6e6d382322a10a4915ef8766f40f1a96638a62df",
+  "export_commit": "123ef3ab1e263cda7260d04b612ddcc78b9a555c",
+  "files": 5922,
+  "export_bytes": 210910650,
+  "redactions": {
+    "excluded_reference": 2,
+    "personal_path": 457269,
+    "portable_code_paths": 165,
+    "credential_field": 1,
+    "email": 1
+  },
+  "remaining_findings": [],
+  "large_file_flags": [
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 5314538,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 8617726,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 7593360,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 8612402,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large text",
+      "bytes": 11785752,
+      "binary": false
+    }
+  ],
+  "omitted": [],
+  "commits": 1,
+  "remotes": [],
+  "unpublished": true,
+  "replay_progress": {
+    "checked_modules": 7401,
+    "required_modules": 146440,
+    "observed_utc": "2026-12-09T17:15:02.410779+00:00"
+  },
+  "wall_seconds": 196.2637023749994,
+  "peak_self_rss_bytes": 1668235264,
+  "internal_free": 133445103616,
+  "external_free": 335590121472
+}

@@ -1,0 +1,107 @@
+{
+  "case": "GRH",
+  "tier": "kernel",
+  "scope": "root-package source modules; physical paths deduplicated",
+  "scopes": {
+    "closure": {
+      "before": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "after": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "module_pass": {
+          "files": 0,
+          "lines": 0,
+          "declarations": 0,
+          "leanlean_tokens": 0
+        },
+        "declaration_pass": {
+          "files": 0,
+          "lines": 0,
+          "declarations": 0,
+          "leanlean_tokens": 0
+        }
+      }
+    },
+    "whole_package": {
+      "before": {
+        "declarations": 64746,
+        "files": 804,
+        "known_compiled_declarations": 64746,
+        "leanlean_tokens": 4512680,
+        "lines": 299913,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "after": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "module_pass": {
+          "files": 1,
+          "lines": 11,
+          "declarations": 5,
+          "leanlean_tokens": 35
+        },
+        "declaration_pass": {
+          "files": 0,
+          "lines": 0,
+          "declarations": 0,
+          "leanlean_tokens": 0
+        }
+      }
+    }
+  },
+  "module_run": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim",
+  "declaration_run": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded",
+  "declaration_search_exhaustive": false,
+  "note": "Consolidated actual stages from two completed runs. Unbuilt whole-package declarations remain null; known compiled counts are separate."
+}

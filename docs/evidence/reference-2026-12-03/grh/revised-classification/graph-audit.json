@@ -1,0 +1,1601 @@
+{
+  "B_all_surviving_references_strippable": true,
+  "graph_sha256": "5ffa76c3aed41e4023c9af9bf4855af78c68577e4ab843fd345e51b54bdd60e2",
+  "ilean_artifacts_checked": 803,
+  "independent_A_anchor_reachability": true,
+  "note": "Checks location/containment and anchor reachability independently; sample is not an independent Lean name-resolution oracle. Lexical safety edges remain possible homonyms.",
+  "passed": true,
+  "random_seed": 12032026,
+  "source_reference_sample": [
+    {
+      "consumer": 11367,
+      "end": 14366,
+      "kind": "term_or_other",
+      "line": 221,
+      "path": "src/Lib/Shimura/IntegralModel/PELDataExistence.lean",
+      "producer": 11366,
+      "spelling": "mapRingHom_algebraMap_eq",
+      "start": 14342
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 5061
+    },
+    {
+      "consumer": 14454,
+      "end": 10247,
+      "kind": "term_or_other",
+      "line": 180,
+      "path": "src/Lib/Weil/Periods/StringPowers.lean",
+      "producer": 14452,
+      "spelling": "middlePower",
+      "start": 10236
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 15386
+    },
+    {
+      "consumer": 16688,
+      "end": 3840,
+      "kind": "hint:simp",
+      "line": 67,
+      "path": "src/New/Derivatives/Sharpness/BoundAttained.lean",
+      "producer": 16686,
+      "spelling": "copyEmbedding_apply",
+      "start": 3821
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 4072
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21395
+    },
+    {
+      "consumer": 13362,
+      "end": 23539,
+      "kind": "term_or_other",
+      "line": 401,
+      "path": "src/Lib/Weil/DualPair/FiniteAction.lean",
+      "producer": 13361,
+      "spelling": "normNegOne_inv",
+      "start": 23525
+    },
+    {
+      "consumer": 13291,
+      "end": 9164,
+      "kind": "term_or_other",
+      "line": 170,
+      "path": "src/Lib/Weil/DualPair/Defs.lean",
+      "producer": 13289,
+      "spelling": "stdChar",
+      "start": 9157
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 10676
+    },
+    {
+      "consumer": 21644,
+      "end": 32190,
+      "kind": "term_or_other",
+      "line": 508,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21642,
+      "spelling": "reduceLatticeStabilizerH_surjective",
+      "start": 32155
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21867
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 1702
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 23412
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 13263
+    },
+    {
+      "consumer": 21295,
+      "end": 53242,
+      "kind": "term_or_other",
+      "line": 834,
+      "path": "src/New/Spanning/Unfolding/Climbing.lean",
+      "producer": 21285,
+      "spelling": "isTopIndex_of_ne_zero",
+      "start": 53221
+    },
+    {
+      "consumer": 21644,
+      "end": 32117,
+      "kind": "term_or_other",
+      "line": 508,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21615,
+      "spelling": "mulEquivOfKerEq",
+      "start": 32102
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 10012
+    },
+    {
+      "consumer": 5613,
+      "end": 18381,
+      "kind": "hint:simp",
+      "line": 326,
+      "path": "src/Lib/DiscreteSeries/Haar/GramCoordinates.lean",
+      "producer": 5610,
+      "spelling": "skewAddHerm_apply",
+      "start": 18364
+    },
+    {
+      "consumer": 7215,
+      "end": 4537,
+      "kind": "term_or_other",
+      "line": 76,
+      "path": "src/Lib/General/Algebra/CartanMap.lean",
+      "producer": 7214,
+      "spelling": "conj_apply_eq_of_mk_eq",
+      "start": 4515
+    },
+    {
+      "consumer": 2944,
+      "end": 18772,
+      "kind": "hint:simp",
+      "line": 293,
+      "path": "src/Lib/ClassField/Grunwald.lean",
+      "producer": 2943,
+      "spelling": "symmetrise_val_apply",
+      "start": 18752
+    },
+    {
+      "consumer": 21143,
+      "end": 43170,
+      "kind": "unresolved_lexical_reference",
+      "line": 646,
+      "path": "src/New/Spanning/Unfolding/AmplitudeSums.lean",
+      "producer": 12906,
+      "spelling": "inv",
+      "start": 43167
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 10915
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 18618
+    },
+    {
+      "consumer": 13290,
+      "end": 8767,
+      "kind": "hint:simp",
+      "line": 164,
+      "path": "src/Lib/Weil/DualPair/Defs.lean",
+      "producer": 13289,
+      "spelling": "stdChar",
+      "start": 8760
+    },
+    {
+      "consumer": 21642,
+      "end": 30945,
+      "kind": "term_or_other",
+      "line": 488,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21641,
+      "spelling": "reduceLatticeStabilizerH",
+      "start": 30921
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 13643
+    },
+    {
+      "consumer": 23344,
+      "end": 35638,
+      "kind": "unresolved_lexical_reference",
+      "line": 594,
+      "path": "src/New/UpperBound/Seesaw/AdmissibleCombinations.lean",
+      "producer": 14636,
+      "spelling": "smul",
+      "start": 35634
+    },
+    {
+      "consumer": 12952,
+      "end": 57482,
+      "kind": "term_or_other",
+      "line": 971,
+      "path": "src/Lib/Weil/Construction/FiniteMultiplier.lean",
+      "producer": 12906,
+      "spelling": "inv",
+      "start": 57479
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 3077
+    },
+    {
+      "consumer": 2761,
+      "end": 52077,
+      "kind": "hint:simp",
+      "line": 860,
+      "path": "src/Lib/ClassField/Global/CMSplittingCharacters.lean",
+      "producer": 2749,
+      "spelling": "idOrConjInv_false",
+      "start": 52060
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 371
+    },
+    {
+      "consumer": 6212,
+      "end": 20660,
+      "kind": "term_or_other",
+      "line": 338,
+      "path": "src/Lib/GLn/SchurModule/GramMatrix.lean",
+      "producer": 6208,
+      "spelling": "multinomialMonomial",
+      "start": 20641
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 18977
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 13056
+    },
+    {
+      "consumer": 23160,
+      "end": 9954,
+      "kind": "hint:simp",
+      "line": 171,
+      "path": "src/New/UpperBound/Objects/PoincareMap.lean",
+      "producer": 23153,
+      "spelling": "Space.Form.smul_apply",
+      "start": 9933
+    },
+    {
+      "consumer": 21646,
+      "end": 33897,
+      "kind": "term_or_other",
+      "line": 533,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21645,
+      "spelling": "reducedImageBesselHEquiv_reduction_inclHFin",
+      "start": 33854
+    },
+    {
+      "consumer": 13646,
+      "end": 37442,
+      "kind": "hint:simp",
+      "line": 647,
+      "path": "src/Lib/Weil/DualPair/WeilAction.lean",
+      "producer": 13610,
+      "spelling": "G.onHom_eq",
+      "start": 37432
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 11679
+    },
+    {
+      "consumer": 10258,
+      "end": 53711,
+      "kind": "hint:simp",
+      "line": 820,
+      "path": "src/Lib/PadicHodge/Kisin/FrameTheorem.lean",
+      "producer": 10382,
+      "spelling": "smul_eq_val_smul",
+      "start": 53695
+    },
+    {
+      "consumer": 17448,
+      "end": 24624,
+      "kind": "term_or_other",
+      "line": 366,
+      "path": "src/New/Determinant/Chain/ChainNorms.lean",
+      "producer": 17592,
+      "spelling": "triangleLift_eq_triangleDatumLift",
+      "start": 24591
+    },
+    {
+      "consumer": 21350,
+      "end": 38477,
+      "kind": "hint:simp",
+      "line": 632,
+      "path": "src/New/Spanning/Unfolding/CutoffIntegral.lean",
+      "producer": 21324,
+      "spelling": "coe_classUnipotentToInf_apply",
+      "start": 38448
+    },
+    {
+      "consumer": 10245,
+      "end": 40172,
+      "kind": "term_or_other",
+      "line": 620,
+      "path": "src/Lib/PadicHodge/Kisin/FrameTheorem.lean",
+      "producer": 10382,
+      "spelling": "smul_eq_val_smul",
+      "start": 40156
+    },
+    {
+      "consumer": 21646,
+      "end": 33850,
+      "kind": "term_or_other",
+      "line": 533,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21644,
+      "spelling": "reducedImageBesselHEquiv",
+      "start": 33826
+    },
+    {
+      "consumer": 17961,
+      "end": 10748,
+      "kind": "hint:simp",
+      "line": 168,
+      "path": "src/New/Determinant/Norms/VectorKernel.lean",
+      "producer": 17952,
+      "spelling": "normalizedDescent_apply",
+      "start": 10725
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 13200
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 22310
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 14130
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 18618
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 13468
+    },
+    {
+      "consumer": 20573,
+      "end": 15196,
+      "kind": "term_or_other",
+      "line": 221,
+      "path": "src/New/Spanning/RemainingTerms/Denominators.lean",
+      "producer": 20570,
+      "spelling": "exists_mem_commonIsotropic",
+      "start": 15170
+    },
+    {
+      "consumer": 12952,
+      "end": 57736,
+      "kind": "term_or_other",
+      "line": 974,
+      "path": "src/Lib/Weil/Construction/FiniteMultiplier.lean",
+      "producer": 12921,
+      "spelling": "v_det_eq_prod",
+      "start": 57723
+    },
+    {
+      "consumer": 2014,
+      "end": 6553,
+      "kind": "term_or_other",
+      "line": 119,
+      "path": "src/Lib/CM/FormalGroup/IntegralParameter.lean",
+      "producer": 2006,
+      "spelling": "constantCoeff_seriesToCp",
+      "start": 6529
+    },
+    {
+      "consumer": 22329,
+      "end": 16405,
+      "kind": "term_or_other",
+      "line": 261,
+      "path": "src/New/UpperBound/ElementaryDivisors/Edges.lean",
+      "producer": 22328,
+      "spelling": "polyAction_map_monomial",
+      "start": 16382
+    },
+    {
+      "consumer": 4132,
+      "end": 19835,
+      "kind": "term_or_other",
+      "line": 368,
+      "path": "src/Lib/Cohomology/Hodge/Site.lean",
+      "producer": 4118,
+      "spelling": "sqZeroExt_map_comp_baseProj",
+      "start": 19808
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 6162
+    },
+    {
+      "consumer": 13468,
+      "end": 29420,
+      "kind": "term_or_other",
+      "line": 426,
+      "path": "src/Lib/Weil/DualPair/KernelLaws.lean",
+      "producer": 13289,
+      "spelling": "stdChar",
+      "start": 29413
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 18975
+    },
+    {
+      "consumer": 7371,
+      "end": 21120,
+      "kind": "hint:simp",
+      "line": 371,
+      "path": "src/Lib/General/Algebra/LongExactSequences.lean",
+      "producer": 7370,
+      "spelling": "pull_apply",
+      "start": 21110
+    },
+    {
+      "consumer": 4372,
+      "end": 17161,
+      "kind": "hint:simp",
+      "line": 313,
+      "path": "src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean",
+      "producer": 4349,
+      "spelling": "pointOrTorus_false",
+      "start": 17143
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 3084
+    },
+    {
+      "consumer": 22324,
+      "end": 11325,
+      "kind": "term_or_other",
+      "line": 182,
+      "path": "src/New/UpperBound/ElementaryDivisors/Edges.lean",
+      "producer": 22320,
+      "spelling": "dividedPowerCoeff",
+      "start": 11308
+    },
+    {
+      "consumer": 20810,
+      "end": 14238,
+      "kind": "term_or_other",
+      "line": 229,
+      "path": "src/New/Spanning/RemainingTerms/LinkVectors.lean",
+      "producer": 20809,
+      "spelling": "elim_mem_preimageLattice_classCoord_iff",
+      "start": 14199
+    },
+    {
+      "consumer": 15150,
+      "end": 18125,
+      "kind": "term_or_other",
+      "line": 258,
+      "path": "src/New/Congruences/FirstOrder/RibetElement.lean",
+      "producer": 8885,
+      "spelling": "normLength_top",
+      "start": 18111
+    },
+    {
+      "consumer": 20807,
+      "end": 8544,
+      "kind": "term_or_other",
+      "line": 144,
+      "path": "src/New/Spanning/RemainingTerms/LinkVectors.lean",
+      "producer": 20801,
+      "spelling": "lastFramePair",
+      "start": 8531
+    },
+    {
+      "consumer": 13587,
+      "end": 9326,
+      "kind": "hint:simp",
+      "line": 154,
+      "path": "src/Lib/Weil/DualPair/TwoEdges.lean",
+      "producer": 13583,
+      "spelling": "matrixToVec_fromRows_comp_inl",
+      "start": 9297
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 1206
+    },
+    {
+      "consumer": 17986,
+      "end": 15243,
+      "kind": "hint:simp",
+      "line": 237,
+      "path": "src/New/Determinant/Twist/LongForms.lean",
+      "producer": 18998,
+      "spelling": "volume_targetLattice",
+      "start": 15223
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 22067
+    },
+    {
+      "consumer": 19718,
+      "end": 28458,
+      "kind": "hint:simp",
+      "line": 485,
+      "path": "src/New/Spanning/Frames/FixedLines.lean",
+      "producer": 19715,
+      "spelling": "evalFiber_apply",
+      "start": 28443
+    },
+    {
+      "consumer": 3076,
+      "end": 5449,
+      "kind": "term_or_other",
+      "line": 105,
+      "path": "src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean",
+      "producer": 3074,
+      "spelling": "IsSplitting",
+      "start": 5438
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 20809
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 5317
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 13468
+    },
+    {
+      "consumer": 3073,
+      "end": 4426,
+      "kind": "term_or_other",
+      "line": 83,
+      "path": "src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean",
+      "producer": 3072,
+      "spelling": "exists_baseChange_eq",
+      "start": 4406
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 18621
+    },
+    {
+      "consumer": 6931,
+      "end": 28165,
+      "kind": "unresolved_lexical_reference",
+      "line": 446,
+      "path": "src/Lib/GaloisRep/Main/QuadraticStep.lean",
+      "producer": 11267,
+      "spelling": "isSplitPrimeToDisc_below",
+      "start": 28141
+    },
+    {
+      "consumer": 20573,
+      "end": 15041,
+      "kind": "term_or_other",
+      "line": 219,
+      "path": "src/New/Spanning/RemainingTerms/Denominators.lean",
+      "producer": 20571,
+      "spelling": "frameImage_one_mulVec_mem_commonIsotropic_iff",
+      "start": 14996
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:observed_generated_realization",
+      "producer": 22324
+    },
+    {
+      "consumer": 20729,
+      "end": 42903,
+      "kind": "unresolved_lexical_reference",
+      "line": 668,
+      "path": "src/New/Spanning/RemainingTerms/Gain.lean",
+      "producer": 12906,
+      "spelling": "inv",
+      "start": 42900
+    },
+    {
+      "consumer": 22330,
+      "end": 18499,
+      "kind": "term_or_other",
+      "line": 290,
+      "path": "src/New/UpperBound/ElementaryDivisors/Edges.lean",
+      "producer": 22320,
+      "spelling": "dividedPowerCoeff",
+      "start": 18482
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 15219
+    },
+    {
+      "consumer": 14807,
+      "end": 16511,
+      "kind": "term_or_other",
+      "line": 251,
+      "path": "src/New/Appendix/DiscreteSeries/PositionGroup.lean",
+      "producer": 14806,
+      "spelling": "inducedHom_val",
+      "start": 16497
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 18976
+    },
+    {
+      "consumer": 13464,
+      "end": 22513,
+      "kind": "hint:rw",
+      "line": 330,
+      "path": "src/Lib/Weil/DualPair/KernelLaws.lean",
+      "producer": 13290,
+      "spelling": "stdChar_sum",
+      "start": 22502
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 3737
+    },
+    {
+      "consumer": 2959,
+      "end": 47212,
+      "kind": "unresolved_lexical_reference",
+      "line": 757,
+      "path": "src/Lib/ClassField/Grunwald.lean",
+      "producer": 11245,
+      "spelling": "isSplit",
+      "start": 47205
+    },
+    {
+      "consumer": 6604,
+      "end": 31513,
+      "kind": "unresolved_lexical_reference",
+      "line": 475,
+      "path": "src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean",
+      "producer": 11245,
+      "spelling": "isSplit",
+      "start": 31506
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21582
+    },
+    {
+      "consumer": 7372,
+      "end": 22350,
+      "kind": "term_or_other",
+      "line": 388,
+      "path": "src/Lib/General/Algebra/LongExactSequences.lean",
+      "producer": 7370,
+      "spelling": "pull_apply",
+      "start": 22340
+    },
+    {
+      "consumer": 15694,
+      "end": 76654,
+      "kind": "hint:simp",
+      "line": 1175,
+      "path": "src/New/Congruences/Lifting/ExponentLattices.lean",
+      "producer": 15691,
+      "spelling": "depthStepOperator_apply",
+      "start": 76631
+    },
+    {
+      "consumer": 18639,
+      "end": 34174,
+      "kind": "hint:simp",
+      "line": 525,
+      "path": "src/New/OneLift/HeckeValues/TwistedValueHeights.lean",
+      "producer": 533,
+      "spelling": "apply_eq_evalForm",
+      "start": 34157
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 22321
+    },
+    {
+      "consumer": 15744,
+      "end": 27777,
+      "kind": "hint:rw",
+      "line": 412,
+      "path": "src/New/Congruences/Lifting/HodgeExpansion.lean",
+      "producer": 15651,
+      "spelling": "prod_frobEUnit_zpow_smul_mem_kisinLoc_iff",
+      "start": 27736
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 3080
+    },
+    {
+      "consumer": 3082,
+      "end": 8735,
+      "kind": "term_or_other",
+      "line": 155,
+      "path": "src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean",
+      "producer": 13289,
+      "spelling": "stdChar",
+      "start": 8728
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 18573
+    },
+    {
+      "consumer": 20806,
+      "end": 8038,
+      "kind": "term_or_other",
+      "line": 134,
+      "path": "src/New/Spanning/RemainingTerms/LinkVectors.lean",
+      "producer": 20805,
+      "spelling": "linkIsometry_perpToPositive_apply",
+      "start": 8005
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 5936
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 13124
+    },
+    {
+      "consumer": 22330,
+      "end": 17637,
+      "kind": "term_or_other",
+      "line": 278,
+      "path": "src/New/UpperBound/ElementaryDivisors/Edges.lean",
+      "producer": 22320,
+      "spelling": "dividedPowerCoeff",
+      "start": 17620
+    },
+    {
+      "consumer": 21348,
+      "end": 35448,
+      "kind": "hint:simp",
+      "line": 586,
+      "path": "src/New/Spanning/Unfolding/CutoffIntegral.lean",
+      "producer": 21324,
+      "spelling": "coe_classUnipotentToInf_apply",
+      "start": 35419
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 6970
+    },
+    {
+      "consumer": 17452,
+      "end": 33941,
+      "kind": "term_or_other",
+      "line": 493,
+      "path": "src/New/Determinant/Chain/ChainNorms.lean",
+      "producer": 17552,
+      "spelling": "lift_modDatum_apply",
+      "start": 33922
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 20818
+    },
+    {
+      "consumer": 22330,
+      "end": 18475,
+      "kind": "term_or_other",
+      "line": 290,
+      "path": "src/New/UpperBound/ElementaryDivisors/Edges.lean",
+      "producer": 22328,
+      "spelling": "polyAction_map_monomial",
+      "start": 18452
+    },
+    {
+      "consumer": 1202,
+      "end": 13780,
+      "kind": "term_or_other",
+      "line": 232,
+      "path": "src/Lib/Adelic/TraceFormula/LevelCut.lean",
+      "producer": 1318,
+      "spelling": "asAlgebraHom_sphericalMeanElement",
+      "start": 13747
+    },
+    {
+      "consumer": 6620,
+      "end": 20827,
+      "kind": "hint:simp",
+      "line": 324,
+      "path": "src/Lib/GaloisRep/BaseChange/ShintaniLift.lean",
+      "producer": 6450,
+      "spelling": "atPlace_baseChangeGf",
+      "start": 20807
+    },
+    {
+      "consumer": 7096,
+      "end": 31777,
+      "kind": "term_or_other",
+      "line": 572,
+      "path": "src/Lib/GaloisRep/TaylorWiles.lean",
+      "producer": 7095,
+      "spelling": "residueRep_apply_coe",
+      "start": 31757
+    },
+    {
+      "consumer": 15743,
+      "end": 26468,
+      "kind": "hint:rw",
+      "line": 396,
+      "path": "src/New/Congruences/Lifting/HodgeExpansion.lean",
+      "producer": 15650,
+      "spelling": "prod_frobEUnit_zpow_smul_mem_withOrders_add_iff",
+      "start": 26421
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21392
+    },
+    {
+      "consumer": 12504,
+      "end": 14273,
+      "kind": "unresolved_lexical_reference",
+      "line": 241,
+      "path": "src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean",
+      "producer": 12906,
+      "spelling": "inv",
+      "start": 14270
+    },
+    {
+      "consumer": 15744,
+      "end": 27874,
+      "kind": "hint:rw",
+      "line": 413,
+      "path": "src/New/Congruences/Lifting/HodgeExpansion.lean",
+      "producer": 10258,
+      "spelling": "valueFieldPoints_frobKisinAinf_eq_span",
+      "start": 27836
+    },
+    {
+      "consumer": 20574,
+      "end": 16816,
+      "kind": "term_or_other",
+      "line": 242,
+      "path": "src/New/Spanning/RemainingTerms/Denominators.lean",
+      "producer": 20572,
+      "spelling": "linearIndependent_mkQ_frameImage_coe_and_sup_eq",
+      "start": 16769
+    },
+    {
+      "consumer": 5061,
+      "end": 37389,
+      "kind": "hint:simp",
+      "line": 620,
+      "path": "src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean",
+      "producer": 5059,
+      "spelling": "middleVector",
+      "start": 37377
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 7215
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21853
+    },
+    {
+      "consumer": 11367,
+      "end": 15354,
+      "kind": "term_or_other",
+      "line": 234,
+      "path": "src/Lib/Shimura/IntegralModel/PELDataExistence.lean",
+      "producer": 11366,
+      "spelling": "mapRingHom_algebraMap_eq",
+      "start": 15330
+    },
+    {
+      "consumer": 15384,
+      "end": 19884,
+      "kind": "unresolved_lexical_reference",
+      "line": 292,
+      "path": "src/New/Congruences/GaloisRepresentations/BaseLevelOfLabel.lean",
+      "producer": 12906,
+      "spelling": "inv",
+      "start": 19881
+    },
+    {
+      "consumer": 3078,
+      "end": 6756,
+      "kind": "term_or_other",
+      "line": 126,
+      "path": "src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean",
+      "producer": 3076,
+      "spelling": "HeckeChar.isSplitting_iff",
+      "start": 6731
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 16979
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21354
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 18977
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 18238
+    },
+    {
+      "consumer": 13077,
+      "end": 21335,
+      "kind": "term_or_other",
+      "line": 371,
+      "path": "src/Lib/Weil/Construction/ProductsAndTransport.lean",
+      "producer": 13276,
+      "spelling": "norm_transport",
+      "start": 21321
+    },
+    {
+      "consumer": 4031,
+      "end": 68444,
+      "kind": "term_or_other",
+      "line": 1039,
+      "path": "src/Lib/Cohomology/Hodge/FixedPointFormula.lean",
+      "producer": 3913,
+      "spelling": "\u03c0_map",
+      "start": 68438
+    },
+    {
+      "consumer": 2776,
+      "end": 19489,
+      "kind": "hint:simp",
+      "line": 320,
+      "path": "src/Lib/ClassField/Global/ExistenceTheorem.lean",
+      "producer": 2768,
+      "spelling": "val_ideleAt_principalIdele",
+      "start": 19463
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 2487
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 15386
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 5418
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21890
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 20807
+    },
+    {
+      "consumer": 17557,
+      "end": 12810,
+      "kind": "term_or_other",
+      "line": 196,
+      "path": "src/New/Determinant/Chain/TriangleLifts.lean",
+      "producer": 17552,
+      "spelling": "lift_modDatum_apply",
+      "start": 12791
+    },
+    {
+      "consumer": 14811,
+      "end": 27002,
+      "kind": "hint:simp",
+      "line": 397,
+      "path": "src/New/Appendix/DiscreteSeries/PositionGroup.lean",
+      "producer": 14806,
+      "spelling": "IsPosition.inducedHom_val",
+      "start": 26977
+    },
+    {
+      "consumer": 20215,
+      "end": 22997,
+      "kind": "unresolved_lexical_reference",
+      "line": 321,
+      "path": "src/New/Spanning/MainTerm/FiniteSieveSystem.lean",
+      "producer": 14636,
+      "spelling": "smul",
+      "start": 22993
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 20008
+    },
+    {
+      "consumer": 2972,
+      "end": 12307,
+      "kind": "hint:simp",
+      "line": 200,
+      "path": "src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean",
+      "producer": 2970,
+      "spelling": "conjugateBy",
+      "start": 12296
+    },
+    {
+      "consumer": 22330,
+      "end": 18272,
+      "kind": "term_or_other",
+      "line": 286,
+      "path": "src/New/UpperBound/ElementaryDivisors/Edges.lean",
+      "producer": 22320,
+      "spelling": "dividedPowerCoeff",
+      "start": 18255
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 18974
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21237
+    },
+    {
+      "consumer": 20572,
+      "end": 13382,
+      "kind": "term_or_other",
+      "line": 198,
+      "path": "src/New/Spanning/RemainingTerms/Denominators.lean",
+      "producer": 20566,
+      "spelling": "linearIndependent_mkQ_col_and_colSpan_sup_eq",
+      "start": 13338
+    },
+    {
+      "consumer": 9998,
+      "end": 14853,
+      "kind": "term_or_other",
+      "line": 276,
+      "path": "src/Lib/PadicHodge/Crystalline/Basic.lean",
+      "producer": 9996,
+      "spelling": "isKilledBy_iff",
+      "start": 14839
+    },
+    {
+      "consumer": 13464,
+      "end": 22218,
+      "kind": "term_or_other",
+      "line": 327,
+      "path": "src/Lib/Weil/DualPair/KernelLaws.lean",
+      "producer": 13305,
+      "spelling": "stdKernel",
+      "start": 22209
+    },
+    {
+      "consumer": 21616,
+      "end": 2719,
+      "kind": "term_or_other",
+      "line": 51,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21615,
+      "spelling": "mulEquivOfKerEq",
+      "start": 2704
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 6206
+    },
+    {
+      "consumer": 14963,
+      "end": 92965,
+      "kind": "term_or_other",
+      "line": 1305,
+      "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean",
+      "producer": 18700,
+      "spelling": "PadicPlace.\u03b9\u209a_ofIso",
+      "start": 92943
+    },
+    {
+      "consumer": 14203,
+      "end": 10149,
+      "kind": "term_or_other",
+      "line": 176,
+      "path": "src/Lib/Weil/Periods/DescentVanishing.lean",
+      "producer": 14199,
+      "spelling": "U.smul_matrix_eq_mul",
+      "start": 10129
+    },
+    {
+      "consumer": 22769,
+      "end": 21758,
+      "kind": "term_or_other",
+      "line": 375,
+      "path": "src/New/UpperBound/Objects/AuxiliaryPair.lean",
+      "producer": 533,
+      "spelling": "apply_eq_evalForm",
+      "start": 21741
+    },
+    {
+      "consumer": 22080,
+      "end": 6733,
+      "kind": "unresolved_lexical_reference",
+      "line": 108,
+      "path": "src/New/UpperBound/Divisibility/LocalDivisibility.lean",
+      "producer": 14636,
+      "spelling": "smul",
+      "start": 6729
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:observed_generated_realization",
+      "producer": 22000
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 20490
+    },
+    {
+      "consumer": 8062,
+      "end": 30278,
+      "kind": "unresolved_lexical_reference",
+      "line": 578,
+      "path": "src/Lib/General/Groups/CharacterTheory.lean",
+      "producer": 8013,
+      "spelling": "isChar",
+      "start": 30272
+    },
+    {
+      "consumer": 18189,
+      "end": 50708,
+      "kind": "hint:simp",
+      "line": 782,
+      "path": "src/New/OneLift/ComparisonOperator/GluingMaps.lean",
+      "producer": 533,
+      "spelling": "apply_eq_evalForm",
+      "start": 50691
+    },
+    {
+      "consumer": 22502,
+      "end": 45146,
+      "kind": "term_or_other",
+      "line": 667,
+      "path": "src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean",
+      "producer": 22480,
+      "spelling": "tensorOrbit_apply",
+      "start": 45129
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 13468
+    },
+    {
+      "consumer": 13291,
+      "end": 9221,
+      "kind": "hint:rw",
+      "line": 171,
+      "path": "src/Lib/Weil/DualPair/Defs.lean",
+      "producer": 13289,
+      "spelling": "stdChar",
+      "start": 9214
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21295
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 5517
+    },
+    {
+      "consumer": 21355,
+      "end": 6761,
+      "kind": "term_or_other",
+      "line": 121,
+      "path": "src/New/Spanning/Unfolding/FillingAdmissible.lean",
+      "producer": 21606,
+      "spelling": "inclXFin_mem_stdPrincipalLevel_iff",
+      "start": 6727
+    },
+    {
+      "consumer": 21634,
+      "end": 25926,
+      "kind": "term_or_other",
+      "line": 410,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21633,
+      "spelling": "mem_reducedImage_iff_forall_place",
+      "start": 25893
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 16302
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 6404
+    },
+    {
+      "consumer": 10135,
+      "end": 21711,
+      "kind": "term_or_other",
+      "line": 369,
+      "path": "src/Lib/PadicHodge/Kisin/Bicommutant.lean",
+      "producer": 10133,
+      "spelling": "adjoinEDivPClosure",
+      "start": 21693
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 12882
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 22325
+    },
+    {
+      "consumer": 2029,
+      "end": 17801,
+      "kind": "hint:simp",
+      "line": 308,
+      "path": "src/Lib/CM/FormalGroup/IntegralParameter.lean",
+      "producer": 2006,
+      "spelling": "constantCoeff_seriesToCp",
+      "start": 17777
+    },
+    {
+      "consumer": 7372,
+      "end": 22164,
+      "kind": "term_or_other",
+      "line": 385,
+      "path": "src/Lib/General/Algebra/LongExactSequences.lean",
+      "producer": 7370,
+      "spelling": "pull_apply",
+      "start": 22154
+    },
+    {
+      "consumer": 21186,
+      "end": 9038,
+      "kind": "hint:simp",
+      "line": 151,
+      "path": "src/New/Spanning/Unfolding/BesselLevelStructure.lean",
+      "producer": 21772,
+      "spelling": "coe_ratToFin",
+      "start": 9026
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 14455
+    },
+    {
+      "consumer": 4372,
+      "end": 17213,
+      "kind": "hint:simp",
+      "line": 314,
+      "path": "src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean",
+      "producer": 4348,
+      "spelling": "pointOrTorus_true",
+      "start": 17196
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 16550
+    },
+    {
+      "consumer": 21582,
+      "end": 28304,
+      "kind": "term_or_other",
+      "line": 466,
+      "path": "src/New/Spanning/Unfolding/PoincareSeries.lean",
+      "producer": 21580,
+      "spelling": "integrable_mul_poincareSeries",
+      "start": 28275
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 11044
+    },
+    {
+      "consumer": 6623,
+      "end": 10897,
+      "kind": "hint:simp",
+      "line": 175,
+      "path": "src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean",
+      "producer": 6450,
+      "spelling": "atPlace_baseChangeGf",
+      "start": 10877
+    },
+    {
+      "consumer": 18171,
+      "end": 23063,
+      "kind": "hint:simp",
+      "line": 380,
+      "path": "src/New/OneLift/ComparisonOperator/GluingMaps.lean",
+      "producer": 533,
+      "spelling": "apply_eq_evalForm",
+      "start": 23046
+    },
+    {
+      "consumer": 7028,
+      "end": 29539,
+      "kind": "hint:simp",
+      "line": 473,
+      "path": "src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean",
+      "producer": 7026,
+      "spelling": "newtonPoly_zero",
+      "start": 29524
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 21373
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 7215
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 6404
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 19136
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 3072
+    },
+    {
+      "consumer": 1976,
+      "end": 17664,
+      "kind": "term_or_other",
+      "line": 264,
+      "path": "src/Lib/CM/FormalGroup/FormalParameter.lean",
+      "producer": 2006,
+      "spelling": "constantCoeff_seriesToCp",
+      "start": 17640
+    },
+    {
+      "consumer": 21616,
+      "end": 2908,
+      "kind": "hint:rw",
+      "line": 54,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21615,
+      "spelling": "mulEquivOfKerEq",
+      "start": 2893
+    },
+    {
+      "consumer": 21998,
+      "end": 26820,
+      "kind": "term_or_other",
+      "line": 422,
+      "path": "src/New/UpperBound/Divisibility/ChainValuation.lean",
+      "producer": 6208,
+      "spelling": "multinomialMonomial",
+      "start": 26801
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 23146
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 22324
+    },
+    {
+      "consumer": 10234,
+      "end": 28205,
+      "kind": "term_or_other",
+      "line": 440,
+      "path": "src/Lib/PadicHodge/Kisin/FrameTheorem.lean",
+      "producer": 10382,
+      "spelling": "smul_eq_val_smul",
+      "start": 28189
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 1345
+    },
+    {
+      "consumer": 11697,
+      "end": 7025,
+      "kind": "term_or_other",
+      "line": 119,
+      "path": "src/Lib/Shimura/TraceFormula/DefiniteTrace.lean",
+      "producer": 11236,
+      "spelling": "asAlgebraHom_eq_sum_support",
+      "start": 6998
+    },
+    {
+      "consumer": 21645,
+      "end": 32969,
+      "kind": "term_or_other",
+      "line": 520,
+      "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+      "producer": 21643,
+      "spelling": "ker_toReducedImageBesselH",
+      "start": 32944
+    },
+    {
+      "consumer": 19924,
+      "end": 6443,
+      "kind": "unresolved_lexical_reference",
+      "line": 113,
+      "path": "src/New/Spanning/Frames/RealBandLimits.lean",
+      "producer": 8517,
+      "spelling": "smul",
+      "start": 6439
+    },
+    {
+      "consumer": 16172,
+      "end": 13379,
+      "kind": "hint:simp",
+      "line": 225,
+      "path": "src/New/Congruences/Selmer/OneSystem.lean",
+      "producer": 16170,
+      "spelling": "relationMatrix_apply",
+      "start": 13359
+    },
+    {
+      "consumer": 14455,
+      "end": 10904,
+      "kind": "term_or_other",
+      "line": 191,
+      "path": "src/Lib/Weil/Periods/StringPowers.lean",
+      "producer": 14452,
+      "spelling": "middlePower",
+      "start": 10893
+    },
+    {
+      "consumer": 3078,
+      "end": 6707,
+      "kind": "term_or_other",
+      "line": 125,
+      "path": "src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean",
+      "producer": 3077,
+      "spelling": "autChar",
+      "start": 6700
+    },
+    {
+      "consumer": 20810,
+      "end": 13382,
+      "kind": "term_or_other",
+      "line": 215,
+      "path": "src/New/Spanning/RemainingTerms/LinkVectors.lean",
+      "producer": 20809,
+      "spelling": "elim_mem_preimageLattice_classCoord_iff",
+      "start": 13343
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 18985
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:unresolved_generated_inventory_group",
+      "producer": 18988
+    },
+    {
+      "consumer": 13468,
+      "end": 28715,
+      "kind": "term_or_other",
+      "line": 417,
+      "path": "src/Lib/Weil/DualPair/KernelLaws.lean",
+      "producer": 13305,
+      "spelling": "stdKernel",
+      "start": 28706
+    },
+    {
+      "consumer": 23442,
+      "end": 41747,
+      "kind": "hint:simp",
+      "line": 646,
+      "path": "src/New/UpperBound/Seesaw/EdgePairEvaluation.lean",
+      "producer": 14356,
+      "spelling": "ratCoordMatrix_eq",
+      "start": 41730
+    },
+    {
+      "consumer": 5061,
+      "end": 36910,
+      "kind": "term_or_other",
+      "line": 610,
+      "path": "src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean",
+      "producer": 5059,
+      "spelling": "middleVector",
+      "start": 36898
+    }
+  ]
+}

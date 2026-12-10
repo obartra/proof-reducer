@@ -1,0 +1,243 @@
+[
+  {
+    "commands": 17,
+    "failure_excerpt": "error: OAI/NumberTheory/DirichletL/Mellin/ExponentialSmoothing.lean:150:39: Unknown identifier `CRTChoice`\nerror: OAI/NumberTheory/DirichletL/Mellin/ExponentialSmoothing.lean:164:16: Unknown identifier `CRTChoice`\nerror: OAI/NumberTheory/DirichletL/Mellin/ExponentialSmoothing.lean:184:56: Unknown identifier `CRTChoice`",
+    "failure_receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 1,
+      "log": "1796245893528138000-build-closure.log",
+      "log_sha256": "dd3853757bf40dab91043f3f98beba5531f0000e0ca82f48848b84dccd73e3b8",
+      "minimum_free_bytes": 33457098752,
+      "peak_rss_bytes": 4298063872,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 54.74958487498225
+    },
+    "free_after": 34175918080,
+    "number": 1,
+    "passed": false,
+    "phase": "instances",
+    "reason": "build-closure failed, see 1796245893528138000-build-closure.log",
+    "records": 78,
+    "started_at": 1796245893.527678,
+    "verify": true,
+    "wall_seconds": 54.75114441700862
+  },
+  {
+    "commands": 10,
+    "failure_excerpt": "error: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:424:38: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:425:40: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:426:46: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:429:14: Unknown identifier `ElementDatum.divisor`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:429:40: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:429:90: unsolved goals\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:456:16: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:459:37: Unknown identifier `ElementDatum.divisor`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:467:10: Unknown identifier `element_divisor_injective_on_fiber`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:471:20: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:471:58: Unknown identifier `ElementDatum`",
+    "failure_receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 1,
+      "log": "1796245948654129000-build-closure.log",
+      "log_sha256": "5c0428d5d33b3dd2dcc6c4c91858763dca65c8d994952deb235d81822f2e311d",
+      "minimum_free_bytes": 33457098752,
+      "peak_rss_bytes": 4929667072,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 45.92803566600196
+    },
+    "free_after": 35259764736,
+    "number": 2,
+    "passed": false,
+    "phase": "instances",
+    "reason": "build-closure failed, see 1796245948654129000-build-closure.log",
+    "records": 27,
+    "started_at": 1796245948.6539001,
+    "verify": false,
+    "wall_seconds": 45.929310042003635
+  },
+  {
+    "commands": 6,
+    "failure_excerpt": "error: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:355:28: failed to synthesize instance of type class\nerror: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:478:37: failed to synthesize instance of type class\nerror: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:479:3: failed to synthesize instance of type class",
+    "failure_receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 1,
+      "log": "1796245994934960000-build-closure.log",
+      "log_sha256": "f53b4790a925475884c2c14fef8f7e9d922981154d40365889706ac19dad47b9",
+      "minimum_free_bytes": 33457098752,
+      "peak_rss_bytes": 5513363456,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 36.910454166994896
+    },
+    "free_after": 35474714624,
+    "number": 3,
+    "passed": false,
+    "phase": "instances",
+    "reason": "build-closure failed, see 1796245994934960000-build-closure.log",
+    "records": 6,
+    "started_at": 1796245994.934494,
+    "verify": false,
+    "wall_seconds": 36.91154375000042
+  },
+  {
+    "commands": 3,
+    "failure_excerpt": "error: OAI/NumberTheory/DirichletL/Eisenstein/FixedFrequencyExpansion.lean:414:52: failed to synthesize instance of type class\nerror: OAI/NumberTheory/DirichletL/Eisenstein/FixedFrequencyExpansion.lean:417:66: Type mismatch",
+    "failure_receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 1,
+      "log": "1796246032212470000-build-closure.log",
+      "log_sha256": "1edef80c1a314cf8d2f643e53d77acf911dcb3daccb7cae53dee9dcff067ca7d",
+      "minimum_free_bytes": 33457098752,
+      "peak_rss_bytes": 4973543424,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 47.35846262497944
+    },
+    "free_after": 35536560128,
+    "number": 4,
+    "passed": false,
+    "phase": "instances",
+    "reason": "build-closure failed, see 1796246032212470000-build-closure.log",
+    "records": 3,
+    "started_at": 1796246032.212171,
+    "verify": false,
+    "wall_seconds": 47.35964483299176
+  },
+  {
+    "commands": 3,
+    "failure_excerpt": "error: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:355:28: failed to synthesize instance of type class\nerror: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:478:37: failed to synthesize instance of type class\nerror: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:479:3: failed to synthesize instance of type class",
+    "failure_receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 1,
+      "log": "1796246079959219000-build-closure.log",
+      "log_sha256": "31962381ccbe5cedfc653d68dee50c42d10d33e59c7b94b7b6f04ddc4bff1d61",
+      "minimum_free_bytes": 33457098752,
+      "peak_rss_bytes": 4918132736,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 47.54640841597575
+    },
+    "free_after": 35527405568,
+    "number": 5,
+    "passed": false,
+    "phase": "instances",
+    "reason": "build-closure failed, see 1796246079959219000-build-closure.log",
+    "records": 3,
+    "started_at": 1796246079.9588952,
+    "verify": false,
+    "wall_seconds": 47.547981584008085
+  },
+  {
+    "commands": 1,
+    "free_after": 32569122816,
+    "number": 6,
+    "passed": false,
+    "phase": "instances",
+    "reason": "sweep candidate rebuild time budget exhausted",
+    "records": 1,
+    "started_at": 1796246127.98778,
+    "verify": false,
+    "wall_seconds": 600.2122282079945
+  },
+  {
+    "commands": 2,
+    "failure_excerpt": "error: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:355:28: failed to synthesize instance of type class\nerror: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:478:37: failed to synthesize instance of type class\nerror: OAI/NumberTheory/DirichletL/Eisenstein/SourceProjection.lean:479:3: failed to synthesize instance of type class",
+    "failure_receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 1,
+      "log": "1796246728665390000-build-closure.log",
+      "log_sha256": "11e68ce4de07eaa0993840f8db5297c5866358e38522cb4d8f49956571d17e65",
+      "minimum_free_bytes": 31622008832,
+      "peak_rss_bytes": 5144494080,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 42.405919917015126
+    },
+    "free_after": 31621632000,
+    "number": 7,
+    "passed": false,
+    "phase": "instances",
+    "reason": "build-closure failed, see 1796246728665390000-build-closure.log",
+    "records": 2,
+    "started_at": 1796246728.664608,
+    "verify": false,
+    "wall_seconds": 42.4077071659849
+  },
+  {
+    "commands": 4,
+    "failure_excerpt": "error: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:424:38: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:425:40: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:426:46: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:429:14: Unknown identifier `ElementDatum.divisor`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:429:40: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:429:90: unsolved goals\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:456:16: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:459:37: Unknown identifier `ElementDatum.divisor`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:467:10: Unknown identifier `element_divisor_injective_on_fiber`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:471:20: Unknown identifier `ElementDatum`\nerror: OAI/NumberTheory/DirichletL/QuadraticSieve/UniformTailBounds.lean:471:58: Unknown identifier `ElementDatum`",
+    "failure_receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 1,
+      "log": "1796246771461025000-build-closure.log",
+      "log_sha256": "23a9d1383e23bd6b29ba3721d96aac233a191e1761d1297dd29d01d1838f1e3c",
+      "minimum_free_bytes": 31451250688,
+      "peak_rss_bytes": 4801282048,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 43.99542875000043
+    },
+    "free_after": 31589150720,
+    "number": 8,
+    "passed": false,
+    "phase": "instances",
+    "reason": "build-closure failed, see 1796246771461025000-build-closure.log",
+    "records": 21,
+    "started_at": 1796246771.460693,
+    "verify": false,
+    "wall_seconds": 43.996555999998236
+  },
+  {
+    "commands": 1,
+    "free_after": 31413321728,
+    "number": 9,
+    "passed": false,
+    "phase": "instances",
+    "reason": "sweep candidate rebuild time budget exhausted",
+    "records": 1,
+    "started_at": 1796246815.8661592,
+    "verify": false,
+    "wall_seconds": 53.77946891600732
+  }
+]

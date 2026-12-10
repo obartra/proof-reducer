@@ -1,0 +1,27 @@
+{
+  "accepted_total": 0,
+  "attempted_commands": 0,
+  "attempts": [],
+  "average_rebuild_seconds_per_new_accepted": null,
+  "cost_limit": null,
+  "free_after": 28967546880,
+  "held": [
+    {
+      "actual_free": 28967546880,
+      "lemma": 7363,
+      "reason": "disk admission",
+      "required_free": 40939270048,
+      "shortfall": 11971723168
+    }
+  ],
+  "latest_trial": null,
+  "mode": "wrapper",
+  "new_accepted": 0,
+  "project": "grh",
+  "rebuild_seconds": 0.0,
+  "rebuilds": 0,
+  "restore_rate": 0.0,
+  "restored_commands": [],
+  "retry_commands": 0,
+  "retry_rate": 0.0
+}

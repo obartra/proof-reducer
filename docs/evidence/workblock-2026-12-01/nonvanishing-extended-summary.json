@@ -1,0 +1,57 @@
+{
+  "case": "Nonvanishing extended 24-module search",
+  "accepted_new_declaration_result": false,
+  "canonical_best_retained": "${HOME}/stage1-runs/nonvanishing-current",
+  "canonical_result": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate",
+  "inventoried_modules": 24,
+  "proposal_count": 4,
+  "fallback_restored_commands": 4,
+  "failure_causes": [
+    "fixedSecondMode deletion left references in source; compiler rejected",
+    "secondMaskQuotient_norm deletion caused broad dependent rebuild and hit900s phase cap"
+  ],
+  "controlled_stop": {
+    "at": "2026-12-02T02:36:25.910253+01:00",
+    "pid": 44738,
+    "signal": "SIGTERM",
+    "reason": "Both new proposals rejected by build/rebuild budget. Remaining two-edit candidate source manifest exactly equals existing fresh-kernel-verified accepted result; no further improvement possible from this bounded plan. Stop duplicate rebuild, publish verified fallback, retain existing canonical best.",
+    "source_equality_receipt": "${HOME}/stage1-runs/overnight-1201/workblock-1201/extended-current-versus-accepted.json",
+    "free_before_bytes": 49888927744
+  },
+  "source_equality": {
+    "checked_at": "2026-12-02T02:36:09.389782+01:00",
+    "current_candidate_manifest_matches_already_verified_two_declaration_result": true,
+    "candidate_files": 3635,
+    "accepted_files": 3635,
+    "differences": []
+  },
+  "wall_seconds": 2062.897790749994,
+  "peak_rss_bytes": 9507831808,
+  "disk": {
+    "candidate": {
+      "apfs_recursive_clone": 13,
+      "apfs_recursive_package_clone": 1
+    },
+    "candidate_allocated_before_rebuild": 23675678720,
+    "candidate_volume_bytes_delta": 70561792,
+    "minimum_free_bytes": 49878134784,
+    "packages_isolated": true,
+    "packages_shared": false,
+    "peak_candidate_allocated_bytes": 23843627008,
+    "peak_volume_bytes_delta": 1318252544,
+    "retained_baseline": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained/work",
+    "volume_bytes_delta": 964816896
+  },
+  "cleanup": {
+    "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-extended/candidate",
+    "allocated_before": 23818473472,
+    "allocated_after": 11800596480,
+    "allocated_removed": 12017876992,
+    "preserved_paths": 3354,
+    "free_before": 49888915456,
+    "free_after": 50231898112,
+    "observed_actual_free_delta": 342982656
+  },
+  "gate_is_prior_verified_fallback_not_new_candidate_replay": true,
+  "raw_run": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-extended"
+}

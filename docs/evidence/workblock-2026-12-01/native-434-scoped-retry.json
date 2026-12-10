@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "test": "IntegrationFixtures.test_module_pass_removes_unrelated_unbuilt_modules",
+  "original_failure": "60-second wall budget expired after accepted module cut",
+  "retry_cli_wall_budget": 120,
+  "wall_seconds": 38.96935486793518,
+  "log": "${HOME}/stage1-runs/overnight-1201/workblock-1201/kernel-434-scoped-retry-1796153150653980000.log",
+  "commands": [
+    [
+      "/opt/homebrew/opt/python@3.13/bin/python3.13",
+      "-m",
+      "stage1",
+      "trim",
+      "--project",
+      "${TMPDIR}",
+      "--targets",
+      "used",
+      "--out",
+      "${TMPDIR}",
+      "--max-seconds",
+      "120",
+      "--tier",
+      "kernel",
+      "--scope-module",
+      "Fixture",
+      "--closure-copy",
+      "--isolate-packages"
+    ]
+  ]
+}

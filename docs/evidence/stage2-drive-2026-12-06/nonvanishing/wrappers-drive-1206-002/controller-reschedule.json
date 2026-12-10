@@ -1,0 +1,13 @@
+{
+  "affected_upper_bound": 2798,
+  "at": 1796599562.42241,
+  "built_entries": 432,
+  "elapsed_build_seconds": 1926.408024072647,
+  "not_a_compiler_or_kernel_failure": true,
+  "reason": "Observed broad-wrapper throughput projects beyond the reserved 7200-second build window; finish cleanly and retry only smaller whole-transaction-admitted groups before GRH.",
+  "recipient_command": "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -u -m stage2.batches nonvanishing wrappers-drive-1206 wrapper",
+  "recipient_pid": 48825,
+  "remaining_seconds_at_observed_rate": 10550.651354064545,
+  "sender_pid": 65409,
+  "signal": "SIGTERM"
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-is",
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "stage1.archive_service_upgrade",
+    "--source",
+    "${HOME}/repos/proof-reducer-stage1-rh-throughput",
+    "--config",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1210/service-config-v8.json",
+    "--epoch",
+    "v8"
+  ],
+  "pid": 5634,
+  "reason": "after current transaction completes, allow next stock replay up to10h inside12h service transaction; no gate or current-call alteration; baseline continues while waiting",
+  "source_commit": "48b4db556a88b1b76b645d7fe04fbca59c55f5c3",
+  "started": 1796817255.488107
+}

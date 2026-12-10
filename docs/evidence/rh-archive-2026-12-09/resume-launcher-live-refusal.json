@@ -1,0 +1,22 @@
+{
+  "until_utc": "2026-12-08T15:41:18+00:00",
+  "would_launch": false,
+  "existing_owned_jobs": [
+    {
+      "pid": 94304,
+      "command": "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B -m stage1.archive_parallel --project ${RUN_VOLUME}/stage1-runs/rh-archive-1207/closure-project --baseline-run ${RUN_VOLUME}/stage1-runs/rh-archive-1207 --toolchain ${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64 --out ${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-v4 --until-utc 2026-12-08T15:41:18Z --control ${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-control.json --workers 4 --worker-reserve-gib 7.25 --chunk-size 16 --chunk-seconds 1200"
+    },
+    {
+      "pid": 94306,
+      "command": "/usr/bin/caffeinate -dimsu /opt/homebrew/bin/python3.13 -B -m stage1.archive_parallel --project ${RUN_VOLUME}/stage1-runs/rh-archive-1207/closure-project --baseline-run ${RUN_VOLUME}/stage1-runs/rh-archive-1207 --toolchain ${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64 --out ${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-v4 --until-utc 2026-12-08T15:41:18Z --control ${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-control.json --workers 4 --worker-reserve-gib 7.25 --chunk-size 16 --chunk-seconds 1200"
+    }
+  ],
+  "heavy_lock_free": false,
+  "workers": 4,
+  "worker_reserve_gib": 7.25,
+  "runtime": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/runtime-v4",
+  "runtime_manifest_sha256": "7b8a5a7595485ff3d31f72c9b362c51ea0787128f18c47fd66338886ac1980a3",
+  "launcher_sha256": "db3bc16e9f6158580bf1fc8045725195e523cc1d19b218a07c70080293cd1349",
+  "baseline": "${RUN_VOLUME}/stage1-runs/rh-archive-1207",
+  "no_project_build": true
+}

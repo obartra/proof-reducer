@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/cache-4.34.1/reader",
+    "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-capture-retry-434/stage2-native-ft9ewyni/capture-context-request.json"
+  ],
+  "exit_code": 0,
+  "log": "1796610532901906000-reader-control.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 483223232512,
+  "peak_rss_bytes": 62308352,
+  "step": "reader-control",
+  "stopped": null,
+  "wall_seconds": 0.433898458002659
+}

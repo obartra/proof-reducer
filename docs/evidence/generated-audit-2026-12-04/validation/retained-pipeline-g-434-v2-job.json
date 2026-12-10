@@ -1,0 +1,23 @@
+{
+  "name": "retained-pipeline-g-434-v2",
+  "started": 1796405030.0556412,
+  "free_before": 28695261184,
+  "minimum_free": 28602015744,
+  "peak_rss": 1933344768,
+  "floor": 15000000000,
+  "stop": 27000000000,
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "stage1.fixture.IntegrationFixtures.test_reference_class_a_affected_batches_share_one_warm_workspace"
+  ],
+  "free": 28602015744,
+  "elapsed": 82.23256778717041,
+  "exit_code": 0,
+  "free_after": 28601585664,
+  "wall_seconds": 82.73816084861755,
+  "sources_unchanged": true
+}

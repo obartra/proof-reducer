@@ -1,0 +1,20 @@
+{
+  "base": "c376b3960839f883dec47b46d2510163c2333ebc",
+  "compared_source_commit": "2b52dc6",
+  "checks": {
+    "Lean435.preflight": true,
+    "Lean435.index": true,
+    "Lean435.gate": true,
+    "Lean435.kernel_replay": true,
+    "Lean435.compare": true,
+    "Lean434.kernel_replay": true,
+    "Lean434.compare": true,
+    "Native.lean": true,
+    "core.py": true,
+    "retained.py": true,
+    "runtime.py": true,
+    "leanlean_tokens.py": true,
+    "check_inventory": true
+  },
+  "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7"
+}

@@ -1,0 +1,695 @@
+{
+  "sample_policy": "hourly snapshots; transitions between samples are not reconstructed as exact timestamps",
+  "rows": [
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T170724Z.json",
+      "utc": "2026-12-08T17:07:24.063619+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 0.476220791,
+      "workers": 1,
+      "replay_requested": null,
+      "replay_observed": null,
+      "replay_done": null,
+      "component": {
+        "built": 81,
+        "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+        "phase": "build",
+        "state": {},
+        "total": 93,
+        "workers": 0
+      },
+      "class_b": {},
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T171219Z.json",
+      "utc": "2026-12-08T17:12:19.317578+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 0.941141583,
+      "workers": 1,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 81,
+        "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+        "phase": "build",
+        "state": {
+          "minimum_external_free": 345749872640,
+          "minimum_internal_free": 161933959168,
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+          "observed_utc": "2026-12-08T17:11:06.838869+00:00",
+          "pause_reason": "external volume unavailable: Command '['/usr/sbin/diskutil', 'info', '-plist', '${RUN_VOLUME}']' timed out after 10 seconds",
+          "peak_rss_bytes": 977387520,
+          "phase": "build",
+          "resource_pause": true,
+          "started_utc": "2026-12-08T17:07:25.023321+00:00"
+        },
+        "total": 93,
+        "workers": 0
+      },
+      "class_b": {},
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T172131Z.json",
+      "utc": "2026-12-08T17:21:31.412340+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 18.268305333,
+      "workers": 1,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 81,
+        "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+        "phase": "build",
+        "state": {
+          "minimum_external_free": 345749872640,
+          "minimum_internal_free": 161933959168,
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+          "observed_utc": "2026-12-08T17:11:06.838869+00:00",
+          "pause_reason": "external volume unavailable: Command '['/usr/sbin/diskutil', 'info', '-plist', '${RUN_VOLUME}']' timed out after 10 seconds",
+          "peak_rss_bytes": 977387520,
+          "phase": "build",
+          "resource_pause": true,
+          "started_utc": "2026-12-08T17:12:19.931451+00:00"
+        },
+        "total": 93,
+        "workers": 0
+      },
+      "class_b": {},
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T174707Z.json",
+      "utc": "2026-12-08T17:47:07.001221+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 163.409082625,
+      "workers": 1,
+      "replay_requested": null,
+      "replay_observed": null,
+      "replay_done": null,
+      "component": {
+        "built": 81,
+        "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+        "phase": "build",
+        "state": {
+          "minimum_external_free": 344903417856,
+          "minimum_internal_free": 157825318912,
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+          "observed_utc": "2026-12-08T17:46:08.485391+00:00",
+          "pause_reason": "external volume unavailable: Command '['/usr/sbin/diskutil', 'info', '-plist', '${RUN_VOLUME}']' timed out after 10 seconds",
+          "peak_rss_bytes": 3256483840,
+          "phase": "build",
+          "resource_pause": true,
+          "started_utc": "2026-12-08T17:21:32.057330+00:00"
+        },
+        "total": 93,
+        "workers": 0
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1559,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T184311Z.json",
+      "utc": "2026-12-08T18:43:11.725203+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 0.020299916,
+      "workers": 1,
+      "replay_requested": null,
+      "replay_observed": null,
+      "replay_done": null,
+      "component": {
+        "built": 81,
+        "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "minimum_external_free": 344264585216,
+          "minimum_internal_free": 155275677696,
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+          "observed_utc": "2026-12-08T18:28:17.799090+00:00",
+          "pause_reason": "SIGTERM received",
+          "peak_rss_bytes": 3662774272,
+          "phase": "build",
+          "resource_pause": true,
+          "started_utc": "2026-12-08T17:47:07.571983+00:00"
+        },
+        "total": 93,
+        "workers": 0
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T194313Z.json",
+      "utc": "2026-12-08T19:43:13.805104+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 0.29946775,
+      "workers": 1,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 82,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.EveryCharacterE",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+            "phase": "build",
+            "wall_seconds": 2431.8171149170084
+          },
+          "minimum_external_free": 343864287232,
+          "minimum_internal_free": 149486776320,
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.EveryCharacterE",
+          "observed_utc": "2026-12-08T19:23:43.736077+00:00",
+          "peak_rss_bytes": 8671346688,
+          "phase": "build",
+          "started_utc": "2026-12-08T19:23:44.448749+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T204323Z.json",
+      "utc": "2026-12-08T20:43:23.086496+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 277.302270875,
+      "workers": 1,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 84,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents",
+            "phase": "build",
+            "wall_seconds": 1676.8964160829928
+          },
+          "minimum_external_free": 343864287232,
+          "minimum_internal_free": 147092119552,
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+          "observed_utc": "2026-12-08T20:29:12.376835+00:00",
+          "peak_rss_bytes": 8688041984,
+          "phase": "build",
+          "started_utc": "2026-12-08T20:29:13.055553+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T214326Z.json",
+      "utc": "2026-12-08T21:43:26.682203+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 0.123387,
+      "workers": 1,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 85,
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+            "phase": "build",
+            "wall_seconds": 2868.3755092089996
+          },
+          "minimum_external_free": 343864287232,
+          "minimum_internal_free": 144665382912,
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+          "observed_utc": "2026-12-08T21:17:01.473328+00:00",
+          "peak_rss_bytes": 8688041984,
+          "phase": "build",
+          "started_utc": "2026-12-08T21:17:02.122718+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T224340Z.json",
+      "utc": "2026-12-08T22:43:40.687244+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 165.97734725,
+      "workers": 1,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 86,
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+            "phase": "build",
+            "wall_seconds": 3723.5071840829914
+          },
+          "minimum_external_free": 343864287232,
+          "minimum_internal_free": 139410558976,
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "observed_utc": "2026-12-08T22:19:05.636280+00:00",
+          "peak_rss_bytes": 10482483200,
+          "phase": "build",
+          "started_utc": "2026-12-08T22:19:05.930627+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261208T234346Z.json",
+      "utc": "2026-12-08T23:43:46.867155+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 2740.831290041,
+      "workers": 4,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 87,
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+            "phase": "build",
+            "wall_seconds": 3218.3337059999903
+          },
+          "minimum_external_free": 343864287232,
+          "minimum_internal_free": 139410558976,
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+          "observed_utc": "2026-12-08T23:12:44.153091+00:00",
+          "peak_rss_bytes": 11304288256,
+          "phase": "build",
+          "started_utc": "2026-12-08T23:12:45.360693+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T004349Z.json",
+      "utc": "2026-12-09T00:43:49.013223+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 6342.997577166,
+      "workers": 4,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 88,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+            "phase": "build",
+            "wall_seconds": 3105.7262634159997
+          },
+          "minimum_external_free": 343864287232,
+          "minimum_internal_free": 139410558976,
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin",
+          "observed_utc": "2026-12-09T00:04:31.032051+00:00",
+          "peak_rss_bytes": 12232114176,
+          "phase": "build",
+          "started_utc": "2026-12-09T00:04:31.767155+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T014351Z.json",
+      "utc": "2026-12-09T01:43:51.752864+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 9945.695672291,
+      "workers": 4,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 90,
+        "module": "Supplements.Kernels.MainTheorems",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+            "phase": "build",
+            "wall_seconds": 2788.4633246660087
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 139410558976,
+          "module": "Supplements.Kernels.MainTheorems",
+          "observed_utc": "2026-12-09T01:32:59.138760+00:00",
+          "peak_rss_bytes": 12646645760,
+          "phase": "build",
+          "started_utc": "2026-12-09T01:33:00.274974+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T024359Z.json",
+      "utc": "2026-12-09T02:43:59.561472+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 13553.52200075,
+      "workers": 4,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 91,
+        "module": "Supplements.Kernels.MainTheoremsAll",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Supplements.Kernels.MainTheorems",
+            "phase": "build",
+            "wall_seconds": 2937.846522916996
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 139410558976,
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "observed_utc": "2026-12-09T02:21:58.119683+00:00",
+          "peak_rss_bytes": 13313196032,
+          "phase": "build",
+          "started_utc": "2026-12-09T02:21:58.580260+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T034402Z.json",
+      "utc": "2026-12-09T03:44:02.531887+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 17156.47413725,
+      "workers": 4,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 5763,
+      "component": {
+        "built": 92,
+        "module": "Main",
+        "phase": "build",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Supplements.Kernels.MainTheoremsAll",
+            "phase": "build",
+            "wall_seconds": 3073.4806739579944
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 136936263680,
+          "module": "Main",
+          "observed_utc": "2026-12-09T03:13:11.952910+00:00",
+          "peak_rss_bytes": 13313196032,
+          "phase": "build",
+          "started_utc": "2026-12-09T03:13:12.458042+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T044414Z.json",
+      "utc": "2026-12-09T04:44:14.822909+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 20768.769395041,
+      "workers": 4,
+      "replay_requested": 2,
+      "replay_observed": 2,
+      "replay_done": 5923,
+      "component": {
+        "built": 93,
+        "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PeriodEntriesAtBuiltStatement",
+        "phase": "replay",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PeriodEntriesAtBuilt",
+            "phase": "replay",
+            "wall_seconds": 215.92577858299774
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 136936263680,
+          "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PeriodEntriesAtBuiltStatement",
+          "observed_utc": "2026-12-09T04:42:43.010442+00:00",
+          "peak_rss_bytes": 13862191104,
+          "phase": "replay",
+          "started_utc": "2026-12-09T04:42:43.961560+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T054420Z.json",
+      "utc": "2026-12-09T05:44:20.098464+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 24374.103103791,
+      "workers": 4,
+      "replay_requested": 1,
+      "replay_observed": 1,
+      "replay_done": 6154,
+      "component": {
+        "built": 93,
+        "module": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.GeometricZeroConditionAllStatement",
+        "phase": "replay",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.GeometricZeroConditionAll",
+            "phase": "replay",
+            "wall_seconds": 446.3288670829934
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 136936263680,
+          "module": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.GeometricZeroConditionAllStatement",
+          "observed_utc": "2026-12-09T05:37:47.128695+00:00",
+          "peak_rss_bytes": 13862191104,
+          "phase": "replay",
+          "started_utc": "2026-12-09T05:37:47.504257+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T064425Z.json",
+      "utc": "2026-12-09T06:44:25.778625+00:00",
+      "policy": "idle/night:4",
+      "hid_idle_seconds": 27979.716536083,
+      "workers": 4,
+      "replay_requested": 2,
+      "replay_observed": 2,
+      "replay_done": 6366,
+      "component": {
+        "built": 93,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.PointEvaluationSideStatement",
+        "phase": "replay",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.PointEvaluationSide",
+            "phase": "replay",
+            "wall_seconds": 139.8358894999983
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 136936263680,
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.PointEvaluationSideStatement",
+          "observed_utc": "2026-12-09T06:43:20.212357+00:00",
+          "peak_rss_bytes": 13862191104,
+          "phase": "replay",
+          "started_utc": "2026-12-09T06:43:21.202200+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    },
+    {
+      "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/milestones/20261209T074439Z.json",
+      "utc": "2026-12-09T07:44:39.700232+00:00",
+      "policy": "active:1",
+      "hid_idle_seconds": 0.036329708,
+      "workers": 1,
+      "replay_requested": 0,
+      "replay_observed": 0,
+      "replay_done": 6532,
+      "component": {
+        "built": 93,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.OpenOrbitOfUnramifiedExponents",
+        "phase": "replay",
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.NonemptyHypsOfPublishedUE",
+            "phase": "replay",
+            "wall_seconds": 898.2601470829977
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 136936263680,
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.OpenOrbitOfUnramifiedExponents",
+          "observed_utc": "2026-12-09T07:35:54.855824+00:00",
+          "peak_rss_bytes": 13862191104,
+          "phase": "replay",
+          "started_utc": "2026-12-09T07:35:55.788423+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      },
+      "class_b": {
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "state": {},
+        "total": 1556,
+        "workers": 0
+      },
+      "reason": null
+    }
+  ],
+  "heartbeat_pause_utc": "2026-12-09T00:47:52Z",
+  "heartbeat_effect": "automation only; launchd remains enabled; later snapshots and checkpoints demonstrate continued work"
+}

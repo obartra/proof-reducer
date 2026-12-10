@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "${HOME}/stage2-runs/fold-s2-1205/runtime-nonvanishing-pilot-0006/stage1/build_capture.py",
+    "lake",
+    "build",
+    "+OAI.NumberTheory.DirichletL.Nonvanishing"
+  ],
+  "exit_code": 1,
+  "log": "1796478208292957000-build-closure.log",
+  "log_sha256": "2d9bfcb25685e69422083ebb81ab20b4cea027c17c0a42dce9fa728f613ce43f",
+  "minimum_free_bytes": 44194168832,
+  "peak_rss_bytes": 10137485312,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 44273115136,
+    "growth_budget_bytes": 15855758088,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 41855758088,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-closure"
+  },
+  "step": "build-closure",
+  "stopped": null,
+  "wall_seconds": 60.402460458979476
+}

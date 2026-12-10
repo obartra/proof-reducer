@@ -1,0 +1,51 @@
+{
+  "base": "ac9e202220c90fd72e2118f090ecb2b9cea60085",
+  "files": [
+    {
+      "path": "stage1/adapter.py",
+      "sha256": "f67ffd1dbc200a7a754ffcbbedbf5e80eb97a1f9b6661631392025654a22870d",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/runtime.py",
+      "sha256": "e410e04aad0439100c9d617f47f2d0cf6d107e988aa2a0d8399a36969e105801",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/core.py",
+      "sha256": "7c0440eb6610ca6b398cb0b558815e7a20ae5cb48c70ca6a03839d7ea7029442",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/leanlean_tokens.py",
+      "sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/retained.py",
+      "sha256": "d78ec7496ebe347b254a47dd1843f6a5c0e5d7f7dd25179ac1c53b6072404668",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/Native.lean",
+      "sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/ReferenceSyntax.lean",
+      "sha256": "70126034d8390f8462776bf5dd1901c82c69a20bb91c1278e0f084f16e0fe855",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/build_capture.py",
+      "sha256": "61b1bc9b87449109184c528b1d8b78cc5cc3e3332d8683b5036f5fd62bfc9615",
+      "unchanged": true
+    },
+    {
+      "path": "stage1/export_capture.py",
+      "sha256": "2d8a0e9d79dba4b327ff6041721ed941aa7ee737178515e434509873cc37226a",
+      "unchanged": true
+    }
+  ],
+  "check_inventory_ast_unchanged": true
+}

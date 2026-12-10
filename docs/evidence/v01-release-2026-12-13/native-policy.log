@@ -1,0 +1,24 @@
+test_end_to_end_and_resume (stage1.test_v01.NativePipelineTests.test_end_to_end_and_resume) ... Native fixture evidence: ${RUN_VOLUME}/stage1-runs/v01-release-1213/tmp/v01-native-pl3suut2
+ok
+test_candidate_selection_excludes_sorry_challenge (stage1.test_v01.PackagingTests.test_candidate_selection_excludes_sorry_challenge) ... ok
+test_compiler_selection_does_not_execute_ambient_elan_shim (stage1.test_v01.PackagingTests.test_compiler_selection_does_not_execute_ambient_elan_shim) ... ok
+test_emission_audits_generated_owner_changes_but_not_source_or_unknown (stage1.test_v01.PackagingTests.test_emission_audits_generated_owner_changes_but_not_source_or_unknown) ... ok
+test_local_dependency_must_stay_in_copy (stage1.test_v01.PackagingTests.test_local_dependency_must_stay_in_copy) ... ok
+test_local_source_is_read_only (stage1.test_v01.PackagingTests.test_local_source_is_read_only) ... ok
+test_machine_defaults_and_hard_memory_cap (stage1.test_v01.PackagingTests.test_machine_defaults_and_hard_memory_cap) ... ok
+test_missing_external_mount_never_adopts_internal_parent (stage1.test_v01.PackagingTests.test_missing_external_mount_never_adopts_internal_parent) ... ok
+test_nested_output_fails_without_touching_input (stage1.test_v01.PackagingTests.test_nested_output_fails_without_touching_input) ... ok
+test_output_config_preserves_options_and_replaces_dead_defaults (stage1.test_v01.PackagingTests.test_output_config_preserves_options_and_replaces_dead_defaults) ... ok
+test_output_parent_alias_and_emitted_leaf_resume (stage1.test_v01.PackagingTests.test_output_parent_alias_and_emitted_leaf_resume) ... ok
+test_project_subdir_cannot_escape_pinned_source (stage1.test_v01.PackagingTests.test_project_subdir_cannot_escape_pinned_source) ... ok
+test_report_order_and_per_pass_deltas_after_resume (stage1.test_v01.PackagingTests.test_report_order_and_per_pass_deltas_after_resume) ... ok
+test_resume_rejects_artifact_mutation (stage1.test_v01.PackagingTests.test_resume_rejects_artifact_mutation) ... ok
+test_safe_file_link_copy_and_escape_rejection (stage1.test_v01.PackagingTests.test_safe_file_link_copy_and_escape_rejection) ... ok
+test_service_does_not_blindly_retry_failed_jobs (stage1.test_v01.PackagingTests.test_service_does_not_blindly_retry_failed_jobs) ... ok
+test_supported_rc2_and_fail_fast (stage1.test_v01.PackagingTests.test_supported_rc2_and_fail_fast) ... ok
+test_unsupported_source_precedes_full_inventory (stage1.test_v01.PackagingTests.test_unsupported_source_precedes_full_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 57.373s
+
+OK

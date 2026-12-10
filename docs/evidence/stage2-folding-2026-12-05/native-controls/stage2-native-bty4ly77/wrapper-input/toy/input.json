@@ -1,0 +1,110 @@
+{
+  "modules": [
+    {
+      "module": "F",
+      "source": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-before/F.lean"
+    }
+  ],
+  "references": [
+    {
+      "end": 184,
+      "module": "F",
+      "owner": "AliasFixture.user",
+      "start": 179,
+      "target": "AliasFixture.alias"
+    },
+    {
+      "end": 102,
+      "module": "F",
+      "owner": "AliasFixture.alias",
+      "start": 96,
+      "target": "AliasFixture.target"
+    },
+    {
+      "end": 223,
+      "module": "F",
+      "owner": "AliasFixture.goal",
+      "start": 219,
+      "target": "AliasFixture.user"
+    },
+    {
+      "end": 54,
+      "module": "F",
+      "owner": "AliasFixture.target",
+      "start": 51,
+      "target": "Nat"
+    },
+    {
+      "end": 61,
+      "module": "F",
+      "owner": "AliasFixture.target",
+      "start": 58,
+      "target": "Nat"
+    },
+    {
+      "end": 85,
+      "module": "F",
+      "owner": "AliasFixture.alias",
+      "start": 82,
+      "target": "Nat"
+    },
+    {
+      "end": 92,
+      "module": "F",
+      "owner": "AliasFixture.alias",
+      "start": 89,
+      "target": "Nat"
+    },
+    {
+      "end": 123,
+      "module": "F",
+      "owner": "AliasFixture.other",
+      "start": 120,
+      "target": "Nat"
+    },
+    {
+      "end": 130,
+      "module": "F",
+      "owner": "AliasFixture.other",
+      "start": 127,
+      "target": "Nat"
+    },
+    {
+      "end": 153,
+      "module": "F",
+      "owner": "AliasFixture.user",
+      "start": 150,
+      "target": "Nat"
+    },
+    {
+      "end": 168,
+      "module": "F",
+      "owner": "AliasFixture.user",
+      "start": 165,
+      "target": "Nat"
+    },
+    {
+      "end": 175,
+      "module": "F",
+      "owner": "AliasFixture.user",
+      "start": 172,
+      "target": "Nat"
+    },
+    {
+      "end": 215,
+      "module": "F",
+      "owner": "AliasFixture.goal",
+      "start": 212,
+      "target": "Nat"
+    },
+    {
+      "end": 243,
+      "module": "F",
+      "owner": "AliasFixture.goal",
+      "start": 240,
+      "target": "rfl"
+    }
+  ],
+  "root": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-before",
+  "run": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-input/toy"
+}

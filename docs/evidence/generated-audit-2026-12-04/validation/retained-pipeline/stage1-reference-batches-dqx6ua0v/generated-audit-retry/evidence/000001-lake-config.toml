@@ -1,0 +1,11 @@
+name = "Batches"
+defaultTargets = ["Solution"]
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Left"
+
+[[lean_lib]]
+name = "Right"

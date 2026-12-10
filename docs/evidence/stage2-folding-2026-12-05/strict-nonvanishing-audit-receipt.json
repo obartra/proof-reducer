@@ -1,0 +1,12 @@
+{
+  "label": "strict-nonvanishing-audit",
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "${HOME}/stage2-runs/fold-s2-1205/strict-audit-nonvanishing.py"
+  ],
+  "exit_code": 1,
+  "wall_seconds": 0.2032630443572998,
+  "minimum_free": 42953768960,
+  "peak_rss": 18006016,
+  "stopped": null
+}

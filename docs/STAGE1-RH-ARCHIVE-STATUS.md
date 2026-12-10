@@ -1,0 +1,42 @@
+# RH archive paused
+
+Paused 2026-12-10 00:15–00:20 UTC at Os's direction for v0.1 packaging.
+All replay/component/class-B/profile controls are false. The launchd agent is
+unloaded and disabled; its bootstrap and all owned Lean/checker/caffeinate
+processes have exited. Checkpoints, receipts, immutable runtimes and results
+remain. No payload was erased.
+
+Baseline last status: 7,980 / 146,440 modules (the database is authoritative).
+A005 is locally retained at rebuilt-kernel tier: 71 modules, 4,534 lines,
+74,838 tokens, 919 records removed; 93/93 rebuilt replay receipts and all gates
+passed. Accepted archive savings remain zero pending unchanged-module replay.
+Class B remains aborted and must not be restarted from the old queue.
+
+Status (while paused, status files are intentionally stale):
+
+```sh
+S="$HOME/Library/Application Support/ProofReducer/rh-archive-1210-v10/rh-service"
+"$S" status all
+"$S" status profile
+```
+
+Resume baseline only, after Os resumes RH work and resource admission passes:
+
+```sh
+launchctl enable gui/$(id -u)/org.proofreducer.rharchive
+launchctl bootstrap gui/$(id -u) "$HOME/Library/LaunchAgents/org.proofreducer.rharchive.plist"
+"$HOME/Library/Application Support/ProofReducer/rh-archive-1210-v10/rh-service" start replay
+```
+
+Stop cleanly again:
+
+```sh
+"$HOME/Library/Application Support/ProofReducer/rh-archive-1210-v10/rh-service" stop all
+launchctl disable gui/$(id -u)/org.proofreducer.rharchive
+# After owned workers finish their stop transaction:
+launchctl bootout gui/$(id -u)/org.proofreducer.rharchive
+```
+
+Checkpoint: `${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/kernel.sqlite3`.
+Runtime: immutable v10, source `6e6d382`. Previous report:
+[RH archive replay profiling](STAGE1-RH-ARCHIVE-2026-12-12.md).

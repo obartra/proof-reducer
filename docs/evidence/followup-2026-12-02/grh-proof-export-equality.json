@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "retained_baseline": "${HOME}/stage1-runs/overnight-1201/grh-closure-retained/evidence/baseline.json",
+  "candidate_gate": "grh-probe/gate.json",
+  "protected_export_sha256": {
+    "Main": "e107d244811595ff6c90d1c1adc8ece782554ba9a23fd4f3a8fb0380176b892c"
+  },
+  "note": "Export bytes were independently hashed during promotion; a fresh stock replay also passed (1239.201 seconds)."
+}

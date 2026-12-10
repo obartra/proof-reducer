@@ -1,0 +1,254 @@
+"""Expected generated changes are finite and source-owner bounded."""
+
+from copy import deepcopy
+import gzip
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from .core import Edit
+from .expected_inventory import prepare, check, load_publication
+from .runtime import sha
+
+
+def fixture():
+    def decl(key, owner):
+        return dict(key=key.split('.'), name=key, canonical_module=owner, theorem=True)
+    baseline = [dict(module='Base', declarations=[decl('foo', 'Base'), decl('proof', 'Base')]),
+                dict(module='Left', declarations=[decl('foo.congr_simp', 'Left')]),
+                dict(module='Right', declarations=[decl('foo.congr_simp', 'Left')])]
+    commands = [dict(id=0, aliases=['Base'], start=0, end=5, anchors=['foo']),
+                dict(id=1, aliases=['Base'], start=6, end=10, anchors=['proof'])]
+    records = [dict(module=r['module'], key=d['key'], name=d['name'],
+                    command_id=0 if d['name'].startswith('foo') else 1, in_cone=False)
+               for r in baseline for d in r['declarations']]
+    selected = [Edit('Base', 0, 5, (('foo',),))]
+    return baseline, selected, dict(commands=commands, records=records)
+
+
+class ExpectedInventory(unittest.TestCase):
+    def test_accounting_uses_actual_surviving_copies(self):
+        from .accounting import account
+        before, selected, mapping = fixture()
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        after[1]['declarations'] = []
+        after[2]['declarations'][0]['canonical_module'] = 'Right'
+        # A global-key edit can name the helper while its allowed Right copy
+        # survives. Accounting must count the two actual missing occurrences.
+        selected = [Edit('Base', 0, 5, (('foo',), ('foo', 'congr_simp')))]
+        result = account(before, [], {}, {r['module']: b'' for r in before}, selected,
+                         global_families=True, actual_index=after)
+        self.assertEqual(result['buckets']['removed']['count'], 2)
+        self.assertEqual(result['outside_cone_kept'], 2)
+
+    def test_disappearance_in_other_modules_and_owner_move(self):
+        before, selected, mapping = fixture()
+        expected = prepare(before, selected, mapping)
+        self.assertEqual([x['key'] for x in expected['helpers']], [['foo', 'congr_simp']])
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        after[1]['declarations'] = []
+        after[2]['declarations'][0]['canonical_module'] = 'Right'
+        receipt = check(before, after, selected, expected)
+        self.assertEqual(len(receipt['removed_helper_copies']), 1)
+        self.assertEqual(len(receipt['canonical_owner_changes']), 1)
+        after[2]['declarations'] = []
+        self.assertEqual(len(check(before, after, selected, expected)['removed_helper_copies']), 2)
+
+    def test_unexpected_changes_still_fail(self):
+        before, selected, mapping = fixture()
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        for change in ('new_key', 'new_copy', 'missing_normal', 'kind', 'owner', 'module'):
+            bad = deepcopy(after)
+            if change == 'new_key':
+                bad[1]['declarations'].append(dict(key=['foo', 'eq_999'], theorem=True))
+            elif change == 'new_copy':
+                bad[0]['declarations'].append(deepcopy(bad[1]['declarations'][0]))
+            elif change == 'missing_normal':
+                bad[0]['declarations'] = []
+            elif change == 'kind':
+                bad[1]['declarations'][0]['theorem'] = False
+            elif change == 'owner':
+                for r in bad[1:]:
+                    r['declarations'][0]['canonical_module'] = 'Base'
+            else:
+                bad.append(dict(module='Unexpected', declarations=[]))
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check(before, bad, selected, expected)
+
+    def test_source_authored_generated_looking_name_is_exact(self):
+        before, selected, mapping = fixture()
+        mapping['commands'].append(dict(id=2, aliases=['Left'], start=0, end=9,
+                                        anchors=['foo.congr_simp']))
+        for row in mapping['records']:
+            if row['name'] == 'foo.congr_simp':
+                row['command_id'] = 2
+        self.assertEqual(prepare(before, selected, mapping)['helpers'], [])
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        after[1]['declarations'] = []
+        with self.assertRaises(ValueError):
+            check(before, after, selected, prepare(before, selected, mapping))
+
+    def test_retained_owner_cone_and_unrecognized_names_are_not_allowances(self):
+        before, selected, mapping = fixture()
+        self.assertEqual(prepare(before, [], mapping)['helpers'], [])
+        mapping['records'][2]['in_cone'] = True
+        self.assertEqual(prepare(before, selected, mapping)['helpers'], [])
+        mapping['records'][2]['in_cone'] = False
+        for row in mapping['records']:
+            if row['name'] == 'foo.congr_simp':
+                row.update(key=['foo', 'ordinary'], name='foo.ordinary')
+        self.assertEqual(prepare(before, selected, mapping)['helpers'], [])
+
+    def test_manifest_binds_edits_and_baseline(self):
+        before, selected, mapping = fixture()
+        expected = prepare(before, selected, mapping)
+        for old, edits in ((before, []), (before[:-1], selected)):
+            with self.assertRaisesRegex(ValueError, 'binding'):
+                check(old, [], edits, expected)
+
+    def test_publication_recomputes_allowance_and_checks_actual_hash(self):
+        before, selected, mapping = fixture()
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            evidence = root / 'evidence'
+            evidence.mkdir()
+            mapping_path = root / 'mapping.json.gz'
+            with gzip.open(mapping_path, 'wt') as stream:
+                json.dump(mapping, stream)
+            paths = {k: evidence / (k + ('.json.gz' if k == 'actual' else '.json'))
+                     for k in ('expected', 'actual', 'check')}
+            paths['expected'].write_text(json.dumps(expected))
+            with gzip.open(paths['actual'], 'wt') as stream:
+                json.dump(after, stream)
+            paths['check'].write_text(json.dumps(check(before, after, selected, expected)))
+            binding = dict(mapping_path=str(mapping_path), **{k: dict(path=p.name, sha256=sha(p)) for k, p in paths.items()})
+            plan = dict(original_classification_sha256=sha(mapping_path), expected_generated_inventory=binding)
+            self.assertEqual(load_publication(root, before, selected, plan), after)
+            paths['expected'].write_text(json.dumps({**expected, 'helpers': []}))
+            binding['expected']['sha256'] = sha(paths['expected'])
+            with self.assertRaisesRegex(ValueError, 'frozen source owners'):
+                load_publication(root, before, selected, plan)
+            paths['expected'].write_text(json.dumps(expected))
+            binding['expected']['sha256'] = sha(paths['expected'])
+            paths['actual'].write_bytes(b'changed inventory')
+            with self.assertRaisesRegex(ValueError, 'evidence changed'):
+                load_publication(root, before, selected, plan)
+
+
+class GeneratedAudit(unittest.TestCase):
+    def test_dependency_helpers_are_bound_to_cached_source_anchors(self):
+        from .generated_inventory import prepare, check, DEPENDENCY_RULE
+        before, selected, mapping = fixture()
+        mapping['commands'] = mapping['commands'][1:]
+        for r in mapping['records']:
+            if r['name'].startswith('foo'):
+                r['command_id'] = None
+        selected = [Edit('Base', 6, 10, (('proof',),))]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); source = root/'Dep.lean'; ilean = root/'Dep.ilean'; olean = root/'Dep.olean'
+            source.write_text('def foo := 0\n')
+            ilean.write_text(json.dumps(dict(version=5,module='Dep',decls={
+                'foo':[0,0,0,12,0,4,0,7],
+                # Imported/generated ranges can copy the parent's selection.
+                'foo.congr_simp':[0,0,0,12,0,4,0,7]})))
+            olean.write_bytes(b'cached compiled module')
+            artifacts=[dict(module='Dep',source=str(source),ilean=str(ilean),olean=str(olean))]
+            expected=prepare(before,selected,mapping,dependency_artifacts=artifacts)
+            self.assertEqual(expected['rule'],DEPENDENCY_RULE)
+            after=deepcopy(before);after[0]['declarations'].pop();after[1]['declarations']=[]
+            after[2]['declarations'][0]['canonical_module']='Right'
+            receipt=check(before,after,selected,expected)
+            self.assertEqual(receipt['change_counts'],dict(disappearance=1,owner_change=1))
+            self.assertTrue(all(x['command_id'] is None for x in receipt['generated_changes']))
+            bad=deepcopy(after);bad[0]['declarations'].append(dict(key=['unexpected'],theorem=True))
+            with self.assertRaisesRegex(ValueError,'source/unknown'):
+                check(before,bad,selected,expected)
+            source.write_text('def foo := 1\n')
+            with self.assertRaisesRegex(ValueError,'artifacts changed'):
+                check(before,after,selected,expected)
+
+    def test_retained_owner_churn_is_recorded(self):
+        from .generated_inventory import prepare, check
+        before, _, mapping = fixture()
+        selected = [Edit('Base', 6, 10, (('proof',),))]
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop()
+        after[1]['declarations'] = []
+        after[2]['declarations'][0]['canonical_module'] = 'Right'
+        after[2]['declarations'].append(dict(key=['foo', '_simp_1_2'], name='foo._simp_1_2',
+                                           canonical_module='Right', theorem=True))
+        receipt = check(before, after, selected, expected)
+        self.assertEqual(receipt['change_counts'], dict(disappearance=1, owner_change=1, appearance=1))
+        self.assertEqual({x['command_id'] for x in receipt['generated_changes']}, {0})
+        self.assertEqual(before[0]['declarations'][0], after[0]['declarations'][0])
+
+    def test_unplanned_source_and_unknown_changes_fail(self):
+        from .generated_inventory import prepare, check
+        before, selected, mapping = fixture()
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        for name in ('unexpected', 'foo.ordinary'):
+            bad = deepcopy(after)
+            bad[1]['declarations'].append(dict(key=name.split('.'), name=name, theorem=True))
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'source/unknown'):
+                check(before, bad, selected, expected)
+        after[0]['declarations'] = []
+        with self.assertRaisesRegex(ValueError, 'source/unknown'):
+            check(before, after, selected, expected)
+
+    def test_authored_generated_looking_name_is_source_exact(self):
+        from .generated_inventory import prepare, check
+        before, selected, mapping = fixture()
+        mapping['commands'].append(dict(id=2, aliases=['Left'], start=0, end=9,
+                                        anchors=['foo.congr_simp']))
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        after[1]['declarations'] = []
+        with self.assertRaisesRegex(ValueError, 'source/unknown'):
+            check(before, after, selected, expected)
+
+    def test_module_private_match_copies_and_new_numbering(self):
+        from .generated_inventory import prepare, check
+        before, _, mapping = fixture()
+        selected = [Edit('Base', 6, 10, (('proof',),))]
+        key = ['_private', 'Left', 0, 'foo', 'match_1', 'eq_1']
+        before[1]['declarations'].append(dict(key=key, canonical_module='Left', theorem=True))
+        mapping['records'].append(dict(module='Left', key=key, name='private-match-copy',
+                                       command_id=None, in_cone=False))
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop()
+        after[1]['declarations'].pop()
+        after[2]['declarations'].append(dict(key=['_private', 'Right', 1, 'foo', 'match_1_2', 'eq_2'],
+                                           canonical_module='Right', theorem=True))
+        receipt = check(before, after, selected, expected)
+        self.assertEqual(receipt['change_counts'], dict(disappearance=1, appearance=1))
+        self.assertTrue(all(x['private_copy'] for x in receipt['generated_changes']))
+
+    def test_cone_helpers_are_audited_not_source_exemptions(self):
+        from .generated_inventory import prepare, check
+        before, selected, mapping = fixture()
+        mapping['records'][2]['in_cone'] = True
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop(0)
+        after[1]['declarations'] = []
+        self.assertEqual(check(before, after, selected, expected)['change_counts'], {'disappearance': 1})
+        with self.assertRaisesRegex(ValueError, 'binding'):
+            check(before, after, [], expected)
+
+
+if __name__ == '__main__':
+    unittest.main()

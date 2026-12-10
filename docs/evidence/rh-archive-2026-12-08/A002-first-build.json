@@ -1,0 +1,50 @@
+{
+  "complete": false,
+  "full_gate_passed": false,
+  "modules": {
+    "Supplements.Kernels.MainTheoremsAll": {
+      "outputs": {
+        ".lake/build/ir/Supplements/Kernels/MainTheoremsAll.c": "6ebbbcde45259426578410f2df3c0264cd1c46c200f95fa10d9c874999fbff4e",
+        ".lake/build/lib/lean/Supplements/Kernels/MainTheoremsAll.ilean": "88677f43e9657eb385a054a574987062d8e2a9ddbb79fb14bdc1b4898194fb8e",
+        ".lake/build/lib/lean/Supplements/Kernels/MainTheoremsAll.olean": "195005fb00b82a8a665c296ac119f765d39a8c581ee5f9d5bdbc49a8679c0674"
+      },
+      "receipt": {
+        "argv": [
+          "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+          "--tstack=400000",
+          "--root=src",
+          "--setup=${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/compiler-pending/1796690099429074000/module.setup.json",
+          "-o",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/compiler-pending/1796690099429074000/module.olean",
+          "-i",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/compiler-pending/1796690099429074000/module.ilean",
+          "-c",
+          "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/compiler-pending/1796690099429074000/module.c",
+          "src/Supplements/Kernels/MainTheoremsAll.lean"
+        ],
+        "exit_code": 0,
+        "log": "1796690099430781000-build-affected-module.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 355216760832,
+        "peak_rss_bytes": 15816704000,
+        "rss_stop_bytes": 34359738368,
+        "space_admission": {
+          "admitted": true,
+          "basis": "bounded incremental build growth",
+          "free_bytes": 355830030336,
+          "growth_budget_bytes": 4294967296,
+          "hard_floor_bytes": 60000000000,
+          "required_bytes": 75294967296,
+          "shutdown_reserve_bytes": 11000000000,
+          "step": "build-affected-module"
+        },
+        "step": "build-affected-module",
+        "stopped": null,
+        "wall_seconds": 2199.1244122919998
+      },
+      "setup_sha256": "0d2279a1265f89fce5f67fcfb8f13bacafe196b67d96d49c39ad4933a0c61bc9",
+      "source_sha256": "0b74af3a0c424dd44c9fd8d8359fbd792eca609418678746006593878dd23569"
+    }
+  },
+  "source_rebuilds": 1
+}

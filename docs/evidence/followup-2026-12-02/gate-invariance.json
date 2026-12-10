@@ -1,0 +1,60 @@
+{
+  "previous_verified_code": "238bf521cea2e08f748fc3da0a1a33610c4b94ee",
+  "followup_code": "65c745c6a830e0178b6d8d3d7106f98e543d4c48",
+  "passed": true,
+  "checks": {
+    "stage1/Native.lean": {
+      "unchanged": true,
+      "sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7"
+    },
+    "stage1/leanlean_tokens.py": {
+      "unchanged": true,
+      "sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c"
+    },
+    "stage1/runtime.py": {
+      "unchanged": true,
+      "sha256": "3a91623e4c509a7a444db692c87a19a4310bedf7c35236e879f7b8b2e0a6c79a"
+    },
+    "stage1/retained.py": {
+      "unchanged": true,
+      "sha256": "d78ec7496ebe347b254a47dd1843f6a5c0e5d7f7dd25179ac1c53b6072404668"
+    },
+    "stage1/core.py": {
+      "unchanged": true,
+      "sha256": "7c0440eb6610ca6b398cb0b558815e7a20ae5cb48c70ca6a03839d7ea7029442"
+    },
+    "stage1/adapter.py": {
+      "unchanged_functions": [
+        "Lean435.gate_preflight",
+        "Lean435.gate",
+        "Lean435.kernel_replay",
+        "Lean435.compare",
+        "Lean434.gate_preflight",
+        "Lean434.kernel_replay",
+        "Lean434.compare"
+      ],
+      "ast_sha256": {
+        "Lean435.gate_preflight": "162a99b70eab8f3a41b581ba3113afb900f4c00edd79bd6fde9ebf6827d97a00",
+        "Lean435.gate": "d469b87509a4416acd50c380c60f9b234b6f80b00886b7be47dd1f2dce94bf50",
+        "Lean435.kernel_replay": "7549d5ae42d4fca22ac93ef031a7cb9d21ba54713cc5b6d664577fb1a37fd537",
+        "Lean435.compare": "f22a13f7a6ea54861045f2ebb62d5a3c4715e58571ed273b9533cb7376f89b12",
+        "Lean434.gate_preflight": "de7cba721d12763ac11e922f9dc826389ab9c3a664a7d7fec313ccaeebb13714",
+        "Lean434.kernel_replay": "c1784e7a56e7e8ce3b6dbe9c2a0fe04c1cd4516a6c5927a22278e9561fa40ff4",
+        "Lean434.compare": "def8aa0cc7a03dbb5d1886e5a36526616a6e2fc0e56717ab1d4d63ab1ebc32c7"
+      }
+    },
+    "stage1/__main__.py": {
+      "unchanged_functions": [
+        "edit_state",
+        "check_inventory",
+        "clone_baseline"
+      ],
+      "ast_sha256": {
+        "edit_state": "5dc079fae2112563720522fbbfd8e651d3d7deef5094486a7ee1a45e226f85ab",
+        "check_inventory": "0c9b74c3ffac95f9c5a2864fe2c352221d2a13846e1862a7ca71457b5b2db709",
+        "clone_baseline": "d884ff83477551e170f3d7dff5abfd7479024234257a5b5cae72860cc68744e6"
+      }
+    }
+  },
+  "note": "The new opt-in driver invokes the existing checks; compiled-inventory rejection precedes the unchanged gate to avoid replaying an already invalid edit plan."
+}

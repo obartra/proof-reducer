@@ -1,0 +1,30 @@
+{
+  "command_receipt": {
+    "argv": [
+      "/usr/sbin/diskutil",
+      "verifyVolume",
+      "disk5s1"
+    ],
+    "exit_code": 0,
+    "log": "1796175773582318000-verify-external-restore-destination.log",
+    "log_sha256": "e1fdefae93b8eef2b075213b45048e8a1fb505ed2d03a9633eea9339f348112d",
+    "minimum_free_bytes": 50280452096,
+    "peak_rss_bytes": 27099136,
+    "step": "verify-external-restore-destination",
+    "stopped": null,
+    "wall_seconds": 4.1609255829826
+  },
+  "copy_attempted": false,
+  "finished_at": "2026-12-02T02:42:58.184586+01:00",
+  "free_after_bytes": 50290475008,
+  "free_before_bytes": 50280464384,
+  "minimum_free_bytes": 50280452096,
+  "partition_changes": false,
+  "passed": true,
+  "peak_rss_bytes": 27099136,
+  "read_only_check_only": true,
+  "repair_attempted": false,
+  "source_still_read_only_and_devices_match": true,
+  "started_at": "2026-12-02T02:42:53.582046+01:00",
+  "wall_seconds": 4.929821291996632
+}

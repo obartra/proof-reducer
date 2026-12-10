@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "platform": "darwin/APFS",
+  "stats": {
+    "outside_closure_not_copied": 1,
+    "apfs_clone_or_copy": 1,
+    "apfs_recursive_package_clone": 1,
+    "dangling_dependency_links_omitted": 1,
+    "apfs_recursive_build_clone": 1
+  },
+  "baseline_inode_mode_and_content_unchanged": true,
+  "scratch": "${TMPDIR}",
+  "free_bytes": 47880392704
+}

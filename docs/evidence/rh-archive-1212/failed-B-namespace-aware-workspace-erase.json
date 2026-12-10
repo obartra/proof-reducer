@@ -1,0 +1,20 @@
+{
+  "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1212/candidates/B-namespace-aware/work",
+  "authorization": "finished unpublished failed-candidate build workspace; records preserved",
+  "failed_state": "aborted-canary",
+  "protection_checks": [
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1209/published/A002/result.json",
+    "${RUN_VOLUME}/stage1-runs/nonvanishing-current",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-rebuilt-kernel-current",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-replay-current",
+    "${RUN_VOLUME}/stage1-runs/grh-current"
+  ],
+  "started": 1796843989.126854,
+  "internal_free_before": 134560309248,
+  "external_free_before": 334862000128,
+  "finished": 1796844167.525156,
+  "external_free_after": 335284183040,
+  "internal_free_after": 134538821632,
+  "erased": true,
+  "real_external_free_change": 422182912
+}

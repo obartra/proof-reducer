@@ -1,0 +1,46 @@
+{
+  "accepted_savings": 0,
+  "blocked": {
+    "bytes": 102312098,
+    "lines": 1499508,
+    "modules": 20270,
+    "physical_lines": 1678171,
+    "tokens": 23337349
+  },
+  "blocked_components": 1762,
+  "class_a": {
+    "bytes": 102905264,
+    "lines": 1509717,
+    "modules": 20405,
+    "physical_lines": 1690091,
+    "tokens": 23497628
+  },
+  "classification_sha256": "c46f4e55e9f0999beeb416953c330f08862deb1460e2e2fd91fd81a39ff993e4",
+  "components": 1810,
+  "edited_aggregators": [
+    "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.CechPairings.Imports",
+    "Formalism.SharpRestriction.CuspSpanNormBounds.UnimodularSchurMeasures",
+    "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.UnitTraceSumBounds.Imports",
+    "Formalism.SharpRestriction.GrowthBounds.ColumnSpanDensity",
+    "Formalism.WachLatticeTwists.ShapeRowIsomorphisms.Imports",
+    "ReciprocityTheory.GroupCohomology.ImportsAlt",
+    "ReciprocityTheory.L2DbarEstimates.Imports",
+    "ReciprocityTheory.L2DbarEstimates.LeviForms.Imports",
+    "Supplements.Kernels.MainTheoremsAll"
+  ],
+  "eligible": {
+    "bytes": 593166,
+    "lines": 10209,
+    "modules": 135,
+    "physical_lines": 11920,
+    "tokens": 160279
+  },
+  "eligible_components": 48,
+  "new_modules_beyond_previous_fixpoint": 0,
+  "owner_sha256": "96e8d55965e3658a89fa4c262a577141c30d70f79c0e5fa26d1784cefde7bfde",
+  "previous_fixpoint_modules": 135,
+  "rebuild_incone": 33338,
+  "rebuild_root": 43064,
+  "tier": "projected",
+  "wall_seconds": 2.5183336670015706
+}

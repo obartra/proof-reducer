@@ -1,0 +1,29 @@
+{
+  "note": "host-wide point changes; shared APFS blocks and concurrent writers prevent exact per-job attribution",
+  "cleanups": [
+    {
+      "attempt": "nonvanishing",
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/ordinary/candidate",
+      "scope": "tool-generated unpublished failed candidate copy; protected paths preserved; no baseline or published result erased",
+      "free_before": 19108560896,
+      "free_after": 19261939712,
+      "observed_host_free_change": 153378816,
+      "preserved_paths": 3354,
+      "preserved_setup_files": 2962,
+      "raw_receipt": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/ordinary/evidence/cleanup-candidate.json",
+      "receipt_sha256": "5bb00f73164a8eecd8ebb9d98cbe5bb08297a4d894b39ac474009174ced3c9c3"
+    },
+    {
+      "attempt": "nonvanishing-instances",
+      "path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/instances/candidate",
+      "scope": "tool-generated unpublished failed candidate copy; protected paths preserved; no baseline or published result erased",
+      "free_before": 31413313536,
+      "free_after": 31762649088,
+      "observed_host_free_change": 349335552,
+      "preserved_paths": 3354,
+      "preserved_setup_files": 2962,
+      "raw_receipt": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/instances/evidence/cleanup-candidate.json",
+      "receipt_sha256": "80871407966d7e9cd33e39b81768e30699a0cffbcb82f5ef8f2cc75259a5c15d"
+    }
+  ]
+}

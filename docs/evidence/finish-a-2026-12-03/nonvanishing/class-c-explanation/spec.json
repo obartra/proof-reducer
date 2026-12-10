@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "stage1.reference_explain",
+    "--project",
+    "nonvanishing",
+    "--baseline",
+    "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained",
+    "--references",
+    "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v9",
+    "--accepted-run",
+    "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a",
+    "--out",
+    "${HOME}/stage1-runs/finish-a-1203/nonvanishing-c-explanation"
+  ],
+  "read_only": true,
+  "no_elaboration": true,
+  "no_baseline_builds": true,
+  "only_after_proof_work_terminal": true,
+  "max_seconds": 1200,
+  "decision_context": [
+    "${HOME}/stage1-runs/finish-a-1203/nonvanishing-small-a",
+    "${HOME}/stage1-runs/finish-a-1203/nonvanishing-narrow-a"
+  ],
+  "accepted_input_note": "Latest promoted source remains kernel-verified primary; both finalcontinuations accepted0. Their restore receipts are separate evidence; original primarygrouprestore reasons remain authoritative forcurrent input."
+}

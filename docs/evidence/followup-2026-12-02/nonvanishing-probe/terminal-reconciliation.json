@@ -1,0 +1,22 @@
+{
+  "status": "interrupted-with-verified-fallback",
+  "queue_task": 48,
+  "queue_result": "Killed",
+  "queue_finished_at": "2026-12-02T13:25:27.123634+01:00",
+  "signal": "SIGTERM",
+  "sender": "not recorded; intentional-stop clarification pending",
+  "resource_guard_triggered": false,
+  "guard_evidence": "monitor has no stop_reason; observed free space, RSS and elapsed time stayed within configured limits",
+  "child_checkpoint_complete": true,
+  "published_result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+  "new_accepted_declarations": 18,
+  "gate_sha256": "f57575110581f6f1bcdf7e13d56f037042b93c9fa1b9caf75c9640f4d6e1f29a",
+  "source_monitor_sha256": "9e406116d22b0e7006c652897942bf43963fb99c0a7f724945b22e36338d2727",
+  "wall_seconds_through_publication": 4902.017790317535,
+  "finished_at": "2026-12-02T12:26:06.147930+00:00",
+  "free_bytes_after_sample": 54371246080,
+  "free_sample_receipt": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-04-other/evidence/cleanup-candidate.json",
+  "free_sample_receipt_sha256": "14c9f29d0a1e2d55bdd5c5f86885a98edd594a17547f7edfcf6d39fea90ab1ff",
+  "minimum_free_bytes": 49033338880,
+  "peak_rss_bytes": 10129899520
+}

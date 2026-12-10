@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "${HOME}/stage2-runs/fold-s2-1205/runtime-nonvanishing-wrappers-0001/stage1/build_capture.py",
+    "lake",
+    "build",
+    "+OAI.NumberTheory.DirichletL.Nonvanishing"
+  ],
+  "exit_code": -15,
+  "log": "1796494001225276000-build-closure.log",
+  "log_sha256": "63c1991f264184b2e48b909e07ddb8277d8aa0cf26a17b39e012e6ab2668acd2",
+  "minimum_free_bytes": 38987665408,
+  "peak_rss_bytes": 9145729024,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 39116435456,
+    "growth_budget_bytes": 4780457703,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 30780457703,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-closure"
+  },
+  "step": "build-closure",
+  "stopped": "SIGTERM received",
+  "wall_seconds": 100.16352558403742
+}

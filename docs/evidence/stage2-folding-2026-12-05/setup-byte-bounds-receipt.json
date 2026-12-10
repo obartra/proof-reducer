@@ -1,0 +1,13 @@
+{
+  "label": "setup-byte-bounds",
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-c",
+    "import runpy,sys;sys.argv=[\"setup_budget\",\"nonvanishing\"];runpy.run_module(\"stage2.setup_budget\",run_name=\"__main__\");sys.argv=[\"setup_budget\",\"grh\"];runpy.run_module(\"stage2.setup_budget\",run_name=\"__main__\")"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 64.5543270111084,
+  "minimum_free": 40621871104,
+  "peak_rss": 2787688448,
+  "stopped": null
+}

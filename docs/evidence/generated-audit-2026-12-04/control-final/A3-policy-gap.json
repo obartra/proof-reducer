@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-04T20:26:20.803052+00:00",
+  "full_build_passed": true,
+  "inventory_gap": "trial 0001: candidate source/unknown inventory differs from plan: {'OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals': {'missing': [\"('Ideal', 'associatesMulEquivIsPrincipal', 'congr_simp')\"], 'extra': [], 'changed': []}, 'OAI.NumberTheory.DirichletL.Eisenstein.SourceMellinInversion': {'missing': [], 'extra': [\"('Complex', 'VerticalIntegrable', 'eq_1')\"], 'changed': []}, 'OAI.NumberTheory.DirichletL.GaussSum.ChineseRemainder': {'missing': [\"('ZMod', 'chineseRemainder', 'eq_1')\"], 'extra': [], 'changed': []}, 'OAI.NumberTheory.DirichletL.Hecke.FiniteEulerFactors': {'missing': [\"('NumberField', 'classNumber', 'congr_simp')\"], 'extra': [], 'changed': []}, 'OAI.NumberTheory.DirichletL.Mellin.ReflectedKernel': {'missing': [\"('Complex', 'VerticalIntegrable', 'eq_1')\"], 'extra': [], 'changed': []}}",
+  "bisection_refused": "trial 0002: refused build-closure: 36,728,356,864 free <= 42,110,669,919 required (hard floor + shutdown reserve + step growth)",
+  "kernel_gate_reached": false,
+  "accepted_commands": 0,
+  "source_policy_remains_exact": true,
+  "minimum_free": 34105978880,
+  "peak_rss": 16349315072,
+  "wall": 6293.658506155014
+}

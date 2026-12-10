@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "lake",
+    "build",
+    "+Probe.Base",
+    "+Probe.Left",
+    "+Probe.Main",
+    "+Probe.Right"
+  ],
+  "exit_code": 0,
+  "log": "1796403603753463000-build-modules.log",
+  "log_sha256": "b85945e1c1d9430164575c7d01e44a0c37beab1d169a9a9f2329d607d79eaab1",
+  "minimum_free_bytes": 29643890688,
+  "peak_rss_bytes": 29802496,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 29644394496,
+    "growth_budget_bytes": 134217728,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 26134217728,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-modules"
+  },
+  "step": "build-modules",
+  "stopped": null,
+  "wall_seconds": 0.2076656660065055
+}

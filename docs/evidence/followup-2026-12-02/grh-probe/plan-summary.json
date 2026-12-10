@@ -1,0 +1,97 @@
+{
+  "order": [
+    "decorated_or_attribute_referenced",
+    "syntax_scoped_initialize",
+    "generated_family_or_ownership_mismatch",
+    "whole_module_import_rule",
+    "other",
+    "instance"
+  ],
+  "max_affected_modules": 64,
+  "eligible_commands": {
+    "decorated_or_attribute_referenced": 0,
+    "generated_family_or_ownership_mismatch": 4,
+    "instance": 0,
+    "other": 0,
+    "syntax_scoped_initialize": 0,
+    "whole_module_import_rule": 0
+  },
+  "selected_commands": {
+    "decorated_or_attribute_referenced": 0,
+    "generated_family_or_ownership_mismatch": 4,
+    "instance": 0,
+    "other": 0,
+    "syntax_scoped_initialize": 0,
+    "whole_module_import_rule": 0
+  },
+  "per_bucket_limit": 4,
+  "new_inventory_attempts": 16,
+  "edits": {
+    "decorated_or_attribute_referenced": [],
+    "generated_family_or_ownership_mismatch": [
+      {
+        "end": 16306,
+        "keys": [
+          [
+            "New",
+            "tendsto_primeRemainder"
+          ]
+        ],
+        "module": "New.Reduction.Zeros.PrimeNumberTheorem",
+        "start": 15663,
+        "whole": false
+      },
+      {
+        "end": 12032,
+        "keys": [
+          [
+            "New",
+            "Data",
+            "coe_normalizedPoincare"
+          ]
+        ],
+        "module": "New.Reduction.ShortAndEnough",
+        "start": 10824,
+        "whole": false
+      },
+      {
+        "end": 12595,
+        "keys": [
+          [
+            "New",
+            "Rows",
+            "weilScalar_glueLattice"
+          ]
+        ],
+        "module": "New.OneLift.ComparisonOperator.GluingMaps",
+        "start": 12390,
+        "whole": false
+      },
+      {
+        "end": 59026,
+        "keys": [
+          [
+            "New",
+            "Rows",
+            "stdClassSum_gramForm_eq_zero_of_mem_falseLiftsAt"
+          ]
+        ],
+        "module": "New.OneLift.ComparisonOperator.GluingMaps",
+        "start": 55197,
+        "whole": false
+      }
+    ],
+    "instance": [],
+    "other": [],
+    "syntax_scoped_initialize": [],
+    "whole_module_import_rule": []
+  },
+  "inventory_skip_reasons": {
+    "affected-module budget exceeded": 287,
+    "bounded new-inventory budget reached": 443
+  },
+  "raw_plan": {
+    "path": "${HOME}/stage1-runs/followup-1202/grh/probe-plan.json",
+    "sha256": "9ef32f533789f268e35a59566865f80f914a9f72760f91be5434caef783c1ca0"
+  }
+}

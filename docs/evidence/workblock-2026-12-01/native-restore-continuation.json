@@ -1,0 +1,39 @@
+{
+  "reviewed_at": "2026-12-02T02:43:31.572412+01:00",
+  "historical_readonly_audit": {
+    "path": "${RUN_VOLUME}/native-recovery-mixed-prefix-audit-v1-20261130/result.json",
+    "sha256": "9ace879035ba0a686b1b9e78006491adbb18750857c094801115bec04d1eab47",
+    "finished_utc": "2026-11-30T14:36:23.697674+00:00",
+    "complete": true
+  },
+  "historical_prefix_batches": 99,
+  "historical_prefix_counts": {
+    "bytes": 10631967696,
+    "entries": 198000,
+    "files": 195556
+  },
+  "historical_raw_metadata_dryrun_logs_hash_checked_empty": 99,
+  "historical_prefix_source_target_transport_hashes_equal": true,
+  "source_inventory": {
+    "path": "${HOME}/storage-audits/sandisk-migration-2026-11-27/native-inventory-full-v2-result.json",
+    "sha256": "23dc55632f218ced642fde3ebcbbc322e952c080bc9b056406410a8c508a7be4",
+    "entries": 1259844,
+    "logical_bytes": 126963627130
+  },
+  "remaining_logical_payload_bytes": 116331659434,
+  "raw_transfer_lower_bound_seconds_at_16MiB_s": 6933.90723669529,
+  "first_unaccepted_batch": 99,
+  "fresh_copy_started": false,
+  "fresh_full_prefix_acceptance_claimed": false,
+  "blockers": [
+    "Saved audit requires administrative and partial-buffer metadata review plus current filesystem checks before a new immutable copy plan",
+    "Remaining payload transfer alone cannot fit remaining block; metadata, rests and independent full verification add further time"
+  ],
+  "continuation": [
+    "Preserve every failed buffer and existing certificate; do not relaunch accepted0..98 or adopt failed99 buffer",
+    "Recheck source read-only UUID, external hardware epoch and all protected/control volumes; finish required live filesystem and current-prefix checks",
+    "Prepare new immutable recovery plan for first unaccepted99 onward with >15GB internal floor, bounded fresh buffers, one heavy job, $0 and current device bindings",
+    "Finish all633 batches then independent full payload/metadata verification before removing any migration volumes or consolidating partitions"
+  ],
+  "current_readonly_filesystem_check": "${HOME}/stage1-runs/overnight-1201/workblock-1201/external-filesystem-check"
+}

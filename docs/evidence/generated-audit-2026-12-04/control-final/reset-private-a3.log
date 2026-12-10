@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "${HOME}/stage1-runs/generated-g-1204/reset-private-a3.py", line 22, in <module>
+    assert manifest(candidate)==expected_before,'stopped candidate differs from the exact last recorded trial'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: stopped candidate differs from the exact last recorded trial

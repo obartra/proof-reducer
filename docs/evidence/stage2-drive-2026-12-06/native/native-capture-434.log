@@ -1,0 +1,25 @@
+Native S2 receipts retained: ${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-capture-434/stage2-native-976zk2gd
+test_computational_capture_can_preserve_types_but_change_values (stage2.test_native.NativeFixtures.test_computational_capture_can_preserve_types_but_change_values) ... ERROR
+
+======================================================================
+ERROR: test_computational_capture_can_preserve_types_but_change_values (stage2.test_native.NativeFixtures.test_computational_capture_can_preserve_types_but_change_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage2-folding/stage2/test_native.py", line 158, in test_computational_capture_can_preserve_types_but_change_values
+    old=self.compile('capture-before',before);new=self.compile('capture-after',after)
+  File "${HOME}/repos/proof-reducer-stage2-folding/stage2/test_native.py", line 40, in compile
+    try:self.runner.run('fresh-fixture-kernel',[str(self.bin/'leanchecker'),'--fresh','F'],folder)
+        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/repos/proof-reducer-stage2-folding/stage1/runtime.py", line 301, in run
+    raise failure
+  File "${HOME}/repos/proof-reducer-stage2-folding/stage1/runtime.py", line 262, in run
+    self.check(cwd)
+    ~~~~~~~~~~^^^^^
+  File "${HOME}/repos/proof-reducer-stage2-folding/stage1/runtime.py", line 230, in check
+    raise BudgetExceeded("SIGTERM received" if self.interrupted else "wall budget exhausted")
+stage1.runtime.BudgetExceeded: SIGTERM received
+
+----------------------------------------------------------------------
+Ran 1 test in 71.787s
+
+FAILED (errors=1)

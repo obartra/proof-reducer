@@ -1,0 +1,12 @@
+{
+  "observed_milestone": "1915",
+  "pending_modules": 138936,
+  "eligible_shared_modules": 27742,
+  "count_fraction": 0.19967467035181666,
+  "import_context_weight_fraction": 0.17063659134535203,
+  "measured_cohort_speedup": 3.2227141759105025,
+  "count_uniform_service_speedup": 1.1597108949118098,
+  "context_weighted_service_speedup": 1.1333865540481742,
+  "policy": "exact equal-import cohorts, closure<=20000; whole-service 3x not demonstrated; stock per-module1worker retained; profile gate does not change receipt validator",
+  "coverage_audit_utc": "2026-12-09T19:18:25.692549+00:00"
+}

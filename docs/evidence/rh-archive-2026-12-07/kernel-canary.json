@@ -1,0 +1,21 @@
+{
+  "at": 1796630675.73732,
+  "stop_reason": "planned 90-second canary budget, not a kernel failure",
+  "progress": {
+    "checked_modules": 24,
+    "complete": false,
+    "error": "wall budget exhausted",
+    "full_gate_passed": false,
+    "invocation_wall_seconds": 88.0650019579989,
+    "minimum_external_free": 356431085568,
+    "minimum_internal_free": 185254338560,
+    "peak_rss_bytes": 3225681920,
+    "remaining_gates": [
+      "build freshness",
+      "five axiom audits",
+      "exact statement diff"
+    ],
+    "remaining_modules": 175163,
+    "total_modules": 175187
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "run": "${HOME}/stage1-runs/followup-1202/grh",
+  "result": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+  "source_manifest_sha256": "80d775efd96d7e6bd25735b467bdadb9905149c129dd829ad296047393b09822",
+  "verified_source_matches_plan": true,
+  "exact_statements_match": true,
+  "artifacts": {
+    "gate.json": "429616ed73cfe03a9be9f45c5cab10f02adda611f66395b4b5a4f63308d9d68f",
+    "size.json": "19da66457d4c33ae19680e89b1e780f36fd9c0cbd9d5c27bd389917bddff29c7",
+    "probe-results.json": "6459674fbe371d629dbcc3d20f9b13242142f54c5ff43d4dbf3db22db128df23"
+  },
+  "probe": {
+    "buckets": {
+      "decorated_or_attribute_referenced": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 0,
+        "proposed_declarations": 0,
+        "restored_commands": 0,
+        "status": "no eligible command"
+      },
+      "generated_family_or_ownership_mismatch": {
+        "accepted_commands": 4,
+        "accepted_declarations": 4,
+        "free_after": 49245388800,
+        "free_before": 54185525248,
+        "minimum_free_bytes": 47326269440,
+        "peak_rss_bytes": 14758313984,
+        "proposed_commands": 4,
+        "proposed_declarations": 4,
+        "restored_commands": 0,
+        "status": "passed unchanged gate and exact inventory"
+      },
+      "instance": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 0,
+        "proposed_declarations": 0,
+        "restored_commands": 0,
+        "status": "no eligible command"
+      },
+      "other": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 0,
+        "proposed_declarations": 0,
+        "restored_commands": 0,
+        "status": "no eligible command"
+      },
+      "syntax_scoped_initialize": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 0,
+        "proposed_declarations": 0,
+        "restored_commands": 0,
+        "status": "no eligible command"
+      },
+      "whole_module_import_rule": {
+        "accepted_commands": 0,
+        "accepted_declarations": 0,
+        "proposed_commands": 0,
+        "proposed_declarations": 0,
+        "restored_commands": 0,
+        "status": "no eligible command"
+      }
+    },
+    "initial_accepted_commands": 0,
+    "initial_accepted_declarations": 0,
+    "last_verified_result": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+    "minimum_free_bytes": 47326269440,
+    "new_accepted_declarations": 4,
+    "peak_rss_bytes": 14758313984,
+    "trials": 2,
+    "wall_seconds": 2416.2003714999883
+  },
+  "whole_package_before": {
+    "declarations": 64746,
+    "files": 804,
+    "known_compiled_declarations": 64746,
+    "leanlean_tokens": 4512680,
+    "lines": 299913,
+    "modules_without_compiled_inventory": 0
+  },
+  "closure_before": {
+    "declarations": 64741,
+    "files": 803,
+    "known_compiled_declarations": 64741,
+    "leanlean_tokens": 4512645,
+    "lines": 299902,
+    "modules_without_compiled_inventory": 0
+  },
+  "after_module_pass": {
+    "declarations": 64741,
+    "files": 803,
+    "known_compiled_declarations": 64741,
+    "leanlean_tokens": 4512645,
+    "lines": 299902,
+    "modules_without_compiled_inventory": 0
+  },
+  "before_followup": {
+    "declarations": 64741,
+    "files": 803,
+    "known_compiled_declarations": 64741,
+    "leanlean_tokens": 4512645,
+    "lines": 299902,
+    "modules_without_compiled_inventory": 0
+  },
+  "after_followup": {
+    "declarations": 64737,
+    "files": 803,
+    "known_compiled_declarations": 64737,
+    "leanlean_tokens": 4511762,
+    "lines": 299846,
+    "modules_without_compiled_inventory": 0
+  },
+  "new_gate_performed": true,
+  "owned_peak_rss_bytes": 14758313984,
+  "minimum_free_bytes": 47326269440,
+  "wall_seconds": 2432.181291103363,
+  "job_status": "done",
+  "free_before": 50038341632,
+  "free_after": 49225285632,
+  "peak_observed_volume_decrease": 2712072192
+}

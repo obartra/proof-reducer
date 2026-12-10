@@ -1,0 +1,160 @@
+{
+  "decision": {
+    "candidate_blocked": {
+      "class-b": "disabled"
+    },
+    "candidate_workers": {
+      "class-b": 0,
+      "component": 1
+    },
+    "hid_idle_seconds": 16.270737833,
+    "local_time": "2026-12-09T12:48:53.078004+01:00",
+    "reason": "active",
+    "replay_floor": 1,
+    "replay_observed_workers": 1,
+    "replay_requested": 1,
+    "rss_bytes": 10319904768,
+    "timezone": "Europe/Madrid",
+    "utc": "2026-12-09T11:48:53.081004+00:00",
+    "workers": 3
+  },
+  "enabled": {
+    "class-b": false,
+    "component": true,
+    "replay": true
+  },
+  "external_free": 338890375168,
+  "hid_idle_seconds": 16.270737833,
+  "idle_mix": {
+    "active_seconds": 5094.3043230829935,
+    "idle_fraction": 0.0,
+    "idle_seconds": 0.0,
+    "replay_worker_seconds": 4995.563843457989,
+    "wall_seconds": 5094.3043230829935
+  },
+  "internal_free": 135125614592,
+  "jobs": {
+    "class-b": {
+      "blocked_reason": "disabled",
+      "built": 0,
+      "module": null,
+      "phase": "aborted-canary",
+      "replayed": 0,
+      "state": {
+        "build_attempts": [
+          false
+        ],
+        "error": "build-affected-module failed, see 1796812782429248000-build-affected-module.log",
+        "failed_phase": "build",
+        "failure_window": {
+          "abort": true,
+          "canary": true,
+          "canary_modules": 21,
+          "end": 21,
+          "failures": 1,
+          "observed": 1,
+          "start": 0
+        },
+        "first_service_start_time": 1796811930.209697,
+        "last_completed_transaction": {
+          "module": null,
+          "phase": "prepare",
+          "wall_seconds": 54.060662832984235
+        },
+        "minimum_external_free": 339455152128,
+        "minimum_internal_free": 142524432384,
+        "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFiniteClassesModuloInvolutionNorms",
+        "observed_utc": "2026-12-09T10:46:39.412183+00:00",
+        "peak_rss_bytes": 3986849792,
+        "phase": "aborted-canary",
+        "started_utc": "2026-12-09T10:39:42.156142+00:00"
+      },
+      "total": 1035,
+      "workers": 0
+    },
+    "component": {
+      "blocked_reason": null,
+      "built": 93,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+      "phase": "replay",
+      "replayed": 85,
+      "state": {
+        "first_service_start_time": 1796752027.572782,
+        "last_completed_transaction": {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+          "phase": "replay",
+          "wall_seconds": 2111.8169580830145
+        },
+        "minimum_external_free": 341361774592,
+        "minimum_internal_free": 136936263680,
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+        "observed_utc": "2026-12-09T10:10:54.171490+00:00",
+        "peak_rss_bytes": 13862191104,
+        "phase": "replay",
+        "started_utc": "2026-12-09T10:23:59.619293+00:00"
+      },
+      "total": 93,
+      "workers": 1
+    }
+  },
+  "memory_policy": {
+    "chunk_size": 4,
+    "worker_cap": 4
+  },
+  "minimum_external_free": 338890375168,
+  "minimum_internal_free": 133138575360,
+  "observed_utc": "2026-12-09T11:48:53.081004+00:00",
+  "peak_rss_bytes": 11151032320,
+  "pid": 64823,
+  "policy": "active:3",
+  "reason": null,
+  "replay": {
+    "active": [
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNormOneCmFieldDetOneAddNeZero",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNormOneCmFieldDetOneAddNeZeroCharZero",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNormOneCmFieldDetOneAddNeZeroCharZeroStatement",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNormOneCmFieldDetOneAddNeZeroStatement"
+        ],
+        "pid": 2254,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/replay-v7/1796816796286328000-kernel.lean"
+      }
+    ],
+    "active_wall_seconds": 4993.075481625012,
+    "active_workers": 1,
+    "baseline_total_checked": 6959,
+    "checked_modules": 6769,
+    "coverage_policy": "proof-owner-cone-plus-rebuilt-v1",
+    "effective_worker_limit": 4,
+    "error": null,
+    "eta_policy": "current epoch observed replay workers and worker cost; future context/mix changes excluded",
+    "eta_utc": "2027-08-23T17:11:03.004079+00:00",
+    "events": [],
+    "invocation_wall_seconds": 4993.1697488329955,
+    "minimum_external_free": 338890485760,
+    "minimum_internal_free": 133138436096,
+    "new_modules": 32,
+    "observed_utc": "2026-12-09T11:48:50.940570+00:00",
+    "peak_rss_bytes": 6245695488,
+    "peak_workers": 1,
+    "projected_remaining_seconds": 21793370.17481397,
+    "remaining_modules": 139671,
+    "requested_workers": 1,
+    "required_modules": 146440,
+    "seconds_per_module": 156.03360880078162,
+    "status": "running",
+    "worker_seconds": 4993.075481625012,
+    "worker_seconds_per_module": 156.03360880078162
+  },
+  "rss_bytes": 10319904768,
+  "timestamp": 1796816933.08165,
+  "total_running_workers": 2,
+  "vnodes": {
+    "allocated": 524288,
+    "free": 246389,
+    "limit": 524288,
+    "reusable": 246389
+  },
+  "worker_limit": 3
+}

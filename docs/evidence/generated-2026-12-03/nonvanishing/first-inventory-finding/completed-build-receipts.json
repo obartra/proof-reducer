@@ -1,0 +1,35 @@
+[
+  {
+    "log_sha256": "84126ba645982764019243393795a1334ad33afeab3926c113fdea9d13738127",
+    "path": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-new-a/evidence/1796332660932154000-build-closure.json",
+    "receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1-generated/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 0,
+      "log": "1796332660932154000-build-closure.log",
+      "log_sha256": "84126ba645982764019243393795a1334ad33afeab3926c113fdea9d13738127",
+      "minimum_free_bytes": 34498854912,
+      "peak_rss_bytes": 16331767808,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 38476255232,
+        "growth_budget_bytes": 9898669697,
+        "hard_floor_bytes": 15000000000,
+        "required_bytes": 35898669697,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build-closure"
+      },
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 3267.6637441250496
+    },
+    "receipt_sha256": "0668fc082dff1a3cd0e43cef8b10f079b7bbb007ab1b0560d4158002d9d0c592"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "path": ".lake/packages/mathlib/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/mathlib",
+    "after": "lean-portable-original"
+  },
+  {
+    "path": ".lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/LeanSearchClient",
+    "after": "lean-portable-original"
+  },
+  {
+    "path": ".lake/packages/plausible/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/plausible",
+    "after": "lean-portable-original"
+  },
+  {
+    "path": ".lake/packages/proofwidgets/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/proofwidgets",
+    "after": "lean-portable-original"
+  },
+  {
+    "path": ".lake/packages/batteries/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/batteries",
+    "after": "lean-portable-original"
+  },
+  {
+    "path": ".lake/packages/importGraph/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/importGraph",
+    "after": "lean-portable-original"
+  },
+  {
+    "path": ".lake/packages/aesop/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/aesop",
+    "after": "lean-portable-original"
+  },
+  {
+    "path": ".lake/packages/Qq/.lake/build/lib/lean",
+    "before": "${HOME}/repos/proof-reducer/data/fast-imports/Qq",
+    "after": "lean-portable-original"
+  }
+]

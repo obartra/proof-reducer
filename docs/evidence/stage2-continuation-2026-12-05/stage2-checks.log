@@ -1,0 +1,30 @@
+test_active_workspace_restore_rewrites_original_bytes (stage2.test_folding.FoldingFixtures.test_active_workspace_restore_rewrites_original_bytes) ... ok
+test_complete_source_application (stage2.test_folding.FoldingFixtures.test_complete_source_application) ... ok
+test_disk_plan_uses_only_changes_relative_to_built_seed (stage2.test_folding.FoldingFixtures.test_disk_plan_uses_only_changes_relative_to_built_seed) ... ok
+test_identical_locals_and_inferred_have (stage2.test_folding.FoldingFixtures.test_identical_locals_and_inferred_have) ... ok
+test_kernel_failure_is_not_a_compiler_retry (stage2.test_folding.FoldingFixtures.test_kernel_failure_is_not_a_compiler_retry) ... ok
+test_original_default_binder_not_a_proof_boundary (stage2.test_folding.FoldingFixtures.test_original_default_binder_not_a_proof_boundary) ... ok
+test_overlap_refused (stage2.test_folding.FoldingFixtures.test_overlap_refused) ... ok
+test_partial_and_tactic_argument_refused (stage2.test_folding.FoldingFixtures.test_partial_and_tactic_argument_refused) ... ok
+test_pending_writes_do_not_count_replayed_modules_as_built (stage2.test_folding.FoldingFixtures.test_pending_writes_do_not_count_replayed_modules_as_built) ... ok
+test_private_generated_owner_preserves_source_guard (stage2.test_folding.FoldingFixtures.test_private_generated_owner_preserves_source_guard) ... ok
+test_setup_bound_accounts_for_each_relocated_import_path (stage2.test_folding.FoldingFixtures.test_setup_bound_accounts_for_each_relocated_import_path) ... ok
+test_signature_context (stage2.test_folding.FoldingFixtures.test_signature_context) ... ok
+test_wrapper_dot_desugaring (stage2.test_folding.FoldingFixtures.test_wrapper_dot_desugaring) ... ok
+test_module_timings_allocate_shared_wall_and_charge_retries (stage2.test_costs.CostLedgerTests.test_module_timings_allocate_shared_wall_and_charge_retries) ... ok
+test_restart_keeps_failed_controller_cost_in_scaling_guard (stage2.test_costs.CostLedgerTests.test_restart_keeps_failed_controller_cost_in_scaling_guard) ... ok
+test_retries_charged_to_changed_fold_and_restoration_work_preserved (stage2.test_costs.CostLedgerTests.test_retries_charged_to_changed_fold_and_restoration_work_preserved) ... ok
+test_successful_compiler_retries_do_not_count_as_restores (stage2.test_costs.CostLedgerTests.test_successful_compiler_retries_do_not_count_as_restores) ... ok
+test_admission_never_fragments_below_one_hundred (stage2.test_scheduling.SchedulingTests.test_admission_never_fragments_below_one_hundred) ... ok
+test_build_cannot_consume_the_inventory_and_gate_window (stage2.test_scheduling.SchedulingTests.test_build_cannot_consume_the_inventory_and_gate_window) ... ok
+test_cleanup_protects_published_current_and_setup_references (stage2.test_scheduling.SchedulingTests.test_cleanup_protects_published_current_and_setup_references) ... ok
+test_current_coordinates_reject_changed_command (stage2.test_scheduling.SchedulingTests.test_current_coordinates_reject_changed_command) ... ok
+test_deadline_is_explicit_and_timezone_aware (stage2.test_scheduling.SchedulingTests.test_deadline_is_explicit_and_timezone_aware) ... ok
+test_fresh_calls_use_published_ranges_and_current_native_metadata (stage2.test_scheduling.SchedulingTests.test_fresh_calls_use_published_ranges_and_current_native_metadata) ... ok
+test_module_groups_and_tail_rebalance (stage2.test_scheduling.SchedulingTests.test_module_groups_and_tail_rebalance) ... ok
+test_restart_keeps_frozen_cohort_final_restores_and_learned_forms (stage2.test_scheduling.SchedulingTests.test_restart_keeps_frozen_cohort_final_restores_and_learned_forms) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.056s
+
+OK

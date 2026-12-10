@@ -1,0 +1,239 @@
+{
+  "new_A_commands": 3226,
+  "first_batch": 907,
+  "commands_with_potential_realization_of_a_cone_helper": 479,
+  "first_batch_with_potential_cone_helper": 185,
+  "commands_by_dropped_guard": {
+    "other:potential_generated_realization": 2102,
+    "other:unresolved_generated_inventory_group": 50
+  },
+  "note": "Potential generation links are not individual necessity proofs; the cone helper itself is never exempt from inventory/kernel checks",
+  "examples": [
+    {
+      "command_id": 76,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+          "key": [
+            "OAI",
+            "ConcreteTraceCRT",
+            "eisTraceModChar",
+            "eq_1"
+          ],
+          "source_owner_command": 68
+        }
+      ]
+    },
+    {
+      "command_id": 117,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambdaIdeal",
+            "eq_1"
+          ],
+          "source_owner_command": 103
+        }
+      ]
+    },
+    {
+      "command_id": 121,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "OAI",
+            "ActualEisensteinSieve",
+            "omega",
+            "eq_1"
+          ],
+          "source_owner_command": 101
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambda",
+            "eq_1"
+          ],
+          "source_owner_command": 102
+        },
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambdaIdeal",
+            "eq_1"
+          ],
+          "source_owner_command": 103
+        }
+      ]
+    },
+    {
+      "command_id": 130,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambdaIdeal",
+            "eq_1"
+          ],
+          "source_owner_command": 103
+        }
+      ]
+    },
+    {
+      "command_id": 132,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "OAI",
+            "ActualEisensteinSieve",
+            "omega",
+            "eq_1"
+          ],
+          "source_owner_command": 101
+        }
+      ]
+    },
+    {
+      "command_id": 136,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "OAI",
+            "ActualEisensteinSieve",
+            "omega",
+            "eq_1"
+          ],
+          "source_owner_command": 101
+        }
+      ]
+    },
+    {
+      "command_id": 137,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambdaIdeal",
+            "eq_1"
+          ],
+          "source_owner_command": 103
+        }
+      ]
+    },
+    {
+      "command_id": 138,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambdaIdeal",
+            "eq_1"
+          ],
+          "source_owner_command": 103
+        }
+      ]
+    },
+    {
+      "command_id": 162,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambdaIdeal",
+            "eq_1"
+          ],
+          "source_owner_command": 103
+        }
+      ]
+    },
+    {
+      "command_id": 163,
+      "helpers": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Arithmetic",
+            "EisensteinIdeals",
+            0,
+            "OAI",
+            "ActualEisensteinSieve",
+            "lambdaIdeal",
+            "eq_1"
+          ],
+          "source_owner_command": 103
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "estimate": {
+    "active_one_worker_seconds": 341044.9878950382,
+    "finalization_seconds": 4600.0,
+    "ideal_four_worker_seconds": 88711.24697375955,
+    "kernel_worker_seconds": 286661.26710117335,
+    "max_import_context": 186200,
+    "memory_adjusted_four_worker_seconds": 239801.45035652127,
+    "projected": true,
+    "rebuild_modules": 929,
+    "source_worker_seconds": 49783.720793864864
+  },
+  "namespace_restored": 48,
+  "net": {
+    "bytes": 32915186,
+    "lines": 461825,
+    "modules": 7341,
+    "physical_lines": 506660,
+    "tokens": 7399192
+  },
+  "plan_sha256": "8cab35852106170f1aa12b71e8d1b03276c74c24efbe3e11e7bd7bb6658177df",
+  "rebuilds": 929,
+  "removed": 7341
+}

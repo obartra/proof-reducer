@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "--run",
+    "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/Native.lean",
+    "index",
+    "${TMPDIR}",
+    "${TMPDIR}"
+  ],
+  "exit_code": 0,
+  "log": "1796403631825820000-index.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 29640769536,
+  "peak_rss_bytes": 3586785280,
+  "step": "index",
+  "stopped": null,
+  "wall_seconds": 3.478051542013418
+}

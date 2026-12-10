@@ -1,0 +1,162 @@
+{
+  "at": 1796589058.1682408,
+  "destinations": [
+    {
+      "counts": {
+        "files": 5241934,
+        "logical_bytes": 631760648020,
+        "symlinks": 411
+      },
+      "owners": {
+        "501:20": 5500734
+      },
+      "root": "${RUN_VOLUME}/stage1-runs"
+    },
+    {
+      "counts": {
+        "files": 715329,
+        "logical_bytes": 62020198200,
+        "symlinks": 36
+      },
+      "owners": {
+        "501:20": 786922
+      },
+      "root": "${RUN_VOLUME}/stage2-runs"
+    }
+  ],
+  "external_free": 504114073600,
+  "groups": [
+    {
+      "path": ".",
+      "symlinks": 2,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 505082,
+      "logical_bytes": 32928536071,
+      "path": "expected-f-1204",
+      "symlinks": 31,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 762337,
+      "logical_bytes": 75935947233,
+      "path": "overnight-1201",
+      "symlinks": 35,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 364488,
+      "logical_bytes": 59173375295,
+      "path": "followup-1202",
+      "symlinks": 24,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 533044,
+      "logical_bytes": 122930490084,
+      "path": "reference-1202",
+      "symlinks": 26,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 570775,
+      "logical_bytes": 53753470824,
+      "path": "generated-g-1204",
+      "symlinks": 137,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 889426,
+      "logical_bytes": 90718374256,
+      "path": "relax-e-1203",
+      "symlinks": 53,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 1098003,
+      "logical_bytes": 111068175394,
+      "path": "finish-a-1203",
+      "symlinks": 72,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 518779,
+      "logical_bytes": 85252278863,
+      "path": "sweep-1202",
+      "symlinks": 31,
+      "tree": "stage1-runs"
+    },
+    {
+      "files": 1171,
+      "logical_bytes": 7645339790,
+      "path": "measure-1205",
+      "tree": "stage2-runs"
+    },
+    {
+      "files": 43,
+      "logical_bytes": 78535384,
+      "path": "continue-s2-1205",
+      "tree": "stage2-runs"
+    },
+    {
+      "files": 714115,
+      "logical_bytes": 54296323026,
+      "path": "fold-s2-1205",
+      "symlinks": 36,
+      "tree": "stage2-runs"
+    }
+  ],
+  "internal_erases": 0,
+  "internal_free": 48782491648,
+  "manifest_sha256": "7a91b7209c44bab6d699ef26764e79ac8179c6f7e26c4836ea64bc43792a62ff",
+  "passed": true,
+  "scopes": {
+    "stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate": {
+      "bytes": 22132384853,
+      "files": 200770,
+      "ordered_manifest_sha256": "6fdbae78c17dfdda8cdf67eaf70ccae3e94bc69e3e1d0d3454e4b3b2f6fbba6f"
+    },
+    "stage1-runs/overnight-1201/grh-closure-retained": {
+      "bytes": 21355779295,
+      "files": 155827,
+      "ordered_manifest_sha256": "81929f11e213caee5de27edb1981e8b7d38f2f4aef8467d695884e496491d3e1"
+    },
+    "stage1-runs/overnight-1201/mathlib-cache-434": {
+      "bytes": 451433503,
+      "files": 8908,
+      "ordered_manifest_sha256": "c4cc9c12dfcd391457167a621c57ad057b64ca3195bad011f6f5f2c5474ea081"
+    },
+    "stage1-runs/overnight-1201/mathlib-cache-435": {
+      "bytes": 455355304,
+      "files": 9031,
+      "ordered_manifest_sha256": "bf9d41b2b66adf76c18e1a0a8831ce3adb9a4c61ab25de4ccebe93638711b505"
+    },
+    "stage1-runs/overnight-1201/native-helper-cache": {
+      "bytes": 1645145728,
+      "files": 16,
+      "ordered_manifest_sha256": "eef1a037d40de1ddc0801e266cfce6b1e438ca91d092d9a516a537db50448b9f"
+    },
+    "stage1-runs/overnight-1201/nonvanishing-closure-retained": {
+      "bytes": 23156094524,
+      "files": 200908,
+      "ordered_manifest_sha256": "77e07b59ceebeac065a911b53da7bdd2a55a0cc6a8700c000696edc43fcedd07"
+    },
+    "stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate": {
+      "bytes": 16148007176,
+      "files": 155623,
+      "ordered_manifest_sha256": "99d0712f1f725246ab2c179c855b28516734701c15c8dc3f79c61b0f80f85c2e"
+    },
+    "stage2-runs/fold-s2-1205/nonvanishing/pilot-0009/candidate": {
+      "bytes": 22073257709,
+      "files": 200770,
+      "ordered_manifest_sha256": "e42736a6d7b008768b1d36d9a73b931abf098422846282e12a9cff4d20bc18bf"
+    },
+    "stage2-runs/fold-s2-1205/nonvanishing/wrappers-0002-001/candidate": {
+      "bytes": 22087773558,
+      "files": 200770,
+      "ordered_manifest_sha256": "cd809803f6d121816dde628184701f649eb3a9052410e66138f3d7f7011a1d3d"
+    }
+  },
+  "wall_seconds": 227.71368980407715
+}

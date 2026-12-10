@@ -1,0 +1,181 @@
+{
+  "failure": "emission's exact inventory rejected canonical ownership changes",
+  "declarations_before": 5650,
+  "declarations_after": 5650,
+  "change_counts": {
+    "owner": 12
+  },
+  "changed_modules": [
+    "Symbolic.Proofs.DyWP.CompStepWP",
+    "Symbolic.Proofs.DyWP.ComposedWP",
+    "Symbolic.Proofs.Swarm.COMPOSED.CompPcsClosed",
+    "Symbolic.Proofs.Swarm.COMPOSED.CompPresTRExp",
+    "Symbolic.Proofs.Swarm.COMPOSED.CompSchedule",
+    "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra"
+  ],
+  "changes": [
+    {
+      "module": "Symbolic.Proofs.Swarm.COMPOSED.CompPcsClosed",
+      "key": [
+        "DY",
+        "Libsignal",
+        "TripleRatchet",
+        "logSkippedKeys",
+        "eq_def"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.Swarm.COMPOSED.CompSchedule",
+      "key": [
+        "DY",
+        "Libsignal",
+        "PQXDH",
+        "bobHandshake",
+        "_sparseCasesOn_1",
+        "else_eq"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.Swarm.COMPOSED.CompSchedule",
+      "key": [
+        "DY",
+        "Libsignal",
+        "TripleRatchet",
+        "logSkippedKeys",
+        "eq_def"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.Swarm.COMPOSED.CompPresTRExp",
+      "key": [
+        "DY",
+        "Libsignal",
+        "TripleRatchet",
+        "logSkippedKeys",
+        "eq_def"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.DyWP.CompStepWP",
+      "key": [
+        "DY",
+        "Libsignal",
+        "TripleRatchet",
+        "logSkippedKeys",
+        "eq_def"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.DyWP.CompStepWP",
+      "key": [
+        "DY",
+        "Libsignal",
+        "PQXDH",
+        "bobHandshake",
+        "_sparseCasesOn_1",
+        "else_eq"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.DyWP.ComposedWP",
+      "key": [
+        "DY",
+        "Libsignal",
+        "PQXDH",
+        "bobHandshake",
+        "_sparseCasesOn_1",
+        "else_eq"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.DyWP.ComposedWP",
+      "key": [
+        "DY",
+        "Libsignal",
+        "PQXDH",
+        "pqxdhLabel",
+        "eq_1"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "after_owner": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.DyWP.ComposedWP",
+      "key": [
+        "DY",
+        "Libsignal",
+        "TripleRatchet",
+        "lit",
+        "eq_1"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "after_owner": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.DyWP.ComposedWP",
+      "key": [
+        "DY",
+        "Libsignal",
+        "TripleRatchet",
+        "logSkippedKeys",
+        "eq_def"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.CompStepWP",
+      "after_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+      "key": [
+        "DY",
+        "Libsignal",
+        "TripleRatchet",
+        "lit",
+        "eq_1"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "after_owner": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+      "kind": "owner"
+    },
+    {
+      "module": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+      "key": [
+        "DY",
+        "Libsignal",
+        "PQXDH",
+        "pqxdhLabel",
+        "eq_1"
+      ],
+      "before_owner": "Symbolic.Proofs.DyWP.ComposedWP",
+      "after_owner": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+      "kind": "owner"
+    }
+  ],
+  "indices": {
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/evidence/000003-index.json": "af2d79d51fe8b56f0d07ceb46a57cfef8c8782907447a6c25dd5c75c4aacc5c5",
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/evidence/000005-index.json": "d898db524757769ecedfb3d7117f79336e1204a6f81b2f9fb004f02b53d0fe2d"
+  }
+}

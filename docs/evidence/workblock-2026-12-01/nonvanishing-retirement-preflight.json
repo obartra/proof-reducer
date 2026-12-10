@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-01T21:03:22.107123+01:00",
+  "baseline_build_metadata": [
+    {
+      "baseline": "nonvanishing-m1",
+      "entries": 23447,
+      "setup_json_files": 2924,
+      "metadata_sha256": "6f6be27be1f52c0f1e71dc1882a04ab7883ac6f22bde857f8723c3701f13911b",
+      "unchanged": true
+    },
+    {
+      "baseline": "grh-m1-recovered",
+      "entries": 6729,
+      "setup_json_files": 804,
+      "metadata_sha256": "f4c5e03cefc89add6ad8a23771ce820d983fffc11313b05b50e20efd939fdd65",
+      "unchanged": true
+    }
+  ],
+  "new_workspace": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-trim/module-candidate",
+  "old_workspace": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work",
+  "module_gate_sha256": "3d64cf00c87d7682a762e3281c905440ff07cf8f1ca007320d264a72b5279280",
+  "independent_dependency_directory": true,
+  "links_into_old_workspace": [],
+  "root_tree_files": 3635,
+  "root_tree_lean_files": 2925,
+  "free_bytes": 28122206208,
+  "approved_by": "Os",
+  "approval": "After Nonvanishing closure copy passes kernel gate, erasing old full-repo copy is pre-approved; preserve logs/receipts/evidence/provenance."
+}

@@ -1,0 +1,160 @@
+{
+  "declarations_scope": "exact for compiled closure; null when unbuilt modules exist",
+  "packages": {
+    "Batches": {
+      "after": {
+        "declarations": 2,
+        "files": 3,
+        "known_compiled_declarations": 2,
+        "leanlean_tokens": 20,
+        "lines": 6,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      }
+    }
+  },
+  "reference_passes": {
+    "A": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 2,
+        "files": 3,
+        "leanlean_tokens": 20,
+        "lines": 6
+      },
+      "before": {
+        "declarations": 2,
+        "files": 3,
+        "leanlean_tokens": 20,
+        "lines": 6
+      },
+      "proposed_commands": 0,
+      "status": "no live commands in class"
+    }
+  },
+  "scope": "root package Lake modules",
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 2,
+        "files": 3,
+        "known_compiled_declarations": 2,
+        "leanlean_tokens": 20,
+        "lines": 6,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 2,
+        "files": 3,
+        "known_compiled_declarations": 2,
+        "leanlean_tokens": 20,
+        "lines": 6,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 2,
+          "files": 0,
+          "leanlean_tokens": 12,
+          "lines": 2
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 2,
+        "files": 3,
+        "known_compiled_declarations": 2,
+        "leanlean_tokens": 20,
+        "lines": 6,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 2,
+        "files": 3,
+        "known_compiled_declarations": 2,
+        "leanlean_tokens": 20,
+        "lines": 6,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 4,
+        "files": 3,
+        "known_compiled_declarations": 4,
+        "leanlean_tokens": 32,
+        "lines": 8,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 2,
+          "files": 0,
+          "leanlean_tokens": 12,
+          "lines": 2
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    }
+  },
+  "total": {
+    "after": {
+      "declarations": 2,
+      "files": 3,
+      "known_compiled_declarations": 2,
+      "leanlean_tokens": 20,
+      "lines": 6,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 4,
+      "files": 3,
+      "known_compiled_declarations": 4,
+      "leanlean_tokens": 32,
+      "lines": 8,
+      "modules_without_compiled_inventory": 0
+    }
+  },
+  "unchanged_unbuilt_modules": 0
+}

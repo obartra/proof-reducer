@@ -1,0 +1,16 @@
+test_reference_class_a_affected_batches_share_one_warm_workspace (stage1.fixture.IntegrationFixtures.test_reference_class_a_affected_batches_share_one_warm_workspace) ... FAIL
+
+======================================================================
+FAIL: test_reference_class_a_affected_batches_share_one_warm_workspace (stage1.fixture.IntegrationFixtures.test_reference_class_a_affected_batches_share_one_warm_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/fixture.py", line 447, in test_reference_class_a_affected_batches_share_one_warm_workspace
+    self.assertEqual(json.loads((resumed/'reference-results.json').read_text())['removed_commands'],1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 90.400s
+
+FAILED (failures=1)
+{"A": {"commands": 2, "live_commands": 2, "already_removed": 0, "lines": 2, "leanlean_tokens": 12, "live_lines": 2, "live_leanlean_tokens": 12, "examples": [{"command_id": 0, "module": "Left", "path": "Left.lean", "start": 0, "end": 37, "names": ["leftDead"], "classification": "A", "already_removed": false, "lines": 1, "leanlean_tokens": 6, "compiled_records": 1, "surviving_references": []}, {"command_id": 2, "module": "Right", "path": "Right.lean", "start": 0, "end": 38, "names": ["rightDead"], "classification": "A", "already_removed": false, "lines": 1, "leanlean_tokens": 6, "compiled_records": 1, "surviving_references": []}]}, "B": {"commands": 0, "live_commands": 0, "already_removed": 0, "lines": 0, "leanlean_tokens": 0, "live_lines": 0, "live_leanlean_tokens": 0, "examples": []}, "C": {"commands": 1, "live_commands": 1, "already_removed": 0, "lines": 1, "leanlean_tokens": 6, "live_lines": 1, "live_leanlean_tokens": 6, "examples": [{"command_id": 1, "module": "Left", "path": "Left.lean", "start": 38, "end": 77, "names": ["shadowDead"], "classification": "C", "already_removed": false, "lines": 1, "leanlean_tokens": 6, "compiled_records": 1, "surviving_references": [0, 1]}]}}

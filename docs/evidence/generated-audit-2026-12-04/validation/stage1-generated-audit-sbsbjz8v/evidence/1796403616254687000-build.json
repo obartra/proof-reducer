@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "lake",
+    "build"
+  ],
+  "exit_code": 0,
+  "log": "1796403616254687000-build.log",
+  "log_sha256": "3bb4f9d2836b0dc256dbebf931e7aa6d4b7a12658cfdf0be31863c745e69494a",
+  "minimum_free_bytes": 29643079680,
+  "peak_rss_bytes": 1289846784,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 29643096064,
+    "growth_budget_bytes": 134217728,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 26134217728,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build"
+  },
+  "step": "build",
+  "stopped": null,
+  "wall_seconds": 1.8360848749871366
+}

@@ -1,0 +1,20 @@
+{
+  "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/candidates/B800-source-safe/work",
+  "authorization": "finished unpublished failed-candidate build workspace; records preserved",
+  "failed_state": "aborted-canary",
+  "protection_checks": [
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1209/published/A002/result.json",
+    "${RUN_VOLUME}/stage1-runs/nonvanishing-current",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-rebuilt-kernel-current",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-replay-current",
+    "${RUN_VOLUME}/stage1-runs/grh-current"
+  ],
+  "started": 1796831922.955338,
+  "internal_free_before": 134065876992,
+  "external_free_before": 336963710976,
+  "finished": 1796832086.332074,
+  "external_free_after": 337315319808,
+  "internal_free_after": 134198243328,
+  "erased": true,
+  "real_external_free_change": 351608832
+}

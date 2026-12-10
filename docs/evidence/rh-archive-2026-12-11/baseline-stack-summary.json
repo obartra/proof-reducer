@@ -1,0 +1,8 @@
+{
+  "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/profiles/baseline-v7-stack.txt",
+  "sha256": "0eb3ed490079f38986614fc59e3caaf7dd9d20805cc0b822d6bbcb1376195528",
+  "duration_seconds": 5,
+  "computing_thread_samples": 4097,
+  "finalize_import_loop_samples": 4011,
+  "interpretation": "single CPU stack window dominated by constant merging in import finalization; does not isolate every slowdown contribution"
+}

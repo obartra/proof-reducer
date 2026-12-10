@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/throughput-profile-start.json",
+      "size": 4874,
+      "sha256": "7314e26c18045c40e01dcde12d5a4bf83540209e82d2f8e8cc3c4d2f1c45df39"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/throughput-profile-end.json",
+      "size": 5412,
+      "sha256": "04c608e789122e38d1969f116e43f05ce6c7b1dc06c3a385dbe72591d9e589fd"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/throughput-profile-v7.jsonl",
+      "size": 216793,
+      "sha256": "86c54f1fc5c228d7194e224d05cabf632d65216380910ac110b71dfd06ec4211"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/profiles/baseline-1145-stack.txt",
+      "size": 569196,
+      "sha256": "8b14b073982c4fd0aad050148308822267019a166182544d8f172cef69f6b966"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/profiles/a005-1145-stack.txt",
+      "size": 32521,
+      "sha256": "4d2e62f7ec5870af1edc9e2dbc428f538c34888dfaa4528a93378a8d13ba7336"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/profiles/a005-1145-vmmap.txt",
+      "size": 5460,
+      "sha256": "68851e16c618289523881c9dd02c4ca2c754a5dbcbc7d1efc6974791e1857cc0"
+    }
+  ],
+  "baseline_stack": {
+    "computing_thread_samples": 3511,
+    "mmap_samples": 2075,
+    "read_samples": 662,
+    "open_samples": 314
+  },
+  "component_stack": {
+    "computing_thread_samples": 4145,
+    "free_region_decrement_samples": 4145
+  },
+  "host_observation": {
+    "swap_used_mebibytes": 7974.88,
+    "memory_pressure_free_percent": 52,
+    "per_second_file_pageins": [
+      3292,
+      4131,
+      4681,
+      3360
+    ],
+    "page_bytes": 16384
+  },
+  "unrelated_processes_inspected": false
+}

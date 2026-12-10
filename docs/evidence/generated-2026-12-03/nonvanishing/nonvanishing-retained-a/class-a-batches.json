@@ -1,0 +1,171 @@
+[
+  {
+    "affected_module_limit": 2924,
+    "affected_modules_upper_bound": 615,
+    "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth",
+    "command_ids": [
+      4033,
+      4037,
+      4041,
+      4045,
+      4329,
+      4335,
+      4351,
+      4505,
+      5671,
+      7976,
+      15794,
+      17864,
+      17865,
+      17867,
+      25837,
+      25861,
+      25862,
+      25863,
+      25864,
+      25866,
+      25870,
+      25886
+    ],
+    "directly_edited_modules": 13,
+    "existing_artifact_and_source_logical_bytes": 2858487075,
+    "finalization_growth_margin_bytes": 536870912,
+    "free_before_bytes": 30316933120,
+    "growth_allowance_bytes": 3780062208,
+    "invalidated_modules_requiring_rebuild": 0,
+    "missing_budget_basis_modules": [],
+    "number": 1,
+    "prospective_growth_bytes": 3680522347,
+    "remaining_commands": 87,
+    "selected_commands": 22,
+    "skipped_module_groups": [
+      {
+        "affected_modules_upper_bound": 666,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 3070198793,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Descent.FirstChildWindowsPhysical",
+        "prospective_growth_bytes": 3948504331
+      },
+      {
+        "affected_modules_upper_bound": 681,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 3133873196,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy",
+        "prospective_growth_bytes": 4029080375
+      },
+      {
+        "affected_modules_upper_bound": 698,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 3201151876,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Descent.FirstWholeMarkedColumns",
+        "prospective_growth_bytes": 4114292837
+      },
+      {
+        "affected_modules_upper_bound": 761,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 3463449571,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Descent.SecondAllModes",
+        "prospective_growth_bytes": 4446293723
+      },
+      {
+        "affected_modules_upper_bound": 805,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 3645597005,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+        "prospective_growth_bytes": 4676861600
+      },
+      {
+        "affected_modules_upper_bound": 949,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 4248246643,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Descent.SecondFreshMeasure",
+        "prospective_growth_bytes": 5439610831
+      },
+      {
+        "affected_modules_upper_bound": 1286,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 5656853954,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Descent.Poisson",
+        "prospective_growth_bytes": 7222455602
+      },
+      {
+        "affected_modules_upper_bound": 1536,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 6823377472,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Hecke.CharacterAnalytic",
+        "prospective_growth_bytes": 8696994000
+      },
+      {
+        "affected_modules_upper_bound": 2581,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 11181895232,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Eisenstein.FixedThetaTwists",
+        "prospective_growth_bytes": 14213626320
+      },
+      {
+        "affected_modules_upper_bound": 2602,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 11288926331,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Eisenstein.SourceMellinInversion",
+        "prospective_growth_bytes": 14348791449
+      },
+      {
+        "affected_modules_upper_bound": 2696,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 11775532752,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.CubicSieve.DyadicKernel",
+        "prospective_growth_bytes": 14963209860
+      },
+      {
+        "affected_modules_upper_bound": 2740,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 12001884262,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Eisenstein.SeedDefects",
+        "prospective_growth_bytes": 15249032831
+      },
+      {
+        "affected_modules_upper_bound": 2769,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 12147499053,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.AnnularRecursion",
+        "prospective_growth_bytes": 15432951864
+      },
+      {
+        "affected_modules_upper_bound": 2804,
+        "directly_edited_modules": 14,
+        "existing_artifact_and_source_logical_bytes": 12318609370,
+        "invalidated_modules_requiring_rebuild": 0,
+        "missing_budget_basis_modules": [],
+        "module": "OAI.NumberTheory.DirichletL.Mellin.ReflectedKernel",
+        "prospective_growth_bytes": 15649133520
+      }
+    ],
+    "source_dependencies_closed": true
+  }
+]

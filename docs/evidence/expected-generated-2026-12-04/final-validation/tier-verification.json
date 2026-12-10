@@ -1,0 +1,59 @@
+{
+  "at": 1796380678.409274,
+  "primary_run": 47314764466,
+  "url": "https://github.com/obartra/proof-reducer/actions/runs/47314764466",
+  "kernel_full_tested_sha": "7dd667f2bce98d058a4e6d4b232444b0ad2c0013",
+  "current_head": "aef408e41ab529b628d38482f47135ed53f5c138",
+  "unchanged_kernel_related_files": [
+    "stage1/expected_inventory.py",
+    "stage1/reference_prune.py",
+    "stage1/reference_relax.py",
+    "stage1/probe.py",
+    "stage1/__main__.py",
+    "stage1/adapter.py",
+    "stage1/Native.lean",
+    "stage1/fixture.py",
+    "stage1/runtime.py",
+    "stage1/export_capture.py",
+    "stage1/build_capture.py"
+  ],
+  "required_tier_steps": [
+    {
+      "job": "lean",
+      "step": "Kernel fixtures",
+      "conclusion": "success"
+    },
+    {
+      "job": "lean",
+      "step": "Compare streamed and imported cones",
+      "conclusion": "success"
+    },
+    {
+      "job": "lean",
+      "step": "Full fixtures",
+      "conclusion": "success"
+    },
+    {
+      "job": "lean-434",
+      "step": "Kernel fixtures",
+      "conclusion": "success"
+    },
+    {
+      "job": "lean-434",
+      "step": "Compare streamed and imported cones",
+      "conclusion": "success"
+    },
+    {
+      "job": "lean-434",
+      "step": "Build pinned standalone Comparator and exporter",
+      "conclusion": "success"
+    },
+    {
+      "job": "lean-434",
+      "step": "Full fixture with a separate trusted challenge",
+      "conclusion": "success"
+    }
+  ],
+  "all_pass": true,
+  "current_pure_run": 47317639672
+}

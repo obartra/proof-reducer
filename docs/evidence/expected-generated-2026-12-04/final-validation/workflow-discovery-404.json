@@ -1,0 +1,14 @@
+{
+  "at": 1796380613.037778,
+  "action": "Discover newly added manual-only workflow on unmerged branch",
+  "endpoint": "GET repos/obartra/proof-reducer/actions/workflows/stage1-accounting.yml",
+  "http_status": 404,
+  "response": {
+    "message": "Not Found",
+    "documentation_url": "https://docs.github.com/rest/actions/workflows#get-a-workflow",
+    "status": "404"
+  },
+  "registered_workflow": "stage1-fixtures.yml",
+  "registered_workflow_id": 436500140,
+  "fallback": "Use existing registered workflow with checks_only dispatch input; no repository setting change or merge required."
+}

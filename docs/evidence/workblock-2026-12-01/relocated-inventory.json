@@ -1,0 +1,94 @@
+{
+  "root": "${HOME}/stage1-runs/overnight-1201",
+  "directories": [
+    {
+      "directory": "fixture-refine",
+      "allocated_bytes": 24576,
+      "description": "failed fixture refinement; evidence retained; failed candidate now cleaned"
+    },
+    {
+      "directory": "grh-lean",
+      "allocated_bytes": 53964800,
+      "description": "pinned original GRH source repository"
+    },
+    {
+      "directory": "grh-m1",
+      "allocated_bytes": 32288768,
+      "description": "stopped initial attempt; compiler detection failed"
+    },
+    {
+      "directory": "grh-m1-bounded",
+      "allocated_bytes": 232001536,
+      "description": "stopped bounded attempt; generated build output removed; source/evidence retained"
+    },
+    {
+      "directory": "grh-m1-live",
+      "allocated_bytes": 7831158784,
+      "description": "stopped attempt; exceeded RSS; duplicates GRH source/dependency build"
+    },
+    {
+      "directory": "grh-m1-recovered",
+      "allocated_bytes": 21832896512,
+      "description": "retained verified GRH kernel baseline, unpruned"
+    },
+    {
+      "directory": "grh-m1-retry",
+      "allocated_bytes": 61198336,
+      "description": "stopped compiler-detection retry; source/evidence retained"
+    },
+    {
+      "directory": "grh-repair-src",
+      "allocated_bytes": 286720,
+      "description": "small GRH repair source snapshot"
+    },
+    {
+      "directory": "grh-retained-stream",
+      "allocated_bytes": 880361472,
+      "description": "earlier stream/import equivalence index and evidence"
+    },
+    {
+      "directory": "mathlib-cache-434",
+      "allocated_bytes": 469360640,
+      "description": "shared downloaded 4.34 mathlib cache; protected"
+    },
+    {
+      "directory": "mathlib-cache-435",
+      "allocated_bytes": 473616384,
+      "description": "shared downloaded 4.35 mathlib cache; protected"
+    },
+    {
+      "directory": "native-helper-cache",
+      "allocated_bytes": 514420736,
+      "description": "compiled native reader/helper cache; protected"
+    },
+    {
+      "directory": "nonvanishing-m1",
+      "allocated_bytes": 25998233600,
+      "description": "actual retained Nonvanishing workspace, despite failed original checkpoint"
+    },
+    {
+      "directory": "nonvanishing-retained",
+      "allocated_bytes": 71446528,
+      "description": "completed verified Nonvanishing receipts; work links to nonvanishing-m1/work"
+    },
+    {
+      "directory": "nonvanishing-setup",
+      "allocated_bytes": 28672,
+      "description": "small setup evidence directory"
+    },
+    {
+      "directory": "openai-math",
+      "allocated_bytes": 2832949248,
+      "description": "pinned original full OAI repository"
+    },
+    {
+      "directory": "workblock-1201",
+      "allocated_bytes": 40960,
+      "description": "current resource supervisor and workblock evidence"
+    }
+  ],
+  "total_allocated_bytes": 61302771712,
+  "hard_cap_bytes": 40000000000,
+  "free_bytes": 36634632192,
+  "approved_extra_cleanup_pending": true
+}

@@ -1,0 +1,52 @@
+{
+  "actual_compiled_encoding_validated": true,
+  "complete": true,
+  "private_authored_typed_keys": [
+    [
+      "_private",
+      "Development",
+      "AbelianVarietyTheory",
+      "Proofs",
+      "SatakeParameters",
+      "JointSiteChainComparedCarriesAdmittedSystem",
+      0,
+      "GlobalTheory",
+      "TwV",
+      "admissible_at_each_site"
+    ],
+    [
+      "_private",
+      "Development",
+      "AutomorphicArithmetic",
+      "AutomorphicVarieties",
+      "SmallClassNumbers",
+      "ClassNumberThree",
+      0,
+      "UpperTheory",
+      "V",
+      "SmallClassNumbers",
+      "val_not_lt"
+    ]
+  ],
+  "receipts": {
+    "output": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/validation/private-anchors/1796722126028120000-actual-private-source.jsonl",
+    "output_sha256": "addda4c1456fce367fb3122c235f17a5e55faefaa4a0df1b1a84fe56f6899dcc",
+    "receipt": {
+      "argv": [
+        "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/proof-cone/reader/Native",
+        "stream",
+        "${RUN_VOLUME}/stage1-runs/rh-archive-1209/validation/private-anchors/1796722126028120000-actual-private-source.request.json",
+        "${RUN_VOLUME}/stage1-runs/rh-archive-1209/validation/private-anchors/1796722126028120000-actual-private-source.jsonl"
+      ],
+      "exit_code": 0,
+      "log": "1796722126030883000-read-actual-private-source-compiled-inventory.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_bytes": 349665181696,
+      "peak_rss_bytes": 71761920,
+      "rss_stop_bytes": 2147483648,
+      "step": "read-actual-private-source-compiled-inventory",
+      "stopped": null,
+      "wall_seconds": 0.6267833750025602
+    }
+  }
+}

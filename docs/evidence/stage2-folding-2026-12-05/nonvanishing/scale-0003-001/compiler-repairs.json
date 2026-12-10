@@ -1,0 +1,949 @@
+[
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          15081
+        ],
+        "line": 53,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstPhysicalSourceSupport.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          15081
+        ],
+        "line": 50,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.86` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstPhysicalSourceSupport.lean"
+      }
+    ],
+    "restored": [],
+    "round": 0,
+    "suspects": [
+      15081
+    ],
+    "typed_retry": [
+      15081
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          16243
+        ],
+        "line": 183,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondPhysicalLedger.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          16251
+        ],
+        "line": 210,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondPhysicalLedger.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          16251
+        ],
+        "line": 206,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.132` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondPhysicalLedger.lean"
+      }
+    ],
+    "restored": [],
+    "round": 1,
+    "suspects": [
+      16243,
+      16251
+    ],
+    "typed_retry": [
+      16243,
+      16251
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 34,
+        "exact_inline": true,
+        "folds": [
+          15019
+        ],
+        "line": 32,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstPhysicalDyadicRows.lean"
+      }
+    ],
+    "restored": [],
+    "round": 2,
+    "suspects": [
+      15019
+    ],
+    "typed_retry": [
+      15019
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          14765
+        ],
+        "line": 41,
+        "message": "don't know how to synthesize placeholder for argument `p`",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstAnnularGeometry.lean"
+      },
+      {
+        "column": 18,
+        "exact_inline": true,
+        "folds": [
+          14765
+        ],
+        "line": 40,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstAnnularGeometry.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          14765,
+          14767
+        ],
+        "line": 40,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.71` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstAnnularGeometry.lean"
+      }
+    ],
+    "restored": [],
+    "round": 3,
+    "suspects": [
+      14765,
+      14767
+    ],
+    "typed_retry": [
+      14765,
+      14767
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          16143
+        ],
+        "line": 55,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          16143
+        ],
+        "line": 54,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.415` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+      }
+    ],
+    "restored": [],
+    "round": 4,
+    "suspects": [
+      16143
+    ],
+    "typed_retry": [
+      16143
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 10,
+        "exact_inline": false,
+        "folds": [
+          16143
+        ],
+        "line": 124,
+        "message": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+      },
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          16143
+        ],
+        "line": 27,
+        "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+      },
+      {
+        "column": 8,
+        "exact_inline": false,
+        "folds": [
+          16143
+        ],
+        "line": 191,
+        "message": "(kernel) unknown constant 'OAI.SevenEighths.CenteredMomentSecondExceptionalKernel.whole_kernel_actual_second_pair'",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 10,
+            "exact_inline": false,
+            "folds": [
+              16143
+            ],
+            "line": 124,
+            "message": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached",
+            "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              16143
+            ],
+            "line": 27,
+            "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+            "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+          },
+          {
+            "column": 8,
+            "exact_inline": false,
+            "folds": [
+              16143
+            ],
+            "line": 191,
+            "message": "(kernel) unknown constant 'OAI.SevenEighths.CenteredMomentSecondExceptionalKernel.whole_kernel_actual_second_pair'",
+            "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalKernel.lean"
+          }
+        ],
+        "lemma": 16143,
+        "name": "OAI.SevenEighths.CenteredMomentSecondExceptionalKernel.whole_kernel_divisor_pair",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 5,
+    "suspects": [
+      16143
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          14563
+        ],
+        "line": 103,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FiniteProfileExceptionalCommonAsymmetric.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          14563
+        ],
+        "line": 102,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.205` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FiniteProfileExceptionalCommonAsymmetric.lean"
+      }
+    ],
+    "restored": [],
+    "round": 6,
+    "suspects": [
+      14563
+    ],
+    "typed_retry": [
+      14563
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          16109
+        ],
+        "line": 54,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalAggregate.lean"
+      }
+    ],
+    "restored": [],
+    "round": 7,
+    "suspects": [
+      16109
+    ],
+    "typed_retry": [
+      16109
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          14876
+        ],
+        "line": 101,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstDivisorCommonBound.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          14876
+        ],
+        "line": 100,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.323` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstDivisorCommonBound.lean"
+      }
+    ],
+    "restored": [],
+    "round": 8,
+    "suspects": [
+      14876
+    ],
+    "typed_retry": [
+      14876
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9405
+        ],
+        "line": 92,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceChildProfiles.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          9405
+        ],
+        "line": 90,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.106` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceChildProfiles.lean"
+      }
+    ],
+    "restored": [],
+    "round": 9,
+    "suspects": [
+      9405
+    ],
+    "typed_retry": [
+      9405
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9455
+        ],
+        "line": 48,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceScalarReserve.lean"
+      },
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          9455
+        ],
+        "line": 49,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceScalarReserve.lean"
+      }
+    ],
+    "restored": [],
+    "round": 10,
+    "suspects": [
+      9455
+    ],
+    "typed_retry": [
+      9455
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 75,
+        "exact_inline": false,
+        "folds": [
+          9455
+        ],
+        "line": 101,
+        "message": "Application type mismatch: The argument",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceScalarReserve.lean"
+      },
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          9455
+        ],
+        "line": 14,
+        "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceScalarReserve.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 75,
+            "exact_inline": false,
+            "folds": [
+              9455
+            ],
+            "line": 101,
+            "message": "Application type mismatch: The argument",
+            "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceScalarReserve.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              9455
+            ],
+            "line": 14,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]",
+            "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceScalarReserve.lean"
+          }
+        ],
+        "lemma": 9455,
+        "name": "OAI.SevenEighths.CenteredMomentEnergyReferenceScalarReserve.ledger_bound",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 11,
+    "suspects": [
+      9455
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          2769
+        ],
+        "line": 54,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "OAI/NumberTheory/DirichletL/Descent/GlobalPrincipalMass.lean"
+      }
+    ],
+    "restored": [],
+    "round": 12,
+    "suspects": [
+      2769
+    ],
+    "typed_retry": [
+      2769
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          13014
+        ],
+        "line": 46,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 45,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.402` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 17,
+        "message": "AddConstAsyncResult.commitConst: constant has level params [u, v, w] but expected [u, v]",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 8,
+        "exact_inline": false,
+        "folds": [
+          13014,
+          13016
+        ],
+        "line": 92,
+        "message": "(kernel) unknown constant 'OAI.SevenEighths.InverseReflectedArithmeticHeight.weighted_finite_physical_row_common_measure_arithmetic_uniform'",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          13016
+        ],
+        "line": 183,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          13016
+        ],
+        "line": 182,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.278` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      }
+    ],
+    "restored": [],
+    "round": 13,
+    "suspects": [
+      13014,
+      13016
+    ],
+    "typed_retry": [
+      13014,
+      13016
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 60,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 97,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 75,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 97,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 85,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 97,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 16,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 98,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 44,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 98,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 52,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 98,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 14,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 99,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 35,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 99,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 22,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 100,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 42,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 100,
+        "message": "Invalid projection: Type of",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          13014
+        ],
+        "line": 17,
+        "message": "AddConstAsyncResult.commitConst: constant has level params [u, v, w] but expected [u, v]",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      },
+      {
+        "column": 8,
+        "exact_inline": false,
+        "folds": [
+          13014,
+          13016
+        ],
+        "line": 115,
+        "message": "(kernel) unknown constant 'OAI.SevenEighths.InverseReflectedArithmeticHeight.weighted_finite_physical_row_common_measure_arithmetic_uniform'",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 60,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 97,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 75,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 97,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 85,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 97,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 16,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 98,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 44,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 98,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 52,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 98,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 14,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 99,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 35,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 99,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 22,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 100,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 42,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 100,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 17,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u, v, w] but expected [u, v]",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 8,
+            "exact_inline": false,
+            "folds": [
+              13014,
+              13016
+            ],
+            "line": 115,
+            "message": "(kernel) unknown constant 'OAI.SevenEighths.InverseReflectedArithmeticHeight.weighted_finite_physical_row_common_measure_arithmetic_uniform'",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          }
+        ],
+        "lemma": 13014,
+        "name": "OAI.SevenEighths.InverseReflectedArithmeticHeight.actual_reflected_finite_source_arithmetic_uniform",
+        "reason": "typed-have proof failed under caller context"
+      },
+      {
+        "errors": [
+          {
+            "column": 60,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 97,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 75,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 97,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 85,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 97,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 16,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 98,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 44,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 98,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 52,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 98,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 14,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 99,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 35,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 99,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 22,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 100,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 42,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 100,
+            "message": "Invalid projection: Type of",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              13014
+            ],
+            "line": 17,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u, v, w] but expected [u, v]",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          },
+          {
+            "column": 8,
+            "exact_inline": false,
+            "folds": [
+              13014,
+              13016
+            ],
+            "line": 115,
+            "message": "(kernel) unknown constant 'OAI.SevenEighths.InverseReflectedArithmeticHeight.weighted_finite_physical_row_common_measure_arithmetic_uniform'",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/ReflectedArithmeticHeight.lean"
+          }
+        ],
+        "lemma": 13016,
+        "name": "OAI.SevenEighths.InverseReflectedArithmeticHeight.literal_reflected_dyadic_tail_arithmetic_uniform",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 14,
+    "suspects": [
+      13014,
+      13016
+    ],
+    "typed_retry": []
+  }
+]

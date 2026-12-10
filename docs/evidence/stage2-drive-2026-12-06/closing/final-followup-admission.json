@@ -1,0 +1,76 @@
+{
+  "at": 1796609489.2613492,
+  "external_free": 483239501824,
+  "fixed_block_deadline": "2026-12-07T02:39:34Z",
+  "internal_free": 40264564736,
+  "rows": [
+    {
+      "admitted": false,
+      "available_seconds": 1684.7386610507965,
+      "basis": "best-case 120-second build plus every mandatory transaction reserve; no source/native refresh, copy or rebuild started",
+      "build_seconds": 120,
+      "parts": {
+        "copy": 600,
+        "gate": 1500,
+        "inventory": 600,
+        "publish": 180,
+        "source": 180
+      },
+      "project": "nonvanishing",
+      "required_seconds": 3180,
+      "shortfall_seconds": 1495.2613389492035,
+      "step": "further module-grouped folds"
+    },
+    {
+      "admitted": false,
+      "available_seconds": 1684.7386610507965,
+      "basis": "best-case 120-second build plus every mandatory transaction reserve; no source/native refresh, copy or rebuild started",
+      "build_seconds": 120,
+      "parts": {
+        "copy": 600,
+        "gate": 1500,
+        "inventory": 600,
+        "publish": 180,
+        "source": 180
+      },
+      "project": "nonvanishing",
+      "required_seconds": 3180,
+      "shortfall_seconds": 1495.2613389492035,
+      "step": "30 held wrappers"
+    },
+    {
+      "admitted": false,
+      "available_seconds": 1684.7386610507965,
+      "basis": "best-case 120-second build plus every mandatory transaction reserve; no source/native refresh, copy or rebuild started",
+      "build_seconds": 120,
+      "parts": {
+        "copy": 600,
+        "gate": 1900,
+        "inventory": 600,
+        "publish": 180,
+        "source": 180
+      },
+      "project": "grh",
+      "required_seconds": 3580,
+      "shortfall_seconds": 1895.2613389492035,
+      "step": "nonpilot remainder, provisional 64 plans"
+    },
+    {
+      "admitted": false,
+      "available_seconds": 1684.7386610507965,
+      "basis": "best-case 120-second build plus every mandatory transaction reserve; no source/native refresh, copy or rebuild started",
+      "build_seconds": 120,
+      "parts": {
+        "copy": 600,
+        "gate": 1900,
+        "inventory": 600,
+        "publish": 180,
+        "source": 180
+      },
+      "project": "grh",
+      "required_seconds": 3580,
+      "shortfall_seconds": 1895.2613389492035,
+      "step": "remaining identical wrapper"
+    }
+  ]
+}

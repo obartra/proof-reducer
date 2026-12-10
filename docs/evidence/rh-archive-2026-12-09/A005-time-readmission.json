@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-12-08T10:26:27.021863+00:00",
+  "reason": "initial ordinary-module average underestimates large import contexts; re-admission refuses remaining gate",
+  "completed_rebuilds": 81,
+  "pending_context_modules": 12,
+  "source_seconds_context_projection": 21741.970654360197,
+  "rate_seconds_per_import_context_module": 0.011810550012309344,
+  "basis": "smaller of two measured retained whole-root build rates, scaled by reachable import context; projection, not a measured duration",
+  "gate_replay_audit_reserve_seconds": 10200,
+  "available_seconds": 18890.978137,
+  "shortfall_seconds": 13050.992517360199,
+  "kernel_or_statement_failure": false,
+  "workspace_state": "unfinished resumable candidate; no successor candidate to be started in this block"
+}

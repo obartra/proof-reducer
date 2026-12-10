@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "stage1-grh-readable",
+  "name": "Stage 1 M1: GRH readable edition",
+  "purpose": "Integrate the Lean 4.35.0 build, native kernel replay, axiom audit, exact statement comparison and trim on the five GRH theorems.",
+  "slice": "branch",
+  "hold_reason": "Await full-tier fixture verification, approval and enough free internal SSD space for the fixture-based projection plus the 8 GB floor. No paid backend.",
+  "command": [
+    "python3",
+    "-m",
+    "stage1",
+    "trim",
+    "--project",
+    "{grh_project}",
+    "--targets",
+    "{grh_comparator}",
+    "--out",
+    "{checkpoint_root}/stage1-grh-readable",
+    "--cache",
+    "--toolchain-check",
+    "--max-seconds",
+    "27000",
+    "--tier",
+    "kernel",
+    "--comparator-reason",
+    "needs about 64 GB and Linux for the GRH Comparator setup"
+  ],
+  "resume_command": [
+    "python3",
+    "-m",
+    "stage1",
+    "trim",
+    "--project",
+    "{grh_project}",
+    "--targets",
+    "{grh_comparator}",
+    "--out",
+    "{checkpoint_root}/stage1-grh-readable-retry",
+    "--cache",
+    "--toolchain-check",
+    "--max-seconds",
+    "27000",
+    "--tier",
+    "kernel",
+    "--comparator-reason",
+    "needs about 64 GB and Linux for the GRH Comparator setup"
+  ],
+  "sample": {
+    "size": 300000,
+    "wall_s": 7200,
+    "method": "Upstream estimate for building the roughly 300,000-line readable edition on 12 cores at 24 GB: 1\u20132 hours, plus about 85 minutes if Mathlib must be built. No local GRH sample.",
+    "evidence": "https://github.com/lsernau/grh-lean/blob/72fead1/grh/README.md"
+  },
+  "estimates_withdrawn": true,
+  "estimates": {
+    "local": null,
+    "spot": null
+  },
+  "local_planning": {
+    "cost_usd": 0,
+    "gate_tier": "kernel",
+    "comparator": "not run: needs about 64 GB and Linux for the GRH Comparator setup",
+    "storage": "internal APFS Data volume only",
+    "rss_limit_bytes": 38654705664,
+    "internal_free_floor_bytes": 8000000000,
+    "build_wall_seconds_with_cache": [
+      3600,
+      7200
+    ],
+    "additional_build_wall_seconds_without_cache": 5100,
+    "fixture_measurement": {
+      "candidate_clone_volume_bytes_delta": 94208,
+      "baseline_allocated_kib": 340,
+      "final_candidate_allocated_kib": 288,
+      "gate_and_decision_evidence_allocated_kib": 620
+    },
+    "projected_additional_disk_gib": 19,
+    "projection": "Planning allowance from a 37-line native Mac fixture. Round up its per-line allocated sizes to 3 GiB each for GRH baseline and rebuilt candidate and 5 GiB for exports, logs and retries. Reserve 8 GiB more for shared packages using the 6.5 GiB measured older Mathlib build as a reference and increase that allowance if preflight shows the pinned cache exceeds it. APFS clone volume delta is a point sample, and conservatively reserving rewritten candidate blocks accounts for copy-on-write. Fixture costs do not measure GRH proof terms or Mathlib. Check live free space and the exact installed dependency footprint before submitting an executable revision."
+  },
+  "recommendation": {
+    "target": "local",
+    "reason": "Hold for M1 approval and current internal disk verification. Run the native kernel tier with APFS clones and one shared read-only package tree."
+  },
+  "checkpoint": {
+    "protocol": "stage1-step-receipts-v1",
+    "uri": "{checkpoint_root}/stage1-grh-readable/checkpoint.json",
+    "max_interval_s": 60,
+    "atomic_unit": "One subprocess or edit-set trial. A retry writes a fresh attempt directory and retains the interrupted workspace."
+  },
+  "environment": {
+    "upstream_rev": "72fead1",
+    "project_subdir": "grh",
+    "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "targets": [
+      "riemannHypothesis",
+      "riemannZeta_eq_zero_re",
+      "LFunction_ne_zero_of_half_lt_re",
+      "LFunction_eq_zero_re",
+      "LFunction_eq_zero_re_of_isPrimitive"
+    ]
+  }
+}

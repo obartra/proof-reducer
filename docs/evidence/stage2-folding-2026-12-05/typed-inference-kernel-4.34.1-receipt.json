@@ -1,0 +1,14 @@
+{
+  "label": "typed-inference-kernel-4.34.1",
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/leanchecker",
+    "--fresh",
+    "--",
+    "${HOME}/stage2-runs/fold-s2-1205/typed-fixture/4.34.1/F.olean"
+  ],
+  "exit_code": 1,
+  "wall_seconds": 0.21616888046264648,
+  "minimum_free": 44065419264,
+  "peak_rss": 408600576,
+  "stopped": null
+}

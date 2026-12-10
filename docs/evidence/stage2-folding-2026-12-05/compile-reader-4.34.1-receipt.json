@@ -1,0 +1,17 @@
+{
+  "label": "compile-reader-4.34.1",
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+    "--root=stage2",
+    "-o",
+    "${HOME}/stage2-runs/fold-s2-1205/cache-4.34.1/Reader.olean",
+    "-c",
+    "${HOME}/stage2-runs/fold-s2-1205/cache-4.34.1/Reader.c",
+    "stage2/Reader.lean"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 4.78312087059021,
+  "minimum_free": 37879885824,
+  "peak_rss": 1373798400,
+  "stopped": null
+}

@@ -1,0 +1,54 @@
+{
+  "source_commit": "74d72d420159143971dc16a67883c9655ef2906b",
+  "export_commit": "b433a72308749eef8ceedab2ec50824a1fbaf8b7",
+  "files": 5835,
+  "export_bytes": 210404990,
+  "redactions": {
+    "excluded_reference": 2,
+    "personal_path": 456959,
+    "portable_code_paths": 160,
+    "credential_field": 1,
+    "email": 1
+  },
+  "remaining_findings": [],
+  "large_file_flags": [
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 5314538,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 8617726,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 7593360,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large compressed evidence",
+      "bytes": 8612402,
+      "binary": false
+    },
+    {
+      "path": "REDACTED_EXCLUDED_REFERENCE",
+      "kind": "large text",
+      "bytes": 11785752,
+      "binary": false
+    }
+  ],
+  "omitted": [],
+  "commits": 1,
+  "remotes": [],
+  "unpublished": true,
+  "wall_seconds": 200.2292445839994,
+  "peak_self_rss_bytes": 1714438144,
+  "internal_free": 156687695872,
+  "external_free": 344553193472
+}

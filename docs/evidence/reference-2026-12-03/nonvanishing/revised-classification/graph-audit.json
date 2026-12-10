@@ -1,0 +1,2001 @@
+{
+  "B_all_surviving_references_strippable": true,
+  "graph_sha256": "d9e38ecdb9b6dc3770ff4c3b528503a10d82cc8ff27e674389b3469f3c060793",
+  "ilean_artifacts_checked": 2924,
+  "independent_A_anchor_reachability": true,
+  "note": "Checks location/containment and anchor reachability independently; sample is not an independent Lean name-resolution oracle. Lexical safety edges remain possible homonyms.",
+  "passed": true,
+  "random_seed": 12032026,
+  "source_reference_sample": [
+    {
+      "consumer": 6171,
+      "end": 53609,
+      "kind": "unresolved_lexical_reference",
+      "line": 1045,
+      "path": "OAI/NumberTheory/DirichletL/Detector/GramPeriodicPoisson.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 53608
+    },
+    {
+      "consumer": 21818,
+      "end": 1004,
+      "kind": "unresolved_lexical_reference",
+      "line": 20,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FirstRetainedSector.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 1003
+    },
+    {
+      "consumer": 10752,
+      "end": 4418,
+      "kind": "unresolved_lexical_reference",
+      "line": 113,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/PrimeRecurrence.lean",
+      "producer": 16123,
+      "spelling": "H",
+      "start": 4417
+    },
+    {
+      "consumer": 13161,
+      "end": 2056,
+      "kind": "unresolved_lexical_reference",
+      "line": 37,
+      "path": "OAI/NumberTheory/DirichletL/Energy/PositiveBalancedAdmission.lean",
+      "producer": 21355,
+      "spelling": "h\u03c3",
+      "start": 2053
+    },
+    {
+      "consumer": 21721,
+      "end": 3577,
+      "kind": "unresolved_lexical_reference",
+      "line": 68,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FirstPhysicalSourceSupport.lean",
+      "producer": 2709,
+      "spelling": "E",
+      "start": 3576
+    },
+    {
+      "consumer": 28249,
+      "end": 4412,
+      "kind": "unresolved_lexical_reference",
+      "line": 73,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/OriginalFullUniformDegree.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 4411
+    },
+    {
+      "consumer": 7737,
+      "end": 501,
+      "kind": "unresolved_lexical_reference",
+      "line": 13,
+      "path": "OAI/NumberTheory/DirichletL/Detector/RawIndexGrouping.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 500
+    },
+    {
+      "consumer": 7533,
+      "end": 28058,
+      "kind": "unresolved_lexical_reference",
+      "line": 460,
+      "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 28057
+    },
+    {
+      "consumer": 23213,
+      "end": 8431,
+      "kind": "unresolved_lexical_reference",
+      "line": 140,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondCapacitySourceShift.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 8430
+    },
+    {
+      "consumer": 18537,
+      "end": 16193,
+      "kind": "unresolved_lexical_reference",
+      "line": 343,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/CanonicalDensity.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 16192
+    },
+    {
+      "consumer": 28796,
+      "end": 3870,
+      "kind": "term_or_other",
+      "line": 103,
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/ControlledPrimeStrata.lean",
+      "producer": 28791,
+      "spelling": "freePrimaryPrime",
+      "start": 3854
+    },
+    {
+      "consumer": 21040,
+      "end": 18850,
+      "kind": "unresolved_lexical_reference",
+      "line": 397,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FirstAmplificationChoice.lean",
+      "producer": 19082,
+      "spelling": "sigma",
+      "start": 18845
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 16353
+    },
+    {
+      "consumer": 17553,
+      "end": 4455,
+      "kind": "unresolved_lexical_reference",
+      "line": 99,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialEnergyCallerSource.lean",
+      "producer": 9676,
+      "spelling": "w",
+      "start": 4454
+    },
+    {
+      "consumer": 18715,
+      "end": 21631,
+      "kind": "unresolved_lexical_reference",
+      "line": 437,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/PoissonSource.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 21630
+    },
+    {
+      "consumer": 23064,
+      "end": 4900,
+      "kind": "unresolved_lexical_reference",
+      "line": 91,
+      "path": "OAI/NumberTheory/DirichletL/Moments/RetainedWeightedSource.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 4899
+    },
+    {
+      "consumer": 3508,
+      "end": 3090,
+      "kind": "unresolved_lexical_reference",
+      "line": 59,
+      "path": "OAI/NumberTheory/DirichletL/Descent/FirstCanonicalPhysical.lean",
+      "producer": 2707,
+      "spelling": "U",
+      "start": 3089
+    },
+    {
+      "consumer": 4589,
+      "end": 2541,
+      "kind": "unresolved_lexical_reference",
+      "line": 41,
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondDensityAssembly.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 2539
+    },
+    {
+      "consumer": 1291,
+      "end": 12236,
+      "kind": "unresolved_lexical_reference",
+      "line": 275,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/FrequencyBlocks.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 12235
+    },
+    {
+      "consumer": 17364,
+      "end": 1413,
+      "kind": "unresolved_lexical_reference",
+      "line": 31,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialDetectorSource.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 1412
+    },
+    {
+      "consumer": 23319,
+      "end": 4393,
+      "kind": "unresolved_lexical_reference",
+      "line": 85,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean",
+      "producer": 2707,
+      "spelling": "U",
+      "start": 4392
+    },
+    {
+      "consumer": 26212,
+      "end": 24310,
+      "kind": "unresolved_lexical_reference",
+      "line": 501,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/CuspCoercivity.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 24309
+    },
+    {
+      "consumer": 7413,
+      "end": 493,
+      "kind": "unresolved_lexical_reference",
+      "line": 13,
+      "path": "OAI/NumberTheory/DirichletL/Detector/PhysicalFourier.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 492
+    },
+    {
+      "consumer": 18458,
+      "end": 7200,
+      "kind": "unresolved_lexical_reference",
+      "line": 131,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/WholePriorityRetainedSource.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 7198
+    },
+    {
+      "consumer": 24177,
+      "end": 3416,
+      "kind": "unresolved_lexical_reference",
+      "line": 67,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SupportedZeroEnergy.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 3415
+    },
+    {
+      "consumer": 20191,
+      "end": 8392,
+      "kind": "unresolved_lexical_reference",
+      "line": 172,
+      "path": "OAI/NumberTheory/DirichletL/Moments/CommonMaskExpansion.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 8391
+    },
+    {
+      "consumer": 6776,
+      "end": 3951,
+      "kind": "unresolved_lexical_reference",
+      "line": 71,
+      "path": "OAI/NumberTheory/DirichletL/Detector/LowCommonBound.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 3950
+    },
+    {
+      "consumer": 1236,
+      "end": 29279,
+      "kind": "unresolved_lexical_reference",
+      "line": 520,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/FirstPassage.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 29278
+    },
+    {
+      "consumer": 20575,
+      "end": 686,
+      "kind": "unresolved_lexical_reference",
+      "line": 18,
+      "path": "OAI/NumberTheory/DirichletL/Moments/DetectorPlainProfileControl.lean",
+      "producer": 20755,
+      "spelling": "reverse",
+      "start": 679
+    },
+    {
+      "consumer": 3830,
+      "end": 2855,
+      "kind": "unresolved_lexical_reference",
+      "line": 42,
+      "path": "OAI/NumberTheory/DirichletL/Descent/FirstOriginalProfilePhysical.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 2853
+    },
+    {
+      "consumer": 26637,
+      "end": 17699,
+      "kind": "unresolved_lexical_reference",
+      "line": 341,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/LogarithmicSectors.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 17698
+    },
+    {
+      "consumer": 23553,
+      "end": 13407,
+      "kind": "unresolved_lexical_reference",
+      "line": 237,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondPhysicalLedger.lean",
+      "producer": 16123,
+      "spelling": "H",
+      "start": 13406
+    },
+    {
+      "consumer": 20170,
+      "end": 14887,
+      "kind": "unresolved_lexical_reference",
+      "line": 251,
+      "path": "OAI/NumberTheory/DirichletL/Moments/CommonMaskEnergy.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 14886
+    },
+    {
+      "consumer": 18596,
+      "end": 31676,
+      "kind": "unresolved_lexical_reference",
+      "line": 622,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/DiagonalDensity.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 31674
+    },
+    {
+      "consumer": 9115,
+      "end": 11136,
+      "kind": "unresolved_lexical_reference",
+      "line": 244,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/CubeCuspAverage.lean",
+      "producer": 14533,
+      "spelling": "A",
+      "start": 11135
+    },
+    {
+      "consumer": 23415,
+      "end": 4717,
+      "kind": "unresolved_lexical_reference",
+      "line": 75,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondFrozenSeededPowerDescent.lean",
+      "producer": 14532,
+      "spelling": "q",
+      "start": 4716
+    },
+    {
+      "consumer": 5861,
+      "end": 6826,
+      "kind": "unresolved_lexical_reference",
+      "line": 108,
+      "path": "OAI/NumberTheory/DirichletL/Detector/GramIdealMass.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 6825
+    },
+    {
+      "consumer": 13318,
+      "end": 3580,
+      "kind": "unresolved_lexical_reference",
+      "line": 60,
+      "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceLowMoments.lean",
+      "producer": 19564,
+      "spelling": "t",
+      "start": 3579
+    },
+    {
+      "consumer": 17909,
+      "end": 16963,
+      "kind": "unresolved_lexical_reference",
+      "line": 282,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialPhysicalMeasure.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 16962
+    },
+    {
+      "consumer": 5735,
+      "end": 1531,
+      "kind": "unresolved_lexical_reference",
+      "line": 30,
+      "path": "OAI/NumberTheory/DirichletL/Detector/GramCanonicalTrivial.lean",
+      "producer": 9676,
+      "spelling": "U",
+      "start": 1530
+    },
+    {
+      "consumer": 18589,
+      "end": 13981,
+      "kind": "unresolved_lexical_reference",
+      "line": 300,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/DiagonalDensity.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 13980
+    },
+    {
+      "consumer": 13450,
+      "end": 3273,
+      "kind": "unresolved_lexical_reference",
+      "line": 67,
+      "path": "OAI/NumberTheory/DirichletL/Energy/WidthFloor.lean",
+      "producer": 9676,
+      "spelling": "w",
+      "start": 3272
+    },
+    {
+      "consumer": 23696,
+      "end": 7438,
+      "kind": "unresolved_lexical_reference",
+      "line": 116,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondSourcePowerDescent.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 7437
+    },
+    {
+      "consumer": 29047,
+      "end": 29653,
+      "kind": "term_or_other",
+      "line": 615,
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/PeriodicRows.lean",
+      "producer": 29046,
+      "spelling": "SixReflectionIndex",
+      "start": 29635
+    },
+    {
+      "consumer": 24255,
+      "end": 6307,
+      "kind": "unresolved_lexical_reference",
+      "line": 115,
+      "path": "OAI/NumberTheory/DirichletL/Moments/UniformReflectionApproximation.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 6306
+    },
+    {
+      "consumer": 17357,
+      "end": 19068,
+      "kind": "unresolved_lexical_reference",
+      "line": 344,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialConjugateEnergy.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 19067
+    },
+    {
+      "consumer": 24126,
+      "end": 4690,
+      "kind": "unresolved_lexical_reference",
+      "line": 95,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SuccessorPaidParameters.lean",
+      "producer": 18986,
+      "spelling": "sigma",
+      "start": 4685
+    },
+    {
+      "consumer": 15761,
+      "end": 1030,
+      "kind": "unresolved_lexical_reference",
+      "line": 23,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/DetectorProfilesBounds.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 1029
+    },
+    {
+      "consumer": 6874,
+      "end": 1610,
+      "kind": "unresolved_lexical_reference",
+      "line": 37,
+      "path": "OAI/NumberTheory/DirichletL/Detector/LowGramExceptional.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 1608
+    },
+    {
+      "consumer": 1078,
+      "end": 5449,
+      "kind": "unresolved_lexical_reference",
+      "line": 126,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/DivisorTargets.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 5448
+    },
+    {
+      "consumer": 18945,
+      "end": 10154,
+      "kind": "term_or_other",
+      "line": 203,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/UnitRows.lean",
+      "producer": 18943,
+      "spelling": "column_pos",
+      "start": 10144
+    },
+    {
+      "consumer": 3026,
+      "end": 23973,
+      "kind": "unresolved_lexical_reference",
+      "line": 526,
+      "path": "OAI/NumberTheory/DirichletL/Cusp/WeylRepresentatives.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 23972
+    },
+    {
+      "consumer": 23421,
+      "end": 4069,
+      "kind": "unresolved_lexical_reference",
+      "line": 65,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondFrozenUniformSubset.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 4068
+    },
+    {
+      "consumer": 7923,
+      "end": 4964,
+      "kind": "unresolved_lexical_reference",
+      "line": 101,
+      "path": "OAI/NumberTheory/DirichletL/Detector/SelectedPrimeSums.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 4963
+    },
+    {
+      "consumer": 18713,
+      "end": 19321,
+      "kind": "unresolved_lexical_reference",
+      "line": 392,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/PoissonSource.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 19320
+    },
+    {
+      "consumer": 4628,
+      "end": 1269,
+      "kind": "unresolved_lexical_reference",
+      "line": 32,
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondKernelMeasure.lean",
+      "producer": 14532,
+      "spelling": "q",
+      "start": 1268
+    },
+    {
+      "consumer": 3118,
+      "end": 6317,
+      "kind": "unresolved_lexical_reference",
+      "line": 114,
+      "path": "OAI/NumberTheory/DirichletL/Descent/ActualSecondEnergy.lean",
+      "producer": 18966,
+      "spelling": "hinj",
+      "start": 6313
+    },
+    {
+      "consumer": 13425,
+      "end": 2230,
+      "kind": "unresolved_lexical_reference",
+      "line": 44,
+      "path": "OAI/NumberTheory/DirichletL/Energy/StageMonotonicity.lean",
+      "producer": 14357,
+      "spelling": "mask",
+      "start": 2226
+    },
+    {
+      "consumer": 19107,
+      "end": 21101,
+      "kind": "unresolved_lexical_reference",
+      "line": 456,
+      "path": "OAI/NumberTheory/DirichletL/Mellin/InverseContour.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 21100
+    },
+    {
+      "consumer": 16474,
+      "end": 1086,
+      "kind": "unresolved_lexical_reference",
+      "line": 23,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/PrimeAmplitudeActual.lean",
+      "producer": 16123,
+      "spelling": "H",
+      "start": 1085
+    },
+    {
+      "consumer": 12609,
+      "end": 3345,
+      "kind": "unresolved_lexical_reference",
+      "line": 62,
+      "path": "OAI/NumberTheory/DirichletL/Energy/BandSubtypeTransport.lean",
+      "producer": 2708,
+      "spelling": "L",
+      "start": 3344
+    },
+    {
+      "consumer": 16593,
+      "end": 4374,
+      "kind": "unresolved_lexical_reference",
+      "line": 89,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/PrimeRay.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 4373
+    },
+    {
+      "consumer": 8826,
+      "end": 20030,
+      "kind": "unresolved_lexical_reference",
+      "line": 425,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/ConstantTermSupport.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 20029
+    },
+    {
+      "consumer": 20859,
+      "end": 7807,
+      "kind": "unresolved_lexical_reference",
+      "line": 135,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FiniteProfileExceptionalCommonAsymmetric.lean",
+      "producer": 14533,
+      "spelling": "A",
+      "start": 7806
+    },
+    {
+      "consumer": 13537,
+      "end": 735,
+      "kind": "unresolved_lexical_reference",
+      "line": 19,
+      "path": "OAI/NumberTheory/DirichletL/Energy/ZeroGrowthBounds.lean",
+      "producer": 2708,
+      "spelling": "L",
+      "start": 734
+    },
+    {
+      "consumer": 28981,
+      "end": 35596,
+      "kind": "term_or_other",
+      "line": 628,
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/InitialDensity.lean",
+      "producer": 18795,
+      "spelling": "initial_actual_bin_polynomial_caps",
+      "start": 35562
+    },
+    {
+      "consumer": 14583,
+      "end": 23800,
+      "kind": "unresolved_lexical_reference",
+      "line": 586,
+      "path": "OAI/NumberTheory/DirichletL/GaussSum/GaussianFiberMass.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 23799
+    },
+    {
+      "consumer": 1611,
+      "end": 13491,
+      "kind": "unresolved_lexical_reference",
+      "line": 289,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/LiteralSources.lean",
+      "producer": 16123,
+      "spelling": "H",
+      "start": 13490
+    },
+    {
+      "consumer": 13149,
+      "end": 1957,
+      "kind": "unresolved_lexical_reference",
+      "line": 37,
+      "path": "OAI/NumberTheory/DirichletL/Energy/PaidBands.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 1956
+    },
+    {
+      "consumer": 22023,
+      "end": 1330,
+      "kind": "unresolved_lexical_reference",
+      "line": 25,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FrequencyScaleSupremum.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 1329
+    },
+    {
+      "consumer": 23908,
+      "end": 3608,
+      "kind": "unresolved_lexical_reference",
+      "line": 63,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SourceInputFirstSectorTailPair.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 3607
+    },
+    {
+      "consumer": 1787,
+      "end": 14596,
+      "kind": "unresolved_lexical_reference",
+      "line": 326,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/NormalizedMass.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 14595
+    },
+    {
+      "consumer": 26274,
+      "end": 24449,
+      "kind": "unresolved_lexical_reference",
+      "line": 471,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/DualMiddleExpansion.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 24448
+    },
+    {
+      "consumer": 4270,
+      "end": 2839,
+      "kind": "unresolved_lexical_reference",
+      "line": 53,
+      "path": "OAI/NumberTheory/DirichletL/Descent/OriginalBlock.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 2837
+    },
+    {
+      "consumer": 15956,
+      "end": 3014,
+      "kind": "unresolved_lexical_reference",
+      "line": 58,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/DyadicCentralBudget.lean",
+      "producer": 9676,
+      "spelling": "U",
+      "start": 3013
+    },
+    {
+      "consumer": 20477,
+      "end": 2441,
+      "kind": "unresolved_lexical_reference",
+      "line": 51,
+      "path": "OAI/NumberTheory/DirichletL/Moments/DetectorDictionaryRelativeSlots.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 2440
+    },
+    {
+      "consumer": 16228,
+      "end": 3363,
+      "kind": "unresolved_lexical_reference",
+      "line": 64,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/InverseAmplificationScaleSup.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 3362
+    },
+    {
+      "consumer": 19512,
+      "end": 17516,
+      "kind": "unresolved_lexical_reference",
+      "line": 312,
+      "path": "OAI/NumberTheory/DirichletL/Moments/AllocatedChildCapacity.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 17515
+    },
+    {
+      "consumer": 25351,
+      "end": 2147,
+      "kind": "unresolved_lexical_reference",
+      "line": 35,
+      "path": "OAI/NumberTheory/DirichletL/PrimeRows/MarkedContinuation.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 2146
+    },
+    {
+      "consumer": 11859,
+      "end": 25237,
+      "kind": "unresolved_lexical_reference",
+      "line": 493,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/SmoothCuspCutoffs.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 25236
+    },
+    {
+      "consumer": 26617,
+      "end": 24503,
+      "kind": "unresolved_lexical_reference",
+      "line": 529,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/LogarithmicLoss.lean",
+      "producer": 2707,
+      "spelling": "U",
+      "start": 24502
+    },
+    {
+      "consumer": 8252,
+      "end": 5407,
+      "kind": "unresolved_lexical_reference",
+      "line": 94,
+      "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseMarkedReferenceSourceEnergy.lean",
+      "producer": 9676,
+      "spelling": "U",
+      "start": 5406
+    },
+    {
+      "consumer": 21532,
+      "end": 2507,
+      "kind": "unresolved_lexical_reference",
+      "line": 43,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FirstNonexceptionalFixedWeightSum.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 2506
+    },
+    {
+      "consumer": 1339,
+      "end": 17099,
+      "kind": "unresolved_lexical_reference",
+      "line": 344,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/FrequencyCutoffs.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 17098
+    },
+    {
+      "consumer": 3961,
+      "end": 8388,
+      "kind": "unresolved_lexical_reference",
+      "line": 138,
+      "path": "OAI/NumberTheory/DirichletL/Descent/FirstWholeTail.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 8386
+    },
+    {
+      "consumer": 28396,
+      "end": 2267,
+      "kind": "unresolved_lexical_reference",
+      "line": 46,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/RowReindex.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 2266
+    },
+    {
+      "consumer": 4774,
+      "end": 3358,
+      "kind": "unresolved_lexical_reference",
+      "line": 64,
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondSourceSize.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 3356
+    },
+    {
+      "consumer": 28666,
+      "end": 11534,
+      "kind": "unresolved_lexical_reference",
+      "line": 177,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/UniformSieve.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 11533
+    },
+    {
+      "consumer": 12713,
+      "end": 8873,
+      "kind": "unresolved_lexical_reference",
+      "line": 138,
+      "path": "OAI/NumberTheory/DirichletL/Energy/CanonicalLowPhysical.lean",
+      "producer": 20755,
+      "spelling": "height",
+      "start": 8867
+    },
+    {
+      "consumer": 14029,
+      "end": 25061,
+      "kind": "term_or_other",
+      "line": 504,
+      "path": "OAI/NumberTheory/DirichletL/GaussSum/ActiveReindexing.lean",
+      "producer": 28791,
+      "spelling": "freePrimaryPrime",
+      "start": 25045
+    },
+    {
+      "consumer": 19108,
+      "end": 22061,
+      "kind": "unresolved_lexical_reference",
+      "line": 473,
+      "path": "OAI/NumberTheory/DirichletL/Mellin/InverseContour.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 22060
+    },
+    {
+      "consumer": 12787,
+      "end": 601,
+      "kind": "unresolved_lexical_reference",
+      "line": 16,
+      "path": "OAI/NumberTheory/DirichletL/Energy/CappedRequests.lean",
+      "producer": 2708,
+      "spelling": "L",
+      "start": 600
+    },
+    {
+      "consumer": 4299,
+      "end": 2627,
+      "kind": "unresolved_lexical_reference",
+      "line": 60,
+      "path": "OAI/NumberTheory/DirichletL/Descent/PhysicalExponents.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 2626
+    },
+    {
+      "consumer": 2140,
+      "end": 10269,
+      "kind": "unresolved_lexical_reference",
+      "line": 235,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/RankMargins.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 10268
+    },
+    {
+      "consumer": 26007,
+      "end": 12209,
+      "kind": "unresolved_lexical_reference",
+      "line": 264,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/AnnularRecursion.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 12208
+    },
+    {
+      "consumer": 17042,
+      "end": 9122,
+      "kind": "unresolved_lexical_reference",
+      "line": 201,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/ClippingProfiles.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 9120
+    },
+    {
+      "consumer": 22244,
+      "end": 2603,
+      "kind": "unresolved_lexical_reference",
+      "line": 48,
+      "path": "OAI/NumberTheory/DirichletL/Moments/NaturalFixedRaySourceCapacity.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 2602
+    },
+    {
+      "consumer": 23623,
+      "end": 8913,
+      "kind": "unresolved_lexical_reference",
+      "line": 151,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondScaled.lean",
+      "producer": 2708,
+      "spelling": "L",
+      "start": 8912
+    },
+    {
+      "consumer": 19307,
+      "end": 22922,
+      "kind": "unresolved_lexical_reference",
+      "line": 442,
+      "path": "OAI/NumberTheory/DirichletL/Mellin/UniformKernelBounds.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 22920
+    },
+    {
+      "consumer": 17755,
+      "end": 2488,
+      "kind": "unresolved_lexical_reference",
+      "line": 56,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialKernelBridge.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 2487
+    },
+    {
+      "consumer": 9166,
+      "end": 9038,
+      "kind": "unresolved_lexical_reference",
+      "line": 203,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/CubeEigenrelation.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 9036
+    },
+    {
+      "consumer": 13335,
+      "end": 5456,
+      "kind": "unresolved_lexical_reference",
+      "line": 91,
+      "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceRobustBounded.lean",
+      "producer": 14533,
+      "spelling": "A",
+      "start": 5455
+    },
+    {
+      "consumer": 27842,
+      "end": 604,
+      "kind": "unresolved_lexical_reference",
+      "line": 14,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/FamilyFactorization.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 603
+    },
+    {
+      "consumer": 18964,
+      "end": 4590,
+      "kind": "unresolved_lexical_reference",
+      "line": 114,
+      "path": "OAI/NumberTheory/DirichletL/Mellin/CompactScale.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 4589
+    },
+    {
+      "consumer": 707,
+      "end": 17236,
+      "kind": "unresolved_lexical_reference",
+      "line": 357,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/ArithmeticBins.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 17234
+    },
+    {
+      "consumer": 4049,
+      "end": 8856,
+      "kind": "unresolved_lexical_reference",
+      "line": 123,
+      "path": "OAI/NumberTheory/DirichletL/Descent/GlobalPriorityFixedChildStep.lean",
+      "producer": 18966,
+      "spelling": "hinj",
+      "start": 8852
+    },
+    {
+      "consumer": 4505,
+      "end": 5106,
+      "kind": "unresolved_lexical_reference",
+      "line": 68,
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondBlockEnergyWindowOrder.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 5104
+    },
+    {
+      "consumer": 29231,
+      "end": 29305,
+      "kind": "unresolved_lexical_reference",
+      "line": 585,
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/ThetaNonvanishing.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 29304
+    },
+    {
+      "consumer": 12834,
+      "end": 1831,
+      "kind": "unresolved_lexical_reference",
+      "line": 41,
+      "path": "OAI/NumberTheory/DirichletL/Energy/DeletedChildCapacity.lean",
+      "producer": 9676,
+      "spelling": "U",
+      "start": 1830
+    },
+    {
+      "consumer": 17028,
+      "end": 13985,
+      "kind": "unresolved_lexical_reference",
+      "line": 246,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/CanonicalShortAttachment.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 13984
+    },
+    {
+      "consumer": 6584,
+      "end": 5373,
+      "kind": "unresolved_lexical_reference",
+      "line": 109,
+      "path": "OAI/NumberTheory/DirichletL/Detector/IdealMultiplicative.lean",
+      "producer": 9676,
+      "spelling": "w",
+      "start": 5372
+    },
+    {
+      "consumer": 28741,
+      "end": 31418,
+      "kind": "unresolved_lexical_reference",
+      "line": 623,
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/BranchDecoding.lean",
+      "producer": 14532,
+      "spelling": "q",
+      "start": 31417
+    },
+    {
+      "consumer": 12757,
+      "end": 18423,
+      "kind": "unresolved_lexical_reference",
+      "line": 288,
+      "path": "OAI/NumberTheory/DirichletL/Energy/CanonicalRightSourceColumn.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 18422
+    },
+    {
+      "consumer": 15842,
+      "end": 740,
+      "kind": "unresolved_lexical_reference",
+      "line": 20,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/DetectorRowwisePolynomial.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 739
+    },
+    {
+      "consumer": 3301,
+      "end": 923,
+      "kind": "unresolved_lexical_reference",
+      "line": 23,
+      "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalReopeningHeight.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 922
+    },
+    {
+      "consumer": 20159,
+      "end": 4357,
+      "kind": "unresolved_lexical_reference",
+      "line": 78,
+      "path": "OAI/NumberTheory/DirichletL/Moments/CommonMaskEnergy.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 4356
+    },
+    {
+      "consumer": 21526,
+      "end": 20650,
+      "kind": "unresolved_lexical_reference",
+      "line": 311,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FirstNestedSeededGaussianPower.lean",
+      "producer": 2707,
+      "spelling": "U",
+      "start": 20649
+    },
+    {
+      "consumer": 6277,
+      "end": 2894,
+      "kind": "unresolved_lexical_reference",
+      "line": 59,
+      "path": "OAI/NumberTheory/DirichletL/Detector/HighEulerGeneral.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 2892
+    },
+    {
+      "consumer": 12667,
+      "end": 4991,
+      "kind": "unresolved_lexical_reference",
+      "line": 85,
+      "path": "OAI/NumberTheory/DirichletL/Energy/CanonicalErrorPaid.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 4990
+    },
+    {
+      "consumer": 1914,
+      "end": 18168,
+      "kind": "unresolved_lexical_reference",
+      "line": 347,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/PooledRows.lean",
+      "producer": 18966,
+      "spelling": "hinj",
+      "start": 18164
+    },
+    {
+      "consumer": 25698,
+      "end": 777,
+      "kind": "unresolved_lexical_reference",
+      "line": 18,
+      "path": "OAI/NumberTheory/DirichletL/PrimeRows/SliceIntegral.lean",
+      "producer": 14532,
+      "spelling": "q",
+      "start": 776
+    },
+    {
+      "consumer": 9122,
+      "end": 15269,
+      "kind": "unresolved_lexical_reference",
+      "line": 334,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/CubeCuspAverage.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 15268
+    },
+    {
+      "consumer": 23558,
+      "end": 2335,
+      "kind": "unresolved_lexical_reference",
+      "line": 37,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondRadicalBlock.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 2334
+    },
+    {
+      "consumer": 25934,
+      "end": 30266,
+      "kind": "unresolved_lexical_reference",
+      "line": 619,
+      "path": "OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.lean",
+      "producer": 14533,
+      "spelling": "A",
+      "start": 30265
+    },
+    {
+      "consumer": 6988,
+      "end": 6348,
+      "kind": "unresolved_lexical_reference",
+      "line": 110,
+      "path": "OAI/NumberTheory/DirichletL/Detector/LowPeriodFilter.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 6347
+    },
+    {
+      "consumer": 2558,
+      "end": 5875,
+      "kind": "unresolved_lexical_reference",
+      "line": 140,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/SecondPoisson.lean",
+      "producer": 2709,
+      "spelling": "E",
+      "start": 5874
+    },
+    {
+      "consumer": 1250,
+      "end": 8540,
+      "kind": "unresolved_lexical_reference",
+      "line": 205,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/FixedProfiles.lean",
+      "producer": 2707,
+      "spelling": "U",
+      "start": 8539
+    },
+    {
+      "consumer": 7923,
+      "end": 3999,
+      "kind": "unresolved_lexical_reference",
+      "line": 83,
+      "path": "OAI/NumberTheory/DirichletL/Detector/SelectedPrimeSums.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 3998
+    },
+    {
+      "consumer": 27982,
+      "end": 1209,
+      "kind": "unresolved_lexical_reference",
+      "line": 24,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/KernelAdmissible.lean",
+      "producer": 2604,
+      "spelling": "windows",
+      "start": 1202
+    },
+    {
+      "consumer": 25468,
+      "end": 985,
+      "kind": "unresolved_lexical_reference",
+      "line": 20,
+      "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorTransport.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 984
+    },
+    {
+      "consumer": 29066,
+      "end": 15036,
+      "kind": "unresolved_lexical_reference",
+      "line": 346,
+      "path": "OAI/NumberTheory/DirichletL/RowCompletion/PolynomialHeight.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 15035
+    },
+    {
+      "consumer": 22063,
+      "end": 2383,
+      "kind": "term_or_other",
+      "line": 45,
+      "path": "OAI/NumberTheory/DirichletL/Moments/HeckeCancellation.lean",
+      "producer": 22060,
+      "spelling": "densityControl",
+      "start": 2369
+    },
+    {
+      "consumer": 3969,
+      "end": 1465,
+      "kind": "unresolved_lexical_reference",
+      "line": 37,
+      "path": "OAI/NumberTheory/DirichletL/Descent/FreshWindows.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 1464
+    },
+    {
+      "consumer": 23630,
+      "end": 1422,
+      "kind": "unresolved_lexical_reference",
+      "line": 29,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondSectorColumns.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 1421
+    },
+    {
+      "consumer": 13344,
+      "end": 5735,
+      "kind": "unresolved_lexical_reference",
+      "line": 98,
+      "path": "OAI/NumberTheory/DirichletL/Energy/ReferenceRobustPower.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 5733
+    },
+    {
+      "consumer": 11889,
+      "end": 24203,
+      "kind": "unresolved_lexical_reference",
+      "line": 460,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/SmoothSummands.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 24202
+    },
+    {
+      "consumer": 15582,
+      "end": 2752,
+      "kind": "unresolved_lexical_reference",
+      "line": 57,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/DetectorCoefficientBounds.lean",
+      "producer": 9676,
+      "spelling": "U",
+      "start": 2751
+    },
+    {
+      "consumer": 7947,
+      "end": 1093,
+      "kind": "unresolved_lexical_reference",
+      "line": 26,
+      "path": "OAI/NumberTheory/DirichletL/Detector/SixthMask.lean",
+      "producer": 2708,
+      "spelling": "L",
+      "start": 1092
+    },
+    {
+      "consumer": 1519,
+      "end": 14286,
+      "kind": "unresolved_lexical_reference",
+      "line": 287,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/IntegratedTransfer.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 14285
+    },
+    {
+      "consumer": 19408,
+      "end": 3087,
+      "kind": "unresolved_lexical_reference",
+      "line": 70,
+      "path": "OAI/NumberTheory/DirichletL/Moments/ActiveSource.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 3086
+    },
+    {
+      "consumer": 23089,
+      "end": 4174,
+      "kind": "unresolved_lexical_reference",
+      "line": 92,
+      "path": "OAI/NumberTheory/DirichletL/Moments/ScaleSupremum.lean",
+      "producer": 2709,
+      "spelling": "E",
+      "start": 4173
+    },
+    {
+      "consumer": 4500,
+      "end": 876,
+      "kind": "unresolved_lexical_reference",
+      "line": 18,
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondBalancedSource.lean",
+      "producer": 2708,
+      "spelling": "L",
+      "start": 875
+    },
+    {
+      "consumer": 15966,
+      "end": 4340,
+      "kind": "unresolved_lexical_reference",
+      "line": 92,
+      "path": "OAI/NumberTheory/DirichletL/Hecke/DyadicContour.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 4339
+    },
+    {
+      "consumer": 27013,
+      "end": 30453,
+      "kind": "unresolved_lexical_reference",
+      "line": 572,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/SpatialDerivatives.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 30452
+    },
+    {
+      "consumer": 5069,
+      "end": 666,
+      "kind": "unresolved_lexical_reference",
+      "line": 16,
+      "path": "OAI/NumberTheory/DirichletL/Detector/CentralAllSlots.lean",
+      "producer": 18986,
+      "spelling": "W",
+      "start": 665
+    },
+    {
+      "consumer": 28530,
+      "end": 3844,
+      "kind": "term_or_other",
+      "line": 65,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/SourceSum.lean",
+      "producer": 28529,
+      "spelling": "actualPhysicalReflectedRow",
+      "start": 3818
+    },
+    {
+      "consumer": 8350,
+      "end": 3697,
+      "kind": "unresolved_lexical_reference",
+      "line": 66,
+      "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseRawReference.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 3696
+    },
+    {
+      "consumer": 18666,
+      "end": 10486,
+      "kind": "unresolved_lexical_reference",
+      "line": 200,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/LogarithmicBins.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 10484
+    },
+    {
+      "consumer": 27530,
+      "end": 32718,
+      "kind": "unresolved_lexical_reference",
+      "line": 679,
+      "path": "OAI/NumberTheory/DirichletL/Reciprocity/RamifiedSymbol.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 32717
+    },
+    {
+      "consumer": 22435,
+      "end": 4650,
+      "kind": "unresolved_lexical_reference",
+      "line": 83,
+      "path": "OAI/NumberTheory/DirichletL/Moments/OriginalCommonHarmonic.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 4649
+    },
+    {
+      "consumer": 27544,
+      "end": 2582,
+      "kind": "unresolved_lexical_reference",
+      "line": 44,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/Actual.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 2581
+    },
+    {
+      "consumer": 12510,
+      "end": 6554,
+      "kind": "unresolved_lexical_reference",
+      "line": 115,
+      "path": "OAI/NumberTheory/DirichletL/Energy/AllocatedChildren.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 6553
+    },
+    {
+      "consumer": 10296,
+      "end": 29782,
+      "kind": "term_or_other",
+      "line": 607,
+      "path": "OAI/NumberTheory/DirichletL/Eisenstein/HyperbolicVolume.lean",
+      "producer": 1458,
+      "spelling": "globalSecondFixedTriple",
+      "start": 29759
+    },
+    {
+      "consumer": 19882,
+      "end": 19081,
+      "kind": "unresolved_lexical_reference",
+      "line": 331,
+      "path": "OAI/NumberTheory/DirichletL/Moments/AmplifiedChildWidth.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 19080
+    },
+    {
+      "consumer": 18928,
+      "end": 29944,
+      "kind": "unresolved_lexical_reference",
+      "line": 501,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/UniformPolynomialHeight.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 29943
+    },
+    {
+      "consumer": 20517,
+      "end": 2575,
+      "kind": "unresolved_lexical_reference",
+      "line": 63,
+      "path": "OAI/NumberTheory/DirichletL/Moments/DetectorEnergyInitialState.lean",
+      "producer": 20755,
+      "spelling": "reverse",
+      "start": 2568
+    },
+    {
+      "consumer": 23551,
+      "end": 11064,
+      "kind": "unresolved_lexical_reference",
+      "line": 198,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondPhysicalLedger.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 11063
+    },
+    {
+      "consumer": 4863,
+      "end": 4241,
+      "kind": "unresolved_lexical_reference",
+      "line": 79,
+      "path": "OAI/NumberTheory/DirichletL/Descent/Sharp.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 4240
+    },
+    {
+      "consumer": 28199,
+      "end": 5588,
+      "kind": "unresolved_lexical_reference",
+      "line": 103,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/Norms.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 5587
+    },
+    {
+      "consumer": 13577,
+      "end": 2034,
+      "kind": "unresolved_lexical_reference",
+      "line": 46,
+      "path": "OAI/NumberTheory/DirichletL/Energy/ZeroGrowthReserve.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 2033
+    },
+    {
+      "consumer": 19807,
+      "end": 1895,
+      "kind": "unresolved_lexical_reference",
+      "line": 40,
+      "path": "OAI/NumberTheory/DirichletL/Moments/AmplificationShortening.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 1893
+    },
+    {
+      "consumer": 1245,
+      "end": 36610,
+      "kind": "unresolved_lexical_reference",
+      "line": 660,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/FirstPassage.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 36608
+    },
+    {
+      "consumer": 7564,
+      "end": 71389,
+      "kind": "unresolved_lexical_reference",
+      "line": 1136,
+      "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean",
+      "producer": 2723,
+      "spelling": "R",
+      "start": 71388
+    },
+    {
+      "consumer": 12757,
+      "end": 20551,
+      "kind": "unresolved_lexical_reference",
+      "line": 321,
+      "path": "OAI/NumberTheory/DirichletL/Energy/CanonicalRightSourceColumn.lean",
+      "producer": 15746,
+      "spelling": "prime",
+      "start": 20546
+    },
+    {
+      "consumer": 22148,
+      "end": 4386,
+      "kind": "unresolved_lexical_reference",
+      "line": 76,
+      "path": "OAI/NumberTheory/DirichletL/Moments/InductionEnergy.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 4385
+    },
+    {
+      "consumer": 18053,
+      "end": 11484,
+      "kind": "unresolved_lexical_reference",
+      "line": 232,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialQuotientGeometry.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 11483
+    },
+    {
+      "consumer": 27529,
+      "end": 31845,
+      "kind": "unresolved_lexical_reference",
+      "line": 658,
+      "path": "OAI/NumberTheory/DirichletL/Reciprocity/RamifiedSymbol.lean",
+      "producer": 14533,
+      "spelling": "A",
+      "start": 31844
+    },
+    {
+      "consumer": 18445,
+      "end": 19028,
+      "kind": "unresolved_lexical_reference",
+      "line": 304,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/WholePriorityRapidTail.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 19027
+    },
+    {
+      "consumer": 25541,
+      "end": 2051,
+      "kind": "unresolved_lexical_reference",
+      "line": 35,
+      "path": "OAI/NumberTheory/DirichletL/PrimeRows/NormalizedTransportSaving.lean",
+      "producer": 9676,
+      "spelling": "sigma",
+      "start": 2046
+    },
+    {
+      "consumer": 22653,
+      "end": 1446,
+      "kind": "unresolved_lexical_reference",
+      "line": 39,
+      "path": "OAI/NumberTheory/DirichletL/Moments/RadialEligibleEnergy.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 1445
+    },
+    {
+      "consumer": 5356,
+      "end": 9730,
+      "kind": "unresolved_lexical_reference",
+      "line": 148,
+      "path": "OAI/NumberTheory/DirichletL/Detector/FinalAssemblyHigh.lean",
+      "producer": 15736,
+      "spelling": "u",
+      "start": 9729
+    },
+    {
+      "consumer": 23506,
+      "end": 8734,
+      "kind": "unresolved_lexical_reference",
+      "line": 137,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondNonexceptionalCost.lean",
+      "producer": 14535,
+      "spelling": "D",
+      "start": 8733
+    },
+    {
+      "consumer": 3076,
+      "end": 2142,
+      "kind": "unresolved_lexical_reference",
+      "line": 40,
+      "path": "OAI/NumberTheory/DirichletL/Descent/ActualChildStateRadius.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 2140
+    },
+    {
+      "consumer": 1148,
+      "end": 20985,
+      "kind": "unresolved_lexical_reference",
+      "line": 444,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/DyadicKernel.lean",
+      "producer": 14532,
+      "spelling": "q",
+      "start": 20984
+    },
+    {
+      "consumer": 4703,
+      "end": 617,
+      "kind": "unresolved_lexical_reference",
+      "line": 16,
+      "path": "OAI/NumberTheory/DirichletL/Descent/SecondProfileIdentity.lean",
+      "producer": 14532,
+      "spelling": "q",
+      "start": 616
+    },
+    {
+      "consumer": 17438,
+      "end": 2320,
+      "kind": "unresolved_lexical_reference",
+      "line": 49,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialEnergyCaller.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 2318
+    },
+    {
+      "consumer": 24867,
+      "end": 5225,
+      "kind": "unresolved_lexical_reference",
+      "line": 111,
+      "path": "OAI/NumberTheory/DirichletL/PrimeLogProfile.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 5224
+    },
+    {
+      "consumer": 3162,
+      "end": 3600,
+      "kind": "unresolved_lexical_reference",
+      "line": 77,
+      "path": "OAI/NumberTheory/DirichletL/Descent/Canonical.lean",
+      "producer": 14534,
+      "spelling": "B",
+      "start": 3599
+    },
+    {
+      "consumer": 17413,
+      "end": 3757,
+      "kind": "unresolved_lexical_reference",
+      "line": 75,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialDyadicAssemblyTail.lean",
+      "producer": 10503,
+      "spelling": "pool",
+      "start": 3753
+    },
+    {
+      "consumer": 18126,
+      "end": 8518,
+      "kind": "unresolved_lexical_reference",
+      "line": 130,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialRetainedWindow.lean",
+      "producer": 18966,
+      "spelling": "H",
+      "start": 8517
+    },
+    {
+      "consumer": 23331,
+      "end": 12539,
+      "kind": "unresolved_lexical_reference",
+      "line": 227,
+      "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean",
+      "producer": 19082,
+      "spelling": "W",
+      "start": 12538
+    },
+    {
+      "consumer": 4077,
+      "end": 1929,
+      "kind": "unresolved_lexical_reference",
+      "line": 33,
+      "path": "OAI/NumberTheory/DirichletL/Descent/GlobalPriorityTailCollapse.lean",
+      "producer": 16123,
+      "spelling": "hp",
+      "start": 1927
+    },
+    {
+      "consumer": 13554,
+      "end": 2799,
+      "kind": "unresolved_lexical_reference",
+      "line": 50,
+      "path": "OAI/NumberTheory/DirichletL/Energy/ZeroGrowthHighBound.lean",
+      "producer": 19564,
+      "spelling": "X\u2082",
+      "start": 2795
+    },
+    {
+      "consumer": 4426,
+      "end": 3244,
+      "kind": "unresolved_lexical_reference",
+      "line": 55,
+      "path": "OAI/NumberTheory/DirichletL/Descent/ReopenedOriginalRow.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 3243
+    },
+    {
+      "consumer": 17754,
+      "end": 2128,
+      "kind": "unresolved_lexical_reference",
+      "line": 47,
+      "path": "OAI/NumberTheory/DirichletL/Inversion/InitialKernelBridge.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 2127
+    },
+    {
+      "consumer": 25295,
+      "end": 4152,
+      "kind": "unresolved_lexical_reference",
+      "line": 71,
+      "path": "OAI/NumberTheory/DirichletL/PrimeRows/HighFromMoments.lean",
+      "producer": 15736,
+      "spelling": "u",
+      "start": 4151
+    },
+    {
+      "consumer": 22944,
+      "end": 1595,
+      "kind": "unresolved_lexical_reference",
+      "line": 37,
+      "path": "OAI/NumberTheory/DirichletL/Moments/ReflectionWeightedEnergy.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 1594
+    },
+    {
+      "consumer": 26063,
+      "end": 26624,
+      "kind": "unresolved_lexical_reference",
+      "line": 517,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/CoefficientCancellation.lean",
+      "producer": 14553,
+      "spelling": "r",
+      "start": 26623
+    },
+    {
+      "consumer": 22716,
+      "end": 5771,
+      "kind": "unresolved_lexical_reference",
+      "line": 95,
+      "path": "OAI/NumberTheory/DirichletL/Moments/RayMaskedFloorNatural.lean",
+      "producer": 14533,
+      "spelling": "A",
+      "start": 5770
+    },
+    {
+      "consumer": 19405,
+      "end": 1803,
+      "kind": "unresolved_lexical_reference",
+      "line": 44,
+      "path": "OAI/NumberTheory/DirichletL/Moments/ActiveSource.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 1802
+    },
+    {
+      "consumer": 18961,
+      "end": 32647,
+      "kind": "unresolved_lexical_reference",
+      "line": 571,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/UnitRows.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 32646
+    },
+    {
+      "consumer": 1058,
+      "end": 24723,
+      "kind": "unresolved_lexical_reference",
+      "line": 483,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/DensityBudgets.lean",
+      "producer": 18986,
+      "spelling": "S",
+      "start": 24722
+    },
+    {
+      "consumer": 27716,
+      "end": 10370,
+      "kind": "unresolved_lexical_reference",
+      "line": 159,
+      "path": "OAI/NumberTheory/DirichletL/Reflection/CompletedCanonicalEnergyUniformDegree.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 10369
+    },
+    {
+      "consumer": 18688,
+      "end": 26302,
+      "kind": "unresolved_lexical_reference",
+      "line": 512,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/LogarithmicBins.lean",
+      "producer": 19082,
+      "spelling": "F",
+      "start": 26301
+    },
+    {
+      "consumer": 18809,
+      "end": 4410,
+      "kind": "unresolved_lexical_reference",
+      "line": 115,
+      "path": "OAI/NumberTheory/DirichletL/MeanSquare/SourceTransfer.lean",
+      "producer": 2707,
+      "spelling": "U",
+      "start": 4409
+    },
+    {
+      "environment_barrier": true,
+      "kind": "other:potential_generated_realization",
+      "producer": 1914
+    },
+    {
+      "consumer": 20851,
+      "end": 3493,
+      "kind": "unresolved_lexical_reference",
+      "line": 58,
+      "path": "OAI/NumberTheory/DirichletL/Moments/FiniteProfileExceptionalAmplitude.lean",
+      "producer": 2708,
+      "spelling": "L",
+      "start": 3492
+    },
+    {
+      "consumer": 1780,
+      "end": 5813,
+      "kind": "unresolved_lexical_reference",
+      "line": 146,
+      "path": "OAI/NumberTheory/DirichletL/CubicSieve/NormalizedMass.lean",
+      "producer": 18966,
+      "spelling": "hinj",
+      "start": 5809
+    },
+    {
+      "consumer": 27062,
+      "end": 7846,
+      "kind": "unresolved_lexical_reference",
+      "line": 188,
+      "path": "OAI/NumberTheory/DirichletL/QuadraticSieve/TruncatedSecondTransfer.lean",
+      "producer": 27261,
+      "spelling": "K",
+      "start": 7845
+    },
+    {
+      "consumer": 5631,
+      "end": 1520,
+      "kind": "unresolved_lexical_reference",
+      "line": 36,
+      "path": "OAI/NumberTheory/DirichletL/Detector/GaussianSummation.lean",
+      "producer": 18966,
+      "spelling": "hp",
+      "start": 1518
+    }
+  ]
+}

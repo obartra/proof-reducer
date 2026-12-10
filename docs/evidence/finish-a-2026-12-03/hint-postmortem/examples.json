@@ -1,0 +1,754 @@
+[
+  {
+    "project": "grh",
+    "trial": 4,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 18998,
+        "compiled_records": 1,
+        "end": 6901,
+        "leanlean_tokens": 15,
+        "lines": 2,
+        "module": "New.Reduction.IntegralTargetForms",
+        "names": [
+          "New.Data.volume_targetLattice"
+        ],
+        "path": "src/New/Reduction/IntegralTargetForms.lean",
+        "start": 6681,
+        "surviving_references": [
+          298
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/trial-0004.json",
+    "trial_sha256": "4d291a2fe74228fa115e9a668b4a1db59d06babf11e7b55e46eb42d29c6473c1",
+    "log_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/1796270717839833000-build-modules.log",
+    "log_sha256": "9dddf3de6250173b3887f19b530c2277e314e9f7c063041f225d99ff03ef3b8e",
+    "exact_error_headers": [
+      "error: src/New/Determinant/Twist/LongForms.lean:237:4: `simp` made no progress"
+    ],
+    "exact_diagnostic": "error: src/New/Determinant/Twist/LongForms.lean:237:4: `simp` made no progress",
+    "hints": [
+      {
+        "after": "[]",
+        "before": "[volume_targetLattice]",
+        "command_end": 15947,
+        "command_id": 17986,
+        "command_start": 12864,
+        "end": 15244,
+        "file": "src/New/Determinant/Twist/LongForms.lean",
+        "line": 237,
+        "module": "New.Determinant.Twist.LongForms",
+        "parser_node": {
+          "atom": "simp",
+          "end": 2380,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 2348
+        },
+        "source_sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+        "start": 15222,
+        "stripped_entries": [
+          "volume_targetLattice"
+        ],
+        "tactic": "simp"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": null
+  },
+  {
+    "project": "grh",
+    "trial": 5,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 16686,
+        "compiled_records": 1,
+        "end": 3111,
+        "leanlean_tokens": 40,
+        "lines": 2,
+        "module": "New.Derivatives.Sharpness.BoundAttained",
+        "names": [
+          "New.copyEmbedding_apply"
+        ],
+        "path": "src/New/Derivatives/Sharpness/BoundAttained.lean",
+        "start": 2991,
+        "surviving_references": [
+          284,
+          285
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/trial-0005.json",
+    "trial_sha256": "cf3a5e3fb7b0968fbc1e0cbe3575b29caa9da81e8288888c834f531e3306fb22",
+    "log_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/1796270764491310000-build-modules.log",
+    "log_sha256": "676899479cbc766b83834e106a9f9ae9a3df7ad2b91466c5f17fdf7a8c06b140",
+    "exact_error_headers": [
+      "error: src/New/Derivatives/Sharpness/BoundAttained.lean:66:58: unsolved goals",
+      "error: src/New/Derivatives/Sharpness/BoundAttained.lean:109:94: unsolved goals"
+    ],
+    "exact_diagnostic": "error: src/New/Derivatives/Sharpness/BoundAttained.lean:66:58: unsolved goals\nX : Type\nk : \u2115\n\u03b1 : Fin k \u2192 X \u00d7 Unit \u2192\u2080 \u2115\nx : X\nb b' : Fin k\nx\u271d : b' \u2208 univ\nhb' : b' \u2260 b\n\u22a2 \u2200 (x_1 : X) (x_2 : Unit), \u00ac(copyEmbedding b') (x_1, x_2) = (x, b, ())\nwarning: src/New/Derivatives/Sharpness/BoundAttained.lean:66:67: This simp argument is unused:\n  hb'\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nerror: src/New/Derivatives/Sharpness/BoundAttained.lean:109:94: unsolved goals\np : \u2115\ninst\u271d\u00b2 : Fact (Nat.Prime p)\ninst\u271d\u00b9 : PadicPlace p\nX : Type\ninst\u271d : Fintype X\nk : \u2115\nf : \u2102 \u2192 \u2102\n\u03bc : X \u2192 \u2102\nb : Fin k\n\u22a2 \u2211 x, C (\u03b9\u209a (\u03bc x)) * MvPowerSeries.X (x, b, ()) =\n    \u2211 x, C (\u03b9\u209a (\u03bc x)) * MvPowerSeries.X ((copyEmbedding b) (x, PUnit.unit))",
+    "hints": [
+      {
+        "after": "[hb']",
+        "before": "[copyEmbedding_apply, hb']",
+        "command_end": 3847,
+        "command_id": 16688,
+        "command_start": 3387,
+        "end": 3846,
+        "file": "src/New/Derivatives/Sharpness/BoundAttained.lean",
+        "line": 67,
+        "module": "New.Derivatives.Sharpness.BoundAttained",
+        "parser_node": {
+          "atom": "simp",
+          "end": 459,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 428
+        },
+        "source_sha256": "fd5b21ed07040d9077846b2cb5486b13dc4f139e640fb8a6d2a96f02a344c8d1",
+        "start": 3820,
+        "stripped_entries": [
+          "copyEmbedding_apply"
+        ],
+        "tactic": "simp"
+      },
+      {
+        "after": "[linearSeries, sum_prod_type, smul_eq_C_mul]",
+        "before": "[linearSeries, copyEmbedding_apply, sum_prod_type, smul_eq_C_mul]",
+        "command_end": 6905,
+        "command_id": 16690,
+        "command_start": 5530,
+        "end": 6547,
+        "file": "src/New/Derivatives/Sharpness/BoundAttained.lean",
+        "line": 111,
+        "module": "New.Derivatives.Sharpness.BoundAttained",
+        "parser_node": {
+          "atom": "simp",
+          "end": 1017,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 947
+        },
+        "source_sha256": "fd5b21ed07040d9077846b2cb5486b13dc4f139e640fb8a6d2a96f02a344c8d1",
+        "start": 6482,
+        "stripped_entries": [
+          "copyEmbedding_apply"
+        ],
+        "tactic": "simp"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  },
+  {
+    "project": "grh",
+    "trial": 7,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 16170,
+        "compiled_records": 1,
+        "end": 11793,
+        "leanlean_tokens": 81,
+        "lines": 3,
+        "module": "New.Congruences.Selmer.OneSystem",
+        "names": [
+          "New.Selmer.relationMatrix_apply"
+        ],
+        "path": "src/New/Congruences/Selmer/OneSystem.lean",
+        "start": 11543,
+        "surviving_references": [
+          279
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/trial-0007.json",
+    "trial_sha256": "52a524ad58c1390a7ddc1d91a33e4af10fc4b95e4f14af75181ce556e9c5eeaa",
+    "log_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/1796270824894396000-build-modules.log",
+    "log_sha256": "e3c6e3893abecd7ac68103b1be35d2ccbcfa30faafb02385b4d23a100bf5a9f7",
+    "exact_error_headers": [
+      "error: src/New/Congruences/Selmer/OneSystem.lean:221:73: unsolved goals"
+    ],
+    "exact_diagnostic": "error: src/New/Congruences/Selmer/OneSystem.lean:221:73: unsolved goals\n\u0393 \ud835\udca2 n \u039b O B : Type\ninst\u271d\u2076 : Fintype \ud835\udca2\ninst\u271d\u2075 : Fintype n\ninst\u271d\u2074 : DecidableEq n\ninst\u271d\u00b3 : CommRing \u039b\ninst\u271d\u00b2 : CommRing O\ninst\u271d\u00b9 : AddCommGroup B\ninst\u271d : Module O B\n\u03c0 : \u0393 \u2192 \ud835\udca2\nR : Set (\u0393 \u2192\u2080 Matrix n n \u039b)\nev : \u039b \u2192+* O\nw : \ud835\udca2 \u00d7 n \u2192 B\n\u22a2 (\u2200 (a : \u0393 \u2192\u2080 Matrix n n \u039b) (b : a \u2208 R) (b_1 : n), \u2211 j, ev (relationMatrix \u03c0 R (\u27e8a, b\u27e9, b_1) j) \u2022 w j = 0) \u2194\n    \u2200 \u2983x : \u0393 \u2192\u2080 Matrix n n \u039b\u2984, x \u2208 R \u2192 \u2200 (x_1 : n), \u2211 c, ev ((Finsupp.mapDomain \u03c0 x) c.1 x_1 c.2) \u2022 w c = 0",
+    "hints": [
+      {
+        "after": "[mem_matrixKernel, mem_obeying, Set.forall_mem_image, Prod.forall, Subtype.forall, funext_iff, \u2190 sum_mapDomain_smul_eq_relEval, Matrix.map_apply, Pi.zero_apply]",
+        "before": "[mem_matrixKernel, mem_obeying, Set.forall_mem_image, Prod.forall, Subtype.forall,\n    funext_iff, \u2190 sum_mapDomain_smul_eq_relEval, Matrix.map_apply, relationMatrix_apply,\n    Pi.zero_apply]",
+        "command_end": 13399,
+        "command_id": 16172,
+        "command_start": 12725,
+        "end": 13399,
+        "file": "src/New/Congruences/Selmer/OneSystem.lean",
+        "line": 224,
+        "module": "New.Congruences.Selmer.OneSystem",
+        "parser_node": {
+          "atom": "simp",
+          "end": 674,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 472
+        },
+        "source_sha256": "8fed6fddb707720389cd3fbbe822f4e887e3686fed67d42d0f459c8574107dd6",
+        "start": 13207,
+        "stripped_entries": [
+          "relationMatrix_apply"
+        ],
+        "tactic": "simp"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  },
+  {
+    "project": "grh",
+    "trial": 8,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 16131,
+        "compiled_records": 1,
+        "end": 4292,
+        "leanlean_tokens": 39,
+        "lines": 2,
+        "module": "New.Congruences.Selmer.Mirror",
+        "names": [
+          "New.Selmer.characterModule_add_apply"
+        ],
+        "path": "src/New/Congruences/Selmer/Mirror.lean",
+        "start": 4160,
+        "surviving_references": [
+          275,
+          276,
+          277
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/trial-0008.json",
+    "trial_sha256": "37636733ff0d1ba1fecd4f16f46effdd979c35eece8e45322c4568e1bfba663c",
+    "log_path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/evidence/1796270855198304000-build-modules.log",
+    "log_sha256": "00f96924259bc5d61c45b86d53ea5e68d301dcd9467e771f5b5b648942e5f45a",
+    "exact_error_headers": [
+      "error: src/New/Congruences/Selmer/Mirror.lean:486:59: unsolved goals",
+      "error: src/New/Congruences/Selmer/Mirror.lean:608:20: unsolved goals",
+      "error: src/New/Congruences/Selmer/Mirror.lean:652:24: unsolved goals"
+    ],
+    "exact_diagnostic": "error: src/New/Congruences/Selmer/Mirror.lean:486:59: unsolved goals\n\u2113 : \u2115\ninst\u271d\u2077 : ThePrime \u2113\nE : Type\ninst\u271d\u2076 : Field E\ninst\u271d\u2075 : EmbeddedNumberField E\ninst\u271d\u2074 : NumberField.IsCMField E\nS\u2080 : Finset (FinPlace E)\ng\u2080 : Gal(\u03a9/E)\nO n \u03b9 : Type\ninst\u271d\u00b3 : CommRing O\ninst\u271d\u00b2 : PadicIntegerRing O \u2113\ninst\u271d\u00b9 : Fintype n\ninst\u271d : DecidableEq n\nT : SelmerDatum \u2113 S\u2080 g\u2080 O n\nM N : \u2115\na : O\nV : \u03b9 \u2192 Gal(\u03a9/E) \u2192 Prop\nW : Set Gal(\u03a9/E)\nP\u2080 : FinPlace E\nJ : Finset (FinPlace E)\nx : FinPlace E \u2192 AuxPrimeData E (\u2113 ^ N) \u00d7 (\u03b9 \u2192 O)\ni : \u03b9\nhp : IsTiedPrimes \u2113 S\u2080 V W N P\u2080 J x\nhV : \u2200 (g : Gal(\u03a9/E)), V i g \u2194 (reduceModPow \u2113 M T.\u03c1) g = 1\nhN : M < N\nha : a \u2223 \u2191\u2113 ^ M\nA : (v : FinPlace E) \u2192 { A // IsPlaceOver A v }\nR : Finset (FinPlace E)\ny : Gal(\u03a9/E) \u2192 CharacterModule (n \u2192 QuotSpan a)\nz : Gal(\u03a9/E) \u2192 n \u2192 QuotSpan a\nhy : y \u2208 T.dualSelmer hp hV hN ha A R\nhz : z \u2208 T.tiedSelmer J J x i a\nhz_frobInTameImage :\n  \u2200 (P : FinPlace E) (l : AuxPrimeData E (\u2113 ^ N)),\n    IsNewAuxiliaryPrime \u2113 V S\u2080 J P\u2080 x i P l \u2192 z \u2208 T.frobInTameImage J x i a P l\nt : O\nh h' : Gal(\u03a9/E)\nhh : h \u2208 T.sahGroup\nhh' : h' \u2208 T.sahGroup\nhz_mul : \u2200 {g : Gal(\u03a9/E)}, g \u2208 T.reductionKer M N \u2192 \u2200 (g' : Gal(\u03a9/E)), z (g * g') = z g + z g'\nhU : h \u2208 \u2191(\u2191(T.reductionKer M N).toOpenSubgroup).toSubmonoid\nhU_conj : h \u2208 \u2191(comap conjGal \u2191(T.reductionKer M N).toOpenSubgroup).toSubmonoid\nhU' : h' \u2208 \u2191(\u2191(T.reductionKer M N).toOpenSubgroup).toSubmonoid\nhU'_conj : h' \u2208 \u2191(comap conjGal \u2191(T.reductionKer M N).toOpenSubgroup).toSubmonoid\n\u22a2 (y h + y h') (t \u2022 z h) +\n      ((y h + y h') (t \u2022 z h') +\n        (-1 \u2022 (y (conjGal h) + y (conjGal h')) (t \u2022 z (conjGal h)) +\n          -1 \u2022 (y (conjGal h) + y (conjGal h')) (t \u2022 z (conjGal h')))) =\n    (y h) (t \u2022 z h) +\n      (-1 \u2022 (y (conjGal h)) (t \u2022 z (conjGal h)) +\n        ((y h') (t \u2022 z h') +\n          (-1 \u2022 (y (conjGal h')) (t \u2022 z (conjGal h')) +\n            ((y h') (t \u2022 z h) +\n              (-1 \u2022 (y (conjGal h)) (t \u2022 z (conjGal h')) +\n                ((y h) (t \u2022 z h') + -1 \u2022 (y (conjGal h')) (t \u2022 z (conjGal h))))))))\nerror: src/New/Congruences/Selmer/Mirror.lean:608:20: unsolved goals\ncase add\n\u2113 : \u2115\ninst\u271d\u2077 : ThePrime \u2113\nE : Type\ninst\u271d\u2076 : Field E\ninst\u271d\u2075 : EmbeddedNumberField E\ninst\u271d\u2074 : NumberField.IsCMField E\nS\u2080 : Finset (FinPlace E)\ng\u2080 : Gal(\u03a9/E)\nO n \u03b9 : Type\ninst\u271d\u00b3 : CommRing O\ninst\u271d\u00b2 : PadicIntegerRing O \u2113\ninst\u271d\u00b9 : Fintype n\ninst\u271d : DecidableEq n\nT : SelmerDatum \u2113 S\u2080 g\u2080 O n\nM N : \u2115\na : O\nV : \u03b9 \u2192 Gal(\u03a9/E) \u2192 Prop\nW : Set Gal(\u03a9/E)\nP\u2080 : FinPlace E\nJ : Finset (FinPlace E)\nx : FinPlace E \u2192 AuxPrimeData E (\u2113 ^ N) \u00d7 (\u03b9 \u2192 O)\ni : \u03b9\nhp : IsTiedPrimes \u2113 S\u2080 V W N P\u2080 J x\nhV : \u2200 (g : Gal(\u03a9/E)), V i g \u2194 (reduceModPow \u2113 M T.\u03c1) g = 1\nhN : M < N\nha : a \u2223 \u2191\u2113 ^ M\nA : (v : FinPlace E) \u2192 { A // IsPlaceOver A v }\nR : Finset (FinPlace E)\ny : Gal(\u03a9/E) \u2192 CharacterModule (n \u2192 QuotSpan a)\nz : Gal(\u03a9/E) \u2192 n \u2192 QuotSpan a\nhy : y \u2208 T.dualSelmer hp hV hN ha A R\nhz : z \u2208 T.tiedSelmer J J x i a\nhz_frobInTameImage :\n  \u2200 (P : FinPlace E) (l : AuxPrimeData E (\u2113 ^ N)),\n    IsNewAuxiliaryPrime \u2113 V S\u2080 J P\u2080 x i P l \u2192 z \u2208 T.frobInTameImage J x i a P l\nhz_span : Submodule.span O (z '' \u2191T.sahGroup) = \u22a4\n\u03c0 : (\u21a5T.sahGroup \u2192\u2080 O) \u2192\u2097[O] n \u2192 QuotSpan a := Finsupp.linearCombination O fun h \u21a6 z \u2191h\n\u03b8 : (\u21a5T.sahGroup \u2192\u2080 O) \u2192\u2097[O] CharacterModule (n \u2192 QuotSpan a) := Finsupp.linearCombination O fun h \u21a6 y (conjGal \u2191h)\nh\u03c0 : Function.Surjective \u21d1\u03c0\nt : O\nh' : Gal(\u03a9/E)\nhh' : h' \u2208 T.sahGroup\n\u03b1 \u03b2 : \u21a5T.sahGroup \u2192\u2080 O\nh\u03b1 : (\u03b8 \u03b1) (t \u2022 z (conjGal h')) = (y h') (t \u2022 \u03c0 \u03b1)\nh\u03b2 : (\u03b8 \u03b2) (t \u2022 z (conjGal h')) = (y h') (t \u2022 \u03c0 \u03b2)\n\u22a2 (\u03b8 \u03b1 + \u03b8 \u03b2) (t \u2022 z (conjGal h')) = (y h') (t \u2022 \u03c0 \u03b1) + (y h') (t \u2022 \u03c0 \u03b2)\nwarning: src/New/Congruences/Selmer/Mirror.lean:608:29: This simp argument is unused:\n  h\u03b1\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h\u03b2]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: src/New/Congruences/Selmer/Mirror.lean:608:33: This simp argument is unused:\n  h\u03b2\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h\u03b1]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nerror: src/New/Congruences/Selmer/Mirror.lean:652:24: unsolved goals\ncase add\n\u2113 : \u2115\ninst\u271d\u2077 : ThePrime \u2113\nE : Type\ninst\u271d\u2076 : Field E\ninst\u271d\u2075 : EmbeddedNumberField E\ninst\u271d\u2074 : NumberField.IsCMField E\nS\u2080 : Finset (FinPlace E)\ng\u2080 : Gal(\u03a9/E)\nO n \u03b9 : Type\ninst\u271d\u00b3 : CommRing O\ninst\u271d\u00b2 : PadicIntegerRing O \u2113\ninst\u271d\u00b9 : Fintype n\ninst\u271d : DecidableEq n\nT : SelmerDatum \u2113 S\u2080 g\u2080 O n\nM N : \u2115\na : O\nV : \u03b9 \u2192 Gal(\u03a9/E) \u2192 Prop\nW : Set Gal(\u03a9/E)\nP\u2080 : FinPlace E\nJ : Finset (FinPlace E)\nx : FinPlace E \u2192 AuxPrimeData E (\u2113 ^ N) \u00d7 (\u03b9 \u2192 O)\ni : \u03b9\nhp : IsTiedPrimes \u2113 S\u2080 V W N P\u2080 J x\nhV : \u2200 (g : Gal(\u03a9/E)), V i g \u2194 (reduceModPow \u2113 M T.\u03c1) g = 1\nhN : M < N\nha : a \u2223 \u2191\u2113 ^ M\nA : (v : FinPlace E) \u2192 { A // IsPlaceOver A v }\nR : Finset (FinPlace E)\ny : Gal(\u03a9/E) \u2192 CharacterModule (n \u2192 QuotSpan a)\nz : Gal(\u03a9/E) \u2192 n \u2192 QuotSpan a\nhy : y \u2208 T.dualSelmer hp hV hN ha A R\nhz : \u2200 (g g' : Gal(\u03a9/E)), z (g * g') = z g + T.\u03c1 g \u2022 z g'\nhz_span : Submodule.span O (z '' \u2191T.sahGroup) = \u22a4\n\u03b7 : (n \u2192 QuotSpan a) \u2192\u2097[O] CharacterModule (n \u2192 QuotSpan a)\nh\u03b7 : \u2200 h \u2208 T.sahGroup, \u03b7 (z h) = y (conjGal h)\ng : Gal(\u03a9/E)\nu\u271d u u' : n \u2192 QuotSpan a\nhx\u271d : u \u2208 Submodule.span O (z '' \u2191T.sahGroup)\nhy\u271d : u' \u2208 Submodule.span O (z '' \u2191T.sahGroup)\nhu : \u2200 (m : n \u2192 QuotSpan a), (\u03b7 (T.\u03c1 g \u2022 u)) m = (\u03b7 u) (\u2191((cyclotomicCharIn O \u03a9 \u2113) (conjGal g)) \u2022 T.\u03c1 (conjGal g)\u207b\u00b9 \u2022 m)\nhu' :\n  \u2200 (m : n \u2192 QuotSpan a), (\u03b7 (T.\u03c1 g \u2022 u')) m = (\u03b7 u') (\u2191((cyclotomicCharIn O \u03a9 \u2113) (conjGal g)) \u2022 T.\u03c1 (conjGal g)\u207b\u00b9 \u2022 m)\n\u22a2 \u2200 (m : n \u2192 QuotSpan a),\n    (\u03b7 (T.\u03c1 g \u2022 u) + \u03b7 (T.\u03c1 g \u2022 u')) m = (\u03b7 u + \u03b7 u') (\u2191((cyclotomicChar \u03a9 \u2113) g) \u2022 T.\u03c1 (conjGal g)\u207b\u00b9 \u2022 m)\nwarning: src/New/Congruences/Selmer/Mirror.lean:652:33: This simp argument is unused:\n  hu\n\nHint: Omit it from the simp argument list.\n  [apply] simp [hu']\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: src/New/Congruences/Selmer/Mirror.lean:652:37: This simp argument is unused:\n  hu'\n\nHint: Omit it from the simp argument list.\n  [apply] simp [hu]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "hints": [
+      {
+        "after": "[mirrorForm, map_mul, hz_mul hU, hz_mul hU_conj, hy.map_mul _ hU _ hU', hy.map_mul _ hU_conj _ hU'_conj, smul_add, map_add]",
+        "before": "[mirrorForm, map_mul, hz_mul hU, hz_mul hU_conj, hy.map_mul _ hU _ hU',\n      hy.map_mul _ hU_conj _ hU'_conj, smul_add, map_add, characterModule_add_apply]",
+        "command_end": 33130,
+        "command_id": 16150,
+        "command_start": 30995,
+        "end": 33022,
+        "file": "src/New/Congruences/Selmer/Mirror.lean",
+        "line": 488,
+        "module": "New.Congruences.Selmer.Mirror",
+        "parser_node": {
+          "atom": "simp",
+          "end": 2027,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 1861
+        },
+        "source_sha256": "b2aec0442965f3c5e5a5817a1c0c87356554237d9e8ed19beb220b08db468aae",
+        "start": 32866,
+        "stripped_entries": [
+          "characterModule_add_apply"
+        ],
+        "tactic": "simp"
+      },
+      {
+        "after": "[h\u03b1, h\u03b2]",
+        "before": "[characterModule_add_apply, h\u03b1, h\u03b2]",
+        "command_end": 42625,
+        "command_id": 16154,
+        "command_start": 39463,
+        "end": 41688,
+        "file": "src/New/Congruences/Selmer/Mirror.lean",
+        "line": 610,
+        "module": "New.Congruences.Selmer.Mirror",
+        "parser_node": {
+          "atom": "simp",
+          "end": 2225,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 2183
+        },
+        "source_sha256": "b2aec0442965f3c5e5a5817a1c0c87356554237d9e8ed19beb220b08db468aae",
+        "start": 41651,
+        "stripped_entries": [
+          "characterModule_add_apply"
+        ],
+        "tactic": "simp"
+      },
+      {
+        "after": "[hu, hu']",
+        "before": "[characterModule_add_apply, hu, hu']",
+        "command_end": 44610,
+        "command_id": 16155,
+        "command_start": 42627,
+        "end": 44564,
+        "file": "src/New/Congruences/Selmer/Mirror.lean",
+        "line": 654,
+        "module": "New.Congruences.Selmer.Mirror",
+        "parser_node": {
+          "atom": "simp",
+          "end": 1937,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 1896
+        },
+        "source_sha256": "b2aec0442965f3c5e5a5817a1c0c87356554237d9e8ed19beb220b08db468aae",
+        "start": 44528,
+        "stripped_entries": [
+          "characterModule_add_apply"
+        ],
+        "tactic": "simp"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  },
+  {
+    "project": "nonvanishing",
+    "trial": 4,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 13399,
+        "compiled_records": 1,
+        "end": 5313,
+        "leanlean_tokens": 56,
+        "lines": 6,
+        "module": "OAI.NumberTheory.DirichletL.Energy.SourceInputReindexGates",
+        "names": [
+          "OAI.SevenEighths.CenteredMomentEnergySourceInputReindexGates.allocationLabels_map"
+        ],
+        "path": "OAI/NumberTheory/DirichletL/Energy/SourceInputReindexGates.lean",
+        "start": 5044,
+        "surviving_references": [
+          151229
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/trial-0004.json",
+    "trial_sha256": "0c7712c883395eb41a39545b6657e20494fbd3de53fe9839567364bd2bb5ac7d",
+    "log_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/1796271181515792000-build-closure.log",
+    "log_sha256": "22b7adc7f8e20015c37f1dcebcd05fa9f00f3c7bf080c4550e43a85ac3a3469b",
+    "exact_error_headers": [
+      "error: OAI/NumberTheory/DirichletL/Energy/SourceInputReindexGates.lean:103:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ],
+    "exact_diagnostic": "error: OAI/NumberTheory/DirichletL/Energy/SourceInputReindexGates.lean:103:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Finset.filter ?m.64 (Finset.image ?m.62 ?m.63)\nin the target expression\n  Finset.image (\u21d1(tupleMap e)) ({B \u2208 allocationLabels s.pools C | finiteTupleProduct B = C}) =\n    {B \u2208 allocationLabels (reindex e s).pools C | finiteTupleProduct B = C}\n\n\u03b1 : Type u_1\n\u03b2 : Type u_2\ninst\u271d\u00b9 : Fintype \u03b1\ninst\u271d : Fintype \u03b2\ne : \u03b1 \u2243 \u03b2\ns : Input \u03b1\nC : Ideal O\n\u22a2 Finset.image (\u21d1(tupleMap e)) ({B \u2208 allocationLabels s.pools C | finiteTupleProduct B = C}) =\n    {B \u2208 allocationLabels (reindex e s).pools C | finiteTupleProduct B = C}",
+    "hints": [
+      {
+        "after": "[Finset.filter_image]",
+        "before": "[\u2190allocationLabels_map e s C,Finset.filter_image]",
+        "command_end": 5764,
+        "command_id": 13400,
+        "command_start": 5315,
+        "end": 5733,
+        "file": "OAI/NumberTheory/DirichletL/Energy/SourceInputReindexGates.lean",
+        "line": 108,
+        "module": "OAI.NumberTheory.DirichletL.Energy.SourceInputReindexGates",
+        "parser_node": {
+          "atom": "rw",
+          "end": 418,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.rwSeq",
+          "start": 364
+        },
+        "source_sha256": "7a4c485fd6ced54eeb2b4e5906baa43c21064ccca7cacd050f096da090f77d70",
+        "start": 5682,
+        "stripped_entries": [
+          "\u2190allocationLabels_map e s C"
+        ],
+        "tactic": "rw"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  },
+  {
+    "project": "nonvanishing",
+    "trial": 5,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 21330,
+        "compiled_records": 1,
+        "end": 2895,
+        "leanlean_tokens": 198,
+        "lines": 16,
+        "module": "OAI.NumberTheory.DirichletL.Moments.FirstDivisorSupport",
+        "names": [
+          "OAI.SevenEighths.CenteredMomentFirstDivisorSupport.right_coefficient_zero"
+        ],
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstDivisorSupport.lean",
+        "start": 2132,
+        "surviving_references": [
+          241155
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/trial-0005.json",
+    "trial_sha256": "0b6e3a728e923b29d4e9dcd0ebeca87c13cd438fad21c6a1a82cba50423820e9",
+    "log_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/1796271200906830000-build-closure.log",
+    "log_sha256": "658d38b7ce254668dcb928464beb1390720b1cf762dedc5b0001f3dbc1711a55",
+    "exact_error_headers": [
+      "error: OAI/NumberTheory/DirichletL/Moments/FirstDivisorSupport.lean:56:2: `simp` made no progress"
+    ],
+    "exact_diagnostic": "error: OAI/NumberTheory/DirichletL/Moments/FirstDivisorSupport.lean:56:2: `simp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    activeGood C D hC\n  has type\n    \u2200 (P : \u21a5(ActiveIndex C D)), ConcretePrimeRowBridge.goodLambda \u2209 activePrime C D P\n  but is expected to have type\n    \u2200 (i : \u21a5(ActiveIndex C D)), ActualEisensteinCubic.lambda \u2209 activePrime C D i\n  in the application\n    ActualEisensteinCubic.finiteSexticRow (activePrime C D) \u22ef",
+    "hints": [
+      {
+        "after": "[zero_mul, Finset.sum_const_zero]",
+        "before": "[right_coefficient_zero s C D hD H h\u03b2 L hL \u03b7 m t \u03c7,\n    zero_mul,Finset.sum_const_zero]",
+        "command_end": 3476,
+        "command_id": 21331,
+        "command_start": 2897,
+        "end": 3476,
+        "file": "OAI/NumberTheory/DirichletL/Moments/FirstDivisorSupport.lean",
+        "line": 71,
+        "module": "OAI.NumberTheory.DirichletL.Moments.FirstDivisorSupport",
+        "parser_node": {
+          "atom": "simp",
+          "end": 579,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.simp",
+          "start": 479
+        },
+        "source_sha256": "114f5e2afeda8018df072f4af0e4564189ea015c1459b08336b34749195563b8",
+        "start": 3386,
+        "stripped_entries": [
+          "right_coefficient_zero s C D hD H h\u03b2 L hL \u03b7 m t \u03c7"
+        ],
+        "tactic": "simp"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  },
+  {
+    "project": "nonvanishing",
+    "trial": 9,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 23298,
+        "compiled_records": 1,
+        "end": 3859,
+        "leanlean_tokens": 430,
+        "lines": 20,
+        "module": "OAI.NumberTheory.DirichletL.Moments.SecondExceptionalBudget",
+        "names": [
+          "OAI.SevenEighths.CenteredMomentSecondExceptionalBudget.sourceBudget_exact"
+        ],
+        "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalBudget.lean",
+        "start": 2464,
+        "surviving_references": [
+          270945
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/trial-0009.json",
+    "trial_sha256": "3d888daf023a7934b1b12207828a9edab540eba52e7eaeb1ee6d33fe002e728b",
+    "log_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/1796271277164974000-build-closure.log",
+    "log_sha256": "7ad512deaea2d19b594c2a615d83628f1be34382d3b56fb0b04bb92b9de5a431",
+    "exact_error_headers": [
+      "error: OAI/NumberTheory/DirichletL/Moments/SecondExceptionalBudget.lean:72:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ],
+    "exact_diagnostic": "error: OAI/NumberTheory/DirichletL/Moments/SecondExceptionalBudget.lean:72:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  forcingNorm C D U ^ (2 / 3)\nin the target expression\n  1 / CenteredMomentExceptionalAmplitudePair.volume s.toData * outerScalar C D Kphys n * normalizer C D U *\n        sourceBudget s p J Q C D U K Z \u03b5 \u03b4 \u03b8 r 1 (Real.logb Z (dyadicScale (n 1))) /\n      (1 + dyadicScale (n 0) * dyadicScale (n 1) / (dyadicScale (n 2) * dyadicScale (n 3))) =\n    profileFactor s p J Q K *\n            Z ^ (2 * \u03b5 + \u03b4 - max (r - min (Real.logb Z \u2191(Ideal.absNorm C)) (Real.logb Z \u2191(Ideal.absNorm D))) 0) *\n          (\u2191(Ideal.absNorm C) * \u2191(Ideal.absNorm D)) ^ \u03b8 *\n        centralPhysicalCost C D U Kphys (CenteredMomentExceptionalAmplitudePair.volume s.toData) n /\n      (\u2191(Ideal.absNorm (\u220f P, \u2191P)) * forcingNorm C D U ^ (1 / 3))\n\n\u03b9 : Type u\ninst\u271d\u00b9 : Fintype \u03b9\ninst\u271d : DecidableEq \u03b9\ns : Input \u03b9\np : Tests\nJ : \u2115\nQ C D : Ideal O\nhC : Supported C\n_hD : Supported D\nU : Finset (CommonIndex C D)\nK Z \u03b5 \u03b4 \u03b8 r Kphys : \u211d\nn : Fin 4 \u2192 \u2124\nhZ : 1 < Z\nhf : 0 < forcingNorm C D U\nhp : 0 < \u2191(Ideal.absNorm (\u220f P, \u2191P))\nhpow : forcingNorm C D U ^ (2 / 3) = forcingNorm C D U ^ (1 / 3) * forcingNorm C D U ^ (1 / 3)\n\u22a2 1 / CenteredMomentExceptionalAmplitudePair.volume s.toData * outerScalar C D Kphys n * normalizer C D U *\n        sourceBudget s p J Q C D U K Z \u03b5 \u03b4 \u03b8 r 1 (Real.logb Z (dyadicScale (n 1))) /\n      (1 + dyadicScale (n 0) * dyadicScale (n 1) / (dyadicScale (n 2) * dyadicScale (n 3))) =\n    profileFactor s p J Q K *\n            Z ^ (2 * \u03b5 + \u03b4 - max (r - min (Real.logb Z \u2191(Ideal.absNorm C)) (Real.logb Z \u2191(Ideal.absNorm D))) 0) *\n          (\u2191(Ideal.absNorm C) * \u2191(Ideal.absNorm D)) ^ \u03b8 *\n        centralPhysicalCost C D U Kphys (CenteredMomentExceptionalAmplitudePair.volume s.toData) n /\n      (\u2191(Ideal.absNorm (\u220f P, \u2191P)) * forcingNorm C D U ^ (1 / 3))",
+    "hints": [
+      {
+        "after": "[hpow]",
+        "before": "[sourceBudget_exact s p J Q C D hC U K Z \u03b5 \u03b4 \u03b8 r _ hZ (dyadicScale_pos _),hpow]",
+        "command_end": 4999,
+        "command_id": 23299,
+        "command_start": 3861,
+        "end": 4957,
+        "file": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalBudget.lean",
+        "line": 91,
+        "module": "OAI.NumberTheory.DirichletL.Moments.SecondExceptionalBudget",
+        "parser_node": {
+          "atom": "rw",
+          "end": 1096,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.rwSeq",
+          "start": 1011
+        },
+        "source_sha256": "b56ec74ec8b790d05474dc558404180677833a27a976641fa40eadf567929b2b",
+        "start": 4875,
+        "stripped_entries": [
+          "sourceBudget_exact s p J Q C D hC U K Z \u03b5 \u03b4 \u03b8 r _ hZ (dyadicScale_pos _)"
+        ],
+        "tactic": "rw"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  },
+  {
+    "project": "nonvanishing",
+    "trial": 13,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 21366,
+        "compiled_records": 1,
+        "end": 1733,
+        "leanlean_tokens": 262,
+        "lines": 9,
+        "module": "OAI.NumberTheory.DirichletL.Moments.FirstExceptionalPrefactor",
+        "names": [
+          "OAI.SevenEighths.CenteredMomentFirstExceptionalPrefactor.exceptional_core_log"
+        ],
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstExceptionalPrefactor.lean",
+        "start": 1215,
+        "surviving_references": [
+          241681
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/trial-0013.json",
+    "trial_sha256": "fabbefc3f4e930851661e390f9348b62cbfeacbca50b090a04751691e5b0c464",
+    "log_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/1796271358663221000-build-closure.log",
+    "log_sha256": "cc7308f0cbfe9e2ffa866821af2d61ad08d303f5ce7b4da41097492669ea4275",
+    "exact_error_headers": [
+      "error: OAI/NumberTheory/DirichletL/Moments/FirstExceptionalPrefactor.lean:48:9: unsolved goals",
+      "error: OAI/NumberTheory/DirichletL/Moments/FirstExceptionalPrefactor.lean:61:8: Unknown identifier `exceptional_core_log`"
+    ],
+    "exact_diagnostic": "error: OAI/NumberTheory/DirichletL/Moments/FirstExceptionalPrefactor.lean:48:9: unsolved goals\ns \u03bc H K V E R C D Z j g : \u211d\nhK : 0 < K\nhV : 0 < V\nhE : 0 < E\nhR : 0 < R\nhC : 0 < C\nhD : 0 < D\nhZ : 1 < Z\nhs : s * V \u2264 \u03bc * H * K * \u221a(C * D) / (E * \u221aR)\nhdiv : s / V \u2264 \u03bc * H * K * \u221a(C * D) / (E * \u221aR) / V ^ 2\nhe : s * V / V ^ 2 = s / V\n\u22a2 \u03bc * H * (K * \u221a(C * D) / (E * \u221aR * V ^ 2) * (V / C) ^ (2 / 3) * (V / D) ^ (2 / 3) * (Z ^ (j + g)) ^ (5 / 6)) =\n    \u03bc * H *\n      (V * K ^ (1 / 6) * R ^ (1 / 3) / (E ^ (1 / 6) * C * D) *\n        Z ^ (5 * (j - Real.logb Z (E * R * V ^ 2 / (K * C * D)) + g) / 6))\nerror: OAI/NumberTheory/DirichletL/Moments/FirstExceptionalPrefactor.lean:61:8: Unknown identifier `exceptional_core_log`",
+    "hints": [
+      {
+        "after": "[]",
+        "before": "[exceptional_core_log K V E R C D Z j g hK hV hE hR hC hD hZ]",
+        "command_end": 2564,
+        "command_id": 21367,
+        "command_start": 1735,
+        "end": 2564,
+        "file": "OAI/NumberTheory/DirichletL/Moments/FirstExceptionalPrefactor.lean",
+        "line": 56,
+        "module": "OAI.NumberTheory.DirichletL.Moments.FirstExceptionalPrefactor",
+        "parser_node": {
+          "atom": "rw",
+          "end": 829,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.rwSeq",
+          "start": 765
+        },
+        "source_sha256": "b5e775ec8dd733a0528443488c6f64c11e9f406108ce72978586fce52d27addb",
+        "start": 2503,
+        "stripped_entries": [
+          "exceptional_core_log K V E R C D Z j g hK hV hE hR hC hD hZ"
+        ],
+        "tactic": "rw"
+      }
+    ],
+    "fault": "conditional B eligibility/application bug",
+    "explanation": "The trial retained an A command with a non-hint reference while deleting its B dependency. The earlier B classification assumed all A would disappear. PR C7016bd8 already added the actual-surviving-nonhint guard; no hint transform repair is indicated.",
+    "actual_nonhint_survivors": [
+      {
+        "producer": 21366,
+        "consumer": 21368,
+        "consumer_names": [
+          "OAI.SevenEighths.CenteredMomentFirstExceptionalPrefactor.actual_nominal_cancellation"
+        ],
+        "kind": "term_or_other",
+        "where": "term",
+        "edge": {
+          "column_utf16": 8,
+          "consumer": 21368,
+          "defining_module": "OAI.NumberTheory.DirichletL.Moments.FirstExceptionalPrefactor",
+          "end": 3147,
+          "entry": null,
+          "evidence": "ilean",
+          "hint_id": null,
+          "kind": "term_or_other",
+          "line": 69,
+          "module": "OAI.NumberTheory.DirichletL.Moments.FirstExceptionalPrefactor",
+          "name": "OAI.SevenEighths.CenteredMomentFirstExceptionalPrefactor.exceptional_core_log",
+          "path": "OAI/NumberTheory/DirichletL/Moments/FirstExceptionalPrefactor.lean",
+          "producer": 21366,
+          "spelling": "exceptional_core_log",
+          "start": 3127,
+          "strippable": false,
+          "where": "term",
+          "where_detail": "non-hint value/proof term"
+        }
+      }
+    ],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  },
+  {
+    "project": "nonvanishing",
+    "trial": 19,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 21618,
+        "compiled_records": 1,
+        "end": 2046,
+        "leanlean_tokens": 146,
+        "lines": 9,
+        "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalLedger",
+        "names": [
+          "OAI.SevenEighths.CenteredMomentFirstPhysicalLedger.retained_nominal_frequency"
+        ],
+        "path": "OAI/NumberTheory/DirichletL/Moments/FirstPhysicalLedger.lean",
+        "start": 1489,
+        "surviving_references": [
+          247352
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/trial-0019.json",
+    "trial_sha256": "3500c6c9f66c3c200eb29289772100b29bd4a276852b1398bcc68386cd8cd4a7",
+    "log_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/1796271472387454000-build-closure.log",
+    "log_sha256": "3ec9302ce28293b3c394c226f541c6bff8ce5aa58ed6b41f177b52bbfb226f47",
+    "exact_error_headers": [
+      "error: OAI/NumberTheory/DirichletL/Moments/FirstPhysicalLedger.lean:46:2: linarith failed to find a contradiction"
+    ],
+    "exact_diagnostic": "error: OAI/NumberTheory/DirichletL/Moments/FirstPhysicalLedger.lean:46:2: linarith failed to find a contradiction\nI J E : Ideal O\nhE : E \u2260 0\nZ H X Tsec Csec \u03be : \u211d\nhZ : 1 < Z\nhH : 0 < H\nhX : 0 < X\nhC : 0 < Csec\nhsec : Tsec \u2264 Csec * firstNominalScale I J E H X\nn : \u2124\nhn : Retained (frequencyRadius Tsec Z \u03be) n\na\u271d :\n  Real.logb Z \u2191(Ideal.absNorm (commonPart J I)) + Real.logb Z (firstNominalScale I J E H X) -\n      Real.logb Z (dyadicScale n) <\n    Real.logb Z \u2191(Ideal.absNorm (commonPart J I)) - frequencyLoss Z Csec \u03be\n\u22a2 False\nfailed",
+    "hints": [
+      {
+        "after": "",
+        "before": "[retained_nominal_frequency I J E hE Z H X Tsec Csec \u03be hZ hH hX hC hsec n hn]",
+        "command_end": 2594,
+        "command_id": 21619,
+        "command_start": 2048,
+        "end": 2594,
+        "file": "OAI/NumberTheory/DirichletL/Moments/FirstPhysicalLedger.lean",
+        "line": 54,
+        "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalLedger",
+        "parser_node": {
+          "atom": "linarith",
+          "end": 546,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Mathlib.Tactic.linarith",
+          "start": 459
+        },
+        "source_sha256": "2981fd0f3d52384bca643de0408059fbb662a4c36e3d134bbfe03bad08fecd35",
+        "start": 2516,
+        "stripped_entries": [
+          "retained_nominal_frequency I J E hE Z H X Tsec Csec \u03be hZ hH hX hC hsec n hn"
+        ],
+        "tactic": "linarith"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": null
+  },
+  {
+    "project": "nonvanishing",
+    "trial": 22,
+    "commands": [
+      {
+        "already_removed": false,
+        "classification": "B",
+        "command_id": 24286,
+        "compiled_records": 1,
+        "end": 2507,
+        "leanlean_tokens": 102,
+        "lines": 9,
+        "module": "OAI.NumberTheory.DirichletL.Moments.WholeDivisorShell",
+        "names": [
+          "OAI.SevenEighths.CenteredMomentWholeDivisorShell.sum_moebius_live"
+        ],
+        "path": "OAI/NumberTheory/DirichletL/Moments/WholeDivisorShell.lean",
+        "start": 2163,
+        "surviving_references": [
+          287877
+        ]
+      }
+    ],
+    "trial_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/trial-0022.json",
+    "trial_sha256": "6f53964fd696b6820de20ff272351dce6a86c038a0cdf92d454a4df99be78b0b",
+    "log_path": "${HOME}/stage1-runs/reference-1202/nonvanishing-prune/evidence/1796271535125075000-build-closure.log",
+    "log_sha256": "413bede43da6e18f29ea569fcfae9c7af6274d816f35ef64beec4dc499cb8128",
+    "exact_error_headers": [
+      "error: OAI/NumberTheory/DirichletL/Moments/WholeDivisorShell.lean:110:52: typeclass instance problem is stuck"
+    ],
+    "exact_diagnostic": "error: OAI/NumberTheory/DirichletL/Moments/WholeDivisorShell.lean:110:52: typeclass instance problem is stuck\n  DecidableEq ?m.65\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `DecidableEq` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.",
+    "hints": [
+      {
+        "after": "[]",
+        "before": "[sum_moebius_live]",
+        "command_end": 5515,
+        "command_id": 24296,
+        "command_start": 5210,
+        "end": 5418,
+        "file": "OAI/NumberTheory/DirichletL/Moments/WholeDivisorShell.lean",
+        "line": 117,
+        "module": "OAI.NumberTheory.DirichletL.Moments.WholeDivisorShell",
+        "parser_node": {
+          "atom": "rw",
+          "end": 208,
+          "in_signature": false,
+          "in_value": true,
+          "kind": "Lean.Parser.Tactic.rwSeq",
+          "start": 187
+        },
+        "source_sha256": "d5f9fe3d51245334263ad7544c285338f37ddfebfadce3070f0938b4a577ab1e",
+        "start": 5400,
+        "stripped_entries": [
+          "sum_moebius_live"
+        ],
+        "tactic": "rw"
+      }
+    ],
+    "fault": "no bug demonstrated: hint-only use; this transformed proof failed",
+    "explanation": "The recorded replacements reproduce exactly from immutable source and parser-authorized hint lists. Syntactic hint-only classification does not claim the hint is redundant. The unchanged build rejected the resulting proof; restoring this trial is expected search behavior. No control rebuild was run, so this does not establish that the lemma is indispensable under every alternative proof or transform.",
+    "actual_nonhint_survivors": [],
+    "transform_reproduced": true,
+    "secondary_wrapper_issue": "PermissionError during failure cleanup appears after the Lean diagnostic; it is not the proof failure. PR C7016bd8 handles post-exit groups."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "seconds": {
+    "active": 611.6668770000002,
+    "idle": 4531.026956
+  },
+  "worker_seconds": {
+    "active": 488.826473,
+    "idle": 8938.598822
+  },
+  "samples": 336,
+  "idle_fraction": 0.8810609970449702,
+  "worker_seconds_per_module": 51.886633,
+  "policy_4_idle_1_active_rate": 252.77143668361902,
+  "policy_4_idle_1_active_days": 23.028544718915878,
+  "solo_idle_rate": 277.5281255964325,
+  "conditional": true,
+  "notes": "requested future capacity, not delivered two-worker idle measurement; includes logged sampling gaps capped at30s, excludes unknown downtime; v7 one-hour rate pending"
+}

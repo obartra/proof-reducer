@@ -1,0 +1,690 @@
+{
+  "after": {
+    "files": 2924,
+    "leanlean_tokens": 4251163,
+    "lines": 338462
+  },
+  "before": {
+    "files": 2924,
+    "leanlean_tokens": 4268818,
+    "lines": 338757
+  },
+  "build_passed": true,
+  "compiler_failed_commands": [
+    2573,
+    2679,
+    2950,
+    3702,
+    3803,
+    3815,
+    3845,
+    3929,
+    3952,
+    4087,
+    4088,
+    4091,
+    4706,
+    4713,
+    4757,
+    4788,
+    4874,
+    4955,
+    4963,
+    5297,
+    5308,
+    5310,
+    5328,
+    5331,
+    5333,
+    5334,
+    5337,
+    5765,
+    10992,
+    11358,
+    12389,
+    12393,
+    13865,
+    13870,
+    13872,
+    14191,
+    14192,
+    14338,
+    14518,
+    14853,
+    14921,
+    15458,
+    16001,
+    16132,
+    16135,
+    16709,
+    16718
+  ],
+  "finished": 1796596083.1432042,
+  "free_after": 496251162624,
+  "free_before": 502038368256,
+  "generated_changes": {
+    "appearance": 41,
+    "disappearance": 42
+  },
+  "label": "scale-drive-1206-001",
+  "minimum_free_bytes": 495734177792,
+  "net_compiled_records_removed": 244,
+  "passed": true,
+  "peak_rss_bytes": 11257184256,
+  "plans": [
+    3662,
+    3627,
+    3635,
+    9583,
+    5830,
+    5801,
+    5779,
+    5780,
+    9481,
+    9630,
+    9631,
+    5834,
+    5644,
+    5639,
+    5655,
+    5851,
+    5857,
+    3660,
+    3661,
+    9189,
+    9504,
+    9243,
+    9625,
+    9086,
+    17394,
+    5808,
+    5809,
+    9219,
+    3453,
+    12645,
+    12451,
+    12453,
+    12584,
+    12658,
+    12603,
+    12609,
+    12610,
+    12604,
+    2278,
+    2279,
+    12434,
+    17609,
+    17610,
+    2275,
+    5658,
+    9226,
+    12661,
+    12662,
+    14755,
+    2299,
+    17805,
+    2296,
+    2295,
+    12598,
+    9560,
+    17413,
+    9341,
+    14748,
+    9170,
+    9168,
+    12654,
+    16274,
+    9276,
+    9275,
+    12337,
+    13929,
+    9210,
+    13933,
+    2308,
+    17333,
+    2243,
+    2160,
+    3478,
+    2248,
+    14718,
+    14749,
+    9302,
+    16282,
+    12617,
+    5495,
+    5494,
+    5492,
+    12630,
+    2713,
+    2712,
+    2716,
+    14984,
+    14985,
+    15210,
+    15007,
+    16054,
+    16216,
+    2555,
+    12715,
+    9325,
+    9214,
+    12369,
+    17315,
+    9303,
+    9184,
+    16507,
+    14876,
+    19328,
+    16109,
+    2257,
+    2259,
+    12561,
+    12497,
+    9450,
+    9451,
+    15019,
+    9284,
+    9433,
+    2571,
+    2573,
+    14765,
+    14767,
+    9405,
+    15198,
+    15200,
+    16226,
+    12889,
+    14563,
+    14198,
+    16243,
+    16251,
+    16252,
+    14783,
+    14784,
+    14786,
+    14787,
+    2779,
+    2350,
+    2352,
+    2769,
+    14957,
+    9468,
+    15081,
+    14919,
+    14921,
+    13865,
+    13870,
+    13872,
+    12389,
+    12393,
+    14191,
+    14192,
+    12828,
+    3101,
+    2950,
+    16532,
+    16132,
+    15136,
+    16193,
+    14834,
+    14853,
+    16484,
+    16087,
+    14997,
+    14338,
+    15247,
+    16259,
+    14530,
+    15458,
+    10992,
+    11358,
+    11878,
+    11979,
+    11981,
+    11983,
+    11984,
+    4713,
+    4757,
+    13950,
+    4874,
+    15744,
+    3809,
+    4805,
+    3815,
+    3817,
+    4893,
+    16709,
+    16715,
+    2679,
+    2690,
+    3758,
+    3845,
+    4688,
+    4819,
+    16718,
+    4944,
+    4955,
+    4848,
+    4922,
+    4938,
+    4939,
+    4943,
+    5284,
+    5297,
+    5309,
+    5311,
+    4788,
+    5153,
+    5155,
+    5157,
+    5324,
+    5328,
+    5329,
+    5331,
+    5333,
+    5334,
+    5232,
+    5245,
+    5247,
+    5250,
+    5255,
+    5261,
+    5264,
+    3473,
+    3698,
+    4288,
+    11058,
+    3929,
+    14518,
+    14521,
+    15415,
+    4011,
+    4016,
+    19545,
+    4313,
+    4776,
+    4912,
+    4916,
+    4899,
+    15027,
+    3901,
+    3952,
+    4294,
+    2957,
+    4087,
+    4088,
+    4091,
+    4101
+  ],
+  "published": true,
+  "rebuild_count": 39,
+  "restored_commands": [
+    {
+      "errors": [
+        {
+          "column": 35,
+          "exact_inline": true,
+          "folds": [
+            16001
+          ],
+          "line": 52,
+          "message": "Invalid field `val`: The environment does not contain `Sigma.val`, so it is not possible to project the field `val` from an expression",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondBlockHarmonicMass.lean"
+        },
+        {
+          "column": 67,
+          "exact_inline": true,
+          "folds": [
+            16001
+          ],
+          "line": 53,
+          "message": "Invalid field `property`: The environment does not contain `Sigma.property`, so it is not possible to project the field `property` from an expression",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondBlockHarmonicMass.lean"
+        },
+        {
+          "column": 60,
+          "exact_inline": true,
+          "folds": [
+            16001
+          ],
+          "line": 52,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondBlockHarmonicMass.lean"
+        }
+      ],
+      "lemma": 16001,
+      "name": "OAI.SevenEighths.CenteredMomentSecondBlockHarmonicMass.active_common_shell",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            16135
+          ],
+          "line": 32,
+          "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean"
+        },
+        {
+          "column": 2,
+          "exact_inline": false,
+          "folds": [
+            16135
+          ],
+          "line": 30,
+          "message": "Type mismatch: After simplification, term",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean"
+        },
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            16132
+          ],
+          "line": 82,
+          "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            16132
+          ],
+          "line": 81,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.71` is not an inductive datatype",
+          "path": "OAI/NumberTheory/DirichletL/Moments/SecondExceptionalFamily.lean"
+        }
+      ],
+      "lemma": 16135,
+      "name": "OAI.SevenEighths.CenteredMomentSecondExceptionalFamily.span_thirty_six_norm",
+      "reason": "nonpositive rendered token saving for typed have"
+    },
+    {
+      "errors": [
+        {
+          "column": 69,
+          "exact_inline": false,
+          "folds": [
+            3803
+          ],
+          "line": 65,
+          "message": "Application type mismatch: The argument",
+          "path": "OAI/NumberTheory/DirichletL/Detector/GaussianPhysicalMass.lean"
+        }
+      ],
+      "lemma": 3803,
+      "name": "OAI.SevenEighths.ProbePhysical.gaussianPhysicalFamily_mass_bound",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 6,
+          "exact_inline": true,
+          "folds": [
+            3702
+          ],
+          "line": 44,
+          "message": "`fun_prop` was unable to prove `DifferentiableAt \u2102",
+          "path": "OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean"
+        }
+      ],
+      "lemma": 3702,
+      "name": "OAI.SevenEighths.ProbeFiniteProductX.marked_differentiableAt_x",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 4,
+          "exact_inline": true,
+          "folds": [
+            5331
+          ],
+          "line": 27,
+          "message": "invalid 'by' tactic, expected type has not been provided",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 7,
+          "exact_inline": true,
+          "folds": [
+            5334
+          ],
+          "line": 49,
+          "message": "invalid 'by' tactic, expected type has not been provided",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 25,
+          "exact_inline": true,
+          "folds": [
+            5333
+          ],
+          "line": 64,
+          "message": "invalid 'by' tactic, expected type has not been provided",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 4,
+          "exact_inline": true,
+          "folds": [
+            5328
+          ],
+          "line": 234,
+          "message": "Type mismatch: After simplification, term",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 67,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 364,
+          "message": "unexpected token 'let'; expected ':=' or '|'",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 38,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 364,
+          "message": "Unknown identifier `s`",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 65,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 364,
+          "message": "Unknown identifier `s`",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": true,
+          "folds": [
+            5337
+          ],
+          "line": 363,
+          "message": "Missing cases:",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        },
+        {
+          "column": 55,
+          "exact_inline": false,
+          "folds": [
+            5337
+          ],
+          "line": 358,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalTransport.lean"
+        }
+      ],
+      "lemma": 5337,
+      "name": "OAI.SevenEighths.ProbePrincipalTransport.source_initial_ordered_at_a",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 11,
+          "exact_inline": true,
+          "folds": [
+            4963
+          ],
+          "line": 41,
+          "message": "Tactic `cases` failed with a nested error:",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowUnselectedMass.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            4963
+          ],
+          "line": 40,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.64` is not an inductive datatype",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowUnselectedMass.lean"
+        }
+      ],
+      "lemma": 4963,
+      "name": "OAI.SevenEighths.ProbePhysical.canonical_slot_inverse_square",
+      "reason": "nonpositive rendered token saving for typed have"
+    },
+    {
+      "errors": [
+        {
+          "column": 11,
+          "exact_inline": true,
+          "folds": [
+            5297
+          ],
+          "line": 511,
+          "message": "Tactic `cases` failed with a nested error:",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalRemainderBounds.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            5297,
+            5308,
+            5310
+          ],
+          "line": 510,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.363` is not an inductive datatype",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalRemainderBounds.lean"
+        }
+      ],
+      "lemma": 5308,
+      "name": "OAI.SevenEighths.ProbePrincipalRemainderBounds.source_w_scale_identity",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 11,
+          "exact_inline": true,
+          "folds": [
+            5297
+          ],
+          "line": 511,
+          "message": "Tactic `cases` failed with a nested error:",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalRemainderBounds.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            5297,
+            5308,
+            5310
+          ],
+          "line": 510,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.363` is not an inductive datatype",
+          "path": "OAI/NumberTheory/DirichletL/Detector/PrincipalRemainderBounds.lean"
+        }
+      ],
+      "lemma": 5310,
+      "name": "OAI.SevenEighths.ProbePrincipalRemainderBounds.source_z_scale_identity",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 84,
+          "exact_inline": true,
+          "folds": [
+            4706
+          ],
+          "line": 118,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        },
+        {
+          "column": 13,
+          "exact_inline": false,
+          "folds": [
+            4706
+          ],
+          "line": 116,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        },
+        {
+          "column": 43,
+          "exact_inline": false,
+          "folds": [
+            4706
+          ],
+          "line": 35,
+          "message": "unsolved goals",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            4706
+          ],
+          "line": 122,
+          "message": "unexpected identifier; expected command",
+          "path": "OAI/NumberTheory/DirichletL/Detector/LowCentralTuple.lean"
+        }
+      ],
+      "lemma": 4706,
+      "name": "OAI.SevenEighths.ProbePhysical.low_compensated_sqrt_factor",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 0,
+          "exact_inline": false,
+          "folds": [
+            5765
+          ],
+          "line": 89,
+          "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+          "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseMarkedUniform.lean"
+        }
+      ],
+      "lemma": 5765,
+      "name": "OAI.SevenEighths.DetectorDictionaryInverseMarkedUniform.fiber_inverse_energy_uniform",
+      "reason": "typed-have proof failed under caller context"
+    }
+  ],
+  "source_commands_removed": 243,
+  "started": 1796591090.3345149,
+  "wall_seconds": 4992.80868935585
+}

@@ -1,0 +1,9 @@
+{
+  "current_payload": "${RUN_VOLUME}/internal-archive-backup-20261201",
+  "volume_uuid": "01AD14CE-3AFF-45CA-86D4-AEEB6D9F2506",
+  "old_internal_payload": "${HOME}/storage-audits/sandisk-migration-2026-11-27/internal-archive-backup",
+  "retirement_receipt": "${HOME}/storage-audits/sandisk-migration-2026-11-27/archive-return-20261201/retirement-complete.json",
+  "source_manifest": "${HOME}/storage-audits/sandisk-migration-2026-11-27/payload-erasure-review-20261201/payload-manifest.jsonl",
+  "source_manifest_sha256": "1927c06461531ea9df5a370bd4818eed745b7e9a0e446f15664025a8b324fe80",
+  "note": "Historical certificates remain unchanged. Internal backup path has been retired after a fully verified external move; future restore plans must bind the current external source explicitly."
+}

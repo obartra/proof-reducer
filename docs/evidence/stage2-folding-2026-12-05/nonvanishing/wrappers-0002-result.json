@@ -1,0 +1,238 @@
+{
+  "accepted_total": 94,
+  "attempted_commands": 2,
+  "attempts": [
+    {
+      "compiler_restored_commands": [],
+      "error": null,
+      "failure_phase": null,
+      "new_commands": [
+        2555,
+        12715
+      ],
+      "passed": true,
+      "predicted_seconds": 1572.342477291997,
+      "seconds_per_affected_module": 3.0,
+      "trial": "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-0002-001"
+    }
+  ],
+  "average_rebuild_seconds_per_new_accepted": 329.630655562476,
+  "cost_limit": 51.2564633381277,
+  "free_after": 28965318656,
+  "held": [
+    {
+      "available_seconds": 1527.8703701496124,
+      "lemma": 11534,
+      "reason": "time admission",
+      "required_seconds": 2601.342477291997
+    },
+    {
+      "available_seconds": 1527.8676018714905,
+      "lemma": 11401,
+      "reason": "time admission",
+      "required_seconds": 3402.342477291997
+    },
+    {
+      "available_seconds": 1527.8523898124695,
+      "lemma": 11584,
+      "reason": "time admission",
+      "required_seconds": 3516.342477291997
+    },
+    {
+      "available_seconds": 1527.849555015564,
+      "lemma": 11365,
+      "reason": "time admission",
+      "required_seconds": 3939.342477291997
+    },
+    {
+      "available_seconds": 1527.8378281593323,
+      "lemma": 8260,
+      "reason": "time admission",
+      "required_seconds": 9315.342477291997
+    },
+    {
+      "available_seconds": 1527.8265368938446,
+      "lemma": 18957,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 1527.821317911148,
+      "lemma": 18980,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 1527.7982070446014,
+      "lemma": 18981,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 1527.7919809818268,
+      "lemma": 18092,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 1527.7804741859436,
+      "lemma": 18108,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 1527.7746560573578,
+      "lemma": 18111,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 1527.7584891319275,
+      "lemma": 1617,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 1527.752851009369,
+      "lemma": 10639,
+      "reason": "time admission",
+      "required_seconds": 9342.342477291997
+    },
+    {
+      "available_seconds": 1527.7412028312683,
+      "lemma": 10653,
+      "reason": "time admission",
+      "required_seconds": 9342.342477291997
+    },
+    {
+      "available_seconds": 1527.730544090271,
+      "lemma": 1196,
+      "reason": "time admission",
+      "required_seconds": 9348.342477291997
+    },
+    {
+      "available_seconds": 1527.72483086586,
+      "lemma": 644,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 1527.695514202118,
+      "lemma": 652,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 1527.6899700164795,
+      "lemma": 653,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 1527.6786980628967,
+      "lemma": 18250,
+      "reason": "time admission",
+      "required_seconds": 9357.342477291997
+    },
+    {
+      "available_seconds": 1527.6731100082397,
+      "lemma": 13477,
+      "reason": "time admission",
+      "required_seconds": 9360.342477291997
+    },
+    {
+      "available_seconds": 1527.6560139656067,
+      "lemma": 18491,
+      "reason": "time admission",
+      "required_seconds": 9363.342477291997
+    },
+    {
+      "available_seconds": 1527.650957107544,
+      "lemma": 682,
+      "reason": "time admission",
+      "required_seconds": 9366.342477291997
+    },
+    {
+      "available_seconds": 1527.639536857605,
+      "lemma": 684,
+      "reason": "time admission",
+      "required_seconds": 9366.342477291997
+    },
+    {
+      "available_seconds": 1527.628228187561,
+      "lemma": 692,
+      "reason": "time admission",
+      "required_seconds": 9366.342477291997
+    },
+    {
+      "available_seconds": 1527.622547864914,
+      "lemma": 220,
+      "reason": "time admission",
+      "required_seconds": 9372.342477291997
+    },
+    {
+      "available_seconds": 1527.6015009880066,
+      "lemma": 13547,
+      "reason": "time admission",
+      "required_seconds": 9375.342477291997
+    },
+    {
+      "available_seconds": 1527.5957429409027,
+      "lemma": 10530,
+      "reason": "time admission",
+      "required_seconds": 9384.342477291997
+    },
+    {
+      "available_seconds": 1527.584571838379,
+      "lemma": 10060,
+      "reason": "time admission",
+      "required_seconds": 9387.342477291997
+    },
+    {
+      "available_seconds": 1527.579334974289,
+      "lemma": 18115,
+      "reason": "time admission",
+      "required_seconds": 9396.342477291997
+    },
+    {
+      "available_seconds": 1527.5627799034119,
+      "lemma": 18121,
+      "reason": "time admission",
+      "required_seconds": 9396.342477291997
+    },
+    {
+      "available_seconds": 1527.557860136032,
+      "lemma": 10422,
+      "reason": "time admission",
+      "required_seconds": 9399.342477291997
+    },
+    {
+      "available_seconds": 1527.5478188991547,
+      "lemma": 10111,
+      "reason": "time admission",
+      "required_seconds": 9405.342477291997
+    },
+    {
+      "available_seconds": 1527.5366249084473,
+      "lemma": 11609,
+      "reason": "time admission",
+      "required_seconds": 9447.342477291997
+    },
+    {
+      "available_seconds": 1527.5311658382416,
+      "lemma": 11612,
+      "reason": "time admission",
+      "required_seconds": 9447.342477291997
+    }
+  ],
+  "latest_trial": "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-0002-001",
+  "mode": "wrapper",
+  "new_accepted": 2,
+  "project": "nonvanishing",
+  "rebuild_seconds": 659.261311124952,
+  "rebuilds": 1,
+  "restore_rate": 0.0,
+  "restored_commands": [],
+  "retry_commands": 0,
+  "retry_rate": 0.0
+}

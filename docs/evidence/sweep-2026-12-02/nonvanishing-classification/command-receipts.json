@@ -1,0 +1,40 @@
+{
+  "project_source_elaboration": false,
+  "project_baseline_build": false,
+  "receipts": [
+    {
+      "step": "lean-version",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "bef9400010e80bd2e811aa27209f31edaa1f35994636659a170041acab0538da",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/evidence/1796224396785886000-lean-version.json"
+    },
+    {
+      "step": "lake-version",
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "65a9f5f4517ac3f98a7d577b3cea015b02cd2facf6df1859cae6684e081b500b",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/evidence/1796224413649282000-lake-version.json"
+    },
+    {
+      "step": "lake-config",
+      "argv": [
+        "lake",
+        "translate-config",
+        "toml",
+        "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/evidence/000001-lake-config.toml"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "c3eed8f9b1727722f9f990ba1610a16db11bcbd79c889b769510069844e152c7",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/evidence/1796224413863796000-lake-config.json"
+    }
+  ]
+}

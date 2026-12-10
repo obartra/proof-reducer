@@ -1,0 +1,41 @@
+test_reference_fixpoint_and_atomic_hint_restore (stage1.fixture.IntegrationFixtures.test_reference_fixpoint_and_atomic_hint_restore) ... FAIL
+
+======================================================================
+FAIL: test_reference_fixpoint_and_atomic_hint_restore (stage1.fixture.IntegrationFixtures.test_reference_fixpoint_and_atomic_hint_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${HOME}/repos/proof-reducer-stage1-ref/stage1/fixture.py", line 265, in test_reference_fixpoint_and_atomic_hint_restore
+    self.assertEqual(proc.returncode,0,proc.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${HOME}/repos/proof-reducer-stage1-ref/stage1/__main__.py", line 943, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "${HOME}/repos/proof-reducer-stage1-ref/stage1/__main__.py", line 842, in main
+    return reference_prune_main(sys.argv[2:])
+  File "${HOME}/repos/proof-reducer-stage1-ref/stage1/reference_prune.py", line 1173, in main
+    run(args)
+    ~~~^^^^^^
+  File "${HOME}/repos/proof-reducer-stage1-ref/stage1/reference_prune.py", line 1034, in run
+    report(
+    ~~~~~~^
+        out,
+        ^^^^
+    ...<11 lines>...
+        global_families=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "${HOME}/repos/proof-reducer-stage1-ref/stage1/__main__.py", line 415, in report
+    f"Gate tier: **{gate['tier']}**. Comparator: {gate['comparator']['status']}"
+                                                  ~~~~^^^^^^^^^^^^^^
+KeyError: 'comparator'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 46.783s
+
+FAILED (failures=1)
+{"A": {"commands": 2, "live_commands": 2, "already_removed": 0, "lines": 2, "leanlean_tokens": 12, "live_lines": 2, "live_leanlean_tokens": 12, "examples": [{"command_id": 0, "module": "Solution", "path": "Solution.lean", "start": 0, "end": 34, "names": ["dead1"], "classification": "A", "already_removed": false, "lines": 1, "leanlean_tokens": 6, "compiled_records": 1, "surviving_references": []}, {"command_id": 1, "module": "Solution", "path": "Solution.lean", "start": 35, "end": 64, "names": ["dead2"], "classification": "A", "already_removed": false, "lines": 1, "leanlean_tokens": 6, "compiled_records": 1, "surviving_references": []}]}, "B": {"commands": 2, "live_commands": 2, "already_removed": 0, "lines": 2, "leanlean_tokens": 31, "live_lines": 2, "live_leanlean_tokens": 31, "examples": [{"command_id": 2, "module": "Solution", "path": "Solution.lean", "start": 65, "end": 111, "names": ["redundant"], "classification": "B", "already_removed": false, "lines": 1, "leanlean_tokens": 15, "compiled_records": 1, "surviving_references": [2]}, {"command_id": 8, "module": "Solution", "path": "Solution.lean", "start": 487, "end": 544, "names": ["essential"], "classification": "B", "already_removed": false, "lines": 1, "leanlean_tokens": 16, "compiled_records": 1, "surviving_references": [1]}]}, "C": {"commands": 2, "live_commands": 2, "already_removed": 0, "lines": 2, "leanlean_tokens": 18, "live_lines": 2, "live_leanlean_tokens": 18, "examples": [{"command_id": 4, "module": "Solution", "path": "Solution.lean", "start": 187, "end": 210, "names": ["termOnly"], "classification": "C", "already_removed": false, "lines": 1, "leanlean_tokens": 6, "compiled_records": 1, "surviving_references": [4]}, {"command_id": 6, "module": "Solution", "path": "Solution.lean", "start": 321, "end": 365, "names": ["signatureOnly"], "classification": "C", "already_removed": false, "lines": 1, "leanlean_tokens": 12, "compiled_records": 1, "surviving_references": [3]}]}}

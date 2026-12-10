@@ -1,0 +1,37 @@
+{
+  "free_after": 19206610944,
+  "last_verified_result": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+  "minimum_free_bytes": 19104702464,
+  "new_records": 0,
+  "peak_rss_bytes": 10570399744,
+  "phases": {
+    "instances": {
+      "accepted_commands": 0,
+      "accepted_records": 0,
+      "free_after": 19261587456,
+      "minimum_free_bytes": 19104702464,
+      "peak_rss_bytes": 10570399744,
+      "proposed_commands": 17,
+      "proposed_records": 78,
+      "reason": "SIGTERM received",
+      "rebuilds_total": 22,
+      "status": "stopped; last verified result retained",
+      "wall_seconds": 3064.2890180410177
+    },
+    "ordinary": {
+      "accepted_commands": 0,
+      "accepted_records": 0,
+      "free_after": 19108564992,
+      "minimum_free_bytes": 19104702464,
+      "peak_rss_bytes": 10570399744,
+      "proposed_commands": 6571,
+      "proposed_records": 9916,
+      "rebuilds_total": 22,
+      "recovery_stop": "SIGTERM received",
+      "status": "no newly verified publication",
+      "wall_seconds": 3038.8263913330156
+    }
+  },
+  "rebuilds": 22,
+  "wall_seconds": 3076.503399833018
+}

@@ -1,0 +1,26 @@
+{
+  "planner_mechanics_tests": 28,
+  "planner_exit_code": 0,
+  "native_probe_fixtures": {
+    "434": {
+      "tests": 1,
+      "seconds": 38.555,
+      "exit_code": 0,
+      "configured_free_floor": 15000000000,
+      "log_sha256": "a210be87357e91af559555a21928cfb3b239bf4f4bd75c89fc855fc846db7eaf"
+    },
+    "435": {
+      "tests": 1,
+      "seconds": 39.204,
+      "exit_code": 0,
+      "configured_free_floor": 15000000000,
+      "log_sha256": "e2bd8f912756c4c6bd1dce07a6d40f12a036f44a5625aecb88b6374ba3b806cc"
+    }
+  },
+  "default_probe_floor": 15000000000,
+  "configured_floor_cannot_be_lowered": true,
+  "hosted_tiny_fixture_floor": 8000000000,
+  "retained_project_floor": 15000000000,
+  "first_ci_rounded_minutes": 7,
+  "remaining_runner_minutes": 23
+}

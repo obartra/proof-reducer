@@ -1,0 +1,13 @@
+test_accounting_uses_actual_surviving_copies (stage1.test_expected_inventory.ExpectedInventory.test_accounting_uses_actual_surviving_copies) ... ok
+test_disappearance_in_other_modules_and_owner_move (stage1.test_expected_inventory.ExpectedInventory.test_disappearance_in_other_modules_and_owner_move) ... ok
+test_manifest_binds_edits_and_baseline (stage1.test_expected_inventory.ExpectedInventory.test_manifest_binds_edits_and_baseline) ... ok
+test_publication_recomputes_allowance_and_checks_actual_hash (stage1.test_expected_inventory.ExpectedInventory.test_publication_recomputes_allowance_and_checks_actual_hash) ... ok
+test_retained_owner_cone_and_unrecognized_names_are_not_allowances (stage1.test_expected_inventory.ExpectedInventory.test_retained_owner_cone_and_unrecognized_names_are_not_allowances) ... ok
+test_source_authored_generated_looking_name_is_exact (stage1.test_expected_inventory.ExpectedInventory.test_source_authored_generated_looking_name_is_exact) ... ok
+test_unexpected_changes_still_fail (stage1.test_expected_inventory.ExpectedInventory.test_unexpected_changes_still_fail) ... ok
+test_accounting_partitions_actual_retention_without_guessing_uninspected_syntax (stage1.test_mechanics.MechanicsFixtures.test_accounting_partitions_actual_retention_without_guessing_uninspected_syntax) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK

@@ -1,0 +1,27 @@
+{
+  "approval_receipt_sha256": "ca244dc7006d58ee6c24d6471008109bab09f62b91b22f1ce6d5d683c3a68a7a",
+  "complete": false,
+  "failed_step": {
+    "exit_code": 1,
+    "log_sha256": "ebb153febfd0579f937116fbdb1712e252f4c5263f0434c2a3752d93e1023096",
+    "minimum_free_bytes": 45452623872,
+    "peak_rss_bytes": 9086812160,
+    "step": "index",
+    "stopped": null,
+    "wall_seconds": 34.09672437500558
+  },
+  "input": {
+    "git_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "manifest_sha256": "1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae",
+    "source_tree_sha256": "7cd045c7ba9a6aedf6f3e59c34e6a0339c0e87abc92f29c3657f14db4e7a162b",
+    "targets": [
+      "riemannHypothesis",
+      "riemannZeta_eq_zero_re",
+      "LFunction_ne_zero_of_half_lt_re",
+      "LFunction_eq_zero_re",
+      "LFunction_eq_zero_re_of_isPrimitive"
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "phase": "baseline"
+}

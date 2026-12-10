@@ -1,0 +1,15 @@
+{
+  "at": 1796277315.113787,
+  "path": "${HOME}/stage1-runs/reference-1202/grh-prune/A/candidate/.lake/build",
+  "scope": "only listed root-package compiled artifacts of failed unverified grh-prune/A/candidate",
+  "files_erased": 2397,
+  "protected_files_unchanged": 4023,
+  "free_before": 32053080064,
+  "free_after": 34345594880,
+  "observed_free_change": 2292514816,
+  "manifest": "${HOME}/stage1-runs/reference-1202/consolidation-erased-files.json.gz",
+  "setup_files_erased": 0,
+  "baselines_and_published_results_untouched": true,
+  "other_jobs_untouched": true,
+  "note": "Observed host delta; other writers remain active. Logical manifest bytes and old allocated sizes are not physical space savings. No cache outside this failed scratch, receipt, log, evidence, provenance or setup file erased."
+}

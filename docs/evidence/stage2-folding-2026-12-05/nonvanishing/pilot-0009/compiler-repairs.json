@@ -1,0 +1,1831 @@
+[
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9341
+        ],
+        "line": 71,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "OAI/NumberTheory/DirichletL/Energy/OriginalHighReflectionGeometry.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          9341
+        ],
+        "line": 72,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/Energy/OriginalHighReflectionGeometry.lean"
+      }
+    ],
+    "restored": [],
+    "round": 0,
+    "suspects": [
+      9341
+    ],
+    "typed_retry": [
+      9341
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          9302
+        ],
+        "line": 22,
+        "message": "don't know how to synthesize placeholder for argument `p`",
+        "path": "OAI/NumberTheory/DirichletL/Energy/LiveClippingDefect.lean"
+      },
+      {
+        "column": 25,
+        "exact_inline": true,
+        "folds": [
+          9302
+        ],
+        "line": 21,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Energy/LiveClippingDefect.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          9302
+        ],
+        "line": 21,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.30` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Energy/LiveClippingDefect.lean"
+      }
+    ],
+    "restored": [],
+    "round": 1,
+    "suspects": [
+      9302
+    ],
+    "typed_retry": [
+      9302
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9275
+        ],
+        "line": 38,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Energy/FixedRadialSource.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          9276,
+          9275
+        ],
+        "line": 33,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.64` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Energy/FixedRadialSource.lean"
+      }
+    ],
+    "restored": [],
+    "round": 2,
+    "suspects": [
+      9275,
+      9276
+    ],
+    "typed_retry": [
+      9276,
+      9275
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": false,
+        "folds": [
+          9560
+        ],
+        "line": 105,
+        "message": "Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.26` is a value of type",
+        "path": "OAI/NumberTheory/DirichletL/Energy/WidthSchedule.lean"
+      }
+    ],
+    "restored": [],
+    "round": 3,
+    "suspects": [
+      9560
+    ],
+    "typed_retry": [
+      9560
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9504
+        ],
+        "line": 27,
+        "message": "Tactic `unfold` failed to unfold `physicalLoss` in",
+        "path": "OAI/NumberTheory/DirichletL/Energy/StageMargins.lean"
+      },
+      {
+        "column": 49,
+        "exact_inline": false,
+        "folds": [
+          9504
+        ],
+        "line": 23,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Energy/StageMargins.lean"
+      }
+    ],
+    "restored": [],
+    "round": 4,
+    "suspects": [
+      9504
+    ],
+    "typed_retry": [
+      9504
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9189
+        ],
+        "line": 62,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "OAI/NumberTheory/DirichletL/Energy/FirstActualFrequencyBudget.lean"
+      },
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          9189
+        ],
+        "line": 63,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/Energy/FirstActualFrequencyBudget.lean"
+      }
+    ],
+    "restored": [],
+    "round": 5,
+    "suspects": [
+      9189
+    ],
+    "typed_retry": [
+      9189
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          9481
+        ],
+        "line": 23,
+        "message": "linarith failed to find a contradiction",
+        "path": "OAI/NumberTheory/DirichletL/Energy/SourceCapSchedule.lean"
+      },
+      {
+        "column": 44,
+        "exact_inline": false,
+        "folds": [
+          9481
+        ],
+        "line": 18,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Energy/SourceCapSchedule.lean"
+      }
+    ],
+    "restored": [],
+    "round": 6,
+    "suspects": [
+      9481
+    ],
+    "typed_retry": [
+      9481
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9625
+        ],
+        "line": 55,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroReflectionSupport.lean"
+      },
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          9625
+        ],
+        "line": 56,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroReflectionSupport.lean"
+      }
+    ],
+    "restored": [],
+    "round": 7,
+    "suspects": [
+      9625
+    ],
+    "typed_retry": [
+      9625
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9630
+        ],
+        "line": 42,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroRetainedError.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          9630
+        ],
+        "line": 41,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.289` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroRetainedError.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          9631
+        ],
+        "line": 144,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroRetainedError.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          9631
+        ],
+        "line": 143,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.390` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroRetainedError.lean"
+      }
+    ],
+    "restored": [],
+    "round": 8,
+    "suspects": [
+      9630,
+      9631
+    ],
+    "typed_retry": [
+      9630,
+      9631
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          5492
+        ],
+        "line": 292,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Detector/RowRadicalConductor.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          5492
+        ],
+        "line": 291,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.99` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Detector/RowRadicalConductor.lean"
+      }
+    ],
+    "restored": [],
+    "round": 9,
+    "suspects": [
+      5492
+    ],
+    "typed_retry": [
+      5492
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          9583
+        ],
+        "line": 62,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroGrowthContourBounded.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          9583
+        ],
+        "line": 44,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.140` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Energy/ZeroGrowthContourBounded.lean"
+      }
+    ],
+    "restored": [],
+    "round": 10,
+    "suspects": [
+      9583
+    ],
+    "typed_retry": [
+      9583
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          5499
+        ],
+        "line": 198,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          5499,
+          5505
+        ],
+        "line": 197,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.439` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+      }
+    ],
+    "restored": [],
+    "round": 11,
+    "suspects": [
+      5499,
+      5505
+    ],
+    "typed_retry": [
+      5499,
+      5505
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 73,
+        "exact_inline": false,
+        "folds": [
+          5499,
+          5505
+        ],
+        "line": 270,
+        "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+      },
+      {
+        "column": 49,
+        "exact_inline": false,
+        "folds": [
+          5499,
+          5505
+        ],
+        "line": 270,
+        "message": "(deterministic) timeout at `\u00absynthesize pending MVars\u00bb`, maximum number of heartbeats (200000) has been reached",
+        "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+      },
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          5499,
+          5505
+        ],
+        "line": 169,
+        "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]",
+        "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 73,
+            "exact_inline": false,
+            "folds": [
+              5499,
+              5505
+            ],
+            "line": 270,
+            "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+            "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+          },
+          {
+            "column": 49,
+            "exact_inline": false,
+            "folds": [
+              5499,
+              5505
+            ],
+            "line": 270,
+            "message": "(deterministic) timeout at `\u00absynthesize pending MVars\u00bb`, maximum number of heartbeats (200000) has been reached",
+            "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              5499,
+              5505
+            ],
+            "line": 169,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]",
+            "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+          }
+        ],
+        "lemma": 5499,
+        "name": "OAI.SevenEighths.ProbeRowReflectedAllocation.buffered_same_primitive_reflected",
+        "reason": "typed-have proof failed under caller context"
+      },
+      {
+        "errors": [
+          {
+            "column": 73,
+            "exact_inline": false,
+            "folds": [
+              5499,
+              5505
+            ],
+            "line": 270,
+            "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+            "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+          },
+          {
+            "column": 49,
+            "exact_inline": false,
+            "folds": [
+              5499,
+              5505
+            ],
+            "line": 270,
+            "message": "(deterministic) timeout at `\u00absynthesize pending MVars\u00bb`, maximum number of heartbeats (200000) has been reached",
+            "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              5499,
+              5505
+            ],
+            "line": 169,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]",
+            "path": "OAI/NumberTheory/DirichletL/Detector/RowReflectedAllocation.lean"
+          }
+        ],
+        "lemma": 5505,
+        "name": "OAI.SevenEighths.ProbeRowReflectedAllocation.row_same_primitive_allocation",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 12,
+    "suspects": [
+      5499,
+      5505
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          17333
+        ],
+        "line": 45,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/CentralTargetCost.lean"
+      },
+      {
+        "column": 6,
+        "exact_inline": false,
+        "folds": [
+          17333
+        ],
+        "line": 49,
+        "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/CentralTargetCost.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          17330
+        ],
+        "line": 70,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/CentralTargetCost.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          17330
+        ],
+        "line": 69,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.236` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/CentralTargetCost.lean"
+      }
+    ],
+    "restored": [],
+    "round": 13,
+    "suspects": [
+      17330,
+      17333
+    ],
+    "typed_retry": [
+      17330,
+      17333
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 18,
+        "exact_inline": false,
+        "folds": [
+          17394
+        ],
+        "line": 42,
+        "message": "Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.40` is a value of type",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/CubeFloorDyadic.lean"
+      }
+    ],
+    "restored": [],
+    "round": 14,
+    "suspects": [
+      17394
+    ],
+    "typed_retry": [
+      17394
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          17609
+        ],
+        "line": 63,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorBudget.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          17609,
+          17610
+        ],
+        "line": 61,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.201` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorBudget.lean"
+      }
+    ],
+    "restored": [],
+    "round": 15,
+    "suspects": [
+      17609,
+      17610
+    ],
+    "typed_retry": [
+      17609,
+      17610
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          17330
+        ],
+        "line": 63,
+        "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/CentralTargetCost.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              17330
+            ],
+            "line": 63,
+            "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+            "path": "OAI/NumberTheory/DirichletL/PrimeRows/CentralTargetCost.lean"
+          }
+        ],
+        "lemma": 17330,
+        "name": "OAI.SevenEighths.ProbeHighRowFamily.centralRemainingScalar_arithmetic_bound",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 16,
+    "suspects": [
+      17330
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          17631
+        ],
+        "line": 46,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          17631,
+          17632
+        ],
+        "line": 45,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.553` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+      }
+    ],
+    "restored": [],
+    "round": 17,
+    "suspects": [
+      17631,
+      17632
+    ],
+    "typed_retry": [
+      17631,
+      17632
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 95,
+        "exact_inline": false,
+        "folds": [
+          17631,
+          17632
+        ],
+        "line": 112,
+        "message": "Application type mismatch: The argument",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+      },
+      {
+        "column": 88,
+        "exact_inline": false,
+        "folds": [
+          17631,
+          17632
+        ],
+        "line": 116,
+        "message": "Application type mismatch: The argument",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+      },
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          17631,
+          17632
+        ],
+        "line": 20,
+        "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 95,
+            "exact_inline": false,
+            "folds": [
+              17631,
+              17632
+            ],
+            "line": 112,
+            "message": "Application type mismatch: The argument",
+            "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+          },
+          {
+            "column": 88,
+            "exact_inline": false,
+            "folds": [
+              17631,
+              17632
+            ],
+            "line": 116,
+            "message": "Application type mismatch: The argument",
+            "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              17631,
+              17632
+            ],
+            "line": 20,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+            "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+          }
+        ],
+        "lemma": 17631,
+        "name": "OAI.SevenEighths.ProbeHighRowFamily.balanced_source_count_from_raw_moments",
+        "reason": "typed-have proof failed under caller context"
+      },
+      {
+        "errors": [
+          {
+            "column": 95,
+            "exact_inline": false,
+            "folds": [
+              17631,
+              17632
+            ],
+            "line": 112,
+            "message": "Application type mismatch: The argument",
+            "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+          },
+          {
+            "column": 88,
+            "exact_inline": false,
+            "folds": [
+              17631,
+              17632
+            ],
+            "line": 116,
+            "message": "Application type mismatch: The argument",
+            "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              17631,
+              17632
+            ],
+            "line": 20,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+            "path": "OAI/NumberTheory/DirichletL/PrimeRows/NonfloorSourceCount.lean"
+          }
+        ],
+        "lemma": 17632,
+        "name": "OAI.SevenEighths.ProbeHighRowFamily.high_source_count_from_raw_moments",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 18,
+    "suspects": [
+      17631,
+      17632
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          3660
+        ],
+        "line": 57,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Detector/FinalAssemblySourceCount.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          3660,
+          3661
+        ],
+        "line": 43,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.542` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Detector/FinalAssemblySourceCount.lean"
+      }
+    ],
+    "restored": [],
+    "round": 19,
+    "suspects": [
+      3660,
+      3661
+    ],
+    "typed_retry": [
+      3660,
+      3661
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          2243
+        ],
+        "line": 28,
+        "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalLongCosts.lean"
+      },
+      {
+        "column": 73,
+        "exact_inline": false,
+        "folds": [
+          2243
+        ],
+        "line": 16,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalLongCosts.lean"
+      }
+    ],
+    "restored": [],
+    "round": 20,
+    "suspects": [
+      2243
+    ],
+    "typed_retry": [
+      2243
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          17413
+        ],
+        "line": 26,
+        "message": "Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.118` is a value of type",
+        "path": "OAI/NumberTheory/DirichletL/PrimeRows/CubeSlotExponent.lean"
+      }
+    ],
+    "restored": [],
+    "round": 21,
+    "suspects": [
+      17413
+    ],
+    "typed_retry": [
+      17413
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 38,
+        "exact_inline": true,
+        "folds": [
+          2712
+        ],
+        "line": 42,
+        "message": "don't know how to synthesize placeholder for argument `J`",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      },
+      {
+        "column": 7,
+        "exact_inline": false,
+        "folds": [
+          2712
+        ],
+        "line": 40,
+        "message": "failed to infer `have` declaration type",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      },
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          2712
+        ],
+        "line": 43,
+        "message": "Type mismatch",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      },
+      {
+        "column": 93,
+        "exact_inline": false,
+        "folds": [
+          2712
+        ],
+        "line": 38,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          2716
+        ],
+        "line": 66,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          2716
+        ],
+        "line": 65,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.115` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          2713
+        ],
+        "line": 127,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          2713
+        ],
+        "line": 126,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.290` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Descent/FirstSecondHeightCost.lean"
+      }
+    ],
+    "restored": [],
+    "round": 22,
+    "suspects": [
+      2712,
+      2713,
+      2716
+    ],
+    "typed_retry": [
+      2713,
+      2712,
+      2716
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          3453
+        ],
+        "line": 37,
+        "message": "Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.64` is a value of type",
+        "path": "OAI/NumberTheory/DirichletL/Detector/CentralClassPartition.lean"
+      }
+    ],
+    "restored": [],
+    "round": 23,
+    "suspects": [
+      3453
+    ],
+    "typed_retry": [
+      3453
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          2308
+        ],
+        "line": 32,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalReopeningHeight.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          2308
+        ],
+        "line": 31,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.128` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalReopeningHeight.lean"
+      }
+    ],
+    "restored": [],
+    "round": 24,
+    "suspects": [
+      2308
+    ],
+    "typed_retry": [
+      2308
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          2160
+        ],
+        "line": 30,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/Descent/ActualChildStatePuncture.lean"
+      },
+      {
+        "column": 48,
+        "exact_inline": false,
+        "folds": [
+          2160
+        ],
+        "line": 35,
+        "message": "Application type mismatch: The argument",
+        "path": "OAI/NumberTheory/DirichletL/Descent/ActualChildStatePuncture.lean"
+      }
+    ],
+    "restored": [],
+    "round": 25,
+    "suspects": [
+      2160
+    ],
+    "typed_retry": [
+      2160
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          12337
+        ],
+        "line": 73,
+        "message": "Tactic `unfold` failed to unfold `initialM` in",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialCanonicalState.lean"
+      },
+      {
+        "column": 25,
+        "exact_inline": false,
+        "folds": [
+          12337
+        ],
+        "line": 66,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialCanonicalState.lean"
+      }
+    ],
+    "restored": [],
+    "round": 26,
+    "suspects": [
+      12337
+    ],
+    "typed_retry": [
+      12337
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          12434
+        ],
+        "line": 64,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialDyadicAssemblyRetained.lean"
+      },
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          12434
+        ],
+        "line": 65,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialDyadicAssemblyRetained.lean"
+      },
+      {
+        "column": 86,
+        "exact_inline": false,
+        "folds": [
+          12434
+        ],
+        "line": 59,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialDyadicAssemblyRetained.lean"
+      }
+    ],
+    "restored": [],
+    "round": 27,
+    "suspects": [
+      12434
+    ],
+    "typed_retry": [
+      12434
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          2296
+        ],
+        "line": 48,
+        "message": "Failed to rewrite using equation theorems for `normWidth`",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalRankFamilyGates.lean"
+      },
+      {
+        "column": 64,
+        "exact_inline": false,
+        "folds": [
+          2296
+        ],
+        "line": 43,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalRankFamilyGates.lean"
+      }
+    ],
+    "restored": [],
+    "round": 28,
+    "suspects": [
+      2296
+    ],
+    "typed_retry": [
+      2296
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 13,
+        "exact_inline": true,
+        "folds": [
+          2275
+        ],
+        "line": 35,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalRankDepthParameters.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          2275
+        ],
+        "line": 29,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.102` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Descent/CanonicalRankDepthParameters.lean"
+      }
+    ],
+    "restored": [],
+    "round": 29,
+    "suspects": [
+      2275
+    ],
+    "typed_retry": [
+      2275
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          12453
+        ],
+        "line": 37,
+        "message": "Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_nonneg`",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialDyadicAssemblyTail.lean"
+      },
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          12451
+        ],
+        "line": 43,
+        "message": "Type mismatch",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialDyadicAssemblyTail.lean"
+      }
+    ],
+    "restored": [],
+    "round": 30,
+    "suspects": [
+      12451,
+      12453
+    ],
+    "typed_retry": [
+      12451,
+      12453
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          12654
+        ],
+        "line": 51,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailKernel.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          12654
+        ],
+        "line": 50,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.500` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailKernel.lean"
+      }
+    ],
+    "restored": [],
+    "round": 31,
+    "suspects": [
+      12654
+    ],
+    "typed_retry": [
+      12654
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 12,
+        "exact_inline": true,
+        "folds": [
+          12645
+        ],
+        "line": 36,
+        "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailAnnulus.lean"
+      },
+      {
+        "column": 2,
+        "exact_inline": false,
+        "folds": [
+          12645
+        ],
+        "line": 42,
+        "message": "Tactic `apply` failed: could not unify the conclusion of `(le_div_iff\u2080 ?m.645).mpr`",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailAnnulus.lean"
+      }
+    ],
+    "restored": [],
+    "round": 32,
+    "suspects": [
+      12645
+    ],
+    "typed_retry": [
+      12645
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          12661
+        ],
+        "line": 49,
+        "message": "linarith failed to find a contradiction",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailScale.lean"
+      },
+      {
+        "column": 41,
+        "exact_inline": false,
+        "folds": [
+          12661,
+          12662
+        ],
+        "line": 29,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailScale.lean"
+      }
+    ],
+    "restored": [],
+    "round": 33,
+    "suspects": [
+      12661,
+      12662
+    ],
+    "typed_retry": [
+      12661,
+      12662
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 10,
+        "exact_inline": true,
+        "folds": [
+          12658
+        ],
+        "line": 19,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailPower.lean"
+      },
+      {
+        "column": 2,
+        "exact_inline": false,
+        "folds": [
+          12658
+        ],
+        "line": 45,
+        "message": "No goals to be solved",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialHighFrequencyTailPower.lean"
+      }
+    ],
+    "restored": [],
+    "round": 34,
+    "suspects": [
+      12658
+    ],
+    "typed_retry": [
+      12658
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          12953
+        ],
+        "line": 34,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          12953
+        ],
+        "line": 32,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.169` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+      }
+    ],
+    "restored": [],
+    "round": 35,
+    "suspects": [
+      12953
+    ],
+    "typed_retry": [
+      12953
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 68,
+        "exact_inline": false,
+        "folds": [
+          12953
+        ],
+        "line": 112,
+        "message": "Application type mismatch: The argument",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+      },
+      {
+        "column": 0,
+        "exact_inline": false,
+        "folds": [
+          12953
+        ],
+        "line": 18,
+        "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 68,
+            "exact_inline": false,
+            "folds": [
+              12953
+            ],
+            "line": 112,
+            "message": "Application type mismatch: The argument",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+          },
+          {
+            "column": 0,
+            "exact_inline": false,
+            "folds": [
+              12953
+            ],
+            "line": 18,
+            "message": "AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2]",
+            "path": "OAI/NumberTheory/DirichletL/Inversion/InitialZeroMode.lean"
+          }
+        ],
+        "lemma": 12953,
+        "name": "OAI.SevenEighths.InverseInitialZeroMode.marked_coefficient_mass",
+        "reason": "typed-have proof failed under caller context"
+      }
+    ],
+    "round": 36,
+    "suspects": [
+      12953
+    ],
+    "typed_retry": []
+  },
+  {
+    "errors": [
+      {
+        "column": 12,
+        "exact_inline": true,
+        "folds": [
+          12630
+        ],
+        "line": 37,
+        "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialExcludedSource.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": false,
+        "folds": [
+          12630
+        ],
+        "line": 35,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.129` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialExcludedSource.lean"
+      }
+    ],
+    "restored": [],
+    "round": 37,
+    "suspects": [
+      12630
+    ],
+    "typed_retry": [
+      12630
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 4,
+        "exact_inline": true,
+        "folds": [
+          12617
+        ],
+        "line": 112,
+        "message": "transitivity lemmas only apply to binary relations and non-dependent arrows, not ",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialExcludedPolynomial.lean"
+      },
+      {
+        "column": 74,
+        "exact_inline": false,
+        "folds": [
+          12617
+        ],
+        "line": 95,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Inversion/InitialExcludedPolynomial.lean"
+      }
+    ],
+    "restored": [],
+    "round": 38,
+    "suspects": [
+      12617
+    ],
+    "typed_retry": [
+      12617
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          5779
+        ],
+        "line": 119,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseRawCompact.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          5779,
+          5780
+        ],
+        "line": 118,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.192` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseRawCompact.lean"
+      }
+    ],
+    "restored": [],
+    "round": 39,
+    "suspects": [
+      5779,
+      5780
+    ],
+    "typed_retry": [
+      5779,
+      5780
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          5857
+        ],
+        "line": 31,
+        "message": "`simp` made no progress",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseUniformSource.lean"
+      },
+      {
+        "column": 8,
+        "exact_inline": true,
+        "folds": [
+          5857
+        ],
+        "line": 34,
+        "message": "`simp` made no progress",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseUniformSource.lean"
+      },
+      {
+        "column": 28,
+        "exact_inline": true,
+        "folds": [
+          5857
+        ],
+        "line": 28,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseUniformSource.lean"
+      },
+      {
+        "column": 57,
+        "exact_inline": false,
+        "folds": [
+          5857
+        ],
+        "line": 25,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseUniformSource.lean"
+      },
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          5851
+        ],
+        "line": 58,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseUniformSource.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          5851
+        ],
+        "line": 57,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.56` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseUniformSource.lean"
+      }
+    ],
+    "restored": [],
+    "round": 40,
+    "suspects": [
+      5851,
+      5857
+    ],
+    "typed_retry": [
+      5851,
+      5857
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 6,
+        "exact_inline": true,
+        "folds": [
+          5655
+        ],
+        "line": 79,
+        "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseClippedUniform.lean"
+      }
+    ],
+    "restored": [],
+    "round": 41,
+    "suspects": [
+      5655
+    ],
+    "typed_retry": [
+      5655
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          5834
+        ],
+        "line": 66,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseRawUniform.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          5834
+        ],
+        "line": 65,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.113` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseRawUniform.lean"
+      }
+    ],
+    "restored": [],
+    "round": 42,
+    "suspects": [
+      5834
+    ],
+    "typed_retry": [
+      5834
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 3,
+        "exact_inline": true,
+        "folds": [
+          5658
+        ],
+        "line": 32,
+        "message": "unsolved goals",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseMarkedPadding.lean"
+      }
+    ],
+    "restored": [],
+    "round": 43,
+    "suspects": [
+      5658
+    ],
+    "typed_retry": [
+      5658
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 11,
+        "exact_inline": true,
+        "folds": [
+          5830
+        ],
+        "line": 32,
+        "message": "Tactic `cases` failed with a nested error:",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseRawReference.lean"
+      },
+      {
+        "column": 9,
+        "exact_inline": false,
+        "folds": [
+          5830
+        ],
+        "line": 31,
+        "message": "Tactic `rcases` failed: `x\u271d : ?m.63` is not an inductive datatype",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseRawReference.lean"
+      }
+    ],
+    "restored": [],
+    "round": 44,
+    "suspects": [
+      5830
+    ],
+    "typed_retry": [
+      5830
+    ]
+  },
+  {
+    "errors": [
+      {
+        "column": 38,
+        "exact_inline": true,
+        "folds": [
+          5674
+        ],
+        "line": 24,
+        "message": "invalid 'by' tactic, expected type has not been provided",
+        "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseMarkedPhysicalRows.lean"
+      }
+    ],
+    "restored": [
+      {
+        "errors": [
+          {
+            "column": 38,
+            "exact_inline": true,
+            "folds": [
+              5674
+            ],
+            "line": 24,
+            "message": "invalid 'by' tactic, expected type has not been provided",
+            "path": "OAI/NumberTheory/DirichletL/Dictionary/InverseMarkedPhysicalRows.lean"
+          }
+        ],
+        "lemma": 5674,
+        "name": "OAI.SevenEighths.DetectorDictionaryInverseMarkedPhysicalRows.actualRow_injective",
+        "reason": "nonpositive rendered token saving for typed have"
+      }
+    ],
+    "round": 45,
+    "suspects": [
+      5674
+    ],
+    "typed_retry": []
+  }
+]

@@ -1,0 +1,170 @@
+{
+  "decision": {
+    "candidate_blocked": {
+      "class-b": "disabled"
+    },
+    "candidate_workers": {
+      "class-b": 0,
+      "component": 1
+    },
+    "hid_idle_seconds": 825.838797916,
+    "local_time": "2026-12-09T14:45:23.016823+01:00",
+    "reason": "HID idle",
+    "replay_floor": 2,
+    "replay_observed_workers": 2,
+    "replay_requested": 2,
+    "rss_bytes": 8447098880,
+    "timezone": "Europe/Madrid",
+    "utc": "2026-12-09T13:45:23.019116+00:00",
+    "workers": 4
+  },
+  "enabled": {
+    "class-b": false,
+    "component": true,
+    "replay": true
+  },
+  "external_free": 336906465280,
+  "hid_idle_seconds": 825.838797916,
+  "idle_mix": {
+    "active_seconds": 11800.629819791007,
+    "idle_fraction": 0.01786708296495158,
+    "idle_seconds": 214.67851079200045,
+    "replay_worker_seconds": 12099.509158041968,
+    "wall_seconds": 12015.308330583008
+  },
+  "internal_free": 134073798656,
+  "jobs": {
+    "class-b": {
+      "blocked_reason": "disabled",
+      "built": 0,
+      "module": null,
+      "phase": "aborted-canary",
+      "replayed": 0,
+      "state": {
+        "build_attempts": [
+          false
+        ],
+        "error": "build-affected-module failed, see 1796812782429248000-build-affected-module.log",
+        "failed_phase": "build",
+        "failure_window": {
+          "abort": true,
+          "canary": true,
+          "canary_modules": 21,
+          "end": 21,
+          "failures": 1,
+          "observed": 1,
+          "start": 0
+        },
+        "first_service_start_time": 1796811930.209697,
+        "last_completed_transaction": {
+          "module": null,
+          "phase": "prepare",
+          "wall_seconds": 54.060662832984235
+        },
+        "minimum_external_free": 339455152128,
+        "minimum_internal_free": 142524432384,
+        "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFiniteClassesModuloInvolutionNorms",
+        "observed_utc": "2026-12-09T10:46:39.412183+00:00",
+        "peak_rss_bytes": 3986849792,
+        "phase": "aborted-canary",
+        "started_utc": "2026-12-09T10:39:42.156142+00:00"
+      },
+      "total": 1035,
+      "workers": 0
+    },
+    "component": {
+      "blocked_reason": null,
+      "built": 93,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+      "phase": "replay",
+      "replayed": 87,
+      "state": {
+        "first_service_start_time": 1796752027.572782,
+        "last_completed_transaction": {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "phase": "replay",
+          "wall_seconds": 5155.378051374981
+        },
+        "minimum_external_free": 336906285056,
+        "minimum_internal_free": 133138423808,
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+        "observed_utc": "2026-12-09T13:39:30.991145+00:00",
+        "peak_rss_bytes": 13862191104,
+        "phase": "replay",
+        "started_utc": "2026-12-09T13:39:31.460384+00:00"
+      },
+      "total": 93,
+      "workers": 1
+    }
+  },
+  "memory_policy": {
+    "chunk_size": 4,
+    "worker_cap": 4
+  },
+  "minimum_external_free": 336906285056,
+  "minimum_internal_free": 133212659712,
+  "observed_utc": "2026-12-09T13:45:23.019116+00:00",
+  "peak_rss_bytes": 16188866560,
+  "pid": 21446,
+  "policy": "HID idle:4",
+  "reason": null,
+  "replay": {
+    "active": [
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.PosDefQuadMargin",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.PosDefQuadMarginStatement",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.PosSemidefRealOfIntQuadFormNonneg",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.PosSemidefRealOfIntQuadFormNonnegStatement"
+        ],
+        "pid": 29373,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/replay-v8/1796823846949264000-kernel.lean"
+      },
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.PrimeIdealsCountingBounds",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RatAlternatingOrthogonalOrthogonalLeAlt",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RatAlternatingOrthogonalOrthogonalLeStatement",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RatMemSpanOfRealMemSpanFin"
+        ],
+        "pid": 32251,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/replay-v8/1796823871965939000-kernel.lean"
+      }
+    ],
+    "active_wall_seconds": 5476.725169166981,
+    "active_workers": 2,
+    "baseline_total_checked": 7090,
+    "checked_modules": 6900,
+    "coverage_policy": "proof-owner-cone-plus-rebuilt-v1",
+    "effective_worker_limit": 4,
+    "error": null,
+    "eta_policy": "current epoch observed replay workers and worker cost; future context/mix changes excluded",
+    "eta_utc": "2027-03-07T06:15:39.846425+00:00",
+    "events": [],
+    "invocation_wall_seconds": 5476.725987417012,
+    "minimum_external_free": 336906285056,
+    "minimum_internal_free": 133212659712,
+    "new_modules": 104,
+    "observed_utc": "2026-12-09T13:45:18.667325+00:00",
+    "peak_rss_bytes": 11813699584,
+    "peak_workers": 2,
+    "projected_remaining_seconds": 7348290.674091928,
+    "remaining_modules": 139540,
+    "requested_workers": 2,
+    "required_modules": 146440,
+    "seconds_per_module": 52.66081893429789,
+    "status": "running",
+    "worker_seconds": 5686.170119125978,
+    "worker_seconds_per_module": 54.674712683903635
+  },
+  "rss_bytes": 8447098880,
+  "timestamp": 1796823923.019399,
+  "total_running_workers": 3,
+  "vnodes": {
+    "allocated": 524288,
+    "free": 349610,
+    "limit": 524288,
+    "reusable": 349610
+  },
+  "worker_limit": 4
+}

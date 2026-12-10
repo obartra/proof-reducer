@@ -1,0 +1,119 @@
+{
+  "cuts": {
+    "A005": {
+      "corrected_payload": {
+        "bytes": 264427,
+        "lines": 4525,
+        "modules": 71,
+        "physical_lines": 5517,
+        "tokens": 74838
+      },
+      "old": {
+        "bytes": 264427,
+        "lines": 4525,
+        "modules": 71,
+        "physical_lines": 5517,
+        "tokens": 74838
+      },
+      "retained_by_source_references": {
+        "bytes": 0,
+        "lines": 0,
+        "modules": 0,
+        "physical_lines": 0,
+        "tokens": 0
+      }
+    },
+    "B800": {
+      "corrected_payload": {
+        "bytes": 33873579,
+        "lines": 473017,
+        "modules": 7389,
+        "physical_lines": 518616,
+        "tokens": 7455174
+      },
+      "old": {
+        "bytes": 35226175,
+        "lines": 490413,
+        "modules": 7815,
+        "physical_lines": 537743,
+        "tokens": 7702676
+      },
+      "retained_by_source_references": {
+        "bytes": 1352596,
+        "lines": 17396,
+        "modules": 426,
+        "physical_lines": 19127,
+        "tokens": 247502
+      }
+    },
+    "class-A": {
+      "corrected_payload": {
+        "bytes": 56204583,
+        "lines": 784029,
+        "modules": 11337,
+        "physical_lines": 866970,
+        "tokens": 12582574
+      },
+      "old": {
+        "bytes": 102905264,
+        "lines": 1509717,
+        "modules": 20405,
+        "physical_lines": 1690091,
+        "tokens": 23497628
+      },
+      "retained_by_source_references": {
+        "bytes": 46700681,
+        "lines": 725688,
+        "modules": 9068,
+        "physical_lines": 823121,
+        "tokens": 10915054
+      }
+    },
+    "outside-cone": {
+      "corrected_payload": {
+        "bytes": 87617236,
+        "lines": 1271622,
+        "modules": 17777,
+        "physical_lines": 1426938,
+        "tokens": 19809807
+      },
+      "old": {
+        "bytes": 141874827,
+        "lines": 2076967,
+        "modules": 28747,
+        "physical_lines": 2346331,
+        "tokens": 32090271
+      },
+      "retained_by_source_references": {
+        "bytes": 54257591,
+        "lines": 805345,
+        "modules": 10970,
+        "physical_lines": 919393,
+        "tokens": 12280464
+      }
+    }
+  },
+  "identity": {
+    "copy_manifest_sha256": "71bf6db80db6d9493bda005871ecb3036369a17b699e0c574aa6676fbf82f00a",
+    "owner_cone_sha256": "96e8d55965e3658a89fa4c262a577141c30d70f79c0e5fa26d1784cefde7bfde",
+    "policy": "ilean-c.m-c.n-transitive-module-retention-v1"
+  },
+  "plans": {
+    "A005": {
+      "plan": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/plan.json",
+      "sha256": "cc960bfd63d42dffa6a7873eab351d108a41607e1385ca9290e78d4046d4da30"
+    },
+    "B800": {
+      "plan": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/candidates/B800-registration-safe/records/plan.json",
+      "sha256": "ea53e059163275ff5e9c9bb3a5be503982a936efa1d7fadf2f8cbc187aa63995"
+    }
+  },
+  "unknown_metadata": [],
+  "whole": {
+    "bytes": 1030531854,
+    "lines": 15531759,
+    "modules": 175187,
+    "physical_lines": 17374215,
+    "tokens": 237123043
+  }
+}

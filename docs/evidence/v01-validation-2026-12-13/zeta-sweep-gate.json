@@ -1,0 +1,4284 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/Native.lean",
+      "analyze",
+      "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/evidence/000053-target-audit-request.json",
+      "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/evidence/000052-target-audit.json"
+    ],
+    "evidence": "000052-target-audit.json",
+    "evidence_sha256": "3e0f1cfcf1ec14f04392c7922ac1c603fb2f3db4dd318ed653834c9731428f6f",
+    "exit_code": 0,
+    "log": "1796880671482637000-target-audit.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 314210418688,
+    "peak_rss_bytes": 8499101696,
+    "rss_stop_bytes": 32212254720,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 19.613482916989597
+  },
+  "build": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/runtime-v03/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+ChallengeDeps",
+        "+Solution",
+        "+Zeta23.Analytic.RectangleLogDeriv",
+        "+Zeta23.Analytic.Stirling",
+        "+Zeta23.Assembly",
+        "+Zeta23.Assembly.Certificate",
+        "+Zeta23.Assembly.CertificateC3",
+        "+Zeta23.Assembly.Inputs",
+        "+Zeta23.Assembly.SeamMult",
+        "+Zeta23.Chebyshev",
+        "+Zeta23.Defs",
+        "+Zeta23.Defs.Counting",
+        "+Zeta23.Defs.LeafIntegrals",
+        "+Zeta23.Defs.Profile",
+        "+Zeta23.ExplicitFormula",
+        "+Zeta23.ExplicitFormula.Bridge",
+        "+Zeta23.Final",
+        "+Zeta23.FinalMult",
+        "+Zeta23.FromPNTPlus.Auxiliary",
+        "+Zeta23.FromPNTPlus.EulerMaclaurin",
+        "+Zeta23.FromPNTPlus.Fourier",
+        "+Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "+Zeta23.FromPNTPlus.Mertens",
+        "+Zeta23.FromPNTPlus.Rectangle",
+        "+Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+        "+Zeta23.FromPNTPlus.Sobolev",
+        "+Zeta23.FromPNTPlus.StrongPNTPrefix",
+        "+Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+        "+Zeta23.FromPNTPlus.ZetaBounds",
+        "+Zeta23.FromPNTPlus.ZetaConj",
+        "+Zeta23.GammaFacts",
+        "+Zeta23.GammaFacts.Complete",
+        "+Zeta23.GammaFacts.IntMu",
+        "+Zeta23.GammaFacts.Mu",
+        "+Zeta23.GammaFacts.Series",
+        "+Zeta23.GammaFacts.StirlingVert",
+        "+Zeta23.Hypotheses",
+        "+Zeta23.Hypotheses.GzGp",
+        "+Zeta23.LinAlg",
+        "+Zeta23.LinAlg.HermitianPosPart",
+        "+Zeta23.LinAlg.Inertia",
+        "+Zeta23.LinAlg.PosIndex",
+        "+Zeta23.LinAlg.RankTrace",
+        "+Zeta23.LinAlg.Sylvester",
+        "+Zeta23.LinAlg.VonNeumann",
+        "+Zeta23.LinAlg.Weyl",
+        "+Zeta23.MV",
+        "+Zeta23.MV.Duality",
+        "+Zeta23.MV.Eigen",
+        "+Zeta23.MV.EigenIdentity",
+        "+Zeta23.MV.Final",
+        "+Zeta23.MV.Quadratic",
+        "+Zeta23.MV.Spacing",
+        "+Zeta23.Main",
+        "+Zeta23.PiFacts",
+        "+Zeta23.Poisson",
+        "+Zeta23.Poisson.PaperFT",
+        "+Zeta23.Prelude.InstancePriorities",
+        "+Zeta23.PrimeSideA",
+        "+Zeta23.PrimeSideA.Basic",
+        "+Zeta23.PrimeSideA.Bridge",
+        "+Zeta23.PrimeSideA.CrossMuP",
+        "+Zeta23.PrimeSideA.CrossMuPCore",
+        "+Zeta23.PrimeSideA.Defs",
+        "+Zeta23.PrimeSideA.Ends",
+        "+Zeta23.PrimeSideA.EndsCore",
+        "+Zeta23.PrimeSideA.EndsE1",
+        "+Zeta23.PrimeSideA.EndsE2",
+        "+Zeta23.PrimeSideA.EndsNu",
+        "+Zeta23.PrimeSideA.EndsWeighted",
+        "+Zeta23.PrimeSideA.MuMu",
+        "+Zeta23.PrimeSideB",
+        "+Zeta23.PrimeSideB.Concrete",
+        "+Zeta23.PrimeSideB.Final",
+        "+Zeta23.PrimeSideB.PP",
+        "+Zeta23.PrimeSideB.PPKernel",
+        "+Zeta23.PrimeSideB.PPOffDiag",
+        "+Zeta23.PrimeSideB.Traces",
+        "+Zeta23.PrimeSideTemp",
+        "+Zeta23.RvM.Backlund",
+        "+Zeta23.RvM.BacklundDefs",
+        "+Zeta23.RvM.CountByIntegral",
+        "+Zeta23.RvM.Defs",
+        "+Zeta23.RvM.Fold",
+        "+Zeta23.RvM.GammaSide",
+        "+Zeta23.RvM.Halving",
+        "+Zeta23.RvM.LocalCount",
+        "+Zeta23.RvM.MainTerm",
+        "+Zeta23.RvM.NcountWindow",
+        "+Zeta23.RvM.ReZeroCount",
+        "+Zeta23.RvM.Statement",
+        "+Zeta23.RvM.ZetaGrowth",
+        "+Zeta23.Statement",
+        "+Zeta23.Statement.Seam",
+        "+Zeta23.Statement.SeamClosed",
+        "+Zeta23.Tail",
+        "+Zeta23.Tail.Basic",
+        "+Zeta23.Tail.Count",
+        "+Zeta23.Tail.Grid",
+        "+Zeta23.Tail.Package",
+        "+Zeta23.Tail.RankOne",
+        "+Zeta23.Taper",
+        "+Zeta23.Taper.Basic",
+        "+Zeta23.Taper.Decay",
+        "+Zeta23.Taper.Fourier",
+        "+Zeta23.Taper.Norms",
+        "+Zeta23.Taper.Params",
+        "+Zeta23.Taper.Strip",
+        "+Zeta23.ThmD.AssemblyD",
+        "+Zeta23.ThmD.BridgeD",
+        "+Zeta23.ThmD.Concrete",
+        "+Zeta23.ThmD.Endgame",
+        "+Zeta23.ThmD.Final",
+        "+Zeta23.ThmD.Functional",
+        "+Zeta23.ThmD.Limit",
+        "+Zeta23.ThmD.Mult",
+        "+Zeta23.ThmD.PP",
+        "+Zeta23.ThmD.ParamsD",
+        "+Zeta23.ThmD.PsiC",
+        "+Zeta23.ThmD.Traces",
+        "+Zeta23.ThmD.Window",
+        "+Zeta23.ThmD.WindowCore",
+        "+Zeta23.ThmD.WindowLocalHyps",
+        "+Zeta23.ThmD.ZeroSideD",
+        "+Zeta23.ThmDE.Concrete",
+        "+Zeta23.ThmDE.Endgame",
+        "+Zeta23.ThmDE.Final",
+        "+Zeta23.ThmDE.Limit",
+        "+Zeta23.ThmDE.Mult",
+        "+Zeta23.ThmDE.PP",
+        "+Zeta23.ThmDE.Traces",
+        "+Zeta23.ThmDE.TracesHyp",
+        "+Zeta23.ThmDE.ZeroSide",
+        "+Zeta23.ThmE.AssemblyQ",
+        "+Zeta23.ThmE.BacklundChi",
+        "+Zeta23.ThmE.ChebCoprime",
+        "+Zeta23.ThmE.ContourChi",
+        "+Zeta23.ThmE.CountByIntegralChi",
+        "+Zeta23.ThmE.CrossMuPChi",
+        "+Zeta23.ThmE.EFLitChi",
+        "+Zeta23.ThmE.Final",
+        "+Zeta23.ThmE.FoldChi",
+        "+Zeta23.ThmE.FullLineChi",
+        "+Zeta23.ThmE.FullLineChiAssembly",
+        "+Zeta23.ThmE.FullLineChiFold",
+        "+Zeta23.ThmE.FullLineChiProof",
+        "+Zeta23.ThmE.GammaFactsChiProof",
+        "+Zeta23.ThmE.GammaSideChi",
+        "+Zeta23.ThmE.GzGpChi",
+        "+Zeta23.ThmE.HorizontalChi",
+        "+Zeta23.ThmE.Hypotheses",
+        "+Zeta23.ThmE.IntMuChi",
+        "+Zeta23.ThmE.LGrowth",
+        "+Zeta23.ThmE.LandauChi",
+        "+Zeta23.ThmE.LocalCountChi",
+        "+Zeta23.ThmE.Main",
+        "+Zeta23.ThmE.MainChi",
+        "+Zeta23.ThmE.MainTermChi",
+        "+Zeta23.ThmE.MuMuChi",
+        "+Zeta23.ThmE.Mult",
+        "+Zeta23.ThmE.PPChi",
+        "+Zeta23.ThmE.PrimeSideChi",
+        "+Zeta23.ThmE.ReZeroCountChi",
+        "+Zeta23.ThmE.RvMChi",
+        "+Zeta23.ThmE.RvMChiDefs",
+        "+Zeta23.ThmE.SeamL",
+        "+Zeta23.ThmE.Statement",
+        "+Zeta23.ThmE.TracesChi",
+        "+Zeta23.ThmE.TracesHypChi",
+        "+Zeta23.ThmE.VerticalLineChi",
+        "+Zeta23.TracesBoundsE",
+        "+Zeta23.Unconditional",
+        "+Zeta23.WeilEF.Contour",
+        "+Zeta23.WeilEF.FullLine",
+        "+Zeta23.WeilEF.FullLineAssembly",
+        "+Zeta23.WeilEF.GammaRBracket",
+        "+Zeta23.WeilEF.GoodHeights",
+        "+Zeta23.WeilEF.Horizontal",
+        "+Zeta23.WeilEF.Landau",
+        "+Zeta23.WeilEF.Main",
+        "+Zeta23.WeilEF.VerticalLine",
+        "+Zeta23.WeilEF.XiLogDeriv",
+        "+Zeta23.WeilEF.ZeroSumLimit",
+        "+Zeta23.WeilEF.ZeroSummability",
+        "+Zeta23.WeilEF.ZeroSummabilityGen",
+        "+Zeta23.ZeroSide",
+        "+Zeta23.ZeroSide.Final",
+        "+Zeta23.ZeroSide.Mult",
+        "+Zeta23.ZeroSide.RankTraceMult",
+        "+Zeta23.ZetaReflect"
+      ],
+      "exit_code": 0,
+      "log": "1796880611782392000-build-modules.log",
+      "log_sha256": "176defefa3b61df47fe4705bf207b10555c2d043f4b9825fa74f871f665cacf5",
+      "minimum_free_bytes": 314210418688,
+      "peak_rss_bytes": 12786827264,
+      "rss_stop_bytes": 32212254720,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 314222088192,
+        "growth_budget_bytes": 2000000000,
+        "hard_floor_bytes": 60000000000,
+        "required_bytes": 73000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build-modules"
+      },
+      "step": "build-modules",
+      "stopped": null,
+      "wall_seconds": 39.773593499994604
+    }
+  ],
+  "comparator": {
+    "reason": "4.33.0-rc2 kernel tier; no pinned Comparator adapter",
+    "status": "not run"
+  },
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "module": "ChallengeDeps",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "ChallengeDeps"
+        ],
+        "exit_code": 0,
+        "log": "1796880691098318000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5902106624,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 20.785834207985317
+      }
+    },
+    {
+      "module": "Solution",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Solution"
+        ],
+        "exit_code": 0,
+        "log": "1796880711885130000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5944705024,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 21.98232158398605
+      }
+    },
+    {
+      "module": "Zeta23.Analytic.RectangleLogDeriv",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Analytic.RectangleLogDeriv"
+        ],
+        "exit_code": 0,
+        "log": "1796880733868584000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3175432192,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.650392500014277
+      }
+    },
+    {
+      "module": "Zeta23.Analytic.Stirling",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Analytic.Stirling"
+        ],
+        "exit_code": 0,
+        "log": "1796880743519661000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3205136384,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 10.083560125000076
+      }
+    },
+    {
+      "module": "Zeta23.Assembly",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Assembly"
+        ],
+        "exit_code": 0,
+        "log": "1796880753604112000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 9533718528,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 25.215093250008067
+      }
+    },
+    {
+      "module": "Zeta23.Assembly.Certificate",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Assembly.Certificate"
+        ],
+        "exit_code": 0,
+        "log": "1796880778820176000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3334635520,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.634554582997225
+      }
+    },
+    {
+      "module": "Zeta23.Assembly.CertificateC3",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Assembly.CertificateC3"
+        ],
+        "exit_code": 0,
+        "log": "1796880788455665000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3372236800,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.569479166006204
+      }
+    },
+    {
+      "module": "Zeta23.Assembly.Inputs",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Assembly.Inputs"
+        ],
+        "exit_code": 0,
+        "log": "1796880798026637000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3366469632,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.474857541994425
+      }
+    },
+    {
+      "module": "Zeta23.Assembly.SeamMult",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Assembly.SeamMult"
+        ],
+        "exit_code": 0,
+        "log": "1796880807502343000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3375235072,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.617704167001648
+      }
+    },
+    {
+      "module": "Zeta23.Chebyshev",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Chebyshev"
+        ],
+        "exit_code": 0,
+        "log": "1796880817121514000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3388342272,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 10.809656291996362
+      }
+    },
+    {
+      "module": "Zeta23.Defs",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Defs"
+        ],
+        "exit_code": 0,
+        "log": "1796880827931862000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 8712765440,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.63360499998089
+      }
+    },
+    {
+      "module": "Zeta23.Defs.Counting",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Defs.Counting"
+        ],
+        "exit_code": 0,
+        "log": "1796880846567807000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3185868800,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.191807167022489
+      }
+    },
+    {
+      "module": "Zeta23.Defs.LeafIntegrals",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Defs.LeafIntegrals"
+        ],
+        "exit_code": 0,
+        "log": "1796880855760627000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3153575936,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.24436208300176
+      }
+    },
+    {
+      "module": "Zeta23.Defs.Profile",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Defs.Profile"
+        ],
+        "exit_code": 0,
+        "log": "1796880865008537000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3187818496,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.151385457982542
+      }
+    },
+    {
+      "module": "Zeta23.ExplicitFormula",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ExplicitFormula"
+        ],
+        "exit_code": 0,
+        "log": "1796880874161063000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5983846400,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 12.96877483400749
+      }
+    },
+    {
+      "module": "Zeta23.ExplicitFormula.Bridge",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ExplicitFormula.Bridge"
+        ],
+        "exit_code": 0,
+        "log": "1796880887132656000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3370188800,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.652249375008978
+      }
+    },
+    {
+      "module": "Zeta23.Final",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Final"
+        ],
+        "exit_code": 0,
+        "log": "1796880896786088000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5922766848,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 45.97183316599694
+      }
+    },
+    {
+      "module": "Zeta23.FinalMult",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FinalMult"
+        ],
+        "exit_code": 0,
+        "log": "1796880942737535000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5931941888,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 19.036108667001827
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.Auxiliary",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.Auxiliary"
+        ],
+        "exit_code": 0,
+        "log": "1796880961766386000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2798551040,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.614039750013035
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.EulerMaclaurin",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.EulerMaclaurin"
+        ],
+        "exit_code": 0,
+        "log": "1796880970382361000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3145990144,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.959678583982168
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.Fourier",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.Fourier"
+        ],
+        "exit_code": 0,
+        "log": "1796880979341881000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3337322496,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.44211083400296
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic"
+        ],
+        "exit_code": 0,
+        "log": "1796880988784894000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2703835136,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.075009708001744
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.Mertens",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.Mertens"
+        ],
+        "exit_code": 0,
+        "log": "1796880996860585000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3378561024,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.251627708988963
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.Rectangle",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.Rectangle"
+        ],
+        "exit_code": 0,
+        "log": "1796881006112714000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2680520704,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.205429832974914
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.ResidueCalcOnRectangles"
+        ],
+        "exit_code": 0,
+        "log": "1796881014320837000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3169796096,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.133065458008787
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.Sobolev",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.Sobolev"
+        ],
+        "exit_code": 0,
+        "log": "1796881023454859000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3323330560,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.436271582992049
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.StrongPNTPrefix",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.StrongPNTPrefix"
+        ],
+        "exit_code": 0,
+        "log": "1796881032892171000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3171057664,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.161745375022292
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.Tactic.AdditiveCombination"
+        ],
+        "exit_code": 0,
+        "log": "1796881042054852000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 1616560128,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 7.154664708010387
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.ZetaBounds",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.ZetaBounds"
+        ],
+        "exit_code": 0,
+        "log": "1796881049210657000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3651616768,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 10.665290083008585
+      }
+    },
+    {
+      "module": "Zeta23.FromPNTPlus.ZetaConj",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.FromPNTPlus.ZetaConj"
+        ],
+        "exit_code": 0,
+        "log": "1796881059876854000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3225452544,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.358880750020035
+      }
+    },
+    {
+      "module": "Zeta23.GammaFacts",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.GammaFacts"
+        ],
+        "exit_code": 0,
+        "log": "1796881069236790000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 9052274688,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 25.087984709010925
+      }
+    },
+    {
+      "module": "Zeta23.GammaFacts.Complete",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.GammaFacts.Complete"
+        ],
+        "exit_code": 0,
+        "log": "1796881094326027000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3193815040,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.98924758398789
+      }
+    },
+    {
+      "module": "Zeta23.GammaFacts.IntMu",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.GammaFacts.IntMu"
+        ],
+        "exit_code": 0,
+        "log": "1796881103316098000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3212148736,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.22730345799937
+      }
+    },
+    {
+      "module": "Zeta23.GammaFacts.Mu",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.GammaFacts.Mu"
+        ],
+        "exit_code": 0,
+        "log": "1796881112544362000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3197206528,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.19751533298404
+      }
+    },
+    {
+      "module": "Zeta23.GammaFacts.Series",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.GammaFacts.Series"
+        ],
+        "exit_code": 0,
+        "log": "1796881121743511000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3194994688,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.140131708001718
+      }
+    },
+    {
+      "module": "Zeta23.GammaFacts.StirlingVert",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.GammaFacts.StirlingVert"
+        ],
+        "exit_code": 0,
+        "log": "1796881130884993000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3200139264,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.20593054202618
+      }
+    },
+    {
+      "module": "Zeta23.Hypotheses",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Hypotheses"
+        ],
+        "exit_code": 0,
+        "log": "1796881140091924000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5650776064,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 11.500610999995843
+      }
+    },
+    {
+      "module": "Zeta23.Hypotheses.GzGp",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Hypotheses.GzGp"
+        ],
+        "exit_code": 0,
+        "log": "1796881151593130000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3188785152,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.95844175000093
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg"
+        ],
+        "exit_code": 0,
+        "log": "1796881160552475000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 9518563328,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 29.913686249987222
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg.HermitianPosPart",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg.HermitianPosPart"
+        ],
+        "exit_code": 0,
+        "log": "1796881190468537000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3111665664,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.26658295901143
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg.Inertia",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg.Inertia"
+        ],
+        "exit_code": 0,
+        "log": "1796881199735969000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3112550400,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.568679290998261
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg.PosIndex",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg.PosIndex"
+        ],
+        "exit_code": 0,
+        "log": "1796881209305878000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3108864000,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.452244917018106
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg.RankTrace",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg.RankTrace"
+        ],
+        "exit_code": 0,
+        "log": "1796881218759647000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3204087808,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.446622249990469
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg.Sylvester",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg.Sylvester"
+        ],
+        "exit_code": 0,
+        "log": "1796881228207072000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3114352640,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.553051666996907
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg.VonNeumann",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg.VonNeumann"
+        ],
+        "exit_code": 0,
+        "log": "1796881237763858000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3117907968,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.437888667016523
+      }
+    },
+    {
+      "module": "Zeta23.LinAlg.Weyl",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.LinAlg.Weyl"
+        ],
+        "exit_code": 0,
+        "log": "1796881247202658000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2868019200,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.219738082989352
+      }
+    },
+    {
+      "module": "Zeta23.MV",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.MV"
+        ],
+        "exit_code": 0,
+        "log": "1796881256423954000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 13516668928,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 99.44356433401117
+      }
+    },
+    {
+      "module": "Zeta23.MV.Duality",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.MV.Duality"
+        ],
+        "exit_code": 0,
+        "log": "1796881355868501000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5777522688,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 32.12868324998999
+      }
+    },
+    {
+      "module": "Zeta23.MV.Eigen",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.MV.Eigen"
+        ],
+        "exit_code": 0,
+        "log": "1796881387997901000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5776736256,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.36279499999364
+      }
+    },
+    {
+      "module": "Zeta23.MV.EigenIdentity",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.MV.EigenIdentity"
+        ],
+        "exit_code": 0,
+        "log": "1796881406361619000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2492628992,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 7.777465166989714
+      }
+    },
+    {
+      "module": "Zeta23.MV.Final",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.MV.Final"
+        ],
+        "exit_code": 0,
+        "log": "1796881414140153000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5776785408,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.162431208009366
+      }
+    },
+    {
+      "module": "Zeta23.MV.Quadratic",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.MV.Quadratic"
+        ],
+        "exit_code": 0,
+        "log": "1796881432303317000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5778571264,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.393035999994026
+      }
+    },
+    {
+      "module": "Zeta23.MV.Spacing",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.MV.Spacing"
+        ],
+        "exit_code": 0,
+        "log": "1796881450699722000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5781733376,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.28799341598642
+      }
+    },
+    {
+      "module": "Zeta23.Main",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Main"
+        ],
+        "exit_code": 0,
+        "log": "1796881468988643000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5789614080,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.35929700001725
+      }
+    },
+    {
+      "module": "Zeta23.PiFacts",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PiFacts"
+        ],
+        "exit_code": 0,
+        "log": "1796881487348648000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3269099520,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.13572037499398
+      }
+    },
+    {
+      "module": "Zeta23.Poisson",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Poisson"
+        ],
+        "exit_code": 0,
+        "log": "1796881496485092000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 6891520000,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.5326401659986
+      }
+    },
+    {
+      "module": "Zeta23.Poisson.PaperFT",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Poisson.PaperFT"
+        ],
+        "exit_code": 0,
+        "log": "1796881514018729000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3075194880,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.815229417028604
+      }
+    },
+    {
+      "module": "Zeta23.Prelude.InstancePriorities",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Prelude.InstancePriorities"
+        ],
+        "exit_code": 0,
+        "log": "1796881522834851000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2015281152,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 7.561608874995727
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA"
+        ],
+        "exit_code": 0,
+        "log": "1796881530397256000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 14327775232,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 224.09896004098118
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.Basic",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.Basic"
+        ],
+        "exit_code": 0,
+        "log": "1796881754497694000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5782552576,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 20.494621332996758
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.Bridge",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.Bridge"
+        ],
+        "exit_code": 0,
+        "log": "1796881774993689000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5780258816,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.13079470899538
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.CrossMuP",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.CrossMuP"
+        ],
+        "exit_code": 0,
+        "log": "1796881793125401000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5779210240,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.143733125005383
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.CrossMuPCore",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.CrossMuPCore"
+        ],
+        "exit_code": 0,
+        "log": "1796881811270718000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5781127168,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.975272583018523
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.Defs",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.Defs"
+        ],
+        "exit_code": 0,
+        "log": "1796881829247303000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5775638528,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.969343791977735
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.Ends",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.Ends"
+        ],
+        "exit_code": 0,
+        "log": "1796881847235213000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5781143552,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.032605083019007
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.EndsCore",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.EndsCore"
+        ],
+        "exit_code": 0,
+        "log": "1796881865280569000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5782831104,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.175964874972124
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.EndsE1",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.EndsE1"
+        ],
+        "exit_code": 0,
+        "log": "1796881883462397000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5788991488,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.140542125009233
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.EndsE2",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.EndsE2"
+        ],
+        "exit_code": 0,
+        "log": "1796881901604989000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5786501120,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.079063000011956
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.EndsNu",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.EndsNu"
+        ],
+        "exit_code": 0,
+        "log": "1796881919685747000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5788663808,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.169400832994143
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.EndsWeighted",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.EndsWeighted"
+        ],
+        "exit_code": 0,
+        "log": "1796881937856030000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5783781376,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.93001224999898
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideA.MuMu",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideA.MuMu"
+        ],
+        "exit_code": 0,
+        "log": "1796881955786915000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5783945216,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.048339208005928
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideB",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideB"
+        ],
+        "exit_code": 0,
+        "log": "1796881973836261000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 13131759616,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 127.27355324997916
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideB.Concrete",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideB.Concrete"
+        ],
+        "exit_code": 0,
+        "log": "1796882101117889000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5774999552,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 20.86531104199821
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideB.Final",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideB.Final"
+        ],
+        "exit_code": 0,
+        "log": "1796882121984556000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5782765568,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.04323262500111
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideB.PP",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideB.PP"
+        ],
+        "exit_code": 0,
+        "log": "1796882140032823000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5781159936,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.921840625000186
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideB.PPKernel",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideB.PPKernel"
+        ],
+        "exit_code": 0,
+        "log": "1796882157956196000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5780193280,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.941430208011298
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideB.PPOffDiag",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideB.PPOffDiag"
+        ],
+        "exit_code": 0,
+        "log": "1796882175898674000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5779374080,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.95601791702211
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideB.Traces",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideB.Traces"
+        ],
+        "exit_code": 0,
+        "log": "1796882193855663000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5785141248,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.947608332993696
+      }
+    },
+    {
+      "module": "Zeta23.PrimeSideTemp",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.PrimeSideTemp"
+        ],
+        "exit_code": 0,
+        "log": "1796882211805675000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3067068416,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.622550083004171
+      }
+    },
+    {
+      "module": "Zeta23.RvM.Backlund",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.Backlund"
+        ],
+        "exit_code": 0,
+        "log": "1796882220432153000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3556343808,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.733980207995046
+      }
+    },
+    {
+      "module": "Zeta23.RvM.BacklundDefs",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.BacklundDefs"
+        ],
+        "exit_code": 0,
+        "log": "1796882230167510000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3254878208,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.027319249988068
+      }
+    },
+    {
+      "module": "Zeta23.RvM.CountByIntegral",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.CountByIntegral"
+        ],
+        "exit_code": 0,
+        "log": "1796882239196143000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3511353344,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.628980459005106
+      }
+    },
+    {
+      "module": "Zeta23.RvM.Defs",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.Defs"
+        ],
+        "exit_code": 0,
+        "log": "1796882248826219000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3508060160,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.547232916986104
+      }
+    },
+    {
+      "module": "Zeta23.RvM.Fold",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.Fold"
+        ],
+        "exit_code": 0,
+        "log": "1796882258374458000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3512270848,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.455673874996137
+      }
+    },
+    {
+      "module": "Zeta23.RvM.GammaSide",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.GammaSide"
+        ],
+        "exit_code": 0,
+        "log": "1796882267831142000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3513221120,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.472075541008962
+      }
+    },
+    {
+      "module": "Zeta23.RvM.Halving",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.Halving"
+        ],
+        "exit_code": 0,
+        "log": "1796882277303911000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3070984192,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.752216083026724
+      }
+    },
+    {
+      "module": "Zeta23.RvM.LocalCount",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.LocalCount"
+        ],
+        "exit_code": 0,
+        "log": "1796882286057132000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3557359616,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.67981241599773
+      }
+    },
+    {
+      "module": "Zeta23.RvM.MainTerm",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.MainTerm"
+        ],
+        "exit_code": 0,
+        "log": "1796882295737837000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3561242624,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.74877854200895
+      }
+    },
+    {
+      "module": "Zeta23.RvM.NcountWindow",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.NcountWindow"
+        ],
+        "exit_code": 0,
+        "log": "1796882305487772000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3508994048,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.424026292021153
+      }
+    },
+    {
+      "module": "Zeta23.RvM.ReZeroCount",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.ReZeroCount"
+        ],
+        "exit_code": 0,
+        "log": "1796882314920011000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3556950016,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.608347583009163
+      }
+    },
+    {
+      "module": "Zeta23.RvM.Statement",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.Statement"
+        ],
+        "exit_code": 0,
+        "log": "1796882324529156000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3554099200,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.569947208015947
+      }
+    },
+    {
+      "module": "Zeta23.RvM.ZetaGrowth",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.RvM.ZetaGrowth"
+        ],
+        "exit_code": 0,
+        "log": "1796882334100945000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3543138304,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.62090233300114
+      }
+    },
+    {
+      "module": "Zeta23.Statement",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Statement"
+        ],
+        "exit_code": 0,
+        "log": "1796882343724540000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 6787989504,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 14.848482125002192
+      }
+    },
+    {
+      "module": "Zeta23.Statement.Seam",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Statement.Seam"
+        ],
+        "exit_code": 0,
+        "log": "1796882358573927000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3155017728,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.492305708001368
+      }
+    },
+    {
+      "module": "Zeta23.Statement.SeamClosed",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Statement.SeamClosed"
+        ],
+        "exit_code": 0,
+        "log": "1796882368068292000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3501277184,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.416452834004303
+      }
+    },
+    {
+      "module": "Zeta23.Tail",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Tail"
+        ],
+        "exit_code": 0,
+        "log": "1796882377485584000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 12622168064,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 42.828786500002025
+      }
+    },
+    {
+      "module": "Zeta23.Tail.Basic",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Tail.Basic"
+        ],
+        "exit_code": 0,
+        "log": "1796882420315451000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2585362432,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.202697000000626
+      }
+    },
+    {
+      "module": "Zeta23.Tail.Count",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Tail.Count"
+        ],
+        "exit_code": 0,
+        "log": "1796882428519105000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2730590208,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.283245416998398
+      }
+    },
+    {
+      "module": "Zeta23.Tail.Grid",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Tail.Grid"
+        ],
+        "exit_code": 0,
+        "log": "1796882436803295000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2589278208,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 7.991865999996662
+      }
+    },
+    {
+      "module": "Zeta23.Tail.Package",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Tail.Package"
+        ],
+        "exit_code": 0,
+        "log": "1796882444795863000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5783011328,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.41625379200559
+      }
+    },
+    {
+      "module": "Zeta23.Tail.RankOne",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Tail.RankOne"
+        ],
+        "exit_code": 0,
+        "log": "1796882463212868000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 2997059584,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.94709408399649
+      }
+    },
+    {
+      "module": "Zeta23.Taper",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Taper"
+        ],
+        "exit_code": 0,
+        "log": "1796882472160786000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 12830326784,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 86.76104225000017
+      }
+    },
+    {
+      "module": "Zeta23.Taper.Basic",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Taper.Basic"
+        ],
+        "exit_code": 0,
+        "log": "1796882558923960000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3072638976,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.638899207988288
+      }
+    },
+    {
+      "module": "Zeta23.Taper.Decay",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Taper.Decay"
+        ],
+        "exit_code": 0,
+        "log": "1796882567563587000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5782716416,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.007810792012606
+      }
+    },
+    {
+      "module": "Zeta23.Taper.Fourier",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Taper.Fourier"
+        ],
+        "exit_code": 0,
+        "log": "1796882585572741000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5780324352,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.749758458026918
+      }
+    },
+    {
+      "module": "Zeta23.Taper.Norms",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Taper.Norms"
+        ],
+        "exit_code": 0,
+        "log": "1796882603323286000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5780471808,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.810768875002395
+      }
+    },
+    {
+      "module": "Zeta23.Taper.Params",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Taper.Params"
+        ],
+        "exit_code": 0,
+        "log": "1796882621135037000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5776818176,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.77457420801511
+      }
+    },
+    {
+      "module": "Zeta23.Taper.Strip",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Taper.Strip"
+        ],
+        "exit_code": 0,
+        "log": "1796882638911083000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3076227072,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.610596415994223
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.AssemblyD",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.AssemblyD"
+        ],
+        "exit_code": 0,
+        "log": "1796882647522585000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5780176896,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.76552862499375
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.BridgeD",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.BridgeD"
+        ],
+        "exit_code": 0,
+        "log": "1796882665289453000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5784862720,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.737191125022946
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Concrete",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Concrete"
+        ],
+        "exit_code": 0,
+        "log": "1796882683027458000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5795774464,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.76098216700484
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Endgame",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Endgame"
+        ],
+        "exit_code": 0,
+        "log": "1796882700789579000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5793021952,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.826287540985504
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Final",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Final"
+        ],
+        "exit_code": 0,
+        "log": "1796882718616784000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5810601984,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.95459654199658
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Functional",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Functional"
+        ],
+        "exit_code": 0,
+        "log": "1796882736572390000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5782519808,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.92155729199294
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Limit",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Limit"
+        ],
+        "exit_code": 0,
+        "log": "1796882754492985000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5795381248,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.93187574998592
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Mult",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Mult"
+        ],
+        "exit_code": 0,
+        "log": "1796882772425377000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5817565184,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.978755624993937
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.PP",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.PP"
+        ],
+        "exit_code": 0,
+        "log": "1796882790405121000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5792022528,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.774414209008683
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.ParamsD",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.ParamsD"
+        ],
+        "exit_code": 0,
+        "log": "1796882808180981000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5785092096,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.78225758302142
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.PsiC",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.PsiC"
+        ],
+        "exit_code": 0,
+        "log": "1796882825964254000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5786419200,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.92348216701066
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Traces",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Traces"
+        ],
+        "exit_code": 0,
+        "log": "1796882843888843000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5793316864,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.942565625009593
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.Window",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.Window"
+        ],
+        "exit_code": 0,
+        "log": "1796882861839615000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5794365440,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.01044987500063
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.WindowCore",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.WindowCore"
+        ],
+        "exit_code": 0,
+        "log": "1796882879859330000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5786779648,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.743027916993015
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.WindowLocalHyps",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.WindowLocalHyps"
+        ],
+        "exit_code": 0,
+        "log": "1796882897603539000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5784961024,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.831410790997325
+      }
+    },
+    {
+      "module": "Zeta23.ThmD.ZeroSideD",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmD.ZeroSideD"
+        ],
+        "exit_code": 0,
+        "log": "1796882915436158000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5791318016,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.80679383300594
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.Concrete",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.Concrete"
+        ],
+        "exit_code": 0,
+        "log": "1796882933244725000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5799378944,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.80951074999757
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.Endgame",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.Endgame"
+        ],
+        "exit_code": 0,
+        "log": "1796882951055357000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5795004416,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.966243083006702
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.Final",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.Final"
+        ],
+        "exit_code": 0,
+        "log": "1796882969023237000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5818122240,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.91421879202244
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.Limit",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.Limit"
+        ],
+        "exit_code": 0,
+        "log": "1796882986938397000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5793939456,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.75641241602716
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.Mult",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.Mult"
+        ],
+        "exit_code": 0,
+        "log": "1796883004695748000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5825429504,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.8238891660003
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.PP",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.PP"
+        ],
+        "exit_code": 0,
+        "log": "1796883022520370000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5788106752,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.78785591601627
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.Traces",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.Traces"
+        ],
+        "exit_code": 0,
+        "log": "1796883040310889000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5796970496,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.737627334019635
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.TracesHyp",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.TracesHyp"
+        ],
+        "exit_code": 0,
+        "log": "1796883058053570000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5782355968,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.953642917011166
+      }
+    },
+    {
+      "module": "Zeta23.ThmDE.ZeroSide",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmDE.ZeroSide"
+        ],
+        "exit_code": 0,
+        "log": "1796883076008087000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5793824768,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 19.25543270801427
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.AssemblyQ",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.AssemblyQ"
+        ],
+        "exit_code": 0,
+        "log": "1796883095264670000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3264659456,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.047320541983936
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.BacklundChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.BacklundChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883104312784000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3549396992,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.658319416979793
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.ChebCoprime",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.ChebCoprime"
+        ],
+        "exit_code": 0,
+        "log": "1796883113971862000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3271557120,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.15149200000451
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.ContourChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.ContourChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883123124854000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3525443584,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.656728625006508
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.CountByIntegralChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.CountByIntegralChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883132782479000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3515777024,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.585947332991054
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.CrossMuPChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.CrossMuPChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883142369181000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5787664384,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.876956499996595
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.EFLitChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.EFLitChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883160248342000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5789941760,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.96931579100783
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.Final",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.Final"
+        ],
+        "exit_code": 0,
+        "log": "1796883178219001000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5814435840,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.986803042003885
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.FoldChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.FoldChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883196206999000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3520462848,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.430402415979188
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.FullLineChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.FullLineChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883205638552000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3573874688,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.563223167002434
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.FullLineChiAssembly",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.FullLineChiAssembly"
+        ],
+        "exit_code": 0,
+        "log": "1796883215203494000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3579396096,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.599618083011592
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.FullLineChiFold",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.FullLineChiFold"
+        ],
+        "exit_code": 0,
+        "log": "1796883224804303000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3573710848,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.6432745839993
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.FullLineChiProof",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.FullLineChiProof"
+        ],
+        "exit_code": 0,
+        "log": "1796883234448714000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3584278528,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.730486041982658
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.GammaFactsChiProof",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.GammaFactsChiProof"
+        ],
+        "exit_code": 0,
+        "log": "1796883244180157000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3087663104,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.807145957980538
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.GammaSideChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.GammaSideChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883252988220000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3514712064,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.592643625015626
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.GzGpChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.GzGpChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883262582320000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3259482112,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.999029416998383
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.HorizontalChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.HorizontalChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883271582298000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3582443520,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.649486167007126
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.Hypotheses",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.Hypotheses"
+        ],
+        "exit_code": 0,
+        "log": "1796883281232849000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3071524864,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.745841208990896
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.IntMuChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.IntMuChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883289981724000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3101655040,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.986984042014228
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.LGrowth",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.LGrowth"
+        ],
+        "exit_code": 0,
+        "log": "1796883298972335000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3549446144,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.759430750011234
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.LandauChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.LandauChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883308733857000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3558440960,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.653358917013975
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.LocalCountChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.LocalCountChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883318387873000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3562160128,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.652458374999696
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.Main",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.Main"
+        ],
+        "exit_code": 0,
+        "log": "1796883328041319000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5812469760,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.739606374991126
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.MainChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.MainChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883345781716000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5808570368,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.94268274999922
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.MainTermChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.MainTermChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883363726055000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3584606208,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 10.012592540995684
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.MuMuChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.MuMuChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883373739627000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5791121408,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.936239500006195
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.Mult",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.Mult"
+        ],
+        "exit_code": 0,
+        "log": "1796883391676689000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5824823296,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.567055416991934
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.PPChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.PPChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883410245296000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5793775616,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.62614854099229
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.PrimeSideChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.PrimeSideChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883428872577000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5797806080,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.720960125006968
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.ReZeroCountChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.ReZeroCountChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883447594320000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3563929600,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 10.001830374996644
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.RvMChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.RvMChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883457596989000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3572137984,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.878893207991496
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.RvMChiDefs",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.RvMChiDefs"
+        ],
+        "exit_code": 0,
+        "log": "1796883467476603000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3510894592,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.776709833997302
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.SeamL",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.SeamL"
+        ],
+        "exit_code": 0,
+        "log": "1796883477254250000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3514826752,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.87546854201355
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.Statement",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.Statement"
+        ],
+        "exit_code": 0,
+        "log": "1796883487130458000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3508649984,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.644574792007916
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.TracesChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.TracesChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883496775843000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5794791424,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.577202332991874
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.TracesHypChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.TracesHypChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883515355242000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3074654208,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.99329658402712
+      }
+    },
+    {
+      "module": "Zeta23.ThmE.VerticalLineChi",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ThmE.VerticalLineChi"
+        ],
+        "exit_code": 0,
+        "log": "1796883524349303000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3565273088,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.98689950001426
+      }
+    },
+    {
+      "module": "Zeta23.TracesBoundsE",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.TracesBoundsE"
+        ],
+        "exit_code": 0,
+        "log": "1796883534336925000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3070689280,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.84204058299656
+      }
+    },
+    {
+      "module": "Zeta23.Unconditional",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.Unconditional"
+        ],
+        "exit_code": 0,
+        "log": "1796883543179685000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5808668672,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 18.604906291991938
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.Contour",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.Contour"
+        ],
+        "exit_code": 0,
+        "log": "1796883561785404000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3572908032,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 10.736880999989808
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.FullLine",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.FullLine"
+        ],
+        "exit_code": 0,
+        "log": "1796883572523184000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3575185408,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 10.035969375021523
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.FullLineAssembly",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.FullLineAssembly"
+        ],
+        "exit_code": 0,
+        "log": "1796883582560294000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3575709696,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.646794790984131
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.GammaRBracket",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.GammaRBracket"
+        ],
+        "exit_code": 0,
+        "log": "1796883592208250000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3079389184,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.62996474999818
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.GoodHeights",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.GoodHeights"
+        ],
+        "exit_code": 0,
+        "log": "1796883600839206000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3568549888,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.50772454199614
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.Horizontal",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.Horizontal"
+        ],
+        "exit_code": 0,
+        "log": "1796883610347593000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3575939072,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.67064900000696
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.Landau",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.Landau"
+        ],
+        "exit_code": 0,
+        "log": "1796883620020830000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3560407040,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.571722291992046
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.Main",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.Main"
+        ],
+        "exit_code": 0,
+        "log": "1796883629593487000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3575103488,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.436258500005351
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.VerticalLine",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.VerticalLine"
+        ],
+        "exit_code": 0,
+        "log": "1796883639030534000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3286630400,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.191679665993433
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.XiLogDeriv",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.XiLogDeriv"
+        ],
+        "exit_code": 0,
+        "log": "1796883648223348000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3184738304,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.971952624997357
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.ZeroSumLimit",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.ZeroSumLimit"
+        ],
+        "exit_code": 0,
+        "log": "1796883657194324000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3572219904,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.433277459000237
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.ZeroSummability",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.ZeroSummability"
+        ],
+        "exit_code": 0,
+        "log": "1796883666627248000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3442638848,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.450105165975401
+      }
+    },
+    {
+      "module": "Zeta23.WeilEF.ZeroSummabilityGen",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.WeilEF.ZeroSummabilityGen"
+        ],
+        "exit_code": 0,
+        "log": "1796883676077636000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3553148928,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.376112750003813
+      }
+    },
+    {
+      "module": "Zeta23.ZeroSide",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ZeroSide"
+        ],
+        "exit_code": 0,
+        "log": "1796883685454239000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 8878899200,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 43.679977749998216
+      }
+    },
+    {
+      "module": "Zeta23.ZeroSide.Final",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ZeroSide.Final"
+        ],
+        "exit_code": 0,
+        "log": "1796883729135100000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 5785993216,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 17.584862666000845
+      }
+    },
+    {
+      "module": "Zeta23.ZeroSide.Mult",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ZeroSide.Mult"
+        ],
+        "exit_code": 0,
+        "log": "1796883746720863000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3260645376,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.997219207987655
+      }
+    },
+    {
+      "module": "Zeta23.ZeroSide.RankTraceMult",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ZeroSide.RankTraceMult"
+        ],
+        "exit_code": 0,
+        "log": "1796883755718904000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3092938752,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 8.741342749999603
+      }
+    },
+    {
+      "module": "Zeta23.ZetaReflect",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Zeta23.ZetaReflect"
+        ],
+        "exit_code": 0,
+        "log": "1796883764461620000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 3266428928,
+        "rss_stop_bytes": 32212254720,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 9.036059042002307
+      }
+    }
+  ],
+  "minimum_free_bytes": 314210418688,
+  "passed": true,
+  "peak_rss_bytes": 19106742272,
+  "solution_exports": {},
+  "statements": {
+    "dirichlet_five_sixths_distinct": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "dirichlet_five_sixths_distinct",
+      "type": "\u2200 {q : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) q]\n  (\u03c7 :\n    @DirichletCharacter.{0} Complex\n      (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n        (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n      q),\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) q \u2192\n    @DirichletCharacter.IsPrimitive.{0} Complex\n        (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n          (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n        q \u03c7 \u2192\n      \u2200 (\u03b5 : Real),\n        @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n          @Exists.{1} Real fun T\u2080 =>\n            \u2200 (T : Real),\n              @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n                @LE.le.{0} Real Real.instLE\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                        (@OfNat.ofNat.{0} Real (nat_lit 5)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast \u22ef))\n                        (@OfNat.ofNat.{0} Real (nat_lit 6)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast \u22ef)))\n                      \u03b5)\n                    (@Nat.cast.{0} Real Real.instNatCast\n                      (@NcountL q inst \u03c7 T\n                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                          T))))\n                  (@Nat.cast.{0} Real Real.instNatCast\n                    (@NdistL q inst \u03c7 T\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        T)))"
+    },
+    "dirichlet_montgomery_taylor_distinct_mult": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "dirichlet_montgomery_taylor_distinct_mult",
+      "type": "\u2200 {q : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) q]\n  (\u03c7 :\n    @DirichletCharacter.{0} Complex\n      (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n        (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n      q),\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) q \u2192\n    @DirichletCharacter.IsPrimitive.{0} Complex\n        (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n          (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n        q \u03c7 \u2192\n      \u2200 (\u03b5 : Real),\n        @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n          @Exists.{1} Real fun T\u2080 =>\n            \u2200 (T : Real),\n              @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n                @LE.le.{0} Real Real.instLE\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                          (@OfNat.ofNat.{0} Real (nat_lit 3)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef))\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef)))\n                        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                          (@Inv.inv.{0} Real Real.instInv cMT)\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))))\n                      \u03b5)\n                    (@Nat.cast.{0} Real Real.instNatCast\n                      (@NcountL q inst \u03c7 T\n                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                          T))))\n                  (@Nat.cast.{0} Real Real.instNatCast\n                    (@NdistL q inst \u03c7 T\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        T)))"
+    },
+    "dirichlet_montgomery_taylor_on_critical_line": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "dirichlet_montgomery_taylor_on_critical_line",
+      "type": "\u2200 {q : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) q]\n  (\u03c7 :\n    @DirichletCharacter.{0} Complex\n      (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n        (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n      q),\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) q \u2192\n    @DirichletCharacter.IsPrimitive.{0} Complex\n        (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n          (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n        q \u03c7 \u2192\n      \u2200 (\u03b5 : Real),\n        @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n          @Exists.{1} Real fun T\u2080 =>\n            \u2200 (T : Real),\n              @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n                @LE.le.{0} Real Real.instLE\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) cMT))\n                      \u03b5)\n                    (@Nat.cast.{0} Real Real.instNatCast\n                      (@NcountL q inst \u03c7 T\n                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                          T))))\n                  (@Nat.cast.{0} Real Real.instNatCast\n                    (@N0starL q inst \u03c7 T\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        T)))"
+    },
+    "dirichlet_montgomery_taylor_simple_on_critical_line_mult": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+      "type": "\u2200 {q : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) q]\n  (\u03c7 :\n    @DirichletCharacter.{0} Complex\n      (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n        (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n      q),\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) q \u2192\n    @DirichletCharacter.IsPrimitive.{0} Complex\n        (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n          (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n        q \u03c7 \u2192\n      \u2200 (\u03b5 : Real),\n        @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n          @Exists.{1} Real fun T\u2080 =>\n            \u2200 (T : Real),\n              @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n                @LE.le.{0} Real Real.instLE\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) cMT))\n                      \u03b5)\n                    (@Nat.cast.{0} Real Real.instNatCast\n                      (@NcountL q inst \u03c7 T\n                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                          T))))\n                  (@Nat.cast.{0} Real Real.instNatCast\n                    (@N0simpleL q inst \u03c7 T\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        T)))"
+    },
+    "dirichlet_two_thirds_on_critical_line": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "dirichlet_two_thirds_on_critical_line",
+      "type": "\u2200 {q : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) q]\n  (\u03c7 :\n    @DirichletCharacter.{0} Complex\n      (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n        (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n      q),\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) q \u2192\n    @DirichletCharacter.IsPrimitive.{0} Complex\n        (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n          (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n        q \u03c7 \u2192\n      \u2200 (\u03b5 : Real),\n        @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n          @Exists.{1} Real fun T\u2080 =>\n            \u2200 (T : Real),\n              @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n                @LE.le.{0} Real Real.instLE\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        (@OfNat.ofNat.{0} Real (nat_lit 3)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef)))\n                      \u03b5)\n                    (@Nat.cast.{0} Real Real.instNatCast\n                      (@NcountL q inst \u03c7 T\n                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                          T))))\n                  (@Nat.cast.{0} Real Real.instNatCast\n                    (@N0starL q inst \u03c7 T\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        T)))"
+    },
+    "dirichlet_two_thirds_simple_on_critical_line": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "dirichlet_two_thirds_simple_on_critical_line",
+      "type": "\u2200 {q : Nat} [inst : @NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) q]\n  (\u03c7 :\n    @DirichletCharacter.{0} Complex\n      (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n        (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n      q),\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) q \u2192\n    @DirichletCharacter.IsPrimitive.{0} Complex\n        (@CommGroupWithZero.toCommMonoidWithZero.{0} Complex\n          (@Semifield.toCommGroupWithZero.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))\n        q \u03c7 \u2192\n      \u2200 (\u03b5 : Real),\n        @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n          @Exists.{1} Real fun T\u2080 =>\n            \u2200 (T : Real),\n              @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n                @LE.le.{0} Real Real.instLE\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        (@OfNat.ofNat.{0} Real (nat_lit 3)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef)))\n                      \u03b5)\n                    (@Nat.cast.{0} Real Real.instNatCast\n                      (@NcountL q inst \u03c7 T\n                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                          (@OfNat.ofNat.{0} Real (nat_lit 2)\n                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                          T))))\n                  (@Nat.cast.{0} Real Real.instNatCast\n                    (@N0simpleL q inst \u03c7 T\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                        T)))"
+    },
+    "five_sixths_distinct": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "five_sixths_distinct",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast \u22ef))\n                  (@OfNat.ofNat.{0} Real (nat_lit 6) (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast \u22ef)))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount T\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                    T))))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (Ndist T\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  T)))"
+    },
+    "five_sixths_distinct_cumulative": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "five_sixths_distinct_cumulative",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast \u22ef))\n                  (@OfNat.ofNat.{0} Real (nat_lit 6) (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast \u22ef)))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T)))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (Ndist (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T))"
+    },
+    "montgomery_taylor_distinct_mult": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "montgomery_taylor_distinct_mult",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                    (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef))\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef)))\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                    (@Inv.inv.{0} Real Real.instInv cMT)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount T\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                    T))))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (Ndist T\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  T)))"
+    },
+    "montgomery_taylor_distinct_mult_cumulative": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "montgomery_taylor_distinct_mult_cumulative",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                    (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef))\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef)))\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                    (@Inv.inv.{0} Real Real.instInv cMT)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T)))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (Ndist (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T))"
+    },
+    "montgomery_taylor_on_critical_line": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "montgomery_taylor_on_critical_line",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) cMT))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount T\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                    T))))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (N0star T\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  T)))"
+    },
+    "montgomery_taylor_simple_on_critical_line_mult": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "montgomery_taylor_simple_on_critical_line_mult",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) cMT))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount T\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                    T))))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (N0simple T\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  T)))"
+    },
+    "montgomery_taylor_simple_on_critical_line_mult_cumulative": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) cMT))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T)))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (N0simple (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T))"
+    },
+    "two_thirds_on_critical_line": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "two_thirds_on_critical_line",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef)))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount T\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                    T))))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (N0star T\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  T)))"
+    },
+    "two_thirds_on_critical_line_cumulative": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "two_thirds_on_critical_line_cumulative",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef)))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T)))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (N0star (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T))"
+    },
+    "two_thirds_simple_on_critical_line": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "two_thirds_simple_on_critical_line",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef)))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount T\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                    T))))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (N0simple T\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  T)))"
+    },
+    "two_thirds_simple_on_critical_line_cumulative": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Solution",
+      "name": "two_thirds_simple_on_critical_line_cumulative",
+      "type": "\u2200 (\u03b5 : Real),\n  @GT.gt.{0} Real Real.instLT \u03b5 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) \u2192\n    @Exists.{1} Real fun T\u2080 =>\n      \u2200 (T : Real),\n        @GE.ge.{0} Real Real.instLE T T\u2080 \u2192\n          @LE.le.{0} Real Real.instLE\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast \u22ef))\n                  (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast \u22ef)))\n                \u03b5)\n              (@Nat.cast.{0} Real Real.instNatCast\n                (Ncount (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T)))\n            (@Nat.cast.{0} Real Real.instNatCast\n              (N0simple (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T))"
+    }
+  },
+  "sweep": {
+    "ordinary": {
+      "accepted_commands": 12,
+      "accepted_records": 12,
+      "free_after": 314388647936,
+      "minimum_free_bytes": 314210418688,
+      "peak_rss_bytes": 19106742272,
+      "proposed_commands": 554,
+      "proposed_records": 980,
+      "rebuilds_total": 48,
+      "recovery_stop": "rebuild count cap; final gate reserved",
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 8657.478385833994
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796875117865199000-lake-version.log",
+      "log_sha256": "abd8547a8f6e029f20d64517bae0a45e1b0919687b46da415852161ade3b88d5",
+      "minimum_free_bytes": 315016474624,
+      "peak_rss_bytes": 37371904,
+      "rss_stop_bytes": 32212254720,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.2142355830001179
+    },
+    "lean": "Lean (version 4.33.0-rc2, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796875115983908000-lean-version.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_bytes": 315016482816,
+      "peak_rss_bytes": 733446144,
+      "rss_stop_bytes": 32212254720,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 1.8799565829976927
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.33.0-rc2",
+    "sweep_build_capture_sha256": "61b1bc9b87449109184c528b1d8b78cc5cc3e3332d8683b5036f5fd62bfc9615"
+  },
+  "wall_seconds": 8657.479722959019
+}

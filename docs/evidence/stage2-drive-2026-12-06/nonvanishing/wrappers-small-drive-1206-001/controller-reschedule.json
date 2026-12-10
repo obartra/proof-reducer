@@ -1,0 +1,13 @@
+{
+  "affected_upper_bound": 992,
+  "at": 1796600071.099636,
+  "built_entries": 55,
+  "elapsed_build_seconds": 213.93404388427734,
+  "not_a_compiler_or_kernel_failure": true,
+  "reason": "Correct over-tight phase allocation: observed 992-module rebuild exceeds allocated 3217-second window. Retry after cleanup using unchanged block deadline; broad groups will be time-held, full final gate reserve stays mandatory.",
+  "recipient_command": "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -u -m stage2.batches nonvanishing wrappers-small-drive-1206 wrapper",
+  "recipient_pid": 68571,
+  "remaining_seconds_at_observed_rate": 3644.658165810325,
+  "sender_pid": 69882,
+  "signal": "SIGTERM"
+}

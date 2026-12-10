@@ -1,0 +1,810 @@
+{
+  "already_removed": 4,
+  "buckets": {
+    "deletable": {
+      "examples": [
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.Adeles.SemilocalProducts",
+          "command_id": 294,
+          "in_cone": false,
+          "key": [
+            "New",
+            "evalAt_adeleOfLocal_of_notMem"
+          ],
+          "module": "Lib.Adelic.Adeles.SemilocalProducts",
+          "name": "New.evalAt_adeleOfLocal_of_notMem",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+          "command_id": 371,
+          "in_cone": false,
+          "key": [
+            "New",
+            "Space",
+            "toAlgForm_eq_toAlgFormFun"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+          "name": "New.Space.toAlgForm_eq_toAlgFormFun",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "command_id": 490,
+          "in_cone": false,
+          "key": [
+            "New",
+            "freeLevelEquiv_apply"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "name": "New.freeLevelEquiv_apply",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "command_id": 474,
+          "in_cone": false,
+          "key": [
+            "New",
+            "evalClassReps_apply"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "name": "New.evalClassReps_apply",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "command_id": 491,
+          "in_cone": false,
+          "key": [
+            "New",
+            "freeLevelEquiv_symm_apply"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "name": "New.freeLevelEquiv_symm_apply",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+          "command_id": 533,
+          "in_cone": false,
+          "key": [
+            "New",
+            "Rows",
+            "apply_eq_evalForm"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+          "name": "New.Rows.apply_eq_evalForm",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+          "command_id": 623,
+          "in_cone": false,
+          "key": [
+            "New",
+            "highestVector_cyclic"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+          "name": "New.highestVector_cyclic",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.Hecke.Basic",
+          "command_id": 673,
+          "in_cone": false,
+          "key": [
+            "New",
+            "card_classAut_mul_mul"
+          ],
+          "module": "Lib.Adelic.Hecke.Basic",
+          "name": "New.card_classAut_mul_mul",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.Hecke.Basic",
+          "command_id": 673,
+          "in_cone": false,
+          "key": [
+            "New",
+            "card_classAut_mul_mul",
+            "_simp_1_3"
+          ],
+          "module": "Lib.Adelic.Hecke.Basic",
+          "name": "New.card_classAut_mul_mul._simp_1_3",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        },
+        {
+          "already_removed": false,
+          "bucket": "deletable",
+          "canonical_module": "Lib.Adelic.Hecke.Basic",
+          "command_id": 673,
+          "in_cone": false,
+          "key": [
+            "New",
+            "card_classAut_mul_mul",
+            "_simp_1_1"
+          ],
+          "module": "Lib.Adelic.Hecke.Basic",
+          "name": "New.card_classAut_mul_mul._simp_1_1",
+          "reason": "all mapped compiled constants of this ordinary command are outside cone"
+        }
+      ],
+      "reasons": {
+        "all mapped compiled constants of this ordinary command are outside cone": 647
+      },
+      "records": 647
+    },
+    "generated_helper_of_in_cone_command": {
+      "examples": [
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 22,
+          "in_cone": false,
+          "key": [
+            "New",
+            "ratAdeles",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.ratAdeles.eq_1",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 26,
+          "in_cone": false,
+          "key": [
+            "New",
+            "IsCovolOneLattice",
+            "rec"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.IsCovolOneLattice.rec",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 2,
+          "in_cone": false,
+          "key": [
+            "New",
+            "vol\u00d4",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.vol\u00d4.eq_1",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 34,
+          "in_cone": false,
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_10"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_10",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 26,
+          "in_cone": false,
+          "key": [
+            "New",
+            "IsCovolOneLattice",
+            "mk",
+            "_flat_ctor"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.IsCovolOneLattice.mk._flat_ctor",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 34,
+          "in_cone": false,
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_4"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_4",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 34,
+          "in_cone": false,
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_7"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_7",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 34,
+          "in_cone": false,
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_6"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_6",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 34,
+          "in_cone": false,
+          "key": [
+            "New",
+            "exists_hasFundDomain",
+            "_simp_1_5"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.exists_hasFundDomain._simp_1_5",
+          "reason": "source command owns a cone constant"
+        },
+        {
+          "already_removed": false,
+          "bucket": "generated_helper_of_in_cone_command",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": 26,
+          "in_cone": false,
+          "key": [
+            "New",
+            "IsCovolOneLattice",
+            "casesOn"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "New.IsCovolOneLattice.casesOn",
+          "reason": "source command owns a cone constant"
+        }
+      ],
+      "reasons": {
+        "source command owns a cone constant": 13471
+      },
+      "records": 13471
+    },
+    "instance": {
+      "examples": [
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 55,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instCoe\ud835\udd38f"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.instCoe\ud835\udd38f",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 54,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instCoe\ud835\udd38OfPlaceEmbedding"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.instCoe\ud835\udd38OfPlaceEmbedding",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.Basic",
+          "command_id": 399,
+          "in_cone": false,
+          "key": [
+            "New",
+            "Space",
+            "instCoeFunFormForallGComplex"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.Basic",
+          "name": "New.Space.instCoeFunFormForallGComplex",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+          "command_id": 529,
+          "in_cone": false,
+          "key": [
+            "New",
+            "LevelPlaces",
+            "instCoeFunLevelFormForallGfForallWeylIndexInfinitePlaceComplex"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+          "name": "New.LevelPlaces.instCoeFunLevelFormForallGfForallWeylIndexInfinitePlaceComplex",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Unitary.Defs",
+          "command_id": 1611,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instPolishSpaceGeneralLinearGroup\ud835\udd38f"
+          ],
+          "module": "Lib.Adelic.Unitary.Defs",
+          "name": "New.instPolishSpaceGeneralLinearGroup\ud835\udd38f",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Unitary.Defs",
+          "command_id": 1580,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instCoeGfG"
+          ],
+          "module": "Lib.Adelic.Unitary.Defs",
+          "name": "New.instCoeGfG",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+          "command_id": 1711,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instStarRingResidueField_lib",
+            "_proof_1"
+          ],
+          "module": "Lib.Adelic.Witt.WittTheorem",
+          "name": "New.instStarRingResidueField_lib._proof_1",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+          "command_id": 1711,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instStarRingResidueField_lib"
+          ],
+          "module": "Lib.Adelic.Witt.WittTheorem",
+          "name": "New.instStarRingResidueField_lib",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+          "command_id": 1711,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instStarRingResidueField_lib",
+            "_proof_2"
+          ],
+          "module": "Lib.Adelic.Witt.WittTheorem",
+          "name": "New.instStarRingResidueField_lib._proof_2",
+          "reason": "instance command; optional separate final pass"
+        },
+        {
+          "already_removed": false,
+          "bucket": "instance",
+          "canonical_module": "Lib.Adelic.Witt.WittTheorem",
+          "command_id": 1711,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instStarRingResidueField_lib",
+            "_proof_3"
+          ],
+          "module": "Lib.Adelic.Witt.WittTheorem",
+          "name": "New.instStarRingResidueField_lib._proof_3",
+          "reason": "instance command; optional separate final pass"
+        }
+      ],
+      "reasons": {
+        "instance command; optional separate final pass": 21
+      },
+      "records": 21
+    },
+    "syntax_attribute_scoped_initialize": {
+      "examples": [
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 166,
+          "in_cone": false,
+          "key": [
+            "New",
+            "finAdele_neg_apply"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.finAdele_neg_apply",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 167,
+          "in_cone": false,
+          "key": [
+            "New",
+            "finAdele_one_apply"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.finAdele_one_apply",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 164,
+          "in_cone": false,
+          "key": [
+            "New",
+            "finAdele_add_apply"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.finAdele_add_apply",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 151,
+          "in_cone": false,
+          "key": [
+            "New",
+            "coe_algebraMap_\u00d4"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.coe_algebraMap_\u00d4",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 169,
+          "in_cone": false,
+          "key": [
+            "New",
+            "finAdele_natCast_apply"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.finAdele_natCast_apply",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 168,
+          "in_cone": false,
+          "key": [
+            "New",
+            "finAdele_pow_apply"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.finAdele_pow_apply",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": 170,
+          "in_cone": false,
+          "key": [
+            "New",
+            "finAdele_zero_apply"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "New.finAdele_zero_apply",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Adeles.SemilocalProducts",
+          "command_id": 284,
+          "in_cone": false,
+          "key": [
+            "New",
+            "adeleOfLocal_apply"
+          ],
+          "module": "Lib.Adelic.Adeles.SemilocalProducts",
+          "name": "New.adeleOfLocal_apply",
+          "reason": "non-ordinary or unrecognized source-command head"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.Hecke.Basic",
+          "command_id": 660,
+          "in_cone": false,
+          "key": [
+            "New",
+            "instCoeFunRepForallEndV_lib"
+          ],
+          "module": "Lib.Adelic.Hecke.Basic",
+          "name": "New.instCoeFunRepForallEndV_lib",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        },
+        {
+          "already_removed": false,
+          "bucket": "syntax_attribute_scoped_initialize",
+          "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+          "command_id": 771,
+          "in_cone": false,
+          "key": [
+            "New",
+            "lintegral_chosenCutoff_smul"
+          ],
+          "module": "Lib.Adelic.QuotientMeasure.Basic",
+          "name": "New.lintegral_chosenCutoff_smul",
+          "reason": "decorated/wrapped or referenced outside declaration ranges"
+        }
+      ],
+      "reasons": {
+        "decorated/wrapped or referenced outside declaration ranges": 76,
+        "non-ordinary or unrecognized source-command head": 77
+      },
+      "records": 153
+    },
+    "unmapped": {
+      "examples": [
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "AddMonoidHom",
+            "liftOfSurjective",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "AddMonoidHom.liftOfSurjective.congr_simp",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "AddMonoidHom",
+            "liftOfRightInverse",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Adeles.AdditiveCharacter",
+          "name": "AddMonoidHom.liftOfRightInverse.congr_simp",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "Submonoid",
+            "ofClass",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "Submonoid.ofClass.congr_simp",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.Adeles.Basic",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "Module",
+            "Basis",
+            "traceDual",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Adeles.Basic",
+          "name": "Module.Basis.traceDual.congr_simp",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.Adeles.IdeleModulus",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "NumberField",
+            "classNumber",
+            "congr_simp"
+          ],
+          "module": "Lib.Adelic.Adeles.IdeleModulus",
+          "name": "NumberField.classNumber.congr_simp",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "Submodule",
+            "mk",
+            "hcongr_7"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+          "name": "Submodule.mk.hcongr_7",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "AddSubmonoid",
+            "mk",
+            "hcongr_4"
+          ],
+          "module": "Lib.Adelic.AutomorphicForms.RealConvolution",
+          "name": "AddSubmonoid.mk.hcongr_4",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "New",
+            "lintegral_chosenAddCutoff_vadd"
+          ],
+          "module": "Lib.Adelic.QuotientMeasure.Basic",
+          "name": "New.lintegral_chosenAddCutoff_vadd",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "New",
+            "vaddAddSubgroupSelf",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.QuotientMeasure.Basic",
+          "name": "New.vaddAddSubgroupSelf.eq_1",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        },
+        {
+          "already_removed": false,
+          "bucket": "unmapped",
+          "canonical_module": "Lib.Adelic.QuotientMeasure.Basic",
+          "command_id": null,
+          "in_cone": false,
+          "key": [
+            "New",
+            "HasAddCutoff",
+            "eq_1"
+          ],
+          "module": "Lib.Adelic.QuotientMeasure.Basic",
+          "name": "New.HasAddCutoff.eq_1",
+          "reason": "no unique .ilean ancestor in canonical root-package owner"
+        }
+      ],
+      "reasons": {
+        "no unique .ilean ancestor in canonical root-package owner": 484
+      },
+      "records": 484
+    }
+  },
+  "closure_current": {
+    "declarations": 64737,
+    "files": 803,
+    "leanlean_tokens": 4511762,
+    "lines": 299846
+  },
+  "closure_original": {
+    "declarations": 64741,
+    "files": 803,
+    "leanlean_tokens": 4512645,
+    "lines": 299902
+  },
+  "cone_records": 49961,
+  "deletable_commands": 415,
+  "deletable_physical_commands": 415,
+  "minimum_free_bytes": 35885580288,
+  "note": "Upper bound under conservative mapped-command retention; not an accepted proof result. Unmapped constants are excluded, not claimed unremovable. Generated copies are counted separately.",
+  "outside_cone_current": 14776,
+  "peak_rss_bytes": 832716800,
+  "sample_agreement": "196/200",
+  "unit": "root-package compiled records (module, Lean name)",
+  "upper_bound_after": {
+    "declarations": 64090,
+    "files": 803,
+    "leanlean_tokens": 4462899,
+    "lines": 296543
+  },
+  "upper_bound_removal": {
+    "declarations": 647,
+    "files": 0,
+    "leanlean_tokens": 48863,
+    "lines": 3303
+  },
+  "wall_seconds": 60.70523175000562
+}

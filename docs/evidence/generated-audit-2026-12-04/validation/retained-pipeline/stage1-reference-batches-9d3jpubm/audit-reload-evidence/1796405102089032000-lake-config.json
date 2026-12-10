@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "lake",
+    "translate-config",
+    "toml",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/audit-reload-evidence/000001-lake-config.toml"
+  ],
+  "exit_code": 0,
+  "log": "1796405102089032000-lake-config.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 28615045120,
+  "peak_rss_bytes": 34226176,
+  "step": "lake-config",
+  "stopped": null,
+  "wall_seconds": 0.20830437500262633
+}

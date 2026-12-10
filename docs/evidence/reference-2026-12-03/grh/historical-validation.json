@@ -1,0 +1,97 @@
+{
+  "copied": {
+    "reference-hash.json": {
+      "bytes": 102,
+      "sha256": "844f4c50c2a5cfa322c29d91ca0a662d738d70479966ff83de595a7513df1291"
+    },
+    "references.json.gz": {
+      "bytes": 692067,
+      "sha256": "45ad08437712c2775fca9008fdc187f9345fae1833db9be13d3c6e5e2489f164"
+    },
+    "summary.json": {
+      "bytes": 136344,
+      "sha256": "bfa86dddcc3e01c2c411d52d9b8d72e452682663292ca88c77a9ab0723e79658"
+    },
+    "syntax-evidence.json": {
+      "bytes": 1189,
+      "sha256": "8e8e2a47e98c751b73d0d078619a35d2435dc418cf607fbf1da82f6a948247d7"
+    }
+  },
+  "counts": {
+    "A": {
+      "accepted": 11,
+      "failed diagnostic batch or command; see exact trial": 2,
+      "withdrawn at search bound; necessity unproved": 298
+    },
+    "B": {
+      "withdrawn at search bound; necessity unproved": 37
+    },
+    "C": {
+      "failed diagnostic batch or command; see exact trial": 7,
+      "withdrawn at search bound; necessity unproved": 60
+    }
+  },
+  "generated_environment_barriers": [
+    {
+      "affected_generated_keys": [
+        [
+          "New",
+          "monomialLattice",
+          "congr_simp"
+        ]
+      ],
+      "end": 11329,
+      "failed_trial": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0023.json",
+      "failed_trial_sha256": "528d03dba8364bf7bc3222f6e6d618eeb65f5435070cf257ab35a4f598db2e7a",
+      "inventory_diff": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/inventory-diff-0023.json",
+      "inventory_diff_sha256": "75f6d467657387f0cd54a345b3d79023376463109a4c4232c38cc510e9a8cf09",
+      "module": "New.UpperBound.ElementaryDivisors.Edges",
+      "passing_control": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0013.json",
+      "passing_control_sha256": "c60ddcdb2754332642f97a097a4d6e062752e2f21d8045feaf649b1e2efc46f3",
+      "reason": "single added deletion changed surviving generated congr_simp realization; contextual evidence, not universal necessity",
+      "start": 10852
+    },
+    {
+      "affected_generated_keys": [
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ]
+      ],
+      "end": 3505,
+      "failed_trial": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0030.json",
+      "failed_trial_sha256": "a76faa4bd2ba0673761b3e45424529b8e95717c3d731ae1bbefcc12575b3729c",
+      "inventory_diff": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/inventory-diff-0030.json",
+      "inventory_diff_sha256": "c0b7b9b1cbf91278a775e481fb1e96b2ce798e852e55ef3f81cf4f504469e930",
+      "module": "New.UpperBound.Divisibility.ColengthAtLevel",
+      "passing_control": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0029.json",
+      "passing_control_sha256": "b379d41f34d4d68c13cd8d1c12b56227154406764296cc212ad4d46c8165ebe0",
+      "reason": "single added deletion changed surviving generated congr_simp realization; contextual evidence, not universal necessity",
+      "start": 2352
+    }
+  ],
+  "graph_sha256": "45ad08437712c2775fca9008fdc187f9345fae1833db9be13d3c6e5e2489f164",
+  "note": "Historical failed batches do not prove individual necessity. A fixpoint may delete their callers too. Already-accepted C records reflect conservative lexical homonyms.",
+  "population": 415
+}

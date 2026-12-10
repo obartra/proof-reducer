@@ -1,0 +1,409 @@
+{
+  "compiler_failed_commands": [
+    1706,
+    2644,
+    3800,
+    3862,
+    3864,
+    3919,
+    4111,
+    4218,
+    4595,
+    5393,
+    6121,
+    6482,
+    6489,
+    6494,
+    6540,
+    6542,
+    7432,
+    8570,
+    8582,
+    8587,
+    8800,
+    8805,
+    9772,
+    9777,
+    10504,
+    10834,
+    11017,
+    11319,
+    13656,
+    13890,
+    13893,
+    13896,
+    13900,
+    13903,
+    14785,
+    14786,
+    14789,
+    14790,
+    14848,
+    14855,
+    14878,
+    14879,
+    17559,
+    18125,
+    18168,
+    18185,
+    18674,
+    18779,
+    18885,
+    19175,
+    21227
+  ],
+  "error": "BudgetExceeded('refused build-closure: 32,102,592,512 free <= 40,323,600,934 required (hard floor + shutdown reserve + step growth)')",
+  "failure_type": "BudgetExceeded",
+  "finished": 1796487630.467625,
+  "free_after": 32085561344,
+  "free_before": 43126325248,
+  "label": "pilot-0002",
+  "minimum_free_bytes": 32102592512,
+  "passed": false,
+  "peak_rss_bytes": 15082045440,
+  "plans": [
+    17776,
+    17777,
+    17782,
+    17781,
+    17559,
+    1726,
+    1741,
+    14292,
+    20673,
+    14294,
+    1615,
+    14287,
+    14286,
+    14295,
+    13903,
+    13900,
+    13896,
+    22239,
+    13913,
+    13890,
+    13893,
+    17303,
+    14848,
+    14870,
+    5391,
+    5393,
+    14037,
+    5390,
+    14855,
+    14038,
+    14872,
+    21099,
+    21097,
+    21022,
+    21046,
+    21045,
+    1706,
+    14785,
+    14790,
+    14779,
+    14789,
+    2644,
+    18671,
+    18779,
+    21227,
+    15908,
+    15905,
+    19175,
+    18168,
+    18185,
+    11319,
+    14468,
+    8587,
+    8582,
+    13656,
+    14879,
+    6540,
+    6542,
+    6489,
+    6494,
+    6653,
+    10957,
+    10770,
+    10513,
+    10515,
+    10964,
+    10502,
+    10504,
+    9777,
+    7436,
+    6478,
+    8800,
+    7429,
+    9772,
+    8805,
+    6482,
+    7432,
+    3864,
+    2766,
+    6121,
+    2761,
+    2762,
+    3919,
+    3800,
+    4218,
+    7411,
+    11026,
+    10834,
+    11017,
+    4191,
+    10060
+  ],
+  "published": false,
+  "rebuild_count": 42,
+  "restored_commands": [
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            4111
+          ],
+          "line": 216,
+          "message": "`grind` failed",
+          "path": "src/Lib/Cohomology/ProperBaseChange/LineCharts.lean"
+        }
+      ],
+      "lemma": 4111,
+      "name": "_private.Lib.Cohomology.ProperBaseChange.LineCharts.0.New.Variety.Icc_subset_Icc_union_Icc_union_Icc",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 72,
+          "exact_inline": true,
+          "folds": [
+            3862
+          ],
+          "line": 482,
+          "message": "unsolved goals",
+          "path": "src/Lib/Cohomology/PointClass/LinearIndependence.lean"
+        }
+      ],
+      "lemma": 3862,
+      "name": "New.Variety.exists_etale_projection",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 13,
+          "exact_inline": true,
+          "folds": [
+            8587
+          ],
+          "line": 801,
+          "message": "Tactic `cases` failed with a nested error:",
+          "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            8587,
+            8582,
+            8570
+          ],
+          "line": 790,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.503` is not an inductive datatype",
+          "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean"
+        }
+      ],
+      "lemma": 8570,
+      "name": "New.exists_monovary_card_fiber",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            14878
+          ],
+          "line": 193,
+          "message": "No goals to be solved",
+          "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+        },
+        {
+          "column": 10,
+          "exact_inline": true,
+          "folds": [
+            14879
+          ],
+          "line": 247,
+          "message": "Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+          "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+        },
+        {
+          "column": 9,
+          "exact_inline": false,
+          "folds": [
+            14878,
+            14879
+          ],
+          "line": 225,
+          "message": "Tactic `rcases` failed: `x\u271d : ?m.1092` is not an inductive datatype",
+          "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean"
+        }
+      ],
+      "lemma": 14878,
+      "name": "New.Selmer.exists_discreteLog",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 90,
+          "exact_inline": true,
+          "folds": [
+            14786
+          ],
+          "line": 549,
+          "message": "unsolved goals",
+          "path": "src/New/Congruences/Lifting/TameCharts.lean"
+        }
+      ],
+      "lemma": 14786,
+      "name": "New.Lift.exists_chart_untilt_varpiFlat_eq",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 45,
+          "exact_inline": true,
+          "folds": [
+            18125
+          ],
+          "line": 335,
+          "message": "expected ';' or line break",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 13,
+          "exact_inline": true,
+          "folds": [
+            18125
+          ],
+          "line": 335,
+          "message": "Type mismatch",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 65,
+          "exact_inline": true,
+          "folds": [
+            18125
+          ],
+          "line": 334,
+          "message": "'calc' expression has type",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 49,
+          "exact_inline": false,
+          "folds": [
+            18125
+          ],
+          "line": 333,
+          "message": "unsolved goals",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        },
+        {
+          "column": 42,
+          "exact_inline": false,
+          "folds": [
+            18125
+          ],
+          "line": 331,
+          "message": "unsolved goals",
+          "path": "src/New/Spanning/Bessel/OpenCellBound.lean"
+        }
+      ],
+      "lemma": 18125,
+      "name": "New.gramDiscReal_le_pow",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            18885
+          ],
+          "line": 180,
+          "message": "Type mismatch: After simplification, term",
+          "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+        },
+        {
+          "column": 8,
+          "exact_inline": true,
+          "folds": [
+            18885
+          ],
+          "line": 181,
+          "message": "Type mismatch: After simplification, term",
+          "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+        },
+        {
+          "column": 57,
+          "exact_inline": false,
+          "folds": [
+            18885
+          ],
+          "line": 183,
+          "message": "unsolved goals",
+          "path": "src/New/Spanning/MainTerm/Frequencies.lean"
+        }
+      ],
+      "lemma": 18885,
+      "name": "New.pairwise_half_le_norm_squareCorner_sub",
+      "reason": "nonpositive rendered token saving for typed have"
+    },
+    {
+      "errors": [
+        {
+          "column": 33,
+          "exact_inline": true,
+          "folds": [
+            4595
+          ],
+          "line": 337,
+          "message": "invalid 'by' tactic, expected type has not been provided",
+          "path": "src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean"
+        }
+      ],
+      "lemma": 4595,
+      "name": "New.Floors.measurePreserving_half_add",
+      "reason": "nonpositive rendered token saving for typed have"
+    },
+    {
+      "errors": [
+        {
+          "column": 11,
+          "exact_inline": true,
+          "folds": [
+            18674
+          ],
+          "line": 703,
+          "message": "Tactic `grewrite` failed: `let R := L ^ j;",
+          "path": "src/New/Spanning/Frames/RealPlaceGauge.lean"
+        }
+      ],
+      "lemma": 18674,
+      "name": "New.Floors.norm_unitary_conjTranspose_mulVec_le",
+      "reason": "typed-have proof failed under caller context"
+    }
+  ],
+  "started": 1796484055.187799,
+  "wall_seconds": 3575.27982711792
+}

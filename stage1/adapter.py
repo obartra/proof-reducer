@@ -1,0 +1,405 @@
+"""Version-pinned Lean and Comparator adapters."""
+
+from collections import defaultdict
+from pathlib import Path
+import json
+import os
+import platform
+import re
+import shutil
+import tomllib
+
+from .core import read_sources
+from .runtime import BudgetExceeded, CommandFailed, atomic, sha
+from .stream import build_cone
+
+
+PIN = "leanprover/lean4:v4.35.0"
+PIN434 = "leanprover/lean4:v4.34.1"
+PIN433 = "leanprover/lean4:v4.33.1"
+PIN433RC2 = "leanprover/lean4:v4.33.0-rc2"
+PIN4330 = "leanprover/lean4:v4.33.0"
+COMPARATOR434_REV = "d03acab154d269c06e60e4de7e4cc85deebff94b"
+EXPORT434_REV = "076e8e57707e813375e8f9da8bf989799ace9680"
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+HELPER = Path(__file__).with_name("Native.lean")
+NAME = re.compile(r"[\w'!?]+(?:\.[\w'!?]+)*")
+# Exact primitiveTargets/builtinTargets from Lake/CLI/Check.lean at the 4.35 pin.
+# Stock Comparator compares these even when a small target proof never uses them.
+COMPARATOR_PRIMITIVES = [
+    "Nat.add", "Nat.sub", "Nat.mul", "Nat.pow", "Nat.gcd", "Nat.div", "Nat.mod",
+    "Nat.beq", "Nat.ble", "Nat.land", "Nat.lor", "Nat.xor", "Nat.shiftLeft", "Nat.shiftRight",
+    "String.ofList", "Char.ofNat", "List", "eagerReduce", "Nat", "String", "String.mk",
+    "Char", "optParam", "autoParam", "semiOutParam", "outParam",
+    "Quot", "Quot.mk", "Quot.lift", "Quot.ind",
+]
+
+
+def export_targets(names, definitions=()):
+    return list(dict.fromkeys([*names, *definitions, *sorted(AXIOMS), *COMPARATOR_PRIMITIVES]))
+
+
+def target_spec(raw, project):
+    path = Path(raw)
+    if path.suffix == ".json":
+        spec = json.loads(path.read_text())
+        names = spec["theorem_names"]
+        if (not spec.get("challenge_module") or not spec.get("solution_module")
+                or set(spec.get("permitted_axioms", ())) - AXIOMS):
+            raise ValueError("invalid Comparator challenge configuration or extra permitted axioms")
+    else:
+        names = [name for name in re.split(r"[,\s]+", raw) if name]
+        spec = None
+        default = project / "comparator.json"
+        if default.is_file():
+            candidate = json.loads(default.read_text())
+            if names and set(names) <= set(candidate.get("theorem_names", [])):
+                if set(candidate.get("permitted_axioms", ())) - AXIOMS:
+                    raise ValueError("project Comparator permits extra axioms")
+                spec = {**candidate, "theorem_names": names}
+    if not names or len(set(names)) != len(names) or not all(NAME.fullmatch(n) for n in names):
+        raise ValueError("provide unique fully qualified theorem names")
+    return names, spec
+
+
+class Lean435:
+    pin = PIN
+    version = "4.35.0"
+    commit = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+
+    def __init__(self, runner, config, targets, tier="auto", comparator_reason=None, nanoda=None):
+        self.runner = runner
+        self.config = config
+        self.targets = targets
+        self.evidence = runner.evidence
+        self.serial = 0
+        self.tier = tier
+        self.comparator_reason = comparator_reason
+        self.nanoda = nanoda
+        self.fresh_kernel_replay = False
+
+    def run(self, root, label, *args, output=None):
+        return self.runner.run(label, ["lake", *args], root, output=output)
+
+    def preflight(self, root):
+        if (root / "lean-toolchain").read_text().strip() != self.pin:
+            raise ValueError(f"project toolchain differs from the adapter pin {self.pin}")
+        version = self.evidence / "lean-version.txt"
+        if version.exists():
+            version = self.new_path("lean-version", ".txt")
+        lean = self.run(root, "lean-version", "env", "lean", "--version", output=version)
+        if f"version {self.version}," not in version.read_text() or self.commit not in version.read_text():
+            raise ValueError(f"Lake resolved a compiler other than pinned Lean {self.version}")
+        lake = self.run(root, "lake-version", "--version")
+        self.gate_preflight(root)
+
+        return {"pin": self.pin, "lean": version.read_text().strip(), "lean_receipt": lean,
+                "lake_receipt": lake, "native_helper_sha256": sha(HELPER),
+                "leanlean_counter_sha256": sha(HELPER.with_name("leanlean_tokens.py"))}
+
+    def gate_preflight(self, root):
+        self.run(root, "comparator-help", "help", "comparator")
+        self.run(root, "check-help", "help", "check")
+
+    def native_run(self, root, label, *args):
+        return self.run(root, label, "env", "lean", "--run", str(HELPER), *args)
+
+    def compile_stream_reader(self, root):
+        import hashlib
+        from .reader import source as reader_source, MODULES, BYTES
+        source_text = reader_source(HELPER.read_text())
+        source_hash = hashlib.sha256(source_text.encode()).hexdigest()
+        atomic(self.evidence / "stream-reader-identity.json", {
+            "native_gate_helper_sha256": sha(HELPER), "reader_source_sha256": source_hash,
+            "module_limit": MODULES, "input_byte_limit": BYTES})
+        cache = os.getenv("STAGE1_STREAM_CACHE")
+        cached = None
+        if cache:
+            cache = Path(cache).resolve()
+            cache.mkdir(parents=True, exist_ok=True)
+            cached = cache / f"{self.commit}-{platform.system()}-{platform.machine()}-{source_hash}"
+            if cached.is_file():
+                return cached
+        source = self.new_path("stream-reader", ".c")
+        binary = source.with_suffix(".bin")
+        generated = self.evidence / "stream-reader-source" / "Native.lean"
+        generated.parent.mkdir(exist_ok=True)
+        generated.write_text(source_text)
+        self.run(root, "compile-stream-lean", "env", "lean", "--root=" + str(generated.parent),
+                 "--c=" + str(source), str(generated))
+        self.run(root, "compile-stream-native", "env", "leanc", "-O2", str(source),
+                 "-o", str(binary))
+        if cached is not None:
+            staging = cached.with_name(cached.name + "-" + str(os.getpid()))
+            self.runner.admit("copy-stream-reader", cache, binary.stat().st_size + 65536,
+                              basis="compiled reader logical bytes plus metadata")
+            shutil.copy2(binary, staging)
+            try:
+                os.link(staging, cached)
+            except FileExistsError:
+                pass
+            return cached
+        return binary
+
+    def cone(self, root, modules, mode):
+        if mode == "stream":
+            return build_cone(self, root, modules)
+        return self.inspect_targets(root, modules, cone=True)
+
+    def new_path(self, label, extension=".json"):
+        while True:
+            self.serial += 1
+            path = self.evidence / f"{self.serial:06d}-{label}{extension}"
+            if not path.exists():
+                return path
+
+    def native(self, root, label, args, payload=None):
+        output = self.new_path(label)
+        if payload is not None:
+            request = self.new_path(label + "-request")
+            atomic(request, payload)
+            args = [*args, str(request)]
+        receipt = self.native_run(root, label, *args, str(output))
+        return json.loads(output.read_text()), {**receipt, "evidence": output.name,
+                                               "evidence_sha256": sha(output)}
+
+    def discover(self, root):
+        resolved = self.new_path("lake-config", ".toml")
+        self.run(root, "lake-config", "translate-config", "toml", str(resolved))
+        data = tomllib.loads(resolved.read_text())
+        self.resolved_config = data
+        manifest = root / "lake-manifest.json"
+        recorded = json.loads(manifest.read_text()) if manifest.is_file() else {}
+        packages = Path(recorded.get("packagesDir") or data.get("packagesDir", ".lake/packages"))
+        if packages.is_absolute() or ".." in packages.parts:
+            raise ValueError("Lake packages directory must be relative to the copied workspace")
+        return data["name"], *read_sources(root, data), packages
+
+    def build(self, root, modules=()):
+        if getattr(self, "scope_module", None):
+            return [self.run(root, "build-closure", "build", "+" + self.scope_module)]
+        # Once the module pass removes unrelated default targets, build every
+        # surviving local module explicitly. This is the complete affected build.
+        receipts = [] if getattr(self, "closure_build", False) else [self.run(root, "build", "build")]
+        # Include modules outside the default target and modules emptied by the plan.
+        targets = ["+" + name for name, path in sorted(modules.items()) if path.is_file()]
+        for start in range(0, len(targets), 200):
+            receipts.append(self.run(root, "build-modules", "build", *targets[start:start + 200]))
+        return receipts
+
+    def index(self, root, modules):
+        return self.native(root, "index", ["index"], {"modules": sorted(modules)})[0]
+
+    def inspect(self, root, module, source):
+        setup = self.new_path("setup")
+        self.run(root, "setup", "setup-file", str(source), output=setup)
+        return self.native(root, "commands", ["commands", str(source), module, str(setup)])[0]
+
+    def inspect_targets(self, root, modules, *, cone=False):
+        return self.native(root, "cone" if cone else "target-audit", ["analyze"], {
+            "modules": sorted(modules), "targets": self.targets, "walk": cone,
+        })
+
+    def gate(self, root, modules, owners, versions, baseline=None, builds=None):
+        builds = self.build(root, modules) if builds is None else list(builds)
+        evidence, audit = self.inspect_targets(root, set(owners.values()))
+        statements = {row["name"]: row for row in evidence["targets"]}
+        if set(statements) != set(self.targets):
+            raise ValueError("target audit omitted a target")
+        for row in statements.values():
+            if set(row["axioms"]) - AXIOMS:
+                raise ValueError(f"forbidden axioms on {row['name']}: {row['axioms']}")
+        if baseline and any(
+            (row["type"], row["module"]) !=
+            (baseline["statements"][name]["type"], baseline["statements"][name]["module"])
+            for name, row in statements.items()
+        ):
+            raise ValueError("exact elaborated target statement or owner changed")
+        exports, replays = self.kernel_replay(root, owners, modules)
+        return dict(passed=True, tier="kernel", versions=versions, build=builds,
+                    kernel_replay=replays, statements=statements, axiom_audit=audit,
+                    exact_statement_diff="pass" if baseline else "trusted baseline",
+                    solution_exports=exports)
+
+    def kernel_replay(self, root, owners, modules):
+        exports, replays = {}, []
+        by_module = defaultdict(list)
+        for name, mod in owners.items():
+            by_module[mod].append(name)
+        for mod, names in sorted(by_module.items()):
+            export = self.new_path("solution-export", ".jsonl")
+            definitions = self.config.get("definition_names", []) if self.config else []
+            export_receipt = self.run(root, "kernel-export", "env", "leanexport", mod, "--",
+                                      *export_targets(names, definitions), output=export)
+            replay = self.run(root, "kernel-replay", "env", "leanchecker", "--silent",
+                              "--from-export", str(export))
+            exports[mod] = {"path": export.name, "sha256": sha(export)}
+            if self.nanoda:
+                config = self.new_path("nanoda")
+                atomic(config, {
+                    "use_stdin": False, "export_file_path": str(export),
+                    "permitted_axioms": sorted(AXIOMS), "unpermitted_axiom_hard_error": True,
+                    "num_threads": 2, "nat_extension": True, "string_extension": True,
+                })
+                independent = self.runner.run("nanoda", [str(self.nanoda), str(config)], root)
+                replay["nanoda"] = {**independent, "checker_sha256": sha(self.nanoda)}
+            replays.append({"module": mod, "export": exports[mod], "export_receipt": export_receipt,
+                            "replay": replay})
+        return exports, replays
+
+    def compare(self, root, baseline_root, owners, baseline, result):
+        """Add Comparator only to an already verified kernel result."""
+        reason = self.comparator_reason
+        if reason is None and self.tier == "kernel":
+            reason = "kernel tier explicitly selected"
+        if reason is None and platform.system() != "Linux":
+            reason = "stock Comparator needs Linux with Bubblewrap"
+        if reason is None and not shutil.which("bwrap"):
+            reason = "Bubblewrap is unavailable on this Linux host"
+        if reason is None:
+            try:
+                self.runner.run("bubblewrap-probe", [
+                    "bwrap", "--unshare-all", "--ro-bind", "/", "/", "--proc", "/proc",
+                    "--dev", "/dev", "--", "/bin/true",
+                ], root)
+            except CommandFailed as exc:
+                reason = "Bubblewrap cannot create the required namespaces: " + str(exc)
+        if reason:
+            return {**result, "comparator": {"status": "not run", "reason": reason}}
+
+        groups = defaultdict(list)
+        for name, module in owners.items():
+            groups[module].append(name)
+        receipts = []
+        try:
+            for mod, names in sorted(groups.items()):
+                spec = self.config or {
+                    "challenge_module": mod, "solution_module": mod,
+                    "theorem_names": names, "permitted_axioms": sorted(AXIOMS),
+                }
+                if spec["solution_module"] != mod or (self.config and len(groups) != 1):
+                    raise ValueError("challenge solution module does not own all requested targets")
+
+                trusted = self._export_path(baseline["solution_exports"][mod])
+                if self.config:
+                    challenge = spec["challenge_module"]
+                    self.run(baseline_root, "trusted-challenge-build", "build", "+" + challenge)
+                    trusted = self.new_path("trusted-challenge", ".jsonl")
+                    self.run(baseline_root, "trusted-export", "env", "leanexport", challenge, "--",
+                             *export_targets(names, spec.get("definition_names", [])), output=trusted)
+                solution = self._export_path(result["solution_exports"][mod])
+                config = self.new_path("comparator")
+                atomic(config, spec)
+                receipt = self.run(root, "comparator", "comparator", "--config", str(config),
+                                   "--challenge-from-export", str(trusted),
+                                   "--solution-from-export", str(solution))
+                receipts.append({**receipt, "config_sha256": sha(config),
+                                 "challenge_sha256": sha(trusted), "solution_sha256": sha(solution)})
+        except BudgetExceeded as exc:
+            if "aggregate RSS" not in str(exc):
+                raise
+            return {**result, "comparator": {"status": "incomplete", "reason": str(exc),
+                                              "completed": receipts}}
+        return {**result, "tier": "full", "comparator": {"status": "pass", "receipts": receipts}}
+
+    def _export_path(self, reference):
+        path = self.evidence / reference["path"]
+        if sha(path) != reference["sha256"]:
+            raise ValueError("kernel export changed")
+        return path
+
+
+class Lean434(Lean435):
+    pin = PIN434
+    version = "4.34.1"
+    commit = "5045d0056413266e57c625dcd7c365b10e377c52"
+
+    def gate_preflight(self, root):
+        if self.nanoda:
+            raise ValueError("standalone Nanoda is only supported by the 4.35 adapter")
+
+    def kernel_replay(self, root, owners, modules):
+        if self.fresh_kernel_replay:
+            scope = self.scope_module
+            return {}, [{
+                "module": scope,
+                "replay": self.run(root, "kernel-replay", "env", "leanchecker", "--fresh", scope),
+            }]
+        return {}, [
+            {"module": mod, "replay": self.run(root, "kernel-replay", "env", "leanchecker", mod)}
+            for mod in sorted(set(owners.values()) | {
+                name for name, path in modules.items() if path.is_file()
+            })
+        ]
+
+    def compare(self, root, baseline_root, owners, baseline, result):
+        reason = self.comparator_reason
+        if reason is None and self.tier == "kernel":
+            reason = "kernel tier explicitly selected"
+        if reason is None and (platform.system() != "Linux" or os.getenv("GITHUB_ACTIONS") != "true"):
+            reason = "4.34.1 standalone Comparator is enabled only on the Linux CI runner"
+        tool = os.getenv("STAGE1_COMPARATOR_434")
+        if reason is None and not tool:
+            reason = "CI has not installed the pinned standalone Comparator"
+        if reason is None and not self.config:
+            reason = "standalone Comparator requires an explicit challenge configuration"
+        if reason:
+            return {**result, "comparator": {"status": "not run", "reason": reason}}
+
+        spec = self.config
+        if set(owners.values()) != {spec["solution_module"]}:
+            raise ValueError("challenge solution module does not own all requested targets")
+        config = self.new_path("comparator")
+        atomic(config, spec)
+        exports = ("COMPARATOR_LEAN4EXPORT", "COMPARATOR_LANDRUN")
+        env = ["--setenv=PATH=" + os.environ["PATH"]]
+        env += [f"--setenv={name}={os.environ[name]}" for name in exports]
+        receipt = self.runner.run("comparator-434", [
+            "sudo", "-n", "systemd-run", "--wait", "--pipe", "--quiet",
+            f"--uid={os.getuid()}", f"--gid={os.getgid()}",
+            "--property=RestrictAddressFamilies=~AF_UNIX", f"--working-directory={root}",
+            *env, shutil.which("lake"), "env", tool, str(config),
+        ], root)
+        return {**result, "tier": "full", "comparator": {"status": "pass", "receipts": [receipt],
+                 "comparator_revision": COMPARATOR434_REV, "export_revision": EXPORT434_REV}}
+
+
+class Lean433(Lean434):
+    """The archive pin: stock kernel replay, without a Comparator claim.
+
+    The standalone Comparator has a 4.33.0 tag, not a 4.33.1 tag. Independent
+    verification with lean4export/nanoda exists upstream, but is not this gate.
+    """
+    pin = PIN433
+    version = "4.33.1"
+    commit = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+
+    def gate_preflight(self, root):
+        if self.nanoda:
+            raise ValueError("4.33.1 independent kernel is not integrated into this adapter")
+        if self.tier == "full":
+            raise ValueError("4.33.1 adapter supports kernel tier only; no pinned Comparator")
+
+    def compare(self, root, baseline_root, owners, baseline, result):
+        return {**result, "comparator": {"status": "not run", "reason":
+                f"{self.version} kernel tier; no pinned Comparator adapter"}}
+
+
+class Lean433RC2(Lean433):
+    pin = PIN433RC2
+    version = "4.33.0-rc2"
+    commit = "d8b18978322de05a8f3dba51ef03cf5461676c17"
+
+
+class Lean4330(Lean433RC2):
+    pin = PIN4330
+    version = "4.33.0"
+
+
+def adapter_for(project, *args):
+    pin = (project / "lean-toolchain").read_text().strip()
+    adapters = {PIN: Lean435, PIN434: Lean434, PIN433: Lean433,
+                PIN433RC2: Lean433RC2, PIN4330: Lean4330}
+    if pin not in adapters:
+        raise ValueError(f"Stage 1 has no adapter for {pin}")
+    return adapters[pin](*args)

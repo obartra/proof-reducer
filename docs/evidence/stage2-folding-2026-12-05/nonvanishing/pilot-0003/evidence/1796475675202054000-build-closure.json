@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "${HOME}/repos/proof-reducer-stage2-folding/stage1/build_capture.py",
+    "lake",
+    "build",
+    "+OAI.NumberTheory.DirichletL.Nonvanishing"
+  ],
+  "exit_code": 1,
+  "log": "1796475675202054000-build-closure.log",
+  "log_sha256": "ee2e9d13eee8289d801b1eb2b4c6d27ffb677e3add8e5998b247b657957822ef",
+  "minimum_free_bytes": 45999112192,
+  "peak_rss_bytes": 9365946368,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 46052077568,
+    "growth_budget_bytes": 15893045689,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 41893045689,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-closure"
+  },
+  "step": "build-closure",
+  "stopped": null,
+  "wall_seconds": 47.77569612499792
+}

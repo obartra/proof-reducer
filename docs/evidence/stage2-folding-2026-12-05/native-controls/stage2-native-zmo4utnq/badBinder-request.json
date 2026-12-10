@@ -1,0 +1,23 @@
+{
+  "alias_bindings": [
+    {
+      "name": "AliasFixture.badBinder",
+      "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-zmo4utnq/before/F.olean",
+      "target": "AliasFixture.target",
+      "target_olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-zmo4utnq/before/F.olean"
+    }
+  ],
+  "metadata_only": true,
+  "modules": [
+    {
+      "module": "F",
+      "names": [
+        "AliasFixture.user"
+      ],
+      "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-zmo4utnq/after/F.olean",
+      "other_olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-zmo4utnq/before/F.olean"
+    }
+  ],
+  "raw": false,
+  "selected_only": true
+}

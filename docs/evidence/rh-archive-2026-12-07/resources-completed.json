@@ -1,0 +1,148 @@
+[
+  {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/measurement/1796623441395589000-imports-phase.json",
+    "sha256": "bf9939ecee5e8244808ba4f1b3da75c4ee12f70fef98df9ad260b465198df4dc",
+    "receipt": {
+      "complete": true,
+      "free_after": {
+        "external": 369351360512,
+        "internal": 185522184192
+      },
+      "free_before": {
+        "external": 369755901952,
+        "internal": 185537478656
+      },
+      "minimum_external_free": 369364234240,
+      "minimum_internal_free": 185519648768,
+      "operation": "imports",
+      "peak_rss_bytes": 377831424,
+      "wall_seconds": 204.92841937499907
+    }
+  },
+  {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/measurement/1796624528179642000-targets-phase.json",
+    "sha256": "22ac270d512ffa32f36dc8d323e1dca7012a04d493a79ebff2441eaa5c871c43",
+    "receipt": {
+      "complete": true,
+      "free_after": {
+        "external": 367935651840,
+        "internal": 185612726272
+      },
+      "free_before": {
+        "external": 367935709184,
+        "internal": 185622183936
+      },
+      "minimum_external_free": 367935660032,
+      "minimum_internal_free": 185612726272,
+      "operation": "targets",
+      "peak_rss_bytes": 1396834304,
+      "wall_seconds": 14.306342750001932
+    }
+  },
+  {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/measurement/1796624264047404000-measure-phase.json",
+    "sha256": "df15eff9ac8a5669416988d4768c5097ba14cb46a88c7770248f52cb6910f2b2",
+    "receipt": {
+      "complete": true,
+      "free_after": {
+        "external": 368451178496,
+        "internal": 185112223744
+      },
+      "free_before": {
+        "external": 368759558144,
+        "internal": 185581416448
+      },
+      "minimum_external_free": 368428601344,
+      "minimum_internal_free": 184878469120,
+      "operation": "measure",
+      "peak_rss_bytes": 210370560,
+      "wall_seconds": 552.5297380830016
+    }
+  },
+  {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/native-fixture-v3/1796622928783262000-archive-native-fixture.json",
+    "sha256": "d86a1727797c7ad84538d1373a4bad05f0f7946b3f2b4331bf5a9820cfb320fd",
+    "receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "stage1.test_archive.ArchiveNativeFixtures"
+      ],
+      "exit_code": 0,
+      "log": "1796622928783262000-archive-native-fixture.log",
+      "log_sha256": "4002a1a56f4b5d90e56080ae68a6bb190210384884c52607f41d857cef8588b5",
+      "minimum_free_bytes": 370048286720,
+      "peak_rss_bytes": 1895251968,
+      "step": "archive-native-fixture",
+      "stopped": null,
+      "wall_seconds": 118.65202916700218
+    }
+  },
+  {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/clone-fixture-v5/1796624711187944000-archive-native-fixture.json",
+    "sha256": "b64591436538b2c1df51ffe539e18c6aa4708ef20fb8d2cc302ebe0631980b96",
+    "receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "stage1.test_archive.ArchiveNativeFixtures.test_apfs_clone_preserves_source_and_refuses_changed_destination"
+      ],
+      "exit_code": 0,
+      "log": "1796624711187944000-archive-native-fixture.log",
+      "log_sha256": "7071a48c300624d7e444874e1810e85516b6b7d0bd12a4ba63c9bbbeaab509eb",
+      "minimum_free_bytes": 367935541248,
+      "peak_rss_bytes": 29966336,
+      "step": "archive-native-fixture",
+      "stopped": null,
+      "wall_seconds": 0.20365483299974585
+    }
+  },
+  {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/cone-fixture-v8/1796627682051726000-archive-native-fixture.json",
+    "sha256": "65b1b3535ba71dedd5bc688bd7f1d4a6085b11c84356710d754c6a106e8f07e9",
+    "receipt": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "stage1.test_archive.ArchiveNativeFixtures.test_scheduled_cone_matches_imported_generated_owners"
+      ],
+      "exit_code": 0,
+      "log": "1796627682051726000-archive-native-fixture.log",
+      "log_sha256": "d842d1ed8ad7bdf454b21dbce3bdd91fbfd0ab89c25c1fbe0ef932849ba19b80",
+      "minimum_free_bytes": 362866507776,
+      "peak_rss_bytes": 3556474880,
+      "step": "archive-native-fixture",
+      "stopped": null,
+      "wall_seconds": 53.2926778750043
+    }
+  },
+  {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/closure-copy/1796625599085762000-emit-phase.json",
+    "sha256": "45462aa2c187aa43bab9bbe6ed713e559d9f8c0e36434c6bb196fa778b2e139a",
+    "receipt": {
+      "complete": true,
+      "free_after": {
+        "external": 366925185024,
+        "internal": 185665392640
+      },
+      "free_before": {
+        "external": 367927685120,
+        "internal": 185453404160
+      },
+      "minimum_external_free": 367102910464,
+      "minimum_internal_free": 185450254336,
+      "operation": "emit",
+      "peak_rss_bytes": 127909888,
+      "wall_seconds": 326.244120166004
+    }
+  }
+]

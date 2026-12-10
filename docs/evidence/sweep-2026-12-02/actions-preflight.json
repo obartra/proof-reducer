@@ -1,0 +1,16 @@
+[
+  {
+    "at": 1796243122.029532,
+    "endpoint": "repos/obartra/proof-reducer/actions/permissions",
+    "exit_code": 0,
+    "stdout": "{\"enabled\":true,\"allowed_actions\":\"all\",\"sha_pinning_required\":false}",
+    "stderr": ""
+  },
+  {
+    "at": 1796243122.791116,
+    "endpoint": "repos/obartra/proof-reducer/actions/workflows/stage1-fixtures.yml",
+    "exit_code": 0,
+    "stdout": "{\"id\":436500140,\"node_id\":\"W_kwDOV8a3784aBHas\",\"name\":\"Stage 1 fixtures\",\"path\":\".github/workflows/stage1-fixtures.yml\",\"state\":\"active\",\"created_at\":\"2026-12-01T04:58:21.000+01:00\",\"updated_at\":\"2026-12-01T04:58:21.000+01:00\",\"url\":\"https://api.github.com/repos/obartra/proof-reducer/actions/workflows/436500140\",\"html_url\":\"https://github.com/obartra/proof-reducer/blob/main/.github/workflows/stage1-fixtures.yml\",\"badge_url\":\"https://github.com/obartra/proof-reducer/workflows/Stage%201%20fixtures/badge.svg\"}",
+    "stderr": ""
+  }
+]

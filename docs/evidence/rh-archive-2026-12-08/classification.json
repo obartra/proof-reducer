@@ -1,0 +1,196 @@
+{
+  "a_rebuild_incone": 33338,
+  "a_rebuild_root": 43064,
+  "a_rebuild_seconds_estimate": 861479.4165316046,
+  "accepted_savings": 0,
+  "classes": {
+    "A": {
+      "bytes": 102905264,
+      "lines": 1509717,
+      "modules": 20405,
+      "physical_lines": 1690091,
+      "tokens": 23497628
+    },
+    "B": {
+      "bytes": 38969563,
+      "lines": 567250,
+      "modules": 8342,
+      "physical_lines": 656240,
+      "tokens": 8592643
+    }
+  },
+  "classification_wall_seconds": 66.06520570899738,
+  "complete": true,
+  "edited_aggregators": 9,
+  "examples": {
+    "A": [
+      "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.BesselSplitLargeGapOfBesselBranching",
+      "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.ConradLocalTiedness",
+      "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.FinExtIsClosed",
+      "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.UnitPart",
+      "CompanionTheory.AutomorphicTheory.PieriRules.ThetaBesselIsometries.FamilyFunctionalSpanDual",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.CMMul",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.FormQuasiInvariantMirabolic",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.lift_levelP_alt\u2082",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.RapidDecayFamilies.MirabolicColumnBlock",
+      "CompanionTheory.EightfoldTheory.VariationTheory.SelfDualForms.SelfDualWeylChambers.Imports"
+    ],
+    "B": [
+      "BuildAid.D1",
+      "BuildAid.D2",
+      "BuildAid.D3",
+      "BuildAid.D4",
+      "BuildAid.D5",
+      "CompanionTheory.AutomorphicTheory.BesselWaveGrids.CfgTie",
+      "CompanionTheory.AutomorphicTheory.BesselWaveGrids.FamilyThroughDiscreteSeries",
+      "CompanionTheory.AutomorphicTheory.BesselWaveGrids.LimBdSh",
+      "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.BesselSchurOfDec",
+      "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.MultiplicityOneUnitaryBranchingOfUniqGap"
+    ],
+    "executable_A": [
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.ClassNumberThree",
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.LenEqZeroIff",
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.OnePoint",
+      "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ContinuousCochainCoordinateExtension",
+      "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ContinuousCochainFiltrationDecomposition",
+      "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.SmoothUniformExponent",
+      "Formalism.LocalToGlobal.PairingIndexBounds.LatticeNormPowers.CloseUnitNorms.XiMove",
+      "Formalism.PeriodIntegrals.ChiExCM",
+      "Formalism.PeriodIntegrals.DetIdPG"
+    ],
+    "held_A": [
+      "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.BesselSplitLargeGapOfBesselBranching",
+      "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.ConradLocalTiedness",
+      "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.FinExtIsClosed",
+      "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.UnitPart",
+      "CompanionTheory.AutomorphicTheory.PieriRules.ThetaBesselIsometries.FamilyFunctionalSpanDual",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.CMMul",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.FormQuasiInvariantMirabolic",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.lift_levelP_alt\u2082",
+      "CompanionTheory.AutomorphicTheory.SegmentRepresentations.RapidDecayFamilies.MirabolicColumnBlock",
+      "CompanionTheory.EightfoldTheory.VariationTheory.SelfDualForms.SelfDualWeylChambers.Imports"
+    ]
+  },
+  "executable_a": {
+    "bytes": 593166,
+    "lines": 10209,
+    "modules": 135,
+    "physical_lines": 11920,
+    "tokens": 160279
+  },
+  "flags": {
+    "attribute": {
+      "examples": [
+        "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.BesselSchurOfDec",
+        "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.BesselSplitLargeGapOfBesselBranching",
+        "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.ConradLocalTiedness",
+        "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.UnitPart",
+        "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.lift_levelP_alt\u2082",
+        "CompanionTheory.AutomorphicTheory.SegmentRepresentations.RapidDecayFamilies.WhittakerVanishingImpliesZero",
+        "CompanionTheory.AutomorphicTheory.TemperedLocalSpectra.ObstructionLifting.ObstructionLift",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.CoePolarExpHomeomorphComplexApply",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.ContDiffOnExpPartialHomeomorphSymm",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.ExistsUniqueComplexification"
+      ],
+      "modules": 5978
+    },
+    "initialize": {
+      "examples": [],
+      "modules": 0
+    },
+    "instance": {
+      "examples": [
+        "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.BesselSchurOfDec",
+        "CompanionTheory.AutomorphicTheory.LocalBesselUniqueness.BesselModels.BesselSplitLargeGapOfBesselBranching",
+        "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.ConradLocalTiedness",
+        "CompanionTheory.AutomorphicTheory.PadicUnitaryWeights.CrystallineUnitParts.UnitPart",
+        "CompanionTheory.AutomorphicTheory.SegmentRepresentations.JacquetShalikaBounds.lift_levelP_alt\u2082",
+        "CompanionTheory.AutomorphicTheory.TemperedLocalSpectra.ObstructionLifting.ObstructionLift",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.ContDiffOnExpPartialHomeomorphSymm",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.ExistsUniqueComplexification",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.UniformCoefficientBounds.CoefCC",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.UniformCoefficientBounds.CoefGen"
+      ],
+      "modules": 6069
+    },
+    "simp_set": {
+      "examples": [
+        "CompanionTheory.AutomorphicTheory.SegmentRepresentations.RapidDecayFamilies.WhittakerVanishingImpliesZero",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.CoePolarExpHomeomorphComplexApply",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.ContDiffOnExpPartialHomeomorphSymm",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.ExistsUniqueComplexification",
+        "Development.AbelianVarietyTheory.BlockTheory.CMModuli.PolarizationCorrespondence",
+        "Development.AbelianVarietyTheory.BlockTheory.DivisorBase.PolarisationModuleIndex",
+        "Development.AbelianVarietyTheory.BlockTheory.JetGauges.CanonicalHarmonicGerms",
+        "Development.AbelianVarietyTheory.BlockTheory.JetGauges.DecreasingNodeGaps",
+        "Development.AbelianVarietyTheory.BlockTheory.TwistedDiscreteSeries.LatticeCosetUniformizer",
+        "Development.AbelianVarietyTheory.Definitions.AbelianSchemeLaws.ExistsIsLocallyFreeDataUnique"
+      ],
+      "modules": 314
+    },
+    "syntax_macro_notation": {
+      "examples": [
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.ContDiffOnExpPartialHomeomorphSymm",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.SecondCountableQuotients.NContract",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.SecondCountableQuotients.SGroup",
+        "CompanionTheory.HarishChandraModules.BesselParameterIntegrals.SecondCountableQuotients.StabilizerModularFunctionTrivial",
+        "Development.AbelianVarietyTheory.Definitions.Foundations.FacWithCsNonneg",
+        "Development.AbelianVarietyTheory.Definitions.LatticeFrames.AdmissiblePeriodOfPeriodInt",
+        "Development.AbelianVarietyTheory.Proofs.DegenerationProofs.FiniteResidueFieldIntegralClosurePadicInt",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CongruenceUnitsBasisOfNbhds",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ContinuousOfVal",
+        "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsRationalUnipotentCoordinate"
+      ],
+      "modules": 160
+    }
+  },
+  "flags_by_class": {
+    "A": {
+      "attribute": 3130,
+      "initialize": 0,
+      "instance": 3183,
+      "simp_set": 194,
+      "syntax_macro_notation": 110
+    },
+    "B": {
+      "attribute": 2848,
+      "initialize": 0,
+      "instance": 2886,
+      "simp_set": 120,
+      "syntax_macro_notation": 50
+    }
+  },
+  "gate_passed": false,
+  "held_a": {
+    "bytes": 102312098,
+    "lines": 1499508,
+    "modules": 20270,
+    "physical_lines": 1678171,
+    "tokens": 23337349
+  },
+  "outside": {
+    "bytes": 141874827,
+    "lines": 2076967,
+    "modules": 28747,
+    "physical_lines": 2346331,
+    "tokens": 32090271
+  },
+  "owner_cone": {
+    "bytes": 888657027,
+    "lines": 13454792,
+    "modules": 146440,
+    "physical_lines": 15027884,
+    "tokens": 205032772
+  },
+  "pure_aggregators": 150,
+  "rebuild_rate_basis": "User supplied earlier 17,276-module / 96 sequential hour sample; estimate, not a new candidate measurement.",
+  "rebuild_seconds_per_module": 20.004630701551285,
+  "whole": {
+    "bytes": 1030531854,
+    "lines": 15531759,
+    "modules": 175187,
+    "physical_lines": 17374215,
+    "tokens": 237123043
+  }
+}

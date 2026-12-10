@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+    "--run",
+    "${HOME}/stage2-runs/fold-s2-1205/runtime-nonvanishing-pilot-0009/stage1/Native.lean",
+    "index",
+    "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/pilot-0009/evidence/000002-index-request.json",
+    "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/pilot-0009/evidence/000001-index.json"
+  ],
+  "exit_code": 0,
+  "log": "1796483254610864000-index.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 42646577152,
+  "peak_rss_bytes": 6357909504,
+  "step": "index",
+  "stopped": null,
+  "wall_seconds": 14.284962874953635
+}

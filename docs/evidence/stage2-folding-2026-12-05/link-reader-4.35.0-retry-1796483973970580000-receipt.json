@@ -1,0 +1,16 @@
+{
+  "label": "link-reader-4.35.0-retry-1796483973970580000",
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/leanc",
+    "-O2",
+    "${HOME}/stage2-runs/fold-s2-1205/cache-4.35.0/Reader.c",
+    "${HOME}/stage2-runs/fold-s2-1205/cache-4.35.0/Normalize.c",
+    "-o",
+    "${HOME}/stage2-runs/fold-s2-1205/cache-4.35.0/reader"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 2.6533000469207764,
+  "minimum_free": 43056455680,
+  "peak_rss": 1353465856,
+  "stopped": null
+}

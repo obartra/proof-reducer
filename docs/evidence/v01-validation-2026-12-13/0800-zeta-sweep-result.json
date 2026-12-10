@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-10T07:59:22Z",
+  "state": "intermediate sweep kernel passed; final reference-A/emission pending",
+  "size": {
+    "after": {
+      "declarations": 6150,
+      "files": 190,
+      "known_compiled_declarations": 6150,
+      "leanlean_tokens": 677168,
+      "lines": 48920,
+      "modules_without_compiled_inventory": 0
+    },
+    "after_declaration_pass": {
+      "declarations": 6150,
+      "files": 190,
+      "known_compiled_declarations": 6150,
+      "leanlean_tokens": 677168,
+      "lines": 48920,
+      "modules_without_compiled_inventory": 0
+    },
+    "after_module_pass": {
+      "declarations": 6162,
+      "files": 190,
+      "known_compiled_declarations": 6162,
+      "leanlean_tokens": 677650,
+      "lines": 48950,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 6162,
+      "files": 190,
+      "known_compiled_declarations": 6162,
+      "leanlean_tokens": 677650,
+      "lines": 48950,
+      "modules_without_compiled_inventory": 0
+    },
+    "reductions": {
+      "declaration_pass": {
+        "declarations": 12,
+        "files": 0,
+        "leanlean_tokens": 482,
+        "lines": 30
+      },
+      "module_pass": {
+        "declarations": 0,
+        "files": 0,
+        "leanlean_tokens": 0,
+        "lines": 0
+      }
+    }
+  },
+  "gate": {
+    "passed": true,
+    "tier": "kernel",
+    "exact_statement_diff": "pass",
+    "wall_seconds": 8657.479722959019,
+    "peak_rss_bytes": 19106742272,
+    "minimum_free_bytes": 314210418688,
+    "sweep": {
+      "ordinary": {
+        "accepted_commands": 12,
+        "accepted_records": 12,
+        "free_after": 314388647936,
+        "minimum_free_bytes": 314210418688,
+        "peak_rss_bytes": 19106742272,
+        "proposed_commands": 554,
+        "proposed_records": 980,
+        "rebuilds_total": 48,
+        "recovery_stop": "rebuild count cap; final gate reserved",
+        "status": "passed unchanged full kernel gate",
+        "wall_seconds": 8657.478385833994
+      }
+    }
+  },
+  "accepted_source_commands": 12,
+  "restored_commands": 542,
+  "phase_seconds": {
+    "baseline": 3083.7918100357056,
+    "classify": 10.243515253067017,
+    "closure-baseline": 1.6748640537261963,
+    "cone": 181.05859184265137,
+    "inventories": 3539.488228082657,
+    "module-closure": 3106.627923965454,
+    "references": 89.02958393096924,
+    "sweep": 8659.143029928207
+  },
+  "artifacts": {
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/size.json": "0f5cd2817f6581dc20c2665447b7a14a82f0b41f36047f887ab919aef9c7dfa6",
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/gate.json": "d544f1eecd28efb137592eca42aa724377f4e27694ce08aee461092ea6d4e3bd",
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/plan.json": "df544768603c43122b37d6afb5eb362a3f3e5b775da21b7856a8b3539184d7e3",
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/provenance.json": "7220346f7a84d363d8e9eef451708199d6b28c01efebeaa89dfc43abb863c7fb",
+    "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/checkpoint.json": "c95c4646ddf9a2e3b90dc94a47168e0608b47861d72e3fd0077b20466c1a7912"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "passed": true,
+  "sample": "first 30 compiled modules without an A source edit",
+  "rows": [
+    {
+      "module": "Lib.Adelic.Hecke.ClassSums",
+      "baseline_sha256": "548d0b65433551b1fda95370a442d07c1209c640eb8f8dafff8e9b1b9d8eceef",
+      "candidate_sha256": "548d0b65433551b1fda95370a442d07c1209c640eb8f8dafff8e9b1b9d8eceef",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.Measure.HaarNormalisation",
+      "baseline_sha256": "c16f1d182f369fce102060056f8381d4bfd512f236105b5e37eec68bd5a4b6d8",
+      "candidate_sha256": "c16f1d182f369fce102060056f8381d4bfd512f236105b5e37eec68bd5a4b6d8",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.LinearAlgebra.IntegralLattices",
+      "baseline_sha256": "27a7292e59bbe64a8d6cf9d23939b7671d4246fc4bce80845467ceb3dbb809ce",
+      "candidate_sha256": "27a7292e59bbe64a8d6cf9d23939b7671d4246fc4bce80845467ceb3dbb809ce",
+      "equal": true
+    },
+    {
+      "module": "Lib.ClassField.Places.LocalFields",
+      "baseline_sha256": "fe1b8225775e76c51f9b9f3e8e901665428071dadbc9328c72cbc74cbd02b4d4",
+      "candidate_sha256": "fe1b8225775e76c51f9b9f3e8e901665428071dadbc9328c72cbc74cbd02b4d4",
+      "equal": true
+    },
+    {
+      "module": "Lib.GaloisRep.BaseChange.Defs",
+      "baseline_sha256": "db5b591e1681799813d48c0a8216a48b354be20cf072716c8d940fa61af2d851",
+      "candidate_sha256": "db5b591e1681799813d48c0a8216a48b354be20cf072716c8d940fa61af2d851",
+      "equal": true
+    },
+    {
+      "module": "Lib.Adelic.Adeles.StrongApproximation",
+      "baseline_sha256": "a766f6808d0802bb9145d5a715419b7e63fdd466c8178b74a4c98170aff82070",
+      "candidate_sha256": "a766f6808d0802bb9145d5a715419b7e63fdd466c8178b74a4c98170aff82070",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.Analysis.HolomorphicIntegrals",
+      "baseline_sha256": "632735c265af8e6e5252d2f116f78d79da6687ee8969fa9f0dc7ac976c1a62af",
+      "candidate_sha256": "632735c265af8e6e5252d2f116f78d79da6687ee8969fa9f0dc7ac976c1a62af",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.Measure.HaarModulus",
+      "baseline_sha256": "c4cbcd5f70ab788043c5b95a787e58bbc30d36cc5eedf43f73baba20c73169bd",
+      "candidate_sha256": "c4cbcd5f70ab788043c5b95a787e58bbc30d36cc5eedf43f73baba20c73169bd",
+      "equal": true
+    },
+    {
+      "module": "Lib.ClassField.GaloisCohomology.KummerCyclicClasses",
+      "baseline_sha256": "de33e376b5dfcbd0691a515aa3c091e414d8ae5095189cbba760a249282f3747",
+      "candidate_sha256": "de33e376b5dfcbd0691a515aa3c091e414d8ae5095189cbba760a249282f3747",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.LinearAlgebra.MatrixPolynomials",
+      "baseline_sha256": "697d22ff9a498b79fabc96b6107e6f864357cb807535a7156986f7549105c9c9",
+      "candidate_sha256": "697d22ff9a498b79fabc96b6107e6f864357cb807535a7156986f7549105c9c9",
+      "equal": true
+    },
+    {
+      "module": "Lib.ClassField.Places.Ideles",
+      "baseline_sha256": "3470bd2d3fabce3267a35984aa68638b1ac5482e2ce8350809e4d3eaca2c6fe3",
+      "candidate_sha256": "3470bd2d3fabce3267a35984aa68638b1ac5482e2ce8350809e4d3eaca2c6fe3",
+      "equal": true
+    },
+    {
+      "module": "Lib.GaloisRep.Hilbert90.TameActions",
+      "baseline_sha256": "f8e5ac7b37d8bd4800505c3058301592875addcb46bcc52545d15a45e758791a",
+      "candidate_sha256": "f8e5ac7b37d8bd4800505c3058301592875addcb46bcc52545d15a45e758791a",
+      "equal": true
+    },
+    {
+      "module": "Lib.Adelic.Adeles.IdeleModulus",
+      "baseline_sha256": "19adfb61d1565f3904fd0afbedad6311c9264b35405b6c09f9c24fecc04ac5cd",
+      "candidate_sha256": "19adfb61d1565f3904fd0afbedad6311c9264b35405b6c09f9c24fecc04ac5cd",
+      "equal": true
+    },
+    {
+      "module": "Lib.GaloisRep.Hilbert90.UnitaryGroups",
+      "baseline_sha256": "d29e6a0df1353d7025561591b4767d9dff8a2957895076290403914d6ba81a82",
+      "candidate_sha256": "d29e6a0df1353d7025561591b4767d9dff8a2957895076290403914d6ba81a82",
+      "equal": true
+    },
+    {
+      "module": "Lib.DiscreteSeries.Haar.CayleyChart",
+      "baseline_sha256": "41e60028e2b416aeda7fc05f168b7533a5012a02cb3801fe03168d4eb7d1d576",
+      "candidate_sha256": "41e60028e2b416aeda7fc05f168b7533a5012a02cb3801fe03168d4eb7d1d576",
+      "equal": true
+    },
+    {
+      "module": "Lib.Adelic.Witt.WittTheorem",
+      "baseline_sha256": "ba6e861a642a1411945c677a458ab66043ea7c57d02722e942655143d1ff1e4a",
+      "candidate_sha256": "ba6e861a642a1411945c677a458ab66043ea7c57d02722e942655143d1ff1e4a",
+      "equal": true
+    },
+    {
+      "module": "Lib.DiscreteSeries.FlenstedJensen.Defs",
+      "baseline_sha256": "159397c092ea0562f04ad9243ce174112c1220604694495e3c839c17fdf5e63b",
+      "candidate_sha256": "159397c092ea0562f04ad9243ce174112c1220604694495e3c839c17fdf5e63b",
+      "equal": true
+    },
+    {
+      "module": "Lib.DiscreteSeries.Haar.GramCoordinates",
+      "baseline_sha256": "59f4e32bd62ced1fcf1f9e60cdf6a33de67b4799a54544c0c789180e1f0c2023",
+      "candidate_sha256": "59f4e32bd62ced1fcf1f9e60cdf6a33de67b4799a54544c0c789180e1f0c2023",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.LinearAlgebra.HermiteForm",
+      "baseline_sha256": "53feab60176fd2d6c0390152d149d49b0ad3a73d8ebbbe979273c1e0f406e737",
+      "candidate_sha256": "53feab60176fd2d6c0390152d149d49b0ad3a73d8ebbbe979273c1e0f406e737",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.LinearAlgebra.MinorProducts",
+      "baseline_sha256": "df3db886c5222f2f112d9cae6526136f4fb346c2fffdd5b5467044bc089c4782",
+      "candidate_sha256": "df3db886c5222f2f112d9cae6526136f4fb346c2fffdd5b5467044bc089c4782",
+      "equal": true
+    },
+    {
+      "module": "Lib.Adelic.Unitary.ComponentsAndBlockSums",
+      "baseline_sha256": "4f5050d5d7403446c5242fbd4469f8b0790e3a75d4e9e13b56d555082a16e7ce",
+      "candidate_sha256": "4f5050d5d7403446c5242fbd4469f8b0790e3a75d4e9e13b56d555082a16e7ce",
+      "equal": true
+    },
+    {
+      "module": "Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs",
+      "baseline_sha256": "c963ef11681a7fa7db4cde6d6550543f3d4235ddc5827352477450bb0205d6c0",
+      "candidate_sha256": "c963ef11681a7fa7db4cde6d6550543f3d4235ddc5827352477450bb0205d6c0",
+      "equal": true
+    },
+    {
+      "module": "Lib.DiscreteSeries.Haar.GramPolar",
+      "baseline_sha256": "f719cb63bb6307b655f2d2350afacc3be9ed4be1e6daafeee512a0ecb5debe7e",
+      "candidate_sha256": "f719cb63bb6307b655f2d2350afacc3be9ed4be1e6daafeee512a0ecb5debe7e",
+      "equal": true
+    },
+    {
+      "module": "Lib.General.LinearAlgebra.PartnerAlgebra",
+      "baseline_sha256": "99bb2cf7988ba4edcfa912c6fbf54f5a6a78bb1f5d895d26d98fc93857ff29b1",
+      "candidate_sha256": "99bb2cf7988ba4edcfa912c6fbf54f5a6a78bb1f5d895d26d98fc93857ff29b1",
+      "equal": true
+    },
+    {
+      "module": "Lib.Adelic.Unitary.CongruenceLevels",
+      "baseline_sha256": "5232467ea234145889e91882adc822afb064a9e4b14f1e742785e1f81a785295",
+      "candidate_sha256": "5232467ea234145889e91882adc822afb064a9e4b14f1e742785e1f81a785295",
+      "equal": true
+    },
+    {
+      "module": "Lib.Adelic.Unitary.GramMatrix",
+      "baseline_sha256": "c3ee70c7b59dd14c7e390f0e6ef8b90e366bb0a58c63f1b54a301e6a9bd97602",
+      "candidate_sha256": "c3ee70c7b59dd14c7e390f0e6ef8b90e366bb0a58c63f1b54a301e6a9bd97602",
+      "equal": true
+    },
+    {
+      "module": "Lib.DiscreteSeries.Haar.TotalMass",
+      "baseline_sha256": "5be5b521bbab312086d6d5cb64bb424458471165b3ab4032273096dbed42056c",
+      "candidate_sha256": "5be5b521bbab312086d6d5cb64bb424458471165b3ab4032273096dbed42056c",
+      "equal": true
+    },
+    {
+      "module": "Lib.Weil.Construction.WeilData",
+      "baseline_sha256": "24d5681c2509acc9612b021e185e13ced6a38ae194214beee67d9a1a0a764b77",
+      "candidate_sha256": "24d5681c2509acc9612b021e185e13ced6a38ae194214beee67d9a1a0a764b77",
+      "equal": true
+    },
+    {
+      "module": "Lib.Adelic.Unitary.WeakApproximation",
+      "baseline_sha256": "0cddd9b15b64394dca407f1eec173724305f843cc11b59da911bc473e0ca1cab",
+      "candidate_sha256": "0cddd9b15b64394dca407f1eec173724305f843cc11b59da911bc473e0ca1cab",
+      "equal": true
+    },
+    {
+      "module": "Lib.Shimura.ComplexTheta.DimensionFormula",
+      "baseline_sha256": "ec0eb45445986791e759cc9e240733fb2ff96403f8253b01e1c46d2a44e43c9b",
+      "candidate_sha256": "ec0eb45445986791e759cc9e240733fb2ff96403f8253b01e1c46d2a44e43c9b",
+      "equal": true
+    }
+  ],
+  "note": "Byte identity demonstrates unchanged module payloads; import-fanout count is an upper bound, not measured rebuild count."
+}

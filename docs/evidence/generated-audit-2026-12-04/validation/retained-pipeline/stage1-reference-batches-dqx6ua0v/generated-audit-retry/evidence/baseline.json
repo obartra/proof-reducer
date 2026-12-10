@@ -1,0 +1,184 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/Native.lean",
+      "analyze",
+      "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/evidence/000005-target-audit-request.json",
+      "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/evidence/000004-target-audit.json"
+    ],
+    "evidence": "000004-target-audit.json",
+    "evidence_sha256": "635f1d94bd413f5d89e11995e1a83cf9937db6f601bed0e970f7c5b0fb44a3f5",
+    "exit_code": 0,
+    "log": "1796404862553979000-target-audit.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 28667834368,
+    "peak_rss_bytes": 1834057728,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 1.645587750012055
+  },
+  "build": [
+    {
+      "argv": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "1796404853986225000-build.log",
+      "log_sha256": "c1af0d768db7d848fd3cefd2470e46fa980e2fca7db0883be19421a11a0135c1",
+      "minimum_free_bytes": 28667834368,
+      "peak_rss_bytes": 825114624,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 28667850752,
+        "growth_budget_bytes": 2000000000,
+        "hard_floor_bytes": 15000000000,
+        "required_bytes": 28000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build"
+      },
+      "step": "build",
+      "stopped": null,
+      "wall_seconds": 1.8290931670344435
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "+Left",
+        "+Right",
+        "+Solution"
+      ],
+      "exit_code": 0,
+      "log": "1796404855816580000-build-modules.log",
+      "log_sha256": "aee3d70d3b2c9bacc17719f0f81462902128b1735583320360093bc2f7ae9f37",
+      "minimum_free_bytes": 28667834368,
+      "peak_rss_bytes": 29999104,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 28667932672,
+        "growth_budget_bytes": 2000000000,
+        "hard_floor_bytes": 15000000000,
+        "required_bytes": 28000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build-modules"
+      },
+      "step": "build-modules",
+      "stopped": null,
+      "wall_seconds": 0.2079617910203524
+    }
+  ],
+  "exact_statement_diff": "trusted baseline",
+  "kernel_replay": [
+    {
+      "module": "Left",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Left"
+        ],
+        "exit_code": 0,
+        "log": "1796404864200663000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 28667830272,
+        "peak_rss_bytes": 187744256,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 0.613473542034626
+      }
+    },
+    {
+      "module": "Right",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Right"
+        ],
+        "exit_code": 0,
+        "log": "1796404864814750000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 28667830272,
+        "peak_rss_bytes": 205422592,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 0.6119848330272362
+      }
+    },
+    {
+      "module": "Solution",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "Solution"
+        ],
+        "exit_code": 0,
+        "log": "1796404865427606000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 28667830272,
+        "peak_rss_bytes": 233603072,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 0.6167581249610521
+      }
+    }
+  ],
+  "passed": true,
+  "solution_exports": {},
+  "statements": {
+    "proof": {
+      "axioms": [],
+      "module": "Solution",
+      "name": "proof",
+      "type": "True"
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796404853563031000-lake-version.log",
+      "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3",
+      "minimum_free_bytes": 28667871232,
+      "peak_rss_bytes": 28934144,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.20937254099408165
+    },
+    "lean": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796404853355159000-lean-version.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_bytes": 28667887616,
+      "peak_rss_bytes": 28426240,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 0.20712416601600125
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.34.1"
+  }
+}

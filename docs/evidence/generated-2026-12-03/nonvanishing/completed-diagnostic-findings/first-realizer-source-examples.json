@@ -1,0 +1,26 @@
+[
+  {
+    "command_id": 6039,
+    "names": [
+      "OAI.SevenEighths.ProbeGramCommon.jointExtension_divisor_lattice"
+    ],
+    "path": "OAI/NumberTheory/DirichletL/Detector/GramMobiusLattice.lean",
+    "start": 660,
+    "end": 2071,
+    "source_sha256": "ecfa16f5b6220157bb39b0bb11eabead83d9f712d0a466d9fb1d1e21111e6302",
+    "source_command": "theorem jointExtension_divisor_lattice (S : Finset Id) (hS : \u2200p\u2208S,p.IsMaximal)\n    (hbad : fixedBadPrimes\u2286S) (\u03c3 : RayRing) (C k : O) (hC : \u03bb\u2080^2\u2223C-1)\n    (u : O\u02e3) (a b : \u2115) (r : O) (hr : Supported (Ideal.span {r}))\n    (P : \u03b9\u2192Id) [\u2200i,(P i).IsMaximal] (hg : \u2200i,\u03bb\u2080\u2209P i) (c : \u03b9\u2192\u2115)\n    (D : SupportedIdeal) (W : O\u2192O\u2192\u2102) :\n    (\u2211'I : SupportedIdeal,\u2211'J : SupportedIdeal,\n      if D.val\u2223I.val \u2227 D.val\u2223J.val then\n        jointExtension S hS \u03c3 C k u a b r hr P hg c (primaryGenerator I.val) (primaryGenerator J.val)*\n          W (primaryGenerator I.val) (primaryGenerator J.val) else 0)=\n      \u2211'n : O,\u2211'm : O,\n        jointExtension S hS \u03c3 C k u a b r hr P hg c (primaryGenerator D.val*n) (primaryGenerator D.val*m)*\n          W (primaryGenerator D.val*n) (primaryGenerator D.val*m) := by\n  rw [supported_divisor_pair_tsum D (fun I J=>\n    jointExtension S hS \u03c3 C k u a b r hr P hg c (primaryGenerator I.val) (primaryGenerator J.val)*\n      W (primaryGenerator I.val) (primaryGenerator J.val))]\n  simp only [supported_dilation_generator]\n  have hd : \u03bb\u2080^2\u2223primaryGenerator D.val-1 :=\n    (primaryGenerator_spec _ (supported_primaryGenerator_ne_zero _ D.property)).2\n  exact jointExtension_ideal_lattice S hS hbad \u03c3 C k (primaryGenerator D.val) (primary_product C _ hC hd)\n    u a b r hr P hg c (fun n m=>W (primaryGenerator D.val*n) (primaryGenerator D.val*m))",
+    "evidence": "Original frozen source span; links to generated realization are possible causes, not individual-control necessity proofs."
+  },
+  {
+    "command_id": 7399,
+    "names": [
+      "OAI.SevenEighths.ProbePhysical.normalizedPhysicalFourier_eq"
+    ],
+    "path": "OAI/NumberTheory/DirichletL/Detector/PhysicalCoefficient.lean",
+    "start": 4134,
+    "end": 4950,
+    "source_sha256": "cc0d219fc811ba2c1198a4f75dd08cd5f7dc40fdd9a6dba9eacd185085c46d1d",
+    "source_command": "theorem normalizedPhysicalFourier_eq (C : CalibrationData) (A s : O)\n    (hA : A\u22600) (hs : s\u22600) (H : O) :\n    (Real.sqrt (Ideal.absNorm (Ideal.span {s})):\u2102)\u207b\u00b9 * actualPhysicalFourier C A s hA hs H =\n      (Real.sqrt (Ideal.absNorm (Ideal.span {s})):\u2102) * actualCongruenceCoefficient C A s hA H := by\n  have hQ : 0<(Ideal.absNorm (Ideal.span {s}):\u211d) := by\n    exact_mod_cast Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.mpr\n      (Ideal.span_singleton_eq_bot.not.mpr hs))\n  have hroot : (Real.sqrt (Ideal.absNorm (Ideal.span {s})):\u2102) \u2260 0 := by\n    exact_mod_cast (Real.sqrt_pos.mpr hQ).ne'\n  have he : (Ideal.absNorm (Ideal.span {s}):\u2102) =\n      (Real.sqrt (Ideal.absNorm (Ideal.span {s})):\u2102)^2 := by\n    exact_mod_cast (Real.sq_sqrt hQ.le).symm\n  rw [actualPhysicalFourier_eq, he]\n  field_simp",
+    "evidence": "Original frozen source span; links to generated realization are possible causes, not individual-control necessity proofs."
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "observed_at": 1796754195.7016141,
+  "changes": [
+    {
+      "pid": 81266,
+      "identity": "501 /opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B ${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v2/bootstrap.py --config ${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v2/config.json",
+      "argv": [
+        "/usr/sbin/taskpolicy",
+        "-B",
+        "-p",
+        "81266"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "pid": 81294,
+      "identity": "501 /opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B -m stage1.archive_service serve --config ${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v2/config.json",
+      "argv": [
+        "/usr/sbin/taskpolicy",
+        "-B",
+        "-p",
+        "81294"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "pid": 81301,
+      "identity": "501 /opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -B -m stage1.archive_job --config ${RUN_VOLUME}/stage1-runs/rh-archive-1210/component-job.json --scheduler-lock-fd 4",
+      "argv": [
+        "/usr/sbin/taskpolicy",
+        "-B",
+        "-p",
+        "81301"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "pid": 81338,
+      "identity": "501 ${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean --tstack=400000 --root=src --setup=${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/compiler-pending/1796752028470138000/module.setup.json -o ${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/compiler-pending/1796752028470138000/module.olean -i ${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/compiler-pending/1796752028470138000/module.ilean -c ${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/records/compiler-pending/1796752028470138000/module.c src/Development/AutomorphicArithmetic/CharacterBoxes/RiemannHypothesisOfEveryCharacter.lean",
+      "argv": [
+        "/usr/sbin/taskpolicy",
+        "-B",
+        "-p",
+        "81338"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ]
+}

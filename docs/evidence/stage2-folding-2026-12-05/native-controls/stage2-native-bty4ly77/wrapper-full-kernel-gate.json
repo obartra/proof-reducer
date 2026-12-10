@@ -1,0 +1,157 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage2-folding/stage1/Native.lean",
+      "analyze",
+      "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/evidence/000004-target-audit-request.json",
+      "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/evidence/000003-target-audit.json"
+    ],
+    "evidence": "000003-target-audit.json",
+    "evidence_sha256": "701c066da32b992a81037aad7c6bf09ad8206d02b0c9cc6e5a6038b607de4d6e",
+    "exit_code": 0,
+    "log": "1796491106900687000-target-audit.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 29132603392,
+    "peak_rss_bytes": 1633812480,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 1.62707795802271
+  },
+  "build": [
+    {
+      "argv": [
+        "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-after",
+        "-o",
+        "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-after/.lake/build/lib/lean/F.olean",
+        "-i",
+        "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-after/.lake/build/lib/lean/F.ilean",
+        "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-after/F.lean"
+      ],
+      "exit_code": 0,
+      "log": "1796491100565202000-compile-wrapper-fixture.log",
+      "log_sha256": "99540a5c1360698851d1e852fc8a74bf7a3926c1c5831ba2101356331c30b653",
+      "minimum_free_bytes": 29132607488,
+      "peak_rss_bytes": 31522816,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 29132648448,
+        "growth_budget_bytes": 2000000000,
+        "hard_floor_bytes": 15000000000,
+        "required_bytes": 28000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "compile-wrapper-fixture"
+      },
+      "step": "compile-wrapper-fixture",
+      "stopped": null,
+      "wall_seconds": 0.2060287090134807
+    }
+  ],
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "export": {
+        "path": "000005-solution-export.jsonl",
+        "sha256": "4359df6f455e8144fa96e6b177d2b008291c8c1e8bfeb3fea51774abf3ffa04b"
+      },
+      "export_receipt": {
+        "argv": [
+          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/leanexport",
+          "F",
+          "--",
+          "AliasFixture.goal",
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "Nat.add",
+          "Nat.sub",
+          "Nat.mul",
+          "Nat.pow",
+          "Nat.gcd",
+          "Nat.div",
+          "Nat.mod",
+          "Nat.beq",
+          "Nat.ble",
+          "Nat.land",
+          "Nat.lor",
+          "Nat.xor",
+          "Nat.shiftLeft",
+          "Nat.shiftRight",
+          "String.ofList",
+          "Char.ofNat",
+          "List",
+          "eagerReduce",
+          "Nat",
+          "String",
+          "String.mk",
+          "Char",
+          "optParam",
+          "autoParam",
+          "semiOutParam",
+          "outParam",
+          "Quot",
+          "Quot.mk",
+          "Quot.lift",
+          "Quot.ind"
+        ],
+        "exit_code": 0,
+        "log": "1796491108529583000-kernel-export.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 29132603392,
+        "peak_rss_bytes": 839122944,
+        "space_admission": {
+          "admitted": true,
+          "basis": "bounded proof export growth",
+          "free_bytes": 29132656640,
+          "growth_budget_bytes": 67108864,
+          "hard_floor_bytes": 15000000000,
+          "required_bytes": 26067108864,
+          "shutdown_reserve_bytes": 11000000000,
+          "step": "kernel-export"
+        },
+        "step": "kernel-export",
+        "stopped": null,
+        "wall_seconds": 0.40959533298155293
+      },
+      "module": "F",
+      "replay": {
+        "argv": [
+          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/leanchecker",
+          "--silent",
+          "--from-export",
+          "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/evidence/000005-solution-export.jsonl"
+        ],
+        "exit_code": 0,
+        "log": "1796491108939981000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 29131636736,
+        "peak_rss_bytes": 32423936,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 0.20588587498059496
+      }
+    }
+  ],
+  "passed": true,
+  "solution_exports": {
+    "F": {
+      "path": "000005-solution-export.jsonl",
+      "sha256": "4359df6f455e8144fa96e6b177d2b008291c8c1e8bfeb3fea51774abf3ffa04b"
+    }
+  },
+  "statements": {
+    "AliasFixture.goal": {
+      "axioms": [],
+      "module": "F",
+      "name": "AliasFixture.goal",
+      "type": "\u2200 (n target : Nat), @Eq.{1} Nat (AliasFixture.user n target) n"
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "fixture": true
+  }
+}

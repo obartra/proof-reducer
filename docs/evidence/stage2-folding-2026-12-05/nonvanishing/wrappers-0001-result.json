@@ -1,0 +1,200 @@
+{
+  "accepted_total": 92,
+  "attempted_commands": 1,
+  "attempts": [
+    {
+      "compiler_restored_commands": [],
+      "error": "BudgetExceeded('SIGTERM received')",
+      "failure_phase": "build",
+      "new_commands": [
+        11534
+      ],
+      "passed": false,
+      "predicted_seconds": 2601.342477291997,
+      "seconds_per_affected_module": 3.0,
+      "trial": "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-0001-001"
+    }
+  ],
+  "average_rebuild_seconds_per_new_accepted": null,
+  "cost_limit": 51.2564633381277,
+  "free_after": 39087927296,
+  "held": [
+    {
+      "available_seconds": 3236.213523864746,
+      "lemma": 18115,
+      "reason": "time admission",
+      "required_seconds": 9396.342477291997
+    },
+    {
+      "available_seconds": 3236.208694934845,
+      "lemma": 18980,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 3236.1990101337433,
+      "lemma": 682,
+      "reason": "time admission",
+      "required_seconds": 9366.342477291997
+    },
+    {
+      "available_seconds": 3236.194244146347,
+      "lemma": 652,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 3236.1790840625763,
+      "lemma": 18491,
+      "reason": "time admission",
+      "required_seconds": 9363.342477291997
+    },
+    {
+      "available_seconds": 3236.1765480041504,
+      "lemma": 11401,
+      "reason": "time admission",
+      "required_seconds": 3402.342477291997
+    },
+    {
+      "available_seconds": 3236.1665852069855,
+      "lemma": 8260,
+      "reason": "time admission",
+      "required_seconds": 9315.342477291997
+    },
+    {
+      "available_seconds": 3236.156821012497,
+      "lemma": 18108,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "available_seconds": 3236.151739835739,
+      "lemma": 644,
+      "reason": "time admission",
+      "required_seconds": 9354.342477291997
+    },
+    {
+      "available_seconds": 3236.130527973175,
+      "lemma": 18957,
+      "reason": "time admission",
+      "required_seconds": 9333.342477291997
+    },
+    {
+      "available_seconds": 3236.1247379779816,
+      "lemma": 18092,
+      "reason": "time admission",
+      "required_seconds": 9339.342477291997
+    },
+    {
+      "lemma": 11534,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')",
+      "trial": "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-0001-001"
+    },
+    {
+      "lemma": 13477,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 13547,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 684,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18250,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 1617,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 653,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 11584,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 692,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18111,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10422,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 11609,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 220,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 11612,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10530,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 11365,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10639,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10653,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 1196,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10060,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18121,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 12715,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 18981,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 10111,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    },
+    {
+      "lemma": 2555,
+      "reason": "stage stopped at build: BudgetExceeded('SIGTERM received')"
+    }
+  ],
+  "latest_trial": "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/pilot-0009",
+  "mode": "wrapper",
+  "new_accepted": 0,
+  "project": "nonvanishing",
+  "rebuild_seconds": 100.16352558403742,
+  "rebuilds": 1,
+  "restore_rate": 0.0,
+  "restored_commands": [],
+  "retry_commands": 0,
+  "retry_rate": 0.0
+}

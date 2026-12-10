@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+    "--tstack=400000",
+    "--root=src",
+    "--setup=${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A001/records/compiler-pending/1796688292083722000/module.setup.json",
+    "-o",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A001/records/compiler-pending/1796688292083722000/module.olean",
+    "-i",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A001/records/compiler-pending/1796688292083722000/module.ilean",
+    "-c",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A001/records/compiler-pending/1796688292083722000/module.c",
+    "src/Supplements/Kernels/MainTheoremsAll.lean"
+  ],
+  "exit_code": -15,
+  "log": "1796688292086386000-build-affected-module.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 356518879232,
+  "peak_rss_bytes": 15523299328,
+  "rss_stop_bytes": 34359738368,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 356978851840,
+    "growth_budget_bytes": 4294967296,
+    "hard_floor_bytes": 60000000000,
+    "required_bytes": 75294967296,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-affected-module"
+  },
+  "step": "build-affected-module",
+  "stopped": "single affected module time budget exhausted",
+  "wall_seconds": 1201.0207224170008
+}

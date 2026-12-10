@@ -1,0 +1,91 @@
+{
+  "at": 1796353186.337897,
+  "rows": [
+    {
+      "run": "nonvanishing-new-a",
+      "admitted": true,
+      "budget_bytes": 3560505344,
+      "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+      "free_before_bytes": 38494269440,
+      "required_bytes": 29560505344,
+      "admission_sha256": "e84adf6898435f82235da39cbf447087d14f96a9d7d1d11ffd780a0fb6018a4e",
+      "free_after_bytes": 38490537984,
+      "observed_host_delta_bytes": 3731456,
+      "copy_methods": {
+        "apfs_recursive_clone": 13,
+        "apfs_recursive_package_clone": 1
+      }
+    },
+    {
+      "run": "nonvanishing-tested-recovery",
+      "admitted": true,
+      "budget_bytes": 3560505344,
+      "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+      "free_before_bytes": 40579690496,
+      "required_bytes": 29560505344,
+      "admission_sha256": "977a75ed606d5777a84a47be13ce3780d08da364882239c2487aa4054a7874a5",
+      "free_after_bytes": 40717692928,
+      "observed_host_delta_bytes": -138002432,
+      "copy_methods": {
+        "apfs_recursive_clone": 13,
+        "apfs_recursive_package_clone": 1
+      }
+    },
+    {
+      "run": "nonvanishing-refined-recovery",
+      "admitted": true,
+      "budget_bytes": 3560505344,
+      "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+      "free_before_bytes": 35035422720,
+      "required_bytes": 29560505344,
+      "admission_sha256": "5f384f216d7672cf321641d76b63681059b15f7f174e0ab301223252c16c5b82",
+      "free_after_bytes": 35283767296,
+      "observed_host_delta_bytes": -248344576,
+      "copy_methods": {
+        "apfs_recursive_clone": 13,
+        "apfs_recursive_package_clone": 1
+      }
+    },
+    {
+      "run": "grh-new-a",
+      "admitted": true,
+      "budget_bytes": 2693611520,
+      "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+      "free_before_bytes": 30612623360,
+      "required_bytes": 28693611520,
+      "admission_sha256": "d0e5a0cf01b7d98ed0c14831138c2f5264e672a089966baa0a5495368f011f62",
+      "free_after_bytes": 30676828160,
+      "observed_host_delta_bytes": -64204800,
+      "copy_methods": {
+        "apfs_recursive_clone": 17,
+        "apfs_recursive_package_clone": 1
+      }
+    },
+    {
+      "run": "nonvanishing-retained-a",
+      "admitted": true,
+      "budget_bytes": 3560505344,
+      "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+      "free_before_bytes": 30492852224,
+      "required_bytes": 29560505344,
+      "admission_sha256": "19d57f379337397640aca6c32895b3c10313e41d64c070c73ed68f6179026bfe",
+      "free_after_bytes": 30320033792,
+      "observed_host_delta_bytes": 172818432,
+      "copy_methods": {
+        "apfs_recursive_clone": 13,
+        "apfs_recursive_package_clone": 1
+      }
+    },
+    {
+      "run": "nonvanishing-lexical-small",
+      "admitted": false,
+      "budget_bytes": 3560505344,
+      "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+      "free_before_bytes": 28287737856,
+      "required_bytes": 29560505344,
+      "admission_sha256": "e97eef6b805d7348693e5fdf951ef5a99e4366974359b68861a9e55038a65d7b",
+      "copy_started": false
+    }
+  ],
+  "note": "Observed host deltas include concurrent activity and APFS deferred/shared allocation; not exclusive physical bytes or summed folder allocation. No payload cap."
+}

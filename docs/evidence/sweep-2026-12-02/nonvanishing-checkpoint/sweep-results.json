@@ -1,0 +1,23 @@
+{
+  "free_after": 40370765824,
+  "last_verified_result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+  "minimum_free_bytes": 38350983168,
+  "new_records": 12,
+  "peak_rss_bytes": 10328702976,
+  "phases": {
+    "ordinary": {
+      "accepted_commands": 12,
+      "accepted_records": 12,
+      "free_after": 40385810432,
+      "minimum_free_bytes": 38350983168,
+      "peak_rss_bytes": 10328702976,
+      "proposed_commands": 12,
+      "proposed_records": 12,
+      "rebuilds_total": 1,
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 1019.0657731670071
+    }
+  },
+  "rebuilds": 1,
+  "wall_seconds": 1031.0114584580006
+}

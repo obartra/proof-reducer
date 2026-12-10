@@ -1,0 +1,119 @@
+{
+  "observed_utc": "2026-12-08T10:49:50.037547+00:00",
+  "progress": {
+    "active": [
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HermitianSimilitudeEntrySqBoundStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HermitianSpectralPartsAnticommute",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HermitianSpectralPartsAnticommuteStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HilbertCoordinateMapBijectiveOfLeAffine",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HilbertCoordinateMapBijectiveOfLeAffineStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HilbertSamuelALogALe",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HomogeneousComponentsOfConeIntegralEquation",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HomogeneousComponentsOfConeIntegralEquationStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HyperplaneFixerSumVanishesCuspidalCharacterGLFin",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HyperplaneFixerSumVanishesCuspidalCharacterGLFinStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HyperplaneFixerSumVanishesHarishChandraInduction",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HyperplaneFixerSumVanishesHarishChandraInductionStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HypersurfaceDiffIsPreirreducibleOfNoSplitting",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HypersurfaceDiffIsPreirreducibleOfNoSplittingStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IInfSupPowEq",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IInfSupPowEqOfAdicCompatibleIdeals"
+        ],
+        "pid": 6308,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-v4/1796726970352010000-kernel.lean"
+      },
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IInfSupPowEqOfAdicCompatibleIdealsStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ISupStableInfTypeSpace",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafDataComapIdealTopOfIsAffine",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafComapIdealAffineOpenOfIsAffine",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafComapIdealAffineOpenOfIsAffineStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafDataComapIdealTopOfIsAffineStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafDataExtOfOpenCover",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafDataExtOfOpenCoverStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafGlueOfOpenImmersions",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIdealSheafComapEqOfOpenCover",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsIdealSheafComapEqOfOpenCoverStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdealSheafGlueOfOpenImmersionsStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdempotentEqOfBasicOpenEq",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdempotentTensorEqZeroOrOneOfIsPurelyInseparable",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IdempotentTensorEqZeroOrOneOfIsPurelyInseparableStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsAlt"
+        ],
+        "pid": 6309,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-v4/1796726970408528000-kernel.lean"
+      },
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFlatIdealValuationRingPullback",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsFlatIdealValuationRingPullbackStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AffineHilbertSchemeValuativeCriterionExistence",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.AffineHilbertSchemeValuativeCriterionExistenceStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsBisLast",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsBisRest",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsBisSide",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsExtraAlt",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsExtraBis",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsExtraLast",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsExtraMore",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsExtraSide",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsFurtherBis",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsFurtherExtra",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsFurtherLast",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FiniteInjectiveRingHomIsLocalHomAndExtend"
+        ],
+        "pid": 6310,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-v4/1796726970451011000-kernel.lean"
+      },
+      {
+        "modules": [
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.FiniteInjectiveRingHomIsLocalHomAndExtendStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsFurtherMore",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsFurtherTail",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsFurtherTer",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsLastRest",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsMoreFurther",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsMoreSide",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsMoreTail",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsMoreTer",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsTerAlt",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsTerBis",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsTerMore",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ContinuousCharacterCocycleTrivialNearZero",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ContinuousCharacterCocycleTrivialNearZeroStatement",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ImportsTerRest",
+          "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsPrimitiveMonicSeparableSpecialization"
+        ],
+        "pid": 6311,
+        "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-v4/1796726970489466000-kernel.lean"
+      }
+    ],
+    "active_wall_seconds": 1383.3383066250026,
+    "active_workers": 4,
+    "baseline_total_checked": 2381,
+    "checked_modules": 2191,
+    "coverage_policy": "proof-owner-cone-plus-rebuilt-v1",
+    "effective_worker_limit": 4,
+    "error": null,
+    "events": [],
+    "invocation_wall_seconds": 7703.686318833003,
+    "minimum_external_free": 346261139456,
+    "minimum_internal_free": 172986728448,
+    "new_modules": 320,
+    "observed_utc": "2026-12-08T10:49:49.201386+00:00",
+    "peak_rss_bytes": 26758774784,
+    "peak_workers": 4,
+    "projected_remaining_seconds": 623578.6481010937,
+    "remaining_modules": 144249,
+    "requested_workers": 4,
+    "required_modules": 146440,
+    "seconds_per_module": 4.322932208203133,
+    "status": "running"
+  },
+  "internal_free_bytes": 173941063680,
+  "external_free_bytes": 346261139456,
+  "conditional_uninterrupted_finish": "2026-12-15T16:02:48.685648+00:00"
+}

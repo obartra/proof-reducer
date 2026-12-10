@@ -1,0 +1,18 @@
+{
+  "candidate": "A003-largest",
+  "cohort": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/components/largest-cohort.json",
+  "complete": true,
+  "extra": {
+    "accepted_savings": 0,
+    "tier": "projected"
+  },
+  "free_now_external": 351644151808,
+  "free_now_internal": 173710069760,
+  "minimum_external_free": 351644168192,
+  "minimum_internal_free": 173402259456,
+  "observed_utc": "2026-12-08T09:07:31.102578+00:00",
+  "peak_rss_bytes": 412008448,
+  "phase": "emitted-unbuilt",
+  "wall_seconds": 422.8872525830011,
+  "workspace": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A003-largest/work"
+}

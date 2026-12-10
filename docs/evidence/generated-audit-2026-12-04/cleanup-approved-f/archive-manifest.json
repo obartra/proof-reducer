@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-04T21:44:58.355197+00:00",
+  "files": [
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/active-setup-reference-scan.json",
+      "archived": "active-setup-reference-scan.json",
+      "source_bytes": 320,
+      "source_sha256": "9e9b0941cba3f1da58a595f020b134433d12ba4ec5ed36ff1cd118708ae8c626",
+      "archive_sha256": "9e9b0941cba3f1da58a595f020b134433d12ba4ec5ed36ff1cd118708ae8c626"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/erase-approved.py",
+      "archived": "erase-approved.py",
+      "source_bytes": 2827,
+      "source_sha256": "465978f1ddd1c19a77416bf8ae075258acc6fc816f95ca3fb338a03a2717fdcb",
+      "archive_sha256": "465978f1ddd1c19a77416bf8ae075258acc6fc816f95ca3fb338a03a2717fdcb"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/links-before.json",
+      "archived": "links-before.json",
+      "source_bytes": 57407,
+      "source_sha256": "278eb1ca38fca482a3c14c4eb6b204d015fe0205b35535874d096c9322eeebc4",
+      "archive_sha256": "278eb1ca38fca482a3c14c4eb6b204d015fe0205b35535874d096c9322eeebc4"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-expected-A-recovery2-erase-receipt.json",
+      "archived": "nonvanishing-expected-A-recovery2-erase-receipt.json",
+      "source_bytes": 1160,
+      "source_sha256": "d21237110d273da6bd6f3f2d3da489969fcd6e61da1df9ee8451193985df24ab",
+      "archive_sha256": "d21237110d273da6bd6f3f2d3da489969fcd6e61da1df9ee8451193985df24ab"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-expected-A-recovery2-manifest.json",
+      "archived": "nonvanishing-expected-A-recovery2-manifest.json.gz",
+      "source_bytes": 1930424,
+      "source_sha256": "7592be9c18261a5b9089f158d59f0e6b017b165f83fe8397cf36fc4245d401d3",
+      "archive_sha256": "4a116aefad3a7108195998e83fcf74791d3e149be80f0f40eb7b9b8234778473"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-expected-A-resume1-erase-receipt.json",
+      "archived": "nonvanishing-expected-A-resume1-erase-receipt.json",
+      "source_bytes": 1154,
+      "source_sha256": "a95baed3791e6e5d21eeed9538d55192ed72f2a3dc33b916b258e157afc9a7ac",
+      "archive_sha256": "a95baed3791e6e5d21eeed9538d55192ed72f2a3dc33b916b258e157afc9a7ac"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-expected-A-resume1-manifest.json",
+      "archived": "nonvanishing-expected-A-resume1-manifest.json.gz",
+      "source_bytes": 2043770,
+      "source_sha256": "0acacf64be5e07546e95f737d7900efc91f285d9d7c58a7316ac7dcfee72b09a",
+      "archive_sha256": "dd5c288f35836919011cb6affdbfc966aa5f63d42ca5f1086159f85c27763064"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/retained-result-roots.json",
+      "archived": "retained-result-roots.json",
+      "source_bytes": 5342,
+      "source_sha256": "8f38c53e99a9d56f61276330ff10c8a49a8d84e8c2b007a934b57ed1b6308b37",
+      "archive_sha256": "8f38c53e99a9d56f61276330ff10c8a49a8d84e8c2b007a934b57ed1b6308b37"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/retained-setup-reference-scan.json",
+      "archived": "retained-setup-reference-scan.json",
+      "source_bytes": 9468,
+      "source_sha256": "a04fd9f3fff685ece3e69684282caf645304c70fea9530952b185dff357c7a18",
+      "archive_sha256": "a04fd9f3fff685ece3e69684282caf645304c70fea9530952b185dff357c7a18"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/scan-retained.py",
+      "archived": "scan-retained.py",
+      "source_bytes": 1906,
+      "source_sha256": "eb3b52c5c5d59bbfec30046c1a4f70bde9fc9fc39ac35e3f5473446f9fa3e664",
+      "archive_sha256": "eb3b52c5c5d59bbfec30046c1a4f70bde9fc9fc39ac35e3f5473446f9fa3e664"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/summary.json",
+      "archived": "summary.json",
+      "source_bytes": 3787,
+      "source_sha256": "6868326491974b5d7c8127fd73a747c84c939ea3843b851776e6a775c36f98a0",
+      "archive_sha256": "6868326491974b5d7c8127fd73a747c84c939ea3843b851776e6a775c36f98a0"
+    }
+  ],
+  "policy": "Only approved failed F setup output erased; records/traces/caches kept; A3 active and untouched."
+}

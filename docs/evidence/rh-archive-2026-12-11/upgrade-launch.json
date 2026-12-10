@@ -1,0 +1,20 @@
+{
+  "pid": 91929,
+  "caffeinate_pid": 91930,
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "stage1.archive_service_upgrade",
+    "--source",
+    "${HOME}/repos/proof-reducer-stage1-rh-throughput",
+    "--config",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1210/service-config-v5.json",
+    "--epoch",
+    "v5"
+  ],
+  "source_commit": "cf9bd0922ec21d2720bc2f115e92d956e4b73a77",
+  "started_utc": "2026-12-09T08:20:27.912391+00:00",
+  "progress": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/upgrade-v5-progress.json",
+  "log": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/logs/upgrade-v5.log"
+}

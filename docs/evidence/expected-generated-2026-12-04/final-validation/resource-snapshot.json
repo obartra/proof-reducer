@@ -1,0 +1,24 @@
+{
+  "at": 1796380814.091294,
+  "utc": "2026-12-04 10:40:14 UTC",
+  "free_bytes": 23591247872,
+  "minimum_observed_free_bytes": 23292600320,
+  "peak_measured_native_fixture_RSS_bytes": 3612016640,
+  "project_copies": 0,
+  "project_rebuilds": 0,
+  "project_new_removals": 0,
+  "project_baseline_builds": 0,
+  "cone_rebuilds": 0,
+  "run_payload_erases": 0,
+  "setup_file_erases": 0,
+  "external_cost_usd": 0,
+  "merges": 0,
+  "CI_runner_seconds": 914,
+  "CI_rounded_minutes": 18,
+  "hard_floor_bytes": 15000000000,
+  "shutdown_reserve_bytes": 11000000000,
+  "current_result_aliases": {
+    "nonvanishing-current": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+    "grh-current": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate"
+  }
+}

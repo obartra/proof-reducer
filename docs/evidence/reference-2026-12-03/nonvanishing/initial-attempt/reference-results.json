@@ -1,0 +1,628 @@
+{
+  "after": {
+    "declarations": 52496,
+    "files": 2924,
+    "leanlean_tokens": 5822589,
+    "lines": 439860
+  },
+  "before": {
+    "declarations": 52496,
+    "files": 2924,
+    "leanlean_tokens": 5822589,
+    "lines": 439860
+  },
+  "classes": {
+    "A": {
+      "already_removed": 33,
+      "commands": 2403,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 0,
+          "compiled_records": 1,
+          "end": 9179,
+          "leanlean_tokens": 37,
+          "lines": 5,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.eisenstein_ring_pid"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 8885,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 3,
+          "compiled_records": 1,
+          "end": 9455,
+          "leanlean_tokens": 18,
+          "lines": 2,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.eisensteinConj"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 9362,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 6,
+          "compiled_records": 1,
+          "end": 9987,
+          "leanlean_tokens": 33,
+          "lines": 5,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.eisenstein_norm_conj"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 9791,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 7,
+          "compiled_records": 1,
+          "end": 10226,
+          "leanlean_tokens": 44,
+          "lines": 4,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.eisenstein_mul_conj"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 9989,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 12,
+          "compiled_records": 2,
+          "end": 11822,
+          "leanlean_tokens": 111,
+          "lines": 14,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.dirichletTarget_iff_open_strip"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 11302,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 13,
+          "compiled_records": 1,
+          "end": 12175,
+          "leanlean_tokens": 62,
+          "lines": 8,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.cube_index_filter"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 11824,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 17,
+          "compiled_records": 1,
+          "end": 14964,
+          "leanlean_tokens": 21,
+          "lines": 2,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.mean_square_exponent"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 14881,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 18,
+          "compiled_records": 1,
+          "end": 15045,
+          "leanlean_tokens": 19,
+          "lines": 2,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.approximation_exponent"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 14966,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 21,
+          "compiled_records": 8,
+          "end": 17902,
+          "leanlean_tokens": 305,
+          "lines": 21,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.two_poisson_scale_substitution"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 17121,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 22,
+          "compiled_records": 8,
+          "end": 19747,
+          "leanlean_tokens": 482,
+          "lines": 46,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.two_poisson_budget"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 17904,
+          "surviving_references": []
+        }
+      ],
+      "leanlean_tokens": 640848,
+      "lines": 40878,
+      "live_commands": 2370,
+      "live_leanlean_tokens": 626938,
+      "live_lines": 40027
+    },
+    "B": {
+      "already_removed": 0,
+      "commands": 142,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 29,
+          "compiled_records": 1,
+          "end": 24375,
+          "leanlean_tokens": 312,
+          "lines": 22,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraftLocal.sextic_inversion_sum"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 23386,
+          "surviving_references": [
+            9
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 30,
+          "compiled_records": 1,
+          "end": 24710,
+          "leanlean_tokens": 95,
+          "lines": 6,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraftLocal.sextic_inversion_gaussSum"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 24377,
+          "surviving_references": [
+            8
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 31,
+          "compiled_records": 1,
+          "end": 25150,
+          "leanlean_tokens": 142,
+          "lines": 8,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraftLocal.sextic_local_row"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 24712,
+          "surviving_references": [
+            10
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 300,
+          "compiled_records": 1,
+          "end": 23551,
+          "leanlean_tokens": 195,
+          "lines": 17,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.NormFiberMellin",
+          "names": [
+            "OAI.ShortDraftHeckeBridge.normFiberExpSum_mellin"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/NormFiberMellin.lean",
+          "start": 22687,
+          "surviving_references": [
+            421
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 756,
+          "compiled_records": 1,
+          "end": 16620,
+          "leanlean_tokens": 162,
+          "lines": 12,
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.CanonicalLogEnergy",
+          "names": [
+            "OAI.CanonicalRowCompletion.outsideCanonicalRow_zero_of_subunit"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/CubicSieve/CanonicalLogEnergy.lean",
+          "start": 15876,
+          "surviving_references": [
+            2877
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 759,
+          "compiled_records": 1,
+          "end": 19316,
+          "leanlean_tokens": 239,
+          "lines": 13,
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.CanonicalLogEnergy",
+          "names": [
+            "OAI.CanonicalRowCompletion.outsideCanonicalRow_reopened_active"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/CubicSieve/CanonicalLogEnergy.lean",
+          "start": 18330,
+          "surviving_references": [
+            2876
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 768,
+          "compiled_records": 1,
+          "end": 23257,
+          "leanlean_tokens": 111,
+          "lines": 9,
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.CanonicalLogEnergy",
+          "names": [
+            "OAI.CanonicalRowCompletion.outsideCanonicalBin_log_bins"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/CubicSieve/CanonicalLogEnergy.lean",
+          "start": 22728,
+          "surviving_references": [
+            2875
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 769,
+          "compiled_records": 1,
+          "end": 24058,
+          "leanlean_tokens": 196,
+          "lines": 11,
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.CanonicalLogEnergy",
+          "names": [
+            "OAI.CanonicalRowCompletion.outsideCanonicalRow_reopened_binned"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/CubicSieve/CanonicalLogEnergy.lean",
+          "start": 23259,
+          "surviving_references": [
+            105200
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 818,
+          "compiled_records": 1,
+          "end": 34508,
+          "leanlean_tokens": 56,
+          "lines": 5,
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.ClosedRecursion",
+          "names": [
+            "OAI.CompletedGauss.completedResidualScale_eq_on_fiber"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/CubicSieve/ClosedRecursion.lean",
+          "start": 34215,
+          "surviving_references": [
+            349361
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 1031,
+          "compiled_records": 8,
+          "end": 27920,
+          "leanlean_tokens": 125,
+          "lines": 10,
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.CutoffOrders",
+          "names": [
+            "OAI.SecondPassArithmetic.lowerCubeBin_mass_product"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/CubicSieve/CutoffOrders.lean",
+          "start": 27588,
+          "surviving_references": [
+            7264
+          ]
+        }
+      ],
+      "leanlean_tokens": 19496,
+      "lines": 1419,
+      "live_commands": 142,
+      "live_leanlean_tokens": 19496,
+      "live_lines": 1419
+    },
+    "C": {
+      "already_removed": 5,
+      "commands": 4026,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 9,
+          "compiled_records": 1,
+          "end": 10807,
+          "leanlean_tokens": 85,
+          "lines": 14,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.eisenstein_norm_eq_zero_iff"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 10424,
+          "surviving_references": [
+            337
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 10,
+          "compiled_records": 3,
+          "end": 11011,
+          "leanlean_tokens": 54,
+          "lines": 4,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.DirichletTarget"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 10809,
+          "surviving_references": [
+            175358,
+            213201
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 11,
+          "compiled_records": 1,
+          "end": 11300,
+          "leanlean_tokens": 59,
+          "lines": 5,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.dirichlet_target_of_one_le_re"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 11013,
+          "surviving_references": [
+            175359,
+            213202
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 14,
+          "compiled_records": 1,
+          "end": 12514,
+          "leanlean_tokens": 100,
+          "lines": 8,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "_private.OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates.0.OAI.ShortDraft.square_le_two_squares"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 12177,
+          "surviving_references": [
+            11
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 15,
+          "compiled_records": 2,
+          "end": 13885,
+          "leanlean_tokens": 354,
+          "lines": 30,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.finite_row_extraction"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 12516,
+          "surviving_references": [
+            6
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 16,
+          "compiled_records": 1,
+          "end": 14879,
+          "leanlean_tokens": 264,
+          "lines": 19,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.complex_row_extraction"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 13887,
+          "surviving_references": [
+            161887,
+            162810,
+            302726
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 19,
+          "compiled_records": 1,
+          "end": 16105,
+          "leanlean_tokens": 292,
+          "lines": 22,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.zero_free_of_analytic_identity"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 15047,
+          "surviving_references": [
+            7,
+            214257
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 20,
+          "compiled_records": 1,
+          "end": 17119,
+          "leanlean_tokens": 254,
+          "lines": 21,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraft.zero_free_of_regularized_analytic_identity"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 16107,
+          "surviving_references": [
+            214258
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 37,
+          "compiled_records": 1,
+          "end": 30102,
+          "leanlean_tokens": 366,
+          "lines": 33,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "names": [
+            "OAI.ShortDraftLocal.sextic_fourier_theta_row"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinCoordinates.lean",
+          "start": 28932,
+          "surviving_references": [
+            12
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 76,
+          "compiled_records": 1,
+          "end": 12162,
+          "leanlean_tokens": 252,
+          "lines": 23,
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+          "names": [
+            "OAI.ConcreteBreveE.gauss_sum_breveE_actual_O"
+          ],
+          "path": "OAI/NumberTheory/DirichletL/Arithmetic/EisensteinEmbedding.lean",
+          "start": 10991,
+          "surviving_references": [
+            164798,
+            354097,
+            354098
+          ]
+        }
+      ],
+      "leanlean_tokens": 1103160,
+      "lines": 72161,
+      "live_commands": 4021,
+      "live_leanlean_tokens": 1097807,
+      "live_lines": 71832
+    }
+  },
+  "free_after": 37649072128,
+  "last_verified_result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+  "minimum_free_bytes": 37592264704,
+  "peak_rss_bytes": 20881981440,
+  "phases": {
+    "A": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 52496,
+        "files": 2924,
+        "leanlean_tokens": 5822589,
+        "lines": 439860
+      },
+      "before": {
+        "declarations": 52496,
+        "files": 2924,
+        "leanlean_tokens": 5822589,
+        "lines": 439860
+      },
+      "free_after": 37781549056,
+      "proposed_commands": 2370,
+      "reason": "refused build-closure: 37,863,014,400 free <= 40,000,000,000 required (hard floor + shutdown reserve + step growth)",
+      "rebuilds_total": 1,
+      "status": "stopped; retained prior verified result",
+      "wall_seconds": 122.69599274999928
+    },
+    "B": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 52496,
+        "files": 2924,
+        "leanlean_tokens": 5822589,
+        "lines": 439860
+      },
+      "before": {
+        "declarations": 52496,
+        "files": 2924,
+        "leanlean_tokens": 5822589,
+        "lines": 439860
+      },
+      "free_after": 37591568384,
+      "proposed_commands": 142,
+      "rebuilds_total": 40,
+      "recovery_stop": "rebuild cap; final gate reserved",
+      "status": "no new verified result",
+      "wall_seconds": 1009.1489649579744
+    }
+  },
+  "rebuilds": 40,
+  "removed_commands": 0,
+  "stripped_hints": 0,
+  "wall_seconds": 1046.388147791964
+}

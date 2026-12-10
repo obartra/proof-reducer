@@ -1,0 +1,508 @@
+{
+  "at": 1796464222.609109,
+  "current_free": 39598227456,
+  "minimum_free": 39253307392,
+  "peak_rss": 9311993856,
+  "step_wall_seconds": 670.1641752719879,
+  "project_builds": 0,
+  "project_writes": 0,
+  "erased_paths": [],
+  "bindings": [
+    {
+      "project": "grh",
+      "root": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+      "run": "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+      "input_sha256": "6bd9cfe0802350bb27c4f2b6e959d7bff0eeb3eb3f78407d3aa9b6fb7d89f15d",
+      "provenance_sha256": "8907379614b5d9e93597de1ca391abfd32773aff3a6e445fa15c804d92d74332",
+      "unchanged_files": 7249,
+      "unchanged": true,
+      "import_db": {
+        "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-frontier-profile/index-0-256.sqlite",
+        "sha256": "e219bf4876df85ad7b345cc7fe9e4150f5f41fa57458398f728c5691cb728f57"
+      },
+      "before_snapshot_sha256": "b534b9aaa51a7666d0e53b0130026b39140bcdb52e55dfb7797b3591b5f93e67",
+      "external_compiled": [
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/lib/lean/Init/Data/Nat/Basic.olean",
+          "bytes": 308520,
+          "sha256": "c37d53a6a956f0e6643439eda339eb8986586d22c7c7f122e8b4bcad34914e5b"
+        },
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/lib/lean/Init/Data/Nat/Basic.olean.server",
+          "bytes": 84000,
+          "sha256": "82c559576b7ed035e62fc46e009bec0fb1e4f45079bc9c0829e9f8c6c161904b"
+        },
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/lib/lean/Init/Data/Nat/Basic.olean.private",
+          "bytes": 680928,
+          "sha256": "ee7d1340f357ab5cbec7405fdb09d57ee4c59fdf6ce7607d2b9659c4212aab8a"
+        },
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/lib/lean/Init/Prelude.olean",
+          "bytes": 3424960,
+          "sha256": "4adc149394f7833f84b2c7f3c96fc9ed4d60f83db84328d68f78a6a037865ffd"
+        },
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/lib/lean/Init/Prelude.olean.server",
+          "bytes": 375456,
+          "sha256": "52d9e852fccd3428eeaa302336ac6a774abec170273988ba11ea9fdd681e7e54"
+        },
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/lib/lean/Init/Prelude.olean.private",
+          "bytes": 1052032,
+          "sha256": "84af1f7d57871b9f629c61e7c496e4bd26dc7835c434de3ebeee2c280ad49cf3"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/build/lib/lean/Lib/Adelic/Adeles/LocalFactors.olean",
+          "bytes": 1862656,
+          "sha256": "4fd87bdc8aba065424a77f78bfcfbea18f459de415715702135b163ec2c95f4e"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Group/Subsemigroup/Defs.olean",
+          "bytes": 377352,
+          "sha256": "e4b9e5fca4183cd24ebe5a1b6b7262f9b58303124c56870fb90643d1747d9d17"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Group/Subsemigroup/Defs.olean.server",
+          "bytes": 32136,
+          "sha256": "7710edf786556410808d9cc170703209e671769588be2e6f30cc8cd1ac46d30b"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Group/Subsemigroup/Defs.olean.private",
+          "bytes": 176536,
+          "sha256": "2f3e5ece3a435fa155c99ecc7d16b1e11d4609fd861f48fced1388ae322fe3a8"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/CharacterModule.olean",
+          "bytes": 665744,
+          "sha256": "637b79855e43ba47842ec65dbb793a595a53f6076c1ffe71cc851ef6c317bc64"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/CharacterModule.olean.server",
+          "bytes": 11720,
+          "sha256": "a20d69c75369a6adaf496fa592344af25f432f4ab4424491f9434ece8185e40d"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/CharacterModule.olean.private",
+          "bytes": 542440,
+          "sha256": "457dee870bd3a63b751c1c9f7d2b8de1f73ca424a60fdd85612face98a1f7308"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean",
+          "bytes": 323096,
+          "sha256": "75c65c8508f2bc6ddc844e7d71e50f19da6f77921eb28f4f00c8d94c7545f190"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.server",
+          "bytes": 49952,
+          "sha256": "d9d1bd640801f4dd1a52eb5a796c4ee93ee780a55c3e340dbba9abe11d4bd151"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.private",
+          "bytes": 888792,
+          "sha256": "58ee09283a970305a27e9a7eec964d7934e54e28a407a1f35758f48f34c66ba7"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/Abs.olean",
+          "bytes": 130320,
+          "sha256": "6c96e1b50c79b6ba8e663fb15138a519d2ae2a3e7769472832a0ea5148f2ce11"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/Abs.olean.server",
+          "bytes": 18544,
+          "sha256": "c9274462181a85713a163a2fd607fe7eda4f8f51e764fefdd0be8bcc9125ffe1"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/Abs.olean.private",
+          "bytes": 353064,
+          "sha256": "7d7543254cb0c57cf9eeb56c86f92b251d1af3218440f998e2eee717aa201c51"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/GroupWithZero/Basic.olean",
+          "bytes": 524328,
+          "sha256": "332e53716929d82d16411221849b33c773e99a43588fe93a55c92faef2817e5e"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/GroupWithZero/Basic.olean.server",
+          "bytes": 88312,
+          "sha256": "1b7b85f0ea78c1fe62cc563df0111f19124e7d0a40421b3cea23f1373f0d8bef"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/GroupWithZero/Basic.olean.private",
+          "bytes": 917960,
+          "sha256": "9121b99bbc86969165ab58898e58f2e13ddd5b6331d55caa92c3e7153bbd0bd6"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Basic.olean",
+          "bytes": 878304,
+          "sha256": "2a26ff71059b021e63ddf91cc8169ace878d39148c854ea9feb2175ea5eac647"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Basic.olean.server",
+          "bytes": 37696,
+          "sha256": "bd9794576bd730f1af5e8db726e46119987cb7327e34adc83552a7ad898d1134"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Basic.olean.private",
+          "bytes": 838392,
+          "sha256": "730618eb3e659f49510d15b146590a57925ab45d08a685ba7ab007641e716cf6"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/ENNReal/Real.olean",
+          "bytes": 185208,
+          "sha256": "bb9fb4c2cfb7d9b3225020bd7cf4e764c34920e611b04048599cc0df08a308da"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/ENNReal/Real.olean.server",
+          "bytes": 22400,
+          "sha256": "dd8f092b3c1ceb07b34bf23020f83ee3dfc735bf9e5f750a8d8898d210cc0db1"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/ENNReal/Real.olean.private",
+          "bytes": 462600,
+          "sha256": "98a0e71ca98fe7c7cd8a523a8e337c4a4e7749229aa9412a46426dac432e6fe5"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/FunLike/Basic.olean",
+          "bytes": 64664,
+          "sha256": "f699f5a36d6ee206bf38cab2e9ea011a23415dc9fea6b5c4fc0678dbcb576a83"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/FunLike/Basic.olean.server",
+          "bytes": 12360,
+          "sha256": "1077cb8f8946a2a0cd4f2afba787718972542e9cf1b7d9904e35a6f6b6b0a251"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/FunLike/Basic.olean.private",
+          "bytes": 25384,
+          "sha256": "fe8beefc0b0e26ebd8499a3ed8d2ae2e4010691824c61a890f6fb6688da38757"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/IsEmpty/Defs.olean",
+          "bytes": 47112,
+          "sha256": "0e82c28520dd2466ec9a06f4461fe2f8594ea90c9a9c9710cea1c8735fdfaeb4"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/IsEmpty/Defs.olean.server",
+          "bytes": 9880,
+          "sha256": "8237a5d6ae37be47f5edeb40352e53d988de721bdf6cfbf6fa59cc5e1986d6b1"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/IsEmpty/Defs.olean.private",
+          "bytes": 34192,
+          "sha256": "f8b3a7059f85a4ac8635cade1194bb1c320a6548a3770a7fd7ea63a98ffcfb81"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Elements.olean",
+          "bytes": 1284448,
+          "sha256": "7f57378cddef7e7ebd5add9ada64b046af62e6b06125e3a2b28e1cb502c01899"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Elements.olean.server",
+          "bytes": 34432,
+          "sha256": "321d6160078cd7922512b9dfbc391e4b91d9595b042a6b2918b5e207f57e397a"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Elements.olean.private",
+          "bytes": 881992,
+          "sha256": "4c472c194ad5772651b6f18ff7d095db6f7b811ca7319ebbd07833b53f3c012d"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IsAlgClosed/AlgebraicClosure.olean",
+          "bytes": 315840,
+          "sha256": "843fc3db3e0cac70f68a8203e9ee8e26a2560f54a36ec14aed8d5f6a328dcc7f"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IsAlgClosed/AlgebraicClosure.olean.server",
+          "bytes": 9720,
+          "sha256": "e9b472d29ceeff9a02b9eb85c4de3f18250e39f9af228c44981202422404ffa8"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IsAlgClosed/AlgebraicClosure.olean.private",
+          "bytes": 443704,
+          "sha256": "ce274212334819db5ea73dd355ac4cd36ee03c3c5b6146e2c99a8ee77c73922c"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ZPow.olean",
+          "bytes": 126680,
+          "sha256": "6b27f56c034da071873162794eb5f72aa50120f33259d2ab3c4b6b0d781634e9"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ZPow.olean.server",
+          "bytes": 11424,
+          "sha256": "c8e36de3ceaed525456eee78a101fb61ee2eee393053153a6dd416a6178b9cbe"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ZPow.olean.private",
+          "bytes": 521120,
+          "sha256": "0e0234071a7961b9a1d1c3794230511faec5c08580707ec787ea24b5b6af91fc"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/InfinitePlace/TotallyRealComplex.olean",
+          "bytes": 116944,
+          "sha256": "d624958aad8115e2cf1e29c3b0ac7b045659cc4fdf0520f1ce8dac67d96b1b14"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/InfinitePlace/TotallyRealComplex.olean.server",
+          "bytes": 10848,
+          "sha256": "ad37fa4d816c5e16faa5e96a0666bc192ea0a1204997587fc95c1e7e0b6e7ad3"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/InfinitePlace/TotallyRealComplex.olean.private",
+          "bytes": 163168,
+          "sha256": "0e4f6f92dfa30c08c2e559bf94cedcb6b519525ccea2f60166129f695b51ffaf"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean",
+          "bytes": 266288,
+          "sha256": "c135f3985cd253a6e02cf44729fd7cbfca3f02d76dc191516ba853a8e8320384"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean.server",
+          "bytes": 24648,
+          "sha256": "fea8f3ae90ccbb7c903d1b536b5c37828a6610fbdce05eeb0964f2f1860e842d"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean.private",
+          "bytes": 1126464,
+          "sha256": "62c4162f7dcbe9412290a026150f6c920cf62c49a1b361fc204d0eb7efc6e981"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Valuation/ValuationSubring.olean",
+          "bytes": 865296,
+          "sha256": "06d3307537768dd6a4eb8de7434a86d4e352f3a822d60d585ea63c19f8b1abe0"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Valuation/ValuationSubring.olean.server",
+          "bytes": 42928,
+          "sha256": "cf4f042c28708b464a936928f775cde1a9d2f1d563fa0780a10aadbf4aaf6e31"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Valuation/ValuationSubring.olean.private",
+          "bytes": 910568,
+          "sha256": "999150c32366a0507c2c55e912316e863b107eb08e4a6d6937d613748bc89ddd"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/IsometricSMul.olean",
+          "bytes": 336096,
+          "sha256": "9545a0375c25204d2ebaef36c8b4cd6178fc18511ea74c07f2b3215f6ccc76c6"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/IsometricSMul.olean.server",
+          "bytes": 37472,
+          "sha256": "a926747416f13d8536a8e5be086d56a9f98da299eb5827d8d7386acf67a67d93"
+        },
+        {
+          "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/IsometricSMul.olean.private",
+          "bytes": 230712,
+          "sha256": "d648657c756f53ac87de0ddf6e989f2b286ffc3d838d6400906d84f9c89b66a4"
+        }
+      ]
+    },
+    {
+      "project": "nonvanishing",
+      "root": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate",
+      "run": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5",
+      "input_sha256": "4a326769dfcf2cf61b9e7fc60256355c9fb91bd29a4972f038ff6fd1fec854f5",
+      "provenance_sha256": "5a2dcc267b425651ce838102aa78e4987675220d75bd459b6c3366f8a878101c",
+      "unchanged_files": 27027,
+      "unchanged": true,
+      "import_db": {
+        "path": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations/evidence/000002-stream-cone.sqlite",
+        "sha256": "7d32beb31dd5c3eb718810cb7a512f7e762ae3d15c93d5cb305f54972e106526"
+      },
+      "before_snapshot_sha256": "1860a3ef2c91f4778a40a7737a60bd89e0b9eec1bd5a15c494df13d0159d9bfd",
+      "external_compiled": [
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/lib/lean/Init/Prelude.olean",
+          "bytes": 3397592,
+          "sha256": "f2dc66aea7df558d756ad6aa310826fb197eedcd1ce63dc786ea7cfeb7ff1775"
+        },
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/lib/lean/Init/Prelude.olean.server",
+          "bytes": 372512,
+          "sha256": "14d4ab8f84b3c16ad2e42ef899088d292649988dbd3711e603f9e9b07f8562c9"
+        },
+        {
+          "path": "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/lib/lean/Init/Prelude.olean.private",
+          "bytes": 1029552,
+          "sha256": "1e75f8b40b23336f5bd97c2566d33695b6b7ff7cacb393257db8638bbac3c054"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/Norm.olean",
+          "bytes": 119584,
+          "sha256": "0f14151458916c24d2e17b5d0f1824784e6eb37b5c7a73886538b4b10d20920b"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/Norm.olean.server",
+          "bytes": 23080,
+          "sha256": "8226f4a1900cbaa1b65017b8759b7e4295b06d40a95580e65990ff0776c578d6"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/Norm.olean.private",
+          "bytes": 376616,
+          "sha256": "20f4626322ff9bdb41f54cbfca4e1d1324b0f547fba57ef54f95ed75d52d38df"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.olean",
+          "bytes": 2063480,
+          "sha256": "3062d20ca9d1d92a1543689353b4bf223aab97938142e20ed68da30d3c841abd"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.olean.server",
+          "bytes": 52416,
+          "sha256": "e0cd33c30a8b37a578923f057889aad3adcf12f3cc6f90273abfb60e8d20ecc6"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.olean.private",
+          "bytes": 2737888,
+          "sha256": "4922de887deddb68858be82b25d9d87b18d5019975938e92fb43d6ef2be7a6a7"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ImproperIntegrals.olean",
+          "bytes": 64928,
+          "sha256": "57d465e9c841b110cbafef9f2848e68bfa4463aef9915b8122acd09310f519a5"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ImproperIntegrals.olean.server",
+          "bytes": 12016,
+          "sha256": "c8adca0a47b3a4e0c3bc51491219a706f266a1365066bbd46349efd7ecda4b28"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ImproperIntegrals.olean.private",
+          "bytes": 661688,
+          "sha256": "13b90dbf5ec35b5e49ca52a2f03301bbb9ff81a8d1120f5239c5fd4023d632ba"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Pow/Real.olean",
+          "bytes": 427008,
+          "sha256": "863667dea1fd13a2b76b34c8971a7020a8d45158d0506aa75983dc05e057c02d"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Pow/Real.olean.server",
+          "bytes": 56800,
+          "sha256": "d592dcf42a43b6f7456309e11e18600d8fee0a5a3e84deb25e09370ea0c9e7b4"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Pow/Real.olean.private",
+          "bytes": 1555400,
+          "sha256": "d1436e45f3e679f14203416369885944a6d48e98fffd4ac5ae68c9d695321886"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean",
+          "bytes": 287296,
+          "sha256": "5819b45d1db5a99ab271f4151686f328eb48cfdd8df47b006c9c41c6f44e1d0d"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean.server",
+          "bytes": 50232,
+          "sha256": "4e2414abab452f821e14b13fb9e24bcf579ba4c1e45f61250a3eca429ce7d4af"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean.private",
+          "bytes": 2962104,
+          "sha256": "9313bae1c7db2e3a4b1350ffb308093ed5ab537fceb2606b6b724f241ee38bcc"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Defs.olean",
+          "bytes": 785840,
+          "sha256": "43587052a7acd53c588a7eaa2f397dcb521abcfe6e9c2c0ed06404dccac88331"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Defs.olean.server",
+          "bytes": 72040,
+          "sha256": "2d0e30d5496db1c0e88f214425b962fcbda4d8683e57df6812b194b165c46396"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Defs.olean.private",
+          "bytes": 908008,
+          "sha256": "116b7700f3939497ae8af14e7794ba3eae7545fd8b149c529a225d0fc9e6a7b5"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/Bochner/SumMeasure.olean",
+          "bytes": 70944,
+          "sha256": "38b1fde9b8e50463f9622d6d57463700c48a3bc2f554f94c2c48998e4ab90d47"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/Bochner/SumMeasure.olean.server",
+          "bytes": 8064,
+          "sha256": "5f2db289367f66d18678f6a18bf247a9418e86098475357296b655f6134c7ba3"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/Bochner/SumMeasure.olean.private",
+          "bytes": 224656,
+          "sha256": "898ae6094b55a85e9580655c0a35e9a7c90d61f714bd2be50958d43291f3359b"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Order/SetNotation.olean",
+          "bytes": 304336,
+          "sha256": "c084501de027fe4c7800a31de82c0354f3c4cdb84ce9ea5dc03c123713208ada"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Order/SetNotation.olean.server",
+          "bytes": 11576,
+          "sha256": "5734ee63915438a85f5283acc89e9e63f2e1ead5a235d90660909f824c9f9278"
+        },
+        {
+          "path": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Order/SetNotation.olean.private",
+          "bytes": 769944,
+          "sha256": "988484cdfec2578fecb3312fe5d02d87e6c0bf676596f404fa6819b0e42076b0"
+        }
+      ]
+    }
+  ],
+  "tool_sources": [
+    {
+      "path": "stage2/README.md",
+      "sha256": "147f39c3eb52539dffcc1c919cd389a5dd917e35e5de21fea4dcfff0adbbd1af"
+    },
+    {
+      "path": "stage2/Reader.lean",
+      "sha256": "7b577f91b26ac9ed557727e89638cdc4f3d73998236d2444095d14cf1405dc68"
+    },
+    {
+      "path": "stage2/aliases.py",
+      "sha256": "eeab2c7e743b2c70c13f87ec12f3021e760a7f3d247ce55199cfa1e48b014a3b"
+    },
+    {
+      "path": "stage2/analyze.py",
+      "sha256": "a23ecb3513ebda3a17a99470ef5837007d0c8b39311f880cfba38917e623df1f"
+    },
+    {
+      "path": "stage2/audit.py",
+      "sha256": "6714095f7be56ddfbb00f5efc4d6e5783726d72561d2b1ca502ebe3d9cfccaee"
+    },
+    {
+      "path": "stage2/check_evidence.py",
+      "sha256": "cca5aa1fa555f71c068f28fbb459eba654552d5db9a933bd3788b9bf80f81c7c"
+    },
+    {
+      "path": "stage2/finish.py",
+      "sha256": "5e3861ad80b13d62681c633d2d89212f19b8105e1ad0ad5c1cf99f2c1963d714"
+    },
+    {
+      "path": "stage2/prepare.py",
+      "sha256": "81d90e6bfd39069104fdb2dfa9c85c82d7d1478b6e4d96b312d9c631d260f3c1"
+    },
+    {
+      "path": "stage2/report.py",
+      "sha256": "6a6b7e162b493068867c01316a5cd7c2e4c6be9fdee699a0e9e9ce20116a0bbd"
+    },
+    {
+      "path": "stage2/run.py",
+      "sha256": "c0185235012683b33fc0d8b4d639e5b3d93d66b5be0708f22a4daafaebac4ea7"
+    },
+    {
+      "path": "stage2/test_measure.py",
+      "sha256": "dfdf5c946b28fa3c5a0ed766472f0af7943875b6c9134d7623645ca1fed8b8be"
+    },
+    {
+      "path": "stage2/vendor/ProofReducer/Normalize.lean",
+      "sha256": "a89967ba681a4d86252363b632a378514431ce21df23b8f96216119ff4ae5800"
+    },
+    {
+      "path": "stage2/vendor/alpha.py",
+      "sha256": "aeaf5bb572e21f157e3265b48665062fc433d78f3d1a555ececfe88a4ef62121"
+    }
+  ]
+}

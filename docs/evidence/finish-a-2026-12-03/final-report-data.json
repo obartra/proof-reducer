@@ -1,0 +1,83 @@
+{
+  "final_run": "nonvanishing-recovered-a",
+  "new_A": 2102,
+  "remaining_A": 87,
+  "before": {
+    "declarations": 52344,
+    "files": 2924,
+    "leanlean_tokens": 5771999,
+    "lines": 437063
+  },
+  "after": {
+    "declarations": 49412,
+    "files": 2924,
+    "leanlean_tokens": 5248718,
+    "lines": 402864
+  },
+  "minimum_free_bytes": 29336858624,
+  "peak_rss_bytes": 19180748800,
+  "free_at_publication": 43615375360,
+  "at": "2026-12-03 16:35:25 UTC",
+  "runs": [
+    {
+      "name": "nonvanishing-finish-a",
+      "accepted": 0,
+      "starts": 3,
+      "slots": 3,
+      "wall": 3997.623403072357,
+      "peak": 19051118592,
+      "minimum": 34367991808,
+      "free_after": 44039081984
+    },
+    {
+      "name": "nonvanishing-all-a",
+      "accepted": 0,
+      "starts": 1,
+      "slots": 2,
+      "wall": 5987.867742776871,
+      "peak": 19180748800,
+      "minimum": 29336858624,
+      "free_after": 32867741696
+    },
+    {
+      "name": "nonvanishing-recovered-a",
+      "accepted": 2102,
+      "starts": 2,
+      "slots": 2,
+      "wall": 8746.9835460186,
+      "peak": 17074290688,
+      "minimum": 31230251008,
+      "free_after": 38676852736
+    },
+    {
+      "name": "nonvanishing-small-a",
+      "accepted": 0,
+      "starts": 2,
+      "slots": 2,
+      "wall": 1242.9518327713013,
+      "peak": 18679119872,
+      "minimum": 43871346688,
+      "free_after": 44900192256
+    },
+    {
+      "name": "nonvanishing-narrow-a",
+      "accepted": 0,
+      "starts": 2,
+      "slots": 2,
+      "wall": 910.4309329986572,
+      "peak": 18276007936,
+      "minimum": 43984990208,
+      "free_after": 44115034112
+    },
+    {
+      "name": "nonvanishing-three-a",
+      "accepted": 0,
+      "starts": 1,
+      "slots": 1,
+      "wall": 688.9895350933075,
+      "peak": 15222931456,
+      "minimum": 42695548928,
+      "free_after": 43478700032
+    }
+  ]
+}

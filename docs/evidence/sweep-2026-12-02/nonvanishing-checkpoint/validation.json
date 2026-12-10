@@ -1,0 +1,993 @@
+{
+  "after": {
+    "declarations": 52522,
+    "files": 2924,
+    "known_compiled_declarations": 52522,
+    "leanlean_tokens": 5838192,
+    "lines": 440786,
+    "modules_without_compiled_inventory": 0
+  },
+  "baseline_source_unchanged": true,
+  "before": {
+    "declarations": 52534,
+    "files": 2924,
+    "leanlean_tokens": 5841852,
+    "lines": 441040
+  },
+  "classification": {
+    "already_removed": 20,
+    "buckets": {
+      "deletable": {
+        "examples": [
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 37,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_fourier_theta_row"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_fourier_theta_row",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 7,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "eisenstein_mul_conj"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.eisenstein_mul_conj",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 23,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "two_poisson_charge"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.two_poisson_charge",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 24,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "two_poisson_cost_identity",
+              "_simp_1_5"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.two_poisson_cost_identity._simp_1_5",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 10,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "DirichletTarget",
+              "_proof_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.DirichletTarget._proof_1",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 12,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "dirichletTarget_iff_open_strip",
+              "match_1_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.dirichletTarget_iff_open_strip.match_1_1",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 21,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "two_poisson_scale_substitution",
+              "_simp_1_6"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_6",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 21,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "two_poisson_scale_substitution",
+              "_simp_1_2"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_2",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 21,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "two_poisson_scale_substitution",
+              "_simp_1_7"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_7",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          },
+          {
+            "already_removed": false,
+            "bucket": "deletable",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 21,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraft",
+              "two_poisson_scale_substitution",
+              "_simp_1_4"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_4",
+            "reason": "all mapped compiled constants of this ordinary command are outside cone"
+          }
+        ],
+        "reasons": {
+          "all mapped compiled constants of this ordinary command are outside cone": 9916
+        },
+        "records": 9916
+      },
+      "generated_helper_of_in_cone_command": {
+        "examples": [
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 34,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "active_zero_local_row",
+              "_simp_1_6"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_6",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 34,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "active_zero_local_row",
+              "_simp_1_4"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_4",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 34,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "active_zero_local_row",
+              "_simp_1_7"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_7",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 34,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "active_zero_local_row",
+              "_simp_1_5"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.active_zero_local_row._simp_1_5",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 33,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_fourth_mask",
+              "_simp_1_4"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_fourth_mask._simp_1_4",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 33,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_fourth_mask",
+              "_simp_1_7"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_fourth_mask._simp_1_7",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 33,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_fourth_mask",
+              "_simp_1_6"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_fourth_mask._simp_1_6",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+            "command_id": 42,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "EisensteinEmbedding",
+              "pb",
+              "eq_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+            "name": "OAI.EisensteinEmbedding.pb.eq_1",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+            "command_id": 43,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "EisensteinEmbedding",
+              "omega3",
+              "eq_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+            "name": "OAI.EisensteinEmbedding.omega3.eq_1",
+            "reason": "source command owns a cone constant"
+          },
+          {
+            "already_removed": false,
+            "bucket": "generated_helper_of_in_cone_command",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+            "command_id": 95,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "PrimitiveTrace",
+              "eisTraceModChar_breveE_ne_one",
+              "_simp_1_2"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding",
+            "name": "OAI.PrimitiveTrace.eisTraceModChar_breveE_ne_one._simp_1_2",
+            "reason": "source command owns a cone constant"
+          }
+        ],
+        "reasons": {
+          "source command owns a cone constant": 5684
+        },
+        "records": 5684
+      },
+      "instance": {
+        "examples": [
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.FrequencyBlocks",
+            "command_id": 1306,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "SecondPassArithmetic",
+              "instInhabitedSecondSupportData"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.FrequencyBlocks",
+            "name": "OAI.SecondPassArithmetic.instInhabitedSecondSupportData",
+            "reason": "instance command; optional separate final pass"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "mk",
+              "injEq"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum.mk.injEq",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "divisor"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum.divisor",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "_sizeOf_inst"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum._sizeOf_inst",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "ctorIdx"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum.ctorIdx",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "mk",
+              "sizeOf_spec"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum.mk.sizeOf_spec",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "mk",
+              "inj"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum.mk.inj",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "recOn"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum.recOn",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "frequency"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum.frequency",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          },
+          {
+            "already_removed": false,
+            "bucket": "instance",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "command_id": 1917,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "InitialMeanSquare",
+              "Datum",
+              "_sizeOf_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CubicSieve.PooledRows",
+            "name": "OAI.InitialMeanSquare.Datum._sizeOf_1",
+            "reason": "command includes deriving-generated instances; retained as a whole"
+          }
+        ],
+        "reasons": {
+          "command includes deriving-generated instances; retained as a whole": 63,
+          "instance command; optional separate final pass": 15
+        },
+        "records": 78
+      },
+      "syntax_attribute_scoped_initialize": {
+        "examples": [
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 28,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_quadratic",
+              "_simp_1_3"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_3",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 25,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_exponent",
+              "_simp_1_4"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_4",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 25,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_exponent",
+              "_simp_1_6"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_6",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 25,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_exponent",
+              "_simp_1_2"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_2",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 25,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_exponent",
+              "_simp_1_7"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_7",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 28,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_quadratic",
+              "_simp_1_2"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_2",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 28,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_quadratic",
+              "_simp_1_4"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_4",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 28,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_quadratic",
+              "_simp_1_7"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_7",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 28,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_quadratic",
+              "_simp_1_6"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_6",
+            "reason": "non-ordinary or unrecognized source-command head"
+          },
+          {
+            "already_removed": false,
+            "bucket": "syntax_attribute_scoped_initialize",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "command_id": 28,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftLocal",
+              "sextic_character_quadratic",
+              "_simp_1_5"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+            "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_5",
+            "reason": "non-ordinary or unrecognized source-command head"
+          }
+        ],
+        "reasons": {
+          "decorated/wrapped or referenced outside declaration ranges": 3477,
+          "non-ordinary or unrecognized source-command head": 721
+        },
+        "records": 4198
+      },
+      "unmapped": {
+        "examples": [
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "Ideal",
+              "associatesMulEquivIsPrincipal",
+              "congr_simp"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinIdeals",
+            "name": "Ideal.associatesMulEquivIsPrincipal.congr_simp",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "CenteredExceptionalCount",
+              0,
+              "OAI",
+              "SevenEighths",
+              "CenteredExceptionalCount",
+              "termO"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+            "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalCount.0.OAI.SevenEighths.CenteredExceptionalCount.termO",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "CenteredExceptionalCount",
+              0,
+              "OAI",
+              "SevenEighths",
+              "CenteredExceptionalCount",
+              "_aux_OAI_NumberTheory_DirichletL_CenteredExceptionalCount___unexpand_OAI_ActualEisensteinCubic_O_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+            "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalCount.0.OAI.SevenEighths.CenteredExceptionalCount._aux_OAI_NumberTheory_DirichletL_CenteredExceptionalCount___unexpand_OAI_ActualEisensteinCubic_O_1",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "CenteredExceptionalProfile",
+              0,
+              "OAI",
+              "SevenEighths",
+              "CenteredExceptionalProfile",
+              "_aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_ConcretePrimeRowBridge_goodLambda_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile._aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_ConcretePrimeRowBridge_goodLambda_1",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "CenteredExceptionalProfile",
+              0,
+              "OAI",
+              "SevenEighths",
+              "CenteredExceptionalProfile",
+              "_aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile._aux_OAI_NumberTheory_DirichletL_CenteredExceptionalProfile___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "CenteredExceptionalProfile",
+              0,
+              "OAI",
+              "SevenEighths",
+              "CenteredExceptionalProfile",
+              "term\u03bb\u2080"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile.\u00abterm\u03bb\u2080\u00bb",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "CenteredExceptionalProfile",
+              0,
+              "OAI",
+              "SevenEighths",
+              "CenteredExceptionalProfile",
+              "termO"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalProfile",
+            "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalProfile.0.OAI.SevenEighths.CenteredExceptionalProfile.termO",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "ChineseRemainder",
+              "AdditiveCharacters",
+              0,
+              "OAI",
+              "ShortDraftCRT",
+              "crossDen",
+              "match_1",
+              "splitter"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+            "name": "_private.OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters.0.OAI.ShortDraftCRT.crossDen.match_1.splitter",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "OAI",
+              "ShortDraftCRT",
+              "local_epsilon_identity"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+            "name": "OAI.ShortDraftCRT.local_epsilon_identity",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          },
+          {
+            "already_removed": false,
+            "bucket": "unmapped",
+            "canonical_module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+            "command_id": null,
+            "in_cone": false,
+            "key": [
+              "_private",
+              "OAI",
+              "NumberTheory",
+              "DirichletL",
+              "ChineseRemainder",
+              "AdditiveCharacters",
+              0,
+              "OAI",
+              "ShortDraftCRT",
+              "crossDen",
+              "match_1",
+              "eq_2"
+            ],
+            "module": "OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters",
+            "name": "_private.OAI.NumberTheory.DirichletL.ChineseRemainder.AdditiveCharacters.0.OAI.ShortDraftCRT.crossDen.match_1.eq_2",
+            "reason": "no unique .ilean ancestor in canonical root-package owner"
+          }
+        ],
+        "reasons": {
+          "no unique .ilean ancestor in canonical root-package owner": 5885
+        },
+        "records": 5885
+      }
+    },
+    "closure_current": {
+      "declarations": 52534,
+      "files": 2924,
+      "leanlean_tokens": 5841852,
+      "lines": 441040
+    },
+    "closure_original": {
+      "declarations": 52554,
+      "files": 2924,
+      "leanlean_tokens": 5842590,
+      "lines": 441096
+    },
+    "cone_records": 26773,
+    "deletable_commands": 6571,
+    "deletable_physical_commands": 6571,
+    "minimum_free_bytes": 34887737344,
+    "note": "Upper bound under conservative mapped-command retention; not an accepted proof result. Unmapped constants are excluded, not claimed unremovable. Generated copies are counted separately.",
+    "outside_cone_current": 25761,
+    "peak_rss_bytes": 1819377664,
+    "sample_agreement": "189/200",
+    "unit": "root-package compiled records (module, Lean name)",
+    "upper_bound_after": {
+      "declarations": 42618,
+      "files": 2924,
+      "leanlean_tokens": 4078348,
+      "lines": 326582
+    },
+    "upper_bound_removal": {
+      "declarations": 9916,
+      "files": 0,
+      "leanlean_tokens": 1763504,
+      "lines": 114458
+    },
+    "wall_seconds": 60.98445841600187
+  },
+  "classification_path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9",
+  "diagnostic_inventory_failures": 0,
+  "evidence_directory": "${HOME}/repos/proof-reducer-stage1/docs/evidence/sweep-2026-12-02/nonvanishing-checkpoint",
+  "exact_final_compiled_inventory": {
+    "artifact": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/evidence/000002-index.json",
+    "receipt": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/evidence/1796236099397162000-index.json",
+    "receipt_sha256": "330603af4ee5a465417e20dbfa70ca6dcc2e33d2ca25bc48b93759a89010507c",
+    "sha256": "7498a8a122e5a843763e4034b38d5ae269cb4a2acf522d3891981beebe67134e",
+    "trial": 1
+  },
+  "fallback": null,
+  "free_after_bytes": 40370614272,
+  "free_before_bytes": 42140590080,
+  "gate_sha256": "1df3cd12c2546007bf3294db0a6abba94e1a9504868f8ca666aa6c734f789edf",
+  "gate_tier": "kernel",
+  "minimum_free_bytes": 38350970880,
+  "new_kernel_gate": true,
+  "new_records": 12,
+  "no_baseline_build": true,
+  "peak_rss_bytes": 10328702976,
+  "phases": {
+    "ordinary": {
+      "accepted_commands": 12,
+      "accepted_records": 12,
+      "free_after": 40385810432,
+      "minimum_free_bytes": 38350983168,
+      "peak_rss_bytes": 10328702976,
+      "proposed_commands": 12,
+      "proposed_records": 12,
+      "rebuilds_total": 1,
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 1019.0657731670071
+    }
+  },
+  "protected_export_hashes_equal_original": {},
+  "protected_exports": {},
+  "rebuilds": 1,
+  "restored_commands": 0,
+  "run_name": "nonvanishing-checkpoint",
+  "run_path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep",
+  "runtime_matches_current_source": true,
+  "runtime_snapshot_verified": true,
+  "source_manifest_sha256": "4da74ca82692cf565c208676744eca9aaad0c3e9e1d1c124cabd2639527af407",
+  "source_result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+  "target_statement_and_axiom_checks": "pass",
+  "wall_seconds": 1031.6690349578857
+}

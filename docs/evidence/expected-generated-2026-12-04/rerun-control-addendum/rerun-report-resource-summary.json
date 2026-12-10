@@ -1,0 +1,31 @@
+{
+  "at": 1796398051.596716,
+  "free_bytes": 29335924736,
+  "jobs": {
+    "nonvanishing-expected-A-resume1": {
+      "wall_seconds": 4503.90292596817,
+      "free_before": 40862019584,
+      "free_after": 35782946816,
+      "minimum_free_bytes": 33472704512,
+      "peak_rss_bytes": 21921464320,
+      "runtime_sources_unchanged": true
+    },
+    "grh-expected-A-resume1": {
+      "wall_seconds": 6461.040664196014,
+      "free_before": 35759525888,
+      "free_after": 38610354176,
+      "minimum_free_bytes": 32883179520,
+      "peak_rss_bytes": 37209440256,
+      "runtime_sources_unchanged": true
+    },
+    "nonvanishing-expected-A-recovery2": {
+      "wall_seconds": 2736.979292869568,
+      "free_before": 38600937472,
+      "free_after": 29656309760,
+      "minimum_free_bytes": 28358909952,
+      "peak_rss_bytes": 22129229824,
+      "runtime_sources_unchanged": true
+    }
+  },
+  "no_new_results": true
+}

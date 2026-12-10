@@ -1,0 +1,438 @@
+{
+  "allowed_changes": "existing copies may disappear; canonical owner may move to an existing surviving copy; no new key or occurrence",
+  "baseline_sha256": "dd87509a0d6191ade6292275d9f2a0f0d0a56ff5da84a31a9051f05f4fdc5c00",
+  "deleted_command_ids": [
+    474,
+    490,
+    623,
+    1624,
+    1689,
+    1690,
+    2218,
+    2970,
+    2971,
+    2972,
+    3040,
+    4117,
+    4323,
+    4459,
+    4461,
+    5166,
+    5311,
+    5879,
+    5995,
+    6114,
+    6399,
+    7016,
+    7017,
+    7245,
+    8515,
+    8858,
+    9886,
+    9957,
+    9996,
+    9997,
+    9998,
+    10131,
+    10132,
+    10133,
+    10134,
+    10135,
+    10258,
+    10261,
+    10755,
+    10788,
+    10789,
+    11246,
+    11247,
+    11268,
+    11269,
+    11528,
+    11529,
+    11530,
+    12234,
+    12235,
+    12262,
+    12314,
+    12781,
+    13637,
+    13638,
+    13639,
+    13745,
+    13792,
+    13793,
+    14500,
+    14990,
+    15216,
+    15464,
+    15465,
+    15649,
+    15650,
+    15651,
+    15743,
+    15744,
+    15747,
+    15825,
+    16401,
+    16470,
+    16707,
+    17264,
+    17265,
+    17273,
+    17274,
+    17617,
+    17620,
+    17940,
+    18156,
+    18193,
+    19047,
+    19048,
+    19112,
+    19162,
+    19528,
+    19666,
+    20383,
+    20386,
+    20565,
+    20566,
+    20567,
+    20568,
+    20569,
+    20570,
+    20571,
+    20572,
+    20573,
+    20574,
+    21214,
+    21355,
+    21386,
+    21536,
+    21606,
+    21615,
+    21616,
+    21633,
+    21634,
+    21635,
+    21636,
+    21637,
+    21639,
+    21640,
+    21641,
+    21642,
+    21643,
+    21644,
+    21645,
+    21646,
+    21649,
+    21652,
+    21998,
+    21999,
+    22328,
+    22329,
+    22330,
+    22338,
+    22411,
+    22742,
+    22816,
+    22817,
+    22818,
+    22943,
+    23084,
+    23085,
+    23438,
+    23672,
+    23698
+  ],
+  "edits_sha256": "35a8f945c29384eb3a7bc9849b6fd114ab08a7e221087aeb3eb2654f970ee6f2",
+  "helpers": [
+    {
+      "command_id": 2970,
+      "key": [
+        "New",
+        "AlgHeckeChar",
+        "conjugateBy",
+        "_proof_1"
+      ],
+      "modules": [
+        "Lib.ClassField.HeckeCharacter.AlgebraicValues"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "AlgHeckeChar",
+        "conjugateBy"
+      ]
+    },
+    {
+      "command_id": 2970,
+      "key": [
+        "New",
+        "AlgHeckeChar",
+        "conjugateBy",
+        "_simp_1"
+      ],
+      "modules": [
+        "Lib.ClassField.HeckeCharacter.AlgebraicValues"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "AlgHeckeChar",
+        "conjugateBy"
+      ]
+    },
+    {
+      "command_id": 2970,
+      "key": [
+        "New",
+        "AlgHeckeChar",
+        "conjugateBy",
+        "eq_1"
+      ],
+      "modules": [
+        "Lib.ClassField.HeckeCharacter.AlgebraicValues"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "AlgHeckeChar",
+        "conjugateBy"
+      ]
+    },
+    {
+      "command_id": 21637,
+      "key": [
+        "New",
+        "Filling",
+        "latticeStabilizerH",
+        "_proof_1"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "latticeStabilizerH"
+      ]
+    },
+    {
+      "command_id": 21637,
+      "key": [
+        "New",
+        "Filling",
+        "latticeStabilizerH",
+        "_proof_2"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "latticeStabilizerH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_1"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_2"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_3"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_4"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_5"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_6"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_7"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 21639,
+      "key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH",
+        "_proof_8"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Filling",
+        "toReducedImageBesselH"
+      ]
+    },
+    {
+      "command_id": 10133,
+      "key": [
+        "New",
+        "Lift",
+        "Chart",
+        "adjoinEDivPClosure",
+        "eq_1"
+      ],
+      "modules": [
+        "Lib.PadicHodge.Kisin.Bicommutant"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "Lift",
+        "Chart",
+        "adjoinEDivPClosure"
+      ]
+    },
+    {
+      "command_id": 21615,
+      "key": [
+        "New",
+        "mulEquivOfKerEq",
+        "_proof_1"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "mulEquivOfKerEq"
+      ]
+    },
+    {
+      "command_id": 21615,
+      "key": [
+        "New",
+        "mulEquivOfKerEq",
+        "eq_1"
+      ],
+      "modules": [
+        "New.Spanning.Unfolding.ReducedGroups"
+      ],
+      "reason": "generated family of a deleted source declaration",
+      "source_key": [
+        "New",
+        "mulEquivOfKerEq"
+      ]
+    }
+  ],
+  "mapping_sha256": "75bc204ab6b8b6471e9fcfe1e2b90d22ad3165f4f04df52e21726ed632a6d176",
+  "rule": "expected-generated-inventory-v1",
+  "schema": 1
+}

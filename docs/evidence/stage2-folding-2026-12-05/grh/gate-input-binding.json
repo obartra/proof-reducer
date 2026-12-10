@@ -1,0 +1,15 @@
+{
+  "all_root_setup_bytes": 6440233762,
+  "baseline_index_sha256": "db868ab468b20a35dad74eb617f394a76c433cdc23b3e9c8367ac4e51b349cf0",
+  "gate_sha256": "9738f229e20b532a62c21599d519324c521e586b80398ade9d51df2340471498",
+  "mapping_path": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/classification.json.gz",
+  "mapping_sha256": "afdfeb003214bc7599730a06bccded0e4cdb1de048367c98318652a6fc22d25b",
+  "root": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+  "targets": [
+    "LFunction_eq_zero_re",
+    "LFunction_eq_zero_re_of_isPrimitive",
+    "LFunction_ne_zero_of_half_lt_re",
+    "riemannHypothesis",
+    "riemannZeta_eq_zero_re"
+  ]
+}

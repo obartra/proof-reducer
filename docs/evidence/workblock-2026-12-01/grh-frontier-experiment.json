@@ -1,0 +1,50 @@
+{
+  "free_after_bytes": 50066812928,
+  "minimum_free_bytes": 50066812928,
+  "passed": true,
+  "peak_rss_bytes": 548012032,
+  "source_and_production_unchanged": true,
+  "source_cone_sha256": "df5b5adbe16884dcc89461f2e8331a5441e8b2f5d7acdf53b0788f401256fc38",
+  "source_database": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000002-stream-cone.sqlite",
+  "source_database_sha256_unchanged": "f8720ac3f193482a54247618c9202d95c127bd0d41f9a002a093ba14e955eece",
+  "timing_caveat": "Sequential observational samples; control repeated last for cache/order effect; no native reader or ingest included.",
+  "variants": [
+    {
+      "batch": 256,
+      "chunks": 865,
+      "db_allocated_bytes": 579506176,
+      "exact_map_match": true,
+      "frontier_seconds": 30.908526917017298,
+      "keys_owners": 219982,
+      "ordinal": 0
+    },
+    {
+      "batch": 1024,
+      "chunks": 225,
+      "db_allocated_bytes": 596283392,
+      "exact_map_match": true,
+      "frontier_seconds": 26.007654999993974,
+      "keys_owners": 219982,
+      "ordinal": 1
+    },
+    {
+      "batch": 4096,
+      "chunks": 70,
+      "db_allocated_bytes": 596283392,
+      "exact_map_match": true,
+      "frontier_seconds": 23.86278762499569,
+      "keys_owners": 219982,
+      "ordinal": 2
+    },
+    {
+      "batch": 256,
+      "chunks": 865,
+      "db_allocated_bytes": 579506176,
+      "exact_map_match": true,
+      "frontier_seconds": 31.919195750000654,
+      "keys_owners": 219982,
+      "ordinal": 3
+    }
+  ],
+  "wall_seconds": 117.90866879100213
+}

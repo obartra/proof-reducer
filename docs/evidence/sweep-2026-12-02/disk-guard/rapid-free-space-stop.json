@@ -1,0 +1,10 @@
+{
+  "at": 1796233867.341422,
+  "action": "graceful SIGTERM to owned sweep driver",
+  "driver_pid": 64775,
+  "job_pid": 64780,
+  "free_bytes": 19108614144,
+  "reason": "host-wide free space dropped from25.9GB to19.1GB in about1min; protect15GB floor without touching other jobs",
+  "known_sender": "this PR B controller",
+  "automatic_restart": false
+}

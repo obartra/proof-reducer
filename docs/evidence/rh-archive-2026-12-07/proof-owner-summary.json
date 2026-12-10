@@ -1,0 +1,42 @@
+{
+  "axiom_names": [
+    [
+      "propext"
+    ],
+    [
+      "Quot",
+      "sound"
+    ],
+    [
+      "Classical",
+      "choice"
+    ]
+  ],
+  "complete": true,
+  "import_closure_root_modules": 175187,
+  "no_source_changes": true,
+  "not_a_gate": true,
+  "outside_proof_owner_modules": {
+    "leanlean_tokens": 32090271,
+    "lines": 2076967,
+    "modules": 28747,
+    "physical_lines": 2346331
+  },
+  "proof_owner_modules": {
+    "leanlean_tokens": 205032772,
+    "lines": 13454792,
+    "modules": 146440,
+    "physical_lines": 15027884
+  },
+  "scope": "canonical declaration-owner modules of target dependency cone, including generated families",
+  "target_cone_declarations": 1478243,
+  "unique_compiled_declarations": 2701132,
+  "whole_package": {
+    "leanlean_tokens": 237123043,
+    "lines": 15531759,
+    "modules": 175187,
+    "physical_lines": 17374215
+  },
+  "retained_artifact": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/proof-cone/module-cone.json",
+  "retained_artifact_sha256": "96e8d55965e3658a89fa4c262a577141c30d70f79c0e5fa26d1784cefde7bfde"
+}

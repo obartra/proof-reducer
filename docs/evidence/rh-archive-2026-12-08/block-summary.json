@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-12-08T07:09:55.152930+00:00",
+  "peak_owned_rss": [
+    18949783552,
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/audit-resume-progress.json"
+  ],
+  "minimum_recorded_internal_free": [
+    175307481088,
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/progress.json"
+  ],
+  "minimum_recorded_external_free": [
+    353417924608,
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/1796713661185596000-kernel-chunk.json"
+  ],
+  "free_now_internal": 175816454144,
+  "free_now_external": 353432428544,
+  "baseline_checked": 1741,
+  "baseline_total": 175187,
+  "baseline_added": 613,
+  "baseline_remaining": 173446,
+  "continuation_wall_seconds": 8868.740018083,
+  "continuation_seconds_per_module": 14.46776511922186,
+  "projected_remaining_seconds": 2509375.988868555,
+  "projection_caveat": "Linear extrapolation of completed modules; growing import contexts and hard per-step limits can make later modules slower. Not a guaranteed completion date.",
+  "accepted_savings": 0,
+  "source_candidate_pending_gate": true
+}

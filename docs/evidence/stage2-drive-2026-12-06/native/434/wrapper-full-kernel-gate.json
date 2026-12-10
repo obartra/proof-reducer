@@ -1,0 +1,88 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage2-folding/stage1/Native.lean",
+      "analyze",
+      "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/evidence/000004-target-audit-request.json",
+      "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/evidence/000003-target-audit.json"
+    ],
+    "evidence": "000003-target-audit.json",
+    "evidence_sha256": "701c066da32b992a81037aad7c6bf09ad8206d02b0c9cc6e5a6038b607de4d6e",
+    "exit_code": 0,
+    "log": "1796596472052059000-target-audit.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 496267362304,
+    "peak_rss_bytes": 1706934272,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 1.8437772500001302
+  },
+  "build": [
+    {
+      "argv": [
+        "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+        "--root=${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/wrapper-after",
+        "-o",
+        "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/wrapper-after/.lake/build/lib/lean/F.olean",
+        "-i",
+        "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/wrapper-after/.lake/build/lib/lean/F.ilean",
+        "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/wrapper-after/F.lean"
+      ],
+      "exit_code": 0,
+      "log": "1796596467468024000-compile-wrapper-fixture.log",
+      "log_sha256": "97de2fd0ca8f25517cb675fdba02242e3f141c9f2501aea702d4a87dda6e034b",
+      "minimum_free_bytes": 496267362304,
+      "peak_rss_bytes": 41385984,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 496297476096,
+        "growth_budget_bytes": 2000000000,
+        "hard_floor_bytes": 60000000000,
+        "required_bytes": 73000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "compile-wrapper-fixture"
+      },
+      "step": "compile-wrapper-fixture",
+      "stopped": null,
+      "wall_seconds": 0.20740400000067893
+    }
+  ],
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "module": "F",
+      "replay": {
+        "argv": [
+          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/leanchecker",
+          "--fresh",
+          "F"
+        ],
+        "exit_code": 0,
+        "log": "1796596473896590000-kernel-replay.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": 496267362304,
+        "peak_rss_bytes": 547438592,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 29.835980375000872
+      }
+    }
+  ],
+  "passed": true,
+  "solution_exports": {},
+  "statements": {
+    "AliasFixture.goal": {
+      "axioms": [],
+      "module": "F",
+      "name": "AliasFixture.goal",
+      "type": "\u2200 (n target : Nat), @Eq.{1} Nat (AliasFixture.user n target) n"
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "fixture": true
+  }
+}

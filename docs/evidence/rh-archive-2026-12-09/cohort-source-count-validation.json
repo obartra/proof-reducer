@@ -1,0 +1,26 @@
+{
+  "cohorts": {
+    "bounded-cohort.json": {
+      "agrees": true,
+      "measured_payload": {
+        "bytes": 264923,
+        "lines": 4533,
+        "modules": 72,
+        "physical_lines": 5529,
+        "tokens": 74905
+      }
+    },
+    "largest-cohort.json": {
+      "agrees": true,
+      "measured_payload": {
+        "bytes": 593166,
+        "lines": 10209,
+        "modules": 135,
+        "physical_lines": 11920,
+        "tokens": 160279
+      }
+    }
+  },
+  "complete": true,
+  "method": "direct original source bytes through LeanLean/core counters; all proposed removed modules"
+}

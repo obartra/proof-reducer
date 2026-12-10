@@ -1,0 +1,18 @@
+{
+  "candidate": "A004-bounded",
+  "cohort": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/components/bounded-cohort.json",
+  "complete": false,
+  "extra": {
+    "error": "build-affected-module failed, see 1796721435748853000-build-affected-module.log",
+    "stopped_phase": "build"
+  },
+  "free_now_external": 350919360512,
+  "free_now_internal": 173267685376,
+  "minimum_external_free": 350919368704,
+  "minimum_internal_free": 173219172352,
+  "observed_utc": "2026-12-08T09:17:30.857293+00:00",
+  "peak_rss_bytes": 7099056128,
+  "phase": "checkpointed-compiler-stop",
+  "wall_seconds": 468.24255570800597,
+  "workspace": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A004-bounded/work"
+}

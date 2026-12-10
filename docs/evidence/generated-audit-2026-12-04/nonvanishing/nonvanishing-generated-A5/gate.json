@@ -1,0 +1,152 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/Native.lean",
+      "analyze",
+      "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/evidence/000007-target-audit-request.json",
+      "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/evidence/000006-target-audit.json"
+    ],
+    "evidence": "000006-target-audit.json",
+    "evidence_sha256": "6269801941ca339f456dcd73baa9d0874d4502bda6493e0b98bea694201040c5",
+    "exit_code": 0,
+    "log": "1796429678944734000-target-audit.log",
+    "log_sha256": "7b4cc403fa32cb61861b61f23ae2d8b9ddd257dedeac81a0e04686bd95f2f54b",
+    "minimum_free_bytes": 51722838016,
+    "peak_rss_bytes": 9022242816,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 27.634057292016223
+  },
+  "build": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1-generated-audit/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 0,
+      "log": "1796429620414130000-build-closure.log",
+      "log_sha256": "c4e4531e74e29a4b88646714a3e530d282280202f6318dfbd0c2fdbf7f094db4",
+      "minimum_free_bytes": 51722838016,
+      "peak_rss_bytes": 3379396608,
+      "space_admission": {
+        "admitted": true,
+        "basis": "bounded incremental build growth",
+        "free_bytes": 51907760128,
+        "growth_budget_bytes": 17000000000,
+        "hard_floor_bytes": 15000000000,
+        "required_bytes": 43000000000,
+        "shutdown_reserve_bytes": 11000000000,
+        "step": "build-closure"
+      },
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 16.054527000000235
+    }
+  ],
+  "comparator": {
+    "reason": "opt-in reference-aware pruning at the retained kernel tier",
+    "status": "not run"
+  },
+  "exact_statement_diff": "pass",
+  "expected_generated_inventory": {
+    "actual": {
+      "path": "inventory-0002-actual.json.gz",
+      "sha256": "b464741a258a047c233446c5975068ce02436a484b3b8b914510536340f42e65"
+    },
+    "check": {
+      "path": "inventory-0002-check.json",
+      "sha256": "75fea7c3bbef87529312f5be7ee5457a80140ee5df053613c9bf5d6fbf587da6"
+    },
+    "expected": {
+      "path": "inventory-0002-expected.json",
+      "sha256": "61cc0aca36080b33fd1f2bfd4e664e8bb60a1a4fb77fc60483893b73e1bba8ca"
+    },
+    "mapping_path": "${HOME}/stage1-runs/sweep-1202/nonvanishing-classification-v9/classification.json.gz",
+    "origin": "fresh post-build inventory; pre-build allowance hash in trial receipt"
+  },
+  "kernel_replay": [
+    {
+      "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "--fresh",
+          "OAI.NumberTheory.DirichletL.Nonvanishing"
+        ],
+        "exit_code": 0,
+        "log": "1796429706579761000-kernel-replay.log",
+        "log_sha256": "7b4cc403fa32cb61861b61f23ae2d8b9ddd257dedeac81a0e04686bd95f2f54b",
+        "minimum_free_bytes": 51722838016,
+        "peak_rss_bytes": 7696367616,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 513.342477291997
+      }
+    }
+  ],
+  "passed": true,
+  "solution_exports": {},
+  "statements": {
+    "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "name": "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re",
+      "type": "\u2200 {s : Complex},\n  @LT.lt.{0} Real Real.instLT\n      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n        (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast \u22ef))\n        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast \u22ef)))\n      s.re \u2192\n    @Ne.{1} Complex (riemannZeta s) (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))"
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796423792902132000-lake-version.log",
+      "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3",
+      "minimum_free_bytes": 62948048896,
+      "peak_rss_bytes": 148193280,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.2083196670282632
+    },
+    "lean": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796423780472223000-lean-version.log",
+      "log_sha256": "c256ee30e88a12e45382b7cccd37161be870b23fef1e10f02150362636013db8",
+      "minimum_free_bytes": 62948048896,
+      "peak_rss_bytes": 1813364736,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 12.429309332976118
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.34.1",
+    "reference_batch_helper_sha256": "90bb0c2c154b79eb91f0f2a8a479f8037e9fd62067df6aa2af40d76c0b560d5e",
+    "reference_resource_helper_sha256": "612ae5462fe9dc6b09fc22a17b4469bc5b3286847439f43280b9927162b5d132",
+    "reference_syntax_helper_sha256": "70126034d8390f8462776bf5dd1901c82c69a20bb91c1278e0f084f16e0fe855",
+    "reference_transform_sha256": "cbfbbb96d7a959a5df04a29a45e5f029969d1ebabfdb44bde3258ee13815e52c"
+  }
+}

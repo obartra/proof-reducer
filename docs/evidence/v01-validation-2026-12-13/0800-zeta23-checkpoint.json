@@ -1,0 +1,154 @@
+{
+  "attempts": {
+    "baseline": 3,
+    "classify": 1,
+    "closure-baseline": 1,
+    "cone": 1,
+    "inventories": 1,
+    "module-closure": 1,
+    "reference-A-generated-audit": 1,
+    "references": 1,
+    "sweep": 1
+  },
+  "complete": false,
+  "error": null,
+  "free_before": {
+    "internal": 129673482240,
+    "workspace": 318719582208
+  },
+  "gate_tier": null,
+  "identity": {
+    "input": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/formal-math/zeta23",
+    "jobs": 3,
+    "memory_gib": 30,
+    "subdir": "",
+    "targets": [
+      "two_thirds_on_critical_line",
+      "two_thirds_on_critical_line_cumulative",
+      "two_thirds_simple_on_critical_line",
+      "two_thirds_simple_on_critical_line_cumulative",
+      "five_sixths_distinct",
+      "five_sixths_distinct_cumulative",
+      "montgomery_taylor_on_critical_line",
+      "montgomery_taylor_simple_on_critical_line_mult",
+      "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+      "montgomery_taylor_distinct_mult",
+      "montgomery_taylor_distinct_mult_cumulative",
+      "dirichlet_two_thirds_on_critical_line",
+      "dirichlet_two_thirds_simple_on_critical_line",
+      "dirichlet_five_sixths_distinct",
+      "dirichlet_montgomery_taylor_on_critical_line",
+      "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+      "dirichlet_montgomery_taylor_distinct_mult"
+    ]
+  },
+  "input_commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+  "interventions": [
+    {
+      "action": "stop queue; retain partial baseline; resume with tested runtime-v02",
+      "at": "2026-12-10T00:40:11Z",
+      "cause": "operator maintenance for generic bare-default-build emission fix",
+      "source_edits": false
+    },
+    {
+      "at": "2026-12-10T01:00:22Z",
+      "cause": "queue maintenance for internal-file symlink support after human control failure",
+      "source_edits": false
+    }
+  ],
+  "passes": {
+    "baseline": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/checkpoint.json": "e2ef45f83d9c0b2802b52afadfaea6b01026cd09e458ee5f2e0f9bb8ba5b7a9a",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/gate.json": "b5bff988bbdaccd044c9629926f9934e4d1cb90d6e66e9843510e24b505b343b",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/identity.json": "989b025ef1148c68c04e60e87b8909a295743233fc9e4a0f51f6ad7854d5fd6c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/plan.json": "4e50a9d08038901a05dd50e30280e1307ff526a974e2114e612df280da5f12cb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/provenance.json": "9a1b92986a6b74921ab8e27a6ccbb4ddf37c5ba016a8f6106c8b09c18f81218f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03/size.json": "31c3178c485d14cefa920e6bb503f700c4c3bc49a3ee28f52bd3cf4150c38488"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/baseline-03",
+      "wall_seconds": 3083.7918100357056
+    },
+    "classify": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/classify-01/classification.json.gz": "b129ab65ea8d044c927632a00e00e933647cd2ba0579caa5217431c460fab8e4",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/classify-01/identity.json": "37175622185318d699d38524b3d01da1e54ec0fe639fdeaf0a818aed318395d7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/classify-01/sample-validation.json": "6b0346fa01f9307a29a660f398157107faf4cfb740652ad00f476b7828ce20d8"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/classify-01",
+      "wall_seconds": 10.243515253067017
+    },
+    "closure-baseline": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/checkpoint.json": "6ae85e0f28ea789f64a4f4eaf4e8b236b09d1c4f3eb8d462d47d12fb49f44411",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/gate.json": "2252662c914c0bd52257b973883a0d0b090634f29d6569d439cf7e642c233af7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/identity.json": "37175622185318d699d38524b3d01da1e54ec0fe639fdeaf0a818aed318395d7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/plan.json": "4e50a9d08038901a05dd50e30280e1307ff526a974e2114e612df280da5f12cb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/provenance.json": "f5aaefa728d4d4bd36ae9948276f90f9284f802c5d9645132ebfbda20da3b12f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01/size.json": "b8798dc051961e7839fa4131e261cdfc3b1f7e03d9c518a5eb354e73fa1848d5"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/closure-baseline-01",
+      "wall_seconds": 1.6748640537261963
+    },
+    "cone": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/checkpoint.json": "b3ca0430218cb3086b8e0c49a0bded0175e1941e2c81ecf4fc3307b37d2f6fcb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/gate.json": "30972b218c3a9568dc546e94667d8cb4cb037c61843e3f96352f87b4ec74230e",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/identity.json": "37175622185318d699d38524b3d01da1e54ec0fe639fdeaf0a818aed318395d7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/plan.json": "4e50a9d08038901a05dd50e30280e1307ff526a974e2114e612df280da5f12cb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/provenance.json": "f5aaefa728d4d4bd36ae9948276f90f9284f802c5d9645132ebfbda20da3b12f",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01/size.json": "b8798dc051961e7839fa4131e261cdfc3b1f7e03d9c518a5eb354e73fa1848d5"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/cone-01",
+      "wall_seconds": 181.05859184265137
+    },
+    "inventories": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/inventories-01/checkpoint.json": "ad1ed6243ea081e7d97d9e7bf7443870a40e1ea693c6c7fb4a35354451f1de93",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/inventories-01/identity.json": "37175622185318d699d38524b3d01da1e54ec0fe639fdeaf0a818aed318395d7"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/inventories-01",
+      "wall_seconds": 3539.488228082657
+    },
+    "module-closure": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/checkpoint.json": "f5e54e1206e94b635d7b19cd5f2374a3fb3aa3fb27160eb6a1cbad2a5922bba1",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/gate.json": "2252662c914c0bd52257b973883a0d0b090634f29d6569d439cf7e642c233af7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/identity.json": "989b025ef1148c68c04e60e87b8909a295743233fc9e4a0f51f6ad7854d5fd6c",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/plan.json": "36260e21b05fb47dfd48f720e6681e70e9a32c69582c95dac4cd41d4063f6238",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/provenance.json": "ff82c7e05c4aca465080c5efcfe575fe5d10c3f3660ac7efd00d089519e67453",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/size.json": "e75695a70d3ea435a359e218f1ba02e965a84762012b9bb2c0287fea768666c1"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01",
+      "wall_seconds": 3106.627923965454
+    },
+    "references": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/references-01/identity.json": "37175622185318d699d38524b3d01da1e54ec0fe639fdeaf0a818aed318395d7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/references-01/references.json.gz": "b9b97e3725504fef1d1534f1039b0518a99aa8d2930f1440487d1b5f06527ef1"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/references-01",
+      "wall_seconds": 89.02958393096924
+    },
+    "sweep": {
+      "artifacts": {
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/checkpoint.json": "c95c4646ddf9a2e3b90dc94a47168e0608b47861d72e3fd0077b20466c1a7912",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/gate.json": "d544f1eecd28efb137592eca42aa724377f4e27694ce08aee461092ea6d4e3bd",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/identity.json": "37175622185318d699d38524b3d01da1e54ec0fe639fdeaf0a818aed318395d7",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/plan.json": "df544768603c43122b37d6afb5eb362a3f3e5b775da21b7856a8b3539184d7e3",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/provenance.json": "7220346f7a84d363d8e9eef451708199d6b28c01efebeaa89dfc43abb863c7fb",
+        "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/size.json": "0f5cd2817f6581dc20c2665447b7a14a82f0b41f36047f887ab919aef9c7dfa6"
+      },
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01",
+      "wall_seconds": 8659.143029928207
+    }
+  },
+  "phase": "reference-A-generated-audit",
+  "pid": 89693,
+  "pin": "leanprover/lean4:v4.33.0-rc2",
+  "schema": 1,
+  "source": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/formal-math/zeta23",
+  "source_manifest_sha256": "b9eff4705eb5d4a6845442e2ddd2d593741c9df85a74f1a21200c1f4ef42d6d3",
+  "started_at": 1796862641.814355,
+  "updated_at": 1796883863.9882472
+}

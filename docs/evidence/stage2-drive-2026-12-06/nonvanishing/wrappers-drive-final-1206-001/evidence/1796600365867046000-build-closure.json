@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/runtime-nonvanishing-wrappers-drive-final-1206/stage1/build_capture.py",
+    "lake",
+    "build",
+    "+OAI.NumberTheory.DirichletL.Nonvanishing"
+  ],
+  "exit_code": 0,
+  "log": "1796600365867046000-build-closure.log",
+  "log_sha256": "8d4eeca2c9fd558908e97cf78f98f7578a9b04a46059be327f744dd1515b1985",
+  "minimum_free_bytes": 489850040320,
+  "peak_rss_bytes": 11802509312,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 495409278976,
+    "growth_budget_bytes": 7457234383,
+    "hard_floor_bytes": 60000000000,
+    "required_bytes": 78457234383,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-closure"
+  },
+  "step": "build-closure",
+  "stopped": null,
+  "wall_seconds": 2933.9715295839997
+}

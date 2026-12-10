@@ -1,0 +1,22 @@
+{
+  "at": 1796379294.6846778,
+  "builds": 0,
+  "copies": 0,
+  "copy_admission": {
+    "admitted": false,
+    "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "free_bytes": 26802483200,
+    "growth_budget_bytes": 2693611520,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 28693611520,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "copy-candidate-workspace"
+  },
+  "cost_usd": 0,
+  "current_result_retained": true,
+  "grh_step_stopped_on_refusal": true,
+  "project": "grh",
+  "removed_commands": 0,
+  "shortfall_bytes": 1891128321,
+  "status": "refused copy-candidate-workspace: 26,802,483,200 free <= 28,693,611,520 required (hard floor + shutdown reserve + step growth)"
+}

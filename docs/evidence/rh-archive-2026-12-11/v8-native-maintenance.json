@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-is",
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "stage1.test_archive_tiers"
+  ],
+  "log": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/local-checks/upgrade-v8-native.log",
+  "log_sha256": "f92cbc8583811ad4f8e7988d9ac094fe6e94dbb8fcd463b92855af3e99dc51d2",
+  "passed": true,
+  "wall_seconds": 5.293580083001871
+}

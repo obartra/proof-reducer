@@ -1,0 +1,16 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-09 11:08:47.149 Df kernel[0:b2f178] vnode: table is full
+2026-12-09 11:08:47.149 Df kernel[0:b2f178] 263168 desired, 263168 numvnodes, 0 free, 0 dead, 0 async, 0 rage
+2026-12-09 11:08:47.149 Df kernel[0:b2f178] (apfs) apfs_load_inode_internal:7538: disk3s5 failed to vnode_create the vnode for 503265424!
+2026-12-09 11:08:47.153 Df kernel[0:168a8d1] vnode: table is full
+2026-12-09 11:08:47.153 Df kernel[0:168a8d1] 263168 desired, 263168 numvnodes, 0 free, 0 dead, 0 async, 0 rage
+2026-12-09 11:08:47.153 Df kernel[0:168a8d1] (apfs) apfs_load_inode_internal:7538: disk7s1 failed to vnode_create the vnode for 18413728!
+2026-12-09 11:08:47.262 Df kernel[0:b2f178] vnode: table is full
+2026-12-09 11:08:47.262 Df kernel[0:b2f178] 263168 desired, 263168 numvnodes, 0 free, 0 dead, 0 async, 0 rage
+2026-12-09 11:08:47.262 Df kernel[0:b2f178] (apfs) apfs_load_inode_internal:7538: disk3s5 failed to vnode_create the vnode for 57886998!
+2026-12-09 11:08:47.264 Df kernel[0:b2f177] vnode: table is full
+2026-12-09 11:08:47.264 Df kernel[0:b2f177] 263168 desired, 263168 numvnodes, 0 free, 0 dead, 0 async, 0 rage
+2026-12-09 11:08:47.264 Df kernel[0:b2f177] (apfs) apfs_load_inode_internal:7538: disk3s5 failed to vnode_create the vnode for 57886901!
+2026-12-09 11:08:47.270 Df kernel[0:168a95f] vnode: table is full
+2026-12-09 11:08:47.270 Df kernel[0:168a95f] 263168 desired, 263168 numvnodes, 0 free, 0 dead, 0 async, 0 rage
+2026-12-09 11:08:47.270 Df kernel[0:168a95f] (apfs) apfs_load_inode_internal:7538: disk7s1 failed to vnode_create the vnode for 16495583!

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/bin/cp",
+    "-c",
+    "-R",
+    "-P",
+    "-p",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work/.lake/build",
+    "${HOME}/stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-audit-retry/A/candidate/.lake/build"
+  ],
+  "exit_code": 0,
+  "log": "1796405092174994000-clone-candidate.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 28621479936,
+  "peak_rss_bytes": 26132480,
+  "space_admission": {
+    "admitted": true,
+    "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "free_bytes": 28621848576,
+    "growth_budget_bytes": 67567616,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 26067567616,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "clone-candidate"
+  },
+  "step": "clone-candidate",
+  "stopped": null,
+  "wall_seconds": 0.2070390410372056
+}

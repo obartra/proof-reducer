@@ -1,0 +1,20 @@
+{
+  "at": 1796295204.275939,
+  "source_run": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune",
+  "control_evidence_bytes": 46302491,
+  "files": 146,
+  "largest_files": [
+    [
+      "provenance.json",
+      29496779
+    ],
+    [
+      "evidence/000002-index.json",
+      15887207
+    ]
+  ],
+  "measurement": "all regular control/evidence files outside candidate; source/work artifacts not counted as final evidence",
+  "nonvanishing_gate": "stock leanchecker --fresh on scoped compiled modules; no solution export payload",
+  "possible_additional_finalization_margin_bytes": 536870912,
+  "note": "This is an extra batch-planning margin, not a reduction of the15GB hard floor,11GB shutdown reserve,per-build footprint or per-step export admission. Use only if the fresh observed space requires it."
+}

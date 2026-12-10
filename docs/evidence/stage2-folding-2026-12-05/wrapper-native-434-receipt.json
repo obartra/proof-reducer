@@ -1,0 +1,15 @@
+{
+  "label": "wrapper-native-434",
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-m",
+    "unittest",
+    "-v",
+    "stage2.test_native.NativeFixtures.test_actual_wrapper_planner_binding_and_local_shadow"
+  ],
+  "exit_code": 1,
+  "wall_seconds": 63.07924294471741,
+  "minimum_free": 29499707392,
+  "peak_rss": 1759412224,
+  "stopped": null
+}

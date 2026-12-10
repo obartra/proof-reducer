@@ -1,0 +1,41 @@
+{
+  "input_commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "passes": [
+    {
+      "pass": "baseline",
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/baseline-01/provenance.json",
+      "sha256": "4482dfc9030cff8d6814595aa5a7d98f86b8ba5e136e84c082858036577ec344"
+    },
+    {
+      "pass": "module-closure",
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/provenance.json",
+      "sha256": "518780ce8fd5f57b9efa2a5590f694d8132f9ff12d5899c12fd7a596ada0a46b"
+    },
+    {
+      "pass": "closure-baseline",
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/closure-baseline-01/provenance.json",
+      "sha256": "ef93db896606730776e083caeb7aa56eff43c53b4e7461a8048f45c693467bda"
+    },
+    {
+      "pass": "cone",
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/cone-01/provenance.json",
+      "sha256": "ef93db896606730776e083caeb7aa56eff43c53b4e7461a8048f45c693467bda"
+    },
+    {
+      "pass": "sweep",
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/provenance.json",
+      "sha256": "537e6df8867837f38345a5be7732dfaf46d943107dc7a18809c53edc3b563a11"
+    },
+    {
+      "pass": "reference-A-generated-audit",
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/provenance.json",
+      "sha256": "07334bb74be7d499bee8d86208c89a669a1112fa674fcb90037e2e2ae08ff10f"
+    },
+    {
+      "pass": "emit",
+      "path": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/emit-01/evidence/output-config-provenance.json",
+      "sha256": "c250236977598eb6d6be1e2994f8b635d53ece7bf2fab9b35d0bb9d267e30d8f"
+    }
+  ],
+  "schema": 1
+}

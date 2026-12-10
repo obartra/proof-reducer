@@ -1,0 +1,64 @@
+{
+  "buckets": {
+    "decorated_or_attribute_referenced": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 0,
+      "proposed_declarations": 0,
+      "restored_commands": 0,
+      "status": "no eligible command"
+    },
+    "generated_family_or_ownership_mismatch": {
+      "accepted_commands": 4,
+      "accepted_declarations": 4,
+      "free_after": 49245388800,
+      "free_before": 54185525248,
+      "minimum_free_bytes": 47326269440,
+      "peak_rss_bytes": 14758313984,
+      "proposed_commands": 4,
+      "proposed_declarations": 4,
+      "restored_commands": 0,
+      "status": "passed unchanged gate and exact inventory"
+    },
+    "instance": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 0,
+      "proposed_declarations": 0,
+      "restored_commands": 0,
+      "status": "no eligible command"
+    },
+    "other": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 0,
+      "proposed_declarations": 0,
+      "restored_commands": 0,
+      "status": "no eligible command"
+    },
+    "syntax_scoped_initialize": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 0,
+      "proposed_declarations": 0,
+      "restored_commands": 0,
+      "status": "no eligible command"
+    },
+    "whole_module_import_rule": {
+      "accepted_commands": 0,
+      "accepted_declarations": 0,
+      "proposed_commands": 0,
+      "proposed_declarations": 0,
+      "restored_commands": 0,
+      "status": "no eligible command"
+    }
+  },
+  "initial_accepted_commands": 0,
+  "initial_accepted_declarations": 0,
+  "last_verified_result": "${HOME}/stage1-runs/followup-1202/grh/bucket-02-generated_family_or_ownership_mismatch/candidate",
+  "minimum_free_bytes": 47326269440,
+  "new_accepted_declarations": 4,
+  "peak_rss_bytes": 14758313984,
+  "trials": 2,
+  "wall_seconds": 2416.2003714999883
+}

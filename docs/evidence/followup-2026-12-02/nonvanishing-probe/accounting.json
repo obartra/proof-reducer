@@ -1,0 +1,799 @@
+{
+  "buckets": {
+    "decorated_or_attribute_referenced": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    },
+    "generated_family_or_ownership_mismatch": {
+      "count": 1113,
+      "examples": [
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraftLocal",
+            "sextic_fourier_theta_row"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraftLocal.sextic_fourier_theta_row",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraftLocal",
+            "sextic_character_quadratic",
+            "_simp_1_3"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraftLocal.sextic_character_quadratic._simp_1_3",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraft",
+            "eisenstein_mul_conj"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraft.eisenstein_mul_conj",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraft",
+            "two_poisson_charge"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraft.two_poisson_charge",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraft",
+            "two_poisson_cost_identity",
+            "_simp_1_5"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraft.two_poisson_cost_identity._simp_1_5",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraft",
+            "DirichletTarget",
+            "_proof_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraft.DirichletTarget._proof_1",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraft",
+            "dirichletTarget_iff_open_strip",
+            "match_1_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraft.dirichletTarget_iff_open_strip.match_1_1",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraftLocal",
+            "sextic_character_exponent",
+            "_simp_1_4"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_4",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraft",
+            "two_poisson_scale_substitution",
+            "_simp_1_6"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraft.two_poisson_scale_substitution._simp_1_6",
+          "reason": "module source inventory and compiled ownership disagree"
+        },
+        {
+          "bucket": "generated_family_or_ownership_mismatch",
+          "key": [
+            "OAI",
+            "ShortDraftLocal",
+            "sextic_character_exponent",
+            "_simp_1_6"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Arithmetic.EisensteinCoordinates",
+          "name": "OAI.ShortDraftLocal.sextic_character_exponent._simp_1_6",
+          "reason": "module source inventory and compiled ownership disagree"
+        }
+      ],
+      "reasons": {
+        "module source inventory and compiled ownership disagree": 836,
+        "same source command owns a retained cone/shared declaration": 14,
+        "shared generated declaration across compiled modules": 263
+      }
+    },
+    "instance": {
+      "count": 9,
+      "examples": [
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SecondPassArithmetic",
+            "instFintypeUnitsO_2"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CubicSieve.ChildTransfer",
+          "name": "OAI.SecondPassArithmetic.instFintypeUnitsO_2",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorInverseFields",
+            "instFintypeSumBoolSubtypeMulCharQuotientOIdealComplexMemSubgroupCharacters",
+            "_proof_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields",
+          "name": "OAI.SevenEighths.ProbeDetectorInverseFields.instFintypeSumBoolSubtypeMulCharQuotientOIdealComplexMemSubgroupCharacters._proof_1",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorInverseFields",
+            "instFintypeSumBoolSubtypeMulCharQuotientOIdealComplexMemSubgroupCharacters"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields",
+          "name": "OAI.SevenEighths.ProbeDetectorInverseFields.instFintypeSumBoolSubtypeMulCharQuotientOIdealComplexMemSubgroupCharacters",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyCappedAnalyticSuccessor",
+            "instFiniteQuotientOIdeal"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.CappedAnalyticSuccessor",
+          "name": "OAI.SevenEighths.CenteredMomentEnergyCappedAnalyticSuccessor.instFiniteQuotientOIdeal",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyCappedLowStage",
+            "instFiniteQuotientOIdeal"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.CappedLowStage",
+          "name": "OAI.SevenEighths.CenteredMomentEnergyCappedLowStage.instFiniteQuotientOIdeal",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyCappedRadialTransport",
+            "instFiniteQuotientOIdeal"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.CappedRadialTransport",
+          "name": "OAI.SevenEighths.CenteredMomentEnergyCappedRadialTransport.instFiniteQuotientOIdeal",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyNaturalHighStage",
+            "instDecidableEqSumFinOfNatNat_oAI"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.NaturalHighStage",
+          "name": "OAI.SevenEighths.CenteredMomentEnergyNaturalHighStage.instDecidableEqSumFinOfNatNat_oAI",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyNaturalHighStage",
+            "instFiniteQuotientOIdeal"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.NaturalHighStage",
+          "name": "OAI.SevenEighths.CenteredMomentEnergyNaturalHighStage.instFiniteQuotientOIdeal",
+          "reason": "instance registration retained by the conservative planner"
+        },
+        {
+          "bucket": "instance",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyNaturalZeroStage",
+            "instFiniteQuotientOIdeal"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.NaturalZeroStage",
+          "name": "OAI.SevenEighths.CenteredMomentEnergyNaturalZeroStage.instFiniteQuotientOIdeal",
+          "reason": "instance registration retained by the conservative planner"
+        }
+      ],
+      "reasons": {
+        "instance registration retained by the conservative planner": 9
+      }
+    },
+    "other": {
+      "count": 24621,
+      "examples": [
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "sixth_normal_form_unique"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.sixth_normal_form_unique",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "sixthRemainder_eq_iff"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.sixthRemainder_eq_iff",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "elements_empty_of_below_remainder"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.elements_empty_of_below_remainder",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "CenteredExceptionalCount",
+            0,
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "termO"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "_private.OAI.NumberTheory.DirichletL.CenteredExceptionalCount.0.OAI.SevenEighths.CenteredExceptionalCount.termO",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "valuation_eq_multiplicity"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.valuation_eq_multiplicity",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "ideal_count_valuation_profile"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.ideal_count_valuation_profile",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "sixthRemainder_norm_le"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.sixthRemainder_norm_le",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "element_count_forced_fourth_power"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.element_count_forced_fourth_power",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "sixth_normal_form_unique",
+            "_proof_1_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.sixth_normal_form_unique._proof_1_1",
+          "reason": "declaration module limit reached; no edit proposed"
+        },
+        {
+          "bucket": "other",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "CenteredExceptionalCount",
+            "valuation",
+            "eq_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.CenteredExceptionalCount",
+          "name": "OAI.SevenEighths.CenteredExceptionalCount.valuation.eq_1",
+          "reason": "declaration module limit reached; no edit proposed"
+        }
+      ],
+      "reasons": {
+        "declaration module limit reached; no edit proposed": 24610,
+        "ordinary command retained by bounded plan or restored after a failed trial": 10,
+        "unrecognized command kind: Lean.Parser.Command.variable": 1
+      }
+    },
+    "removed": {
+      "count": 20,
+      "examples": [
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorInverseFields",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorInverseFields",
+            "termO"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields.0.OAI.SevenEighths.ProbeDetectorInverseFields.termO",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorInverseFields",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorInverseFields",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorInverseFields___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorInverseFields_0_OAI_SevenEighths_ProbeDetectorInverseFields_termO_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields.0.OAI.SevenEighths.ProbeDetectorInverseFields._aux_OAI_NumberTheory_DirichletL_Detector_DetectorInverseFields___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorInverseFields_0_OAI_SevenEighths_ProbeDetectorInverseFields_termO_1",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorInverseFields",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorInverseFields",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorInverseFields___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorInverseFields.0.OAI.SevenEighths.ProbeDetectorInverseFields._aux_OAI_NumberTheory_DirichletL_Detector_DetectorInverseFields___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainMarkedFineField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainMarkedFineField",
+            "termO"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField.0.OAI.SevenEighths.ProbeDetectorPlainMarkedFineField.termO",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainMarkedFineField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainMarkedFineField",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainMarkedFineField___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorPlainMarkedFineField_0_OAI_SevenEighths_ProbeDetectorPlainMarkedFineField_termO_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField.0.OAI.SevenEighths.ProbeDetectorPlainMarkedFineField._aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainMarkedFineField___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorPlainMarkedFineField_0_OAI_SevenEighths_ProbeDetectorPlainMarkedFineField_termO_1",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainMarkedFineField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainMarkedFineField",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainMarkedFineField___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField.0.OAI.SevenEighths.ProbeDetectorPlainMarkedFineField._aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainMarkedFineField___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "FinalAssemblyCertifiedBands",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeFinalAssemblyCertifiedBands",
+            "termO"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCertifiedBands",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCertifiedBands.0.OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.termO",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "ProbeFinalAssemblyCertifiedBands",
+            "dirichlet_of_certified"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCertifiedBands",
+          "name": "OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.dirichlet_of_certified",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "FinalAssemblyCertifiedBands",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeFinalAssemblyCertifiedBands",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_FinalAssemblyCertifiedBands___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCertifiedBands",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCertifiedBands.0.OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands._aux_OAI_NumberTheory_DirichletL_Detector_FinalAssemblyCertifiedBands___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        },
+        {
+          "bucket": "removed",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "FinalAssemblyCertifiedBands",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeFinalAssemblyCertifiedBands",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_FinalAssemblyCertifiedBands___macroRules__private_OAI_NumberTheory_DirichletL_Detector_FinalAssemblyCertifiedBands_0_OAI_SevenEighths_ProbeFinalAssemblyCertifiedBands_termO_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCertifiedBands",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCertifiedBands.0.OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands._aux_OAI_NumberTheory_DirichletL_Detector_FinalAssemblyCertifiedBands___macroRules__private_OAI_NumberTheory_DirichletL_Detector_FinalAssemblyCertifiedBands_0_OAI_SevenEighths_ProbeFinalAssemblyCertifiedBands_termO_1",
+          "reason": "outside target cone; deletion passed the unchanged gate"
+        }
+      ],
+      "reasons": {
+        "outside target cone; deletion passed the unchanged gate": 20
+      }
+    },
+    "syntax_scoped_initialize": {
+      "count": 18,
+      "examples": [
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainUnmarkedField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainUnmarkedField",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedField___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedField_0_OAI_SevenEighths_ProbeDetectorPlainUnmarkedField_termO_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedField.0.OAI.SevenEighths.ProbeDetectorPlainUnmarkedField._aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedField___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedField_0_OAI_SevenEighths_ProbeDetectorPlainUnmarkedField_termO_1",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainUnmarkedField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainUnmarkedField",
+            "termO"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedField.0.OAI.SevenEighths.ProbeDetectorPlainUnmarkedField.termO",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainUnmarkedField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainUnmarkedField",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedField___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedField.0.OAI.SevenEighths.ProbeDetectorPlainUnmarkedField._aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedField___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainUnmarkedRestrictedField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainUnmarkedRestrictedField",
+            "termO"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedRestrictedField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedRestrictedField.0.OAI.SevenEighths.ProbeDetectorPlainUnmarkedRestrictedField.termO",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainUnmarkedRestrictedField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainUnmarkedRestrictedField",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedRestrictedField___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedRestrictedField_0_OAI_SevenEighths_ProbeDetectorPlainUnmarkedRestrictedField_termO_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedRestrictedField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedRestrictedField.0.OAI.SevenEighths.ProbeDetectorPlainUnmarkedRestrictedField._aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedRestrictedField___macroRules__private_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedRestrictedField_0_OAI_SevenEighths_ProbeDetectorPlainUnmarkedRestrictedField_termO_1",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Detector",
+            "DetectorPlainUnmarkedRestrictedField",
+            0,
+            "OAI",
+            "SevenEighths",
+            "ProbeDetectorPlainUnmarkedRestrictedField",
+            "_aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedRestrictedField___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedRestrictedField",
+          "name": "_private.OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedRestrictedField.0.OAI.SevenEighths.ProbeDetectorPlainUnmarkedRestrictedField._aux_OAI_NumberTheory_DirichletL_Detector_DetectorPlainUnmarkedRestrictedField___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Energy",
+            "CappedLowStage",
+            0,
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyCappedLowStage",
+            "termO"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.CappedLowStage",
+          "name": "_private.OAI.NumberTheory.DirichletL.Energy.CappedLowStage.0.OAI.SevenEighths.CenteredMomentEnergyCappedLowStage.termO",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Energy",
+            "CappedLowStage",
+            0,
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyCappedLowStage",
+            "_aux_OAI_NumberTheory_DirichletL_Energy_CappedLowStage___macroRules__private_OAI_NumberTheory_DirichletL_Energy_CappedLowStage_0_OAI_SevenEighths_CenteredMomentEnergyCappedLowStage_termO_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.CappedLowStage",
+          "name": "_private.OAI.NumberTheory.DirichletL.Energy.CappedLowStage.0.OAI.SevenEighths.CenteredMomentEnergyCappedLowStage._aux_OAI_NumberTheory_DirichletL_Energy_CappedLowStage___macroRules__private_OAI_NumberTheory_DirichletL_Energy_CappedLowStage_0_OAI_SevenEighths_CenteredMomentEnergyCappedLowStage_termO_1",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Energy",
+            "CappedLowStage",
+            0,
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyCappedLowStage",
+            "_aux_OAI_NumberTheory_DirichletL_Energy_CappedLowStage___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.CappedLowStage",
+          "name": "_private.OAI.NumberTheory.DirichletL.Energy.CappedLowStage.0.OAI.SevenEighths.CenteredMomentEnergyCappedLowStage._aux_OAI_NumberTheory_DirichletL_Energy_CappedLowStage___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+          "reason": "Lean.Parser.Command.notation"
+        },
+        {
+          "bucket": "syntax_scoped_initialize",
+          "key": [
+            "_private",
+            "OAI",
+            "NumberTheory",
+            "DirichletL",
+            "Energy",
+            "CappedRadialTransport",
+            0,
+            "OAI",
+            "SevenEighths",
+            "CenteredMomentEnergyCappedRadialTransport",
+            "_aux_OAI_NumberTheory_DirichletL_Energy_CappedRadialTransport___unexpand_OAI_SevenEighths_HeckeFamily_O_1"
+          ],
+          "module": "OAI.NumberTheory.DirichletL.Energy.CappedRadialTransport",
+          "name": "_private.OAI.NumberTheory.DirichletL.Energy.CappedRadialTransport.0.OAI.SevenEighths.CenteredMomentEnergyCappedRadialTransport._aux_OAI_NumberTheory_DirichletL_Energy_CappedRadialTransport___unexpand_OAI_SevenEighths_HeckeFamily_O_1",
+          "reason": "Lean.Parser.Command.notation"
+        }
+      ],
+      "reasons": {
+        "Lean.Parser.Command.notation": 18
+      }
+    },
+    "whole_module_import_rule": {
+      "count": 0,
+      "examples": [],
+      "reasons": {}
+    }
+  },
+  "closure_declarations": 52554,
+  "closure_unique_keys": 52321,
+  "dependency_inclusive_cone_keys": 124195,
+  "outside_cone": 25781,
+  "outside_cone_kept": 25761,
+  "outside_cone_kept_fraction": 0.4901815275716406,
+  "target_cone_declarations": 26773,
+  "target_cone_unique_keys": 26692,
+  "unit": "root-package compiled declaration records (module, Lean name); repeated copies counted",
+  "whole_module_rule_note": "Protects imported files, including empty files; does not itself protect declaration spans.",
+  "records_sha256": "c1bedeefe87ea35ae428fe0a7821ea716eac5e1027dcfd9b222ada67b9a4c072",
+  "raw_accounting": {
+    "path": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/accounting-after.json",
+    "sha256": "3dccaf0c5512e9c1b9950169849a7f7c34631ee445314f30ee557dd6eac07a78"
+  }
+}

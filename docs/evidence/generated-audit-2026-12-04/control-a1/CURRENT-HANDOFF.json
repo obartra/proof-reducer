@@ -1,0 +1,28 @@
+{
+  "status": "Nonvanishing admission attempt active; no other heavy job",
+  "updated_at": 1796405164.004965,
+  "repo": "${HOME}/repos/proof-reducer-stage1-generated-audit",
+  "branch": "codex/stage1-generated-audit",
+  "pr": 12,
+  "stack_on_pr": 11,
+  "head": "621a58d",
+  "stage1_tree": "96556bc019aa887fe653a016cc4e11c822d26f79",
+  "workflow_run": 47382585759,
+  "run_root": "${HOME}/stage1-runs/generated-g-1204",
+  "policy": "${HOME}/stage1-runs/generated-g-1204/block-policy.json",
+  "project_spec": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A1-spec.json",
+  "baseline": "${HOME}/stage1-runs/overnight-1201/nonvanishing-closure-retained",
+  "accepted": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery",
+  "references": "${HOME}/stage1-runs/reference-1202/nonvanishing-reference-v9",
+  "cone": "${HOME}/stage1-runs/overnight-1201/workblock-1201/nonvanishing-declarations",
+  "notes": [
+    "No baseline/cone builds",
+    "No merges",
+    "No GRH run",
+    "No protected erases",
+    "36GiB aggregate RSS hard limit;4threads",
+    "15GB hardfloor;11GBshutdownreserve;27GBouterstop",
+    "Run retained-tiny-audit-434 and retained-tiny-audit-resume-434 serially before project",
+    "All .setup.json files remain protected"
+  ]
+}

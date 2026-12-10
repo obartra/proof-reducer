@@ -1,0 +1,29 @@
+{
+  "commands": 189,
+  "helper_sha256": "70126034d8390f8462776bf5dd1901c82c69a20bb91c1278e0f084f16e0fe855",
+  "no_source_elaboration": true,
+  "output": "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-output.json",
+  "output_sha256": "a0d071d8dbc20610580a06cc561f8939823239c18c76bd6192fa6cb22f4c48dc",
+  "parsed": 155,
+  "receipt": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage1-ref/stage1/ReferenceSyntax.lean",
+      "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-request.json",
+      "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-output.json"
+    ],
+    "exit_code": 0,
+    "log": "1796253904292673000-parse-reference-syntax.log",
+    "log_sha256": "651f0daa0b0f5a26b22e6738f987d33c1373c41a81c9a031fe246f79965f5a90",
+    "minimum_free_bytes": 58840322048,
+    "peak_rss_bytes": 8862515200,
+    "step": "parse-reference-syntax",
+    "stopped": null,
+    "wall_seconds": 58.775263084011385
+  },
+  "request": "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-request.json",
+  "request_sha256": "3ff1fde0ae3b8cad54180186955f1afadd5d4665e9268d3e00568246e6164f7a"
+}

@@ -1,0 +1,29 @@
+{
+  "project": "nonvanishing",
+  "source_commands_accepted": 0,
+  "source_anchor_records_removed": 0,
+  "compiled_records_net_removed": 0,
+  "compiled_records_disappeared": 0,
+  "compiled_records_appeared": 0,
+  "generated_changes_in_new_pass": {},
+  "generated_families_in_new_pass": {},
+  "generated_change_events": 0,
+  "generated_distinct_keys": 0,
+  "retained_source_helper_change_events": 0,
+  "source_inventory_rechecked": true,
+  "baseline_and_current_reused": true,
+  "mapping_sha256": "a3257ff436efb587ed6dad55accd9e4a8baeb46556fc0666ba5e81a8b08039b7",
+  "plan_sha256": "e3f75011d58a7c524d4f0bf4ea0f82b097b580341de83ee4f911e39e793ca8c6",
+  "delta_receipt": {
+    "schema": 1,
+    "rule": "source-exact-generated-audit-v1",
+    "passed": true,
+    "expected_sha256": "2cf5693cb5738416224808cb9df4c0411a4591fac548d35ae640d0b1c6969859",
+    "candidate_sha256": "ce6be7e30a0c4e84c9fafde3fa36b4cc450e7a2df80252c7021e1ec71f4585d0",
+    "generated_changes": [],
+    "change_counts": {},
+    "family_counts": {},
+    "records_before": 49092,
+    "records_after": 49092
+  }
+}

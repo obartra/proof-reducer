@@ -1,0 +1,5375 @@
+{
+  "commands": 300,
+  "edits": [
+    {
+      "end": 9350,
+      "keys": [
+        [
+          "New",
+          "evalAt_adeleOfLocal_of_notMem"
+        ]
+      ],
+      "module": "Lib.Adelic.Adeles.SemilocalProducts",
+      "start": 9209,
+      "whole": false
+    },
+    {
+      "end": 15030,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "toAlgForm_eq_toAlgFormFun"
+        ]
+      ],
+      "module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+      "start": 14345,
+      "whole": false
+    },
+    {
+      "end": 5925,
+      "keys": [
+        [
+          "New",
+          "evalClassReps_apply"
+        ]
+      ],
+      "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+      "start": 5702,
+      "whole": false
+    },
+    {
+      "end": 15426,
+      "keys": [
+        [
+          "New",
+          "freeLevelEquiv_apply"
+        ]
+      ],
+      "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+      "start": 15004,
+      "whole": false
+    },
+    {
+      "end": 15918,
+      "keys": [
+        [
+          "New",
+          "freeLevelEquiv_symm_apply"
+        ]
+      ],
+      "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+      "start": 15428,
+      "whole": false
+    },
+    {
+      "end": 22139,
+      "keys": [
+        [
+          "New",
+          "highestVector_cyclic"
+        ]
+      ],
+      "module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+      "start": 21225,
+      "whole": false
+    },
+    {
+      "end": 7880,
+      "keys": [
+        [
+          "New",
+          "card_classAut_mul_mul"
+        ],
+        [
+          "New",
+          "card_classAut_mul_mul",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "card_classAut_mul_mul",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "card_classAut_mul_mul",
+          "_simp_1_3"
+        ],
+        [
+          "New",
+          "card_classAut_mul_mul",
+          "_simp_1_4"
+        ],
+        [
+          "New",
+          "card_classAut_mul_mul",
+          "_simp_1_5"
+        ],
+        [
+          "New",
+          "card_classAut_mul_mul",
+          "_simp_1_6"
+        ],
+        [
+          "New",
+          "card_classAut_mul_mul",
+          "_simp_1_7"
+        ]
+      ],
+      "module": "Lib.Adelic.Hecke.Basic",
+      "start": 6996,
+      "whole": false
+    },
+    {
+      "end": 8799,
+      "keys": [
+        [
+          "New",
+          "classSum_eq_finsum_of_rep"
+        ]
+      ],
+      "module": "Lib.Adelic.Hecke.Basic",
+      "start": 7882,
+      "whole": false
+    },
+    {
+      "end": 25666,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "vecAtPoint_apply"
+        ]
+      ],
+      "module": "Lib.Adelic.Unitary.Defs",
+      "start": 25570,
+      "whole": false
+    },
+    {
+      "end": 15640,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "card_eq_of_perp_subset"
+        ],
+        [
+          "New",
+          "Space",
+          "card_eq_of_perp_subset",
+          "_proof_1_1"
+        ]
+      ],
+      "module": "Lib.Adelic.Witt.IwasawaDecomposition",
+      "start": 12950,
+      "whole": false
+    },
+    {
+      "end": 18759,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "exists_splitting_of_perp_eq"
+        ],
+        [
+          "New",
+          "Space",
+          "exists_splitting_of_perp_eq",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Space",
+          "exists_splitting_of_perp_eq",
+          "_simp_1_2"
+        ]
+      ],
+      "module": "Lib.Adelic.Witt.IwasawaDecomposition",
+      "start": 15642,
+      "whole": false
+    },
+    {
+      "end": 38270,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "Splitting",
+          "exists_mem_maxCompact_actsOnFrame_and_eq_one"
+        ],
+        [
+          "New",
+          "Space",
+          "Splitting",
+          "exists_mem_maxCompact_actsOnFrame_and_eq_one",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Space",
+          "Splitting",
+          "exists_mem_maxCompact_actsOnFrame_and_eq_one",
+          "_simp_1_2"
+        ]
+      ],
+      "module": "Lib.Adelic.Witt.IwasawaDecomposition",
+      "start": 35493,
+      "whole": false
+    },
+    {
+      "end": 8333,
+      "keys": [
+        [
+          "New",
+          "CMLattice",
+          "rescale_translatedY_mem_and_rescale_theta_eq"
+        ]
+      ],
+      "module": "Lib.CM.Integrality.IsogenyIntegrality",
+      "start": 7029,
+      "whole": false
+    },
+    {
+      "end": 23999,
+      "keys": [
+        [
+          "New",
+          "IsAppellHumbert",
+          "thetaSpace_two_eq_span"
+        ]
+      ],
+      "module": "Lib.CM.Sigma.Basic",
+      "start": 23160,
+      "whole": false
+    },
+    {
+      "end": 6369,
+      "keys": [
+        [
+          "New",
+          "AutChar",
+          "HasWeight",
+          "spaceChar_apply_of_snd_eq_one"
+        ]
+      ],
+      "module": "Lib.ClassField.Avatar.HeckeBaseChange",
+      "start": 5483,
+      "whole": false
+    },
+    {
+      "end": 37156,
+      "keys": [
+        [
+          "New",
+          "Cohomology",
+          "\u03c5_star_eq_inv_and_apply_eq"
+        ]
+      ],
+      "module": "Lib.ClassField.Global.CMSplittingCharacters",
+      "start": 35881,
+      "whole": false
+    },
+    {
+      "end": 31296,
+      "keys": [
+        [
+          "New",
+          "IsLargeLevel",
+          "SplitPlaces",
+          "hasFewCocycles_of_isHigmanProjective"
+        ]
+      ],
+      "module": "Lib.ClassField.GreenbergWiles.CocycleCounts",
+      "start": 30321,
+      "whole": false
+    },
+    {
+      "end": 11639,
+      "keys": [
+        [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy"
+        ],
+        [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy",
+          "_proof_1"
+        ],
+        [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy",
+          "_simp_1"
+        ],
+        [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy",
+          "eq_1"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.AlgebraicValues",
+      "start": 10610,
+      "whole": false
+    },
+    {
+      "end": 12028,
+      "keys": [
+        [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy_apply"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.AlgebraicValues",
+      "start": 11641,
+      "whole": false
+    },
+    {
+      "end": 12332,
+      "keys": [
+        [
+          "New",
+          "AlgHeckeChar",
+          "conjugateBy_exponent"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.AlgebraicValues",
+      "start": 12030,
+      "whole": false
+    },
+    {
+      "end": 20523,
+      "keys": [
+        [
+          "New",
+          "card_u1_classGroup_dvd_classNumber"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.Basic",
+      "start": 18905,
+      "whole": false
+    },
+    {
+      "end": 42234,
+      "keys": [
+        [
+          "New",
+          "AutChar",
+          "HasWeight",
+          "isOfFinOrder_apply"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.Basic",
+      "start": 41708,
+      "whole": false
+    },
+    {
+      "end": 1276,
+      "keys": [
+        [
+          "New",
+          "divStar_eq_iff"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 1068,
+      "whole": false
+    },
+    {
+      "end": 1448,
+      "keys": [
+        [
+          "New",
+          "divStar_eq_one_iff"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 1278,
+      "whole": false
+    },
+    {
+      "end": 4103,
+      "keys": [
+        [
+          "New",
+          "HeckeChar",
+          "exists_baseChange_eq"
+        ],
+        [
+          "New",
+          "HeckeChar",
+          "exists_baseChange_eq",
+          "match_1_1"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 1473,
+      "whole": false
+    },
+    {
+      "end": 4529,
+      "keys": [
+        [
+          "New",
+          "HeckeChar",
+          "exists_baseChange_iff"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 4105,
+      "whole": false
+    },
+    {
+      "end": 5010,
+      "keys": [
+        [
+          "New",
+          "HeckeChar",
+          "IsSplitting"
+        ],
+        [
+          "New",
+          "HeckeChar",
+          "IsSplitting",
+          "_proof_1"
+        ],
+        [
+          "New",
+          "HeckeChar",
+          "IsSplitting",
+          "_proof_2"
+        ],
+        [
+          "New",
+          "HeckeChar",
+          "IsSplitting",
+          "eq_1"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 4531,
+      "whole": false
+    },
+    {
+      "end": 5224,
+      "keys": [
+        [
+          "New",
+          "AutChar",
+          "spaceChar_eq_iff"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 5093,
+      "whole": false
+    },
+    {
+      "end": 6291,
+      "keys": [
+        [
+          "New",
+          "HeckeChar",
+          "isSplitting_iff"
+        ],
+        [
+          "New",
+          "HeckeChar",
+          "isSplitting_iff",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 5226,
+      "whole": false
+    },
+    {
+      "end": 6635,
+      "keys": [
+        [
+          "New",
+          "HeckeChar",
+          "IsSplitting",
+          "autChar"
+        ],
+        [
+          "New",
+          "HeckeChar",
+          "IsSplitting",
+          "autChar",
+          "_proof_1"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 6293,
+      "whole": false
+    },
+    {
+      "end": 6785,
+      "keys": [
+        [
+          "New",
+          "AutChar",
+          "spaceChar_autChar"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 6637,
+      "whole": false
+    },
+    {
+      "end": 7665,
+      "keys": [
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow",
+          "_simp_1_3"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow",
+          "_simp_1_4"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow",
+          "_simp_1_5"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow",
+          "_simp_1_6"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow",
+          "_simp_1_7"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_inv_mul_upsilonU1_pow",
+          "_simp_1_8"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 7122,
+      "whole": false
+    },
+    {
+      "end": 9014,
+      "keys": [
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar",
+          "_simp_1_3"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar",
+          "_simp_1_4"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar",
+          "_simp_1_5"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar",
+          "_simp_1_6"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar",
+          "_simp_1_7"
+        ],
+        [
+          "New",
+          "AutChar",
+          "spaceChar_stdChar",
+          "_simp_1_8"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 8190,
+      "whole": false
+    },
+    {
+      "end": 10804,
+      "keys": [
+        [
+          "New",
+          "AutChar",
+          "inv_spaceChar_rankTwist_inv"
+        ]
+      ],
+      "module": "Lib.ClassField.HeckeCharacter.SplittingCharacters",
+      "start": 10050,
+      "whole": false
+    },
+    {
+      "end": 48418,
+      "keys": [
+        [
+          "New",
+          "IsPlaceOver",
+          "ramificationIdx_eq_one_of_inertiaGroup_le"
+        ]
+      ],
+      "module": "Lib.ClassField.Places.DecompositionCompletion",
+      "start": 47812,
+      "whole": false
+    },
+    {
+      "end": 49093,
+      "keys": [
+        [
+          "New",
+          "IsPlaceOver",
+          "relIndex_decompGroup_eq"
+        ]
+      ],
+      "module": "Lib.ClassField.Places.DecompositionCompletion",
+      "start": 48420,
+      "whole": false
+    },
+    {
+      "end": 29715,
+      "keys": [
+        [
+          "New",
+          "placeOfEmbExtension_mem_adjoin"
+        ],
+        [
+          "New",
+          "placeOfEmbExtension_mem_adjoin",
+          "match_1_1"
+        ]
+      ],
+      "module": "Lib.ClassField.Places.ValuationSubrings",
+      "start": 29393,
+      "whole": false
+    },
+    {
+      "end": 45847,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "map_cup_symbolClass_eq_map_symbolClass"
+        ]
+      ],
+      "module": "Lib.Cohomology.Hodge.GrothendieckSymbol",
+      "start": 45201,
+      "whole": false
+    },
+    {
+      "end": 11731,
+      "keys": [
+        [
+          "_private",
+          "Lib",
+          "Cohomology",
+          "Hodge",
+          "Site",
+          0,
+          "New",
+          "Variety",
+          "HodgeTest",
+          "baseProj_apply"
+        ]
+      ],
+      "module": "Lib.Cohomology.Hodge.Site",
+      "start": 11619,
+      "whole": false
+    },
+    {
+      "end": 12037,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "projSpace",
+          "isUnit_and_exists_eq_affinePoint_of_mul_eq_zero"
+        ]
+      ],
+      "module": "Lib.Cohomology.PointClass.ProjectiveSpace",
+      "start": 11209,
+      "whole": false
+    },
+    {
+      "end": 61673,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "TorsionCoeff",
+          "lineBasis_true"
+        ]
+      ],
+      "module": "Lib.Cohomology.ProjectiveLine.ChernClass",
+      "start": 61557,
+      "whole": false
+    },
+    {
+      "end": 3517,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "absIntegrallyClosedSubrings",
+          "extendedIdeal_eq_map_toRingHom"
+        ]
+      ],
+      "module": "Lib.Cohomology.ProperBaseChange.SubringSplitting",
+      "start": 3262,
+      "whole": false
+    },
+    {
+      "end": 4300,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "absIntegrallyClosedSubrings",
+          "quotientFunctor_map_mk"
+        ]
+      ],
+      "module": "Lib.Cohomology.ProperBaseChange.SubringSplitting",
+      "start": 3881,
+      "whole": false
+    },
+    {
+      "end": 23427,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "FloorGroups",
+          "bijOn_mulVec_eStar"
+        ],
+        [
+          "New",
+          "Floors",
+          "FloorGroups",
+          "bijOn_mulVec_eStar",
+          "match_1_1"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Bruhat.FloorMeasures",
+      "start": 20811,
+      "whole": false
+    },
+    {
+      "end": 26934,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "FloorGroups",
+          "existsUnique_prod_of_mem_unipotentBelow"
+        ],
+        [
+          "New",
+          "Floors",
+          "FloorGroups",
+          "existsUnique_prod_of_mem_unipotentBelow",
+          "match_1_1"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Bruhat.FloorMeasures",
+      "start": 23922,
+      "whole": false
+    },
+    {
+      "end": 27378,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "FloorGroups",
+          "existsUnique_prod_of_mem_besselU"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Bruhat.FloorMeasures",
+      "start": 26936,
+      "whole": false
+    },
+    {
+      "end": 35171,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "middleVector"
+        ],
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "middleVector",
+          "eq_1"
+        ],
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "middleVector",
+          "eq_2"
+        ],
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "middleVector",
+          "eq_3"
+        ],
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "middleVector",
+          "match_1"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Bruhat.FloorMeasures",
+      "start": 34885,
+      "whole": false
+    },
+    {
+      "end": 37479,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "col_floorBasis"
+        ],
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "col_floorBasis",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Floors",
+          "HyperbolicBasis",
+          "col_floorBasis",
+          "match_1"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Bruhat.FloorMeasures",
+      "start": 36489,
+      "whole": false
+    },
+    {
+      "end": 34825,
+      "keys": [
+        [
+          "New",
+          "Orbital",
+          "integrable_dsCoeff_conj"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Character.FormalDegree",
+      "start": 32732,
+      "whole": false
+    },
+    {
+      "end": 33661,
+      "keys": [
+        [
+          "New",
+          "isOpen_splittable"
+        ],
+        [
+          "New",
+          "isOpen_splittable",
+          "match_1_1"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction",
+      "start": 33210,
+      "whole": false
+    },
+    {
+      "end": 39568,
+      "keys": [
+        [
+          "New",
+          "analyticOnNhd_splitCoeff"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction",
+      "start": 38454,
+      "whole": false
+    },
+    {
+      "end": 47429,
+      "keys": [
+        [
+          "New",
+          "HCParam",
+          "HasLargeGap",
+          "isUnitaryCasimirGe_dsAction"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability",
+      "start": 46540,
+      "whole": false
+    },
+    {
+      "end": 20873,
+      "keys": [
+        [
+          "New",
+          "IsBlockRule",
+          "neg_signs"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Theta.BlockRule",
+      "start": 20139,
+      "whole": false
+    },
+    {
+      "end": 16705,
+      "keys": [
+        [
+          "New",
+          "FockDualPair",
+          "oscRows_apply"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Theta.FockDualPair",
+      "start": 16552,
+      "whole": false
+    },
+    {
+      "end": 42386,
+      "keys": [
+        [
+          "New",
+          "IsJointHarmonic",
+          "exists_eq_smul_of_column_weight"
+        ]
+      ],
+      "module": "Lib.DiscreteSeries.Theta.FockJointHarmonics",
+      "start": 41189,
+      "whole": false
+    },
+    {
+      "end": 70272,
+      "keys": [
+        [
+          "New",
+          "IsDualPairing",
+          "ofAlgForm_apply"
+        ]
+      ],
+      "module": "Lib.GLn.Dual",
+      "start": 69926,
+      "whole": false
+    },
+    {
+      "end": 23435,
+      "keys": [
+        [
+          "New",
+          "sum_weylGram_smul_eq_weylKernel_of_exists"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.Basic",
+      "start": 21560,
+      "whole": false
+    },
+    {
+      "end": 12231,
+      "keys": [
+        [
+          "New",
+          "firstColumnExponent_injective"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.GramMatrix",
+      "start": 11993,
+      "whole": false
+    },
+    {
+      "end": 13180,
+      "keys": [
+        [
+          "New",
+          "multinomialMonomial"
+        ],
+        [
+          "New",
+          "multinomialMonomial",
+          "eq_1"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.GramMatrix",
+      "start": 12758,
+      "whole": false
+    },
+    {
+      "end": 18975,
+      "keys": [
+        [
+          "New",
+          "exists_toPoly_eq_sum_multinomialMonomial"
+        ],
+        [
+          "New",
+          "exists_toPoly_eq_sum_multinomialMonomial",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "exists_toPoly_eq_sum_multinomialMonomial",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "exists_toPoly_eq_sum_multinomialMonomial",
+          "_simp_1_3"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.GramMatrix",
+      "start": 15423,
+      "whole": false
+    },
+    {
+      "end": 21538,
+      "keys": [
+        [
+          "New",
+          "toPoly_mem_span_multinomialMonomial_iff"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.GramMatrix",
+      "start": 18977,
+      "whole": false
+    },
+    {
+      "end": 37902,
+      "keys": [
+        [
+          "New",
+          "GL",
+          "comulMatrix_isometry_and_equivariant"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.GramMatrix",
+      "start": 37163,
+      "whole": false
+    },
+    {
+      "end": 13785,
+      "keys": [
+        [
+          "New",
+          "nablaCombination_schur_row"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.TensorModel",
+      "start": 13162,
+      "whole": false
+    },
+    {
+      "end": 20547,
+      "keys": [
+        [
+          "New",
+          "exists_fillingMatrix_mulVec_eq_iff_mem_span"
+        ]
+      ],
+      "module": "Lib.GLn.SchurModule.TensorModel",
+      "start": 18951,
+      "whole": false
+    },
+    {
+      "end": 8874,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "tateTwist_apply"
+        ]
+      ],
+      "module": "Lib.GaloisRep.Main.SelmerModules",
+      "start": 8511,
+      "whole": false
+    },
+    {
+      "end": 14384,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "eq_bot_or_eq_top_of_span_eq_top"
+        ]
+      ],
+      "module": "Lib.GaloisRep.Pseudocharacter.Pseudorepresentations",
+      "start": 12588,
+      "whole": false
+    },
+    {
+      "end": 18319,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "exists_eq_smul_of_conj_eq"
+        ]
+      ],
+      "module": "Lib.GaloisRep.Pseudocharacter.Pseudorepresentations",
+      "start": 14386,
+      "whole": false
+    },
+    {
+      "end": 3885,
+      "keys": [
+        [
+          "New",
+          "DiscreteModule",
+          "TrivialOn",
+          "conj_apply_eq_of_mk_eq"
+        ]
+      ],
+      "module": "Lib.General.Algebra.CartanMap",
+      "start": 3290,
+      "whole": false
+    },
+    {
+      "end": 4629,
+      "keys": [
+        [
+          "New",
+          "DiscreteModule",
+          "TrivialOn",
+          "isHigmanProjective_iff"
+        ]
+      ],
+      "module": "Lib.General.Algebra.CartanMap",
+      "start": 3887,
+      "whole": false
+    },
+    {
+      "end": 4073,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "Comparison",
+          "pull\u2097_apply"
+        ]
+      ],
+      "module": "Lib.General.Algebra.CohomologyBaseChange",
+      "start": 3863,
+      "whole": false
+    },
+    {
+      "end": 4421,
+      "keys": [
+        [
+          "New",
+          "IsIrreducibleChar",
+          "classInner_self"
+        ]
+      ],
+      "module": "Lib.General.Groups.CharacterTheory",
+      "start": 4315,
+      "whole": false
+    },
+    {
+      "end": 9392,
+      "keys": [
+        [
+          "New",
+          "LeFibreMeasure",
+          "mono"
+        ]
+      ],
+      "module": "Lib.General.Measure.FibreMeasure",
+      "start": 8915,
+      "whole": false
+    },
+    {
+      "end": 41357,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "mem_imSkewLattice"
+        ]
+      ],
+      "module": "Lib.General.NumberTheory.LatticeCovolumes",
+      "start": 41034,
+      "whole": false
+    },
+    {
+      "end": 19217,
+      "keys": [
+        [
+          "New",
+          "CoeffRing",
+          "normLength_natCast_of_irreducible"
+        ]
+      ],
+      "module": "Lib.General.NumberTheory.PadicLimitsValuation",
+      "start": 18858,
+      "whole": false
+    },
+    {
+      "end": 28648,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "TateTwist",
+          "smallPart_spec"
+        ]
+      ],
+      "module": "Lib.PadicHodge.ArtinSchreierSequence",
+      "start": 27090,
+      "whole": false
+    },
+    {
+      "end": 56919,
+      "keys": [
+        [
+          "New",
+          "Period",
+          "isPotentiallyCrystalline_of_unramified_char"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Characters",
+      "start": 55628,
+      "whole": false
+    },
+    {
+      "end": 13029,
+      "keys": [
+        [
+          "New",
+          "Period",
+          "IsPotentiallyCrystalline",
+          "linearFrob_eq"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Crystalline.Basic",
+      "start": 12365,
+      "whole": false
+    },
+    {
+      "end": 14248,
+      "keys": [
+        [
+          "New",
+          "Period",
+          "isKilledBy_iff"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Crystalline.Basic",
+      "start": 13876,
+      "whole": false
+    },
+    {
+      "end": 14532,
+      "keys": [
+        [
+          "New",
+          "Period",
+          "IsKilledBy",
+          "isPotentiallyCrystalline"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Crystalline.Basic",
+      "start": 14250,
+      "whole": false
+    },
+    {
+      "end": 14872,
+      "keys": [
+        [
+          "New",
+          "Period",
+          "IsKilledBy",
+          "eval\u2082_eq_zero"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Crystalline.Basic",
+      "start": 14534,
+      "whole": false
+    },
+    {
+      "end": 17904,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "adjoinEDivP"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.Bicommutant",
+      "start": 17649,
+      "whole": false
+    },
+    {
+      "end": 18201,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "adjoinEDivP_le_bicommutant"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.Bicommutant",
+      "start": 17906,
+      "whole": false
+    },
+    {
+      "end": 18717,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "adjoinEDivPClosure"
+        ],
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "adjoinEDivPClosure",
+          "eq_1"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.Bicommutant",
+      "start": 18203,
+      "whole": false
+    },
+    {
+      "end": 21169,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "extendedCoord_oneIndex_aeval_mem_adjoinEDivP"
+        ],
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "extendedCoord_oneIndex_aeval_mem_adjoinEDivP",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.Bicommutant",
+      "start": 18719,
+      "whole": false
+    },
+    {
+      "end": 23839,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "adjoinEDivPClosure_eq_bicommutant"
+        ],
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "adjoinEDivPClosure_eq_bicommutant",
+          "_simp_1_2"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.Bicommutant",
+      "start": 21171,
+      "whole": false
+    },
+    {
+      "end": 14324,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "fixesThetaZ_iff"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.Charts",
+      "start": 14203,
+      "whole": false
+    },
+    {
+      "end": 53766,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "valueFieldPoints_frobKisinAinf_eq_span"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.FrameTheorem",
+      "start": 52564,
+      "whole": false
+    },
+    {
+      "end": 54756,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "free_kisinModule"
+        ]
+      ],
+      "module": "Lib.PadicHodge.Kisin.FrameTheorem",
+      "start": 54139,
+      "whole": false
+    },
+    {
+      "end": 4858,
+      "keys": [
+        [
+          "New",
+          "Period",
+          "mem_amaxImage_iff"
+        ]
+      ],
+      "module": "Lib.PadicHodge.PeriodRings.CrystallineRings",
+      "start": 4746,
+      "whole": false
+    },
+    {
+      "end": 12186,
+      "keys": [
+        [
+          "New",
+          "Period",
+          "frobEnd_tPeriodAmax"
+        ]
+      ],
+      "module": "Lib.PadicHodge.PeriodRings.DeRhamPeriods",
+      "start": 12031,
+      "whole": false
+    },
+    {
+      "end": 6833,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "mem_S_of_E_pow_mul_mem_bicommutant"
+        ]
+      ],
+      "module": "Lib.PadicHodge.RadiusLemma",
+      "start": 5853,
+      "whole": false
+    },
+    {
+      "end": 8039,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "exists_E_pow_mul_eq_tau_pow_mul_iff"
+        ],
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "exists_E_pow_mul_eq_tau_pow_mul_iff",
+          "match_1_1"
+        ],
+        [
+          "New",
+          "Lift",
+          "Chart",
+          "exists_E_pow_mul_eq_tau_pow_mul_iff",
+          "match_1_3"
+        ]
+      ],
+      "module": "Lib.PadicHodge.RadiusLemma",
+      "start": 6835,
+      "whole": false
+    },
+    {
+      "end": 22587,
+      "keys": [
+        [
+          "New",
+          "IsLieChart",
+          "tangentCoords_smul"
+        ]
+      ],
+      "module": "Lib.Shimura.AbelianScheme.TangentCoordinates",
+      "start": 21976,
+      "whole": false
+    },
+    {
+      "end": 32938,
+      "keys": [
+        [
+          "New",
+          "IsInfinitesimal",
+          "eq_zero_of_nsmul_eq_zero"
+        ]
+      ],
+      "module": "Lib.Shimura.AbelianScheme.TangentCoordinates",
+      "start": 32361,
+      "whole": false
+    },
+    {
+      "end": 3343,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "ellAdicCohom",
+          "frobEnd_app"
+        ]
+      ],
+      "module": "Lib.Shimura.CongruenceRelation.EichlerShimura",
+      "start": 3012,
+      "whole": false
+    },
+    {
+      "end": 10060,
+      "keys": [
+        [
+          "New",
+          "GaloisRep",
+          "IsSplitPrimeToDisc",
+          "prime_q"
+        ]
+      ],
+      "module": "Lib.Shimura.HeckeTower.HeckeData",
+      "start": 9743,
+      "whole": false
+    },
+    {
+      "end": 10475,
+      "keys": [
+        [
+          "New",
+          "GaloisRep",
+          "IsSplitPrimeToDisc",
+          "q_mem_asIdeal_iff"
+        ]
+      ],
+      "module": "Lib.Shimura.HeckeTower.HeckeData",
+      "start": 10062,
+      "whole": false
+    },
+    {
+      "end": 17888,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "IsSafe",
+          "level_notMem_asIdeal"
+        ]
+      ],
+      "module": "Lib.Shimura.HeckeTower.HeckeData",
+      "start": 17652,
+      "whole": false
+    },
+    {
+      "end": 18296,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "IsSafe",
+          "level_notMem_asIdeal_of_below_eq_star"
+        ]
+      ],
+      "module": "Lib.Shimura.HeckeTower.HeckeData",
+      "start": 17890,
+      "whole": false
+    },
+    {
+      "end": 20829,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "heckeAlgebra",
+          "val_mem_spanOn"
+        ]
+      ],
+      "module": "Lib.Shimura.HeckeTower.HeckeData",
+      "start": 20602,
+      "whole": false
+    },
+    {
+      "end": 21188,
+      "keys": [
+        [
+          "New",
+          "Variety",
+          "heckeAlgebra",
+          "val_mem_fixedToEigen"
+        ]
+      ],
+      "module": "Lib.Shimura.HeckeTower.HeckeData",
+      "start": 20831,
+      "whole": false
+    },
+    {
+      "end": 11787,
+      "keys": [
+        [
+          "New",
+          "PEL",
+          "HasClassLaws",
+          "parallelogramLaw"
+        ]
+      ],
+      "module": "Lib.Shimura.ThetaModuli.PELThetaTori",
+      "start": 11704,
+      "whole": false
+    },
+    {
+      "end": 12079,
+      "keys": [
+        [
+          "New",
+          "PEL",
+          "HasClassLaws",
+          "pairing_smul_beta"
+        ]
+      ],
+      "module": "Lib.Shimura.ThetaModuli.PELThetaTori",
+      "start": 11789,
+      "whole": false
+    },
+    {
+      "end": 12386,
+      "keys": [
+        [
+          "New",
+          "PEL",
+          "HasClassLaws",
+          "atPoint_eq"
+        ]
+      ],
+      "module": "Lib.Shimura.ThetaModuli.PELThetaTori",
+      "start": 12081,
+      "whole": false
+    },
+    {
+      "end": 5343,
+      "keys": [
+        [
+          "New",
+          "ThetaTori",
+          "ThetaTorus",
+          "IsRiemannTuple",
+          "sum_star_fst_mul_fst"
+        ]
+      ],
+      "module": "Lib.Shimura.ThetaNormality.RiemannRelation",
+      "start": 5088,
+      "whole": false
+    },
+    {
+      "end": 5579,
+      "keys": [
+        [
+          "New",
+          "ThetaTori",
+          "ThetaTorus",
+          "IsRiemannTuple",
+          "sum_star_fst_mul_snd"
+        ]
+      ],
+      "module": "Lib.Shimura.ThetaNormality.RiemannRelation",
+      "start": 5345,
+      "whole": false
+    },
+    {
+      "end": 12494,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "IntegralPlace",
+          "classGaussSum_one_zero_eq_one"
+        ]
+      ],
+      "module": "Lib.SiegelWeil.OneVector.SemilocalDensityBounds",
+      "start": 11309,
+      "whole": false
+    },
+    {
+      "end": 15711,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "IntegralPlace",
+          "one_add_enorm_measure_intVectors_sub_one_le"
+        ],
+        [
+          "New",
+          "Floors",
+          "IntegralPlace",
+          "one_add_enorm_measure_intVectors_sub_one_le",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "Lib.SiegelWeil.OneVector.SemilocalDensityBounds",
+      "start": 12496,
+      "whole": false
+    },
+    {
+      "end": 3642,
+      "keys": [
+        [
+          "New",
+          "SiegelWeil",
+          "norm_negSourceFactor"
+        ]
+      ],
+      "module": "Lib.SiegelWeil.RallisInner.Doubling",
+      "start": 3500,
+      "whole": false
+    },
+    {
+      "end": 50401,
+      "keys": [
+        [
+          "New",
+          "SiegelWeil",
+          "vacuumCoeff_eq_spaceChar"
+        ]
+      ],
+      "module": "Lib.SiegelWeil.RallisInner.SharpData",
+      "start": 46366,
+      "whole": false
+    },
+    {
+      "end": 17746,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "dataInner_apply"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.AdelicRepresentation",
+      "start": 17681,
+      "whole": false
+    },
+    {
+      "end": 13395,
+      "keys": [
+        [
+          "New",
+          "stdLattice",
+          "semichar_eq_\u03c8f"
+        ],
+        [
+          "New",
+          "stdLattice",
+          "semichar_eq_\u03c8f",
+          "_proof_1_1"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.FiniteMultiplier",
+      "start": 11939,
+      "whole": false
+    },
+    {
+      "end": 36999,
+      "keys": [
+        [
+          "New",
+          "Heisenberg",
+          "IsVacuum",
+          "form_eq_mul_modelInner"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.HeisenbergModel",
+      "start": 36307,
+      "whole": false
+    },
+    {
+      "end": 9901,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "dataInner_boxProd"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.ProductsAndTransport",
+      "start": 9407,
+      "whole": false
+    },
+    {
+      "end": 21365,
+      "keys": [
+        [
+          "New",
+          "CoordChange",
+          "norm_map"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.ProductsAndTransport",
+      "start": 21020,
+      "whole": false
+    },
+    {
+      "end": 21836,
+      "keys": [
+        [
+          "New",
+          "semichar_finiteImage_eq_exp"
+        ],
+        [
+          "New",
+          "semichar_finiteImage_eq_exp",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.ThetaDictionary",
+      "start": 20233,
+      "whole": false
+    },
+    {
+      "end": 23436,
+      "keys": [
+        [
+          "New",
+          "exists_semichar_finiteImage_eq_neg_one_zpow"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.ThetaDictionary",
+      "start": 21838,
+      "whole": false
+    },
+    {
+      "end": 39971,
+      "keys": [
+        [
+          "New",
+          "Heisenberg",
+          "OrthogonalSum",
+          "norm_tmul"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.WeilOperators",
+      "start": 38982,
+      "whole": false
+    },
+    {
+      "end": 54749,
+      "keys": [
+        [
+          "New",
+          "Heisenberg",
+          "IsVacuum",
+          "norm_transport"
+        ]
+      ],
+      "module": "Lib.Weil.Construction.WeilOperators",
+      "start": 54301,
+      "whole": false
+    },
+    {
+      "end": 8457,
+      "keys": [
+        [
+          "New",
+          "stdChar"
+        ],
+        [
+          "New",
+          "stdChar",
+          "eq_1"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.Defs",
+      "start": 7998,
+      "whole": false
+    },
+    {
+      "end": 8804,
+      "keys": [
+        [
+          "New",
+          "stdChar_sum"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.Defs",
+      "start": 8459,
+      "whole": false
+    },
+    {
+      "end": 9304,
+      "keys": [
+        [
+          "New",
+          "stdChar_neg"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.Defs",
+      "start": 8806,
+      "whole": false
+    },
+    {
+      "end": 14515,
+      "keys": [
+        [
+          "New",
+          "stdKernel"
+        ],
+        [
+          "New",
+          "stdKernel",
+          "eq_1"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.Defs",
+      "start": 14104,
+      "whole": false
+    },
+    {
+      "end": 21636,
+      "keys": [
+        [
+          "New",
+          "stdKernel_sum_right"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.KernelLaws",
+      "start": 20741,
+      "whole": false
+    },
+    {
+      "end": 22534,
+      "keys": [
+        [
+          "New",
+          "stdKernel_sum_left"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.KernelLaws",
+      "start": 21638,
+      "whole": false
+    },
+    {
+      "end": 29949,
+      "keys": [
+        [
+          "New",
+          "exists_stdKernel_neg_left"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.KernelLaws",
+      "start": 27570,
+      "whole": false
+    },
+    {
+      "end": 21725,
+      "keys": [
+        [
+          "New",
+          "vacuumFn_mulVec_of_mem_maxCompact"
+        ],
+        [
+          "New",
+          "vacuumFn_mulVec_of_mem_maxCompact",
+          "match_1_1"
+        ],
+        [
+          "New",
+          "vacuumFn_mulVec_of_mem_maxCompact",
+          "match_1_3"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.WeilAction",
+      "start": 20158,
+      "whole": false
+    },
+    {
+      "end": 23912,
+      "keys": [
+        [
+          "New",
+          "weilMultiplier_mul_of_mem_maxCompact"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.WeilAction",
+      "start": 21727,
+      "whole": false
+    },
+    {
+      "end": 24714,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "dataInner_omega_of_mem_maxCompact"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.WeilAction",
+      "start": 23914,
+      "whole": false
+    },
+    {
+      "end": 34916,
+      "keys": [
+        [
+          "New",
+          "realPairWeil_vacVector"
+        ]
+      ],
+      "module": "Lib.Weil.DualPair.WeilAction",
+      "start": 33866,
+      "whole": false
+    },
+    {
+      "end": 9295,
+      "keys": [
+        [
+          "New",
+          "Fock",
+          "fockMatrixCoeff_raiseOp_lowerOp"
+        ]
+      ],
+      "module": "Lib.Weil.Fock.PolynomialVectors",
+      "start": 8499,
+      "whole": false
+    },
+    {
+      "end": 17011,
+      "keys": [
+        [
+          "New",
+          "negIf_true"
+        ]
+      ],
+      "module": "Lib.Weil.Lift",
+      "start": 16935,
+      "whole": false
+    },
+    {
+      "end": 17090,
+      "keys": [
+        [
+          "New",
+          "negIf_false"
+        ]
+      ],
+      "module": "Lib.Weil.Lift",
+      "start": 17013,
+      "whole": false
+    },
+    {
+      "end": 7733,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "commute_rho_schrodingerOp"
+        ],
+        [
+          "New",
+          "Space",
+          "commute_rho_schrodingerOp",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "Lib.Weil.MixedModel.NamedData",
+      "start": 6712,
+      "whole": false
+    },
+    {
+      "end": 14138,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "theta_integrated_polyVector_eq_integral_entireTheta"
+        ],
+        [
+          "New",
+          "Space",
+          "theta_integrated_polyVector_eq_integral_entireTheta",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "Lib.Weil.MixedModel.RealTheta",
+      "start": 12199,
+      "whole": false
+    },
+    {
+      "end": 52459,
+      "keys": [
+        [
+          "New",
+          "Space",
+          "Splitting",
+          "IsAdapted",
+          "slice_omega_eq_integral"
+        ]
+      ],
+      "module": "Lib.Weil.MixedModel.ZeroTerm",
+      "start": 50189,
+      "whole": false
+    },
+    {
+      "end": 35881,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "hasSum_constTerm"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.ConstantTerm",
+      "start": 34920,
+      "whole": false
+    },
+    {
+      "end": 18658,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "sourceFn_gramForm_mul_inclX"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.Equivariant",
+      "start": 17361,
+      "whole": false
+    },
+    {
+      "end": 6222,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_10"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_11"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_12"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_13"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_5"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_6"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_7"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_8"
+        ],
+        [
+          "New",
+          "Grading",
+          "shift_factor_mul_powerCoeff",
+          "_proof_1_9"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.StringPowers",
+      "start": 4554,
+      "whole": false
+    },
+    {
+      "end": 7201,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "shift_mulVec_stringPower"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.StringPowers",
+      "start": 6224,
+      "whole": false
+    },
+    {
+      "end": 9184,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "form_stringPower"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_12"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_13"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_14"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_15"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_16"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_17"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_simp_1_10"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_simp_1_11"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_simp_1_5"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_simp_1_6"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_simp_1_7"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_simp_1_8"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_stringPower",
+          "_simp_1_9"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.StringPowers",
+      "start": 7203,
+      "whole": false
+    },
+    {
+      "end": 9355,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "middlePower"
+        ],
+        [
+          "New",
+          "Grading",
+          "middlePower",
+          "eq_1"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.StringPowers",
+      "start": 9186,
+      "whole": false
+    },
+    {
+      "end": 9791,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "middlePower_eq_single"
+        ],
+        [
+          "New",
+          "Grading",
+          "middlePower_eq_single",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Grading",
+          "middlePower_eq_single",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Grading",
+          "middlePower_eq_single",
+          "_proof_1_4"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.StringPowers",
+      "start": 9357,
+      "whole": false
+    },
+    {
+      "end": 10577,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "middlePower_apply_eq_zero"
+        ],
+        [
+          "New",
+          "Grading",
+          "middlePower_apply_eq_zero",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Grading",
+          "middlePower_apply_eq_zero",
+          "_proof_1_2"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.StringPowers",
+      "start": 9793,
+      "whole": false
+    },
+    {
+      "end": 11191,
+      "keys": [
+        [
+          "New",
+          "Grading",
+          "form_middlePower"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_middlePower",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_middlePower",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Grading",
+          "form_middlePower",
+          "_proof_1_4"
+        ]
+      ],
+      "module": "Lib.Weil.Periods.StringPowers",
+      "start": 10579,
+      "whole": false
+    },
+    {
+      "end": 14647,
+      "keys": [
+        [
+          "New",
+          "Exchange",
+          "isPairEdge_of_isJointHarmonic"
+        ]
+      ],
+      "module": "Lib.Weil.Seesaw",
+      "start": 13535,
+      "whole": false
+    },
+    {
+      "end": 31855,
+      "keys": [
+        [
+          "New",
+          "DiscreteSeries",
+          "IsStationary",
+          "trace_eq_and_phase_eq"
+        ]
+      ],
+      "module": "New.Appendix.DiscreteSeries.Positions",
+      "start": 30727,
+      "whole": false
+    },
+    {
+      "end": 4676,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "withConjInv_true"
+        ]
+      ],
+      "module": "New.Congruences.FirstOrder.EvenClasses",
+      "start": 4582,
+      "whole": false
+    },
+    {
+      "end": 4797,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "withConjInv_false"
+        ]
+      ],
+      "module": "New.Congruences.FirstOrder.EvenClasses",
+      "start": 4678,
+      "whole": false
+    },
+    {
+      "end": 29001,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "exists_relations_det_eq_pow_mul_det"
+        ],
+        [
+          "New",
+          "Selmer",
+          "exists_relations_det_eq_pow_mul_det",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.Congruences.FirstOrder.FittingBlock",
+      "start": 24921,
+      "whole": false
+    },
+    {
+      "end": 25431,
+      "keys": [
+        [
+          "New",
+          "Patching",
+          "coe_firstEntry"
+        ]
+      ],
+      "module": "New.Congruences.FirstOrder.OnePrime",
+      "start": 25322,
+      "whole": false
+    },
+    {
+      "end": 31711,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "coboundary_eq_zero_of_apply_eq_zero"
+        ]
+      ],
+      "module": "New.Congruences.FirstOrder.RibetMatrices",
+      "start": 30866,
+      "whole": false
+    },
+    {
+      "end": 41757,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "mem_map_tiedRows_iff"
+        ],
+        [
+          "New",
+          "Selmer",
+          "mem_map_tiedRows_iff",
+          "_abel_1_2"
+        ],
+        [
+          "New",
+          "Selmer",
+          "mem_map_tiedRows_iff",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.Congruences.FirstOrder.RibetMatrices",
+      "start": 37720,
+      "whole": false
+    },
+    {
+      "end": 22409,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_map_hcParameter"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_map_hcParameter",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_map_hcParameter",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_map_hcParameter",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_map_hcParameter",
+          "_proof_1_5"
+        ]
+      ],
+      "module": "New.Congruences.GaloisRepresentations.BaseLevelOfLabel",
+      "start": 19952,
+      "whole": false
+    },
+    {
+      "end": 25662,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_range_add_map"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_range_add_map",
+          "_proof_1_5"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_range_add_map",
+          "_proof_1_6"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_range_add_map",
+          "_proof_1_7"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_range_add_map",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_range_add_map",
+          "_simp_1_3"
+        ],
+        [
+          "New",
+          "Selmer",
+          "normalisedJumps_eq_range_add_map",
+          "_simp_1_4"
+        ]
+      ],
+      "module": "New.Congruences.GaloisRepresentations.BaseLevelOfLabel",
+      "start": 22411,
+      "whole": false
+    },
+    {
+      "end": 28128,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_eq_bot_or_eq_top"
+        ]
+      ],
+      "module": "New.Congruences.GaloisRepresentations.SelmerHypotheses",
+      "start": 27347,
+      "whole": false
+    },
+    {
+      "end": 29985,
+      "keys": [
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique"
+        ],
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique",
+          "_simp_1_3"
+        ],
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique",
+          "_simp_1_4"
+        ],
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique",
+          "_simp_1_5"
+        ],
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique",
+          "_simp_1_6"
+        ],
+        [
+          "New",
+          "Selmer",
+          "IsMainSummandLike",
+          "eventually_lattice_unique",
+          "_simp_1_7"
+        ]
+      ],
+      "module": "New.Congruences.GaloisRepresentations.SelmerHypotheses",
+      "start": 28130,
+      "whole": false
+    },
+    {
+      "end": 35392,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "frobEUnit_zpow_smul_mem_withOrders_add_iff"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_simp_1_4"
+        ]
+      ],
+      "module": "New.Congruences.Lifting.ExponentLattices",
+      "start": 34682,
+      "whole": false
+    },
+    {
+      "end": 36350,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_withOrders_add_iff"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_withOrders_add_iff",
+          "_proof_1_4"
+        ]
+      ],
+      "module": "New.Congruences.Lifting.ExponentLattices",
+      "start": 35394,
+      "whole": false
+    },
+    {
+      "end": 36859,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_kisinLoc_iff"
+        ]
+      ],
+      "module": "New.Congruences.Lifting.ExponentLattices",
+      "start": 36352,
+      "whole": false
+    },
+    {
+      "end": 26499,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_withOrders_stdOrders_add_iff"
+        ]
+      ],
+      "module": "New.Congruences.Lifting.HodgeExpansion",
+      "start": 25792,
+      "whole": false
+    },
+    {
+      "end": 27936,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "prod_frobEUnit_zpow_smul_mem_kisinLoc_and_withOrders_iff"
+        ]
+      ],
+      "module": "New.Congruences.Lifting.HodgeExpansion",
+      "start": 26501,
+      "whole": false
+    },
+    {
+      "end": 30629,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "KummerChart",
+          "JumpLattice",
+          "frobEUnit_pow_smul_mem_frobKisinAinf_one"
+        ]
+      ],
+      "module": "New.Congruences.Lifting.HodgeExpansion",
+      "start": 29388,
+      "whole": false
+    },
+    {
+      "end": 2801,
+      "keys": [
+        [
+          "New",
+          "Lift",
+          "mem_twoWindows"
+        ],
+        [
+          "New",
+          "Lift",
+          "mem_twoWindows",
+          "_proof_1_1"
+        ]
+      ],
+      "module": "New.Congruences.Lifting.SidePoints",
+      "start": 2690,
+      "whole": false
+    },
+    {
+      "end": 14429,
+      "keys": [
+        [
+          "New",
+          "HasNormalForm",
+          "exists_of_norm_eq"
+        ],
+        [
+          "New",
+          "HasNormalForm",
+          "exists_of_norm_eq",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.Derivatives.Divisibility.NormalForm",
+      "start": 12601,
+      "whole": false
+    },
+    {
+      "end": 23656,
+      "keys": [
+        [
+          "New",
+          "Parameters",
+          "abs_log_deltaE_sub_log_rootDiscr_le"
+        ],
+        [
+          "New",
+          "Parameters",
+          "abs_log_deltaE_sub_log_rootDiscr_le",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.Derivatives.Field.ChosenPlaces",
+      "start": 21821,
+      "whole": false
+    },
+    {
+      "end": 48203,
+      "keys": [
+        [
+          "New",
+          "Parameters",
+          "betaKInE_mul_star_notMem_of_star_eq"
+        ]
+      ],
+      "module": "New.Derivatives.Field.PrimeDecomposition",
+      "start": 47553,
+      "whole": false
+    },
+    {
+      "end": 48716,
+      "keys": [
+        [
+          "New",
+          "Parameters",
+          "not_dvd_q\u2081_of_star_eq"
+        ]
+      ],
+      "module": "New.Derivatives.Field.PrimeDecomposition",
+      "start": 48205,
+      "whole": false
+    },
+    {
+      "end": 51858,
+      "keys": [
+        [
+          "New",
+          "Parameters",
+          "natCast_eq_neg_one_of_star_eq"
+        ],
+        [
+          "New",
+          "Parameters",
+          "natCast_eq_neg_one_of_star_eq",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Parameters",
+          "natCast_eq_neg_one_of_star_eq",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Parameters",
+          "natCast_eq_neg_one_of_star_eq",
+          "_simp_1_4"
+        ],
+        [
+          "New",
+          "Parameters",
+          "natCast_eq_neg_one_of_star_eq",
+          "_simp_1_5"
+        ]
+      ],
+      "module": "New.Derivatives.Field.PrimeDecomposition",
+      "start": 48718,
+      "whole": false
+    },
+    {
+      "end": 4364,
+      "keys": [
+        [
+          "New",
+          "IsResolution",
+          "sum_conj_mul"
+        ],
+        [
+          "New",
+          "IsResolution",
+          "sum_conj_mul",
+          "_simp_1_2"
+        ]
+      ],
+      "module": "New.Derivatives.FormalGroup.Resolution",
+      "start": 3249,
+      "whole": false
+    },
+    {
+      "end": 6429,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "norm_conj_piMBar_mul_jetScale_sq"
+        ]
+      ],
+      "module": "New.Derivatives.Sharpness.Cases",
+      "start": 5619,
+      "whole": false
+    },
+    {
+      "end": 6400,
+      "keys": [
+        [
+          "New",
+          "CMLattice",
+          "area_eq_of_a\u2081_eq"
+        ]
+      ],
+      "module": "New.Derivatives.Vacuum.Scale",
+      "start": 4982,
+      "whole": false
+    },
+    {
+      "end": 9792,
+      "keys": [
+        [
+          "New",
+          "Parameters",
+          "norm_jetScale_sq"
+        ]
+      ],
+      "module": "New.Derivatives.Vacuum.Scale",
+      "start": 8581,
+      "whole": false
+    },
+    {
+      "end": 6755,
+      "keys": [
+        [
+          "New",
+          "Parameters",
+          "isResolution_resolutionVectors_zeta_pow"
+        ]
+      ],
+      "module": "New.Derivatives.Vacuum.StandardDataProducts",
+      "start": 5956,
+      "whole": false
+    },
+    {
+      "end": 4615,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "triangleModulus_false"
+        ]
+      ],
+      "module": "New.Determinant.AuxiliaryForms.PathData",
+      "start": 4532,
+      "whole": false
+    },
+    {
+      "end": 4694,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "triangleModulus_true"
+        ]
+      ],
+      "module": "New.Determinant.AuxiliaryForms.PathData",
+      "start": 4617,
+      "whole": false
+    },
+    {
+      "end": 8849,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "gridChar_true"
+        ]
+      ],
+      "module": "New.Determinant.AuxiliaryForms.PathData",
+      "start": 8714,
+      "whole": false
+    },
+    {
+      "end": 8982,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "gridChar_false"
+        ]
+      ],
+      "module": "New.Determinant.AuxiliaryForms.PathData",
+      "start": 8851,
+      "whole": false
+    },
+    {
+      "end": 12851,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "Corner",
+          "IsTurn",
+          "newTuple_fst"
+        ]
+      ],
+      "module": "New.Determinant.AuxiliaryForms.Turns",
+      "start": 12723,
+      "whole": false
+    },
+    {
+      "end": 5254,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "CriticalPair",
+          "lRatioProd_eq_prod_norm_div"
+        ]
+      ],
+      "module": "New.Determinant.Chain.Moduli",
+      "start": 4623,
+      "whole": false
+    },
+    {
+      "end": 20678,
+      "keys": [
+        [
+          "New",
+          "Exchange",
+          "IsTriangle",
+          "exists_chainCommutes_and_chainAdjoint"
+        ]
+      ],
+      "module": "New.Determinant.Chain.TriangleNorms",
+      "start": 19118,
+      "whole": false
+    },
+    {
+      "end": 24266,
+      "keys": [
+        [
+          "New",
+          "Exchange",
+          "IsTriangle",
+          "ne_zero_of_squareCommutes"
+        ],
+        [
+          "New",
+          "Exchange",
+          "IsTriangle",
+          "ne_zero_of_squareCommutes",
+          "_proof_1_1"
+        ]
+      ],
+      "module": "New.Determinant.Chain.TriangleNorms",
+      "start": 23358,
+      "whole": false
+    },
+    {
+      "end": 56075,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "adjoint_singleLift_apply"
+        ]
+      ],
+      "module": "New.Determinant.Norms.AdjointThetaLift",
+      "start": 55487,
+      "whole": false
+    },
+    {
+      "end": 39868,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "weylNormSq_stackedDetProdCoords_le"
+        ]
+      ],
+      "module": "New.OneLift.ComparisonOperator.LineCoordinates",
+      "start": 38547,
+      "whole": false
+    },
+    {
+      "end": 12120,
+      "keys": [
+        [
+          "New",
+          "LValueData",
+          "lift_fockDatum_const_one"
+        ]
+      ],
+      "module": "New.OneLift.HeckeValues.CharacterLiftNorm",
+      "start": 10579,
+      "whole": false
+    },
+    {
+      "end": 17702,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "CriticalPair",
+          "ratio_ne_zero_and_real"
+        ]
+      ],
+      "module": "New.OneLift.HeckeValues.TwistedRatio",
+      "start": 17298,
+      "whole": false
+    },
+    {
+      "end": 20677,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "CriticalPair",
+          "exists_ofAlgForm_trivialLift_eq_smul_lift"
+        ]
+      ],
+      "module": "New.OneLift.HeckeValues.TwistedRatio",
+      "start": 18988,
+      "whole": false
+    },
+    {
+      "end": 21273,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "CriticalPair",
+          "formAction_trivialLift"
+        ]
+      ],
+      "module": "New.OneLift.HeckeValues.TwistedRatio",
+      "start": 20679,
+      "whole": false
+    },
+    {
+      "end": 2320,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "x_pow_le_x\u2081"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 2053,
+      "whole": false
+    },
+    {
+      "end": 2559,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "x\u2081_pow_le_b"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 2322,
+      "whole": false
+    },
+    {
+      "end": 2825,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "logX\u2081_pow_le_logB"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 2561,
+      "whole": false
+    },
+    {
+      "end": 3053,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "logB_pow_le_x"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 2827,
+      "whole": false
+    },
+    {
+      "end": 3648,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "m_sq_mem_Icc"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 3055,
+      "whole": false
+    },
+    {
+      "end": 5134,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "r_le_two_mul_k"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 4932,
+      "whole": false
+    },
+    {
+      "end": 7296,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "q\u2081_le"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_5"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_6"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_7"
+        ],
+        [
+          "New",
+          "Data",
+          "q\u2081_le",
+          "_proof_1_8"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 7095,
+      "whole": false
+    },
+    {
+      "end": 10687,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "a_div_x\u2081_mem_Icc"
+        ],
+        [
+          "New",
+          "Data",
+          "a_div_x\u2081_mem_Icc",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.Reduction.Data.Sizes",
+      "start": 9612,
+      "whole": false
+    },
+    {
+      "end": 16220,
+      "keys": [
+        [
+          "New",
+          "ColengthDvd",
+          "relLength_le"
+        ]
+      ],
+      "module": "New.Reduction.Lattices.Colength",
+      "start": 13485,
+      "whole": false
+    },
+    {
+      "end": 17175,
+      "keys": [
+        [
+          "New",
+          "IsOntoUpToColength",
+          "exists_relLength_le"
+        ]
+      ],
+      "module": "New.Reduction.Lattices.Colength",
+      "start": 16222,
+      "whole": false
+    },
+    {
+      "end": 14314,
+      "keys": [
+        [
+          "New",
+          "TwistedLattice",
+          "toBlocks\u2081\u2081_formGram_sumElim"
+        ]
+      ],
+      "module": "New.Reduction.Lattices.TwistedLattice",
+      "start": 14108,
+      "whole": false
+    },
+    {
+      "end": 14523,
+      "keys": [
+        [
+          "New",
+          "TwistedLattice",
+          "toBlocks\u2082\u2082_formGram_sumElim"
+        ]
+      ],
+      "module": "New.Reduction.Lattices.TwistedLattice",
+      "start": 14316,
+      "whole": false
+    },
+    {
+      "end": 20806,
+      "keys": [
+        [
+          "New",
+          "TwistedLattice",
+          "volume_eq_det_adjoint_comp"
+        ],
+        [
+          "New",
+          "TwistedLattice",
+          "volume_eq_det_adjoint_comp",
+          "_simp_1_2"
+        ]
+      ],
+      "module": "New.Reduction.Lattices.TwistedLattice",
+      "start": 20452,
+      "whole": false
+    },
+    {
+      "end": 6680,
+      "keys": [
+        [
+          "New",
+          "lambdaKResidueClass_nonneg_and_abs_le"
+        ]
+      ],
+      "module": "New.Reduction.Zeros.PrimeError",
+      "start": 6393,
+      "whole": false
+    },
+    {
+      "end": 25428,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "IntegralPlace",
+          "IsLargeLatticeData",
+          "leadingMinor_mem_of_besselOrbitalIntegral_ne_zero"
+        ]
+      ],
+      "module": "New.Spanning.Frames.BesselVector",
+      "start": 24409,
+      "whole": false
+    },
+    {
+      "end": 31244,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "IntegralPlace",
+          "IsLargeLatticeData",
+          "card_cosets_mul_groupMeasure"
+        ]
+      ],
+      "module": "New.Spanning.Frames.BesselVector",
+      "start": 30368,
+      "whole": false
+    },
+    {
+      "end": 10726,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "Gauge",
+          "leadingMinor_mem_ofSize_of_isNear"
+        ]
+      ],
+      "module": "New.Spanning.Frames.Correlations",
+      "start": 9689,
+      "whole": false
+    },
+    {
+      "end": 29831,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "PlaceData",
+          "IsPairingKernel",
+          "partialCorrelation_eq_integral_succ"
+        ]
+      ],
+      "module": "New.Spanning.Frames.Correlations",
+      "start": 29158,
+      "whole": false
+    },
+    {
+      "end": 16328,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "Gauge",
+          "leadingMinor_mem_ofSize_of_besselOrbitalIntegral_ne_zero"
+        ]
+      ],
+      "module": "New.Spanning.Frames.Densities",
+      "start": 15133,
+      "whole": false
+    },
+    {
+      "end": 9874,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "IntegralPlace",
+          "IsLargeLatticeData",
+          "exists_ideal_depth_eq"
+        ]
+      ],
+      "module": "New.Spanning.Frames.FiniteDepth",
+      "start": 8636,
+      "whole": false
+    },
+    {
+      "end": 24815,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "PlaceData",
+          "lintegral_floorQuadricMeasure_eq"
+        ],
+        [
+          "New",
+          "Floors",
+          "PlaceData",
+          "lintegral_floorQuadricMeasure_eq",
+          "_simp_1_3"
+        ]
+      ],
+      "module": "New.Spanning.Frames.QuadricVolumes",
+      "start": 23441,
+      "whole": false
+    },
+    {
+      "end": 62686,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "RealPlaceSizes",
+          "exists_orthonormal_mul_eq_zero_and_fixed"
+        ],
+        [
+          "New",
+          "Floors",
+          "RealPlaceSizes",
+          "exists_orthonormal_mul_eq_zero_and_fixed",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Floors",
+          "RealPlaceSizes",
+          "exists_orthonormal_mul_eq_zero_and_fixed",
+          "_simp_1_2"
+        ]
+      ],
+      "module": "New.Spanning.Frames.RealPlaceGauge",
+      "start": 59934,
+      "whole": false
+    },
+    {
+      "end": 73336,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "RealPlaceSizes",
+          "mem_gauge_ofSize_iff"
+        ]
+      ],
+      "module": "New.Spanning.Frames.RealPlaceGauge",
+      "start": 73051,
+      "whole": false
+    },
+    {
+      "end": 74178,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "RealPlaceSizes",
+          "norm_leadingMinor_le_of_isNear"
+        ]
+      ],
+      "module": "New.Spanning.Frames.RealPlaceGauge",
+      "start": 73338,
+      "whole": false
+    },
+    {
+      "end": 82206,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "RealPlaceSizes",
+          "lengthLeAt_of_lengthAt_le"
+        ]
+      ],
+      "module": "New.Spanning.Frames.RealPlaceGauge",
+      "start": 81719,
+      "whole": false
+    },
+    {
+      "end": 83034,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "RealPlaceSizes",
+          "lengthAt_le_of_lengthLeAt"
+        ]
+      ],
+      "module": "New.Spanning.Frames.RealPlaceGauge",
+      "start": 82208,
+      "whole": false
+    },
+    {
+      "end": 9368,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "IsCutBessel",
+          "norm_leadingMinor_le_of_besselOrbitalIntegral_ne_zero"
+        ]
+      ],
+      "module": "New.Spanning.Frames.RealShells",
+      "start": 8649,
+      "whole": false
+    },
+    {
+      "end": 47609,
+      "keys": [
+        [
+          "New",
+          "Floors",
+          "IntegralPlace",
+          "IsLargeLatticeData",
+          "leadingMinor_mem_of_isNear"
+        ]
+      ],
+      "module": "New.Spanning.Frames.StandardLevel",
+      "start": 46878,
+      "whole": false
+    },
+    {
+      "end": 15942,
+      "keys": [
+        [
+          "New",
+          "SieveSystem",
+          "integrable_and_integral_sum_update"
+        ]
+      ],
+      "module": "New.Spanning.MainTerm.SieveSystem",
+      "start": 14891,
+      "whole": false
+    },
+    {
+      "end": 20513,
+      "keys": [
+        [
+          "New",
+          "SieveSystem",
+          "sum_nonneg_and_lowerSemicontinuousAt"
+        ]
+      ],
+      "module": "New.Spanning.MainTerm.SieveSystem",
+      "start": 19519,
+      "whole": false
+    },
+    {
+      "end": 44569,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "subframeMinor_ne_zero"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.BorderedDeterminant",
+      "start": 44042,
+      "whole": false
+    },
+    {
+      "end": 2776,
+      "keys": [
+        [
+          "New",
+          "mulVec_eq_submatrix_mulVec_of_eq_zero_off"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 2185,
+      "whole": false
+    },
+    {
+      "end": 4783,
+      "keys": [
+        [
+          "New",
+          "linearIndependent_mkQ_col_and_colSpan_sup_eq"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 2778,
+      "whole": false
+    },
+    {
+      "end": 6155,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "frameProducts_mulVec_eq_zero_of_shared"
+        ],
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "frameProducts_mulVec_eq_zero_of_shared",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "frameProducts_mulVec_eq_zero_of_shared",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "frameProducts_mulVec_eq_zero_of_shared",
+          "_proof_1_3"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 4921,
+      "whole": false
+    },
+    {
+      "end": 7490,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "eq_zero_of_frameProducts_mulVec_eq_zero"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 6157,
+      "whole": false
+    },
+    {
+      "end": 9153,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "eq_zero_of_mem_commonIsotropic"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 7552,
+      "whole": false
+    },
+    {
+      "end": 11356,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "exists_mem_commonIsotropic"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 9155,
+      "whole": false
+    },
+    {
+      "end": 12282,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "frameImage_one_mulVec_mem_commonIsotropic_iff"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 11358,
+      "whole": false
+    },
+    {
+      "end": 13554,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "linearIndependent_mkQ_frameImage_coe_and_sup_eq"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 12284,
+      "whole": false
+    },
+    {
+      "end": 15234,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "linearIndependent_mkQ_frameImage_one_and_sup_eq"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 13556,
+      "whole": false
+    },
+    {
+      "end": 16819,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "linearIndependent_mkQ_frameImage_and_sup_eq"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.Denominators",
+      "start": 15236,
+      "whole": false
+    },
+    {
+      "end": 3227,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "lastFramePair"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 2853,
+      "whole": false
+    },
+    {
+      "end": 7074,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "linkIsometry_perpToPositive_apply"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 6354,
+      "whole": false
+    },
+    {
+      "end": 8183,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "linkVectors_mulVec_perpToPositive"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 7076,
+      "whole": false
+    },
+    {
+      "end": 8883,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "isIntMatrix_lastFramePair_mul"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 8185,
+      "whole": false
+    },
+    {
+      "end": 10529,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "linkVectors_mulVec_perpToPositive_mem"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 8885,
+      "whole": false
+    },
+    {
+      "end": 11245,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "elim_mem_preimageLattice_classCoord_iff"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 10531,
+      "whole": false
+    },
+    {
+      "end": 14354,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "exists_lift_mem_linkedX\u2080_iff_exists_orthogonal"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 11247,
+      "whole": false
+    },
+    {
+      "end": 22545,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "linearIndependent_linkVectors"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 21688,
+      "whole": false
+    },
+    {
+      "end": 24275,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors"
+        ],
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors",
+          "_simp_1_3"
+        ],
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors",
+          "_simp_1_4"
+        ],
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors",
+          "_simp_1_5"
+        ],
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors",
+          "_simp_1_6"
+        ],
+        [
+          "New",
+          "Filling",
+          "prod_norm_det_gram_linkVectors",
+          "_simp_1_7"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 22547,
+      "whole": false
+    },
+    {
+      "end": 25290,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "linearIndependent_linkVectors_and_prod_norm_det"
+        ]
+      ],
+      "module": "New.Spanning.RemainingTerms.LinkVectors",
+      "start": 24277,
+      "whole": false
+    },
+    {
+      "end": 30645,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "idOrInvAdjoint_false"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.BesselLevelStructure",
+      "start": 30574,
+      "whole": false
+    },
+    {
+      "end": 50374,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "prod_wave_eq_star_unipotentChar"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.BesselLevelStructure",
+      "start": 49171,
+      "whole": false
+    },
+    {
+      "end": 54901,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "mem_reducedImage_besselU_iff_exists_termsOver"
+        ],
+        [
+          "New",
+          "Filling",
+          "mem_reducedImage_besselU_iff_exists_termsOver",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.BesselLevelStructure",
+      "start": 53985,
+      "whole": false
+    },
+    {
+      "end": 12953,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "reducedImage_besselH_le_vectorFixer"
+        ],
+        [
+          "New",
+          "Filling",
+          "reducedImage_besselH_le_vectorFixer",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Filling",
+          "reducedImage_besselH_le_vectorFixer",
+          "_simp_1_3"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Climbing",
+      "start": 11688,
+      "whole": false
+    },
+    {
+      "end": 15957,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "reducedImage_besselH_le_fixer"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Climbing",
+      "start": 15522,
+      "whole": false
+    },
+    {
+      "end": 43329,
+      "keys": [
+        [
+          "New",
+          "isTopIndex_of_ne_zero"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Climbing",
+      "start": 42999,
+      "whole": false
+    },
+    {
+      "end": 50844,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "mul_star_eq_and_pairOccursAt_of_le"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Climbing",
+      "start": 50249,
+      "whole": false
+    },
+    {
+      "end": 53274,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "CharsAgree",
+          "exists_isTopIndex_apply_eq"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Climbing",
+      "start": 52100,
+      "whole": false
+    },
+    {
+      "end": 54265,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "mul_star_eq_and_ne_zero_and_exists_isTopIndex"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Climbing",
+      "start": 53276,
+      "whole": false
+    },
+    {
+      "end": 6244,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "inclXFin_zero_mem_stdLevel_iff"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.FillingAdmissible",
+      "start": 5635,
+      "whole": false
+    },
+    {
+      "end": 6763,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "comap_inclXFin_zero_chosenLevel"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.FillingAdmissible",
+      "start": 6246,
+      "whole": false
+    },
+    {
+      "end": 32225,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "card_mul_prod_frameMass_le"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.FillingAdmissible",
+      "start": 30793,
+      "whole": false
+    },
+    {
+      "end": 6109,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "two_div_and_inv_sqrt_deltaE_mem_Icc"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.FrameMass",
+      "start": 5011,
+      "whole": false
+    },
+    {
+      "end": 8174,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass"
+        ],
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass",
+          "_proof_1_5"
+        ],
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass",
+          "_proof_1_6"
+        ],
+        [
+          "New",
+          "Data",
+          "one_le_inv_unitSphereMass",
+          "_proof_1_7"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.FrameMass",
+      "start": 7234,
+      "whole": false
+    },
+    {
+      "end": 9602,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_10"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_5"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_6"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_7"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_8"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_unitSphereMass_le_pow",
+          "_proof_1_9"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.FrameMass",
+      "start": 8176,
+      "whole": false
+    },
+    {
+      "end": 11731,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass",
+          "_proof_1_1"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass",
+          "_proof_1_5"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass",
+          "_proof_1_6"
+        ],
+        [
+          "New",
+          "Data",
+          "inv_pow_le_frameMass",
+          "_proof_1_7"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.FrameMass",
+      "start": 10141,
+      "whole": false
+    },
+    {
+      "end": 48163,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "linkIsometry_inv_mul_mul_of_mem_besselU"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Link",
+      "start": 47761,
+      "whole": false
+    },
+    {
+      "end": 5115,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "exists_gramSchmidtMatrix_le"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Packing",
+      "start": 3911,
+      "whole": false
+    },
+    {
+      "end": 26882,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "Fits",
+          "integrable_mul_poincareSeries"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.PoincareSeries",
+      "start": 26371,
+      "whole": false
+    },
+    {
+      "end": 28348,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "Fits",
+          "integrable_and_integral_mul_poincareSeries"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.PoincareSeries",
+      "start": 27579,
+      "whole": false
+    },
+    {
+      "end": 56311,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "Fits",
+          "inclXFin_mem_stdLevel_iff"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.PoincareSeries",
+      "start": 55818,
+      "whole": false
+    },
+    {
+      "end": 56737,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "Fits",
+          "inclXFin_mem_stdPrincipalLevel_iff"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.PoincareSeries",
+      "start": 56313,
+      "whole": false
+    },
+    {
+      "end": 2422,
+      "keys": [
+        [
+          "New",
+          "mulEquivOfKerEq"
+        ],
+        [
+          "New",
+          "mulEquivOfKerEq",
+          "_proof_1"
+        ],
+        [
+          "New",
+          "mulEquivOfKerEq",
+          "eq_1"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 1996,
+      "whole": false
+    },
+    {
+      "end": 2945,
+      "keys": [
+        [
+          "New",
+          "mulEquivOfKerEq_apply"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 2424,
+      "whole": false
+    },
+    {
+      "end": 25418,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "mem_reducedImage_iff_forall_place"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 22560,
+      "whole": false
+    },
+    {
+      "end": 25944,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "mem_reducedImage_besselS_iff_forall_place"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 25420,
+      "whole": false
+    },
+    {
+      "end": 28191,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "inclHFin_mem_latticeStabilizer_of_supportedOn"
+        ],
+        [
+          "New",
+          "Filling",
+          "inclHFin_mem_latticeStabilizer_of_supportedOn",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Filling",
+          "inclHFin_mem_latticeStabilizer_of_supportedOn",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Filling",
+          "inclHFin_mem_latticeStabilizer_of_supportedOn",
+          "_simp_1_3"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 25946,
+      "whole": false
+    },
+    {
+      "end": 28551,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "isConjApart_chosenPlaces"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 28193,
+      "whole": false
+    },
+    {
+      "end": 28840,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "latticeStabilizerH"
+        ],
+        [
+          "New",
+          "Filling",
+          "latticeStabilizerH",
+          "_proof_1"
+        ],
+        [
+          "New",
+          "Filling",
+          "latticeStabilizerH",
+          "_proof_2"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 28553,
+      "whole": false
+    },
+    {
+      "end": 29822,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_1"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_2"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_3"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_4"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_5"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_6"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_7"
+        ],
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH",
+          "_proof_8"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 29257,
+      "whole": false
+    },
+    {
+      "end": 30246,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "toReducedImageBesselH_surjective"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 29824,
+      "whole": false
+    },
+    {
+      "end": 30690,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "reduceLatticeStabilizerH"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 30248,
+      "whole": false
+    },
+    {
+      "end": 31246,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "reduceLatticeStabilizerH_surjective"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 30692,
+      "whole": false
+    },
+    {
+      "end": 31621,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "ker_toReducedImageBesselH"
+        ],
+        [
+          "New",
+          "Filling",
+          "ker_toReducedImageBesselH",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Filling",
+          "ker_toReducedImageBesselH",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Filling",
+          "ker_toReducedImageBesselH",
+          "_simp_1_3"
+        ],
+        [
+          "New",
+          "Filling",
+          "ker_toReducedImageBesselH",
+          "_simp_1_4"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 31248,
+      "whole": false
+    },
+    {
+      "end": 32222,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "reducedImageBesselHEquiv"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 31623,
+      "whole": false
+    },
+    {
+      "end": 32984,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "reducedImageBesselHEquiv_reduction_inclHFin"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 32224,
+      "whole": false
+    },
+    {
+      "end": 33900,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "exists_mulEquiv_reducedImage_besselH"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 32986,
+      "whole": false
+    },
+    {
+      "end": 35960,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "relIndex_sourceLevel"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 35531,
+      "whole": false
+    },
+    {
+      "end": 38441,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "reducedImage_besselS_le_normalizer"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.ReducedGroups",
+      "start": 37963,
+      "whole": false
+    },
+    {
+      "end": 13946,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "form_framePerpToX\u2080"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.TermStructure",
+      "start": 13204,
+      "whole": false
+    },
+    {
+      "end": 16283,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "form_self_eq_zero_iff_mem_commonIsotropic"
+        ],
+        [
+          "New",
+          "Filling",
+          "form_self_eq_zero_iff_mem_commonIsotropic",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.TermStructure",
+      "start": 15265,
+      "whole": false
+    },
+    {
+      "end": 17721,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "frameSum_inf_framePerp"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.TermStructure",
+      "start": 17169,
+      "whole": false
+    },
+    {
+      "end": 25334,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "CharsAgree",
+          "linkedX\u2080_eq_top"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.TermStructure",
+      "start": 24893,
+      "whole": false
+    },
+    {
+      "end": 40775,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "CharsAgree",
+          "disjoint_flagSpan_one"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.TermStructure",
+      "start": 39452,
+      "whole": false
+    },
+    {
+      "end": 42614,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "HasCellRank",
+          "flagSpan_one_sup_commonIsotropic"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.TermStructure",
+      "start": 42105,
+      "whole": false
+    },
+    {
+      "end": 43759,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "CharsAgree",
+          "disjoint_flagSpan_one_commonIsotropic"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.TermStructure",
+      "start": 43135,
+      "whole": false
+    },
+    {
+      "end": 16076,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "exists_frameImage_one_mulVec_eq_of_nonpos"
+        ],
+        [
+          "New",
+          "Filling",
+          "exists_frameImage_one_mulVec_eq_of_nonpos",
+          "_simp_1_1"
+        ],
+        [
+          "New",
+          "Filling",
+          "exists_frameImage_one_mulVec_eq_of_nonpos",
+          "_simp_1_2"
+        ],
+        [
+          "New",
+          "Filling",
+          "exists_frameImage_one_mulVec_eq_of_nonpos",
+          "_simp_1_3"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Terms",
+      "start": 15188,
+      "whole": false
+    },
+    {
+      "end": 17540,
+      "keys": [
+        [
+          "New",
+          "Filling",
+          "norm_sq_middle_part_eq"
+        ]
+      ],
+      "module": "New.Spanning.Unfolding.Terms",
+      "start": 16078,
+      "whole": false
+    },
+    {
+      "end": 28801,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_10"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_11"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_12"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_13"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_2"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_3"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_4"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_5"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_6"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_7"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_8"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_proof_1_9"
+        ],
+        [
+          "New",
+          "Data",
+          "weylGauge_le_one_iff_mem_span",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.UpperBound.Divisibility.ChainValuation",
+      "start": 25468,
+      "whole": false
+    },
+    {
+      "end": 13634,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "lowColumns_lowBoxes_bounds"
+        ]
+      ],
+      "module": "New.UpperBound.Divisibility.JetExponent",
+      "start": 13049,
+      "whole": false
+    },
+    {
+      "end": 9992,
+      "keys": [
+        [
+          "New",
+          "dividedPowerCoeff_eq_prod_multinomial"
+        ],
+        [
+          "New",
+          "dividedPowerCoeff_eq_prod_multinomial",
+          "_simp_1_1"
+        ]
+      ],
+      "module": "New.UpperBound.ElementaryDivisors.Edges",
+      "start": 9435,
+      "whole": false
+    },
+    {
+      "end": 12827,
+      "keys": [
+        [
+          "New",
+          "symPowMatrix_mul_multinomial"
+        ]
+      ],
+      "module": "New.UpperBound.ElementaryDivisors.Edges",
+      "start": 11331,
+      "whole": false
+    },
+    {
+      "end": 5375,
+      "keys": [
+        [
+          "New",
+          "firstBlockHom_apply_inl"
+        ]
+      ],
+      "module": "New.UpperBound.Objects.AuxiliaryPair",
+      "start": 5130,
+      "whole": false
+    },
+    {
+      "end": 11449,
+      "keys": [
+        [
+          "New",
+          "BlockIndex",
+          "equivSum_zero_apply"
+        ]
+      ],
+      "module": "New.UpperBound.Objects.LabelsAndIndexTypes",
+      "start": 11119,
+      "whole": false
+    },
+    {
+      "end": 28786,
+      "keys": [
+        [
+          "New",
+          "IsSplitLevel",
+          "mirrorDatum_mul_mul_of_mem_mirabolic"
+        ]
+      ],
+      "module": "New.UpperBound.Objects.LiftLawsModuloN",
+      "start": 26937,
+      "whole": false
+    },
+    {
+      "end": 3132,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "gridIndex_false"
+        ]
+      ],
+      "module": "New.UpperBound.Objects.Parameters",
+      "start": 3005,
+      "whole": false
+    },
+    {
+      "end": 3455,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "gridIndex_true"
+        ]
+      ],
+      "module": "New.UpperBound.Objects.Parameters",
+      "start": 3134,
+      "whole": false
+    },
+    {
+      "end": 54937,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "paramsCorrespond_grid"
+        ]
+      ],
+      "module": "New.UpperBound.Objects.Parameters",
+      "start": 53609,
+      "whole": false
+    },
+    {
+      "end": 12491,
+      "keys": [
+        [
+          "New",
+          "Data",
+          "poincareAt_smul"
+        ]
+      ],
+      "module": "New.UpperBound.Objects.PoincareMap",
+      "start": 12005,
+      "whole": false
+    },
+    {
+      "end": 8282,
+      "keys": [
+        [
+          "New",
+          "Seesaw",
+          "zeroTermFin_omega"
+        ]
+      ],
+      "module": "New.UpperBound.Seesaw.EdgePairEvaluation",
+      "start": 7371,
+      "whole": false
+    },
+    {
+      "end": 35451,
+      "keys": [
+        [
+          "New",
+          "Seesaw",
+          "relIndex_zeroTermLattice_ne_zero"
+        ]
+      ],
+      "module": "New.UpperBound.Seesaw.EdgePairEvaluation",
+      "start": 34902,
+      "whole": false
+    }
+  ],
+  "free_after": 44978913280,
+  "hints": [],
+  "initial_full_gate": true,
+  "number": 1,
+  "passed": false,
+  "phase": "A",
+  "reason": "trial 0001: step growth budget and host-change allowance exhausted; stopping before hard floor",
+  "started_at": 1796254531.019168,
+  "verify": true,
+  "wall_seconds": 3487.18352166604
+}

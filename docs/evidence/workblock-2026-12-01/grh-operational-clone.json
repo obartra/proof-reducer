@@ -1,0 +1,24 @@
+{
+  "clone_operations": {
+    "apfs_recursive_clone": 18,
+    "apfs_recursive_package_clone": 1
+  },
+  "complete": true,
+  "finished_utc": "2026-12-01T23:11:06.701453+00:00",
+  "free_after_bytes": 63544688640,
+  "free_before_bytes": 63695785984,
+  "operational_retained": "${HOME}/stage1-runs/overnight-1201/grh-operational-retained",
+  "peak_rss_bytes": 151797760,
+  "protected_after": {
+    "entries": 160370,
+    "sha256": "8270f6fe0364363363cbac80d6abf48cd6c776f05722e0beeb83e5943bb67877"
+  },
+  "protected_before": {
+    "entries": 160370,
+    "sha256": "8270f6fe0364363363cbac80d6abf48cd6c776f05722e0beeb83e5943bb67877"
+  },
+  "protected_original": "${HOME}/stage1-runs/overnight-1201/grh-m1-recovered",
+  "protected_unchanged": true,
+  "source_manifest_matches": true,
+  "wall_seconds": 73.69740241699037
+}

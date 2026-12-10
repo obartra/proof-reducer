@@ -1,0 +1,25 @@
+{
+  "at": 1796380423.036244,
+  "kernel_full_tested_commit": "7dd667f2bce98d058a4e6d4b232444b0ad2c0013",
+  "unchanged_kernel_related_files": {
+    "stage1/expected_inventory.py": "9d7f30d994499c03e5b80e4741f77e1fe9be6234174c618e812df53f6a8d83dd",
+    "stage1/reference_prune.py": "5b2cc767a2084510f566db9e735b0646cce2e46c29e857c46ba192cc93e88e2d",
+    "stage1/reference_relax.py": "b37399afbe6446760cfb6a079ddcc1ca69edb4729b7492f8e947bc8171ee07fb",
+    "stage1/probe.py": "b364cadd60fc1f7cb1bfea0d7c4a62097bf27e5b1636bb25463b7082bf4315fa",
+    "stage1/__main__.py": "1737bddddff1febfe6c4aa9b880870d41a657d2ca2d07ae86951b212a4b370ba",
+    "stage1/adapter.py": "f67ffd1dbc200a7a754ffcbbedbf5e80eb97a1f9b6661631392025654a22870d",
+    "stage1/Native.lean": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "stage1/fixture.py": "3313084ac80686ad4799778befbd49f5c21fdefad920092da13410b1e1610f49",
+    "stage1/runtime.py": "e410e04aad0439100c9d617f47f2d0cf6d107e988aa2a0d8399a36969e105801",
+    "stage1/export_capture.py": "2d8a0e9d79dba4b327ff6041721ed941aa7ee737178515e434509873cc37226a",
+    "stage1/build_capture.py": "61b1bc9b87449109184c528b1d8b78cc5cc3e3332d8683b5036f5fd62bfc9615"
+  },
+  "changed_runtime_files": [
+    "stage1/accounting.py",
+    "stage1/audit.py"
+  ],
+  "additional_validation": "91-test pure workflow after first run;8 targeted local tests and retained publication audit passed",
+  "combined_configured_runner_minutes": 24,
+  "block_cap": 30,
+  "cost_usd": 0
+}

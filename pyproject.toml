@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proof-reducer"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+proof-reducer = "stage1.v01:main"
+
+[tool.setuptools]
+packages = ["stage1", "stage2"]
+
+[tool.setuptools.package-data]
+stage1 = ["*.lean", "*.sh"]
+stage2 = ["*.lean"]

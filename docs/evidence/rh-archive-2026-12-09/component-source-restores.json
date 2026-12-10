@@ -1,0 +1,34 @@
+{
+  "basis": "post-failure conservative source compatibility preflight; source uses, not proof cone; individual necessity not tested for every restored component",
+  "known_compile_failure": {
+    "file": "Formalism.SharpRestriction.GlobalSchurBounds.LogXLowerFamilyOfTheorems",
+    "line": 31,
+    "owner": "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.UnitTraceSumBounds.KernelRatioClosedWithCharacters",
+    "unknown_name": "kernel_ratio_closed_of_class"
+  },
+  "references": [
+    {
+      "basis": "surviving source reference; individual necessity not separately tested",
+      "component": "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.UnitTraceSumBounds.KernelRatioClosedWithCharacters",
+      "end_character": 30,
+      "end_line": 31,
+      "line": 31,
+      "name": "Formalism.MainNotions.Pk.kernel_ratio_closed_of_class",
+      "referring_module": "Formalism.SharpRestriction.GlobalSchurBounds.LogXLowerFamilyOfTheorems",
+      "removed_module": "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.UnitTraceSumBounds.KernelRatioClosedWithCharacters",
+      "source_command": "Formalism.MainNotions.Wire.t7",
+      "start_character": 2
+    }
+  ],
+  "restore_component_ids": [
+    "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.UnitTraceSumBounds.KernelRatioClosedWithCharacters"
+  ],
+  "restore_modules": [
+    "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.UnitTraceSumBounds.KernelRatioClosedWithCharacters"
+  ],
+  "referring_module_in_frozen_owner_cone": true,
+  "frozen_declaration_visits": {
+    "Formalism.MainNotions.Wire.t7": null,
+    "Formalism.MainNotions.Pk.kernel_ratio_closed_of_class": null
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "candidate": "A005-source-restored",
+  "cohort": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/components/source-restored-cohort.json",
+  "complete": false,
+  "extra": {
+    "error": "SIGTERM received",
+    "stopped_phase": "build"
+  },
+  "free_now_external": 346352234496,
+  "free_now_internal": 173912023040,
+  "minimum_external_free": 346352246784,
+  "minimum_internal_free": 173131083776,
+  "observed_utc": "2026-12-08T10:26:37.646619+00:00",
+  "peak_rss_bytes": 20886962176,
+  "phase": "checkpointed-resource-stop",
+  "wall_seconds": 3164.8582275829976,
+  "workspace": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/work"
+}

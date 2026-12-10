@@ -1,0 +1,61 @@
+{
+  "after": {
+    "declarations": 2,
+    "files": 3,
+    "leanlean_tokens": 20,
+    "lines": 6
+  },
+  "before": {
+    "declarations": 2,
+    "files": 3,
+    "leanlean_tokens": 20,
+    "lines": 6
+  },
+  "classes": {
+    "A": {
+      "assigned_compiled_records": 0,
+      "commands": 0,
+      "leanlean_tokens": 0,
+      "lines": 0
+    },
+    "B": {
+      "assigned_compiled_records": 0,
+      "commands": 0,
+      "leanlean_tokens": 0,
+      "lines": 0
+    },
+    "C": {
+      "assigned_compiled_records": 1,
+      "commands": 1,
+      "leanlean_tokens": 6,
+      "lines": 1
+    }
+  },
+  "free_after": 27219881984,
+  "last_verified_result": "${HOME}/stage1-runs/expected-f-1204/retained-tiny-expected-434/A/candidate",
+  "minimum_free_bytes": 27219922944,
+  "peak_rss_bytes": 27475968,
+  "phases": {
+    "A": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 2,
+        "files": 3,
+        "leanlean_tokens": 20,
+        "lines": 6
+      },
+      "before": {
+        "declarations": 2,
+        "files": 3,
+        "leanlean_tokens": 20,
+        "lines": 6
+      },
+      "proposed_commands": 0,
+      "status": "no live commands in class"
+    }
+  },
+  "rebuilds": 0,
+  "removed_commands": 0,
+  "stripped_hints": 0,
+  "wall_seconds": 0.6424662499921396
+}

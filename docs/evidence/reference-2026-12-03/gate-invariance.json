@@ -1,0 +1,41 @@
+{
+  "base": "5864bb4210d16dc55b807e9c27001510e76c7ea2",
+  "source_commits": [
+    "32957b6",
+    "59a022ce31294b846238a698807794fb24552c9c",
+    "5fbabc70935bd3267688341d6e1ab8365eb49bfc",
+    "7016bd8845beb36298c54f82d3ce31761f33cf7a"
+  ],
+  "checks": {
+    "stage1/adapter.py:export_targets": true,
+    "stage1/adapter.py:target_spec": true,
+    "stage1/adapter.py:Lean435.__init__": true,
+    "stage1/adapter.py:Lean435.run": true,
+    "stage1/adapter.py:Lean435.preflight": true,
+    "stage1/adapter.py:Lean435.gate_preflight": true,
+    "stage1/adapter.py:Lean435.native_run": true,
+    "stage1/adapter.py:Lean435.cone": true,
+    "stage1/adapter.py:Lean435.new_path": true,
+    "stage1/adapter.py:Lean435.native": true,
+    "stage1/adapter.py:Lean435.discover": true,
+    "stage1/adapter.py:Lean435.build": true,
+    "stage1/adapter.py:Lean435.index": true,
+    "stage1/adapter.py:Lean435.inspect": true,
+    "stage1/adapter.py:Lean435.inspect_targets": true,
+    "stage1/adapter.py:Lean435.gate": true,
+    "stage1/adapter.py:Lean435.kernel_replay": true,
+    "stage1/adapter.py:Lean435.compare": true,
+    "stage1/adapter.py:Lean435._export_path": true,
+    "stage1/adapter.py:Lean434.gate_preflight": true,
+    "stage1/adapter.py:Lean434.kernel_replay": true,
+    "stage1/adapter.py:Lean434.compare": true,
+    "stage1/adapter.py:adapter_for": true,
+    "stage1/__main__.py:check_inventory": true,
+    "stage1/Native.lean": true,
+    "stage1/core.py": true,
+    "stage1/leanlean_tokens.py": true,
+    "stage1/build_capture.py": true
+  },
+  "passed": true,
+  "note": "Adapter acceptance/gate/index methods, exact inventory policy and Native/counter/core/build-control files unchanged. Runtime admission and copying intentionally change; opt-in export capture runs the original exporter argv and verifies all fresh bytes before the same stock checker."
+}

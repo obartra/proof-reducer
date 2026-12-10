@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-02T11:41:32+01:00",
+  "deadline": "2026-12-02T19:41:32+01:00",
+  "deadline_epoch": 1796236892.0,
+  "max_seconds": 28800,
+  "minimum_internal_free_bytes": 15000000000,
+  "soft_stop_free_bytes": 16000000000,
+  "owned_rss_limit_bytes": 38654705664,
+  "local_heavy_parallelism": 1,
+  "ci_runner_minutes_cap": 30,
+  "cost_usd": 0,
+  "erases": "only failed candidate scratch; preserve setup state, all receipts, logs, evidence and retained inputs",
+  "finalization_reserve_seconds": 900
+}

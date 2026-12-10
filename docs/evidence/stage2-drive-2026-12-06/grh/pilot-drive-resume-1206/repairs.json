@@ -1,0 +1,230 @@
+{
+  "restored": [
+    {
+      "errors": [
+        {
+          "column": 27,
+          "exact_inline": true,
+          "folds": [
+            14295
+          ],
+          "line": 176,
+          "message": "expected ';' or line break",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 16,
+          "exact_inline": true,
+          "folds": [
+            14295
+          ],
+          "line": 176,
+          "message": "Type mismatch",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 82,
+          "exact_inline": true,
+          "folds": [
+            14295
+          ],
+          "line": 175,
+          "message": "invalid 'calc' step, right-hand side is",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 60,
+          "exact_inline": false,
+          "folds": [
+            14295
+          ],
+          "line": 173,
+          "message": "unsolved goals",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        },
+        {
+          "column": 53,
+          "exact_inline": false,
+          "folds": [
+            14295
+          ],
+          "line": 167,
+          "message": "unsolved goals",
+          "path": "src/New/Congruences/FitTwistsExist.lean"
+        }
+      ],
+      "lemma": 14295,
+      "name": "New.Selmer.sum_half_pow_mul_log_le",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 70,
+          "exact_inline": true,
+          "folds": [
+            22239
+          ],
+          "line": 407,
+          "message": "unsolved goals",
+          "path": "src/New/UpperBound/Size/ArchimedeanSize.lean"
+        }
+      ],
+      "lemma": 22239,
+      "name": "New.Data.weylNormSq_restrictedChain_le",
+      "reason": "typed-have proof failed under caller context"
+    },
+    {
+      "errors": [
+        {
+          "column": 29,
+          "exact_inline": true,
+          "folds": [
+            21022
+          ],
+          "line": 135,
+          "message": "Function expected at",
+          "path": "src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean"
+        },
+        {
+          "column": 81,
+          "exact_inline": true,
+          "folds": [
+            21022
+          ],
+          "line": 135,
+          "message": "Type mismatch: After simplification, term",
+          "path": "src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean"
+        }
+      ],
+      "lemma": 21022,
+      "name": "New.Average.cast_multinomial_dvd_pow",
+      "reason": "typed-have proof failed under caller context"
+    }
+  ],
+  "rounds": [
+    {
+      "restored": [],
+      "round": 0,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/0/failure-triage.json",
+      "source_sha256": "5dd2555788f3c687d21138505642b546b047f2c5d07c51ca104ab9c8ac320000",
+      "typed_retry": [
+        14292,
+        14294,
+        14287,
+        14286,
+        14295
+      ]
+    },
+    {
+      "restored": [
+        14295
+      ],
+      "round": 1,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/1/failure-triage.json",
+      "source_sha256": "a75a336877ff3460950ef06f79b2ec29fad587c89235529cc1f7e74255e2ebea",
+      "typed_retry": []
+    },
+    {
+      "restored": [],
+      "round": 2,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/2/failure-triage.json",
+      "source_sha256": "55046d09fb0316e6d3bd7ab56b32614a8e5a05f64f4ecff7199324767bb19c95",
+      "typed_retry": [
+        17303
+      ]
+    },
+    {
+      "restored": [],
+      "round": 3,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/3/failure-triage.json",
+      "source_sha256": "9490193ef66478a21cee47a609dbbbbc26a01ee21228ffc6588a19b0c1e74f1e",
+      "typed_retry": [
+        22239
+      ]
+    },
+    {
+      "restored": [
+        22239
+      ],
+      "round": 4,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/4/failure-triage.json",
+      "source_sha256": "fc5a508abe1ed48c5e5951eb3997f33d85d7b2fbd65beacf2feff03cfbdecba6",
+      "typed_retry": []
+    },
+    {
+      "restored": [],
+      "round": 5,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/5/failure-triage.json",
+      "source_sha256": "92bba7b558f2276595344eb2d0a597f02415e329961d776434c535845916e8fd",
+      "typed_retry": [
+        21022
+      ]
+    },
+    {
+      "restored": [
+        21022
+      ],
+      "round": 6,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/6/failure-triage.json",
+      "source_sha256": "6f6b9c4b03b71fd2e09daea5506ef04167b60edccc67146df33c782b53438f3d",
+      "typed_retry": []
+    },
+    {
+      "restored": [],
+      "round": 7,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/7/failure-triage.json",
+      "source_sha256": "78a54005f0a5968963cc0922e4fcfda4207be1ff9d0322551f9a5ca42ca13e47",
+      "typed_retry": [
+        21099,
+        21097
+      ]
+    },
+    {
+      "restored": [],
+      "round": 8,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/8/failure-triage.json",
+      "source_sha256": "aff8bf9eeae5fd08ada3c26e93de1e92e4ecff4bf7404274b2d68fc70e3f65f0",
+      "typed_retry": [
+        1726,
+        1741
+      ]
+    },
+    {
+      "restored": [],
+      "round": 9,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/9/failure-triage.json",
+      "source_sha256": "6dc99f494b8bff14317f6c7461676b8f4c3a290b5f452189e03e81803f657549",
+      "typed_retry": [
+        20673
+      ]
+    },
+    {
+      "restored": [],
+      "round": 10,
+      "source": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/grh/pilot-drive-resume-1206/rounds/10/failure-triage.json",
+      "source_sha256": "13176f57be75b0e6e4e45b4b93e1ec82bddbaf68e91a76f79e908853ad091eab",
+      "typed_retry": [
+        17776,
+        17777
+      ]
+    }
+  ],
+  "typed_retry": [
+    1726,
+    1741,
+    14286,
+    14287,
+    14292,
+    14294,
+    14295,
+    17303,
+    17776,
+    17777,
+    20673,
+    21022,
+    21097,
+    21099,
+    22239
+  ]
+}

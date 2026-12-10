@@ -1,0 +1,6 @@
+{
+  "script": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/component-audits.py",
+  "sha256": "8b2b65f0fe099ee95b5c6f12434dfad0fa20ab358cfad0be10f33e8e90de7936",
+  "runtime": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/runtime-v7",
+  "policy": "Read-only component audit after A002 completes; never a publication"
+}

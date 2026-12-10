@@ -1,0 +1,63 @@
+{
+  "source_commit": "2b52dc6",
+  "planner": {
+    "at": 1796247212.781771,
+    "command": "/opt/homebrew/bin/python3.13 -B -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep",
+    "test_count": 37,
+    "exit_code": 0,
+    "unittest_wall_seconds": 0.741,
+    "tool_chunk": "4d248d",
+    "coverage": "fatal-error and external-signal control, real grandchild cleanup, permission denial requires no living group"
+  },
+  "instance_selector": [
+    {
+      "name": "planner",
+      "version": null,
+      "exit_code": 0,
+      "wall_seconds": 0.805793046951294,
+      "log": "${HOME}/stage1-runs/sweep-1202/instance-option-planner.log"
+    },
+    {
+      "name": "fixture-4.35.0",
+      "version": "4.35.0",
+      "exit_code": 0,
+      "wall_seconds": 58.13426208496094,
+      "log": "${HOME}/stage1-runs/sweep-1202/instance-option-fixture-4.35.0.log"
+    },
+    {
+      "name": "fixture-4.34.1",
+      "version": "4.34.1",
+      "exit_code": 0,
+      "wall_seconds": 54.03355121612549,
+      "log": "${HOME}/stage1-runs/sweep-1202/instance-option-fixture-4.34.1.log"
+    }
+  ],
+  "final_cleanup_fixtures": [
+    {
+      "name": "fixture-4.35.0",
+      "version": "4.35.0",
+      "exit_code": 0,
+      "wall_seconds": 57.00319170951843,
+      "log": "${HOME}/stage1-runs/sweep-1202/cleanup-option-fixture-4.35.0.log"
+    },
+    {
+      "name": "fixture-4.34.1",
+      "version": "4.34.1",
+      "exit_code": 0,
+      "wall_seconds": 56.95206022262573,
+      "log": "${HOME}/stage1-runs/sweep-1202/cleanup-option-fixture-4.34.1.log"
+    }
+  ],
+  "earlier_kernel_and_stream_suites": [
+    {
+      "version": "4.35.0",
+      "exit_code": 0,
+      "wall_seconds": 184.98816394805908
+    },
+    {
+      "version": "4.34.1",
+      "exit_code": 0,
+      "wall_seconds": 252.56647515296936
+    }
+  ]
+}

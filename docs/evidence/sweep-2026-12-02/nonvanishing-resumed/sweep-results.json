@@ -1,0 +1,37 @@
+{
+  "free_after": 33734758400,
+  "last_verified_result": "${HOME}/stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+  "minimum_free_bytes": 30109310976,
+  "new_records": 26,
+  "peak_rss_bytes": 10698719232,
+  "phases": {
+    "instances": {
+      "accepted_commands": 0,
+      "accepted_records": 0,
+      "free_after": 33790615552,
+      "minimum_free_bytes": 30109310976,
+      "peak_rss_bytes": 10698719232,
+      "proposed_commands": 17,
+      "proposed_records": 78,
+      "reason": "not enough reserved time for rebuild and full gate",
+      "rebuilds_total": 35,
+      "status": "stopped; last verified result retained",
+      "wall_seconds": 8270.485773666005
+    },
+    "ordinary": {
+      "accepted_commands": 26,
+      "accepted_records": 26,
+      "free_after": 33790619648,
+      "minimum_free_bytes": 30109310976,
+      "peak_rss_bytes": 10698719232,
+      "proposed_commands": 6559,
+      "proposed_records": 9904,
+      "rebuilds_total": 35,
+      "recovery_stop": "reserved final rebuild/kernel gate time reached",
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 8270.475158624991
+    }
+  },
+  "rebuilds": 35,
+  "wall_seconds": 8282.57504204099
+}

@@ -1,0 +1,17 @@
+{
+  "label": "compile-normalize-4.34.1-retry-1796474764914646000",
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+    "--root=stage2/vendor",
+    "-o",
+    "${HOME}/stage2-runs/fold-s2-1205/cache-4.34.1/ProofReducer/Normalize.olean",
+    "-c",
+    "${HOME}/stage2-runs/fold-s2-1205/cache-4.34.1/Normalize.c",
+    "stage2/vendor/ProofReducer/Normalize.lean"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 3.675687074661255,
+  "minimum_free": 46783258624,
+  "peak_rss": 635371520,
+  "stopped": null
+}

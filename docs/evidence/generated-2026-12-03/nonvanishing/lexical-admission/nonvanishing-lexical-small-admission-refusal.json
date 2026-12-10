@@ -1,0 +1,22 @@
+{
+  "at": 1796351082.316849,
+  "prelaunch": {
+    "at": 1796351045.3055968,
+    "free_bytes": 27957239808,
+    "hard_floor": 15000000000,
+    "controller_start_requirement": 28000000000,
+    "outer_stop": 27000000000,
+    "no_setup_erase": true
+  },
+  "exit_code": 1,
+  "exact_response": "RuntimeError: insufficient 15 GB hard floor +11 GB shutdown reserve +2 GB start budget",
+  "started_candidate": false,
+  "baseline_builds": 0,
+  "setup_erases": 0,
+  "free_after": 27946283008,
+  "eligible_lexical_cases": 208,
+  "original_requested_cases": 211,
+  "preview_subset_commands": 11,
+  "preview_prospective_growth_bytes": 879669679,
+  "controller_requirement": 28000000000
+}

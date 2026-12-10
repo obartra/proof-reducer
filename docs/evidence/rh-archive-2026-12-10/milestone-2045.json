@@ -1,0 +1,92 @@
+{
+  "enabled": {
+    "class-b": true,
+    "component": true,
+    "replay": true
+  },
+  "external_free": 343928995840,
+  "hid_idle_seconds": 15.122509208,
+  "idle_mix": {
+    "active_seconds": 10836.925776167001,
+    "idle_fraction": 0.09004731188867199,
+    "idle_seconds": 1072.4030469169957
+  },
+  "internal_free": 148496596992,
+  "jobs": {
+    "class-b": {
+      "built": 0,
+      "module": null,
+      "phase": "emit",
+      "state": {},
+      "total": 1556,
+      "workers": 0
+    },
+    "component": {
+      "built": 84,
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+      "phase": "build",
+      "state": {
+        "first_service_start_time": 1796752027.572782,
+        "last_completed_transaction": {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents",
+          "phase": "build",
+          "wall_seconds": 1676.8964160829928
+        },
+        "minimum_external_free": 343864287232,
+        "minimum_internal_free": 147092119552,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+        "observed_utc": "2026-12-08T20:29:12.376835+00:00",
+        "peak_rss_bytes": 8688041984,
+        "phase": "build",
+        "started_utc": "2026-12-08T20:29:13.055553+00:00"
+      },
+      "total": 93,
+      "workers": 1
+    }
+  },
+  "memory_policy": {
+    "chunk_size": 16,
+    "cooldown_until": 0.0,
+    "last_throttle": 0.0,
+    "worker_cap": 4
+  },
+  "minimum_external_free": 343864287232,
+  "minimum_internal_free": 146843869184,
+  "observed_utc": "2026-12-08T20:46:11.512320+00:00",
+  "peak_rss_bytes": 8910077952,
+  "pid": 67774,
+  "policy": "active:1",
+  "reason": null,
+  "replay": {
+    "active": [],
+    "active_wall_seconds": 0.0,
+    "active_workers": 0,
+    "baseline_total_checked": 5953,
+    "checked_modules": 5763,
+    "coverage_policy": "proof-owner-cone-plus-rebuilt-v1",
+    "effective_worker_limit": 4,
+    "error": null,
+    "eta_policy": "observed idle/active mix; excludes future candidate contention",
+    "eta_utc": "2027-01-02T17:28:34.560776+00:00",
+    "events": [],
+    "invocation_wall_seconds": 7349.09200837501,
+    "minimum_external_free": 343864287232,
+    "minimum_internal_free": 146843836416,
+    "new_modules": 0,
+    "observed_utc": "2026-12-08T20:46:09.865291+00:00",
+    "peak_rss_bytes": 494764032,
+    "peak_workers": 0,
+    "projected_remaining_seconds": null,
+    "remaining_modules": 140677,
+    "requested_workers": 0,
+    "required_modules": 146440,
+    "seconds_per_module": null,
+    "status": "paused",
+    "worker_seconds": 0.0,
+    "worker_seconds_per_module": null
+  },
+  "rss_bytes": 5643943936,
+  "timestamp": 1796762771.51232,
+  "total_running_workers": 1,
+  "worker_limit": 1
+}

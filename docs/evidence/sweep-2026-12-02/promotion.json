@@ -1,0 +1,26 @@
+{
+  "at": 1796247436.073815,
+  "validation_sha256": "9f5934dddbd8faa6346ba0105ce210b30e157c8d2f02839ac568f15f46feedf7",
+  "projects": [
+    {
+      "name": "grh",
+      "old_alias_target": "${HOME}/stage1-runs/followup-1202/grh/result",
+      "new_alias_target": "${HOME}/stage1-runs/sweep-1202/grh-sweep/result",
+      "changed": true,
+      "new_compiled_records": 14,
+      "source_manifest_sha256": "4aa6cf87274c8f46dfc2cbd7bf6ee4a957b09e88902935962bf62afb96380413",
+      "gate_sha256": "3813eaf13987aece8b9bf18449c37150527ce810dd5be8d7e5fab0e715dac541",
+      "prior_results_preserved": true
+    },
+    {
+      "name": "nonvanishing",
+      "old_alias_target": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/result",
+      "new_alias_target": "${HOME}/stage1-runs/sweep-1202/nonvanishing-instances-sweep/result",
+      "changed": true,
+      "new_compiled_records": 38,
+      "source_manifest_sha256": "4de1078602bbbf7afcae30f945f0b31541cd292338f0b21ba9f767cdc58acad7",
+      "gate_sha256": "c35db52a4bde93a8ac1559426ab54d42746fb362466ecdabd36eebf7c364a947",
+      "prior_results_preserved": true
+    }
+  ]
+}

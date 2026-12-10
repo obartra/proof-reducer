@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+    "--root=${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/folds",
+    "-o",
+    "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/folds/Fixture1.olean",
+    "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/folds/Fixture1.lean"
+  ],
+  "exit_code": 0,
+  "log": "1796491111062799000-compile-fold.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 29131464704,
+  "peak_rss_bytes": 33832960,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 29131476992,
+    "growth_budget_bytes": 2000000000,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 28000000000,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "compile-fold"
+  },
+  "step": "compile-fold",
+  "stopped": null,
+  "wall_seconds": 0.2069980829837732
+}

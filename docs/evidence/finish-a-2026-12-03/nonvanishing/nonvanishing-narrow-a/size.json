@@ -1,0 +1,345 @@
+{
+  "declarations_scope": "exact for compiled closure; null when unbuilt modules exist",
+  "packages": {
+    "OAI": {
+      "after": {
+        "declarations": 49412,
+        "files": 2924,
+        "known_compiled_declarations": 49412,
+        "leanlean_tokens": 5248718,
+        "lines": 402864,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      }
+    }
+  },
+  "reference_passes": {
+    "A": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 49412,
+        "files": 2924,
+        "leanlean_tokens": 5248718,
+        "lines": 402864
+      },
+      "batch_mode": "one private warm workspace; exact inventory per batch; unchanged full kernel gate before publication",
+      "batches": [
+        {
+          "affected_module_limit": 128,
+          "affected_modules_upper_bound": 101,
+          "basis": "affected existing root artifact/source logical bytes +25%, 64 KiB/module and 64 MiB fixed metadata; not allocated size or exclusive physical growth",
+          "build_and_inventory_passed": false,
+          "command_ids": [
+            4033,
+            4037,
+            4041,
+            4045,
+            4329,
+            4335,
+            4351,
+            4505,
+            17864,
+            17865,
+            17867
+          ],
+          "directly_edited_modules": 9,
+          "existing_artifact_and_source_logical_bytes": 461199260,
+          "finalization_growth_margin_bytes": 536870912,
+          "free_before_bytes": 44863422464,
+          "growth_allowance_bytes": 2000000000,
+          "invalidated_modules_requiring_rebuild": 0,
+          "missing_budget_basis_modules": [],
+          "number": 1,
+          "prospective_growth_bytes": 650227075,
+          "remaining_commands": 87,
+          "selected_commands": 11,
+          "skipped_module_groups": [
+            {
+              "affected_modules_upper_bound": 332,
+              "directly_edited_modules": 2,
+              "existing_artifact_and_source_logical_bytes": 1573352704,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Hecke.DetectorRelativePrime",
+              "prospective_growth_bytes": 2055557696
+            },
+            {
+              "affected_modules_upper_bound": 372,
+              "directly_edited_modules": 2,
+              "existing_artifact_and_source_logical_bytes": 1751762853,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.PrincipalSignalComparison",
+              "prospective_growth_bytes": 2281191822
+            },
+            {
+              "affected_modules_upper_bound": 152,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 672910978,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Descent.FirstChildWindowsPhysical",
+              "prospective_growth_bytes": 918209058
+            },
+            {
+              "affected_modules_upper_bound": 167,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 736585381,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Descent.FirstUnequalRetainedEnergy",
+              "prospective_growth_bytes": 998785102
+            },
+            {
+              "affected_modules_upper_bound": 184,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 803363393,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Descent.FirstWholeMarkedColumns",
+              "prospective_growth_bytes": 1083371729
+            },
+            {
+              "affected_modules_upper_bound": 247,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 1066077616,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Descent.SecondAllModes",
+              "prospective_growth_bytes": 1415893276
+            },
+            {
+              "affected_modules_upper_bound": 291,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 1247724382,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Descent.MarkedTails",
+              "prospective_growth_bytes": 1645835317
+            },
+            {
+              "affected_modules_upper_bound": 468,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 1987683918,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Descent.SecondFreshMeasure",
+              "prospective_growth_bytes": 2582384609
+            },
+            {
+              "affected_modules_upper_bound": 1028,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 4493316842,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Descent.Poisson",
+              "prospective_growth_bytes": 5751125924
+            },
+            {
+              "affected_modules_upper_bound": 1536,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 6707835825,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Hecke.CharacterAnalytic",
+              "prospective_growth_bytes": 8552566941
+            },
+            {
+              "affected_modules_upper_bound": 2581,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 11051503196,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Eisenstein.FixedThetaTwists",
+              "prospective_growth_bytes": 14050636275
+            },
+            {
+              "affected_modules_upper_bound": 2602,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 11158534295,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Eisenstein.SourceMellinInversion",
+              "prospective_growth_bytes": 14185801404
+            },
+            {
+              "affected_modules_upper_bound": 2696,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 11645140716,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.CubicSieve.DyadicKernel",
+              "prospective_growth_bytes": 14800219815
+            },
+            {
+              "affected_modules_upper_bound": 2740,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 11871492226,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Eisenstein.SeedDefects",
+              "prospective_growth_bytes": 15086042786
+            },
+            {
+              "affected_modules_upper_bound": 2769,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 12017107017,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.QuadraticSieve.AnnularRecursion",
+              "prospective_growth_bytes": 15269961819
+            },
+            {
+              "affected_modules_upper_bound": 2804,
+              "directly_edited_modules": 10,
+              "existing_artifact_and_source_logical_bytes": 12188217334,
+              "invalidated_modules_requiring_rebuild": 0,
+              "missing_budget_basis_modules": [],
+              "module": "OAI.NumberTheory.DirichletL.Mellin.ReflectedKernel",
+              "prospective_growth_bytes": 15486143475
+            }
+          ],
+          "source_dependencies_closed": true
+        }
+      ],
+      "before": {
+        "declarations": 49412,
+        "files": 2924,
+        "leanlean_tokens": 5248718,
+        "lines": 402864
+      },
+      "classification_bug": "Class A batch failed; preserved diagnostics identify a classification gap",
+      "free_after": 44122742784,
+      "proposed_commands": 87,
+      "rebuilds_total": 2,
+      "recovery_stop": "reference candidate rebuild time budget exhausted",
+      "status": "no new verified result",
+      "wall_seconds": 880.7346411250182
+    }
+  },
+  "scope": "root package Lake modules",
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 49412,
+        "files": 2924,
+        "known_compiled_declarations": 49412,
+        "leanlean_tokens": 5248718,
+        "lines": 402864,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 49412,
+        "files": 2924,
+        "known_compiled_declarations": 49412,
+        "leanlean_tokens": 5248718,
+        "lines": 402864,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 3142,
+          "files": 0,
+          "leanlean_tokens": 593872,
+          "lines": 38232
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 49412,
+        "files": 2924,
+        "known_compiled_declarations": 49412,
+        "leanlean_tokens": 5248718,
+        "lines": 402864,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 49412,
+        "files": 2924,
+        "known_compiled_declarations": 49412,
+        "leanlean_tokens": 5248718,
+        "lines": 402864,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 52554,
+        "files": 2924,
+        "known_compiled_declarations": 52554,
+        "leanlean_tokens": 5842590,
+        "lines": 441096,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 3142,
+          "files": 0,
+          "leanlean_tokens": 593872,
+          "lines": 38232
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    }
+  },
+  "total": {
+    "after": {
+      "declarations": 49412,
+      "files": 2924,
+      "known_compiled_declarations": 49412,
+      "leanlean_tokens": 5248718,
+      "lines": 402864,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 52554,
+      "files": 2924,
+      "known_compiled_declarations": 52554,
+      "leanlean_tokens": 5842590,
+      "lines": 441096,
+      "modules_without_compiled_inventory": 0
+    }
+  },
+  "unchanged_unbuilt_modules": 0
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/__main__.py", line 959, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/__main__.py", line 858, in main
+    return reference_prune_main(sys.argv[2:])
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/reference_prune.py", line 1446, in main
+    run(args)
+    ~~~^^^^^^
+  File "${HOME}/repos/proof-reducer-stage1-expected-generated/stage1/reference_prune.py", line 264, in run
+    raise ValueError("proposal selection must bind this exact frozen reference graph")
+ValueError: proposal selection must bind this exact frozen reference graph

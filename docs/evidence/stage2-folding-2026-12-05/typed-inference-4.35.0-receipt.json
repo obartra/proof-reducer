@@ -1,0 +1,15 @@
+{
+  "label": "typed-inference-4.35.0",
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+    "--root=${HOME}/stage2-runs/fold-s2-1205/typed-fixture/4.35.0",
+    "-o",
+    "${HOME}/stage2-runs/fold-s2-1205/typed-fixture/4.35.0/F.olean",
+    "${HOME}/stage2-runs/fold-s2-1205/typed-fixture/4.35.0/F.lean"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 1.8611161708831787,
+  "minimum_free": 42974814208,
+  "peak_rss": 524222464,
+  "stopped": null
+}

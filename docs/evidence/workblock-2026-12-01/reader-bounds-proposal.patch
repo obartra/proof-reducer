@@ -1,0 +1,31 @@
+--- a/stage1/Native.lean
++++ b/stage1/Native.lean
+@@ -96,7 +96,7 @@
+   let mut bytes := 0
+   let handle : IO.FS.Stream ← if output == "-" then (IO.getStdout : IO IO.FS.Stream) else
+     IO.FS.Stream.ofHandle <$> IO.FS.Handle.mk output .write
+-  while !pending.isEmpty && completed < 128 do
++  while !pending.isEmpty && completed < 256 do
+     let module := pending.back!
+     pending := pending.pop
+     if seen.contains module then continue
+@@ -108,7 +108,7 @@
+     let mut size := 0
+     for part in paths do
+       size := size + (← part.metadata).byteSize
+-    if completed > 0 && bytes + size > 192 * 1024 * 1024 then break
++    if completed > 0 && bytes + size > 384 * 1024 * 1024 then break
+     bytes := bytes + size
+     seen := seen.insert module
+     completed := completed + 1
+--- a/stage1/stream.py
++++ b/stage1/stream.py
+@@ -12,7 +12,7 @@
+ 
+ from .runtime import atomic
+ 
+-BATCH = 128
++BATCH = 256
+ 
+ 
+ def key(components):

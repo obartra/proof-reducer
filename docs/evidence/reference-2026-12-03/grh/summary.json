@@ -1,0 +1,2985 @@
+{
+  "classes": {
+    "A": {
+      "already_removed": 11,
+      "commands": 311,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 294,
+          "compiled_records": 1,
+          "end": 9350,
+          "leanlean_tokens": 34,
+          "lines": 2,
+          "module": "Lib.Adelic.Adeles.SemilocalProducts",
+          "names": [
+            "New.evalAt_adeleOfLocal_of_notMem"
+          ],
+          "path": "src/Lib/Adelic/Adeles/SemilocalProducts.lean",
+          "start": 9209,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 371,
+          "compiled_records": 1,
+          "end": 15030,
+          "leanlean_tokens": 58,
+          "lines": 4,
+          "module": "Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic",
+          "names": [
+            "New.Space.toAlgForm_eq_toAlgFormFun"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean",
+          "start": 14345,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 474,
+          "compiled_records": 1,
+          "end": 5925,
+          "leanlean_tokens": 50,
+          "lines": 4,
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "names": [
+            "New.evalClassReps_apply"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean",
+          "start": 5702,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 490,
+          "compiled_records": 1,
+          "end": 15426,
+          "leanlean_tokens": 82,
+          "lines": 6,
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "names": [
+            "New.freeLevelEquiv_apply"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean",
+          "start": 15004,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 491,
+          "compiled_records": 1,
+          "end": 15918,
+          "leanlean_tokens": 88,
+          "lines": 7,
+          "module": "Lib.Adelic.AutomorphicForms.HeckeEigenforms",
+          "names": [
+            "New.freeLevelEquiv_symm_apply"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean",
+          "start": 15428,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 623,
+          "compiled_records": 1,
+          "end": 22139,
+          "leanlean_tokens": 102,
+          "lines": 6,
+          "module": "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms",
+          "names": [
+            "New.highestVector_cyclic"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
+          "start": 21225,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 673,
+          "compiled_records": 8,
+          "end": 7880,
+          "leanlean_tokens": 195,
+          "lines": 9,
+          "module": "Lib.Adelic.Hecke.Basic",
+          "names": [
+            "New.card_classAut_mul_mul"
+          ],
+          "path": "src/Lib/Adelic/Hecke/Basic.lean",
+          "start": 6996,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 674,
+          "compiled_records": 1,
+          "end": 8799,
+          "leanlean_tokens": 211,
+          "lines": 10,
+          "module": "Lib.Adelic.Hecke.Basic",
+          "names": [
+            "New.classSum_eq_finsum_of_rep"
+          ],
+          "path": "src/Lib/Adelic/Hecke/Basic.lean",
+          "start": 7882,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 1624,
+          "compiled_records": 1,
+          "end": 25666,
+          "leanlean_tokens": 25,
+          "lines": 1,
+          "module": "Lib.Adelic.Unitary.Defs",
+          "names": [
+            "New.Space.vecAtPoint_apply"
+          ],
+          "path": "src/Lib/Adelic/Unitary/Defs.lean",
+          "start": 25570,
+          "surviving_references": []
+        },
+        {
+          "already_removed": false,
+          "classification": "A",
+          "command_id": 1689,
+          "compiled_records": 2,
+          "end": 15640,
+          "leanlean_tokens": 583,
+          "lines": 32,
+          "module": "Lib.Adelic.Witt.IwasawaDecomposition",
+          "names": [
+            "New.Space.card_eq_of_perp_subset"
+          ],
+          "path": "src/Lib/Adelic/Witt/IwasawaDecomposition.lean",
+          "start": 12950,
+          "surviving_references": []
+        }
+      ],
+      "leanlean_tokens": 44064,
+      "lines": 3000,
+      "live_commands": 300,
+      "live_leanlean_tokens": 42051,
+      "live_lines": 2874
+    },
+    "B": {
+      "already_removed": 0,
+      "commands": 37,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 1112,
+          "compiled_records": 1,
+          "end": 6060,
+          "leanlean_tokens": 39,
+          "lines": 2,
+          "module": "Lib.Adelic.TraceFormula.FibreIntegral",
+          "names": [
+            "New.TestFunction.setIndicator_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/FibreIntegral.lean",
+          "start": 5803,
+          "surviving_references": [
+            3
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 1345,
+          "compiled_records": 1,
+          "end": 2670,
+          "leanlean_tokens": 33,
+          "lines": 2,
+          "module": "Lib.Adelic.TraceFormula.OffPlace",
+          "names": [
+            "New.offPlace_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/OffPlace.lean",
+          "start": 2364,
+          "surviving_references": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 1391,
+          "compiled_records": 1,
+          "end": 8144,
+          "leanlean_tokens": 71,
+          "lines": 3,
+          "module": "Lib.Adelic.TraceFormula.ReduciblePolynomials",
+          "names": [
+            "New.Space.geometricSide_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/ReduciblePolynomials.lean",
+          "start": 7806,
+          "surviving_references": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 2749,
+          "compiled_records": 1,
+          "end": 46875,
+          "leanlean_tokens": 16,
+          "lines": 1,
+          "module": "Lib.ClassField.Global.CMSplittingCharacters",
+          "names": [
+            "_private.Lib.ClassField.Global.CMSplittingCharacters.0.New.idOrConjInv_false"
+          ],
+          "path": "src/Lib/ClassField/Global/CMSplittingCharacters.lean",
+          "start": 46796,
+          "surviving_references": [
+            23
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 2768,
+          "compiled_records": 1,
+          "end": 3428,
+          "leanlean_tokens": 43,
+          "lines": 3,
+          "module": "Lib.ClassField.Global.ExistenceTheorem",
+          "names": [
+            "New.val_ideleAt_principalIdele"
+          ],
+          "path": "src/Lib/ClassField/Global/ExistenceTheorem.lean",
+          "start": 3165,
+          "surviving_references": [
+            24
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 2943,
+          "compiled_records": 1,
+          "end": 18185,
+          "leanlean_tokens": 31,
+          "lines": 2,
+          "module": "Lib.ClassField.Grunwald",
+          "names": [
+            "_private.Lib.ClassField.Grunwald.0.New.QZChar.symmetrise_val_apply"
+          ],
+          "path": "src/Lib/ClassField/Grunwald.lean",
+          "start": 17984,
+          "surviving_references": [
+            25
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 4348,
+          "compiled_records": 1,
+          "end": 4467,
+          "leanlean_tokens": 12,
+          "lines": 1,
+          "module": "Lib.Cohomology.ProjectiveLine.PerfectLine",
+          "names": [
+            "New.Variety.PerfectLine.pointOrTorus_true"
+          ],
+          "path": "src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean",
+          "start": 4395,
+          "surviving_references": [
+            65
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 4349,
+          "compiled_records": 1,
+          "end": 4555,
+          "leanlean_tokens": 13,
+          "lines": 1,
+          "module": "Lib.Cohomology.ProjectiveLine.PerfectLine",
+          "names": [
+            "New.Variety.PerfectLine.pointOrTorus_false"
+          ],
+          "path": "src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean",
+          "start": 4469,
+          "surviving_references": [
+            64
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 5589,
+          "compiled_records": 1,
+          "end": 6425,
+          "leanlean_tokens": 45,
+          "lines": 2,
+          "module": "Lib.DiscreteSeries.Haar.GramCoordinates",
+          "names": [
+            "New.mul_toCol"
+          ],
+          "path": "src/Lib/DiscreteSeries/Haar/GramCoordinates.lean",
+          "start": 6288,
+          "surviving_references": [
+            76
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "B",
+          "command_id": 5591,
+          "compiled_records": 1,
+          "end": 7028,
+          "leanlean_tokens": 54,
+          "lines": 2,
+          "module": "Lib.DiscreteSeries.Haar.GramCoordinates",
+          "names": [
+            "New.toCorner_symm_apply"
+          ],
+          "path": "src/Lib/DiscreteSeries/Haar/GramCoordinates.lean",
+          "start": 6773,
+          "surviving_references": [
+            80
+          ]
+        }
+      ],
+      "leanlean_tokens": 1352,
+      "lines": 82,
+      "live_commands": 37,
+      "live_leanlean_tokens": 1352,
+      "live_lines": 82
+    },
+    "C": {
+      "already_removed": 0,
+      "commands": 67,
+      "examples": [
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 533,
+          "compiled_records": 1,
+          "end": 28571,
+          "leanlean_tokens": 18,
+          "lines": 1,
+          "module": "Lib.Adelic.AutomorphicForms.PAdicGauge",
+          "names": [
+            "New.Rows.apply_eq_evalForm"
+          ],
+          "path": "src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean",
+          "start": 28484,
+          "surviving_references": [
+            299,
+            300,
+            304,
+            306,
+            307,
+            308,
+            434,
+            435
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 1103,
+          "compiled_records": 1,
+          "end": 3173,
+          "leanlean_tokens": 22,
+          "lines": 1,
+          "module": "Lib.Adelic.TraceFormula.FibreIntegral",
+          "names": [
+            "New.TestFunction.eval_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/FibreIntegral.lean",
+          "start": 3089,
+          "surviving_references": [
+            1,
+            2
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 1206,
+          "compiled_records": 1,
+          "end": 15058,
+          "leanlean_tokens": 62,
+          "lines": 3,
+          "module": "Lib.Adelic.TraceFormula.LevelCut",
+          "names": [
+            "New.coe_cutInclusion_meanAt_apply"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/LevelCut.lean",
+          "start": 14698,
+          "surviving_references": [
+            4
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 1318,
+          "compiled_records": 1,
+          "end": 25555,
+          "leanlean_tokens": 14,
+          "lines": 2,
+          "module": "Lib.Adelic.TraceFormula.LineStabiliser",
+          "names": [
+            "New.asAlgebraHom_sphericalMeanElement"
+          ],
+          "path": "src/Lib/Adelic/TraceFormula/LineStabiliser.lean",
+          "start": 25443,
+          "surviving_references": [
+            5
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 2006,
+          "compiled_records": 1,
+          "end": 3667,
+          "leanlean_tokens": 29,
+          "lines": 2,
+          "module": "Lib.CM.FormalGroup.IntegralParameter",
+          "names": [
+            "New.constantCoeff_seriesToCp"
+          ],
+          "path": "src/Lib/CM/FormalGroup/IntegralParameter.lean",
+          "start": 3534,
+          "surviving_references": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3646,
+          "compiled_records": 1,
+          "end": 21999,
+          "leanlean_tokens": 42,
+          "lines": 3,
+          "module": "Lib.Cohomology.Etale.Basic",
+          "names": [
+            "_private.Lib.Cohomology.Etale.Basic.0.New.Variety.reprBy_map_down"
+          ],
+          "path": "src/Lib/Cohomology/Etale/Basic.lean",
+          "start": 21758,
+          "surviving_references": [
+            47
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3734,
+          "compiled_records": 1,
+          "end": 10543,
+          "leanlean_tokens": 14,
+          "lines": 2,
+          "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+          "names": [
+            "New.Variety.witnessed.universalClass_zero"
+          ],
+          "path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+          "start": 10466,
+          "surviving_references": [
+            50,
+            57
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3735,
+          "compiled_records": 1,
+          "end": 10701,
+          "leanlean_tokens": 26,
+          "lines": 4,
+          "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+          "names": [
+            "New.Variety.witnessed.universalClass_succ"
+          ],
+          "path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+          "start": 10545,
+          "surviving_references": [
+            49,
+            56
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3737,
+          "compiled_records": 1,
+          "end": 11258,
+          "leanlean_tokens": 33,
+          "lines": 3,
+          "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+          "names": [
+            "New.Variety.witnessed.cocycleClass_apply"
+          ],
+          "path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+          "start": 11119,
+          "surviving_references": [
+            48,
+            55
+          ]
+        },
+        {
+          "already_removed": false,
+          "classification": "C",
+          "command_id": 3796,
+          "compiled_records": 1,
+          "end": 13884,
+          "leanlean_tokens": 31,
+          "lines": 2,
+          "module": "Lib.Cohomology.Etale.DenseSubfunctors",
+          "names": [
+            "_private.Lib.Cohomology.Etale.DenseSubfunctors.0.New.Variety.H.mapHom_apply"
+          ],
+          "path": "src/Lib/Cohomology/Etale/DenseSubfunctors.lean",
+          "start": 13775,
+          "surviving_references": [
+            51
+          ]
+        }
+      ],
+      "leanlean_tokens": 3447,
+      "lines": 221,
+      "live_commands": 67,
+      "live_leanlean_tokens": 3447,
+      "live_lines": 221
+    }
+  },
+  "compiled_environment_barriers": [
+    {
+      "affected_generated_keys": [
+        [
+          "New",
+          "monomialLattice",
+          "congr_simp"
+        ]
+      ],
+      "end": 11329,
+      "failed_trial": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0023.json",
+      "failed_trial_sha256": "528d03dba8364bf7bc3222f6e6d618eeb65f5435070cf257ab35a4f598db2e7a",
+      "inventory_diff": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/inventory-diff-0023.json",
+      "inventory_diff_sha256": "75f6d467657387f0cd54a345b3d79023376463109a4c4232c38cc510e9a8cf09",
+      "module": "New.UpperBound.ElementaryDivisors.Edges",
+      "passing_control": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0013.json",
+      "passing_control_sha256": "c60ddcdb2754332642f97a097a4d6e062752e2f21d8045feaf649b1e2efc46f3",
+      "reason": "single added deletion changed surviving generated congr_simp realization; contextual evidence, not universal necessity",
+      "start": 10852
+    },
+    {
+      "affected_generated_keys": [
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ],
+        [
+          "New",
+          "Monomials",
+          "congr_simp"
+        ]
+      ],
+      "end": 3505,
+      "failed_trial": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0030.json",
+      "failed_trial_sha256": "a76faa4bd2ba0673761b3e45424529b8e95717c3d731ae1bbefcc12575b3729c",
+      "inventory_diff": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/inventory-diff-0030.json",
+      "inventory_diff_sha256": "c0b7b9b1cbf91278a775e481fb1e96b2ce798e852e55ef3f81cf4f504469e930",
+      "module": "New.UpperBound.Divisibility.ColengthAtLevel",
+      "passing_control": "${HOME}/stage1-runs/sweep-1202/grh-sweep/evidence/trial-0029.json",
+      "passing_control_sha256": "b379d41f34d4d68c13cd8d1c12b56227154406764296cc212ad4d46c8165ebe0",
+      "reason": "single added deletion changed surviving generated congr_simp realization; contextual evidence, not universal necessity",
+      "start": 2352
+    }
+  ],
+  "inputs": {
+    "accepted": "${HOME}/stage1-runs/sweep-1202/grh-sweep",
+    "accepted_plan_sha256": "089888f407b3a8402947bf194fbda8250d0fe80866909efb901a05243219103b",
+    "cone": {
+      "evidence": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000002-stream-cone.json",
+      "evidence_sha256": "df5b5adbe16884dcc89461f2e8331a5441e8b2f5d7acdf53b0788f401256fc38",
+      "identity_sha256": "852d036605581d018ba80ee673da0acdb07c3504a82f5c5210a210b067be7cee",
+      "original_receipt": {
+        "batches": [
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000004-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000003-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170611906661000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54740561920,
+            "peak_rss_bytes": 956055552,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0311957499943674
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000006-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000005-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170615275248000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54736818176,
+            "peak_rss_bytes": 1020231680,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.657937749987468
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000008-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000007-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170619651748000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54722117632,
+            "peak_rss_bytes": 966311936,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.035433166020084
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000010-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000009-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170623044604000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54715768832,
+            "peak_rss_bytes": 948289536,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.134602250007447
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000012-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000011-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170626485481000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54710632448,
+            "peak_rss_bytes": 967868416,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.9900103329855483
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000014-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000013-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170629874090000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54706307072,
+            "peak_rss_bytes": 1044234240,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.689735166990431
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000016-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000015-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170634297765000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54688288768,
+            "peak_rss_bytes": 968228864,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.833097791997716
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000018-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000017-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170637577873000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54679752704,
+            "peak_rss_bytes": 895401984,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.909884083986981
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000020-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000019-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170640894357000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54672424960,
+            "peak_rss_bytes": 938754048,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.8935050000145566
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000022-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000021-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170645042629000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54665039872,
+            "peak_rss_bytes": 971964416,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4520408750104252
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000024-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000023-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170648881154000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54659448832,
+            "peak_rss_bytes": 967049216,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0580091669980902
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000026-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000025-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170652231615000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54645342208,
+            "peak_rss_bytes": 960757760,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.9237486670026556
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000028-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000027-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170655536646000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54643855360,
+            "peak_rss_bytes": 970522624,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.189737833017716
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000030-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000029-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170659047902000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54635249664,
+            "peak_rss_bytes": 971538432,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.1945959590084385
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000032-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000031-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170662548040000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54624620544,
+            "peak_rss_bytes": 971325440,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0586581250245217
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000034-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000033-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170666002558000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54616444928,
+            "peak_rss_bytes": 994983936,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.397543625003891
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000036-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000035-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170669975755000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54606413824,
+            "peak_rss_bytes": 955809792,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.1460767920070793
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000038-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000037-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170673584130000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 965066752,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0876059160218574
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000040-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000039-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170677101277000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1002340352,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.431418249994749
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000042-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000041-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170681142706000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 975323136,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4080520840070676
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000044-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000043-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170685145191000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 986742784,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.34501570899738
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000046-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000045-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170689006615000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 976928768,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.225175458006561
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000048-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000047-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170692701239000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1005076480,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.7124043329968117
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000050-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000049-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170697010500000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 982958080,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.3958183329959866
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000052-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000051-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170700865174000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1000112128,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.390221957990434
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000054-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000053-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170704767270000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 996720640,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.345571582991397
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000056-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000055-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170708742981000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 992313344,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.3710933339898475
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000058-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000057-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170712623028000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1062486016,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.065372084005503
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000060-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000059-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170717482698000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1048166400,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.8754777919966727
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000062-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000061-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170722008784000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1008517120,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.404977250000229
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000064-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000063-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170725945589000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 998440960,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.495896000007633
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000066-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000065-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170730112098000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1025654784,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.6232820829900447
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000068-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000067-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170734401696000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1038827520,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.8538159579911735
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000070-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000069-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170738913253000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1013071872,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.7058800410013646
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000072-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000071-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170743144679000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1026031616,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.679148666007677
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000074-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000073-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170747385931000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 991346688,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4776753330079373
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000076-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000075-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170751260238000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 987496448,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4128410830162466
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000078-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000077-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170755078840000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 999374848,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.5115092920023017
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000080-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000079-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170759043959000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1012826112,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.651953708002111
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000082-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000081-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170763212323000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1036288000,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.73239495899179
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000084-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000083-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170767445684000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1022476288,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.9017018750018906
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000086-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000085-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170771805057000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1037090816,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.7451192080043256
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000088-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000087-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170776121788000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 992100352,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.389912374987034
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000090-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000089-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170780110696000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1026916352,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.6666043330042157
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000092-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000091-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170784434355000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 975257600,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.222158082993701
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000094-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000093-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170788027788000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1005273088,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.444366749987239
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000096-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000095-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170791914351000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1053687808,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.755332749977242
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000098-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000097-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170796166931000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1050935296,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.993811624997761
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000100-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000099-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170800798285000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1080311808,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.9202026670100167
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000102-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000101-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170805228687000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 972292096,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.1297805409994908
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000104-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000103-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170808699616000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1001439232,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.374715334008215
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000106-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000105-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170812477811000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1028227072,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.7000328340218402
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000108-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000107-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170816719964000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1013612544,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.538687332998961
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000110-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000109-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170820776425000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1012465664,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.462235624989262
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000112-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000111-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170824888892000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1018822656,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.564162166992901
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000114-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000113-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170829043367000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1002422272,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4016082500165794
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000116-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000115-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170832940284000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1008517120,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.5402481250057463
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000118-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000117-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170836911135000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1028014080,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.68985858297674
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000120-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000119-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170841096394000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1028128768,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.717682957998477
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000122-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000121-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170845348862000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 986054656,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.35707495798124
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000124-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000123-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170849058804000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 989478912,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.176468833000399
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000126-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000125-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170852619641000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1005944832,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4106589579896536
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000128-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000127-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170856466717000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1009664000,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.3137472920061555
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000130-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000129-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170860174724000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 991985664,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0633632499957457
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000132-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000131-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170863556406000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 999833600,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.125854083977174
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000134-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000133-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170867128962000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 991608832,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.2931283750222065
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000136-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000135-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170870918175000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 964198400,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.948051458981354
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000138-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000137-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170874137875000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 969883648,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.9513732909981627
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000140-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000139-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170877384445000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 966606848,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0209335420222487
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000142-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000141-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170880682651000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1018658816,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.413526374992216
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000144-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000143-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170884608374000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1036812288,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4657201250083745
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000146-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000145-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170888595086000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1005830144,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.4938182089827023
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000148-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000147-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170892530548000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 992968704,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.1821094999904744
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000150-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000149-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170896033617000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1000390656,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.1657992920081597
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000152-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000151-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170899524167000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1018134528,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.285830375010846
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000154-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000153-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170903258150000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1009025024,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.2555397920077667
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000156-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000155-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170907033517000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 981467136,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.067131457995856
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000158-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000157-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170910469717000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1020461056,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.3023960419814102
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000160-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000159-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170914254825000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1011974144,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.3370012090017553
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000162-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000161-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170917991802000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 982892544,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.3993031249847263
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000164-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000163-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170921812312000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 969719808,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.859830083005363
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000166-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000165-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170924923084000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 976289792,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.930398750002496
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000168-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000167-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170928158450000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 975585280,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0221504170040134
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000170-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000169-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170931521780000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1118060544,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.908167333021993
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000172-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000171-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170936108675000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1124564992,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.1019818340137135
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000174-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000173-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170940860059000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1245675520,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.128639708011178
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000176-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000175-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170945286285000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1098039296,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.026278292003553
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000178-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000177-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170949755376000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1138802688,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.050050332996761
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000180-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000179-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170954254863000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1122041856,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.941472042002715
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000182-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000181-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170958677942000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1141194752,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.169228209007997
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000184-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000183-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170963401721000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1119780864,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.9119200830173213
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000186-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000185-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170967844539000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1132511232,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.9716641250124667
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000188-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000187-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170972354886000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1113079808,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.218309916992439
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000190-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000189-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170977095127000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1127972864,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.076876375009306
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000192-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000191-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170981698138000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 1103069184,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 4.066257625003345
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000194-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000193-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170986406072000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 941686784,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.0557825829891954
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000196-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000195-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170989781447000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 994902016,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 3.200980666995747
+          },
+          {
+            "argv": [
+              "/opt/homebrew/opt/python@3.13/bin/python3.13",
+              "${HOME}/repos/proof-reducer-stage1/stage1/stream_capture.py",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000198-module-batch.jsonl.gz",
+              "lake",
+              "env",
+              "${HOME}/stage1-runs/overnight-1201/native-helper-cache/eb6cafb7290e8bd5f2937522d8d804f58f02bafc-Darwin-arm64-f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+              "stream",
+              "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded/evidence/000197-module-batch-request.json",
+              "-"
+            ],
+            "exit_code": 0,
+            "log": "1796170993275940000-module-batch.log",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "minimum_free_bytes": 54597570560,
+            "peak_rss_bytes": 940408832,
+            "step": "module-batch",
+            "stopped": null,
+            "wall_seconds": 2.7343445839942433
+          }
+        ],
+        "child_seconds": 337.3597974620643,
+        "compile_seconds": 0.00030820799292996526,
+        "compressed_artifacts": true,
+        "database": "000002-stream-cone.sqlite",
+        "evidence": "000002-stream-cone.json",
+        "evidence_sha256": "df5b5adbe16884dcc89461f2e8331a5441e8b2f5d7acdf53b0788f401256fc38",
+        "frontier_seconds": 34.77166341699194,
+        "ingest_seconds": 46.036886712157866,
+        "modules_indexed": 11779,
+        "peak_rss_bytes": 1245675520,
+        "serialize_seconds": 1.2603700830077287
+      },
+      "reused_from": "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-trim-bounded"
+    },
+    "fixed": [
+      {
+        "end": 16306,
+        "keys": [
+          [
+            "New",
+            "tendsto_primeRemainder"
+          ]
+        ],
+        "module": "New.Reduction.Zeros.PrimeNumberTheorem",
+        "start": 15663,
+        "whole": false
+      },
+      {
+        "end": 12032,
+        "keys": [
+          [
+            "New",
+            "Data",
+            "coe_normalizedPoincare"
+          ]
+        ],
+        "module": "New.Reduction.ShortAndEnough",
+        "start": 10824,
+        "whole": false
+      },
+      {
+        "end": 12595,
+        "keys": [
+          [
+            "New",
+            "Rows",
+            "weilScalar_glueLattice"
+          ]
+        ],
+        "module": "New.OneLift.ComparisonOperator.GluingMaps",
+        "start": 12390,
+        "whole": false
+      },
+      {
+        "end": 59026,
+        "keys": [
+          [
+            "New",
+            "Rows",
+            "stdClassSum_gramForm_eq_zero_of_mem_falseLiftsAt"
+          ]
+        ],
+        "module": "New.OneLift.ComparisonOperator.GluingMaps",
+        "start": 55197,
+        "whole": false
+      },
+      {
+        "end": 41660,
+        "keys": [
+          [
+            "New",
+            "Data",
+            "unfoldStageOn_zero"
+          ]
+        ],
+        "module": "New.UpperBound.Seesaw.UnfoldingStages",
+        "start": 41532,
+        "whole": false
+      },
+      {
+        "end": 23054,
+        "keys": [
+          [
+            "New",
+            "Grading",
+            "SpansLattice",
+            "mem_lattice_and_stringProj_eq_zero_iff"
+          ],
+          [
+            "New",
+            "Grading",
+            "SpansLattice",
+            "mem_lattice_and_stringProj_eq_zero_iff",
+            "_proof_1_2"
+          ],
+          [
+            "New",
+            "Grading",
+            "SpansLattice",
+            "mem_lattice_and_stringProj_eq_zero_iff",
+            "_simp_1_1"
+          ]
+        ],
+        "module": "New.UpperBound.Seesaw.StandardLines",
+        "start": 21082,
+        "whole": false
+      },
+      {
+        "end": 5614,
+        "keys": [
+          [
+            "New",
+            "Data",
+            "liftKernel_lift_scaling"
+          ]
+        ],
+        "module": "New.UpperBound.Objects.CharactersAtLevel",
+        "start": 4830,
+        "whole": false
+      },
+      {
+        "end": 6304,
+        "keys": [
+          [
+            "New",
+            "Data",
+            "liftKernel_lift_sub_scaling"
+          ]
+        ],
+        "module": "New.UpperBound.Objects.CharactersAtLevel",
+        "start": 5616,
+        "whole": false
+      },
+      {
+        "end": 7381,
+        "keys": [
+          [
+            "New",
+            "Data",
+            "liftKernel_lift_sub_scaling_eq_zero"
+          ]
+        ],
+        "module": "New.UpperBound.Objects.CharactersAtLevel",
+        "start": 6306,
+        "whole": false
+      },
+      {
+        "end": 81379,
+        "keys": [
+          [
+            "New",
+            "FrobeniusCycle",
+            "elementary_divisors_length"
+          ]
+        ],
+        "module": "New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem",
+        "start": 78889,
+        "whole": false
+      },
+      {
+        "end": 15288,
+        "keys": [
+          [
+            "New",
+            "FrobeniusCycle",
+            "polyAction_map_monomial"
+          ]
+        ],
+        "module": "New.UpperBound.ElementaryDivisors.Edges",
+        "start": 14504,
+        "whole": false
+      },
+      {
+        "end": 16562,
+        "keys": [
+          [
+            "New",
+            "FrobeniusCycle",
+            "polyAction_mem_monomialLattice"
+          ]
+        ],
+        "module": "New.UpperBound.ElementaryDivisors.Edges",
+        "start": 15290,
+        "whole": false
+      },
+      {
+        "end": 18714,
+        "keys": [
+          [
+            "New",
+            "FrobeniusCycle",
+            "polyAction_mem_dividedPowerLattice"
+          ],
+          [
+            "New",
+            "FrobeniusCycle",
+            "polyAction_mem_dividedPowerLattice",
+            "_simp_1_1"
+          ]
+        ],
+        "module": "New.UpperBound.ElementaryDivisors.Edges",
+        "start": 16564,
+        "whole": false
+      },
+      {
+        "end": 26393,
+        "keys": [
+          [
+            "New",
+            "FrobeniusCycle",
+            "depthScaling_mulVec_mem_allEdgesForms"
+          ]
+        ],
+        "module": "New.UpperBound.ElementaryDivisors.Edges",
+        "start": 26044,
+        "whole": false
+      },
+      {
+        "end": 2350,
+        "keys": [
+          [
+            "New",
+            "colengthDvd_span_pow_monomials"
+          ]
+        ],
+        "module": "New.UpperBound.Divisibility.ColengthAtLevel",
+        "start": 1210,
+        "whole": false
+      }
+    ],
+    "original_classification": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9",
+    "original_sha256": "afdfeb003214bc7599730a06bccded0e4cdb1de048367c98318652a6fc22d25b"
+  },
+  "lexical_backstop": true,
+  "metadata_errors": [],
+  "minimum_free_bytes": 58827481088,
+  "note": "A uses greatest fixpoint. B contains only safely strippable recognized hint entries. Unrecognized hint grammars, ambiguous spellings and missing metadata stay C.",
+  "peak_rss_bytes": 8862515200,
+  "reference_kinds": {
+    "hint:simp": 115,
+    "hint:simp_all": 1,
+    "hint:simp_rw": 1,
+    "other:observed_generated_realization": 2,
+    "term_or_other": 299,
+    "unresolved_lexical_reference": 28
+  },
+  "schema": 1,
+  "syntax_evidence": {
+    "commands": 189,
+    "helper_sha256": "70126034d8390f8462776bf5dd1901c82c69a20bb91c1278e0f084f16e0fe855",
+    "no_source_elaboration": true,
+    "output": "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-output.json",
+    "output_sha256": "a0d071d8dbc20610580a06cc561f8939823239c18c76bd6192fa6cb22f4c48dc",
+    "parsed": 155,
+    "receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "${HOME}/repos/proof-reducer-stage1-ref/stage1/ReferenceSyntax.lean",
+        "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-request.json",
+        "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-output.json"
+      ],
+      "exit_code": 0,
+      "log": "1796253904292673000-parse-reference-syntax.log",
+      "log_sha256": "651f0daa0b0f5a26b22e6738f987d33c1373c41a81c9a031fe246f79965f5a90",
+      "minimum_free_bytes": 58840322048,
+      "peak_rss_bytes": 8862515200,
+      "step": "parse-reference-syntax",
+      "stopped": null,
+      "wall_seconds": 58.775263084011385
+    },
+    "request": "${HOME}/stage1-runs/reference-1202/grh-reference-v7/syntax-request.json",
+    "request_sha256": "3ff1fde0ae3b8cad54180186955f1afadd5d4665e9268d3e00568246e6164f7a"
+  },
+  "wall_seconds": 147.44858662498882
+}

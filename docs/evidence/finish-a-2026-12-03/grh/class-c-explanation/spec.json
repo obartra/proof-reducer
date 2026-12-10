@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "stage1.reference_explain",
+    "--project",
+    "grh",
+    "--baseline",
+    "${HOME}/stage1-runs/overnight-1201/grh-closure-retained",
+    "--references",
+    "${HOME}/stage1-runs/reference-1202/grh-reference-v8",
+    "--accepted-run",
+    "${HOME}/stage1-runs/reference-1202/grh-final-prune",
+    "--out",
+    "${HOME}/stage1-runs/finish-a-1203/grh-c-explanation"
+  ],
+  "read_only": true,
+  "no_elaboration": true,
+  "no_baseline_builds": true,
+  "only_after_proof_work_terminal": true,
+  "max_seconds": 900
+}

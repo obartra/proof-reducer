@@ -1,0 +1,48 @@
+{
+  "mode": "wrapper",
+  "plans": [
+    {
+      "after_reference_delta_tokens": -2,
+      "alias_binding": null,
+      "before_tokens": 46,
+      "computational": false,
+      "deletion_end": 18926,
+      "deletion_start": 18576,
+      "kind": "wrapper",
+      "lemma": 7363,
+      "module": "Lib.General.Geometry.ProjectiveSpace",
+      "name": "New.LineBundle.IsHomogeneousCoords.mul",
+      "path": "src/Lib/General/Geometry/ProjectiveSpace.lean",
+      "references": [
+        {
+          "callee_end": 50,
+          "callee_start": 0,
+          "end": 26566,
+          "expected_callee": "New.LineBundle.isHomogeneousCoords_mul_prod",
+          "module": "Lib.Shimura.ThetaModuli.UniversalFamily",
+          "path": "src/Lib/Shimura/ThetaModuli/UniversalFamily.lean",
+          "replacement": "_root_.New.LineBundle.isHomogeneousCoords_mul_prod",
+          "start": 26562,
+          "user_name": "New.Variety.ThetaNull.ThetaClosure.holomorphicAt_uniformisation"
+        },
+        {
+          "callee_end": 51,
+          "callee_start": 1,
+          "end": 55116,
+          "expected_callee": "New.LineBundle.isHomogeneousCoords_mul_prod",
+          "module": "Lib.Shimura.Uniformisation.HolomorphicFamilies",
+          "path": "src/Lib/Shimura/Uniformisation/HolomorphicFamilies.lean",
+          "replacement": "(_root_.New.LineBundle.isHomogeneousCoords_mul_prod (h.hasFieldCoords z))",
+          "start": 55092,
+          "user_name": "New.HasThetaCoords.mul"
+        }
+      ],
+      "resource_fanout": 277,
+      "s1_estimate": 46,
+      "saved_tokens": 44,
+      "target": "New.LineBundle.isHomogeneousCoords_mul_prod"
+    }
+  ],
+  "seed": "None",
+  "skipped": {}
+}

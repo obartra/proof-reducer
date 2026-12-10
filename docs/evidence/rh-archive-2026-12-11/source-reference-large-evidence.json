@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/source-references/references.sqlite3",
+      "bytes": 839254016,
+      "sha256": "601ae43427fd56562c5261a223333d6241b5d4bf760b557485551cb746000b38"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/source-references/outside-cone-source-safe.json",
+      "bytes": 3547315,
+      "sha256": "f59a69ea512ed3b4365487c75dde52d95f4983bfad511341ce4ea2fae1794396"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/source-references/class-A-source-safe.json",
+      "bytes": 2645361,
+      "sha256": "8a7dd3bea21bbd452e5f065370b9325910213ab8ecc2cbf4c3ee1d76c8e7c4ec"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/source-references/B800-source-safe.json",
+      "bytes": 769532,
+      "sha256": "a5485522b7f5b260a10763cc547cc99dc3dca10002bdbab006cf9df64a6196fe"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/source-references/A005-source-safe.json",
+      "bytes": 6120,
+      "sha256": "d7ad13c663548efb3265215c6ea3cc21c3070dc1b66322e0d2a47c161c70b62f"
+    },
+    {
+      "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/candidates/B800-source-safe/records/plan.json",
+      "bytes": 6276616,
+      "sha256": "fc942ea0bd8f73319a71f27715a66e23084230b6b170a2e08a040dc3e7322e88"
+    }
+  ],
+  "graph_modules": 175187,
+  "unknown_metadata": 0,
+  "baseline_not_rebuilt": true
+}

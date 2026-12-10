@@ -1,0 +1,111 @@
+{
+  "replay-v4": {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/replay-v4",
+    "modules": 3892,
+    "context_min": 10499,
+    "context_median": 10501.0,
+    "context_max": 10654,
+    "wall_seconds": 18871.446734708,
+    "seconds_per_module": 4.848778708815005,
+    "worker_seconds_per_module": null,
+    "peak_workers": 4,
+    "slowest": [
+      {
+        "modules": 16,
+        "seconds": 411.5646992499969,
+        "context_max": 10502
+      },
+      {
+        "modules": 16,
+        "seconds": 411.5379140829973,
+        "context_max": 10514
+      },
+      {
+        "modules": 16,
+        "seconds": 411.27294629099924,
+        "context_max": 10505
+      },
+      {
+        "modules": 16,
+        "seconds": 411.236352208005,
+        "context_max": 10510
+      },
+      {
+        "modules": 16,
+        "seconds": 401.676854749996,
+        "context_max": 10504
+      }
+    ]
+  },
+  "replay-v5": {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/replay-v5",
+    "modules": 192,
+    "context_min": 10499,
+    "context_median": 10503.0,
+    "context_max": 10602,
+    "wall_seconds": 4443.648874290986,
+    "seconds_per_module": 23.144004553598887,
+    "worker_seconds_per_module": 46.28800910719777,
+    "peak_workers": 2,
+    "slowest": [
+      {
+        "modules": 4,
+        "seconds": 378.5206600409874,
+        "context_max": 10521
+      },
+      {
+        "modules": 4,
+        "seconds": 378.5052604160155,
+        "context_max": 10527
+      },
+      {
+        "modules": 4,
+        "seconds": 297.8667332500045,
+        "context_max": 10515
+      },
+      {
+        "modules": 4,
+        "seconds": 297.85815987500246,
+        "context_max": 10531
+      },
+      {
+        "modules": 4,
+        "seconds": 293.7348811249831,
+        "context_max": 10501
+      }
+    ]
+  },
+  "replay-v6": {
+    "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1210/replay-v6",
+    "modules": 13,
+    "context_min": 10499,
+    "context_median": 10500,
+    "context_max": 10503,
+    "wall_seconds": 488.2928459169925,
+    "seconds_per_module": 37.56098814746096,
+    "worker_seconds_per_module": 37.56098814746096,
+    "peak_workers": 1,
+    "slowest": [
+      {
+        "modules": 4,
+        "seconds": 242.63441408300423,
+        "context_max": 10500
+      },
+      {
+        "modules": 4,
+        "seconds": 114.45129033300327,
+        "context_max": 10503
+      },
+      {
+        "modules": 4,
+        "seconds": 76.09218054197845,
+        "context_max": 10500
+      },
+      {
+        "modules": 1,
+        "seconds": 55.230996875005076,
+        "context_max": 10500
+      }
+    ]
+  }
+}

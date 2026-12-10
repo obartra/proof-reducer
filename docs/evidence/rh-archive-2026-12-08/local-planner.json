@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "stage1.fixture.PlannerFixtures",
+    "stage1.test_mechanics",
+    "stage1.test_sweep",
+    "stage1.test_references",
+    "stage1.test_reference_explain",
+    "stage1.test_export_capture",
+    "stage1.test_expected_inventory",
+    "stage1.test_archive",
+    "stage1.test_archive_modules",
+    "stage1.test_archive_cut",
+    "stage2.test_measure",
+    "stage2.test_folding",
+    "stage2.test_costs",
+    "stage2.test_scheduling",
+    "stage2.test_external"
+  ],
+  "cwd": "${HOME}/repos/proof-reducer-stage1-rh-module-pass",
+  "environment": {
+    "TMPDIR": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/tmp",
+    "native_test_flags": "unset"
+  },
+  "exit_code": 0,
+  "wall_seconds": 1.4518589169965708,
+  "log": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/logs/local-planner-process-lifetime-audit.txt",
+  "log_sha256": "00383ab159d3b88c7c0c1a536ae2d3a1e279a10fb9be9660562839d1a7adc106"
+}

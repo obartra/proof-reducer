@@ -1,0 +1,48 @@
+[
+  {
+    "argv": [
+      "lake",
+      "--version"
+    ],
+    "exit_code": 0,
+    "log": "1796245740823711000-lake-version.log",
+    "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3",
+    "minimum_free_bytes": 33762398208,
+    "peak_rss_bytes": 146620416,
+    "step": "lake-version",
+    "stopped": null,
+    "wall_seconds": 0.20237991699832492
+  },
+  {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "log": "1796245726924346000-lean-version.log",
+    "log_sha256": "c256ee30e88a12e45382b7cccd37161be870b23fef1e10f02150362636013db8",
+    "minimum_free_bytes": 33762398208,
+    "peak_rss_bytes": 1813479424,
+    "step": "lean-version",
+    "stopped": null,
+    "wall_seconds": 13.898381209000945
+  },
+  {
+    "argv": [
+      "lake",
+      "translate-config",
+      "toml",
+      "${HOME}/stage1-runs/sweep-1202/nonvanishing-instance-classification-v13/evidence/000001-lake-config.toml"
+    ],
+    "exit_code": 0,
+    "log": "1796245741026817000-lake-config.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 33762398208,
+    "peak_rss_bytes": 311508992,
+    "step": "lake-config",
+    "stopped": null,
+    "wall_seconds": 0.6158409159979783
+  }
+]

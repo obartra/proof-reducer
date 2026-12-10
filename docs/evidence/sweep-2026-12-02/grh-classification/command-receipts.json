@@ -1,0 +1,62 @@
+{
+  "project_source_elaboration": false,
+  "project_baseline_build": false,
+  "receipts": [
+    {
+      "step": "lean-version",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "860a3f28249cbb115cbaa7b0695d8f139383b101bfcc4ccff6b5089db3fd5bab",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/evidence/1796224336323141000-lean-version.json"
+    },
+    {
+      "step": "lake-version",
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "cb87615da07c4a5feb5a99dad651295e8650561fcc808c42b49c2c7f4ec4275d",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/evidence/1796224342958969000-lake-version.json"
+    },
+    {
+      "step": "comparator-help",
+      "argv": [
+        "lake",
+        "help",
+        "comparator"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "474674f9e6699d898bc305380f6d8bf0ce19fa08c4704656be67a9bae5426d54",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/evidence/1796224343171488000-comparator-help.json"
+    },
+    {
+      "step": "check-help",
+      "argv": [
+        "lake",
+        "help",
+        "check"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "f42f9f193ac881247c724105e30674a82904848fc4272cd08e4848478980f875",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/evidence/1796224343384177000-check-help.json"
+    },
+    {
+      "step": "lake-config",
+      "argv": [
+        "lake",
+        "translate-config",
+        "toml",
+        "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/evidence/000001-lake-config.toml"
+      ],
+      "exit_code": 0,
+      "receipt_sha256": "6306abe75353b8b03ceb0eafd6e5e3d8b47ab60130971247d770667eeb64a64e",
+      "receipt": "${HOME}/stage1-runs/sweep-1202/grh-classification-v9/evidence/1796224343596088000-lake-config.json"
+    }
+  ]
+}

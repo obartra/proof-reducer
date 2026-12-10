@@ -1,0 +1,67 @@
+{
+  "accepted": false,
+  "accepted_savings": {
+    "bytes": 0,
+    "compiled_records": 0,
+    "lines": 0,
+    "modules": 0,
+    "physical_lines": 0,
+    "tokens": 0
+  },
+  "baseline_replay_pending": true,
+  "baseline_run": "${RUN_VOLUME}/stage1-runs/rh-archive-1207",
+  "checks": {
+    "axiom_audit": true,
+    "build": true,
+    "compiled_inventory": true,
+    "exact_source_plan": true,
+    "exact_statement_diff": true,
+    "rebuilt_kernel_replay": true
+  },
+  "component_hashes": {
+    "build-progress.json": "3bdb9784f59e5ced2df0b1d086656a19b20fad897e037ccafeca890403a3258f",
+    "compiled-inventory-audit.json": "0c2f1dc2cba2725361efb0ed9cd2996c9baa7f00007baa3317ecb2b2dd6dce38",
+    "plan.json": "eced0ef5fc8d964c5815029aff42feab7ebd0499300c936262e4986e6e1683d1",
+    "rebuilt-replay.json": "29c6e91202c28a6f0414b3b339bfefc2f0bfcdf1ee1c0444b0872421810e884a",
+    "source-edit-audit.json": "cda5d4711c10bf4cb220655859c18b99e40fa3c07c20e2da4d5a0f6fa51a702d",
+    "target-gates.json": "57438fdd26944b96c4f17587438b1e2ef3d11e085603e21ff679a07ec9145952"
+  },
+  "component_records": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records",
+  "coverage": {
+    "complete": false,
+    "coverage_policy": "proof-owner-cone-plus-rebuilt-v1",
+    "fresh_modules": 2,
+    "full_gate_passed": false,
+    "mismatches": [],
+    "missing_modules": 140676,
+    "no_publication": true,
+    "owner_cone_modules": 146440,
+    "owner_cone_sha256": "96e8d55965e3658a89fa4c262a577141c30d70f79c0e5fa26d1784cefde7bfde",
+    "required_modules": 146441,
+    "retained_modules": 175182,
+    "reused_modules": 5763
+  },
+  "full_gate_passed": false,
+  "gate_passed": true,
+  "observed_utc": "2026-12-08T15:42:44.775675+00:00",
+  "policy": "archive-proof-owner-plus-rebuilt-v1",
+  "published": true,
+  "rebuilt_kernel_savings": {
+    "bytes": 16526,
+    "compiled_records": 45,
+    "lines": 236,
+    "modules": 5,
+    "physical_lines": 276,
+    "tokens": 3779
+  },
+  "savings": {
+    "bytes": 16526,
+    "compiled_records": 45,
+    "lines": 236,
+    "modules": 5,
+    "physical_lines": 276,
+    "tokens": 3779
+  },
+  "tier": "rebuilt-kernel",
+  "workspace": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/work"
+}

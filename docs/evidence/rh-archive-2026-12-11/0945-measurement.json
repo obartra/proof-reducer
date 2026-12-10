@@ -1,0 +1,42 @@
+{
+  "start_utc": "2026-12-09T08:44:10.501550+00:00",
+  "end_utc": "2026-12-09T09:47:12.931108+00:00",
+  "wall_seconds": 3782.429558,
+  "baseline_before": 6532,
+  "baseline_after": 6676,
+  "baseline_modules_per_hour": 137.0547665332093,
+  "component_replay_before": 83,
+  "component_replay_after": 84,
+  "component_replays_per_hour": 0.9517692120361757,
+  "decision_samples": 250,
+  "hid_range": [
+    1568.201983416,
+    5381.139059
+  ],
+  "assignments": [
+    {
+      "total_policy": 4,
+      "replay_requested": 2,
+      "replay_observed": 0,
+      "component": 1,
+      "class_b": 1,
+      "samples": 3
+    },
+    {
+      "total_policy": 4,
+      "replay_requested": 2,
+      "replay_observed": 2,
+      "component": 1,
+      "class_b": 1,
+      "samples": 66
+    },
+    {
+      "total_policy": 4,
+      "replay_requested": 2,
+      "replay_observed": 2,
+      "component": 1,
+      "class_b": 0,
+      "samples": 181
+    }
+  ]
+}

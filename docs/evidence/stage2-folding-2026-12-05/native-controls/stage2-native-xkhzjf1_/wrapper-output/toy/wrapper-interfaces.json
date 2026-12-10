@@ -1,0 +1,296 @@
+{
+  "AliasFixture.alias": {
+    "binders": [
+      "n"
+    ],
+    "module": "F",
+    "name": "AliasFixture.alias",
+    "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/.lake/build/lib/lean/F.olean",
+    "raw": {
+      "body": [
+        "forall",
+        "n",
+        "Lean.BinderInfo.default",
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ],
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ]
+      ],
+      "local_types": {},
+      "local_values": {}
+    },
+    "universe_params": []
+  },
+  "AliasFixture.goal": {
+    "binders": [
+      "n",
+      "target"
+    ],
+    "module": "F",
+    "name": "AliasFixture.goal",
+    "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/.lake/build/lib/lean/F.olean",
+    "raw": {
+      "body": [
+        "forall",
+        "n",
+        "Lean.BinderInfo.default",
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ],
+        [
+          "forall",
+          "target",
+          "Lean.BinderInfo.default",
+          [
+            "const",
+            [
+              "str",
+              [
+                "anonymous"
+              ],
+              "Nat"
+            ],
+            []
+          ],
+          [
+            "app",
+            [
+              "app",
+              [
+                "app",
+                [
+                  "const",
+                  [
+                    "str",
+                    [
+                      "anonymous"
+                    ],
+                    "Eq"
+                  ],
+                  [
+                    [
+                      "succ",
+                      [
+                        "zero"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "const",
+                  [
+                    "str",
+                    [
+                      "anonymous"
+                    ],
+                    "Nat"
+                  ],
+                  []
+                ]
+              ],
+              [
+                "app",
+                [
+                  "app",
+                  [
+                    "const",
+                    [
+                      "str",
+                      [
+                        "str",
+                        [
+                          "anonymous"
+                        ],
+                        "AliasFixture"
+                      ],
+                      "user"
+                    ],
+                    []
+                  ],
+                  [
+                    "bvar",
+                    1
+                  ]
+                ],
+                [
+                  "bvar",
+                  0
+                ]
+              ]
+            ],
+            [
+              "bvar",
+              1
+            ]
+          ]
+        ]
+      ],
+      "local_types": {},
+      "local_values": {}
+    },
+    "universe_params": []
+  },
+  "AliasFixture.other": {
+    "binders": [
+      "n"
+    ],
+    "module": "F",
+    "name": "AliasFixture.other",
+    "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/.lake/build/lib/lean/F.olean",
+    "raw": {
+      "body": [
+        "forall",
+        "n",
+        "Lean.BinderInfo.default",
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ],
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ]
+      ],
+      "local_types": {},
+      "local_values": {}
+    },
+    "universe_params": []
+  },
+  "AliasFixture.target": {
+    "binders": [
+      "n"
+    ],
+    "module": "F",
+    "name": "AliasFixture.target",
+    "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/.lake/build/lib/lean/F.olean",
+    "raw": {
+      "body": [
+        "forall",
+        "n",
+        "Lean.BinderInfo.default",
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ],
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ]
+      ],
+      "local_types": {},
+      "local_values": {}
+    },
+    "universe_params": []
+  },
+  "AliasFixture.user": {
+    "binders": [
+      "n",
+      "target"
+    ],
+    "module": "F",
+    "name": "AliasFixture.user",
+    "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before/.lake/build/lib/lean/F.olean",
+    "raw": {
+      "body": [
+        "forall",
+        "n",
+        "Lean.BinderInfo.default",
+        [
+          "const",
+          [
+            "str",
+            [
+              "anonymous"
+            ],
+            "Nat"
+          ],
+          []
+        ],
+        [
+          "forall",
+          "target",
+          "Lean.BinderInfo.default",
+          [
+            "const",
+            [
+              "str",
+              [
+                "anonymous"
+              ],
+              "Nat"
+            ],
+            []
+          ],
+          [
+            "const",
+            [
+              "str",
+              [
+                "anonymous"
+              ],
+              "Nat"
+            ],
+            []
+          ]
+        ]
+      ],
+      "local_types": {},
+      "local_values": {}
+    },
+    "universe_params": []
+  }
+}

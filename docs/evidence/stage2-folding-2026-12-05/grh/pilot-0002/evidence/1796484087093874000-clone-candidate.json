@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/bin/cp",
+    "-c",
+    "-R",
+    "-P",
+    "-p",
+    "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate/lean-toolchain",
+    "${HOME}/stage2-runs/fold-s2-1205/grh/pilot-0002/candidate/lean-toolchain"
+  ],
+  "exit_code": 0,
+  "log": "1796484087093874000-clone-candidate.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 43066654720,
+  "peak_rss_bytes": 1694416896,
+  "space_admission": {
+    "admitted": true,
+    "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "free_bytes": 43066658816,
+    "growth_budget_bytes": 67125248,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 26067125248,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "clone-candidate"
+  },
+  "step": "clone-candidate",
+  "stopped": null,
+  "wall_seconds": 0.21749958297004923
+}

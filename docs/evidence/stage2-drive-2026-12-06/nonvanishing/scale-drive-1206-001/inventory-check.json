@@ -1,0 +1,2065 @@
+{
+  "candidate_sha256": "d967b45a81cb13d07eec71fa35746220fc23074a11f95463f631ae62df6cd42b",
+  "change_counts": {
+    "appearance": 41,
+    "disappearance": 42
+  },
+  "expected_sha256": "cada7c41c06200af84bef2b3d268e3ba8c169e219c0538baa9529807da738b8b",
+  "family_counts": {
+    "_proof_1": 2,
+    "_proof_1_1": 8,
+    "_proof_1_2": 2,
+    "_proof_2": 1,
+    "_simp_1_1": 15,
+    "_simp_1_10": 2,
+    "_simp_1_11": 1,
+    "_simp_1_2": 16,
+    "_simp_1_3": 11,
+    "_simp_1_4": 7,
+    "_simp_1_5": 4,
+    "_simp_1_6": 4,
+    "_simp_1_7": 4,
+    "_simp_1_8": 1,
+    "_simp_1_9": 3,
+    "congr_simp": 2
+  },
+  "generated_changes": [
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Descent.CanonicalReopeningHeight",
+        true
+      ],
+      "command_id": 3302,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "reopening_twisted_moment_squared",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Descent.CanonicalReopeningHeight",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "reopening_twisted_moment_squared"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Descent.CanonicalReopeningHeight",
+        true
+      ],
+      "before": null,
+      "command_id": 3302,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "reopening_twisted_moment_squared",
+        "_simp_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Descent.CanonicalReopeningHeight",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "InverseMoment",
+        "reopening_twisted_moment_squared"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "command_id": 5516,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "command_id": 5516,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "command_id": 5516,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity",
+        "_simp_1_3"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "command_id": 5516,
+      "family": "_simp_1_4",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity",
+        "_simp_1_4"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "command_id": 5516,
+      "family": "_simp_1_5",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity",
+        "_simp_1_5"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "command_id": 5516,
+      "family": "_simp_1_6",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity",
+        "_simp_1_6"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "command_id": 5516,
+      "family": "_simp_1_7",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity",
+        "_simp_1_7"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_spectral_identity"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "before": null,
+      "command_id": 5517,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude",
+        "_simp_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "before": null,
+      "command_id": 5517,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude",
+        "_simp_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "before": null,
+      "command_id": 5517,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude",
+        "_simp_1_3"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "before": null,
+      "command_id": 5517,
+      "family": "_simp_1_4",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude",
+        "_simp_1_4"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "before": null,
+      "command_id": 5517,
+      "family": "_simp_1_5",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude",
+        "_simp_1_5"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "before": null,
+      "command_id": 5517,
+      "family": "_simp_1_6",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude",
+        "_simp_1_6"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+        true
+      ],
+      "before": null,
+      "command_id": 5517,
+      "family": "_simp_1_7",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude",
+        "_simp_1_7"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GaussianCrude",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "gaussianFixedWindow_summand_crude"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GramCanonical",
+        true
+      ],
+      "before": null,
+      "command_id": 5722,
+      "family": "_proof_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeGramCommon",
+        "gramNumeratorData",
+        "_proof_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GramCanonical",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeGramCommon",
+        "gramNumeratorData"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.GramTruncation",
+        true
+      ],
+      "command_id": 5727,
+      "family": "congr_simp",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeGramCommon",
+        "canonicalLatticeBlock",
+        "congr_simp"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GramTruncation",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeGramCommon",
+        "canonicalLatticeBlock"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.GramWeightedFrequency",
+        true
+      ],
+      "before": null,
+      "command_id": 5727,
+      "family": "congr_simp",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeGramCommon",
+        "canonicalLatticeBlock",
+        "congr_simp"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.GramWeightedFrequency",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeGramCommon",
+        "canonicalLatticeBlock"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.LowRemoteMass",
+        true
+      ],
+      "command_id": 7045,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "canonicalTuple_count",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowRemoteMass",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "canonicalTuple_count"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.LowRemoteMass",
+        true
+      ],
+      "before": null,
+      "command_id": 7048,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "compensation_scale_mass_bound",
+        "_simp_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowRemoteMass",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "compensation_scale_mass_bound"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.LowSelectedSum",
+        true
+      ],
+      "before": null,
+      "command_id": 7084,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowSeparatedIntegral_finite_sum",
+        "_simp_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowSelectedSum",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowSeparatedIntegral_finite_sum"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.LowSelectedSum",
+        true
+      ],
+      "command_id": 7083,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowSeparatedIntegrand_finite_sum",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.LowSelectedSum",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "lowSeparatedIntegrand_finite_sum"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "before": null,
+      "command_id": 7411,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass",
+        "_simp_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "before": null,
+      "command_id": 7411,
+      "family": "_simp_1_10",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass",
+        "_simp_1_10"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "before": null,
+      "command_id": 7411,
+      "family": "_simp_1_11",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass",
+        "_simp_1_11"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "command_id": 7411,
+      "family": "_simp_1_4",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass",
+        "_simp_1_4"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "before": null,
+      "command_id": 7411,
+      "family": "_simp_1_9",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass",
+        "_simp_1_9"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_mass"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "command_id": 7410,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_rectangle",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_rectangle"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "command_id": 7410,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_rectangle",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_rectangle"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+        true
+      ],
+      "command_id": 7410,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_rectangle",
+        "_simp_1_3"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PhysicalCrudeMass",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePhysical",
+        "physicalRowWeight_source_rectangle"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.PrincipalPhysical",
+        true
+      ],
+      "command_id": 7590,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePrincipalPhysical",
+        "principal_physical_pool_initial",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PrincipalPhysical",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePrincipalPhysical",
+        "principal_physical_pool_initial"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.PrincipalPhysical",
+        true
+      ],
+      "before": null,
+      "command_id": 7591,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePrincipalPhysical",
+        "principal_physical_pool_ordered",
+        "_simp_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.PrincipalPhysical",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbePrincipalPhysical",
+        "principal_physical_pool_ordered"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Detector.RowRadicalConductor",
+        true
+      ],
+      "command_id": 7887,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeRowRadicalConductor",
+        "rowCharacter_primitive_selected_deficit",
+        "_proof_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.RowRadicalConductor",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeRowRadicalConductor",
+        "rowCharacter_primitive_selected_deficit"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Detector.RowRadicalConductor",
+        true
+      ],
+      "before": null,
+      "command_id": 7887,
+      "family": "_proof_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeRowRadicalConductor",
+        "rowCharacter_primitive_selected_deficit",
+        "_proof_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Detector.RowRadicalConductor",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeRowRadicalConductor",
+        "rowCharacter_primitive_selected_deficit"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Dictionary.InverseAssignedCount",
+        true
+      ],
+      "command_id": 8096,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseAssignedCount",
+        "assigned_card_le",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Dictionary.InverseAssignedCount",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseAssignedCount",
+        "assigned_card_le"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Dictionary.InverseAssignedCount",
+        true
+      ],
+      "before": null,
+      "command_id": 8099,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseAssignedCount",
+        "restricted_mass_le",
+        "_simp_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Dictionary.InverseAssignedCount",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseAssignedCount",
+        "restricted_mass_le"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+        true
+      ],
+      "command_id": 8350,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_large",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_large"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+        true
+      ],
+      "command_id": 8350,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_large",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_large"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+        true
+      ],
+      "before": null,
+      "command_id": 8351,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_moment",
+        "_simp_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_moment"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+        true
+      ],
+      "before": null,
+      "command_id": 8351,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_moment",
+        "_simp_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Dictionary.InverseRawReference",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "DetectorDictionaryInverseRawReference",
+        "raw_reference_moment"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Energy.ChildEnvelopeFitting",
+        true
+      ],
+      "command_id": 12814,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentEnergyChildEnvelopeFitting",
+        "independent_height",
+        "_proof_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Energy.ChildEnvelopeFitting",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentEnergyChildEnvelopeFitting",
+        "independent_height"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Energy.ChildEnvelopeFitting",
+        true
+      ],
+      "before": null,
+      "command_id": 12817,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentEnergyChildEnvelopeFitting",
+        "paid_rhs_fit",
+        "_proof_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Energy.ChildEnvelopeFitting",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentEnergyChildEnvelopeFitting",
+        "paid_rhs_fit"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Hecke.DetectorClassBudget",
+        true
+      ],
+      "before": null,
+      "command_id": 15574,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeDetectorClassBudget",
+        "bin_card_le",
+        "_proof_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.DetectorClassBudget",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeDetectorClassBudget",
+        "bin_card_le"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Hecke.DetectorClassBudget",
+        true
+      ],
+      "command_id": 15573,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeDetectorClassBudget",
+        "labels_card_le",
+        "_proof_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.DetectorClassBudget",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeDetectorClassBudget",
+        "labels_card_le"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+        true
+      ],
+      "command_id": 16759,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+        true
+      ],
+      "before": null,
+      "command_id": 16759,
+      "family": "_simp_1_10",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds",
+        "_simp_1_10"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+        true
+      ],
+      "command_id": 16759,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+        true
+      ],
+      "before": null,
+      "command_id": 16759,
+      "family": "_simp_1_8",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds",
+        "_simp_1_8"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+        true
+      ],
+      "before": null,
+      "command_id": 16759,
+      "family": "_simp_1_9",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds",
+        "_simp_1_9"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "nonzero_of_probe_bounds"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+        true
+      ],
+      "command_id": 16758,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "targetRegularizer_ne_zero",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Hecke.SignalIdentity",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "HeckeSignal",
+        "targetRegularizer_ne_zero"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Inversion.InitialEnergyCallerUniform",
+        true
+      ],
+      "command_id": 17575,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialEnergyCallerUniform",
+        "initial_height_bound",
+        "_proof_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialEnergyCallerUniform",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialEnergyCallerUniform",
+        "initial_height_bound"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Inversion.InitialEnergyCallerUniform",
+        true
+      ],
+      "before": null,
+      "command_id": 17576,
+      "family": "_proof_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialEnergyCallerUniform",
+        "initial_raw_uniform",
+        "_proof_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialEnergyCallerUniform",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialEnergyCallerUniform",
+        "initial_raw_uniform"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Inversion.InitialPoissonBridge",
+        true
+      ],
+      "command_id": 17965,
+      "family": "_proof_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialPoissonBridge",
+        "overlapResidualCoefficient",
+        "_proof_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialPoissonBridge",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialPoissonBridge",
+        "overlapResidualCoefficient"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Inversion.InitialPoissonBridge",
+        true
+      ],
+      "command_id": 17965,
+      "family": "_proof_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialPoissonBridge",
+        "overlapResidualCoefficient",
+        "_proof_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Inversion.InitialPoissonBridge",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "InverseInitialPoissonBridge",
+        "overlapResidualCoefficient"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Moments.AmplificationRadicalFamily",
+        true
+      ],
+      "before": null,
+      "command_id": 19799,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentAmplificationRadicalFamily",
+        "exists_original_error_ball_family",
+        "_proof_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.AmplificationRadicalFamily",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentAmplificationRadicalFamily",
+        "exists_original_error_ball_family"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Moments.AmplificationRadicalFamily",
+        true
+      ],
+      "command_id": 19798,
+      "family": "_proof_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentAmplificationRadicalFamily",
+        "original_errors_to_children",
+        "_proof_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.AmplificationRadicalFamily",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentAmplificationRadicalFamily",
+        "original_errors_to_children"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+        true
+      ],
+      "command_id": 21150,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_input_power_amplification",
+        "_simp_1_3"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_input_power_amplification"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+        true
+      ],
+      "command_id": 21150,
+      "family": "_simp_1_4",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_input_power_amplification",
+        "_simp_1_4"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_input_power_amplification"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+        true
+      ],
+      "before": null,
+      "command_id": 21151,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_original_subsets_power_amplification",
+        "_simp_1_3"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_original_subsets_power_amplification"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+        true
+      ],
+      "before": null,
+      "command_id": 21151,
+      "family": "_simp_1_4",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_original_subsets_power_amplification",
+        "_simp_1_4"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstAmplifiedPowerBudget",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstAmplifiedPowerBudget",
+        "eventually_original_subsets_power_amplification"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstDivisorCommonBound",
+        true
+      ],
+      "command_id": 21325,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstDivisorCommonBound",
+        "actual_supported_annular_block",
+        "_simp_1_3"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstDivisorCommonBound",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstDivisorCommonBound",
+        "actual_supported_annular_block"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstDivisorCommonBound",
+        true
+      ],
+      "before": null,
+      "command_id": 21326,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstDivisorCommonBound",
+        "actual_supported_annular_harmonic",
+        "_simp_1_3"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstDivisorCommonBound",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstDivisorCommonBound",
+        "actual_supported_annular_harmonic"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstMixedRoot",
+        true
+      ],
+      "command_id": 21516,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstMixedRoot",
+        "actual_fixed_reference_pair",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstMixedRoot",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstMixedRoot",
+        "actual_fixed_reference_pair"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstMixedRoot",
+        true
+      ],
+      "before": null,
+      "command_id": 21516,
+      "family": "_simp_1_9",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstMixedRoot",
+        "actual_fixed_reference_pair",
+        "_simp_1_9"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstMixedRoot",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstMixedRoot",
+        "actual_fixed_reference_pair"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+        true
+      ],
+      "before": null,
+      "command_id": 21611,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "activeRows_norm",
+        "_simp_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "activeRows_norm"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+        true
+      ],
+      "before": null,
+      "command_id": 21611,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "activeRows_norm",
+        "_simp_1_3"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "activeRows_norm"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+        true
+      ],
+      "command_id": 21608,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "mem_activeRows",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "mem_activeRows"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+        true
+      ],
+      "command_id": 21608,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "mem_activeRows",
+        "_simp_1_3"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.Moments.FirstPhysicalDyadicRows",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "CenteredMomentFirstPhysicalDyadicRows",
+        "mem_activeRows"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "before": null,
+      "command_id": 25163,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product",
+        "_simp_1_1"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "before": null,
+      "command_id": 25163,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product",
+        "_simp_1_2"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "before": null,
+      "command_id": 25163,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product",
+        "_simp_1_3"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "before": null,
+      "command_id": 25163,
+      "family": "_simp_1_4",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product",
+        "_simp_1_4"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "before": null,
+      "command_id": 25163,
+      "family": "_simp_1_5",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product",
+        "_simp_1_5"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "before": null,
+      "command_id": 25163,
+      "family": "_simp_1_6",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product",
+        "_simp_1_6"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product"
+      ]
+    },
+    {
+      "after": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "before": null,
+      "command_id": 25163,
+      "family": "_simp_1_7",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product",
+        "_simp_1_7"
+      ],
+      "kind": "appearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "private_copy": false,
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_product"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "command_id": 25162,
+      "family": "_simp_1_1",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean",
+        "_simp_1_1"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "command_id": 25162,
+      "family": "_simp_1_2",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean",
+        "_simp_1_2"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "command_id": 25162,
+      "family": "_simp_1_3",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean",
+        "_simp_1_3"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "command_id": 25162,
+      "family": "_simp_1_4",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean",
+        "_simp_1_4"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "command_id": 25162,
+      "family": "_simp_1_5",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean",
+        "_simp_1_5"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "command_id": 25162,
+      "family": "_simp_1_6",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean",
+        "_simp_1_6"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean"
+      ]
+    },
+    {
+      "after": null,
+      "before": [
+        "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+        true
+      ],
+      "command_id": 25162,
+      "family": "_simp_1_7",
+      "key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean",
+        "_simp_1_7"
+      ],
+      "kind": "disappearance",
+      "module": "OAI.NumberTheory.DirichletL.PrimeRows.CubeSlotExponent",
+      "source_key": [
+        "OAI",
+        "SevenEighths",
+        "ProbeHighRowFamily",
+        "source_slot_weightedMean"
+      ]
+    }
+  ],
+  "passed": true,
+  "records_after": 44158,
+  "records_before": 44402,
+  "rule": "source-exact-generated-audit-v2",
+  "schema": 1
+}

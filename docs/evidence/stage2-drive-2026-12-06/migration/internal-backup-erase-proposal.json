@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-06T22:02:41.606718+01:00",
+  "backup": "${HOME}/stage1-runs.internal-20261206",
+  "internal_erases": 0,
+  "manifest_sha256": "7a91b7209c44bab6d699ef26764e79ac8179c6f7e26c4836ea64bc43792a62ff",
+  "rows": [
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/expected-f-1204",
+      "logical_bytes": 32928536071,
+      "path": "${HOME}/stage1-runs.internal-20261206/expected-f-1204",
+      "real_reclaim_bytes": null,
+      "regular_files": 505082
+    },
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/overnight-1201",
+      "logical_bytes": 75935947233,
+      "path": "${HOME}/stage1-runs.internal-20261206/overnight-1201",
+      "real_reclaim_bytes": null,
+      "regular_files": 762337
+    },
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/followup-1202",
+      "logical_bytes": 59173375295,
+      "path": "${HOME}/stage1-runs.internal-20261206/followup-1202",
+      "real_reclaim_bytes": null,
+      "regular_files": 364488
+    },
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/reference-1202",
+      "logical_bytes": 122930490084,
+      "path": "${HOME}/stage1-runs.internal-20261206/reference-1202",
+      "real_reclaim_bytes": null,
+      "regular_files": 533044
+    },
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/generated-g-1204",
+      "logical_bytes": 53753470824,
+      "path": "${HOME}/stage1-runs.internal-20261206/generated-g-1204",
+      "real_reclaim_bytes": null,
+      "regular_files": 570775
+    },
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/relax-e-1203",
+      "logical_bytes": 90718374256,
+      "path": "${HOME}/stage1-runs.internal-20261206/relax-e-1203",
+      "real_reclaim_bytes": null,
+      "regular_files": 889426
+    },
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/finish-a-1203",
+      "logical_bytes": 111068175394,
+      "path": "${HOME}/stage1-runs.internal-20261206/finish-a-1203",
+      "real_reclaim_bytes": null,
+      "regular_files": 1098003
+    },
+    {
+      "action": "propose erase verified duplicate only after explicit approval",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/sweep-1202",
+      "logical_bytes": 85252278863,
+      "path": "${HOME}/stage1-runs.internal-20261206/sweep-1202",
+      "real_reclaim_bytes": null,
+      "regular_files": 518779
+    },
+    {
+      "action": "propose unlink backup symlink node only; never follow target",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/grh-current",
+      "logical_bytes": 0,
+      "path": "${HOME}/stage1-runs.internal-20261206/grh-current",
+      "real_reclaim_bytes": null,
+      "regular_files": 0
+    },
+    {
+      "action": "propose unlink backup symlink node only; never follow target",
+      "external_copy": "${RUN_VOLUME}/stage1-runs/nonvanishing-current",
+      "logical_bytes": 0,
+      "path": "${HOME}/stage1-runs.internal-20261206/nonvanishing-current",
+      "real_reclaim_bytes": null,
+      "regular_files": 0
+    }
+  ],
+  "status": "proposal only; no internal erase authorized or executed"
+}

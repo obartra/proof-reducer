@@ -1,0 +1,1805 @@
+{
+  "module_names": 189566,
+  "unique_source_files": 189309,
+  "aliases": [
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Variants.lean",
+      "modules": [
+        "HodgeConjecture.Variants",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Variants"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Statement.lean",
+      "modules": [
+        "HodgeConjecture.Statement",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Statement"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/ProjectiveSpace.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.ProjectiveSpace",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.ProjectiveSpace"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/Algebra/DeRham/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.Algebra.DeRham.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.Algebra.DeRham.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/Algebra/Homology/LinearDual.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.Algebra.Homology.LinearDual",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.Algebra.Homology.LinearDual"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/Algebra/Homology/DerivedCategory/MappingCoconeShortExact.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.Algebra.Homology.DerivedCategory.MappingCoconeShortExact",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.Algebra.Homology.DerivedCategory.MappingCoconeShortExact"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/Algebra/Homology/DerivedCategory/MappingCoconeShortExactNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.Algebra.Homology.DerivedCategory.MappingCoconeShortExactNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.Algebra.Homology.DerivedCategory.MappingCoconeShortExactNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Singular/Cohomology.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Singular.Cohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Singular.Cohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Singular/RelativeCochainConeNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Singular.RelativeCochainConeNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Singular.RelativeCochainConeNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Singular/RelativeCochainCone.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Singular.RelativeCochainCone",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Singular.RelativeCochainCone"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/ComplexClass.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.LocalHomology.ComplexClass",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.LocalHomology.ComplexClass"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/FundamentalClass.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.LocalHomology.FundamentalClass",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.LocalHomology.FundamentalClass"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/NormalProjectionCoclass.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.LocalHomology.NormalProjectionCoclass",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.LocalHomology.NormalProjectionCoclass"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/RelativeCohomologyOpenTransport.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.RelativeCohomologyOpenTransport",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.RelativeCohomologyOpenTransport"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/SingularSectionCohomology.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.SingularSectionCohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.SingularSectionCohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/DerivedSections.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.DerivedSections",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.DerivedSections"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/DerivedSectionsLocalization.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.DerivedSectionsLocalization",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.DerivedSectionsLocalization"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/Cohomology.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.Cohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.Cohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/SingularFlasqueModel.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.SingularFlasqueModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.SingularFlasqueModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/NeighborhoodPairImage.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.NeighborhoodPairImage",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.NeighborhoodPairImage"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/SingularCohomologySheafComparison.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.SingularCohomologySheafComparison",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.SingularCohomologySheafComparison"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/CohomologyFlasqueModel.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.CohomologyFlasqueModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.CohomologyFlasqueModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/CohomologyInjectiveModel.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.CohomologyInjectiveModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.CohomologyInjectiveModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/RelativeCohomologySheaf.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.RelativeCohomologySheaf",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.RelativeCohomologySheaf"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Support/SectionRestrictionCone.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Support.SectionRestrictionCone",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Support.SectionRestrictionCone"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/OpenRestrictedLowestCohomology.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.OpenRestrictedLowestCohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.OpenRestrictedLowestCohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/CohomologySection.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.CohomologySection",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.CohomologySection"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/Constant.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.Constant",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.Constant"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/MapOfLocalStalks.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.MapOfLocalStalks",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.MapOfLocalStalks"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/OpenInjectiveResolution.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.OpenInjectiveResolution",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.OpenInjectiveResolution"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/FlasqueLowestCohomology.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.FlasqueLowestCohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.FlasqueLowestCohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/FlasqueBoundedBelow.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.FlasqueBoundedBelow",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.FlasqueBoundedBelow"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/CohomologyStalkVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.CohomologyStalkVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Sheaf.CohomologyStalkVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Singular/Sheaf/Cochain.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Singular.Sheaf.Cochain",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Singular.Sheaf.Cochain"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Singular/Sheaf/CochainOpenSections.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Singular.Sheaf.CochainOpenSections",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Singular.Sheaf.CochainOpenSections"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicTopology/Singular/Sheaf/CochainOpenCone.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicTopology.Singular.Sheaf.CochainOpenCone",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicTopology.Singular.Sheaf.CochainOpenCone"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Support.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Support",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Support"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/FundamentalClass.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.FundamentalClass",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.FundamentalClass"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Stratification/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Stratification.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Stratification.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Stratification/Analytification.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Stratification.Analytification",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Stratification.Analytification"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/HolomorphicDeRham.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Hodge.HolomorphicDeRham",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Hodge.HolomorphicDeRham"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Hodge.Filtration",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Hodge.Filtration"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/AnalyticDifferentialForms.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Hodge.AnalyticDifferentialForms",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Hodge.AnalyticDifferentialForms"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cohomology/GlobalSections.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.GlobalSections",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.GlobalSections"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cohomology/SupportedSingularModel.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.SupportedSingularModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.SupportedSingularModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cohomology/AmbientInjectiveResolution.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.AmbientInjectiveResolution",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.AmbientInjectiveResolution"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cohomology/WithSupport.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.WithSupport",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cohomology.WithSupport"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.ComplexPoint.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.ComplexPoint.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/AnalyticSheaf.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.ComplexPoint.AnalyticSheaf",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.ComplexPoint.AnalyticSheaf"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/ClosedImmersion/HolomorphicCharts.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.HolomorphicCharts",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.HolomorphicCharts"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/ClosedImmersion/SourceOpen.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.SourceOpen",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.SourceOpen"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/ClosedImmersion/AnalyticLeftInverse.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.AnalyticLeftInverse",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.AnalyticLeftInverse"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/ClosedImmersion/NormalCoordinates.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.NormalCoordinates",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.ClosedImmersion.NormalCoordinates"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Transport/CohomologySheaf.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Transport.CohomologySheaf",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Transport.CohomologySheaf"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/SmoothPair/CoclassSection.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.SmoothPair.CoclassSection",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.SmoothPair.CoclassSection"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/SmoothPair/CoclassOverlap.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.SmoothPair.CoclassOverlap",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.SmoothPair.CoclassOverlap"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Component/SmoothClosedLift.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SmoothClosedLift",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SmoothClosedLift"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Component/SmoothSupportPurity.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SmoothSupportPurity",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SmoothSupportPurity"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Component/SmoothSupportCoclassSection.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SmoothSupportCoclassSection",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SmoothSupportCoclassSection"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Component/SingularClosedFiltration.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SingularClosedFiltration",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SingularClosedFiltration"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Component/SupportExtension.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SupportExtension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Component.SupportExtension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Local/Purity.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Local.Purity",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.AlgebraicGeometry.Cycle.Local.Purity"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Definitions/Topology/Dimension/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Definitions.Topology.Dimension.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Definitions.Topology.Dimension.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/RingTheory/TranscendenceDegreeKrullDimension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.RingTheory.TranscendenceDegreeKrullDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.RingTheory.TranscendenceDegreeKrullDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/LinearAlgebra/HodgeStructure.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.LinearAlgebra.HodgeStructure",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.LinearAlgebra.HodgeStructure"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/LinearAlgebra/ComplexOrientation.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.LinearAlgebra.ComplexOrientation",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.LinearAlgebra.ComplexOrientation"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/FieldToComplex.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.FieldToComplex",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.FieldToComplex"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/DeRham/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.DeRham.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.DeRham.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/MapExtendNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.MapExtendNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.MapExtendNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/LinearDualNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.LinearDualNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.LinearDualNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/LinearDual.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.LinearDual",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.LinearDual"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/MappingConeQuasiIso.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.MappingConeQuasiIso",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.MappingConeQuasiIso"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/DerivedCategory/RightDerivedFunctorPlusShift.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlusShift",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlusShift"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/DerivedCategory/MappingCoconeShortExact.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.MappingCoconeShortExact",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.MappingCoconeShortExact"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/DerivedCategory/RightDerivedFunctorPlusNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlusNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlusNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/DerivedCategory/RightDerivedFunctorPlusShiftNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlusShiftNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlusShiftNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/DerivedCategory/MappingCoconeShortExactNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.MappingCoconeShortExactNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.MappingCoconeShortExactNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/DerivedCategory/ShortExactQuasiIso.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.ShortExactQuasiIso",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.ShortExactQuasiIso"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Algebra/Homology/DerivedCategory/MappingConeMapNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.MappingConeMapNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Algebra.Homology.DerivedCategory.MappingConeMapNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Cohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Cohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/HomologyZeroNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.HomologyZeroNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.HomologyZeroNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/GlobalRestriction.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.GlobalRestriction",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.GlobalRestriction"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Contractible.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Contractible",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Contractible"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/StandardSimplexCone.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.StandardSimplexCone",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.StandardSimplexCone"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativeHomotopyInvariance.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativeHomotopyInvariance",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativeHomotopyInvariance"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativeCochainConeNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativeCochainConeNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativeCochainConeNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativeCochainCone.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativeCochainCone",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativeCochainCone"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativePairExcision.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativePairExcision",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.RelativePairExcision"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/SubsetChains.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.SubsetChains",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.SubsetChains"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/FlattenedSupport.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.FlattenedSupport",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.FlattenedSupport"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/Euclidean.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.Euclidean",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.Euclidean"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ComplexClassDifferentiableInvariance.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ComplexClassDifferentiableInvariance",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ComplexClassDifferentiableInvariance"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ChartFundamentalClass.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ChartFundamentalClass",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ChartFundamentalClass"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/HolomorphicNormalTransition.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.HolomorphicNormalTransition",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.HolomorphicNormalTransition"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalSlicePurity.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.NormalSlicePurity",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.NormalSlicePurity"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/SphereAffineBoundary.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.SphereAffineBoundary",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.SphereAffineBoundary"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ChartFundamentalClassGenerator.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ChartFundamentalClassGenerator",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ChartFundamentalClassGenerator"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ChartFundamentalClassInvariance.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ChartFundamentalClassInvariance",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ChartFundamentalClassInvariance"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/CenteredComplexOrientation.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.CenteredComplexOrientation",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.CenteredComplexOrientation"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/EuclideanVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.EuclideanVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.EuclideanVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/FundamentalClassGenerator.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.FundamentalClassGenerator",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.FundamentalClassGenerator"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ComplexClassLinearInvariance.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ComplexClassLinearInvariance",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.ComplexClassLinearInvariance"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalProjectionOverlap.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.NormalProjectionOverlap",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.NormalProjectionOverlap"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/FundamentalClass.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.FundamentalClass",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.FundamentalClass"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalProjectionCoclass.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.NormalProjectionCoclass",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.NormalProjectionCoclass"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/SphereSimplicialHomology.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.SphereSimplicialHomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.SphereSimplicialHomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/PuncturedEuclidean.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.PuncturedEuclidean",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.LocalHomology.PuncturedEuclidean"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/FlasqueSections.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.FlasqueSections",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.FlasqueSections"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/DerivedSections.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSections",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSections"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/DerivedSectionsLocalization.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSectionsLocalization",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSectionsLocalization"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/DerivedSectionsNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSectionsNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSectionsNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/SingularSectionNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.SingularSectionNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.SingularSectionNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/FiniteFiltrationVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.FiniteFiltrationVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.FiniteFiltrationVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/SingularFlasqueModel.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.SingularFlasqueModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.SingularFlasqueModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/FlasqueComparison.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.FlasqueComparison",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.FlasqueComparison"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/SectionRestrictionConeNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.SectionRestrictionConeNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.SectionRestrictionConeNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/CohomologyFlasqueModel.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.CohomologyFlasqueModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.CohomologyFlasqueModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/NestedLocalization.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.NestedLocalization",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.NestedLocalization"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/CohomologyInjectiveModel.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.CohomologyInjectiveModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.CohomologyInjectiveModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/NestedOnOpen.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.NestedOnOpen",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.NestedOnOpen"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/RelativeCohomologySheaf.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.RelativeCohomologySheaf",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.RelativeCohomologySheaf"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/SectionRestrictionCone.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.SectionRestrictionCone",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.SectionRestrictionCone"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/DerivedSectionsShift.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSectionsShift",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.DerivedSectionsShift"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Support/SheafCohomology.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Support.SheafCohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Support.SheafCohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/FlasqueQuasiIso.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueQuasiIso",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueQuasiIso"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/HomologySection.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.HomologySection",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.HomologySection"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/OpenRestrictedVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenRestrictedVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenRestrictedVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/OpenSheafification.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenSheafification",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenSheafification"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/OpenInjectiveResolution.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenInjectiveResolution",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenInjectiveResolution"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/InjectiveFlasque.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.InjectiveFlasque",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.InjectiveFlasque"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/FlasqueExtendNat.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueExtendNat",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueExtendNat"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/FlasqueLowestCohomology.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueLowestCohomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueLowestCohomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/FlasqueBoundedBelow.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueBoundedBelow",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueBoundedBelow"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/OpenRestriction.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenRestriction",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.OpenRestriction"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/FlasqueAcyclic.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueAcyclic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueAcyclic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/FlasqueLowerVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueLowerVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueLowerVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/FlasqueCokernel.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueCokernel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.FlasqueCokernel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/CohomologyStalkVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.CohomologyStalkVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Sheaf.CohomologyStalkVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/OpenCover.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.OpenCover",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.OpenCover"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/CoverSmall.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.CoverSmall",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.CoverSmall"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/Lebesgue.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.Lebesgue",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.Lebesgue"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/CoverSmallProjective.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.CoverSmallProjective",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.CoverSmallProjective"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/Field.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.Field",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.Field"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/CoverSmallQuasiIso.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.CoverSmallQuasiIso",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Excision.CoverSmallQuasiIso"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/Cochain.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.Cochain",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.Cochain"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/Chain.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.Chain",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.Chain"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainOpenSections.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainOpenSections",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainOpenSections"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainRestriction.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainRestriction",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainRestriction"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainOpenRestriction.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainOpenRestriction",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainOpenRestriction"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainFlasque.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainFlasque",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainFlasque"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainOpenConeNaturality.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainOpenConeNaturality",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainOpenConeNaturality"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainDescent.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainDescent",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainDescent"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/ChainStalk.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.ChainStalk",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.ChainStalk"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainResolution.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainResolution",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.CochainResolution"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/SubdivisionCochain.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.SubdivisionCochain",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Sheaf.SubdivisionCochain"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/AffineRelativeMesh.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineRelativeMesh",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineRelativeMesh"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/AffineIteration.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineIteration",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineIteration"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/BarycentricHomotopy.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricHomotopy",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricHomotopy"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/BarycentricChains.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricChains",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricChains"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/AffinePrism.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffinePrism",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffinePrism"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/BarycentricOuterFaces.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricOuterFaces",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricOuterFaces"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/AffineSupport.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineSupport",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineSupport"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/BarycentricAllDegrees.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricAllDegrees",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.BarycentricAllDegrees"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/Affine.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.Affine",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.Affine"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/AffineSmallPrism.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineSmallPrism",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineSmallPrism"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/AffineMesh.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineMesh",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineMesh"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Subdivision/AffineSmall.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineSmall",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicTopology.Singular.Subdivision.AffineSmall"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/SingularLocusDimension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.SingularLocusDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.SingularLocusDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/Equidimensional.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.Equidimensional",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.Equidimensional"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/Locus.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.Locus",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.Locus"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/CatenaryDimension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.CatenaryDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.CatenaryDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/PointwiseDimension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.PointwiseDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.PointwiseDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/AffineRelativeDimension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.AffineRelativeDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.AffineRelativeDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/DimensionFormula.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.DimensionFormula",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Smooth.DimensionFormula"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Support.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Support",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Support"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Stratification/LocalSupportVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.LocalSupportVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.LocalSupportVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Stratification/ClosedFiltration.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.ClosedFiltration",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.ClosedFiltration"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Stratification/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Stratification/Analytification.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.Analytification",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Stratification.Analytification"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/HolomorphicDeRham.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.HolomorphicDeRham",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.HolomorphicDeRham"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/Filtration.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.Filtration",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.Filtration"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/AnalyticDifferentialForms.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.AnalyticDifferentialForms",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.AnalyticDifferentialForms"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/HolomorphicPoincare.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.HolomorphicPoincare",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Hodge.HolomorphicPoincare"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cohomology/SingularSheafComparison.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SingularSheafComparison",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SingularSheafComparison"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cohomology/SupportSingularGlobal.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SupportSingularGlobal",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SupportSingularGlobal"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cohomology/SupportedSingularModel.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SupportedSingularModel",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SupportedSingularModel"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cohomology/SingularComparison.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SingularComparison",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cohomology.SingularComparison"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/AffineScheme.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AffineScheme",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AffineScheme"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/AnalyticMap.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AnalyticMap",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AnalyticMap"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/SmoothCoordinates.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.SmoothCoordinates",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.SmoothCoordinates"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/ProjectiveCompact.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveCompact",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveCompact"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/ProjectiveParacompact.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveParacompact",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveParacompact"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/ClosedImmersion.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ClosedImmersion",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ClosedImmersion"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Etale.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Etale",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Etale"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/LocalHomologyVanishing.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.LocalHomologyVanishing",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.LocalHomologyVanishing"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Localization.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Localization",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Localization"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/ProjectiveHausdorff.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveHausdorff",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveHausdorff"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Projective.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Projective",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Projective"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Open.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Open",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Open"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/AnalyticSheaf.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AnalyticSheaf",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AnalyticSheaf"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/StandardEtale.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.StandardEtale",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.StandardEtale"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/AffineSpace.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AffineSpace",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.AffineSpace"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Manifold.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Manifold",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.Manifold"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ClosedImmersion/HolomorphicCharts.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.HolomorphicCharts",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.HolomorphicCharts"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ClosedImmersion/SourceOpen.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.SourceOpen",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.SourceOpen"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ClosedImmersion/AnalyticLeftInverse.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.AnalyticLeftInverse",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.AnalyticLeftInverse"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ClosedImmersion/ResidueField.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.ResidueField",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.ResidueField"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/ClosedImmersion/NormalCoordinates.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.NormalCoordinates",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.ClosedImmersion.NormalCoordinates"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Transport/CohomologySheaf.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Transport.CohomologySheaf",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Transport.CohomologySheaf"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/SmoothPair/CoclassSection.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.SmoothPair.CoclassSection",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.SmoothPair.CoclassSection"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/SmoothPair/OpenTransport.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.SmoothPair.OpenTransport",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.SmoothPair.OpenTransport"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/SmoothPair/CoclassOverlap.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.SmoothPair.CoclassOverlap",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.SmoothPair.CoclassOverlap"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SmoothClosedLift.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SmoothClosedLift",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SmoothClosedLift"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SmoothSupportPurity.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SmoothSupportPurity",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SmoothSupportPurity"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/NormalGeometry.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.NormalGeometry",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.NormalGeometry"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/ClosedPointDimension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.ClosedPointDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.ClosedPointDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/Dimension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.Dimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.Dimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SingularClosedFiltration.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SingularClosedFiltration",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SingularClosedFiltration"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SupportExtension.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SupportExtension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.SupportExtension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/LocalGenerator.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.LocalGenerator",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.LocalGenerator"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/NormalCoordinates.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.NormalCoordinates",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Component.NormalCoordinates"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Local/LocalHomology.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Local.LocalHomology",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Local.LocalHomology"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Local/Purity.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Local.Purity",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.AlgebraicGeometry.Cycle.Local.Purity"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Analysis/Calculus/DifferentialForm/HolomorphicPoincare.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Analysis.Calculus.DifferentialForm.HolomorphicPoincare",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Analysis.Calculus.DifferentialForm.HolomorphicPoincare"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Analysis/Calculus/DifferentialForm/ExactWedge.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Analysis.Calculus.DifferentialForm.ExactWedge",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Analysis.Calculus.DifferentialForm.ExactWedge"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Topology/Dimension/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Topology.Dimension.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Topology.Dimension.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Lemmas/Topology/Dimension/ClosedSubset.lean",
+      "modules": [
+        "HodgeConjecture.Lemmas.Topology.Dimension.ClosedSubset",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Lemmas.Topology.Dimension.ClosedSubset"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Topology/KrullDimension.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Topology.KrullDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Topology.KrullDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Topology/ChartedSpaceParacompact.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Topology.ChartedSpaceParacompact",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Topology.ChartedSpaceParacompact"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/AlgebraicGeometry/GenericPoint.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.AlgebraicGeometry.GenericPoint",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.AlgebraicGeometry.GenericPoint"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/RingTheory/SmoothKrullDimension.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.RingTheory.SmoothKrullDimension",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.RingTheory.SmoothKrullDimension"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/PolynomialCatenary.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.PolynomialCatenary",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.PolynomialCatenary"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Ring/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Ring.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Ring.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/LiftToInjective.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.LiftToInjective",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.LiftToInjective"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/MapExtend.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.MapExtend",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.MapExtend"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/StupidTruncation.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.StupidTruncation",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.StupidTruncation"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/HomComplexPrecomp.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.HomComplexPrecomp",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.HomComplexPrecomp"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/Notation.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.Notation",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.Notation"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/KernelAcyclic.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.KernelAcyclic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.KernelAcyclic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/HomComplexSingle.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.HomComplexSingle",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.HomComplexSingle"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Algebra/Homology/DerivedCategory/KInjectiveHom.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Algebra.Homology.DerivedCategory.KInjectiveHom",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Algebra.Homology.DerivedCategory.KInjectiveHom"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Geometry/Convex/StdSimplexMetric.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Geometry.Convex.StdSimplexMetric",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Geometry.Convex.StdSimplexMetric"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/LinearAlgebra/Dual/Defs.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.LinearAlgebra.Dual.Defs",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.LinearAlgebra.Dual.Defs"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/LinearAlgebra/Quotient/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.LinearAlgebra.Quotient.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.LinearAlgebra.Quotient.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/AlgebraicTopology/SimplicialSet/ChainComplexSplit.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.AlgebraicTopology.SimplicialSet.ChainComplexSplit",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.AlgebraicTopology.SimplicialSet.ChainComplexSplit"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/CategoryTheory/ConcreteCategory/Notation.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.CategoryTheory.ConcreteCategory.Notation",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.CategoryTheory.ConcreteCategory.Notation"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/CategoryTheory/Abelian/KernelCompositionShortExact.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.CategoryTheory.Abelian.KernelCompositionShortExact",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.CategoryTheory.Abelian.KernelCompositionShortExact"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/CategoryTheory/Sites/SheafCohomology/Pair.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.CategoryTheory.Sites.SheafCohomology.Pair",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.CategoryTheory.Sites.SheafCohomology.Pair"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/AlgebraicGeometry/Over/Basic.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.AlgebraicGeometry.Over.Basic",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.AlgebraicGeometry.Over.Basic"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Analysis/NormedSpace/WedgeCovectors.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Analysis.NormedSpace.WedgeCovectors",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Analysis.NormedSpace.WedgeCovectors"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Analysis/Calculus/SplitDerivativeNormalChart.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Analysis.Calculus.SplitDerivativeNormalChart",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Analysis.Calculus.SplitDerivativeNormalChart"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Analysis/Calculus/DifferentialForm/Poincare.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Analysis.Calculus.DifferentialForm.Poincare",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Analysis.Calculus.DifferentialForm.Poincare"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Topology/Category/TopPair.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Topology.Category.TopPair",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Topology.Category.TopPair"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Topology/Algebra/IsOpenUnits.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Topology.Algebra.IsOpenUnits",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Topology.Algebra.IsOpenUnits"
+      ]
+    },
+    {
+      "path": "${HOME}/stage1-runs/overnight-1201/nonvanishing-m1/work/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/HodgeConjecture/Mathlib/Topology/Sheaves/StalkExact.lean",
+      "modules": [
+        "HodgeConjecture.Mathlib.Topology.Sheaves.StalkExact",
+        "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.HodgeConjecture.Mathlib.Topology.Sheaves.StalkExact"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+test_end_to_end_and_resume (stage1.test_v01.NativePipelineTests.test_end_to_end_and_resume) ... Native fixture evidence: ${RUN_VOLUME}/stage1-runs/v01-validation-1213/tmp/v01-native-_4tmjjro
+ok
+test_candidate_selection_excludes_sorry_challenge (stage1.test_v01.PackagingTests.test_candidate_selection_excludes_sorry_challenge) ... ok
+test_local_source_is_read_only (stage1.test_v01.PackagingTests.test_local_source_is_read_only) ... ok
+test_machine_defaults_and_hard_memory_cap (stage1.test_v01.PackagingTests.test_machine_defaults_and_hard_memory_cap) ... ok
+test_nested_output_fails_without_touching_input (stage1.test_v01.PackagingTests.test_nested_output_fails_without_touching_input) ... ok
+test_output_config_preserves_options_and_replaces_dead_defaults (stage1.test_v01.PackagingTests.test_output_config_preserves_options_and_replaces_dead_defaults) ... ok
+test_resume_rejects_artifact_mutation (stage1.test_v01.PackagingTests.test_resume_rejects_artifact_mutation) ... ok
+test_supported_rc2_and_fail_fast (stage1.test_v01.PackagingTests.test_supported_rc2_and_fail_fast) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 58.460s
+
+OK

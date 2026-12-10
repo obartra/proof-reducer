@@ -1,0 +1,351 @@
+{
+  "mapped_generated": 2634,
+  "policy": "same source-exact-generated-audit-v1 as PR G/openai-math",
+  "receipt": {
+    "candidate_sha256": "9942f553ca95418937d121b25a4186abddc3161e8624b75f35e05b123afc8d6b",
+    "change_counts": {
+      "owner_change": 12
+    },
+    "expected_sha256": "52004e38eed932bb611c4e2d933cfd01e7207f66b92aa5c74ee2701fab55eb38",
+    "family_counts": {
+      "_sparseCasesOn_1": 3,
+      "eq_1": 4,
+      "eq_def": 5
+    },
+    "generated_changes": [
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1674,
+        "family": "_sparseCasesOn_1",
+        "key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "bobHandshake",
+          "_sparseCasesOn_1",
+          "else_eq"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.DyWP.CompStepWP",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "bobHandshake"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1738,
+        "family": "eq_def",
+        "key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys",
+          "eq_def"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.DyWP.CompStepWP",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1674,
+        "family": "_sparseCasesOn_1",
+        "key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "bobHandshake",
+          "_sparseCasesOn_1",
+          "else_eq"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.DyWP.ComposedWP",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "bobHandshake"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "command_id": 1645,
+        "family": "eq_1",
+        "key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "pqxdhLabel",
+          "eq_1"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.DyWP.ComposedWP",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "pqxdhLabel"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "command_id": 1620,
+        "family": "eq_1",
+        "key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "lit",
+          "eq_1"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.DyWP.ComposedWP",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "lit"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1738,
+        "family": "eq_def",
+        "key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys",
+          "eq_def"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.DyWP.ComposedWP",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1738,
+        "family": "eq_def",
+        "key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys",
+          "eq_def"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.Swarm.COMPOSED.CompPcsClosed",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1738,
+        "family": "eq_def",
+        "key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys",
+          "eq_def"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.Swarm.COMPOSED.CompPresTRExp",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1674,
+        "family": "_sparseCasesOn_1",
+        "key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "bobHandshake",
+          "_sparseCasesOn_1",
+          "else_eq"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.Swarm.COMPOSED.CompSchedule",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "bobHandshake"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.CompStepWP",
+          true
+        ],
+        "command_id": 1738,
+        "family": "eq_def",
+        "key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys",
+          "eq_def"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.Swarm.COMPOSED.CompSchedule",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "logSkippedKeys"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "command_id": 1645,
+        "family": "eq_1",
+        "key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "pqxdhLabel",
+          "eq_1"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "PQXDH",
+          "pqxdhLabel"
+        ]
+      },
+      {
+        "after": [
+          "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+          true
+        ],
+        "before": [
+          "Symbolic.Proofs.DyWP.ComposedWP",
+          true
+        ],
+        "command_id": 1620,
+        "family": "eq_1",
+        "key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "lit",
+          "eq_1"
+        ],
+        "kind": "owner_change",
+        "module": "Symbolic.Proofs.Swarm.COMPOSED.CompTermAlgebra",
+        "source_key": [
+          "DY",
+          "Libsignal",
+          "TripleRatchet",
+          "lit"
+        ]
+      }
+    ],
+    "passed": true,
+    "records_after": 5650,
+    "records_before": 5650,
+    "rule": "source-exact-generated-audit-v1",
+    "schema": 1
+  },
+  "source_anchors": 1817
+}

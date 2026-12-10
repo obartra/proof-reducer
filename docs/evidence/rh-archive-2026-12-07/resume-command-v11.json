@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-07T21:54:18.112155+00:00",
+  "path": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/resume-kernel-v11.sh",
+  "sha256": "08087af22a6bf62ec3b09248f4fdd38df09d30da60fedf73fb4f6b7628497688",
+  "frozen_runtime": "${RUN_VOLUME}/stage1-runs/rh-archive-1207/runtime-v11",
+  "runtime_manifest_sha256": "5952182a5f0d4ecd2f7e19fe44aa5b575b5db67ce07446f3d0350295d542beb6",
+  "seconds_default": 25200,
+  "scope": "stock kernel component only; no publication",
+  "native_gate_changes": false,
+  "original_v10_script_preserved": true,
+  "pure_tests": {
+    "collected": 154,
+    "passed": 151,
+    "skipped_native": 3,
+    "seconds": 1.35,
+    "python": "3.13"
+  }
+}

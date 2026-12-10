@@ -1,0 +1,115 @@
+{
+  "runtime_identity_sha256": "61456f19fc59764aaf7962ff956bebb2866a476400c2c1176c7716939d917297",
+  "started_utc": "2026-12-09T08:44:10.501550+00:00",
+  "status": {
+    "decision": {
+      "candidate_blocked": {},
+      "candidate_workers": {
+        "class-b": 1,
+        "component": 1
+      },
+      "hid_idle_seconds": 1568.201983416,
+      "local_time": "2026-12-09T09:44:10.524014+01:00",
+      "reason": "HID idle",
+      "replay_floor": 2,
+      "replay_observed_workers": 0,
+      "replay_requested": 2,
+      "rss_bytes": 248315904,
+      "timezone": "Europe/Madrid",
+      "utc": "2026-12-09T08:44:10.569602+00:00",
+      "workers": 4
+    },
+    "enabled": {
+      "class-b": true,
+      "component": true,
+      "replay": true
+    },
+    "external_free": 343456342016,
+    "hid_idle_seconds": 1568.201983416,
+    "idle_mix": {
+      "active_seconds": 22138.557172875007,
+      "idle_fraction": 0.5968724988708547,
+      "idle_seconds": 32778.45322920801
+    },
+    "internal_free": 143421976576,
+    "jobs": {
+      "class-b": {
+        "blocked_reason": null,
+        "built": 0,
+        "module": null,
+        "phase": "emit",
+        "replayed": 0,
+        "state": {},
+        "total": 1556,
+        "workers": 1
+      },
+      "component": {
+        "blocked_reason": null,
+        "built": 93,
+        "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents",
+        "phase": "replay",
+        "replayed": 83,
+        "state": {
+          "first_service_start_time": 1796752027.572782,
+          "last_completed_transaction": {
+            "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.EveryCharacterE",
+            "phase": "replay",
+            "wall_seconds": 1531.8088327919831
+          },
+          "minimum_external_free": 343333089280,
+          "minimum_internal_free": 136936263680,
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.EveryCharacterE",
+          "observed_utc": "2026-12-09T08:43:00.781830+00:00",
+          "peak_rss_bytes": 13862191104,
+          "phase": "replay",
+          "started_utc": "2026-12-09T08:17:28.956102+00:00"
+        },
+        "total": 93,
+        "workers": 1
+      }
+    },
+    "memory_policy": {
+      "chunk_size": 4,
+      "worker_cap": 4
+    },
+    "minimum_external_free": 343456342016,
+    "minimum_internal_free": 143421976576,
+    "observed_utc": "2026-12-09T08:44:10.569602+00:00",
+    "peak_rss_bytes": 248315904,
+    "pid": 36363,
+    "policy": "HID idle:4",
+    "reason": null,
+    "replay": {
+      "active": [],
+      "active_wall_seconds": 12808.365149042002,
+      "active_workers": 0,
+      "baseline_total_checked": 6722,
+      "checked_modules": 6532,
+      "coverage_policy": "proof-owner-cone-plus-rebuilt-v1",
+      "effective_worker_limit": 4,
+      "error": "SIGTERM received",
+      "eta_policy": "reserved replay capacity at observed active/idle mix; candidate slots already excluded",
+      "eta_utc": "2027-01-04T02:40:14.996816+00:00",
+      "events": [],
+      "invocation_wall_seconds": 49008.710958750016,
+      "minimum_external_free": 343350054912,
+      "minimum_internal_free": 136936263680,
+      "new_modules": 769,
+      "observed_utc": "2026-12-09T08:20:29.293792+00:00",
+      "peak_rss_bytes": 12902875136,
+      "peak_workers": 2,
+      "projected_remaining_seconds": 2330289.663552885,
+      "remaining_modules": 139908,
+      "requested_workers": 0,
+      "required_modules": 146440,
+      "seconds_per_module": 16.65587145519116,
+      "status": "stopped",
+      "worker_seconds": 19525.358708832995,
+      "worker_seconds_per_module": 25.390583496531853
+    },
+    "rss_bytes": 248315904,
+    "timestamp": 1796805850.569929,
+    "total_running_workers": 2,
+    "worker_limit": 4
+  }
+}

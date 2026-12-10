@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/erase-a3-after-stop.py",
+      "archived": "erase-a3-after-stop.py",
+      "source_bytes": 3954,
+      "source_sha256": "461f5d7f2dda2eb13580813ff3925903224d0ce47c05a81fb10f2643d8e6fdb7",
+      "archive_sha256": "461f5d7f2dda2eb13580813ff3925903224d0ce47c05a81fb10f2643d8e6fdb7"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-generated-A3-after-stop-manifest.json",
+      "archived": "nonvanishing-generated-A3-after-stop-manifest.json.gz",
+      "source_bytes": 1923294,
+      "source_sha256": "132b66d87f2d0cded59138b0ba789f7f3a766f005460ff0bc78abde1f2b0f23f",
+      "archive_sha256": "a7f752899ff9744ecb65919cc5cd59e4e9e952d212cbefa38c2efe886def52e3"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/cleanup-2026-12-04-approved-f/nonvanishing-generated-A3-after-stop-erase-receipt.json",
+      "archived": "nonvanishing-generated-A3-after-stop-erase-receipt.json",
+      "source_bytes": 581,
+      "source_sha256": "32c7a069e6e473dfc7b6a880af013b54de221e1b759bccca243a15dfd35828c5",
+      "archive_sha256": "32c7a069e6e473dfc7b6a880af013b54de221e1b759bccca243a15dfd35828c5"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/A4-controlled-setup-stop.json",
+      "archived": "A4-controlled-setup-stop.json",
+      "source_bytes": 299,
+      "source_sha256": "e843180801262b0d77edd4efe2e5c8d2f1df50add3ddb3e87ab3df8d6f23e71f",
+      "archive_sha256": "e843180801262b0d77edd4efe2e5c8d2f1df50add3ddb3e87ab3df8d6f23e71f"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A4-job.json",
+      "archived": "nonvanishing-generated-A4-job.json",
+      "source_bytes": 6279,
+      "source_sha256": "d9e1c5b39c5537a8f7be6c32db8fdd42d62c40876b80b0cb1063f275fd17034b",
+      "archive_sha256": "d9e1c5b39c5537a8f7be6c32db8fdd42d62c40876b80b0cb1063f275fd17034b"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A3/A/active-retry-receipt.json",
+      "archived": "active-retry-receipt.json",
+      "source_bytes": 454,
+      "source_sha256": "486aeaf56194fa3944351a71d69ab08918e1aa683943d5c224e57eb58fad0f67",
+      "archive_sha256": "486aeaf56194fa3944351a71d69ab08918e1aa683943d5c224e57eb58fad0f67"
+    },
+    {
+      "source": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A3/A/active-retry-ended-receipt.json",
+      "archived": "active-retry-ended-receipt.json",
+      "source_bytes": 349,
+      "source_sha256": "db30343d2fcbea457896ac4b6d6abc12e3c1d6473b3f6af20b71aed2a6bb93d9",
+      "archive_sha256": "db30343d2fcbea457896ac4b6d6abc12e3c1d6473b3f6af20b71aed2a6bb93d9"
+    }
+  ],
+  "authority": "Conditional A3 erase authorized in latest user instruction; A4 stopped/unpublished before erase; retained-result setup scan and fresh run-link scan negative. Records/traces/caches kept."
+}

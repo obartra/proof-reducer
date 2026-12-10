@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-12-08T07:09:55.211234+00:00",
+  "baseline_progress": {
+    "checked_modules": 1741,
+    "complete": false,
+    "error": "archive wall-clock deadline exhausted",
+    "full_gate_passed": false,
+    "invocation_wall_seconds": 8868.740018083,
+    "minimum_external_free": 353417924608,
+    "minimum_internal_free": 175307481088,
+    "peak_rss_bytes": 8572207104,
+    "remaining_gates": [
+      "build freshness",
+      "five axiom audits",
+      "exact statement diff"
+    ],
+    "remaining_modules": 173446,
+    "total_modules": 175187
+  },
+  "owned_lean_workers": [],
+  "expected_stop_reason": "archive wall-clock deadline exhausted",
+  "accepted_savings": 0,
+  "published": false,
+  "internal_erase": false
+}

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-05T00:29:14.691932+00:00",
+  "status": "complete",
+  "active_heavy_job": null,
+  "runtime_commit": "c6123590b9b1f74d087eb326a96aafd4050ef27d",
+  "nonvanishing_current": "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate",
+  "grh_current": "${HOME}/stage1-runs/reference-1202/grh-final-prune/A/verified-A/candidate",
+  "protected": "A5 is published/current; two baselines, all records, Mathlib/helper caches protected",
+  "A3": "Stopped/unpublished A4 used it; failed build state erased after all retained/current references checked negative; caches/records remain",
+  "accepted": {
+    "commands": 3089,
+    "lines": 60272,
+    "tokens": 918652,
+    "net_records": 4690
+  },
+  "generated_events": {
+    "disappearance": 1969,
+    "appearance": 368,
+    "owner_change": 30
+  },
+  "free_now": 52335153152,
+  "report": "${HOME}/repos/proof-reducer-stage1-generated-audit/docs/STAGE1-GENERATED-AUDIT-2026-12-04.md"
+}

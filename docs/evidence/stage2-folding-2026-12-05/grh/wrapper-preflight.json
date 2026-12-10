@@ -1,0 +1,28 @@
+{
+  "at": 1796495698.4538682,
+  "copy_basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+  "copy_required": 28693611520,
+  "eligible": 1,
+  "host_free": 29000929280,
+  "no_copy_or_build": true,
+  "predicted_net_tokens": 44,
+  "project": "grh",
+  "single_wrapper_admissions": [
+    {
+      "affected_modules": 277,
+      "build_and_gate_required": 40899472630,
+      "copy_required": 28693611520,
+      "free": 29000929280,
+      "lemma": 7363,
+      "name": "New.LineBundle.IsHomogeneousCoords.mul",
+      "required_free": 40899472630,
+      "shortfall": 11898543350,
+      "tokens": 44
+    }
+  ],
+  "skips": {
+    "statement is not known identical": 95,
+    "target theorem": 1
+  },
+  "source_wrappers": 97
+}

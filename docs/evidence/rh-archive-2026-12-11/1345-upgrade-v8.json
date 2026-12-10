@@ -1,0 +1,24 @@
+{
+  "installation": {
+    "bootstrap_sha256": "90aec4a588bded7e9af0e349d226d52ef8f2a5d7a93759a4ef6babfc9394e7b4",
+    "config_sha256": "469bb9aab22ed15da27a0ffd138505bcc7a4e1848a22dd473f0424ed3823daa3",
+    "epoch": "v8",
+    "external_free": 338637799424,
+    "internal_files": [
+      "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v8/bootstrap.py",
+      "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v8/config.json",
+      "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v8/rh-service",
+      "${HOME}/Library/LaunchAgents/org.proofreducer.rharchive.plist"
+    ],
+    "internal_free": 135504166912,
+    "label": "org.proofreducer.rharchive",
+    "plist": "${HOME}/Library/LaunchAgents/org.proofreducer.rharchive.plist",
+    "plist_sha256": "aaab15d2e7882fac7fa01ab29cb6b62dba328c175e2fdf80ecef282ffba8114d",
+    "runtime_identity_sha256": "ffecc2501a3885a1a58cd5bd3e4a7f37f0a84a61e70c42653692e29d5fa1a48b",
+    "status_command": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v8/rh-service status",
+    "stop_command": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v8/rh-service stop all"
+  },
+  "interrupted_builds": 0,
+  "observed_at": 1796818413.91245,
+  "phase": "complete"
+}

@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+    "--tstack=400000",
+    "--root=src",
+    "--setup=${RUN_VOLUME}/stage1-runs/rh-archive-1212/candidates/B-namespace-aware/records/builders/0221d5cd8f54de2947e7/compiler-pending/1796837124008974000/module.setup.json",
+    "-o",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1212/candidates/B-namespace-aware/records/builders/0221d5cd8f54de2947e7/compiler-pending/1796837124008974000/module.olean",
+    "-i",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1212/candidates/B-namespace-aware/records/builders/0221d5cd8f54de2947e7/compiler-pending/1796837124008974000/module.ilean",
+    "-c",
+    "${RUN_VOLUME}/stage1-runs/rh-archive-1212/candidates/B-namespace-aware/records/builders/0221d5cd8f54de2947e7/compiler-pending/1796837124008974000/module.c",
+    "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/EqOfHasSupportSingleton.lean"
+  ],
+  "exit_code": 1,
+  "log": "1796837124011535000-build-affected-module.log",
+  "log_sha256": "599831aa1d12ada2a4f5ed94e7e374bf295fa5032dd27fe94e7ee57e2a9c132a",
+  "minimum_free_bytes": 335601356800,
+  "peak_rss_bytes": 12006719488,
+  "rss_stop_bytes": 31138512896,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 335604183040,
+    "growth_budget_bytes": 4294967296,
+    "hard_floor_bytes": 60000000000,
+    "required_bytes": 75294967296,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "build-affected-module"
+  },
+  "step": "build-affected-module",
+  "stopped": null,
+  "wall_seconds": 30.921296500018798
+}

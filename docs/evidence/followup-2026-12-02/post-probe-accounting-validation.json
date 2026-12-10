@@ -1,0 +1,28 @@
+{
+  "nonvanishing": {
+    "passed": true,
+    "records": 25781,
+    "after_declarations": 52534,
+    "outside_frozen_cone_kept": 25761,
+    "bucket_counts": {
+      "generated_family_or_ownership_mismatch": 1113,
+      "other": 24621,
+      "instance": 9,
+      "removed": 20,
+      "syntax_scoped_initialize": 18
+    },
+    "all_examples_and_hashes_checked": true
+  },
+  "grh": {
+    "passed": true,
+    "records": 14780,
+    "after_declarations": 64737,
+    "outside_frozen_cone_kept": 14776,
+    "bucket_counts": {
+      "other": 13656,
+      "generated_family_or_ownership_mismatch": 1120,
+      "removed": 4
+    },
+    "all_examples_and_hashes_checked": true
+  }
+}

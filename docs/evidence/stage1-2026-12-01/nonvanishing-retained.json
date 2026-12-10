@@ -1,0 +1,185 @@
+{
+  "approval_receipt_sha256": "c7e3cdc4acb6687e7876c50f24db8d1533953238c75adceaa78c82bd3181e005",
+  "baseline": {
+    "axiom_audit": {
+      "exit_code": 0,
+      "log_sha256": "7b24e47348bef54750a7965a11eaa3b04ffb5477043198e94ade86087d5e8be3",
+      "minimum_free_bytes": 9913147392,
+      "peak_rss_bytes": 7672741888,
+      "step": "target-audit",
+      "stopped": null,
+      "wall_seconds": 20.473778166007833
+    },
+    "axioms_by_target": {
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "build": [
+      {
+        "exit_code": 0,
+        "log_sha256": "608bb717c7506b1ee15867f897fd7c569e2a5585a0426300633ad7c71e95a94b",
+        "minimum_free_bytes": 9936232448,
+        "peak_rss_bytes": 1771159552,
+        "step": "build-closure",
+        "stopped": null,
+        "wall_seconds": 17.097851041005924
+      }
+    ],
+    "comparator_reason": null,
+    "comparator_status": null,
+    "exact_statement_diff": "trusted baseline",
+    "kernel_replay": {
+      "checks": 1,
+      "passed": 1,
+      "receipts": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+          "receipt": {
+            "exit_code": 0,
+            "log_sha256": "7b24e47348bef54750a7965a11eaa3b04ffb5477043198e94ade86087d5e8be3",
+            "minimum_free_bytes": 9825980416,
+            "peak_rss_bytes": 8763244544,
+            "step": "kernel-replay",
+            "stopped": null,
+            "wall_seconds": 584.7400740409939
+          }
+        }
+      ],
+      "sha256_of_receipt_summary": "08c4c294861bc68e8b9dd3d156aaa62319babd46179e2bc3d3cb34ed9a23b9e9"
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "passed": true,
+    "tier": "kernel",
+    "toolchain": "leanprover/lean4:v4.34.1"
+  },
+  "baseline_published": true,
+  "complete": true,
+  "declaration_status": {
+    "kept": 52554
+  },
+  "disk": {
+    "minimum_free_bytes": 9825980416,
+    "peak_volume_bytes_delta": 203931648,
+    "retained_work": true,
+    "volume_bytes_delta": 47403008
+  },
+  "fallback": "Published the verified unpruned copy. Internal disk headroom was insufficient for a pruned OAI rebuild.",
+  "gate": {
+    "axiom_audit": {
+      "exit_code": 0,
+      "log_sha256": "7b24e47348bef54750a7965a11eaa3b04ffb5477043198e94ade86087d5e8be3",
+      "minimum_free_bytes": 9913147392,
+      "peak_rss_bytes": 7672741888,
+      "step": "target-audit",
+      "stopped": null,
+      "wall_seconds": 20.473778166007833
+    },
+    "axioms_by_target": {
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "build": [
+      {
+        "exit_code": 0,
+        "log_sha256": "608bb717c7506b1ee15867f897fd7c569e2a5585a0426300633ad7c71e95a94b",
+        "minimum_free_bytes": 9936232448,
+        "peak_rss_bytes": 1771159552,
+        "step": "build-closure",
+        "stopped": null,
+        "wall_seconds": 17.097851041005924
+      }
+    ],
+    "comparator_reason": "kernel tier approved on the native Mac runner",
+    "comparator_status": "not run",
+    "exact_statement_diff": "trusted baseline",
+    "kernel_replay": {
+      "checks": 1,
+      "passed": 1,
+      "receipts": [
+        {
+          "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+          "receipt": {
+            "exit_code": 0,
+            "log_sha256": "7b24e47348bef54750a7965a11eaa3b04ffb5477043198e94ade86087d5e8be3",
+            "minimum_free_bytes": 9825980416,
+            "peak_rss_bytes": 8763244544,
+            "step": "kernel-replay",
+            "stopped": null,
+            "wall_seconds": 584.7400740409939
+          }
+        }
+      ],
+      "sha256_of_receipt_summary": "08c4c294861bc68e8b9dd3d156aaa62319babd46179e2bc3d3cb34ed9a23b9e9"
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "passed": true,
+    "tier": "kernel",
+    "toolchain": "leanprover/lean4:v4.34.1"
+  },
+  "imports": 8596,
+  "input": {
+    "git_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "manifest_sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+    "source_tree_sha256": "814b4f3eaf5f4fd66dab5463d02bb3acfdc4ca5eb44f327d1f0b0e19ed93a985",
+    "targets": [
+      "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+    ],
+    "toolchain": "leanprover/lean4:v4.34.1"
+  },
+  "local_modules": 2924,
+  "module_retention": {
+    "retained by conservative plan": 2924
+  },
+  "module_status": {
+    "kept": 2924
+  },
+  "peak_rss_bytes": 8763244544,
+  "phase": "done",
+  "restored_commands": 0,
+  "shared_generated_theorems": 150,
+  "size": {
+    "declarations_scope": "compiled modules in the selected build",
+    "packages": {
+      "OAI": {
+        "after": {
+          "declarations": 52554,
+          "files": 189309,
+          "leanlean_tokens": 437103926,
+          "lines": 27659537
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 189309,
+          "leanlean_tokens": 437103926,
+          "lines": 27659537
+        }
+      }
+    },
+    "scope": "root package Lake modules",
+    "total": {
+      "after": {
+        "declarations": 52554,
+        "files": 189309,
+        "leanlean_tokens": 437103926,
+        "lines": 27659537
+      },
+      "before": {
+        "declarations": 52554,
+        "files": 189309,
+        "leanlean_tokens": 437103926,
+        "lines": 27659537
+      }
+    },
+    "unchanged_unbuilt_modules": 186385
+  },
+  "solution_module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+  "wall_seconds": 741.8326952089992
+}

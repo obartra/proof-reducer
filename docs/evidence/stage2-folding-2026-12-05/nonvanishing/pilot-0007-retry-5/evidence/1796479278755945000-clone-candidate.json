@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/bin/cp",
+    "-c",
+    "-R",
+    "-P",
+    "-p",
+    "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/config",
+    "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/pilot-0007-retry-5/candidate/.lake/config"
+  ],
+  "exit_code": 0,
+  "log": "1796479278755945000-clone-candidate.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 42123829248,
+  "peak_rss_bytes": 973717504,
+  "space_admission": {
+    "admitted": true,
+    "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "free_bytes": 42290675712,
+    "growth_budget_bytes": 67780608,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 26067780608,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "clone-candidate"
+  },
+  "step": "clone-candidate",
+  "stopped": null,
+  "wall_seconds": 0.22067591600352898
+}

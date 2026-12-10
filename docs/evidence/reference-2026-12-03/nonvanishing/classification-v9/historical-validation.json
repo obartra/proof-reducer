@@ -1,0 +1,69 @@
+{
+  "copied": {
+    "reference-hash.json": {
+      "bytes": 103,
+      "sha256": "4be4c5f3538e25973c72466034417c5e5b3e0aaafdefa957ad1c3d9ae3d2a00a"
+    },
+    "references.json.gz": {
+      "bytes": 7675256,
+      "sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1"
+    },
+    "summary.json": {
+      "bytes": 133464,
+      "sha256": "b67eeef7727e770be740dfef2269ecc4b187f09dc75b18a85e12bde7852f4868"
+    },
+    "syntax-evidence.json": {
+      "bytes": 1229,
+      "sha256": "55b5b8f4fac47e7cb8d7fd04434a61b2000c99ff9a004131233545084d3e1eb9"
+    }
+  },
+  "counts": {
+    "A": {
+      "accepted": 33,
+      "failed module; command isolation unfinished": 15,
+      "withdrawn at search bound; necessity unproved": 2324
+    },
+    "B": {
+      "failed module; command isolation unfinished": 1,
+      "withdrawn at search bound; necessity unproved": 141
+    },
+    "C": {
+      "accepted": 5,
+      "failed module; command isolation unfinished": 36,
+      "withdrawn at search bound; necessity unproved": 4016
+    }
+  },
+  "generated_environment_barriers": [
+    {
+      "affected_generated_keys": [
+        [
+          "OAI",
+          "SevenEighths",
+          "CenteredMomentEnergyZeroReferencePhysical",
+          "balancedInput",
+          "congr_simp"
+        ],
+        [
+          "OAI",
+          "SevenEighths",
+          "CenteredMomentEnergyZeroReferencePhysical",
+          "balancedInput",
+          "congr_simp"
+        ]
+      ],
+      "end": 5211,
+      "failed_trial": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/evidence/trial-0014.json",
+      "failed_trial_sha256": "b0ae82208aa136d51363c86e5df681524d63fc1c60de3b8c6669524f222ee876",
+      "inventory_diff": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/evidence/inventory-diff-0014.json",
+      "inventory_diff_sha256": "2cce6f92198b7c1fda98534426d533a01b37cf31efb11911b3b569d2ee6ba84a",
+      "module": "OAI.NumberTheory.DirichletL.Energy.ZeroReferencePhysical",
+      "passing_control": "${HOME}/stage1-runs/sweep-1202/nonvanishing-sweep/evidence/trial-0010.json",
+      "passing_control_sha256": "5ce680cb3e57ea052181b9ff071c4b6941803b31c455ff46748f47c2f2302218",
+      "reason": "single added deletion changed surviving generated congr_simp realization; contextual evidence, not universal necessity",
+      "start": 2195
+    }
+  ],
+  "graph_sha256": "89ef713c685a2304d528a536acbfbdf5a2e606e693d85bd158cf0bbacc668ff1",
+  "note": "Historical failed batches do not prove individual necessity. A fixpoint may delete their callers too. Already-accepted C records reflect conservative lexical homonyms.",
+  "population": 6571
+}

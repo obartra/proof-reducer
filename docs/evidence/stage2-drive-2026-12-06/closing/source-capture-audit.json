@@ -1,0 +1,915 @@
+{
+  "at": 1796606990.388182,
+  "manual_review": [
+    {
+      "lemma": 14784,
+      "project": "nonvanishing",
+      "result": "No conflicting binding found; copied ContDiff proof is an argument to construction of the unchanged weight function as a Schwartz map. Data fields are unchanged and proof arguments have the same proposition.",
+      "user": 14775
+    },
+    {
+      "lemma": 3901,
+      "project": "nonvanishing",
+      "result": "No conflicting binding found; same explicit k argument and Nonempty (GramNumeratorData k) proof to Classical.choice. Proof irrelevance preserves this application.",
+      "user": 3900
+    }
+  ],
+  "projects": {
+    "grh": {
+      "metadata_matched": 90,
+      "missing": [],
+      "plans": 90,
+      "potential_capture": [
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "New.Data.x",
+                "New.Data.x"
+              ],
+              "name": "x",
+              "start": 8040
+            },
+            {
+              "global_candidates": [
+                "New.Data.x",
+                "New.Data.x"
+              ],
+              "name": "x",
+              "start": 8090
+            },
+            {
+              "global_candidates": [
+                "New.Data.x",
+                "New.Data.x"
+              ],
+              "name": "x",
+              "start": 8125
+            }
+          ],
+          "into": "New.eventually_primeRemainder_natCast_le",
+          "lemma": 17777,
+          "name": "New.eventually_exists_data_scales",
+          "user": 17779
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "New.Data.n"
+              ],
+              "name": "n",
+              "start": 15080
+            },
+            {
+              "global_candidates": [
+                "New.Data.n"
+              ],
+              "name": "n",
+              "start": 15588
+            }
+          ],
+          "into": "New.Selmer.sum_clearingBound_add_padicValNat_le",
+          "lemma": 14287,
+          "name": "New.Selmer.isNegligible_padicValNat_card_stdClasses",
+          "user": 14293
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "Polynomial.X"
+              ],
+              "name": "X",
+              "start": 37724
+            },
+            {
+              "global_candidates": [
+                "Classical.choose"
+              ],
+              "name": "choose",
+              "start": 41217
+            },
+            {
+              "global_candidates": [
+                "Classical.choose"
+              ],
+              "name": "choose",
+              "start": 41316
+            },
+            {
+              "global_candidates": [
+                "Classical.choose"
+              ],
+              "name": "choose",
+              "start": 41379
+            }
+          ],
+          "into": "New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForms",
+          "lemma": 13903,
+          "name": "New.Selmer.exists_taylorWilesPlaces_hasRootChain",
+          "user": 13894
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "rfl"
+              ],
+              "name": "rfl",
+              "start": 32579
+            }
+          ],
+          "into": "New.prod_mul_volume_real_inter_degreeSlab",
+          "lemma": 21099,
+          "name": "New.volume_real_pieriCone_inter_degreeSlab_one",
+          "user": 21092
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "Polynomial.X",
+                "Polynomial.X"
+              ],
+              "name": "X",
+              "start": 24993
+            },
+            {
+              "global_candidates": [
+                "Polynomial.X",
+                "Polynomial.X"
+              ],
+              "name": "X",
+              "start": 25946
+            }
+          ],
+          "into": "New.Lift.TameChart.killsCokernel_of_isKilledBy",
+          "lemma": 14779,
+          "name": "New.Lift.TameChart.aeval_linearFrob_extensionLattice_eq_zero",
+          "user": 14784
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "rfl"
+              ],
+              "name": "rfl",
+              "start": 58505
+            }
+          ],
+          "into": "New.exists_sorted_of_detChar",
+          "lemma": 8587,
+          "name": "_private.Lib.LocalGL.Iwahori.SortedExponents.0.New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero",
+          "user": 8572
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "Exists.intro",
+                "And.intro"
+              ],
+              "name": "intro",
+              "start": 39187
+            }
+          ],
+          "into": "New.GaloisRep.sphericalCompat_of_split",
+          "lemma": 6542,
+          "name": "_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_isTypeLevel",
+          "user": 6534
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "MvPolynomial.X",
+                "Polynomial.X",
+                "MvPolynomial.X",
+                "Polynomial.X"
+              ],
+              "name": "X",
+              "start": 15660
+            },
+            {
+              "global_candidates": [
+                "MvPolynomial.X",
+                "Polynomial.X",
+                "MvPolynomial.X",
+                "Polynomial.X"
+              ],
+              "name": "X",
+              "start": 15682
+            },
+            {
+              "global_candidates": [
+                "MvPolynomial.X",
+                "Polynomial.X",
+                "MvPolynomial.X",
+                "Polynomial.X"
+              ],
+              "name": "X",
+              "start": 15802
+            }
+          ],
+          "into": "New.Variety.trace_definiteForms_rep_eq_zero_of_isNullHecke",
+          "lemma": 10957,
+          "name": "New.Variety.sum_basis_comp_mul_prod_rootCoeffEval_eq",
+          "user": 10958
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "rfl"
+              ],
+              "name": "rfl",
+              "start": 27732
+            },
+            {
+              "global_candidates": [
+                "rfl"
+              ],
+              "name": "rfl",
+              "start": 28230
+            }
+          ],
+          "into": "New.Variety.exists_landsIn_smoothOfRelativeDimension",
+          "lemma": 7429,
+          "name": "New.Variety.exists_span_differentials",
+          "user": 7427
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "Classical.choose"
+              ],
+              "name": "choose",
+              "start": 32900
+            }
+          ],
+          "into": "New.exists_isSelfAdjoint_along_orbits",
+          "lemma": 6121,
+          "name": "New.exists_orbit_representatives",
+          "user": 6119
+        }
+      ]
+    },
+    "nonvanishing": {
+      "metadata_matched": 241,
+      "missing": [],
+      "plans": 241,
+      "potential_capture": [
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 6418
+            }
+          ],
+          "into": "OAI.SevenEighths.DetectorDictionaryInverseRawCompact.rawMoment_of_large_rows_ge_one",
+          "lemma": 5779,
+          "name": "OAI.SevenEighths.DetectorDictionaryInverseRawCompact.reference_energy_linear",
+          "user": 5777
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 6521
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 6531
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7146
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7178
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7224
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7395
+            }
+          ],
+          "into": "OAI.SevenEighths.ProbeFinalAssembly.adaptive_source_count_from_raw_moments",
+          "lemma": 3660,
+          "name": "OAI.SevenEighths.ProbeFinalAssembly.balanced_source_count_from_raw_moments",
+          "user": 3659
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 6521
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 6531
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7146
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7178
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7224
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K"
+              ],
+              "name": "K",
+              "start": 7395
+            }
+          ],
+          "into": "OAI.SevenEighths.ProbeFinalAssembly.adaptive_source_count_from_raw_moments",
+          "lemma": 3661,
+          "name": "OAI.SevenEighths.ProbeFinalAssembly.high_source_count_from_raw_moments",
+          "user": 3659
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 9137
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 9189
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 9224
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.\u03b7",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.\u03b7"
+              ],
+              "name": "\u03b7",
+              "start": 9250
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 9312
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 9401
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.\u03b7",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.\u03b7"
+              ],
+              "name": "\u03b7",
+              "start": 9481
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.\u03b7",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.\u03b7"
+              ],
+              "name": "\u03b7",
+              "start": 9594
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ConcretePrimeRowBridge.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 9913
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ConcretePrimeRowBridge.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 9931
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ConcretePrimeRowBridge.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 9991
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 10142
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ConcretePrimeRowBridge.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 10355
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 10559
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ConcretePrimeRowBridge.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 10899
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 11438
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P",
+                "OAI.SevenEighths.CenteredMomentActiveDivisorShell.Source.P"
+              ],
+              "name": "P",
+              "start": 11609
+            }
+          ],
+          "into": "OAI.SevenEighths.CenteredMomentFirstAmplifiedPowerBudget.eventually_original_subsets_power_amplification",
+          "lemma": 14749,
+          "name": "OAI.SevenEighths.CenteredMomentFirstAmplifiedPowerBudget.eventually_input_power_amplification",
+          "user": 14750
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "Complex.I"
+              ],
+              "name": "I",
+              "start": 1281
+            }
+          ],
+          "into": "OAI.SevenEighths.CenteredMomentEnergyLiveClippingDefect.rowTwistedSum_support_scale",
+          "lemma": 9302,
+          "name": "OAI.SevenEighths.CenteredMomentEnergyLiveClippingDefect.rowTwistedSum_support_witness",
+          "user": 9301
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 9480
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 9492
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 10744
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.SevenEighths.HeckeFamily.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 10868
+            }
+          ],
+          "into": "OAI.SevenEighths.CenteredMomentFirstDivisorCommonBound.actual_supported_annular_harmonic",
+          "lemma": 14876,
+          "name": "OAI.SevenEighths.CenteredMomentFirstDivisorCommonBound.actual_supported_annular_block",
+          "user": 14877
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "Complex.I"
+              ],
+              "name": "I",
+              "start": 4472
+            },
+            {
+              "global_candidates": [
+                "Complex.I"
+              ],
+              "name": "I",
+              "start": 4492
+            },
+            {
+              "global_candidates": [
+                "Complex.I"
+              ],
+              "name": "I",
+              "start": 4535
+            },
+            {
+              "global_candidates": [
+                "Complex.I"
+              ],
+              "name": "I",
+              "start": 4577
+            },
+            {
+              "global_candidates": [
+                "Complex.I"
+              ],
+              "name": "I",
+              "start": 4671
+            }
+          ],
+          "into": "OAI.SevenEighths.CenteredMomentAmplificationRadicalFamily.exists_radical_family",
+          "lemma": 13870,
+          "name": "OAI.SevenEighths.CenteredMomentAmplificationRadicalFamily.exists_radical_height",
+          "user": 13869
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "And.intro"
+              ],
+              "name": "intro",
+              "start": 16655
+            },
+            {
+              "global_candidates": [
+                "And.intro"
+              ],
+              "name": "intro",
+              "start": 16701
+            }
+          ],
+          "into": "OAI.SevenEighths.ProbePrincipalTransport.continued_triple_x_shift",
+          "lemma": 5328,
+          "name": "OAI.SevenEighths.ProbePrincipalTransport.continued_x_shift",
+          "user": 5326
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "And.intro"
+              ],
+              "name": "intro",
+              "start": 18567
+            },
+            {
+              "global_candidates": [
+                "And.intro"
+              ],
+              "name": "intro",
+              "start": 18809
+            }
+          ],
+          "into": "OAI.SevenEighths.ProbePrincipalTransport.continued_triple_z_shift",
+          "lemma": 5329,
+          "name": "OAI.SevenEighths.ProbePrincipalTransport.continued_z_shift",
+          "user": 5327
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 47931
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 48269
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 48425
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 48543
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 48613
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 48638
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 48955
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 49093
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 49195
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 49249
+            }
+          ],
+          "into": "OAI.SevenEighths.ProbePrincipalContours.source_ordered_outer",
+          "lemma": 5261,
+          "name": "OAI.SevenEighths.ProbePrincipalContours.source_ordered_ae",
+          "user": 5263
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.ProbeMellinBoundary.SliceAxis.s"
+              ],
+              "name": "s",
+              "start": 32495
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 32526
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.ProbeMellinBoundary.SliceAxis.s"
+              ],
+              "name": "s",
+              "start": 32590
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.ProbeMellinBoundary.SliceAxis.s"
+              ],
+              "name": "s",
+              "start": 32627
+            },
+            {
+              "global_candidates": [
+                "OAI.SevenEighths.ProbeMellinBoundary.SliceAxis.s"
+              ],
+              "name": "s",
+              "start": 32655
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 32779
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 32903
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 33021
+            },
+            {
+              "global_candidates": [
+                "OAI.ActualEisensteinCubic.K",
+                "OAI.ActualEisensteinCubic.K"
+              ],
+              "name": "K",
+              "start": 33093
+            },
+            {
+              "global_candidates": [
+                "Not.intro",
+                "True.intro"
+              ],
+              "name": "intro",
+              "start": 33647
+            },
+            {
+              "global_candidates": [
+                "Not.intro",
+                "True.intro"
+              ],
+              "name": "intro",
+              "start": 33808
+            },
+            {
+              "global_candidates": [
+                "Not.intro",
+                "True.intro"
+              ],
+              "name": "intro",
+              "start": 33873
+            },
+            {
+              "global_candidates": [
+                "Not.intro",
+                "True.intro"
+              ],
+              "name": "intro",
+              "start": 34363
+            }
+          ],
+          "into": "OAI.SevenEighths.ProbePrincipalContours.source_ordered_at_height",
+          "lemma": 5264,
+          "name": "OAI.SevenEighths.ProbePrincipalContours.source_w_leftover_outer_integrable",
+          "user": 5262
+        },
+        {
+          "hits": [
+            {
+              "global_candidates": [
+                "Exists.intro",
+                "And.intro"
+              ],
+              "name": "intro",
+              "start": 3414
+            }
+          ],
+          "into": "OAI.SevenEighths.ProbePhysical.lowGramExceptional_count",
+          "lemma": 4776,
+          "name": "OAI.SevenEighths.ProbePhysical.lowGramExceptional_raw_count",
+          "user": 4775
+        }
+      ]
+    }
+  },
+  "scope": "Conservative identifier screen: compiled global dependencies used by the moved command versus unrecorded identifiers before the original call. A flag requires manual review; an empty screen is not a general name-resolution equivalence proof.",
+  "scope_limit": "Manual review is specific to these two previously published data callers, not a general value-equivalence certificate. New computational callers are held pending such a certificate."
+}

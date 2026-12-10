@@ -1,0 +1,38 @@
+{
+  "window_start": "2026-12-09T08:44:10.501550+00:00",
+  "window_end": "2026-12-09T09:47:12.931108+00:00",
+  "samples": 248,
+  "hid_range": [
+    1568.201983416,
+    5350.539425416
+  ],
+  "raw_trace": "${RUN_VOLUME}/stage1-runs/rh-archive-1211/milestones/0945-decisions-windowed.jsonl",
+  "raw_sha256": "60925115eb7689a8e74a89c7a876cd222520bc1fb8bfd9fa487b721d2582a301",
+  "assignments": [
+    {
+      "policy": 4,
+      "replay_requested": 2,
+      "replay_observed": 0,
+      "component": 1,
+      "class_b": 1,
+      "samples": 3
+    },
+    {
+      "policy": 4,
+      "replay_requested": 2,
+      "replay_observed": 2,
+      "component": 1,
+      "class_b": 1,
+      "samples": 66
+    },
+    {
+      "policy": 4,
+      "replay_requested": 2,
+      "replay_observed": 2,
+      "component": 1,
+      "class_b": 0,
+      "samples": 179
+    }
+  ],
+  "note": "Original first trace read included samples after the saved rate endpoint; counters/rates unchanged; this summary confines decision evidence to the exact rate window."
+}

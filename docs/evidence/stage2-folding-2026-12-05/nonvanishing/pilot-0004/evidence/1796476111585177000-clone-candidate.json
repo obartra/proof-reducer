@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/bin/cp",
+    "-c",
+    "-R",
+    "-P",
+    "-p",
+    "${HOME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/OAI",
+    "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/pilot-0004/candidate/OAI"
+  ],
+  "exit_code": 0,
+  "log": "1796476111585177000-clone-candidate.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 45730856960,
+  "peak_rss_bytes": 1402781696,
+  "space_admission": {
+    "admitted": true,
+    "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "free_bytes": 45732110336,
+    "growth_budget_bytes": 165920768,
+    "hard_floor_bytes": 15000000000,
+    "required_bytes": 26165920768,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "clone-candidate"
+  },
+  "step": "clone-candidate",
+  "stopped": null,
+  "wall_seconds": 1.0275820420356467
+}

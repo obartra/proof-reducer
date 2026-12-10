@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/bin/cp",
+    "-c",
+    "-R",
+    "-P",
+    "-p",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-0002-001/candidate/.lake/packages",
+    "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/scale-drive-1206-001/candidate/.lake/packages"
+  ],
+  "exit_code": 0,
+  "log": "1796591100976488000-clone-candidate.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "minimum_free_bytes": 501961768960,
+  "peak_rss_bytes": 1451163648,
+  "space_admission": {
+    "admitted": true,
+    "basis": "APFS clone metadata budget (16 KiB/entry + 64 MiB)",
+    "free_bytes": 502030180352,
+    "growth_budget_bytes": 3063709696,
+    "hard_floor_bytes": 60000000000,
+    "required_bytes": 74063709696,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "clone-candidate"
+  },
+  "step": "clone-candidate",
+  "stopped": null,
+  "wall_seconds": 28.751766959001543
+}

@@ -1,0 +1,184 @@
+{
+  "declarations_scope": "exact for compiled closure; null when unbuilt modules exist",
+  "packages": {
+    "GRH": {
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      }
+    }
+  },
+  "reference_passes": {
+    "A": {
+      "accepted_commands": 125,
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "leanlean_tokens": 4492258,
+        "lines": 298537
+      },
+      "before": {
+        "declarations": 64723,
+        "files": 803,
+        "leanlean_tokens": 4509749,
+        "lines": 299720
+      },
+      "free_after": 38046814208,
+      "proposed_commands": 125,
+      "rebuilds_total": 1,
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 5132.307867707976
+    },
+    "B": {
+      "accepted_commands": 0,
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "leanlean_tokens": 4492258,
+        "lines": 298537
+      },
+      "before": {
+        "declarations": 64528,
+        "files": 803,
+        "leanlean_tokens": 4492258,
+        "lines": 298537
+      },
+      "free_after": 37983617024,
+      "proposed_commands": 27,
+      "reason": "reference candidate rebuild time budget exhausted",
+      "rebuilds_total": 9,
+      "status": "stopped; retained prior verified result",
+      "wall_seconds": 5411.989731999987
+    }
+  },
+  "scope": "root package Lake modules",
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 213,
+          "files": 0,
+          "leanlean_tokens": 20387,
+          "lines": 1365
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_declaration_pass": {
+        "declarations": 64528,
+        "files": 803,
+        "known_compiled_declarations": 64528,
+        "leanlean_tokens": 4492258,
+        "lines": 298537,
+        "modules_without_compiled_inventory": 0
+      },
+      "after_module_pass": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 64741,
+        "files": 803,
+        "known_compiled_declarations": 64741,
+        "leanlean_tokens": 4512645,
+        "lines": 299902,
+        "modules_without_compiled_inventory": 0
+      },
+      "reductions": {
+        "declaration_pass": {
+          "declarations": 213,
+          "files": 0,
+          "leanlean_tokens": 20387,
+          "lines": 1365
+        },
+        "module_pass": {
+          "declarations": 0,
+          "files": 0,
+          "leanlean_tokens": 0,
+          "lines": 0
+        }
+      }
+    }
+  },
+  "total": {
+    "after": {
+      "declarations": 64528,
+      "files": 803,
+      "known_compiled_declarations": 64528,
+      "leanlean_tokens": 4492258,
+      "lines": 298537,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 64741,
+      "files": 803,
+      "known_compiled_declarations": 64741,
+      "leanlean_tokens": 4512645,
+      "lines": 299902,
+      "modules_without_compiled_inventory": 0
+    }
+  },
+  "unchanged_unbuilt_modules": 0
+}

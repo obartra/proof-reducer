@@ -1,0 +1,23 @@
+{
+  "alias_bindings": [
+    {
+      "name": "AliasFixture.polyAlias",
+      "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/before/F.olean",
+      "target": "AliasFixture.polyTarget",
+      "target_olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/before/F.olean"
+    }
+  ],
+  "metadata_only": true,
+  "modules": [
+    {
+      "module": "F",
+      "names": [
+        "AliasFixture.user"
+      ],
+      "olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/after/F.olean",
+      "other_olean": "${HOME}/stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/before/F.olean"
+    }
+  ],
+  "raw": false,
+  "selected_only": true
+}

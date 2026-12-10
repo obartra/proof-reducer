@@ -1,0 +1,22 @@
+{
+  "at": 1796343806.3516102,
+  "roots": [
+    {
+      "root": "${HOME}/stage1-runs/overnight-1201/native-helper-cache",
+      "exists": true,
+      "setup_files_checked": 0
+    },
+    {
+      "root": "${HOME}/stage1-runs/overnight-1201/mathlib-cache434",
+      "exists": false,
+      "setup_files_checked": 0
+    },
+    {
+      "root": "${HOME}/stage1-runs/overnight-1201/mathlib-cache435",
+      "exists": false,
+      "setup_files_checked": 0
+    }
+  ],
+  "failed_path_references": [],
+  "scope": "Additional read-only helper/Mathlib cache audit after the approved root-build setup erase; no cache content modified"
+}

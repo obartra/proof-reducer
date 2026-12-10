@@ -1,0 +1,47 @@
+{
+  "callee": "OAI.ActualEisensteinCubic.O",
+  "classification": "compiler rejection; no kernel or target-statement failure; unpublished candidate cleaned before bisection",
+  "deleted_alias": "OAI.RayFourExpansion.O",
+  "diagnostic": "Ambiguous term O; QuadraticGaussRay.O / ActualEisensteinCoordinates.O / EisensteinEmbedding.O / ActualEisensteinCubic.O",
+  "failed_trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-drive-1206-001",
+  "ilean": "${RUN_VOLUME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/.lake/build/lib/lean/OAI/NumberTheory/DirichletL/GaussSum/CompletedExpansion.ilean",
+  "ilean_sha256": "4fd348487ffd4bfb8d794bccab158715e144855a8e9cab3a4de85358122b4d4d",
+  "line_1based": 441,
+  "mechanism": "The .ilean records Finite, finite_quotient_span and RayRing on this line but omits O inside the tactic hint. Deleting the local alias exposes opened namespaces with competing short names.",
+  "missing_reference": "O inside norm_num type annotation (4 : O)",
+  "original_line": "  letI : Finite RayRing := finite_quotient_span (by norm_num : (4 : O) \u2260 0)",
+  "recorded_references": [
+    {
+      "target": "{\"c\":{\"m\":\"Mathlib.Basic.Finite.Defs\",\"n\":\"Finite\"}}",
+      "usage": [
+        440,
+        9,
+        440,
+        15,
+        "OAI.RayFourExpansion.rayRingFintype"
+      ]
+    },
+    {
+      "target": "{\"c\":{\"m\":\"OAI.NumberTheory.DirichletL.Arithmetic.EisensteinEmbedding\",\"n\":\"OAI.ConcreteTraceCRT.finite_quotient_span\"}}",
+      "usage": [
+        440,
+        27,
+        440,
+        47,
+        "OAI.RayFourExpansion.rayRingFintype"
+      ]
+    },
+    {
+      "target": "{\"c\":{\"m\":\"OAI.NumberTheory.DirichletL.GaussSum.CompletedExpansion\",\"n\":\"OAI.RayFourExpansion.RayRing\"}}",
+      "usage": [
+        440,
+        16,
+        440,
+        23,
+        "OAI.RayFourExpansion.rayRingFintype"
+      ]
+    }
+  ],
+  "source": "${RUN_VOLUME}/stage1-runs/generated-g-1204/nonvanishing-generated-A5/A/candidate/OAI/NumberTheory/DirichletL/GaussSum/CompletedExpansion.lean",
+  "source_sha256": "042b395ce4849e18ff06fe9aeade26648620a206b0912a589cf0625229bc2c4c"
+}

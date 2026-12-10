@@ -1,0 +1,10 @@
+{
+  "connector": {
+    "operation": "get_pr_info",
+    "repository": "obartra/proof-reducer",
+    "pr": 7,
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#get-a-pull-request\",\"status\":\"404\"}"
+  },
+  "fallback": "Local gh CLI; user-authorized existing credential",
+  "requires_repository_setting_change": false
+}

@@ -1,0 +1,10 @@
+{
+  "admitted": true,
+  "basis": "measured 30MB verified-input source/config payload plus metadata; existing setup/cache/git/records untouched",
+  "free_bytes": 35571236864,
+  "growth_budget_bytes": 90375834,
+  "hard_floor_bytes": 15000000000,
+  "required_bytes": 26090375834,
+  "shutdown_reserve_bytes": 11000000000,
+  "step": "restore-cleaned-private-source-config"
+}

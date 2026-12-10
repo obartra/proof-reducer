@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "run": "nonvanishing-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/evidence/cleanup-candidate.json",
+      "free_before_bytes": 35852476416,
+      "free_after_bytes": 35853582336,
+      "observed_host_free_delta_bytes": 1105920,
+      "erased_files": null
+    },
+    {
+      "run": "nonvanishing-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/failed-artifact-cleanup-0001.json",
+      "free_before_bytes": 34695651328,
+      "free_after_bytes": 35885101056,
+      "observed_host_free_delta_bytes": 1189449728,
+      "erased_files": 14874
+    },
+    {
+      "run": "nonvanishing-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/evidence/failed-artifact-cleanup-0002.json",
+      "free_before_bytes": 35869827072,
+      "free_after_bytes": 35869822976,
+      "observed_host_free_delta_bytes": -4096,
+      "erased_files": 0
+    },
+    {
+      "run": "grh-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/A/evidence/cleanup-candidate.json",
+      "free_before_bytes": 38635933696,
+      "free_after_bytes": 38647668736,
+      "observed_host_free_delta_bytes": 11735040,
+      "erased_files": null
+    },
+    {
+      "run": "grh-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/failed-artifact-cleanup-0001.json",
+      "free_before_bytes": 38739800064,
+      "free_after_bytes": 39525609472,
+      "observed_host_free_delta_bytes": 785809408,
+      "erased_files": 1320
+    },
+    {
+      "run": "grh-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/failed-artifact-cleanup-0002.json",
+      "free_before_bytes": 36689117184,
+      "free_after_bytes": 37477183488,
+      "observed_host_free_delta_bytes": 788066304,
+      "erased_files": 1320
+    },
+    {
+      "run": "grh-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/failed-artifact-cleanup-0003.json",
+      "free_before_bytes": 37141364736,
+      "free_after_bytes": 37933912064,
+      "observed_host_free_delta_bytes": 792547328,
+      "erased_files": 1320
+    },
+    {
+      "run": "grh-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/failed-artifact-cleanup-0004.json",
+      "free_before_bytes": 39105990656,
+      "free_after_bytes": 39909691392,
+      "observed_host_free_delta_bytes": 803700736,
+      "erased_files": 1320
+    },
+    {
+      "run": "grh-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/failed-artifact-cleanup-0005.json",
+      "free_before_bytes": 37247291392,
+      "free_after_bytes": 38039506944,
+      "observed_host_free_delta_bytes": 792215552,
+      "erased_files": 1320
+    },
+    {
+      "run": "grh-expected-A-resume1",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/grh-expected-A-resume1/evidence/failed-artifact-cleanup-0006.json",
+      "free_before_bytes": 38523293696,
+      "free_after_bytes": 38636290048,
+      "observed_host_free_delta_bytes": 112996352,
+      "erased_files": 252
+    },
+    {
+      "run": "nonvanishing-expected-A-recovery2",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/A/evidence/cleanup-candidate.json",
+      "free_before_bytes": 29670125568,
+      "free_after_bytes": 29670666240,
+      "observed_host_free_delta_bytes": 540672,
+      "erased_files": null
+    },
+    {
+      "run": "nonvanishing-expected-A-recovery2",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/failed-artifact-cleanup-0001.json",
+      "free_before_bytes": 28492361728,
+      "free_after_bytes": 29685301248,
+      "observed_host_free_delta_bytes": 1192939520,
+      "erased_files": 12846
+    },
+    {
+      "run": "nonvanishing-expected-A-recovery2",
+      "receipt": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/failed-artifact-cleanup-0002.json",
+      "free_before_bytes": 29675847680,
+      "free_after_bytes": 29675823104,
+      "observed_host_free_delta_bytes": -24576,
+      "erased_files": 0
+    }
+  ],
+  "note": "Host-wide observations; other work remained active. Deltas are not exclusive attribution. Allocated directory sizes are not usage caps. Exact path manifests are preserved."
+}

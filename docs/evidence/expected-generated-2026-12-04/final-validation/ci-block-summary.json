@@ -1,0 +1,53 @@
+{
+  "at": 1796380727.933821,
+  "runs": {
+    "ci": {
+      "at": 1796380724.179755,
+      "run_id": 47314764466,
+      "url": "https://github.com/obartra/proof-reducer/actions/runs/47314764466",
+      "head_sha": "7dd667f2bce98d058a4e6d4b232444b0ad2c0013",
+      "overall_conclusion": "success",
+      "job_conclusions": {
+        "planner": "success",
+        "lean": "success",
+        "lean-434": "success"
+      },
+      "test_summaries": [
+        "planner\tRun python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory\t2026-12-04T10:19:15.5502036Z Ran 90 tests in 1.477s",
+        "lean\tKernel fixtures\t2026-12-04T10:24:40.1511210Z Ran 11 tests in 286.354s",
+        "lean\tCompare streamed and imported cones\t2026-12-04T10:24:51.8771044Z Ran 1 test in 11.670s",
+        "lean\tFull fixtures\t2026-12-04T10:25:37.3449550Z Ran 11 tests in 42.395s",
+        "lean-434\tKernel fixtures\t2026-12-04T10:32:50.9738882Z Ran 11 tests in 408.002s",
+        "lean-434\tCompare streamed and imported cones\t2026-12-04T10:33:10.2516022Z Ran 1 test in 19.190s",
+        "lean-434\tFull fixture with a separate trusted challenge\t2026-12-04T10:34:16.6342614Z Ran 1 test in 29.919s"
+      ],
+      "console_sha256": "20b7a0e25d00e3c4233eaffdd8f72750ce71877c977232d281353524ca6ea56a",
+      "console_bytes": 128454
+    },
+    "ci-accounting": {
+      "at": 1796380727.9333062,
+      "run_id": 47317639672,
+      "url": "https://github.com/obartra/proof-reducer/actions/runs/47317639672",
+      "head_sha": "aef408e41ab529b628d38482f47135ed53f5c138",
+      "overall_conclusion": "success",
+      "job_conclusions": {
+        "planner": "success",
+        "lean": "skipped",
+        "lean-434": "skipped"
+      },
+      "test_summaries": [
+        "planner\tRun python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory\t2026-12-04T10:37:27.4552261Z Ran 91 tests in 1.387s"
+      ],
+      "console_sha256": "198a6b518f4165f8b0c8a1a7a95a134838da4438f9b2765ce160920f18bfbf0d",
+      "console_bytes": 58549
+    }
+  },
+  "runner_seconds": 914.0,
+  "rounded_minutes": 18,
+  "configured_max_minutes": 24,
+  "block_cap": 30,
+  "cost_usd": 0,
+  "floor": 15000000000,
+  "minimum_CI_observed_free": 23315288064,
+  "free_after": 23292604416
+}

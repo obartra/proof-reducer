@@ -1,0 +1,29 @@
+{
+  "artifact_differences": 0,
+  "artifacts_checked": 5848,
+  "build_passed": true,
+  "checks": {
+    "all_source_bytes": true,
+    "compiled_artifacts_byte_exact": true,
+    "contexts.json": true,
+    "exact_statement_diff": true,
+    "target_statements_and_axioms": true,
+    "wrapper-bindings.json": true
+  },
+  "external_compiler_seconds": 714.6187064169999,
+  "external_trial": "${RUN_VOLUME}/stage2-runs/fold-s2-1205/nonvanishing/disk-canary-1206",
+  "external_wall_seconds": 1429.729611158371,
+  "free_after": 502423896064,
+  "gate_passed": true,
+  "internal_compiler_seconds": 659.261311124952,
+  "internal_erases": 0,
+  "internal_trial": "${HOME}/stage2-runs/fold-s2-1205/nonvanishing/wrappers-0002-001",
+  "internal_wall_seconds": 1525.3224630355835,
+  "minimum_external_free": 501610659840,
+  "minimum_internal_free": 48204185600,
+  "new_accepted_commands": 0,
+  "new_tokens_saved": 0,
+  "passed": true,
+  "peak_rss_bytes": 10847109120,
+  "wall_ratio": 0.9373294144721565
+}

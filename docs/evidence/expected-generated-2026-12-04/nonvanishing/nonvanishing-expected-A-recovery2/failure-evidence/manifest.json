@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "archive": "inventory-0001-expected.json.gz",
+      "archive_bytes": 13027,
+      "archive_sha256": "aa872f7859a566a41f88ccdbf95b964f257f0c688db9cb27fafd289ddeeac383",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/inventory-0001-expected.json",
+      "source_bytes": 173951,
+      "source_sha256": "46835110cd2f346dbe54c878d1bcd9312f18f8b454a868b6dda251a6c63decef"
+    },
+    {
+      "archive": "inventory-0002-expected.json.gz",
+      "archive_bytes": 12956,
+      "archive_sha256": "09df2a75a0dd8b45fa3709db5f30feeb718dab02679707065eaeba1f504a4a0d",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/inventory-0002-expected.json",
+      "source_bytes": 173682,
+      "source_sha256": "494fbde3cb5528f9d76736f7371c34dfb54de5a2599091356b671efcc0c49a24"
+    },
+    {
+      "archive": "inventory-diff-0001.json.gz",
+      "archive_bytes": 305,
+      "archive_sha256": "801f36b366ab0d6bc465a78f1a72ea1b5c82053ff51bbd26bf1930a8bfe61b19",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/inventory-diff-0001.json",
+      "source_bytes": 1023,
+      "source_sha256": "d98aeedd3c37ac09cc8535ed27071b9c3634594a1ee9c70cebe4e7c8eaf68612"
+    },
+    {
+      "archive": "failed-artifact-cleanup-0002.json.gz",
+      "archive_bytes": 303,
+      "archive_sha256": "bb905d3a75f59e52cb77071ff786251632f92cc4a4cd63ac312f4fec938ecb23",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/failed-artifact-cleanup-0002.json",
+      "source_bytes": 381,
+      "source_sha256": "e129a0a43b99c186bfd9d120125661aaa5772cc999d5b938cbf633245e8d52f4"
+    },
+    {
+      "archive": "failed-artifact-cleanup-0001.json.gz",
+      "archive_bytes": 280870,
+      "archive_sha256": "bc45464397fc210a7bb35b7fe0761ee79d643e3cb7c7e942c2377b3feb8154ab",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/failed-artifact-cleanup-0001.json",
+      "source_bytes": 2817624,
+      "source_sha256": "9f8770bf3cc6dad7693eb566574d00765c24134a4f3b5d2f06d8490497f1efc2"
+    },
+    {
+      "archive": "cleanup-candidate.json.gz",
+      "archive_bytes": 39795,
+      "archive_sha256": "899d96222cef6ee071225634bdc29d7728b6e598cc5fd7d9830416c78826ec43",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/A/evidence/cleanup-candidate.json",
+      "source_bytes": 582051,
+      "source_sha256": "de28772ef490877b08efc50a3db2952fdef75bbf258b0fbbece4dc7d3d10cc0d"
+    },
+    {
+      "archive": "000002-index.json.gz",
+      "archive_bytes": 774290,
+      "archive_sha256": "5be07c46d61abb48fe291c8983bf1911af79ffd948b42f46d450125890f52c55",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/evidence/000002-index.json",
+      "source_bytes": 15066735,
+      "source_sha256": "b1d5cc7762376f2d1eb1cffdc6c3d9777ad07fda8afcdb4ed253f324394df4d7"
+    },
+    {
+      "archive": "nonvanishing-expected-A-recovery2-trial-0001-inventory-analysis.json.gz",
+      "archive_bytes": 950,
+      "archive_sha256": "1c30cde70717a8a296c6ec412fb931144688040cf227bb22e6dbaf27dd21f2f0",
+      "source": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2-trial-0001-inventory-analysis.json",
+      "source_bytes": 6425,
+      "source_sha256": "d611c4f3fd042818a3f942c82d52c769a43aec4e47ecea234708124eceb56a21"
+    }
+  ],
+  "scope": "Failed unpublished candidate only; no proof trust assigned.",
+  "source_run": "${HOME}/stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2"
+}

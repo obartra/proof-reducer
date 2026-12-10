@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+    "--root=${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-capture-retry-434/stage2-native-ft9ewyni/after",
+    "-o",
+    "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-capture-retry-434/stage2-native-ft9ewyni/after/F.olean",
+    "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-capture-retry-434/stage2-native-ft9ewyni/after/F.lean"
+  ],
+  "exit_code": 0,
+  "log": "1796610451144631000-compile-fixture.log",
+  "log_sha256": "b3a8d4e8051594dbc966442c925fd42e8977c857068f6b760358be2264e404eb",
+  "minimum_free_bytes": 483223355392,
+  "peak_rss_bytes": 40042496,
+  "space_admission": {
+    "admitted": true,
+    "basis": "bounded incremental build growth",
+    "free_bytes": 483223396352,
+    "growth_budget_bytes": 2000000000,
+    "hard_floor_bytes": 60000000000,
+    "required_bytes": 73000000000,
+    "shutdown_reserve_bytes": 11000000000,
+    "step": "compile-fixture"
+  },
+  "step": "compile-fixture",
+  "stopped": null,
+  "wall_seconds": 0.21081895799943595
+}

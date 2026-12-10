@@ -1,0 +1,20 @@
+/data/*
+!/data/stats_a1.json
+**/.lake/
+**/.venv/
+**/__pycache__/
+**/.ruff_cache/
+*.pyc
+*.olean*
+*.ilean
+*.ir
+*.trace
+*.ltar
+.DS_Store
+
+# Raw local queue snapshots can contain environment credentials.
+/docs/evidence/workblock-2026-12-01/pueue-recovery.json
+/docs/evidence/workblock-2026-12-01/ci-*-previous.log
+/docs/evidence/workblock-2026-12-01/ci-*-current.log
+/docs/evidence/workblock-2026-12-01/ci-second-failed.log
+/docs/evidence/workblock-2026-12-01/stock-*.lean

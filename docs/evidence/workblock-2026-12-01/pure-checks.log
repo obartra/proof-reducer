@@ -1,0 +1,19 @@
+test_bulk_frontier_preserves_canonical_owner_and_later_theorem_proof (stage1.test_mechanics.MechanicsFixtures.test_bulk_frontier_preserves_canonical_owner_and_later_theorem_proof) ... ok
+test_failed_declaration_trial_preserves_verified_module_cut (stage1.test_mechanics.MechanicsFixtures.test_failed_declaration_trial_preserves_verified_module_cut)
+Simulate a rejection after the first cut; this is not a Lean gate test. ... ok
+test_import_graph_cycles_terminate (stage1.test_mechanics.MechanicsFixtures.test_import_graph_cycles_terminate) ... ok
+test_module_cut_ignores_outside_importers_and_needs_no_cone (stage1.test_mechanics.MechanicsFixtures.test_module_cut_ignores_outside_importers_and_needs_no_cone) ... ok
+test_nested_phase_budget_cannot_escape_outer_budget (stage1.test_mechanics.MechanicsFixtures.test_nested_phase_budget_cannot_escape_outer_budget) ... ok
+test_removing_challenge_module_does_not_remove_solution_with_same_name (stage1.test_mechanics.MechanicsFixtures.test_removing_challenge_module_does_not_remove_solution_with_same_name) ... ok
+test_scope_and_pass_counts_do_not_label_unbuilt_declarations_as_known (stage1.test_mechanics.MechanicsFixtures.test_scope_and_pass_counts_do_not_label_unbuilt_declarations_as_known) ... ok
+test_stream_bulk_ingestion_keeps_only_completed_modules_after_interruption (stage1.test_mechanics.MechanicsFixtures.test_stream_bulk_ingestion_keeps_only_completed_modules_after_interruption) ... ok
+test_verified_whole_package_totals_match_recount_and_fallback (stage1.test_mechanics.MechanicsFixtures.test_verified_whole_package_totals_match_recount_and_fallback) ... ok
+test_conservative_plan (stage1.fixture.PlannerFixtures.test_conservative_plan) ... ok
+test_bisects_modules_then_commands (stage1.fixture.PlannerFixtures.test_bisects_modules_then_commands) ... ok
+test_planner_keeps_shared_theorem_copies (stage1.fixture.PlannerFixtures.test_planner_keeps_shared_theorem_copies) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.071s
+
+OK
+${TMPDIR}

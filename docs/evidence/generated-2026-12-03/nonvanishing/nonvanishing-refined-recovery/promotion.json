@@ -1,0 +1,26 @@
+{
+  "at": 1796349213.9900281,
+  "alias": "${HOME}/stage1-runs/nonvanishing-current",
+  "old_link": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/result",
+  "old_result": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/A/candidate",
+  "new_link": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/result",
+  "new_result": "${HOME}/stage1-runs/relax-e-1203/nonvanishing-refined-recovery/A/candidate",
+  "validation_sha256": "11c4ab32b089923c82fc8a2b006df88827fc4007895bc7c208f039f2a45397bf",
+  "gate_sha256": "eb316f12a46ecc772d97530c07bb055f17d1b55ed4cfc58ad1fe548b610c31b2",
+  "source_tree_sha256": "e0fb63042768781f392686737fb21fbc9bc10b31e17e5cc9bb6cb281ed591793",
+  "before": {
+    "declarations": 49412,
+    "files": 2924,
+    "leanlean_tokens": 5248718,
+    "lines": 402864
+  },
+  "after": {
+    "declarations": 49092,
+    "files": 2924,
+    "leanlean_tokens": 5187470,
+    "lines": 399029
+  },
+  "free_before_bytes": 30693773312,
+  "free_after_bytes": 30693773312,
+  "old_result_preserved": true
+}

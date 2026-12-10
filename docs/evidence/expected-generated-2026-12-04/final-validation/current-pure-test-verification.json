@@ -1,0 +1,17 @@
+{
+  "at": 1796380727.9333062,
+  "run_id": 47317639672,
+  "url": "https://github.com/obartra/proof-reducer/actions/runs/47317639672",
+  "head_sha": "aef408e41ab529b628d38482f47135ed53f5c138",
+  "overall_conclusion": "success",
+  "job_conclusions": {
+    "planner": "success",
+    "lean": "skipped",
+    "lean-434": "skipped"
+  },
+  "test_summaries": [
+    "planner\tRun python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory\t2026-12-04T10:37:27.4552261Z Ran 91 tests in 1.387s"
+  ],
+  "console_sha256": "198a6b518f4165f8b0c8a1a7a95a134838da4438f9b2765ce160920f18bfbf0d",
+  "console_bytes": 58549
+}

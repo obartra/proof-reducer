@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-12-02T02:03:51.295497+01:00",
+  "source_closed_sha256": "6f411f8653d51bc02e7e968104683562cd2558cb0cff78c68e701f40446e0538",
+  "modules_indexed": 11779,
+  "exact_keys_and_owners": 219982,
+  "both_match_reference": true,
+  "control": {
+    "python_request": 256,
+    "native_module_cap": 128,
+    "native_byte_cap": 201326592,
+    "reader_launches": 98,
+    "compile_seconds": 0.0012774580100085586,
+    "reader_seconds": 339.1023917099228,
+    "sqlite_seconds": 45.52656699903309,
+    "frontier_seconds": 30.275209291023202,
+    "serialize_seconds": 1.2083295829943381,
+    "steady_index_seconds": 416.11249758297345,
+    "wall_including_clone_seconds": 463.8705280839931,
+    "peak_rss_bytes": 1247035392,
+    "minimum_free_bytes": 52399337472
+  },
+  "experiment": {
+    "python_request": 256,
+    "native_module_cap": 256,
+    "native_byte_cap": 402653184,
+    "reader_launches": 49,
+    "compile_seconds": 11.606013999989955,
+    "reader_seconds": 192.71230383001966,
+    "sqlite_seconds": 43.9043548781483,
+    "frontier_seconds": 31.53838108299533,
+    "serialize_seconds": 1.2907816669903696,
+    "steady_index_seconds": 269.44582145815366,
+    "wall_including_clone_seconds": 326.12020454200683,
+    "peak_rss_bytes": 2134900736,
+    "minimum_free_bytes": 51254677504
+  },
+  "reader_reduction_percent": 43.16987772977111,
+  "steady_index_reduction_percent": 35.24688082591757,
+  "wall_reduction_percent": 29.695855891289526,
+  "production_sources_unchanged": true,
+  "experimental_reader_sha256": "c33892167c5377fd6c4b9ed11995721c818843e17d8a3007776aafd75f209b80",
+  "original_reader_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+  "controls": "Sequential isolated clones, identical input/compiler, two Lean threads. Host jobs continued; these are observed timings, not a statistical benchmark.",
+  "raw_comparisons": [
+    "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-profile-256/comparison.json",
+    "${HOME}/stage1-runs/overnight-1201/workblock-1201/grh-profile-expanded-reader/comparison.json"
+  ],
+  "raw_comparison_sha256": [
+    "8e393486ababf02273cfb93abfbf7afc5921964e50032f559297e0a93edaf4e9",
+    "53d0bebf70bbef5cd5f1da319661c3ac746b867690787a11f7423a4757681cd7"
+  ]
+}

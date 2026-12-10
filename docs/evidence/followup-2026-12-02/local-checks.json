@@ -1,0 +1,25 @@
+{
+  "python": "3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "planner_mechanics": {
+    "tests": 27,
+    "exit_code": 0,
+    "receipt_source": "execution transcript after code checkpoint 8c1b097"
+  },
+  "lean435": {
+    "pin": "leanprover/lean4:v4.35.0",
+    "kernel_and_stream_tests": 8,
+    "wall_seconds": 156.5,
+    "exit_code": 0,
+    "receipt_source": "execution transcript; native fixtures retained under ${TMPDIR}"
+  },
+  "lean434": {
+    "pin": "leanprover/lean4:v4.34.1",
+    "kernel_and_stream_tests": 8,
+    "wall_seconds": 148.695,
+    "exit_code": 0,
+    "log": "${HOME}/stage1-runs/followup-1202/local-434.log",
+    "log_sha256": "7930c7528ed6d3d2fc3b601651fa8d52ea69c18d389393a60d135eef3ce2b883"
+  },
+  "full_tier_local": "not run: native macOS lacks the Linux Bubblewrap Comparator environment; hosted CI required",
+  "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7"
+}

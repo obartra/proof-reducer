@@ -1,0 +1,43 @@
+{
+  "trial": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/evidence/trial-0010.json",
+  "trial_sha256": "cd65cae804b5a36af19e20b1be8b3ae85f68eae1b0987589631d2a6cb4195cdd",
+  "index": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/evidence/000042-index.json",
+  "index_sha256": "f961bce95bc713047999dc8d9e6c7338bb7f765298ac0b5e55fe2c522a694e5c",
+  "receipt": "${HOME}/stage1-runs/followup-1202/nonvanishing-budgeted/evidence/1796212796557158000-index.json",
+  "diff": {
+    "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedField": {
+      "lost": [
+        {
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckeDetectorBatch",
+            "Batch",
+            "fiber",
+            "congr_simp"
+          ],
+          "theorem": true,
+          "canonical_module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField"
+        }
+      ],
+      "added": []
+    },
+    "OAI.NumberTheory.DirichletL.Detector.DetectorPlainUnmarkedRestrictedField": {
+      "lost": [],
+      "added": [
+        {
+          "key": [
+            "OAI",
+            "SevenEighths",
+            "HeckeDetectorBatch",
+            "Batch",
+            "fiber",
+            "congr_simp"
+          ],
+          "theorem": true,
+          "canonical_module": "OAI.NumberTheory.DirichletL.Detector.DetectorPlainMarkedFineField"
+        }
+      ]
+    }
+  }
+}

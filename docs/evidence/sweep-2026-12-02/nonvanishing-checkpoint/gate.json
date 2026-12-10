@@ -1,0 +1,140 @@
+{
+  "axiom_audit": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "--run",
+      "${HOME}/repos/proof-reducer-stage1/stage1/Native.lean",
+      "analyze",
+      "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/evidence/000005-target-audit-request.json",
+      "${HOME}/stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/evidence/000004-target-audit.json"
+    ],
+    "evidence": "000004-target-audit.json",
+    "evidence_sha256": "6269801941ca339f456dcd73baa9d0874d4502bda6493e0b98bea694201040c5",
+    "exit_code": 0,
+    "log": "1796236133720184000-target-audit.log",
+    "log_sha256": "2f9299ee0f6cbbbc4c01dc61986f9c42fb59630a65dc70dfccaed703562eee85",
+    "minimum_free_bytes": 38350983168,
+    "peak_rss_bytes": 8276262912,
+    "step": "target-audit",
+    "stopped": null,
+    "wall_seconds": 25.196330375008984
+  },
+  "build": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "-B",
+        "${HOME}/repos/proof-reducer-stage1/stage1/build_capture.py",
+        "lake",
+        "build",
+        "+OAI.NumberTheory.DirichletL.Nonvanishing"
+      ],
+      "exit_code": 0,
+      "log": "1796235949488915000-build-closure.log",
+      "log_sha256": "56154f4d5215cf439af80a8fed39dc28be3aca519409efee05b126c2a3adb5c0",
+      "minimum_free_bytes": 38350983168,
+      "peak_rss_bytes": 10328702976,
+      "step": "build-closure",
+      "stopped": null,
+      "wall_seconds": 149.85502829100005
+    }
+  ],
+  "comparator": {
+    "reason": "opt-in full source-command sweep",
+    "status": "not run"
+  },
+  "exact_statement_diff": "pass",
+  "kernel_replay": [
+    {
+      "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "replay": {
+        "argv": [
+          "lake",
+          "env",
+          "leanchecker",
+          "--fresh",
+          "OAI.NumberTheory.DirichletL.Nonvanishing"
+        ],
+        "exit_code": 0,
+        "log": "1796236158917336000-kernel-replay.log",
+        "log_sha256": "2f9299ee0f6cbbbc4c01dc61986f9c42fb59630a65dc70dfccaed703562eee85",
+        "minimum_free_bytes": 38350983168,
+        "peak_rss_bytes": 8640839680,
+        "step": "kernel-replay",
+        "stopped": null,
+        "wall_seconds": 693.3383592080208
+      }
+    }
+  ],
+  "minimum_free_bytes": 38350983168,
+  "passed": true,
+  "peak_rss_bytes": 10328702976,
+  "solution_exports": {},
+  "statements": {
+    "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "name": "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re",
+      "type": "\u2200 {s : Complex},\n  @LT.lt.{0} Real Real.instLT\n      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n        (@OfNat.ofNat.{0} Real (nat_lit 7) (@instOfNatAtLeastTwo.{0} Real (nat_lit 7) Real.instNatCast \u22ef))\n        (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast \u22ef)))\n      s.re \u2192\n    @Ne.{1} Complex (riemannZeta s) (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))"
+    }
+  },
+  "sweep": {
+    "ordinary": {
+      "accepted_commands": 12,
+      "accepted_records": 12,
+      "free_after": 40385810432,
+      "minimum_free_bytes": 38350983168,
+      "peak_rss_bytes": 10328702976,
+      "proposed_commands": 12,
+      "proposed_records": 12,
+      "rebuilds_total": 1,
+      "status": "passed unchanged full kernel gate",
+      "wall_seconds": 1019.0657731670071
+    }
+  },
+  "tier": "kernel",
+  "versions": {
+    "lake_receipt": {
+      "argv": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796235848220165000-lake-version.log",
+      "log_sha256": "36526a338068c343bedff5daa38fec328b4f722df1e8f0b5d026d4f0f908f3a3",
+      "minimum_free_bytes": 42072686592,
+      "peak_rss_bytes": 147963904,
+      "step": "lake-version",
+      "stopped": null,
+      "wall_seconds": 0.20578675001161173
+    },
+    "lean": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "lean_receipt": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "1796235833938028000-lean-version.log",
+      "log_sha256": "c256ee30e88a12e45382b7cccd37161be870b23fef1e10f02150362636013db8",
+      "minimum_free_bytes": 42073116672,
+      "peak_rss_bytes": 1828470784,
+      "step": "lean-version",
+      "stopped": null,
+      "wall_seconds": 14.281710500014015
+    },
+    "leanlean_counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+    "native_helper_sha256": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7",
+    "pin": "leanprover/lean4:v4.34.1",
+    "sweep_build_capture_sha256": "9d9a3477890fe5032bd556abb0b6b488f244cd471c3472b8cc3c31103ebbedd1"
+  },
+  "wall_seconds": 1019.0666549580055
+}

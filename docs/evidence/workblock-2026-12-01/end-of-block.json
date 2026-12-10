@@ -1,0 +1,37 @@
+{
+  "closed_at": "2026-12-02T03:10:13.055061+01:00",
+  "deadline": "2026-12-02T03:10:00+01:00",
+  "free_bytes": 50093953024,
+  "minimum_recorded_post_emergency_free_bytes": 16124600320,
+  "rss_budget_bytes": 38654705664,
+  "allocated_size_cap": null,
+  "owned_heavy_jobs_active": [],
+  "owned_queue_paused": true,
+  "owned_observer_shutdown": [
+    {
+      "registry": "watch-process.json",
+      "pid": 44734,
+      "sent": "SIGTERM"
+    },
+    {
+      "registry": "extras-awake.json",
+      "pid": 79395,
+      "sent": "SIGTERM"
+    }
+  ],
+  "proof_source_hash_unchanged": "dbce9fa318f1f623d522dbb3800ecd064aa726e2d8c5aa41623e41724fcdf08b",
+  "accepted_result_sources_unchanged": true,
+  "backup_external_path": "${RUN_VOLUME}/internal-archive-backup-20261201",
+  "backup_volume_uuid": "01AD14CE-3AFF-45CA-86D4-AEEB6D9F2506",
+  "backup_internal_source_absent": true,
+  "backup_device_internal": false,
+  "backup_volume_device": "disk5s2",
+  "backup_physical_store": "disk4s2",
+  "external_protocol": "USB",
+  "run_root_device_id": 16777232,
+  "backup_device_id": 16777242,
+  "cost_usd": 0,
+  "rounded_runner_minutes": 57,
+  "merge_performed": false,
+  "other_user_jobs_untouched": true
+}

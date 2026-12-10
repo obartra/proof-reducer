@@ -1,0 +1,1010 @@
+[
+  {
+    "step": "NN-module",
+    "path": "${HOME}/repos/proof-reducer-stage1-generated/docs/evidence/workblock-2026-12-01/Nonvanishing/size.json",
+    "sha256": "ea2720a636850196633139bc769d5ade84d98c28cb664efec71d2958cf2bd054",
+    "after": {
+      "declarations": 52552,
+      "files": 2924,
+      "known_compiled_declarations": 52552,
+      "leanlean_tokens": 5842447,
+      "lines": 441085,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52552,
+          "files": 2924,
+          "known_compiled_declarations": 52552,
+          "leanlean_tokens": 5842447,
+          "lines": 441085,
+          "modules_without_compiled_inventory": 0
+        },
+        "after": {
+          "declarations": 52552,
+          "files": 2924,
+          "known_compiled_declarations": 52552,
+          "leanlean_tokens": 5842447,
+          "lines": 441085,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "module_pass": {
+            "files": 0,
+            "lines": 0,
+            "declarations": 0,
+            "leanlean_tokens": 0
+          },
+          "declaration_pass": {
+            "files": 0,
+            "lines": 11,
+            "declarations": 2,
+            "leanlean_tokens": 143
+          }
+        }
+      },
+      "whole_package": {
+        "before": {
+          "declarations": null,
+          "files": 189309,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 437103926,
+          "lines": 27659537,
+          "modules_without_compiled_inventory": 186642
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52552,
+          "files": 2924,
+          "known_compiled_declarations": 52552,
+          "leanlean_tokens": 5842447,
+          "lines": 441085,
+          "modules_without_compiled_inventory": 0
+        },
+        "after": {
+          "declarations": 52552,
+          "files": 2924,
+          "known_compiled_declarations": 52552,
+          "leanlean_tokens": 5842447,
+          "lines": 441085,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "module_pass": {
+            "files": 186385,
+            "lines": 27218441,
+            "declarations": null,
+            "leanlean_tokens": 431261336
+          },
+          "declaration_pass": {
+            "files": 0,
+            "lines": 11,
+            "declarations": 2,
+            "leanlean_tokens": 143
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "GRH-module",
+    "path": "${HOME}/repos/proof-reducer-stage1-generated/docs/evidence/workblock-2026-12-01/GRH/size.json",
+    "sha256": "7a140ed905c4d9a9af59c8d7d3aef9c3f39de241bc751800ae70df28c6a64d43",
+    "after": {
+      "declarations": 64741,
+      "files": 803,
+      "known_compiled_declarations": 64741,
+      "leanlean_tokens": 4512645,
+      "lines": 299902,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "before": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "after": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "module_pass": {
+            "files": 0,
+            "lines": 0,
+            "declarations": 0,
+            "leanlean_tokens": 0
+          },
+          "declaration_pass": {
+            "files": 0,
+            "lines": 0,
+            "declarations": 0,
+            "leanlean_tokens": 0
+          }
+        }
+      },
+      "whole_package": {
+        "before": {
+          "declarations": 64746,
+          "files": 804,
+          "known_compiled_declarations": 64746,
+          "leanlean_tokens": 4512680,
+          "lines": 299913,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "after": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "module_pass": {
+            "files": 1,
+            "lines": 11,
+            "declarations": 5,
+            "leanlean_tokens": 35
+          },
+          "declaration_pass": {
+            "files": 0,
+            "lines": 0,
+            "declarations": 0,
+            "leanlean_tokens": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "NN-probes",
+    "path": "${HOME}/repos/proof-reducer-stage1-generated/docs/evidence/followup-2026-12-02/nonvanishing-probe/size.json",
+    "sha256": "82123844bfa801279a1704482c1a44b51a5084793705abc46ba319797e453b18",
+    "after": {
+      "declarations": 52534,
+      "files": 2924,
+      "known_compiled_declarations": 52534,
+      "leanlean_tokens": 5841852,
+      "lines": 441040,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 52534,
+          "files": 2924,
+          "known_compiled_declarations": 52534,
+          "leanlean_tokens": 5841852,
+          "lines": 441040,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52534,
+          "files": 2924,
+          "known_compiled_declarations": 52534,
+          "leanlean_tokens": 5841852,
+          "lines": 441040,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 20,
+            "files": 0,
+            "leanlean_tokens": 738,
+            "lines": 56
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 52534,
+          "files": 2924,
+          "known_compiled_declarations": 52534,
+          "leanlean_tokens": 5841852,
+          "lines": 441040,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52534,
+          "files": 2924,
+          "known_compiled_declarations": 52534,
+          "leanlean_tokens": 5841852,
+          "lines": 441040,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 20,
+            "files": 0,
+            "leanlean_tokens": 738,
+            "lines": 56
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "GRH-probes",
+    "path": "${HOME}/repos/proof-reducer-stage1-generated/docs/evidence/followup-2026-12-02/grh-probe/size.json",
+    "sha256": "19da66457d4c33ae19680e89b1e780f36fd9c0cbd9d5c27bd389917bddff29c7",
+    "after": {
+      "declarations": 64737,
+      "files": 803,
+      "known_compiled_declarations": 64737,
+      "leanlean_tokens": 4511762,
+      "lines": 299846,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 64737,
+          "files": 803,
+          "known_compiled_declarations": 64737,
+          "leanlean_tokens": 4511762,
+          "lines": 299846,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64737,
+          "files": 803,
+          "known_compiled_declarations": 64737,
+          "leanlean_tokens": 4511762,
+          "lines": 299846,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 4,
+            "files": 0,
+            "leanlean_tokens": 883,
+            "lines": 56
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 64737,
+          "files": 803,
+          "known_compiled_declarations": 64737,
+          "leanlean_tokens": 4511762,
+          "lines": 299846,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64737,
+          "files": 803,
+          "known_compiled_declarations": 64737,
+          "leanlean_tokens": 4511762,
+          "lines": 299846,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 4,
+            "files": 0,
+            "leanlean_tokens": 883,
+            "lines": 56
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "NN-sweep",
+    "path": "${HOME}/repos/proof-reducer-stage1-generated/docs/evidence/sweep-2026-12-02/nonvanishing-resumed/size.json",
+    "sha256": "d885e65744805854c5a9c335ea6bdf6d63075b2ec13df3f3e42c21514ac9a0de",
+    "after": {
+      "declarations": 52496,
+      "files": 2924,
+      "known_compiled_declarations": 52496,
+      "leanlean_tokens": 5822589,
+      "lines": 439860,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 52496,
+          "files": 2924,
+          "known_compiled_declarations": 52496,
+          "leanlean_tokens": 5822589,
+          "lines": 439860,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52496,
+          "files": 2924,
+          "known_compiled_declarations": 52496,
+          "leanlean_tokens": 5822589,
+          "lines": 439860,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 58,
+            "files": 0,
+            "leanlean_tokens": 20001,
+            "lines": 1236
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 52496,
+          "files": 2924,
+          "known_compiled_declarations": 52496,
+          "leanlean_tokens": 5822589,
+          "lines": 439860,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52496,
+          "files": 2924,
+          "known_compiled_declarations": 52496,
+          "leanlean_tokens": 5822589,
+          "lines": 439860,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 58,
+            "files": 0,
+            "leanlean_tokens": 20001,
+            "lines": 1236
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "GRH-sweep",
+    "path": "${HOME}/repos/proof-reducer-stage1-generated/docs/evidence/sweep-2026-12-02/grh/size.json",
+    "sha256": "6818762c8695f3037bffd123907304d6d7b4ce05ce78a78581263b7095148f0e",
+    "after": {
+      "declarations": 64723,
+      "files": 803,
+      "known_compiled_declarations": 64723,
+      "leanlean_tokens": 4509749,
+      "lines": 299720,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 64723,
+          "files": 803,
+          "known_compiled_declarations": 64723,
+          "leanlean_tokens": 4509749,
+          "lines": 299720,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64723,
+          "files": 803,
+          "known_compiled_declarations": 64723,
+          "leanlean_tokens": 4509749,
+          "lines": 299720,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 18,
+            "files": 0,
+            "leanlean_tokens": 2896,
+            "lines": 182
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 64723,
+          "files": 803,
+          "known_compiled_declarations": 64723,
+          "leanlean_tokens": 4509749,
+          "lines": 299720,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64723,
+          "files": 803,
+          "known_compiled_declarations": 64723,
+          "leanlean_tokens": 4509749,
+          "lines": 299720,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 18,
+            "files": 0,
+            "leanlean_tokens": 2896,
+            "lines": 182
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "NN-C",
+    "path": "${HOME}/stage1-runs/reference-1202/nonvanishing-final-prune/size.json",
+    "sha256": "6c9f63b044f24728e6318b6523df32395b1ea56f7b105b40f990388852f32420",
+    "after": {
+      "declarations": 52344,
+      "files": 2924,
+      "known_compiled_declarations": 52344,
+      "leanlean_tokens": 5771999,
+      "lines": 437063,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 52344,
+          "files": 2924,
+          "known_compiled_declarations": 52344,
+          "leanlean_tokens": 5771999,
+          "lines": 437063,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52344,
+          "files": 2924,
+          "known_compiled_declarations": 52344,
+          "leanlean_tokens": 5771999,
+          "lines": 437063,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 210,
+            "files": 0,
+            "leanlean_tokens": 70591,
+            "lines": 4033
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 52344,
+          "files": 2924,
+          "known_compiled_declarations": 52344,
+          "leanlean_tokens": 5771999,
+          "lines": 437063,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 52344,
+          "files": 2924,
+          "known_compiled_declarations": 52344,
+          "leanlean_tokens": 5771999,
+          "lines": 437063,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 210,
+            "files": 0,
+            "leanlean_tokens": 70591,
+            "lines": 4033
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "GRH-C",
+    "path": "${HOME}/stage1-runs/reference-1202/grh-final-prune/size.json",
+    "sha256": "7ecaf336ce8694f5d5d801f564963108b4586ef4f59959b1a18c735d6b81cd78",
+    "after": {
+      "declarations": 64528,
+      "files": 803,
+      "known_compiled_declarations": 64528,
+      "leanlean_tokens": 4492258,
+      "lines": 298537,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 64528,
+          "files": 803,
+          "known_compiled_declarations": 64528,
+          "leanlean_tokens": 4492258,
+          "lines": 298537,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64528,
+          "files": 803,
+          "known_compiled_declarations": 64528,
+          "leanlean_tokens": 4492258,
+          "lines": 298537,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 213,
+            "files": 0,
+            "leanlean_tokens": 20387,
+            "lines": 1365
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 64528,
+          "files": 803,
+          "known_compiled_declarations": 64528,
+          "leanlean_tokens": 4492258,
+          "lines": 298537,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 64528,
+          "files": 803,
+          "known_compiled_declarations": 64528,
+          "leanlean_tokens": 4492258,
+          "lines": 298537,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 64741,
+          "files": 803,
+          "known_compiled_declarations": 64741,
+          "leanlean_tokens": 4512645,
+          "lines": 299902,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 213,
+            "files": 0,
+            "leanlean_tokens": 20387,
+            "lines": 1365
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "step": "NN-D",
+    "path": "${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/size.json",
+    "sha256": "a7697feb5c7b984f39556a519d6d98e9a3e10ed44eb8c4f36a0ab19f5942921a",
+    "after": {
+      "declarations": 49412,
+      "files": 2924,
+      "known_compiled_declarations": 49412,
+      "leanlean_tokens": 5248718,
+      "lines": 402864,
+      "modules_without_compiled_inventory": 0
+    },
+    "scope": "closure",
+    "scopes": {
+      "closure": {
+        "after": {
+          "declarations": 49412,
+          "files": 2924,
+          "known_compiled_declarations": 49412,
+          "leanlean_tokens": 5248718,
+          "lines": 402864,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 49412,
+          "files": 2924,
+          "known_compiled_declarations": 49412,
+          "leanlean_tokens": 5248718,
+          "lines": 402864,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 3142,
+            "files": 0,
+            "leanlean_tokens": 593872,
+            "lines": 38232
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "whole_package": {
+        "after": {
+          "declarations": 49412,
+          "files": 2924,
+          "known_compiled_declarations": 49412,
+          "leanlean_tokens": 5248718,
+          "lines": 402864,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_declaration_pass": {
+          "declarations": 49412,
+          "files": 2924,
+          "known_compiled_declarations": 49412,
+          "leanlean_tokens": 5248718,
+          "lines": 402864,
+          "modules_without_compiled_inventory": 0
+        },
+        "after_module_pass": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 52554,
+          "files": 2924,
+          "known_compiled_declarations": 52554,
+          "leanlean_tokens": 5842590,
+          "lines": 441096,
+          "modules_without_compiled_inventory": 0
+        },
+        "reductions": {
+          "declaration_pass": {
+            "declarations": 3142,
+            "files": 0,
+            "leanlean_tokens": 593872,
+            "lines": 38232
+          },
+          "module_pass": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      }
+    }
+  }
+]

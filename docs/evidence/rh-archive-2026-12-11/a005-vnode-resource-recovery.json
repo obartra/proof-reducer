@@ -1,0 +1,26 @@
+{
+  "failed_launch_sha256": "d209555c98620ecc7eafe09083118bafe4f9247bdc460a7761e13055e8235547",
+  "missing_object": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/candidates/A005-source-restored/work/.lake/build/lib/lean/Development/AutomorphicArithmetic/QuadraticCharacters/FieldOf.olean",
+  "new_vnode_limit": 524288,
+  "object_sha256": "9c1349058d5a970b948500f738ee5d1252cdb81755ce5aab0468cee976675cff",
+  "previous_state": {
+    "error": "replay-rebuilt-chunk failed, see 1796810406416601000-replay-rebuilt-chunk.log",
+    "failed_phase": "replay",
+    "first_service_start_time": 1796752027.572782,
+    "last_completed_transaction": {
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+      "phase": "replay",
+      "wall_seconds": 2111.8169580830145
+    },
+    "minimum_external_free": 341361774592,
+    "minimum_internal_free": 136936263680,
+    "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+    "observed_utc": "2026-12-09T10:10:54.171490+00:00",
+    "pause_reason": "external volume unavailable: [Errno 23] Too many open files in system: '${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/drive-failure-marker.json'",
+    "peak_rss_bytes": 13862191104,
+    "phase": "failed",
+    "resource_pause": true,
+    "started_utc": "2026-12-09T10:00:05.571701+00:00"
+  },
+  "reason": "kernel log confirms vnode table full at 10:08:47; falsely reported missing object exists and matches baseline; no completed or failed kernel validation for this module"
+}

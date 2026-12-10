@@ -1,0 +1,33 @@
+{
+  "checked": [
+    "Supplements.Kernels.MainTheoremsAll",
+    "Main"
+  ],
+  "complete": true,
+  "full_gate_passed": false,
+  "module_sha256": {
+    "Main": "9146dfb4148e24d2252e04c50742f3e49dd126dfcc5006d10bf5f873ddf796ad",
+    "Supplements.Kernels.MainTheoremsAll": "195005fb00b82a8a665c296ac119f765d39a8c581ee5f9d5bdbc49a8679c0674"
+  },
+  "output": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/replay-rebuilt-1796694685132410000.stdout",
+  "output_sha256": "8fcc61b4707d8a8ae50b562c67219d8ed3e04d19a72d3d4690be0a201e24f8c1",
+  "receipt": {
+    "argv": [
+      "${RUN_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64/bin/lean",
+      "--tstack=400000",
+      "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/replay-rebuilt.lean"
+    ],
+    "exit_code": 0,
+    "log": "1796694685132956000-replay-rebuilt.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "minimum_free_bytes": 353487765504,
+    "peak_rss_bytes": 16272392192,
+    "rss_stop_bytes": 34359738368,
+    "step": "replay-rebuilt",
+    "stopped": null,
+    "wall_seconds": 4027.7994582499996
+  },
+  "source": "${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A002/records/replay-rebuilt.lean",
+  "source_sha256": "65874d186ff426da34ddf122afe162b00a3aacd680772e0e4f921e57f949b0ed",
+  "stock_checker_source_sha256": "eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f"
+}

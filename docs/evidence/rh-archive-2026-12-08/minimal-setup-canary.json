@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "stage1.test_archive_cut.ArchiveCutNativeFixtures"
+  ],
+  "exit_code": 0,
+  "log": "1796687631977149000-native-minimal-cut-fixture.log",
+  "log_sha256": "53c6ca102e8aabb8e80e49dab6f894d135fd1e37a013a12c848183c0c37f7936",
+  "minimum_free_bytes": 358142115840,
+  "peak_rss_bytes": 1825357824,
+  "rss_stop_bytes": 34359738368,
+  "step": "native-minimal-cut-fixture",
+  "stopped": null,
+  "wall_seconds": 74.33428025000103
+}

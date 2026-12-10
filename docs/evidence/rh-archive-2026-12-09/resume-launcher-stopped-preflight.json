@@ -1,0 +1,13 @@
+{
+  "until_utc": "2026-12-08T15:46:18+00:00",
+  "would_launch": true,
+  "existing_owned_jobs": [],
+  "heavy_lock_free": true,
+  "workers": 4,
+  "worker_reserve_gib": 7.25,
+  "runtime": "${RUN_VOLUME}/stage1-runs/rh-archive-1209/runtime-v4",
+  "runtime_manifest_sha256": "7b8a5a7595485ff3d31f72c9b362c51ea0787128f18c47fd66338886ac1980a3",
+  "launcher_sha256": "db3bc16e9f6158580bf1fc8045725195e523cc1d19b218a07c70080293cd1349",
+  "baseline": "${RUN_VOLUME}/stage1-runs/rh-archive-1207",
+  "no_project_build": true
+}
