@@ -60,7 +60,7 @@ a 32 GiB emergency threshold below the 36 GiB hard limit. Source/pin validation,
 stock replay, axioms and exact target statements/owners are unchanged.
 See [gate specification](STAGE1-ARCHIVE-GATE.md).
 
-Starting replay coverage: 5,763 /146,440 owner modules; 140,677 remain. The prior
+Starting replay coverage: 5,763 / 146,440 owner modules; 140,677 remain. The prior
 four-worker measured rate is 4.848779 wall seconds/module, 25.409 GiB peak.
 The initial status is paused while active-user component work owns the one slot.
 ETA is conditional on observed idle/active mix, excludes future candidate
@@ -93,7 +93,7 @@ an oversized group. A single-module memory hold requires explicit resume.
 ## Component retry
 
 Retained workspace: `rh-archive-1209/candidates/A005-source-restored/work`.
-At block start 81/93 builds were checkpointed. It removes 24 components /71 modules.
+At block start 81/93 builds were checkpointed. It removes 24 components / 71 modules.
 The remaining builds resume from verified output hashes. Every rebuilt module
 then gets fresh stock replay, followed by source/inventory and target gates.
 The unchanged baseline target audit may be reused from the protected A002
@@ -104,9 +104,9 @@ No new baseline build is scheduled.
 ## Class B plan
 
 The refined preflight retains 6,478 outside modules: 3,431 A and 3,047 B,
-585,306 lines /9,174,369 tokens. The frozen flags covered 6,456; a full
+585,306 lines / 9,174,369 tokens. The frozen flags covered 6,456; a full
 SHA-bound source rescan adds 22 conservative holds: eight exports, five
-`run_cmd` files (BuildAid.D1–D5), four classes, three notation occurrences and
+`run_cmd` files (BuildAid.D 1–D 5), four classes, three notation occurrences and
 two deriving occurrences. These 22 additional module holds are conservative. `open scoped` uses
 are distinguished from declarations of new scoped features. The initial overly
 broad scope-use overlay is retained as superseded evidence; it was not run.
@@ -123,8 +123,8 @@ header bytes change; source-command bodies are byte-identical.
 | Unflagged B |5,295|342,029|5,047,667|
 | Full route |22,269|1,491,661|22,915,902|
 
-The full route edits 15,579 surviving import headers /13,015 in cone, and
-rebuilds 122,483 root modules /116,314 in cone. Its complete lists are retained
+The full route edits 15,579 surviving import headers / 13,015 in cone, and
+rebuilds 122,483 root modules / 116,314 in cone. Its complete lists are retained
 in `class-b-plan-v4/`.
 
 | Route | Rebuild occurrences | Ideal four-worker days | Memory-adjusted four-worker days |
@@ -145,7 +145,7 @@ route. The complete route is not admitted.
 
 The 800 lowest-fan-out eligible B modules release 7,015 A modules, retaining
 the 58 previous unflagged A005 cuts. The candidate removes 7,815 modules and
-472,856 net code lines /7,702,676 net tokens after import edits. These are
+472,856 net code lines / 7,702,676 net tokens after import edits. These are
 **projected**, not accepted savings. It has 1,556 rebuilt modules.
 
 | B800 estimate | Seconds | Days |
@@ -185,7 +185,7 @@ remain mandatory before publication.
 
 Disk admission budgets 27,122,297,780 bytes for clone metadata, twice existing
 rebuild outputs and an 8 GiB gate reserve. Observed free was 344,998,174,720
-external /158,806,790,144 internal bytes. The external 60 GB floor and 11 GB
+external / 158,806,790,144 internal bytes. The external 60 GB floor and 11 GB
 shutdown reserve remain separate from that growth estimate. This measures
 planned writes, not allocated-size usage or shared APFS blocks.
 
@@ -233,7 +233,7 @@ are retained. No export is pushed or published.
 - Lean 4.33.1 native/archive controls: 20/20 passed (including the six native
   controls skipped by the pure run), 256.366 seconds.
 - Hosted workflow remains manual-only; no dispatch, rerun or enable operation.
-- 4.34.1 /4.35.0 unchanged kernel matrices passed in #17; they are not claimed
+- 4.34.1 / 4.35.0 unchanged kernel matrices passed in #17; they are not claimed
   rerun in this block. Linux Bubblewrap/Comparator full tier is not run on this Mac.
 
 | Checkpoint | Internal free bytes | External free bytes |
@@ -260,7 +260,7 @@ but waits for the component publication: 0/1,556 source rebuilds, 32-module
 canary pending. Replay has 5,763/146,440 receipts and yields the active-user slot
 to the component. Its displayed capacity ETA excludes candidate contention.
 
-Host free: 155,050,917,888 internal /343,867,531,264 external bytes.
+Host free: 155,050,917,888 internal / 343,867,531,264 external bytes.
 The retained scheduler sample peaks at 3,185,819,648 bytes since v4 startup;
 transaction receipts and later milestones supply the block's final maxima.
 Current replay links now point to v4; the original checkpoint database is reused.
@@ -279,7 +279,7 @@ component publication: 0/1,556, canary pending. Baseline coverage remains
 The replay ETA is a capacity estimate excluding candidate contention, not a
 finish commitment.
 
-Host free: 148,565,311,488 internal /343,928,995,840 external bytes at the
+Host free: 148,565,311,488 internal / 343,928,995,840 external bytes at the
 snapshot. Retained scheduler minima are 146,843,869,184 internal and
 343,864,287,232 external bytes. Scheduler peak owned RSS is 8,910,077,952 bytes
 (8.30 GiB), below the 36 GiB limit. No run payload was erased; services and
@@ -299,8 +299,8 @@ continues to yield the active-user worker slot. The capacity-only replay ETA
 moves with the observed idle mix; it excludes candidate contention and is not a
 projected calendar completion under the present queue.
 
-Snapshot free: 141,308,547,072 internal /343,928,328,192 external bytes.
-Scheduler minima: 139,410,251,776 internal /343,864,287,232 external bytes.
+Snapshot free: 141,308,547,072 internal / 343,928,328,192 external bytes.
+Scheduler minima: 139,410,251,776 internal / 343,864,287,232 external bytes.
 Scheduler peak owned RSS: 11,507,335,168 bytes (10.72 GiB). All resource guards
 remain satisfied. Services continue unchanged, with records preserved and no
 run-payload erases. The next model check is the final 00:45 UTC milestone;
@@ -315,7 +315,7 @@ source checkpoints this block. The active module is
 the last completed unit, `VwinOfRow`, took 3,105.726 seconds. Five source units
 remain including the active one. Inventory, fresh rebuilt kernel replay, axiom
 audit and exact statement diff are not complete. A005 is not published. Its
-71-module /4,534-line /74,838-token savings remain projected. No new kernel or
+71-module / 4,534-line / 74,838-token savings remain projected. No new kernel or
 statement failure is reported; pending gates are not counted as passes.
 
 B800-registration-safe is enabled but has not emitted or rebuilt its workspace:
@@ -340,7 +340,7 @@ rebuilt-kernel, unchanged. Source build progress does not change those tiers.
 | External free bytes |346,280,271,872|343,926,861,824|343,864,287,232|
 
 Persistent v4 scheduler peak owned RSS is **12,364,021,760 bytes (11.52 GiB)**.
-Final owned RSS is 11,470,127,104 bytes. Earlier preview3 exporter peak is
+Final owned RSS is 11,470,127,104 bytes. Earlier preview 3 exporter peak is
 1,919,991,808 bytes, measured separately; these are not a sampled concurrent
 sum. Native fixtures were serialized before the live candidate service. All
 recorded free-space and memory limits pass. Other host work also changes free
@@ -426,7 +426,7 @@ into that frozen tree.
 
 After export and validation, host free is 139,829,514,240 internal /
 343,496,695,808 external bytes. The export's recorded end checkpoint
-was 139,834,441,728 internal /343,468,761,088 external bytes; its external value
+was 139,834,441,728 internal / 343,468,761,088 external bytes; its external value
 is lower than the scheduler-only minimum in the earlier table. Both remain
 above the floors and reserves. No cleanup erase was performed. Hosted workflow
 436500140 was read-only checked as `disabled_manually`. The heartbeat is paused;

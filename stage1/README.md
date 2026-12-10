@@ -136,7 +136,7 @@ The shared fixture covers same-file dead theorems, whole and emptied modules,
 notation, macros, scoped syntax, local and global simp, implicit instance
 search, variables, private declarations, generated auxiliary families and
 bisect-and-restore. A separate failing baseline must stop without publishing.
-The fixture asserts exact declaration and module dispositions. On macOS ARM64,
+The fixture asserts exact declaration and module dispositions. On macOS ARM 64,
 the five-test Lean 4.35.0 tier took 39.25 s. The trim took 37.52 s and the
 failed-baseline case took 1.72 s. The native helper typechecked in 1.52 s and
 the bundled Nanoda replayed the trimmed fixture export in 0.19 s. The trim
@@ -472,7 +472,7 @@ Its adapter uses the same stock module replay, axiom audit and exact statement
 comparison as 4.34.1; scoped fresh replay is supported. It refuses full tier:
 the standalone Comparator repository lists a 4.33.0 tag and no 4.33.1 tag.
 `STAGE1_TEST_ARCHIVE_NATIVE=1 python3 -m unittest -v
-stage1.test_archive.ArchiveNativeFixtures` exercises a module cut and checks
+stage 1.test_archive.ArchiveNativeFixtures` exercises a module cut and checks
 that statement changes and extra axioms are rejected.
 
 `python3 -m stage1.archive` supplies resumable `copy`, `verify`, `reader`,
@@ -513,7 +513,7 @@ reboot recovery audit and the frozen resume script.
 
 ## Archive import-module pass (checkpointed)
 
-`python3 -m stage1.archive_modules --project CACHE --baseline-run MEASUREMENT_RUN
+`python3 -m stage 1.archive_modules --project CACHE --baseline-run MEASUREMENT_RUN
 --out CLASSIFICATION` classifies the frozen outside-owner set without elaboration.
 A excludes direct non-aggregator in-cone importers; B includes them. An executable
 A fixpoint also retains dependencies of surviving source modules. Only strict
@@ -824,3 +824,19 @@ inventory and kernel replay. The final A5 run uses the standard APFS clone
 forecast, including setup writes. Use the standard forecast when setup stability
 has not been established; a passing small fixture does not establish it for a
 large workspace. The hard floor and outer shutdown guard apply in either mode.
+
+## Public CI
+
+The public workflow runs five independent jobs: pure checks, kernel fixtures on
+Lean 4.35.0, 4.34.1 and 4.33.0-rc2, and the full tier. Each job has a 60-minute
+limit. The full-tier job checks the 4.35.0 stock Comparator and the pinned
+4.34.1 standalone Comparator with a separate trusted challenge. A kernel job's
+failure does not skip another compiler's results.
+
+Official toolchain archives are cached by OS, architecture, compiler version
+and SHA-256; their checksum is verified on every restore before extraction.
+Mathlib downloads and compiled stream readers have a separate cache keyed by
+compiler, dependency manifests and reader source. The tiny fixtures do not
+require Mathlib, so its download cache can remain empty. Full SDK trees and
+fixture workspaces are not cached. These jobs use standard public Ubuntu
+runners; private development CI remains disabled.

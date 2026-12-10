@@ -83,16 +83,16 @@ source-reference and cone eligibility are unchanged.
 PR G accepted 3089 Nonvanishing commands, removing 60272 lines, 918652 tokens
 and 4690 net compiled records. Closure: 399029→338757 lines,
 5187470→4268818 tokens, 49092→44402 compiled records; 2924 files.
-Builds:2 (one edited rebuild, one final warm rebuild); bisections:0;
-restored commands:0. Fresh stock kernel replay, axiom audit and exact target
+Builds: 2 (one edited rebuild, one final warm rebuild); bisections: 0;
+restored commands: 0. Fresh stock kernel replay, axiom audit and exact target
 statement comparison passed. Independent source-plan/inventory/gate validation
 passed before the current alias moved to A5. GRH was skipped.
 
-New generated events:1969 disappearances,368 appearances,30 owner changes,
-0 kind changes; total2367 across2000 distinct keys. Helpers of retained source
-commands account for1017 events. Source anchors removed:3089. Compiled records:
-5058 disappearances minus368 appearances =4690 net reduction.
-Cumulative baseline-to-final generated events:3252, including885 historical
+New generated events: 1969 disappearances, 368 appearances, 30 owner changes,
+0 kind changes; total 2367 across 2000 distinct keys. Helpers of retained source
+commands account for 1017 events. Source anchors removed: 3089. Compiled records:
+5058 disappearances minus 368 appearances =4690 net reduction.
+Cumulative baseline-to-final generated events: 3252, including 885 historical
 disappearances from earlier accepted steps. These event counts are not source
 command counts. No kernel or statement failure occurred in PR G.
 [PR G measurements, failures, validation and resources](STAGE1-GENERATED-AUDIT-2026-12-04.md).
@@ -105,8 +105,8 @@ mandatory proof gates remain unchanged. The optional same-path setup discount
 was refused on Nonvanishing because Lake changed setup bytes; A5 used the
 standard APFS clone estimate including setup writes.
 
-PR E accepted 268 Nonvanishing commands. PR F compiled 1088- and62-command
-Nonvanishing candidates and91/43/14/8/4-command GRH candidates; generated-helper
+PR E accepted 268 Nonvanishing commands. PR F compiled 1088- and 62-command
+Nonvanishing candidates and 91/43/14/8/4-command GRH candidates; generated-helper
 changes of retained definitions failed its finite allowance. No edited PR F
 candidate reached a kernel gate. Those are inventory-policy findings, not
 logical necessity proofs. [PR E mechanisms](STAGE1-GENERATED-2026-12-03.md),
@@ -114,22 +114,22 @@ logical necessity proofs. [PR E mechanisms](STAGE1-GENERATED-2026-12-03.md),
 no recorded kernel or target-statement failure.
 
 Reproduction pins: readable GRH `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Lean4.35.0; openai/math `3344da59991ed94f9ba711217b29c1d760badfa6`, Lean4.34.1.
-PR G runtime `c6123590b9b1f74d087eb326a96aafd4050ef27d`, stacked on PR11
+Lean 4.35.0; openai/math `3344da59991ed94f9ba711217b29c1d760badfa6`, Lean 4.34.1.
+PR G runtime `c6123590b9b1f74d087eb326a96aafd4050ef27d`, stacked on PR 11
 `2cc2bd2220f3ef75a89f702c3b5fe8d428cc3c58`. Retained workspaces, frozen cones,
 source graphs, exact command arguments and evidence hashes are bound by the
 [exact spec](evidence/generated-audit-2026-12-04/nonvanishing/nonvanishing-generated-A5/spec.json)
 and [independent validation](evidence/generated-audit-2026-12-04/nonvanishing/nonvanishing-generated-A5/independent-result-validation.json).
 Use the saved spec, or `reference-prune --finish-class-a --only-class A
 --relax-generated-family --all-relaxed-a --audit-generated-inventory` with those
-retained inputs and the spec’s hash-bound dependency artifact list. No project baseline or cone was rebuilt. No merges. Cost:$0.
+retained inputs and the spec’s hash-bound dependency artifact list. No project baseline or cone was rebuilt. No merges. Cost: $0.
 
-The internal free-space floor is15000000000 bytes; the Mac shutdown reserve
-is11000000000 bytes. Aggregate RSS limit:36GiB. PR G project parallelism:4.
+The internal free-space floor is 15000000000 bytes; the Mac shutdown reserve
+is 11000000000 bytes. Aggregate RSS limit: 36 GiB. PR G project parallelism: 4.
 Project Comparator full tier is not claimed; Linux fixture full tiers are
-separate. CI passed kernel fixtures on both pins, full fixtures on4.35.0 and the
-standalone full fixture on4.34.1; pure checks:98 at the final runtime pin. PR G CI used22 rounded runner
-minutes with28 configured maximum minutes across four runs. Native v2 dependency
+separate. CI passed kernel fixtures on both pins, full fixtures on 4.35.0 and the
+standalone full fixture on 4.34.1; pure checks: 98 at the final runtime pin. PR G CI used 22 rounded runner
+minutes with 28 configured maximum minutes across four runs. Native v2 dependency
 helper and same-path publication fixtures also passed on both Lean pins.
 
 Earlier measurements: [module/pilot](WORKBLOCK-2026-12-01-REPORT.md),
@@ -137,7 +137,7 @@ Earlier measurements: [module/pilot](WORKBLOCK-2026-12-01-REPORT.md),
 [reference A](STAGE1-REFERENCE-2026-12-03.md),
 [continuation A](STAGE1-FINISH-A-2026-12-03.md).
 
-Final Nonvanishing run: 6473.049s; peak aggregate RSS 16664264704B (15.520GiB); minimum host free 51722838016B. Current alias: generated-g-1204/nonvanishing-generated-A5/result. Total closure declaration pruning removed102339 lines and1573772 tokens from the retained baseline; GRH removed1365 lines and20387 tokens. Both verified baselines, Mathlib/helper caches and all publication records remain retained.
+Final Nonvanishing run: 6473.049 s; peak aggregate RSS 16664264704B (15.520 GiB); minimum host free 51722838016B. Current alias: generated-g-1204/nonvanishing-generated-A5/result. Total closure declaration pruning removed 102339 lines and 1573772 tokens from the retained baseline; GRH removed 1365 lines and 20387 tokens. Both verified baselines, Mathlib/helper caches and all publication records remain retained.
 
 
 ## RH archive verification status (2026-12-09, 23:28 UTC)

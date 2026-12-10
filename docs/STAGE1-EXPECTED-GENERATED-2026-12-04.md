@@ -8,7 +8,7 @@ finite inventory check; see the [rerun report](STAGE1-PR-F-RERUNS-2026-12-04.md)
 The published results remain unchanged. Retained baselines, cones, current/prior
 results, caches, setup files, logs, receipts, provenance and evidence remain.
 Only pre-approved failed-candidate generated scratch was erased. External spend
-0; merges0.
+0; merges 0.
 
 ## Inventory rule
 

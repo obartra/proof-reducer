@@ -1,19 +1,19 @@
 ## PR G — final Stage 1 result, 2026-12-05
 
-Runtime c6123590b9b1f74d087eb326a96aafd4050ef27d; PR12 stacked on PR11.
-Nonvanishing A5 accepted3089 commands /60272 lines /918652 tokens /4690 net
+Runtime c6123590b9b1f74d087eb326a96aafd4050ef27d; PR 12 stacked on PR 11.
+Nonvanishing A5 accepted 3089 commands / 60272 lines /918652 tokens / 4690 net
 compiled records. Current alias points to generated-g-1204/nonvanishing-generated-A5/result,
-resolved A/candidate. Closure2924 files /338757 lines /4268818 tokens /44402 records.
+resolved A/candidate. Closure 2924 files /338757 lines /4268818 tokens / 44402 records.
 Two builds, no bisections/restores. Build, exact source inventory, generated audit,
 fresh stock kernel replay, axiom audit and exact statement diff passed.
 Independent validation completed before alias promotion. New generated events:
-1969 disappearance,368 appearance,30 owner changes;2367 total,1017 of retained
+1969 disappearance, 368 appearance, 30 owner changes;2367 total, 1017 of retained
 source owners. No kernel or statement failure. GRH skipped; its current result
-remains803 /298537 /4492258 /64528.
+remains 803 /298537 /4492258 / 64528.
 
 All project compiler jobs stopped. A5 is published and current: never erase it.
 Both verified baselines, all records and Mathlib/helper caches remain protected.
-The approved failed PR F resume1/recovery2 build state and, after A4 stopped,
+The approved failed PR F resume 1/recovery 2 build state and, after A4 stopped,
 A3 build state were erased with per-erase host measurements. The old A3 active
 marker is historical; an ended receipt records the transition. A3's caches and
 records remain. A3 is not A5's workspace. Future unpublished attempts must have
@@ -24,11 +24,11 @@ The same-path setup discount was refused on the full NN rebuild because setup
 byte hashes changed. Use the standard retained clone with all setup writes
 budgeted. Policy v2 hash-binds four cached Mathlib source/.ilean/.olean anchors
 to classify their generated copies; source and unknown inventories stay exact.
-Adapter.py,Native.lean and runtime.py remain identical to PR11.
-Final runtime pure CI98; CI22 rounded runner minutes,28 configured max.
-Native v2 fixtures passed on both pins. Project tier:kernel.
-A5 wall6473.049s;peak16664264704B;minfree51722838016B.
-15GB floor,11GB shutdown reserve,27GB outer stop,36GiB RSS,one heavy job,$0,
+Adapter.py, Native.lean and runtime.py remain identical to PR 11.
+Final runtime pure CI 98; CI 22 rounded runner minutes, 28 configured max.
+Native v2 fixtures passed on both pins. Project tier: kernel.
+A5 wall 6473.049 s;peak 16664264704 B;minfree 51722838016 B.
+15 GB floor, 11 GB shutdown reserve, 27 GB outer stop, 36 GiB RSS, one heavy job,$0,
 no merges. Fixed eight-hour deadline unchanged.
 
 [Final cumulative report](STAGE1-RESULTS.md).
@@ -46,8 +46,8 @@ Run root `${HOME}/stage1-runs/expected-f-1204`; `CURRENT-HANDOFF.json` and
 stopped job/spec/source snapshots are authoritative. All compiler jobs stopped.
 
 Current Nonvanishing: `relax-e-1203/nonvanishing-refined-recovery/result`,
-2924 files /399029 lines /5187470 tokens /49092 records. Current GRH:
-`reference-1202/grh-final-prune/result`,803 /298537 /4492258 /64528. Aliases,
+2924 files /399029 lines /5187470 tokens / 49092 records. Current GRH:
+`reference-1202/grh-final-prune/result`,803 /298537 /4492258 / 64528. Aliases,
 baselines and frozen cones unchanged. PR F accepted 0 new commands/lines/tokens/
 records. Nonvanishing 1088 and 62 compiled then failed inventory; their 596/35
 bisects were disk-refused. GRH 91/43/14/8/4 compiled and failed inventory;
@@ -84,7 +84,7 @@ copy/build; its corrected versioned file adds schema 1 only, with both preserved
 
 Kernel/full/stream CI 47314764466 passed both pins at 7 dd 667 f; current 91 pure
 checks passed 47317639672 at aef408e. All kernel-related files are byte-identical
-to the full-tested source. Total 914 runner seconds /18 rounded minutes against
+to the full-tested source. Total 914 runner seconds / 18 rounded minutes against
 30 cap; no additional CI for unchanged code/documentation. Registered workflow
 works; no settings change needed. No baseline build is a fallback.
 
@@ -99,9 +99,9 @@ Branch `codex/stage1-finish-a`, worktree `${HOME}/repos/proof-reducer-stage1-fin
 
 **2,102 additional Nonvanishing A commands accepted**: 34,199 lines / 523,281 LeanLean tokens / 2,932 compiled records. The unchanged complete kernel-tier gate and independent source/inventory reconstruction passed. `~/stage1-runs/nonvanishing-current` points to `finish-a-1203/nonvanishing-recovered-a/result`. Readable GRH and both baselines remain unchanged. The remaining 87 A commands have conservative inventory/source-group retention or bounded withdrawals; individual necessity is unresolved. Three later continuations accepted zero. The final three-command control compiled 124 modules but failed two missing / one extra frozen-cone-key record occurrences under changed module ownership. Do not weaken the gate or claim these were accepted cuts.
 
-All six owned proof jobs are terminal; no further local proof job is queued. Both C ledgers are complete (GRH252 / NN4,057 canonical, NN4,052 live), with full frozen-edge coverage and top-20 rankings. Single-policy relaxations are hypothetical, especially generated-family guards (177 GRH / 3,124 NN C→A). Ten B failures replay exactly: nine valid edits with proof failures, one conditional eligibility/application bug already guarded in PR C.77 pure tests and both explicit pinned stream comparisons pass. Prior local pinned kernel fixtures pass; final hosted kernel/full results are in branch/PR checks after the publication push.
+All six owned proof jobs are terminal; no further local proof job is queued. Both C ledgers are complete (GRH 252 / NN 4,057 canonical, NN 4,052 live), with full frozen-edge coverage and top-20 rankings. Single-policy relaxations are hypothetical, especially generated-family guards (177 GRH / 3,124 NN C→A). Ten B failures replay exactly: nine valid edits with proof failures, one conditional eligibility/application bug already guarded in PR C.77 pure tests and both explicit pinned stream comparisons pass. Prior local pinned kernel fixtures pass; final hosted kernel/full results are in branch/PR checks after the publication push.
 
-Hosted jobs are serialized with a 22-runner-minute maximum against the 30-minute block cap; included quota/$0 limit confirmed. No local heavy job may overlap a hosted compiler job. The GitHub connector's repository read returns404; authenticated `gh` works, so use it for this repository's PR/Actions operations. No merge or project baseline/cone rebuild. Keep other work running. Hard internal floor15GB,11GB shutdown reserve,owned36GiB RSS,one heavy job,$0. More conservative measured block minimum29.337GB, peak17.86GiB. Both exact setup-file exceptions (3,678 and1,005) are completed with receipts; no broader setup erase is approved. W006/W012, baselines/current results,caches/logs/receipts/provenance/evidence remain protected.
+Hosted jobs are serialized with a 22-runner-minute maximum against the 30-minute block cap; included quota/$0 limit confirmed. No local heavy job may overlap a hosted compiler job. The GitHub connector's repository read returns 404; authenticated `gh` works, so use it for this repository's PR/Actions operations. No merge or project baseline/cone rebuild. Keep other work running. Hard internal floor 15 GB, 11 GB shutdown reserve, owned 36 GiB RSS, one heavy job,$0. More conservative measured block minimum 29.337 GB, peak 17.86 GiB. Both exact setup-file exceptions (3,678 and 1,005) are completed with receipts; no broader setup erase is approved. W006/W012, baselines/current results, caches/logs/receipts/provenance/evidence remain protected.
 
 Read `${HOME}/stage1-runs/finish-a-1203/CURRENT-HANDOFF.json` for the live publication/CI state, exact head SHA, PR URL, CI run ID and final host free-space observation. The block ends2026-12-03 17:26:36UTC. Only remaining work is final publication/check verification/report; no further A retry.
 <!-- /PRD-FINAL-STATUS -->
@@ -110,22 +110,22 @@ Read `${HOME}/stage1-runs/finish-a-1203/CURRENT-HANDOFF.json` for the live publi
 ## PR B — local work complete, 2026-12-02 22:42 CET
 
 Branch `codex/stage1-full-sweep`, final runtime source **2b52dc6**, worktree
-`${HOME}/repos/proof-reducer-stage1`. No active Stage1 compiler jobs or
+`${HOME}/repos/proof-reducer-stage1`. No active Stage 1 compiler jobs or
 supervisors remain. No project baseline rebuild, merge, paid resource, or
-other job/service restart. PR6 remains open/c376b396; PR B is stacked on
-stage1-trimmer. Final hosted CI follows the single publication push; its branch
+other job/service restart. PR 6 remains open/c376b396; PR B is stacked on
+stage 1-trimmer. Final hosted CI follows the single publication push; its branch
 checks and final PR description are authoritative. Do not restart heavy jobs.
 
 Verified PR B increments:
-- GRH:11 commands/14 compiled records/126 lines/2013 tokens,32 rebuilds,
-  6369.297s, peak13.35GiB, minfree31.811GB. Closure803 files/299720 lines/
+- GRH: 11 commands/14 compiled records/126 lines/2013 tokens, 32 rebuilds,
+  6369.297 s, peak 13.35 GiB, minfree 31.811 GB. Closure 803 files/299720 lines/
   64723 records/4509749 tokens. Stock replay passes; Main export byte-identical.
-- Nonvanishing:38 commands/38 records/1180 lines/19263 tokens,67 cumulative
+- Nonvanishing: 38 commands/38 records/1180 lines/19263 tokens, 67 cumulative
   rebuilds (22 interrupted+1 checkpoint+35 resumed+9 optional instances),
-  active13510.021s, elapsed16078.596s, peak9.96GiB, minfree19.081GB while
-  owned jobs active. Closure2924 files/439860 lines/52496 records/5822589 tokens.
+  active 13510.021 s, elapsed 16078.596 s, peak 9.96 GiB, minfree 19.081 GB while
+  owned jobs active. Closure 2924 files/439860 lines/52496 records/5822589 tokens.
   Fresh stock replay and unchanged target/axiom/inventory gate pass. Optional
-  instance pass accepted0; a broad module has2593 root importers. Bound
+  instance pass accepted 0; a broad module has 2593 root importers. Bound
   withdrawals do not prove necessity. All proposals accounted for in evidence.
 
 Canonical aliases promoted atomically after independent validation:
@@ -140,23 +140,23 @@ pass. Audit found no owned Lean/Lake processes. Final correction tolerates that
 only when ps confirms no living group; unknown/live groups still error, and
 reentrant stop handlers are ignored.37 mechanics tests pass; expanded sweep/
 checkpoint/instance-only kernel fixture passes both pins after the correction
-(57.003s/56.952s).13 gate/helper invariance checks pass against PR6. Exact earlier
+(57.003 s/56.952 s).13 gate/helper invariance checks pass against PR 6. Exact earlier
 runtime sources/Git bindings remain preserved; the late fix changes no proof gate.
 
-Required15GB host free was breached after the initial owned jobs had stopped:
-9.255GB observed as macOS swap grew. User reclaimed space before recovery;
-26GB stop threshold then provided11GB shutdown reserve. Current pre-CI free~32.3GB.
+Required 15 GB host free was breached after the initial owned jobs had stopped:
+9.255 GB observed as macOS swap grew. User reclaimed space before recovery;
+26 GB stop threshold then provided 11 GB shutdown reserve. Current pre-CI free~32.3 GB.
 Only generated failed candidate copies were erased: initial NN ordinary and
 optional NN instances, with host-free point changes+153378816/+349335552 bytes.
-Each preserved3354 protected paths, including2962 setup files; no outside cache,
+Each preserved 3354 protected paths, including 2962 setup files; no outside cache,
 original source, retained build or published result was erased. Other jobs/swap
-files left untouched. Old13:25 task48 SIGTERM sender remains unknown; old probe
+files left untouched. Old 13:25 task 48 SIGTERM sender remains unknown; old probe
 and all daemons remain unrestarted. All raw diagnostic data stays outside Git.
 
 Full report: docs/STAGE1-SWEEP-2026-12-02.md; evidence index:
 docs/evidence/sweep-2026-12-02/README.md. Control/raw logs/large exports:
-`${HOME}/stage1-runs/sweep-1202`. Hosted CI budget30 runner minutes, configured
-maximum18/run(2+8+8), included quota/$0 confirmed. The initial publication CI passed all three jobs using11 rounded runner
+`${HOME}/stage1-runs/sweep-1202`. Hosted CI budget 30 runner minutes, configured
+maximum 18/run(2+8+8), included quota/$0 confirmed. The initial publication CI passed all three jobs using 11 rounded runner
 minutes (zero billable milliseconds). A reporting clarification of sampled
 command-range containment triggers one updated-head check;11+18 configured
 upper bound<=30. No CI minutes were used before the initial publication push. Actions enabled/active API receipts archived. Final CI timing receipt
@@ -170,17 +170,17 @@ will be kept in that control directory; avoid a doc-only second CI push.
 These snapshots are preserved for chronology. Their active PIDs and dispatch
 instructions are stale; use the current header and measured evidence instead.
 
-CURRENT: GRH is COMPLETE:14 new records /11 commands,32 attempts,6369.297s.
-Final closure803 files /299720 measured lines /64723 records /4509749 tokens.
-Fresh replay1173.299s passes; export SHAe107d244811595ff6c90d1c1adc8ece782554ba9a23fd4f3a8fb0380176b892c
-is byte-identical to retained input. Peak14329774080 bytes; minfree31811272704.
+CURRENT: GRH is COMPLETE: 14 new records / 11 commands, 32 attempts, 6369.297 s.
+Final closure 803 files /299720 measured lines / 64723 records /4509749 tokens.
+Fresh replay 1173.299 s passes; export SHAe 107d244811595ff6c90d1c1adc8ece782554ba9a23fd4f3a8fb0380176b892c
+is byte-identical to retained input. Peak 14329774080 bytes; minfree 31811272704.
 Instances skipped by remaining-time/cap. New source is grh-sweep/ordinary/candidate;
 canonical grh-current alias still old until independent final validation.
 
-Nonvanishing is NOW RUNNING: driver64775/job64780. Actual max18789s, cap128;
-ends by23:13 CET with30min final reserve. Exact source snapshot and hash table
-are saved automatically in nonvanishing-source-snapshot. Code head45548c5.
-DO NOT CHANGE stage1 Python/Lean while this job runs (build capture is read from
+Nonvanishing is NOW RUNNING: driver 64775/job 64780. Actual max 18789 s, cap 128;
+ends by 23:13 CET with 30 min final reserve. Exact source snapshot and hash table
+are saved automatically in nonvanishing-source-snapshot. Code head 45548c5.
+DO NOT CHANGE stage 1 Python/Lean while this job runs (build capture is read from
 its source path on each build). Docs/control/report changes are independent.
 Use serial-state.json, nonvanishing-sweep-job.json and its checkpoint; source
 gates remain unchanged. No second heavy job. Do not restart anything after an
@@ -193,29 +193,29 @@ Do not run it until BOTH case checkpoints are complete; it reads large exports.
 It writes docs/evidence/sweep-2026-12-02/results.json and per-case evidence.
 Final renderer then fills docs/STAGE1-SWEEP-2026-12-02.md (currently a running draft).
 Final CI and PR B creation/push remain; no Actions minutes used in this block yet.
-35 tests pass. Private connector404 but local gh works; no merges.
+35 tests pass. Private connector 404 but local gh works; no merges.
 
 
 Latest control update: Nonvanishing uses coarse module recovery before command
-recovery, cap128, and the remaining block time (max21600s), clamped to the same
-23:43 CET deadline minus30min for finalization. GRH remains its original
-10800s/cap32 run. Current35 planner/mechanics tests pass. No heavy restart.
+recovery, cap 128, and the remaining block time (max 21600 s), clamped to the same
+23:43 CET deadline minus 30 min for finalization. GRH remains its original
+10800 s/cap 32 run. Current 35 planner/mechanics tests pass. No heavy restart.
 
-Branch `codex/stage1-full-sweep`, based on unmerged PR6 (`stage1-trimmer`,
-c376b396). Local commits59ccb1d and2a13bf6; not pushed. No merge authorized.
+Branch `codex/stage1-full-sweep`, based on unmerged PR 6 (`stage1-trimmer`,
+c376b396). Local commits 59ccb1d and 2a13bf6; not pushed. No merge authorized.
 Read the latest user instruction: full compiled/.ilean classification, all-command
 sweep readable GRH first then Nonvanishing, frozen cones/retained builds only.
-Block15:43–23:43 CET December2; exact deadline in
-`${HOME}/stage1-runs/sweep-1202/block-policy.json`. $0, >15GB internal free,
-36GiB owned RSS, one local heavy job. Failed-candidate scratch erasure only.
+Block 15:43–23:43 CET December 2; exact deadline in
+`${HOME}/stage1-runs/sweep-1202/block-policy.json`. $0, >15 GB internal free,
+36 GiB owned RSS, one local heavy job. Failed-candidate scratch erasure only.
 
 Live state: `sweep-1202/serial-state.json`, `grh-sweep-job.json`, and
 `grh-sweep/checkpoint.json` (exclude huge active_edits when printing). GRH driver
-27556/job27577 is detached and running. Attached controller82231 waits for it,
-checks unexpected-signal evidence, then runs Nonvanishing. Sentry67054 cancels
+27556/job 27577 is detached and running. Attached controller 82231 waits for it,
+checks unexpected-signal evidence, then runs Nonvanishing. Sentry 67054 cancels
 ONLY a current owned GRH Lake build AFTER a definite fatal compiler diagnostic;
 each controlled SIGTERM has a receipt in `grh-controlled-build-stops.json`.
-Never confuse these known failure stops with the old13:25 task48 signal.
+Never confuse these known failure stops with the old 13:25 task 48 signal.
 The light controller was replaced without stopping/restarting the heavy job.
 GRH's exact startup Python source is hash-reconstructed in grh-source-snapshot;
 two later signal-diagnostic additions are separate from its runtime. Future/NN
@@ -223,34 +223,34 @@ runs use build_capture.py, tested for failure stop, forwarding and reaping.
 Do not start a second heavy job. Controller/driver files are outside the repo.
 
 Both v9 classifications are complete and saved in docs/evidence/sweep-2026-12-02.
-No source elaboration:60.705s GRH and60.984s NN. GRH current64737 records:
-647 deletable /13471 helpers of in-cone command /21 instances /153 syntax etc
-/484 unmapped. NN current52534:9916 /5684 /78 /4198 /5885 respectively.
-GRH upper415 commands,3303 lines,48863 tokens. NN upper6571 commands,
-114458 lines,1763504 tokens. Cached random200 exact span agreement196/200
-and189/200; additional outside-cone64/73 and175/200. GRH has only73 exact-name
+No source elaboration: 60.705 s GRH and 60.984 s NN. GRH current 64737 records:
+647 deletable / 13471 helpers of in-cone command / 21 instances / 153 syntax etc
+/484 unmapped. NN current 52534:9916 / 5684 / 78 / 4198 / 5885 respectively.
+GRH upper 415 commands, 3303 lines, 48863 tokens. NN upper 6571 commands,
+114458 lines,1763504 tokens. Cached random 200 exact span agreement 196/200
+and 189/200; additional outside-cone64/73 and 175/200. GRH has only 73 exact-name
 outside-cone cached records. Imported realizations and unmapped syntax are
 reported differences, not fabricated perfect agreement. No mismatching proposed
 local ordinary deletion. Full gate remains mandatory.
 
-GRH started16:14 with10800s,32 rebuilds (one final slot reserved),1800s per
-build/final rebuild and2700s gate. NN max14400s,32 rebuilds,3600s rebuild/final,
-2700s gate. Driver clamps to block deadline minus15min. Optional instances last.
+GRH started 16:14 with 10800 s, 32 rebuilds (one final slot reserved),1800 s per
+build/final rebuild and 2700 s gate. NN max 14400 s, 32 rebuilds, 3600 s rebuild/final,
+2700 s gate. Driver clamps to block deadline minus 15 min. Optional instances last.
 Original closed baselines and frozen cones remain; no baseline build. Existing
-canonical aliases still point to December2 follow-up outputs; do not promote an
+canonical aliases still point to December 2 follow-up outputs; do not promote an
 unverified subset. Source plans cover generated copies globally (`global-key`)
 and exact check_inventory/gate functions are unchanged. New full-sweep plans
 must resume with sweep, not legacy probe.
 
-Local planner/mechanics34 tests pass (32 before fail-fast additions). Kernel+
+Local planner/mechanics 34 tests pass (32 before fail-fast additions). Kernel+
 stream fixtures passed both pins before those logging/fail-fast additions
-(184.988s and252.566s); new sweep fixture independently passed both. Final
-hosted CI is pending, budget30 runner minutes, user-confirmed free quota/$0
+(184.988 s and 252.566 s); new sweep fixture independently passed both. Final
+hosted CI is pending, budget 30 runner minutes, user-confirmed free quota/$0
 limit. Prefer one final push; workflow is bounded. Final report still needed:
 classification table, closure files/lines/declarations/tokens before/after,
 rebuilds/restorations/reasons, wall/RSS/minfree, SIGTERM finding, PR B URL.
 
-Old task48 remains stopped. Investigation in evidence/SIGTERM.md cannot recover
+Old task 48 remains stopped. Investigation in evidence/SIGTERM.md cannot recover
 a sender: Pueue Killed means ANY signal, daemon logs empty, no matching launchd,
 Codex/shell/tool-call sender or guard trigger. No old job/daemon restarted.
 
@@ -529,28 +529,28 @@ The raw source is unchanged; normalized source, partial build and every log are
 retained in `compact-prepared-source` / `compact-verified-baseline`. Do not treat
 that directory name as proof of verification: its checkpoint is incomplete.
 
-The streaming profile completed two serial experiments. Python request256 alone
-remained constrained by native128/192MiB bounds (98 launches). An isolated
-Native.lean fork with256/384MiB bounds reduced launches to49 and steady index
-time416.112→269.446s, exactly matching all219,982 keys/owners. Production source
+The streaming profile completed two serial experiments. Python request 256 alone
+remained constrained by native 128/192 MiB bounds (98 launches). An isolated
+Native.lean fork with 256/384 MiB bounds reduced launches to 49 and steady index
+time 416.112→269.446 s, exactly matching all 219,982 keys/owners. Production source
 and defaults remain unchanged; a proposal patch and full report are under
 docs/evidence/workblock-2026-12-01/GRH-STREAM-PROFILE.md. No further CI dispatch.
 
-Extended Nonvanishing task43 started02:02 CET with3000s overall,1200s planning,
-24 source inventories,900s rebuild and1800s gate budgets. It reuses the
+Extended Nonvanishing task 43 started 02:02 CET with 3000 s overall, 1200 s planning,
+24 source inventories, 900 s rebuild and 1800 s gate budgets. It reuses the
 identity-checked completed cone and requires the unchanged fresh kernel gate
 for any edited result. Existing two-declaration accepted output remains the
 fallback. Read monitor.json.active and the output checkpoint before any restart.
 
-## End-of-search update, 02:39 CET Dec2
+## End-of-search update, 02:39 CET Dec 2
 
-Extended Nonvanishing task43 is stopped and complete; no heavy job remains. All24inventories completed. The two extra proposals failed a missing-reference compile and900s dependent rebuild cap. After restoration the candidate source manifest exactly matched the existing accepted two-declaration result; duplicate rebuild stopped by owned-driver SIGTERM, last verified fallback published, canonical best unchanged. Its fallback provenance restores4commands, not2new removals. All3354embedded protected paths remain after scratch cleanup (+342,982,656observed free bytes). Do not restart this same duplicate search.
+Extended Nonvanishing task 43 is stopped and complete; no heavy job remains. All 24inventories completed. The two extra proposals failed a missing-reference compile and 900 s dependent rebuild cap. After restoration the candidate source manifest exactly matched the existing accepted two-declaration result; duplicate rebuild stopped by owned-driver SIGTERM, last verified fallback published, canonical best unchanged. Its fallback provenance restores 4 commands, not 2new removals. All 3354embedded protected paths remain after scratch cleanup (+342,982,656observed free bytes). Do not restart this same duplicate search.
 
-The full run-directory inventory at02:38 is under docs/evidence/workblock-2026-12-01/INVENTORY-FINAL.md. Top-level allocation239,886,422,016bytes double-counts APFS clone extents; actual internal free50,286,968,832bytes. No allocated cap applies. Original GRH metadata fingerprint and both retained closed source manifests remain unchanged. Current accepted aliases remain nonvanishing-current and grh-current under ${HOME}/stage1-runs.
+The full run-directory inventory at 02:38 is under docs/evidence/workblock-2026-12-01/INVENTORY-FINAL.md. Top-level allocation 239,886,422,016 bytes double-counts APFS clone extents; actual internal free 50,286,968,832 bytes. No allocated cap applies. Original GRH metadata fingerprint and both retained closed source manifests remain unchanged. Current accepted aliases remain nonvanishing-current and grh-current under ${HOME}/stage1-runs.
 
-Final follow-up: native-restore target passed fresh read-only filesystem verification at02:42, saved source remainsRO. Historical completed prefix99batches/10.63GB;116,331,659,434logical bytes remain, first unaccepted99. Continuation references and preserved-buffer constraints are in native-restore-continuation.json. Do not remove recovery volumes before full native acceptance. SQLite-only frontier variants completed at02:48:256controls30.909/31.919s,1024=26.008,4096=23.863; all219982keys/owners exact and original DB/source unchanged. All heavy jobs stopped; observer only until03:10. Accepted aliases both source-hash checked02:50.
+Final follow-up: native-restore target passed fresh read-only filesystem verification at 02:42, saved source remainsRO. Historical completed prefix 99 batches/10.63 GB;116,331,659,434logical bytes remain, first unaccepted 99. Continuation references and preserved-buffer constraints are in native-restore-continuation.json. Do not remove recovery volumes before full native acceptance. SQLite-only frontier variants completed at 02:48:256 controls 30.909/31.919 s, 1024=26.008,4096=23.863; all 219982keys/owners exact and original DB/source unchanged. All heavy jobs stopped; observer only until 03:10. Accepted aliases both source-hash checked 02:50.
 
 For a later Nonvanishing search, use `nonvanishing-closure-retained` with the identity-checked cone under `nonvanishing-declarations`, and compare any accepted result against `nonvanishing-current`. The current alias identifies the accepted edited output, not a newly rebased `load_retained` input: resuming directly from that output requires a separate source/inventory identity promotion. Keeping the unchanged closure/cone avoids re-indexing while retaining the accepted two-declaration result as best fallback.
 
 
-PR C 2026-12-03: branch codex/stage1-reference-pruning on PR7(5864bb4), runtime commits5fbabc7(GRH)/7016bd8(NN). Both retained baselines and frozen cones reused; no baseline builds/merges/paid resources. GRH125commands/195records/1183lines/17491tokens removed; NN150/152/2797/50590.0project hints accepted. Latest aliases in ~/stage1-runs independently validated. NN31generated-helper counterexamples movedC, fullAspaceblocked, finalsmallApassed; postA Bdeferred for complete-gate time.61mechanics/nativebothpinspass. See docs/STAGE1-REFERENCE-2026-12-03.md and docs/STAGE1-CONSOLIDATION-2026-12-03.md for all counts/limits/evidence/proposed erases. Manual cleanup only2397failedGRHcompiledscratchfiles, host32.053GB→34.346GB(+2.293GBobserved),0setupfiles. All other payload erases await Os; keep both baselines/latest/backing/sharedcaches and all records. HostedCI/verdict is in PRchecks/final handoff, cap30runner minutes.
+PR C 2026-12-03: branch codex/stage1-reference-pruning on PR 7(5864bb4), runtime commits 5fbabc7(GRH)/7016bd8(NN). Both retained baselines and frozen cones reused; no baseline builds/merges/paid resources. GRH 125 commands/195 records/1183 lines/17491 tokens removed; NN 150/152/2797/50590.0project hints accepted. Latest aliases in ~/stage 1-runs independently validated. NN 31 generated-helper counterexamples movedC, fullAspaceblocked, finalsmallApassed; postA Bdeferred for complete-gate time.61mechanics/nativebothpinspass. See docs/STAGE1-REFERENCE-2026-12-03.md and docs/STAGE1-CONSOLIDATION-2026-12-03.md for all counts/limits/evidence/proposed erases. Manual cleanup only 2397failedGRHcompiledscratchfiles, host 32.053 GB→34.346 GB(+2.293GBobserved),0setupfiles. All other payload erases await Os; keep both baselines/latest/backing/sharedcaches and all records. HostedCI/verdict is in PRchecks/final handoff, cap 30runner minutes.

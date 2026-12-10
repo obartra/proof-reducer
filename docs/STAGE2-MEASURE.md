@@ -106,7 +106,7 @@ Use counts below are exact recorded source-reference occurrences, not just disti
 ### GRH wrapper examples
 
 
-| Wrapper / module:line | Target | Form / statement class | Source uses | Command-token budget |
+| Wrapper / module: line | Target | Form / statement class | Source uses | Command-token budget |
 |---|---|---|---|---|
 | `New.LineBundle.IsHomogeneousCoords.mul`<br>`Lib.General.Geometry.ProjectiveSpace`:310 | `New.LineBundle.isHomogeneousCoords_mul_prod` | direct_application / identical | 2 | 46 |
 | `New.Lift.baseChangePairing_map`<br>`Lib.PadicHodge.Crystalline.Basic`:369 | `New.Lift.baseChangePairing_map_of_map_mul` | direct_application / specialization | 5 | 173 |
@@ -123,7 +123,7 @@ Use counts below are exact recorded source-reference occurrences, not just disti
 ### Nonvanishing wrapper examples
 
 
-| Wrapper / module:line | Target | Form / statement class | Source uses | Command-token budget |
+| Wrapper / module: line | Target | Form / statement class | Source uses | Command-token budget |
 |---|---|---|---|---|
 | `OAI.SevenEighths.HeckeDyadic.profile_strip_decay`<br>`OAI.NumberTheory.DirichletL.Hecke.DyadicJoins`:35 | `OAI.CubicReflectionKernel.mellin_strip_source_bound` | direct_application / identical | 1 | 124 |
 | `OAI.SevenEighths.DetectorDictionaryInverseMarkedPadding.selectedSource_energy`<br>`OAI.NumberTheory.DirichletL.Dictionary.InverseMarkedPadding`:110 | `OAI.SevenEighths.DetectorDictionaryInverseRawFiberSource.fiber_physical_energy_initial` | direct_application / specialization | 0 | 186 |
@@ -154,7 +154,7 @@ The following ten examples per project maximize header budgets among undecorated
 ### GRH single-use examples
 
 
-| Helper / module:line | Unique user / module:line | Header-token budget | Rebuild fan-out |
+| Helper / module: line | Unique user / module: line | Header-token budget | Rebuild fan-out |
 |---|---|---|---|
 | `New.Selmer.exists_isCommonRibetElement_addVal_le`<br>`New.Congruences.FirstOrder.RibetLemma`:522 | `New.Selmer.ribet_columns`<br>`New.Congruences.FirstOrder.RibetElement`:268 | 774 | 8 |
 | `New.Selmer.ribet_columns`<br>`New.Congruences.FirstOrder.RibetElement`:268 | `New.Selmer.exists_isCommonRibetElement_ellVal_le`<br>`New.Congruences.FirstOrder.DenominatorBound`:464 | 641 | 7 |
@@ -171,7 +171,7 @@ The following ten examples per project maximize header budgets among undecorated
 ### Nonvanishing single-use examples
 
 
-| Helper / module:line | Unique user / module:line | Header-token budget | Rebuild fan-out |
+| Helper / module: line | Unique user / module: line | Header-token budget | Rebuild fan-out |
 |---|---|---|---|
 | `OAI.SevenEighths.ProbeFinalAssembly.actual_high_probe_from_raw_moments`<br>`OAI.NumberTheory.DirichletL.Detector.FinalAssemblyHigh`:19 | `OAI.SevenEighths.ProbeFinalAssembly.fixed_high_bound`<br>`OAI.NumberTheory.DirichletL.Detector.FinalAssemblyFixedHigh`:14 | 1,981 | 6 |
 | `OAI.SevenEighths.ProbeHighRowFamily.actual_nonfloor_rows_saving`<br>`OAI.NumberTheory.DirichletL.PrimeRows.NonfloorCollected`:16 | `OAI.SevenEighths.ProbeHighRowFamily.actual_high_probe_from_raw_moments`<br>`OAI.NumberTheory.DirichletL.PrimeRows.HighFromMoments`:18 | 1,609 | 8 |
@@ -295,7 +295,7 @@ The frozen pilots each contain the original 100 commands. A retry means a compil
 
 The GRH pilot is incomplete: 9 restored, 91 resource-held, zero accepted and no kernel replay. Held commands are not semantic failures, and an incomplete pilot does not permit scaling.
 
-| Project | Accepted /100 | Form retries | Ultimately restored | Retry % | Restore % | Compiler seconds | Median s/fold | Mean s/fold | Scale limit s/fold | Scale admitted |
+| Project | Accepted / 100 | Form retries | Ultimately restored | Retry % | Restore % | Compiler seconds | Median s/fold | Mean s/fold | Scale limit s/fold | Scale admitted |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | nonvanishing | 92 | 70 | 8 | 70.0 | 8.0 | 4280.61 | 25.628 | 46.528 | 51.256 | True |
 | grh | 0 | 49 | 9 | 49.0 | 9.0 | 2969.38 | n/a | n/a | n/a | False |
@@ -455,7 +455,7 @@ The batch attempted 159 new folds. Forty needed a new compiler-driven typed-have
 
 For the 149 accepted new folds, the S1 upper-bound estimate was 18,889 tokens; exact rendered saving is 11,542 (61.1%). The earlier 92-fold pilot saved 6,105 versus its 11,174-token estimate (54.6%). Estimates are not added to accepted savings.
 
-Build rounds: 39. Compiler time this controller: 3968.786 s (26.636 s/new accepted fold). The cumulative cost guard charges another 1628.722 s from prior unpublished scale attempts: 5597.507 s /149 = 37.567 s/fold, below the frozen 51.256-second limit (twice the 25.628-second pilot median). Transaction wall: 4992.809 s; supervisor wall: 84.39 min.
+Build rounds: 39. Compiler time this controller: 3968.786 s (26.636 s/new accepted fold). The cumulative cost guard charges another 1628.722 s from prior unpublished scale attempts: 5597.507 s / 149 = 37.567 s/fold, below the frozen 51.256-second limit (twice the 25.628-second pilot median). Transaction wall: 4992.809 s; supervisor wall: 84.39 min.
 
 Build, exact source bytes, exact planned source inventory, caller contexts, rewritten bindings, fresh kernel replay, permitted-axiom audit and exact target statements passed. No kernel or target-statement failure occurred. The current cumulative S2 candidate has 243 removed source commands and 244 net removed compiled records. Generated-helper provenance versus the S1 input records 41 appearances and 42 disappearances; these are cumulative changes, not additional source removals.
 
@@ -467,9 +467,9 @@ Compact [status/gate/provenance evidence](evidence/stage2-drive-2026-12-06/bindi
 
 The first 34-wrapper candidate was compiler-rejected because `.ilean` omitted a short-name reference inside a `norm_num` annotation. Deleting `OAI.RayFourExpansion.O` made `O` ambiguous among four opened namespaces at `GaussSum/CompletedExpansion.lean:441`. The failed private workspace was cleaned. A broad 17-wrapper retry was deliberately stopped after measured throughput projected beyond its reserved build window; no accepted saving or semantic restore is counted. Its SIGTERM sender/reason, quiescence and cleanup are recorded. One smaller whole-transaction-admitted group subsequently published, as recorded below. See [the missing-reference finding](evidence/stage2-drive-2026-12-06/nonvanishing/wrappers-drive-1206-001/missing-hint-reference-finding.json).
 
-The four-wrapper group passed build, exact source/inventory, 309 surviving caller contexts, rewritten bindings, fresh kernel replay, axioms and exact statements, then published. It removes 10 lines /136 tokens /four net records. Current cumulative Nonvanishing S2: 247 source commands /305 lines /17,791 tokens /248 net records. Closure after: 2,924 files /338,452 lines /4,251,027 tokens. Generated-change counts remain 41 appearances /42 disappearances versus S1; not additional incremental source removals.
+The four-wrapper group passed build, exact source/inventory, 309 surviving caller contexts, rewritten bindings, fresh kernel replay, axioms and exact statements, then published. It removes 10 lines / 136 tokens /four net records. Current cumulative Nonvanishing S2: 247 source commands / 305 lines / 17,791 tokens / 248 net records. Closure after: 2,924 files / 338,452 lines / 4,251,027 tokens. Generated-change counts remain 41 appearances / 42 disappearances versus S1; not additional incremental source removals.
 
-The final wrapper candidate used one rebuild (2933.972 s), transaction 3582.214 s; supervisor 60.50 min /10.970 GiB peak. Across all four wrapper candidates in this drive continuation, 4 rebuilds consumed 5216.955 compiler seconds, including the compiler-rejected full batch and both deliberate scheduling stops. Thirty wrappers are whole-transaction time-held. No new wrapper command was finally restored by a completed singleton bisection; the omitted-hint alias remains kept among the held cohort.
+The final wrapper candidate used one rebuild (2933.972 s), transaction 3582.214 s; supervisor 60.50 min / 10.970 GiB peak. Across all four wrapper candidates in this drive continuation, 4 rebuilds consumed 5216.955 compiler seconds, including the compiler-rejected full batch and both deliberate scheduling stops. Thirty wrappers are whole-transaction time-held. No new wrapper command was finally restored by a completed singleton bisection; the omitted-hint alias remains kept among the held cohort.
 
 GRH's saved 91-command pilot refreshed from copied compiled inputs in 25.431 s, without a baseline build. The published result and final admission are below. NN's 100–200 floor remains unchanged.
 
@@ -477,7 +477,7 @@ GRH's saved 91-command pilot refreshed from copied compiled inputs in 25.431 s, 
 ### Published GRH pilot and closing admission — 2026-12-07
 
 The frozen 100-fold GRH pilot publishes 88 folds after 12 ultimate restores.
-Accepted commands save 34 lines /6,840 LeanLean tokens /118 net compiled records.
+Accepted commands save 34 lines / 6,840 LeanLean tokens / 118 net compiled records.
 Closure: 803 files, 298,537 →298,503 lines, 4,492,258 →4,485,418 tokens.
 The accepted subset's S1 estimate was 11,420 tokens; measured saving is 59.9%.
 Build, exact source/inventory, 71 caller contexts, rewritten bindings, fresh kernel
@@ -495,10 +495,10 @@ GRH's full pilot: 64/100 form retries (64%), 12/100 ultimate restores (12%).
 Ten restores are fallback proof/context failures, two have nonpositive rendered
 savings; the current retry contributes three of those ten, including one layout
 parse failure. No successful retry is counted as a restore. All 54 historical
-pilot rebuilds are charged: 6,184.828 compiler seconds /88 =70.282 s/fold. The
+pilot rebuilds are charged: 6,184.828 compiler seconds / 88 =70.282 s/fold. The
 allocated per-fold pilot median is 42.692 seconds, giving the frozen subsequent
 scale limit 85.384 seconds. Quality and cost admit scaling; time does not.
-The latest controller has 12 rebuilds /2,318.794 compiler seconds, transaction
+The latest controller has 12 rebuilds / 2,318.794 compiler seconds, transaction
 4,224.759 seconds, supervisor 70.79 minutes, peak aggregate RSS 18.359 GiB.
 Generated-helper provenance records 214 appearances and 244 disappearances;
 source removals remain exactly the plan. These generated changes are not added

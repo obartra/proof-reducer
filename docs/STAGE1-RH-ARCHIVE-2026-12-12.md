@@ -14,26 +14,26 @@ S="$HOME/Library/Application Support/ProofReducer/rh-archive-1210-v10/rh-service
 "$S" start component
 ```
 
-Block started2026-12-09 15:35:42 UTC; deadline23:35:42 UTC. This branch stacks
-on PR19. Workspaces, caches, temporary files, logs and receipts remain on the
-verified ProofReducer volume. Internal15GB/external60GB floors plus11GB stop
-reserves,36GiB owned RSS, no hosted CI, paid services, merges or public release.
+Block started2026-12-09 15:35:42 UTC; deadline 23:35:42 UTC. This branch stacks
+on PR 19. Workspaces, caches, temporary files, logs and receipts remain on the
+verified ProofReducer volume. Internal 15 GB/external 60 GB floors plus 11 GB stop
+reserves, 36 GiB owned RSS, no hosted CI, paid services, merges or public release.
 A005 local rebuilt-kernel publication is explicitly requested, conditional on
 all gates. Export remains unpushed.
 
 ## Block start
 
-Baseline replay7,244/146,440; A005source93/93,rebuilt replay89/93. Four remaining
-replay modules and the target gates remain. Free133,214,732,288 internal /
-337,009,369,088 external bytes. Existing v8 sampled peak20,178,157,568bytes
-(18.79GiB) spans the preceding service epoch. Current policy HID-idle, two
+Baseline replay 7,244/146,440; A005 source 93/93,rebuilt replay 89/93. Four remaining
+replay modules and the target gates remain. Free 133,214,732,288 internal /
+337,009,369,088 external bytes. Existing v8 sampled peak 20,178,157,568 bytes
+(18.79 GiB) spans the preceding service epoch. Current policy HID-idle, two
 baseline workers plus A005. No initial job was restarted.
 
-The7,389-module B plan already aborted its first canary on a namespace-only
+The 7,389-module B plan already aborted its first canary on a namespace-only
 source dependency omitted by `.ilean` constant-reference metadata. This block
 will retain required namespace owners before a fresh attempt, preserving the
 failed plan/logs/receipts. Counts may decrease; an unchanged known-failing cut
-will not be presented as a corrected candidate. The same strict1% abort and
+will not be presented as a corrected candidate. The same strict 1% abort and
 mandatory gates apply.
 
 | Tier | Modules removed | Net lines removed | Tokens removed | Status at 23:28 UTC |
@@ -50,7 +50,7 @@ is built and kernel-replayed, axioms audited and target statements diffed
 exactly. Unchanged modules come from the pinned upstream build; their full
 replay is pending. A candidate with incomplete rebuilt-module or target gates
 is projected, not rebuilt-kernel. Export must state replay coverage at export
-time. Current start coverage is7,244/146,440 proof-owner modules.
+time. Current start coverage is 7,244/146,440 proof-owner modules.
 
 ## Measurement outcome
 
@@ -332,9 +332,9 @@ and import-context controls. Preview 1's clean exported tree passed 232 tests
 (225 passed, seven skips). Final export validation is recorded separately.
 Exact planner command: the `python3 -m unittest -v ...` run line in
 `.github/workflows/stage1-fixtures.yml`, using Python 3.13 with external TMPDIR,
-no LEAN_PATH/PYTHONPATH or STAGE1/STAGE2 native flags. Native maintenance command:
-`python3.13 -B -m unittest -v stage1.test_archive_tiers stage1.test_archive_profile
-stage1.test_archive_build_pool stage1.test_archive_service`, using the pinned
+no LEAN_PATH/PYTHONPATH or STAGE 1/STAGE 2 native flags. Native maintenance command:
+`python3.13 -B -m unittest -v stage 1.test_archive_tiers stage 1.test_archive_profile
+stage 1.test_archive_build_pool stage 1.test_archive_service`, using the pinned
 4.33.1 toolchain, external guard environment and STAGE1_TEST_ARCHIVE_NATIVE=1.
 All command arrays and logs are retained externally. Hosted workflows were not
 triggered; no merges, paid services or public release were used.

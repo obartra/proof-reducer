@@ -32,7 +32,7 @@ successful validation. Publication always requires a fresh full gate.
 
 An independent scan of the accepted 268 found zero surviving non-exempt source
 reference edges and zero cone-owned source commands.277 conditional potential-
-realization edges were ignored. Accepted kinds: 192 theorems,65 lemmas,11 defs.
+realization edges were ignored. Accepted kinds: 192 theorems, 65 lemmas, 11 defs.
 [Accepted-set policy audit](evidence/generated-2026-12-03/nonvanishing/nonvanishing-refined-recovery/accepted-source-policy-audit.json).
 Independent scans also found zero source-reference/cone-owner violations in all
 3226 initial Nonvanishing and 177 GRH proposals. Those checks establish the
@@ -108,8 +108,8 @@ GRH; detailed record buckets are in [the citable summary](STAGE1-RESULTS.md).
 | Nonvanishing / old A retry fallback | 2924 | 399029 | 5187470 | 49092 |
 | GRH / input and retained result | 803 | 298537 | 4492258 | 64528 |
 
-Accepted generated-relaxation deltas: 268 commands,3835 lines,61248 tokens,
-320 records,0 files removed. The three edited batches contained 258,9 and 1
+Accepted generated-relaxation deltas: 268 commands, 3835 lines, 61248 tokens,
+320 records, 0 files removed. The three edited batches contained 258,9 and 1
 new commands, affecting 1580,823 and 125 modules respectively. Their exact
 inventory checks passed. The fourth rebuild slot performed the warm rebuild
 and unchanged full kernel gate. The source plan was independently reconstructed;
@@ -173,7 +173,7 @@ records that outcome. No lexical removal is claimed.
 
 Three completed rejected source states produced 533 inventory delta occurrences:
 339 missing and 194 extra.104 occurrences used frozen-cone keys; 429 were outside
-the cone. There are 325 occurrence/canonical-owner relocations,179 disappeared
+the cone. There are 325 occurrence/canonical-owner relocations, 179 disappeared
 occurrences and 29 new/changed-owner occurrences. These are repeated module/key
 occurrences, not 533 distinct global constants. A missing occurrence does not
 establish that a constant vanished from the whole environment.
