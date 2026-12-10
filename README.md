@@ -1,28 +1,28 @@
-# proof-reducer v0.1
+# proof-reducer v0.1.1
 
-`proof-reducer trim` extracts a verified subset of a Lean4 project that selected
+`proof-reducer trim` extracts a verified subset of a Lean 4 project that selected
 target theorems depend on. It removes unrelated modules and unused source
 commands, emits a separate project, and checks its build, stock kernel replay,
 axioms and exact target statements.
 
 The goal is the verified minimum needed by a target theorem. v0.1 is conservative:
 it does not prove global minimality and supports the compiler pins listed below,
-rather than every Lean4 release. It never edits the input.
+rather than every Lean 4 release. It never edits the input.
 
 | Project | Closure extraction | Tokens saved inside closure | Gate tier |
 |---|---|---:|---|
-| openai/math Nonvanishing | 189,309→2,924files | 26.9% (5,842,590→4,268,818) | accepted kernel |
-| Anthropic zeta23 | 323→190files | 10.69% (677,650→605,192) | kernel |
-| Google DeepMind symbolic security | 7,479→67files | 0% (205,365→205,365) | kernel |
-| Batteries human control | 270→1files | 9.19% (7,719→7,010) | kernel |
-| Readable GRH | 803closure files | approximately0.5% (4,512,645→4,492,258) | accepted kernel |
-| Original RH archive | 8.35% module-token dead-code upper bound | A005:71modules /4,534lines /74,838tokens removed | measurement; A005 rebuilt-kernel, full baseline replay pending |
+| openai/math Nonvanishing | 189,309→2,924 files | 26.9% (5,842,590→4,268,818) | accepted kernel |
+| Anthropic zeta23 | 323→190 files | 10.69% (677,650→605,192) | kernel |
+| Google DeepMind symbolic security | 7,479→67 files | 0% (205,365→205,365) | kernel |
+| Batteries human control | 270→1 file | 9.19% (7,719→7,010) | kernel |
+| Readable GRH | 803 closure files | approximately 0.5% (4,512,645→4,492,258) | accepted kernel |
+| Original RH archive | 8.35% module-token dead-code upper bound | A005: 71 modules / 4,534 lines / 74,838 tokens removed | measurement; A005 rebuilt-kernel, full baseline replay pending |
 
 Savings on the newly tested AI-written code matched the human-written control
-in scale: zeta23 saved10.69%, Batteries9.19%. The earlier openai/math result was
+in scale: zeta23 saved 10.69%, Batteries 9.19%. The earlier openai/math result was
 26.9%; these measurements do not establish an AI-specific saving rate. Large
 additional reductions in dependency-heavy proofs need proof rewriting, which
-v0.1 does not do. The RH8.35% is a source-constant module measurement, not accepted
+v0.1 does not do. The RH 8.35% is a source-constant module measurement, not accepted
 removal: namespace/elaboration dependencies can reduce it. A005 is separately
 labelled rebuilt-kernel, not accepted kernel assurance.
 

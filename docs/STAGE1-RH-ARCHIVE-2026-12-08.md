@@ -112,7 +112,7 @@ The first ten contiguous fan-out-ranked groups share expensive importer rebuilds
 |9|57|300|230|10543.8|8122.8|6,000|24666.6|
 |10|45|295|221|10443.7|8054.1|6,000|24497.9|
 
-Groups cover 808 B modules; 7,534 remain ungrouped, with the full ranking retained. No B execution: the first group needs 12,219.45 s (3h23m39s), exceeding the 2h28 remaining after candidate checks, independently of missing baseline coverage. [Batch plan](evidence/rh-archive-2026-12-08/b-batch-plan.json).
+Groups cover 808 B modules; 7,534 remain ungrouped, with the full ranking retained. No B execution: the first group needs 12,219.45 s (3 h 23m39 s), exceeding the 2 h 28 remaining after candidate checks, independently of missing baseline coverage. [Batch plan](evidence/rh-archive-2026-12-08/b-batch-plan.json).
 
 ## Local checks and hosted-CI guard
 
@@ -169,7 +169,7 @@ Only erased `${RUN_VOLUME}/stage1-runs/rh-archive-1208/candidates/A001/work`: st
 
 Peak recorded owned RSS 18,949,783,552 bytes. Lowest recorded internal free 175,307,481,088. This includes retained supervisor and host samples. Lowest recorded external free 353,417,924,608. No resource-floor or 36 GiB breach. No new project baseline build.
 
-Original baseline stock replay: 1,741/175,187, 173,446 remaining. This continuation added 613 completed modules. Measured continuation rate: 14.468 s/module over 8868.740 s. Linear remaining estimate: 2,509,376 s / 29.04 days; uninterrupted projected finish 2027-01-06 08:12 UTC. This is a sample extrapolation, not a guaranteed finish; larger import contexts can be much slower. Historical comparison: 15,170.902 s /1,104 new modules =13.741759 s/module.
+Original baseline stock replay: 1,741/175,187, 173,446 remaining. This continuation added 613 completed modules. Measured continuation rate: 14.468 s/module over 8868.740 s. Linear remaining estimate: 2,509,376 s / 29.04 days; uninterrupted projected finish 2027-01-06 08:12 UTC. This is a sample extrapolation, not a guaranteed finish; larger import contexts can be much slower. Historical comparison: 15,170.902 s / 1,104 new modules =13.741759 s/module.
 
 All mutable runs: `${RUN_VOLUME}/stage1-runs/rh-archive-1208`. Baseline checkpoint: `rh-archive-1207/checkpoints/kernel/kernel.sqlite3`; immutable replay project: `rh-archive-1207/closure-project`. Candidate: `rh-archive-1208/candidates/A002/work`, records alongside it. Gate components are checkpoints, not a publisher. No RH current link was created.
 

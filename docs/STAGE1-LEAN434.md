@@ -15,7 +15,7 @@ including 26.72 s for this replay.
 Standalone Comparator v4.34.0 is commit
 `d03acab154d269c06e60e4de7e4cc85deebff94b`. Standalone lean4export v4.34.0 is
 `076e8e57707e813375e8f9da8bf989799ace9680`. Both upstream tags declare Lean
-4.34.0. Their source built with the official 4.34.1 compiler on macOS ARM64
+4.34.0. Their source built with the official 4.34.1 compiler on macOS ARM 64
 after changing the toolchain files and binding the exporter to the pinned
 local source. No source patches were necessary. That establishes build
 compatibility. Full execution remains a Linux CI test with pinned Landrun
