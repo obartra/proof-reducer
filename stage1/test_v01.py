@@ -137,6 +137,21 @@ class PackagingTests(unittest.TestCase):
         for value in cases:
             with self.subTest(value=value),self.assertRaises(ValueError):normalize(value,'M')
 
+    def test_full_baseline_scope_needs_no_repeated_native_imports(self):
+        from .v01 import compiled_module_paths
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);paths={m:root/(m+'.lean') for m in ('Root','Dep','Unused')}
+            class Adapter:
+                def new_path(self,*args):raise AssertionError('Full built scope must not re-import roots')
+            self.assertEqual(compiled_module_paths(Adapter(),root,paths,set(paths)),paths)
+            with self.assertRaisesRegex(ValueError,'unknown'):compiled_module_paths(Adapter(),root,paths,{'Missing'})
+            class Narrow:
+                def new_path(self,*args):return root/'request'
+                def native(self,*args):return ['Root','Dep','Mathlib.Other'],{}
+            subset=compiled_module_paths(Narrow(),root,paths,{'Root'})
+            self.assertEqual(set(subset),{'Root','Dep'})
+            self.assertNotIn('Unused',subset)
+
     def test_compiler_registry_is_cli_interface(self):
         from .adapter import COMPILERS, ExportKernelAdapter
         from .v01 import SUPPORTED

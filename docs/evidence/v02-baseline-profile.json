@@ -1,0 +1,17 @@
+{
+  "corpus": "urkud/SardMoreira",
+  "input_commit": "2786449df1be8e744079aec91b2fdc7e9715264b",
+  "runtime_commit": "5c862b01ef2c816d831b29f1a507a4c80222981a",
+  "baseline_wall_seconds": 1574.3172233104706,
+  "repeated_root_imports": 23,
+  "repeated_root_import_seconds": 1155.7434242100571,
+  "cache_seconds": 68.70090533298207,
+  "build_seconds": 84.85462441697018,
+  "index_seconds": 23.943060000019614,
+  "target_audit_seconds": 22.82918066700222,
+  "kernel_export_seconds": 57.2295940000331,
+  "kernel_replay_seconds": 49.121769374993164,
+  "baseline_gate_sha256": "cc0e59d59557408a0ca5d7a314d03a14f995b4104a422149c8adbdc234919e95",
+  "fix": "When every registered root-package module has already been explicitly built, index that complete local set directly; compute native import closure only for a narrower selected-root baseline. Builds, inventory, kernel replay, axioms and exact target statements are unchanged.",
+  "post_fix_speedup": "Not measured yet; no projection presented as an observed saving."
+}
