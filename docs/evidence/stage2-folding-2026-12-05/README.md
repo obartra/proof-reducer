@@ -1,6 +1,6 @@
 # S2 source-transform evidence, 2026-12-05
 
-The measured tables are in [STAGE2-MEASURE.md](../../STAGE2-MEASURE.md). These records bind the retained S1 inputs and each exact source plan to its build, inventory, caller-context and mandatory kernel/axiom/statement checks. No baseline is rebuilt.
+The measured tables are in [STAGE2-MEASURE.md](../../history/STAGE2-MEASURE.md). These records bind the retained S1 inputs and each exact source plan to its build, inventory, caller-context and mandatory kernel/axiom/statement checks. No baseline is rebuilt.
 
 - `trials.json`: all attempt statuses, including pre-copy refusals and controlled stops.
 - Per-project attempt directories: exact cumulative UTF-8 source plans, publication receipts, generated inventory changes, mandatory gates, compiler receipts and repair diagnostics. A plan records each lemma as folded into its caller, exact old/new token counts, and its final source form. Wrapper plans record every rewritten reference and intended callee; rebuilt `.ilean` bindings are checked.

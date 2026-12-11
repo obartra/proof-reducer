@@ -1,0 +1,25 @@
+name: New corpus result
+description: A reproducible measurement, including weak or failed results
+title: "Corpus result: "
+body:
+  - type: textarea
+    id: pins
+    attributes:
+      label: Pins and targets
+      description: Repository/commit, Lean and dependency pins, target names and exact command.
+    validations:
+      required: true
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Measurement and scope
+      description: Files, lines and tokens before/after, closure versus package scope, runtime, RSS and interventions. Label estimates and failed runs.
+    validations:
+      required: true
+  - type: textarea
+    id: gate
+    attributes:
+      label: Gate and evidence
+      description: Tier, sanitized report/spec/receipt hashes, restores and exact failures. Do not attach secrets, personal paths or compiled archives.
+    validations:
+      required: true

@@ -13,6 +13,7 @@ Lean, Mathlib, Comparator, project archives, compiled baselines and dependency
 caches are not bundled. Their own licenses and notices apply separately.
 
 The release exporter changes local locations and sensitive identifiers in
-evidence copies. EXPORT-MANIFEST.json records the original and exported hashes.
+evidence copies. EXPORT-MANIFEST.json records the original v0.1 export.
+Per-result v0.2 release bundles have their own original/rendered hash manifests.
 Original evidence hashes are historical provenance, not hashes of redacted
 receipts; re-run the documented gates to obtain independent verification.

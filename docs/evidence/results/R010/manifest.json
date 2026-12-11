@@ -1,0 +1,202 @@
+{
+  "entries": [
+    {
+      "bytes": 672,
+      "original_gzip_layers": 0,
+      "original_sha256": "25812c0619870f5ece795b73c82fbc3bee3d72db87e36e6be242ab40b6ff7fb8",
+      "path": "spec.json",
+      "redactions": {},
+      "rendered_sha256": "25812c0619870f5ece795b73c82fbc3bee3d72db87e36e6be242ab40b6ff7fb8",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 62699,
+      "original_gzip_layers": 0,
+      "original_sha256": "b447bdd8c2ea344bf8c8c68ebdc169ff5e0a43bda67b56db492f3d40029cea7b",
+      "path": "report.json",
+      "redactions": {
+        "personal_path": 74
+      },
+      "rendered_sha256": "99cf484c7213756f1fc34ff177695817464b23f2a5c507c63acb5ba489886aef",
+      "source": "retained report"
+    },
+    {
+      "bytes": 5151,
+      "original_gzip_layers": 0,
+      "original_sha256": "00d4f51c14dfbfdb60de2356dd111182a50abe36d8a4c697077f1c378ade134a",
+      "path": "receipts/source-manifest.json",
+      "redactions": {},
+      "rendered_sha256": "00d4f51c14dfbfdb60de2356dd111182a50abe36d8a4c697077f1c378ade134a",
+      "source": "source-manifest.json"
+    },
+    {
+      "bytes": 1147,
+      "original_gzip_layers": 0,
+      "original_sha256": "a0c078f1f9952d6af004445635d2eb338b642a1398c9cfcc9466836ba4202d39",
+      "path": "receipts/provenance.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "166b1333295217ac31bbe32e39ec0eca9b6513fa9e431a0d30cd93955da50ce6",
+      "source": "provenance.json"
+    },
+    {
+      "bytes": 132504,
+      "original_gzip_layers": 0,
+      "original_sha256": "f28448a6179ec55de598603ed3a3607888b0cf77eff08790f5fad81c828452d7",
+      "path": "receipts/emission-inventory-expected.json",
+      "redactions": {},
+      "rendered_sha256": "f28448a6179ec55de598603ed3a3607888b0cf77eff08790f5fad81c828452d7",
+      "source": "emission-inventory-expected.json"
+    },
+    {
+      "bytes": 35924,
+      "original_gzip_layers": 0,
+      "original_sha256": "5f92b16035ce91c229c977dde582741ca50312f2563c77e3977ef16cfd1db9a3",
+      "path": "receipts/gate.json",
+      "redactions": {
+        "personal_path": 4
+      },
+      "rendered_sha256": "498c637e2b53ba05500de776ec60efbfd92a940d3b167ab63af147794d57062d",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 11435,
+      "original_gzip_layers": 0,
+      "original_sha256": "9c87c21334b5d3722c3c5af03697a5d72f96f1456627b01c2a7b9fe037a30d84",
+      "path": "receipts/emitted-artifacts.json",
+      "redactions": {},
+      "rendered_sha256": "9c87c21334b5d3722c3c5af03697a5d72f96f1456627b01c2a7b9fe037a30d84",
+      "source": "emitted-artifacts.json"
+    },
+    {
+      "bytes": 1411,
+      "original_gzip_layers": 0,
+      "original_sha256": "45daac9462e874a0f0c867504399419a69c946fe9cd8a9b328e136854ca24a44",
+      "path": "receipts/size.json",
+      "redactions": {},
+      "rendered_sha256": "45daac9462e874a0f0c867504399419a69c946fe9cd8a9b328e136854ca24a44",
+      "source": "size.json"
+    },
+    {
+      "bytes": 1094,
+      "original_gzip_layers": 0,
+      "original_sha256": "79607ea2e5b967e5c279c57e26354e5a93daa14b66d2990b5fe985d72e3a6b95",
+      "path": "receipts/evidence/output-config-provenance.json",
+      "redactions": {},
+      "rendered_sha256": "79607ea2e5b967e5c279c57e26354e5a93daa14b66d2990b5fe985d72e3a6b95",
+      "source": "output-config-provenance.json"
+    },
+    {
+      "bytes": 56,
+      "original_gzip_layers": 0,
+      "original_sha256": "1f45e108255db4b9c445bdb45fdfde8f360050571cb9a3c0890bc70cf83867c7",
+      "path": "patches/series",
+      "redactions": {},
+      "rendered_sha256": "1f45e108255db4b9c445bdb45fdfde8f360050571cb9a3c0890bc70cf83867c7",
+      "source": "series"
+    },
+    {
+      "bytes": 6802,
+      "original_gzip_layers": 0,
+      "original_sha256": "ed6042a14de51aa9eb4e47d4ed49dcb75f5e365d53488255bed68cc319f7118b",
+      "path": "patches/summary.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "e2629461f5c97dc01ccfc6db428c648ae33832967c3b3efcf51e147281ddbed2",
+      "source": "summary.json"
+    },
+    {
+      "bytes": 297,
+      "original_gzip_layers": 0,
+      "original_sha256": "3bd5a4c041f5b7b9f7280db1dcfea9b5fe0774d5cb79648719499e7460150880",
+      "path": "patches/summary.md",
+      "redactions": {},
+      "rendered_sha256": "3bd5a4c041f5b7b9f7280db1dcfea9b5fe0774d5cb79648719499e7460150880",
+      "source": "summary.md"
+    },
+    {
+      "bytes": 4280,
+      "original_gzip_layers": 0,
+      "original_sha256": "29542c4a502af3137f900123f5df6012d21334e472df612cb2a6d712303fa239",
+      "path": "patches/0002-SardMoreira-ToMathlib.patch",
+      "redactions": {},
+      "rendered_sha256": "29542c4a502af3137f900123f5df6012d21334e472df612cb2a6d712303fa239",
+      "source": "0002-SardMoreira-ToMathlib.patch"
+    },
+    {
+      "bytes": 46914,
+      "original_gzip_layers": 0,
+      "original_sha256": "ffa247621514baef129f0b7dba0a4069234ceb1bed9078a8295ac052f32ff1e0",
+      "path": "patches/0001-SardMoreira.patch",
+      "redactions": {},
+      "rendered_sha256": "ffa247621514baef129f0b7dba0a4069234ceb1bed9078a8295ac052f32ff1e0",
+      "source": "0001-SardMoreira.patch"
+    },
+    {
+      "bytes": 35041,
+      "original_gzip_layers": 0,
+      "original_sha256": "cc4a00fd27acfc6e2ac65c6788738829c2eaf6fcf056a178d804dbef0959afe7",
+      "path": "receipts/patched-input-gate.json",
+      "redactions": {
+        "personal_path": 4
+      },
+      "rendered_sha256": "acd71bd1adf581271ae9b63577bf48c82dd34f0c2dfba9abc51bb8565035c2d7",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 20558,
+      "original_gzip_layers": 0,
+      "original_sha256": "dd53086e4a5dc15b6cf1890f1890024ce27149e7b6e86e1007968c7c633dee89",
+      "path": "receipts/final-source-plan.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "5dbfc56999075696f919ba54abe02437bd9655d6366b499edd4a32d9322e50db",
+      "source": "plan.json"
+    },
+    {
+      "bytes": 1969,
+      "original_gzip_layers": 0,
+      "original_sha256": "819f4394cd1810ccc6919576b65f48f37e51327a399fd4559a67ca2ec05556ec",
+      "path": "receipts/provenance-map.json",
+      "redactions": {
+        "personal_path": 7
+      },
+      "rendered_sha256": "b82d6f6e8a82ce4826868bfefa61667768159b95985f4a706292ad6c634b5b1b",
+      "source": "provenance-map.json"
+    },
+    {
+      "bytes": 6561,
+      "original_gzip_layers": 0,
+      "original_sha256": "0ec692cbd461961b1f93c626a42039427896e858b046b3097211c0956a92f4b4",
+      "path": "accepted-source-names.json",
+      "redactions": {},
+      "rendered_sha256": "0ec692cbd461961b1f93c626a42039427896e858b046b3097211c0956a92f4b4",
+      "source": "SardMoreira.accepted.json"
+    },
+    {
+      "bytes": 11357,
+      "original_gzip_layers": 0,
+      "original_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "path": "CORPUS-LICENSE.txt",
+      "redactions": {},
+      "rendered_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "source": "LICENSE.txt"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R010",
+  "schema": 1,
+  "tier": "kernel",
+  "title": "SardMoreira current-main gated directory patches"
+}

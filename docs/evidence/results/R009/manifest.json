@@ -1,0 +1,98 @@
+{
+  "entries": [
+    {
+      "bytes": 286,
+      "original_gzip_layers": 0,
+      "original_sha256": "8cea9a1d5835e078dd52686e678caae2c8b53936303839dc4dc345521193878a",
+      "path": "spec.json",
+      "redactions": {},
+      "rendered_sha256": "8cea9a1d5835e078dd52686e678caae2c8b53936303839dc4dc345521193878a",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 4525,
+      "original_gzip_layers": 0,
+      "original_sha256": "2e7f006274938260f4a511cec7b6eba71915b06e1410bfea7513d6ac710a6bcc",
+      "path": "report.json",
+      "redactions": {},
+      "rendered_sha256": "2e7f006274938260f4a511cec7b6eba71915b06e1410bfea7513d6ac710a6bcc",
+      "source": "curated measurement from linked receipts"
+    },
+    {
+      "bytes": 8635,
+      "original_gzip_layers": 0,
+      "original_sha256": "cc36c2fdb1feeca4ffcc7d3e77a6463ca5ca55efb9faa251e16390d586c9bca8",
+      "path": "receipts/gate.json",
+      "redactions": {},
+      "rendered_sha256": "cc36c2fdb1feeca4ffcc7d3e77a6463ca5ca55efb9faa251e16390d586c9bca8",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 4525,
+      "original_gzip_layers": 0,
+      "original_sha256": "2e7f006274938260f4a511cec7b6eba71915b06e1410bfea7513d6ac710a6bcc",
+      "path": "receipts/status.json",
+      "redactions": {},
+      "rendered_sha256": "2e7f006274938260f4a511cec7b6eba71915b06e1410bfea7513d6ac710a6bcc",
+      "source": "status.json"
+    },
+    {
+      "bytes": 488,
+      "original_gzip_layers": 0,
+      "original_sha256": "ab80e30e886e7bb4b77a5ae2d4591f665000a62026ec5b3787671e2d83bc7259",
+      "path": "receipts/publication.json",
+      "redactions": {},
+      "rendered_sha256": "ab80e30e886e7bb4b77a5ae2d4591f665000a62026ec5b3787671e2d83bc7259",
+      "source": "publication.json"
+    },
+    {
+      "bytes": 285,
+      "original_gzip_layers": 0,
+      "original_sha256": "1967f6d6678210026747695adeffec99a0f4eed121386c407830fced091acfbe",
+      "path": "receipts/time-plan.json",
+      "redactions": {},
+      "rendered_sha256": "1967f6d6678210026747695adeffec99a0f4eed121386c407830fced091acfbe",
+      "source": "time-plan.json"
+    },
+    {
+      "bytes": 258,
+      "original_gzip_layers": 0,
+      "original_sha256": "0717f23a17fb67d3f6acf5a35b9cd93e03fc3122ab0f7be69ebeb33d983bb35d",
+      "path": "receipts/contexts.json",
+      "redactions": {},
+      "rendered_sha256": "0717f23a17fb67d3f6acf5a35b9cd93e03fc3122ab0f7be69ebeb33d983bb35d",
+      "source": "contexts.json"
+    },
+    {
+      "bytes": 246642,
+      "original_gzip_layers": 1,
+      "original_sha256": "d6cbd462b642b166f1b60875fca2e2b9b6bee69d0ac157d66a31fa30dddd7afd",
+      "path": "receipts/inventory-check.json.gz",
+      "redactions": {},
+      "rendered_sha256": "fdd4b0462228e61be5e63690fcce3b162711007b117a9d9600d97304c9fd8365",
+      "source": "inventory-check.json.gz"
+    },
+    {
+      "bytes": 11357,
+      "original_gzip_layers": 0,
+      "original_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "path": "CORPUS-LICENSE.txt",
+      "redactions": {},
+      "rendered_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "LICENSE"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R009",
+  "schema": 1,
+  "tier": "kernel; experimental folding, not trim",
+  "title": "grh experimental Stage 2 cumulative result"
+}

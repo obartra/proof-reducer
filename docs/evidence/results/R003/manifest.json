@@ -1,0 +1,77 @@
+{
+  "entries": [
+    {
+      "bytes": 6024,
+      "original_gzip_layers": 0,
+      "original_sha256": "a6b6123b5c1b39123b45c884466d63b5dcdfc8b488d596c22793e41f1d40d742",
+      "path": "spec.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "049c73d1cd42ca748b74a69ca91f68ae207d2896a76af07a3f669cfb02e93e0c",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 245587,
+      "original_gzip_layers": 0,
+      "original_sha256": "060809f565a1ec121db113d627731993dde602f8f311aab7531d419e6510d23e",
+      "path": "report.json",
+      "redactions": {
+        "personal_path": 64
+      },
+      "rendered_sha256": "947e1c6fddeb5c42b4134a710a6f3182821bdbffe0b93fecb9bbcb4edcbf2da1",
+      "source": "retained report"
+    },
+    {
+      "bytes": 160841,
+      "original_gzip_layers": 0,
+      "original_sha256": "49a2d3a0f1d9648b9229989bfa1499e7593b1cb1d277f5c600a13eaac327eab8",
+      "path": "gate.json",
+      "redactions": {
+        "personal_path": 3
+      },
+      "rendered_sha256": "0d9079c8aa2a7916c9f8501ffe232b0aeadfbc7f43d851e69e8a6a56b45d84e4",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 1441,
+      "original_gzip_layers": 0,
+      "original_sha256": "7a69fa98523f6887c81e6e8cc70d21f600fb40cb25b4704c60546de91ddc2d55",
+      "path": "size.json",
+      "redactions": {},
+      "rendered_sha256": "7a69fa98523f6887c81e6e8cc70d21f600fb40cb25b4704c60546de91ddc2d55",
+      "source": "size.json"
+    },
+    {
+      "bytes": 1967,
+      "original_gzip_layers": 0,
+      "original_sha256": "6e6e3121f1999ecd85a319ba07135b4262739624278f6bfbd066bc220628aca6",
+      "path": "receipts/output-config-provenance.json",
+      "redactions": {},
+      "rendered_sha256": "6e6e3121f1999ecd85a319ba07135b4262739624278f6bfbd066bc220628aca6",
+      "source": "output-config-provenance.json"
+    },
+    {
+      "bytes": 11357,
+      "original_gzip_layers": 0,
+      "original_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "path": "CORPUS-LICENSE.txt",
+      "redactions": {},
+      "rendered_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "LICENSE"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R003",
+  "schema": 1,
+  "tier": "kernel",
+  "title": "Anthropic zeta23"
+}

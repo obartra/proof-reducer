@@ -37,5 +37,5 @@ accepted savings. Generated inventory changes in a cumulative result must not be
 added again as incremental source removals. Pilot form retries, ultimate restores,
 resource/time holds and intentional operator stops have different meanings.
 
-See [the measured report](../../STAGE2-MEASURE.md) and
-[migration report](../../STAGE2-SANDISK-2026-12-06.md) for the corresponding tables.
+See [the measured report](../../history/STAGE2-MEASURE.md) and
+[migration report](../../history/STAGE2-SANDISK-2026-12-06.md) for the corresponding tables.

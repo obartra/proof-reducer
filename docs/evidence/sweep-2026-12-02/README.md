@@ -58,7 +58,7 @@ driver clamps time to that deadline minus the finalization reserve. Use those
 actual arguments to reproduce the recorded budget. Intermediate
 build-valid checkpoints are never reported as accepted removals.
 
-The main report is [STAGE1-SWEEP-2026-12-02.md](../../STAGE1-SWEEP-2026-12-02.md).
+The main report is [STAGE1-SWEEP-2026-12-02.md](../../history/STAGE1-SWEEP-2026-12-02.md).
 
 The seeded sample's `agrees` measure is command-range containment:
 `new.start <= cached.start < cached.end <= new.end`. It allows an enclosing

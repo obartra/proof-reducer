@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "bytes": 503,
+      "original_gzip_layers": 0,
+      "original_sha256": "faef26345f8136c750f8fbcf3b2d31419ec729ea8c7f0759aaed4e511f39b017",
+      "path": "spec.json",
+      "redactions": {},
+      "rendered_sha256": "faef26345f8136c750f8fbcf3b2d31419ec729ea8c7f0759aaed4e511f39b017",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 1441,
+      "original_gzip_layers": 0,
+      "original_sha256": "394775964b1f089922945adc1031612c086f9e74f97613e30be3d40c2790f0d3",
+      "path": "report.json",
+      "redactions": {},
+      "rendered_sha256": "394775964b1f089922945adc1031612c086f9e74f97613e30be3d40c2790f0d3",
+      "source": "curated measurement from linked receipts"
+    },
+    {
+      "bytes": 403,
+      "original_gzip_layers": 0,
+      "original_sha256": "2157c528436c1247050e47de8ed7a7c8fdb1453738f67617f74463c9145ad8e6",
+      "path": "receipts/1796950645515795000-mathlib-cache.json",
+      "redactions": {},
+      "rendered_sha256": "2157c528436c1247050e47de8ed7a7c8fdb1453738f67617f74463c9145ad8e6",
+      "source": "1796950645515795000-mathlib-cache.json"
+    },
+    {
+      "bytes": 9957,
+      "original_gzip_layers": 0,
+      "original_sha256": "e36aeb16b095064345c644b62af7604cbe551c0dce6497d0a9906cb59716658e",
+      "path": "receipts/1796950648651612000-build-modules.json",
+      "redactions": {},
+      "rendered_sha256": "e36aeb16b095064345c644b62af7604cbe551c0dce6497d0a9906cb59716658e",
+      "source": "1796950648651612000-build-modules.json"
+    },
+    {
+      "bytes": 1137,
+      "original_gzip_layers": 0,
+      "original_sha256": "a57418b5c8228707034cb3ba38dab3cc1563a49ade334929ac81dd89708c24de",
+      "path": "receipts/checkpoint.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "d331fc8e018777d312783d6a0b7fdb03fa95486d373069c6933c47b14debc929",
+      "source": "checkpoint.json"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R011",
+  "schema": 1,
+  "tier": "failed baseline; no candidate gate",
+  "title": "Community riemann-hypothesis current-main outreach failure"
+}

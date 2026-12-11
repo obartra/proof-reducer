@@ -1,6 +1,6 @@
 # PR D evidence index
 
-The authoritative current report is [finish class A / explain class C](../../STAGE1-FINISH-A-2026-12-03.md). Original run receipts, logs, provenance and evidence remain under `${HOME}/stage1-runs/finish-a-1203`; no erase in this block removed those records. Large published payloads are compressed losslessly. Logical sizes and APFS allocated sizes are not physical free-space gains.
+The authoritative current report is [finish class A / explain class C](../../history/STAGE1-FINISH-A-2026-12-03.md). Original run receipts, logs, provenance and evidence remain under `${HOME}/stage1-runs/finish-a-1203`; no erase in this block removed those records. Large published payloads are compressed losslessly. Logical sizes and APFS allocated sizes are not physical free-space gains.
 
 - `nonvanishing/nonvanishing-finish-a`: deliberate checkpoint stop, zero published cuts.
 - `nonvanishing/nonvanishing-all-a`: successful build, exact-inventory rejection, zero published cuts.

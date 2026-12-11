@@ -1,0 +1,80 @@
+{
+  "entries": [
+    {
+      "bytes": 767,
+      "original_gzip_layers": 0,
+      "original_sha256": "4141ede278f91382339536dba19f5f8e0ad668e36fb5ec3528da9f73a1f1e125",
+      "path": "spec.json",
+      "redactions": {},
+      "rendered_sha256": "4141ede278f91382339536dba19f5f8e0ad668e36fb5ec3528da9f73a1f1e125",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 392,
+      "original_gzip_layers": 0,
+      "original_sha256": "f70025c978b08ab076f1a4f4e24588954e878e04709dbdae9510c30e46b8d08f",
+      "path": "report.json",
+      "redactions": {},
+      "rendered_sha256": "f70025c978b08ab076f1a4f4e24588954e878e04709dbdae9510c30e46b8d08f",
+      "source": "curated measurement from linked receipts"
+    },
+    {
+      "bytes": 3057,
+      "original_gzip_layers": 0,
+      "original_sha256": "984219a974e6db1162d8715a4239bdf0c7f13c4e928d2a43b486f53fd245666f",
+      "path": "receipts/source-reference-classification.json",
+      "redactions": {},
+      "rendered_sha256": "984219a974e6db1162d8715a4239bdf0c7f13c4e928d2a43b486f53fd245666f",
+      "source": "source-reference-classification.json"
+    },
+    {
+      "bytes": 1430,
+      "original_gzip_layers": 0,
+      "original_sha256": "2b896c68e23a8fa9a6c68402ef1bc720918d11208156feb93cb1f33885ef727a",
+      "path": "receipts/source-artifact-hashes.json",
+      "redactions": {},
+      "rendered_sha256": "2b896c68e23a8fa9a6c68402ef1bc720918d11208156feb93cb1f33885ef727a",
+      "source": "source-reference-large-evidence.json"
+    },
+    {
+      "bytes": 478,
+      "original_gzip_layers": 0,
+      "original_sha256": "84035b3c0879da44cffc4a09078b64217c6f4a4340e4037ad8c97757f166e682",
+      "path": "receipts/namespace-failure.json",
+      "redactions": {},
+      "rendered_sha256": "84035b3c0879da44cffc4a09078b64217c6f4a4340e4037ad8c97757f166e682",
+      "source": "source-safe-b-namespace-failure.json"
+    },
+    {
+      "bytes": 4390,
+      "original_gzip_layers": 0,
+      "original_sha256": "ffe318a364ef2d7b995d2aedd749121864756b9fb0f50d531002fadab83b3974",
+      "path": "receipts/archive-pins.json",
+      "redactions": {},
+      "rendered_sha256": "ffe318a364ef2d7b995d2aedd749121864756b9fb0f50d531002fadab83b3974",
+      "source": "archive-pins.json"
+    },
+    {
+      "bytes": 936,
+      "original_gzip_layers": 0,
+      "original_sha256": "ad7de293b391511220b76581a11ea8cbe5988622bab141a7e2317b4f353948d9",
+      "path": "receipts/import-measurement.json",
+      "redactions": {},
+      "rendered_sha256": "ad7de293b391511220b76581a11ea8cbe5988622bab141a7e2317b4f353948d9",
+      "source": "size.json"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R006",
+  "schema": 1,
+  "tier": "measurement only; no removal gate",
+  "title": "RH archive source-constant module upper bound"
+}

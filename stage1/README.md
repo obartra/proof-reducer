@@ -167,8 +167,8 @@ projection. Rebind its paths and resource assumptions before reuse. The
 December 1 work block has explicit user authorization for both retained-project
 kernel trims at $0, with a 15 GB free-space floor, 36 GiB aggregate job RSS and
 no allocated-size cap. Current approvals, retained paths and measured results
-are in [the work log](../docs/WORKLOG-2026-12-01.md) and
-[handoff](../docs/HANDOFF_STAGE1.md). Large-project GRH Comparator runs remain
+are in [the work log](../docs/history/WORKLOG-2026-12-01.md) and
+[handoff](../docs/history/HANDOFF_STAGE1.md). Large-project GRH Comparator runs remain
 excluded because upstream calls for about 64 GB and Linux; the small full-tier
 CI fixtures are separate. See the [upstream instructions](https://github.com/lsernau/grh-lean/blob/72fead1/grh/README.md).
 
@@ -455,8 +455,8 @@ are reserved for tiny hosted fixtures, as in probe mode. The retained-project
 commands above request that floor. After a recorded post-stop host-wide floor
 breach, the December 2 continuation added a 26 GB stop threshold to allow an
 11 GB shutdown reserve. Other processes can still consume host free space.
-See [the measured run report](../docs/STAGE1-SWEEP-2026-12-02.md) and
-[project evidence](../docs/evidence/sweep-2026-12-02/) for details.
+See [the measured run report](../docs/history/STAGE1-SWEEP-2026-12-02.md) and
+[project evidence](../docs/evidence/sweep-2026-12-02) for details.
 
 ## Later adapters
 
@@ -465,7 +465,7 @@ Comparator on the Linux CI path. For a scoped build,
 `--fresh-kernel-replay` asks the stock checker to replay the solution module
 and its imported constants into an empty kernel environment. The exact
 upstream pins, compatibility observations, and Nonvanishing preflight are in
-[the Lean 4.34.1 handoff](../docs/STAGE1-LEAN434.md).
+[the Lean 4.34.1 handoff](../docs/history/STAGE1-LEAN434.md).
 
 Lean 4.33.1 is pinned to `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
 Its adapter uses the same stock module replay, axiom audit and exact statement
@@ -486,7 +486,7 @@ imports and compiled-record counts. It never imports `Main`. Its output is
 measurement data, not kernel evidence. The source metric is the unchanged
 LeanLean counter; closure numbers cover root-package sources only.
 
-See [the archive run report](../docs/STAGE1-RH-ARCHIVE-2026-12-07.md) for pins,
+See [the archive run report](../docs/history/STAGE1-RH-ARCHIVE-2026-12-07.md) for pins,
 resource measurements, checkpoints and the exact resume command.
 
 `python3 -m stage1.archive_cone` adds a checkpointed declaration-dependency
@@ -547,11 +547,11 @@ explicit `rebuilt-kernel` label while baseline coverage is pending, then upgrade
 to accepted `kernel` only when required coverage is complete with zero mismatches.
 `python3 -m stage1.archive_parallel` runs checkpointed, aggregate-memory-guarded
 workers; setting control `workers` to zero drains and releases the heavy lock.
-The archive-specific [gate specification](../docs/STAGE1-ARCHIVE-GATE.md) defines
+The archive-specific [gate specification](../docs/history/STAGE1-ARCHIVE-GATE.md) defines
 the required set, provenance and automatic upgrade. Other project gates do not
 change.
 Do not treat emitted source or a successful rebuild as a retained verified result.
-See [the module-pass report](../docs/STAGE1-RH-ARCHIVE-2026-12-08.md) for exact
+See [the module-pass report](../docs/history/STAGE1-RH-ARCHIVE-2026-12-08.md) for exact
 commands, measured versus projected counts, budgets and resume state.
 
 ## Reference-aware pruning (opt-in, stacked on the full sweep)

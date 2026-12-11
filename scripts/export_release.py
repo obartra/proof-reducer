@@ -118,6 +118,13 @@ def markdown_tables(text,heading=None):
     return blocks
 
 def readme(files,replay_progress=None):
+    # The organized public tree already has a complete front page. Legacy
+    # exports still render the historical tables from their original layout.
+    if 'docs/RESULTS.md' in files:
+        front=files['README.md'].decode().rstrip()+'\n'
+        if replay_progress:
+            front+='\nExport replay snapshot: '+str(replay_progress['checked_modules'])+'/'+str(replay_progress['required_modules'])+' proof-owner modules, observed '+replay_progress['observed_utc']+'. Full archive baseline replay remains pending.\n'
+        return front
     stage1=files['docs/STAGE1-RESULTS.md'].decode();stage2=files['docs/STAGE2-MEASURE.md'].decode()
     archive_paths=sorted(p for p in files if re.fullmatch(r'docs/STAGE1-RH-ARCHIVE-\d{4}-\d{2}-\d{2}\.md',p))
     archive=files[archive_paths[-1]].decode()
@@ -165,7 +172,9 @@ def export(repo,revision,out,policy,report,replay_progress=None,public_ci=False)
             if not entry:continue
             meta,encoded=entry.split(b'\t',1);mode,kind,oid=meta.decode().split();rel=encoded.decode()
             if mode not in ('100644','100755')or kind!='blob':raise ValueError('nonregular export input: '+rel)
-            if not rel.startswith(('stage1/','stage2/','docs/','scripts/','.github/'))and rel not in ('.gitignore','.gitattributes','LICENSE','NOTICE','README.md','proof-reducer','pyproject.toml'):raise ValueError('unreviewed export path: '+rel)
+            if not rel.startswith(('stage1/','stage2/','docs/','scripts/','.github/'))and rel not in ('.gitignore','.gitattributes','LICENSE','NOTICE','README.md','proof-reducer','pyproject.toml','CITATION.cff','CHANGELOG.md','CONTRIBUTING.md','EXPORT-MANIFEST.json','ARCHIVE-REPLAY-PROGRESS.json'):raise ValueError('unreviewed export path: '+rel)
+            if rel in ('EXPORT-MANIFEST.json','ARCHIVE-REPLAY-PROGRESS.json'):
+                omitted.append(dict(path=rel,reason='regenerated export metadata'));continue
             if any(x in rel for x in blocked):omitted.append(dict(path_sha256=sha(rel.encode()),reason='excluded identifier in path'));continue
             if i%64==0:
                 guard.check(out,need=256*1024**2)
@@ -190,7 +199,7 @@ def export(repo,revision,out,policy,report,replay_progress=None,public_ci=False)
             for _ in range(layers):data=gzip.compress(data,compresslevel=6,mtime=0)
             dest=out/rel;dest.parent.mkdir(exist_ok=True,parents=True);dest.write_bytes(data);dest.chmod(int(mode,8)&0o777)
             manifest.append(dict(path=rel,source_git_blob=oid,source_sha256=sha(raw),export_sha256=sha(data),source_bytes=size,export_bytes=len(data),gzip_layers=layers,redactions=changes))
-            if rel in ('README.md','docs/STAGE1-RESULTS.md','docs/STAGE2-MEASURE.md')or re.fullmatch(r'docs/STAGE1-RH-ARCHIVE-\d{4}-\d{2}-\d{2}\.md',rel):files[rel]=clean.encode()
+            if rel in ('README.md','docs/RESULTS.md','docs/STAGE1-RESULTS.md','docs/STAGE2-MEASURE.md')or re.fullmatch(r'docs/STAGE1-RH-ARCHIVE-\d{4}-\d{2}-\d{2}\.md',rel):files[rel]=clean.encode()
             if len(data)>5*1024**2:flags.append(dict(path=rel,kind='large compressed evidence'if layers else'large text',bytes=len(data),binary=False))
             total+=len(data)
     finally:process.stdin.close();process.stdout.close();process.wait()

@@ -1,0 +1,25 @@
+{
+  "checkpoint_sha256": "c8df1174c80cdcc7714541020c962403ae74da9ed6fb5fa0286b009fa7929b0d",
+  "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "dependency_manifest": {
+    "fixedToolchain": false,
+    "lakeDir": ".lake",
+    "name": "batteries",
+    "packages": [],
+    "packagesDir": ".lake/packages",
+    "version": "1.2.0"
+  },
+  "identity": {
+    "input": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/batteries",
+    "jobs": 3,
+    "memory_gib": 30,
+    "subdir": "",
+    "targets": [
+      "List.headD_eq_head?"
+    ]
+  },
+  "repository": "leanprover-community/batteries",
+  "reproduce": "proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 --target List.headD_eq_head? --out ./result",
+  "subdir": ""
+}

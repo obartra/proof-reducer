@@ -1,0 +1,107 @@
+{
+  "entries": [
+    {
+      "bytes": 333,
+      "original_gzip_layers": 0,
+      "original_sha256": "c25268e052260720d61b267b1afb152a6449fa56edca9991dbb62c6196596163",
+      "path": "spec.json",
+      "redactions": {},
+      "rendered_sha256": "c25268e052260720d61b267b1afb152a6449fa56edca9991dbb62c6196596163",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 410,
+      "original_gzip_layers": 0,
+      "original_sha256": "9debd7ef11e40dc3913b52902f09ba2d375f181f316c335d84ebe668e8ebe091",
+      "path": "report.json",
+      "redactions": {},
+      "rendered_sha256": "9debd7ef11e40dc3913b52902f09ba2d375f181f316c335d84ebe668e8ebe091",
+      "source": "curated measurement from linked receipts"
+    },
+    {
+      "bytes": 3018,
+      "original_gzip_layers": 0,
+      "original_sha256": "6f314d756e065b8d10c0a2c65212f47256c9813b8d0432f17a086d0d6a1a812e",
+      "path": "raw-spec.json",
+      "redactions": {},
+      "rendered_sha256": "6f314d756e065b8d10c0a2c65212f47256c9813b8d0432f17a086d0d6a1a812e",
+      "source": "spec.json"
+    },
+    {
+      "bytes": 5938,
+      "original_gzip_layers": 0,
+      "original_sha256": "ac7d0ea105d407ae896f8f479387c38bea3ce4fbae8c727d01b45af6e81022d1",
+      "path": "gate.json",
+      "redactions": {},
+      "rendered_sha256": "ac7d0ea105d407ae896f8f479387c38bea3ce4fbae8c727d01b45af6e81022d1",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 63147,
+      "original_gzip_layers": 0,
+      "original_sha256": "1d0e5f0b287f08fdac7401bac16e2e0d88f8440a162ff391ed2f9941868169db",
+      "path": "size.json",
+      "redactions": {},
+      "rendered_sha256": "1d0e5f0b287f08fdac7401bac16e2e0d88f8440a162ff391ed2f9941868169db",
+      "source": "size.json"
+    },
+    {
+      "bytes": 315710,
+      "original_gzip_layers": 1,
+      "original_sha256": "8bdf9921675ddcaa8dddb60607ea386f743169e0e359ea7f3912e24ecedf9ab6",
+      "path": "receipts.json",
+      "redactions": {},
+      "rendered_sha256": "0a6ad36c3408cbcb26a3d69072d8e665a319144828276c9d3bce1ca093f7fd11",
+      "source": "receipts.json.gz"
+    },
+    {
+      "bytes": 103918,
+      "original_gzip_layers": 0,
+      "original_sha256": "2216fa55abb001f518b1df33725d24f315638b633ca602bb4decbcb829553c5f",
+      "path": "independent-validation.json",
+      "redactions": {},
+      "rendered_sha256": "2216fa55abb001f518b1df33725d24f315638b633ca602bb4decbcb829553c5f",
+      "source": "independent-result-validation.json"
+    },
+    {
+      "bytes": 2150298,
+      "original_gzip_layers": 1,
+      "original_sha256": "137e29e6c62029d24e1abf099df5cec44c83607e1a18b30b7f6531e2cb398358",
+      "path": "plan.json",
+      "redactions": {},
+      "rendered_sha256": "1090be06830dc4fdb58d1604e577e700b50f49cb05572401a07addf0ecdd7f57",
+      "source": "plan.json.gz"
+    },
+    {
+      "bytes": 1445172,
+      "original_gzip_layers": 1,
+      "original_sha256": "dc3acfb364540e497991e96bb3dd78a7a5e4a3f644642c25e38c9538333e4ab3",
+      "path": "generated-changes.json",
+      "redactions": {},
+      "rendered_sha256": "887f76617254416f07b7e70ece415fdadcf6a9f8f61a87ed60cab957f79b4e5e",
+      "source": "new-change-summary.json.gz"
+    },
+    {
+      "bytes": 11357,
+      "original_gzip_layers": 0,
+      "original_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "path": "CORPUS-LICENSE.txt",
+      "redactions": {},
+      "rendered_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "LICENSE"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R001",
+  "schema": 1,
+  "tier": "accepted kernel",
+  "title": "openai/math Nonvanishing, Stage 1"
+}

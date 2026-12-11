@@ -1,0 +1,149 @@
+{
+  "checkpoint_sha256": "0f05e97130e556303aa1c6169968ef25bd793dc0d11d384581d01a406d01fb8e",
+  "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+  "compiler": "leanprover/lean4:v4.33.0-rc2",
+  "dependency_manifest": {
+    "lakeDir": ".lake",
+    "name": "Zeta23",
+    "packages": [
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "plausible",
+        "rev": "123d15766ba49356c02ebad2a4462dfe12d79899",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "LeanSearchClient",
+        "rev": "f5c090429dff3cf66cb65562526c9ea6e8edfbcb",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "importGraph",
+        "rev": "bb3469a87774349fe01898d8bf2fc6a1ce6411ca",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "proofwidgets",
+        "rev": "222c58dad7706a6e7cae46c0edd65ea881d3ee27",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "master",
+        "manifestFile": "lake-manifest.json",
+        "name": "aesop",
+        "rev": "7db8190085343afde2f5d2cdcc9bac719b6ec02c",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "master",
+        "manifestFile": "lake-manifest.json",
+        "name": "Qq",
+        "rev": "ef42f8944eaf5b6cbfbe75d1917d824c7dd6cf33",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "batteries",
+        "rev": "76e1c118b0700b4ceafe99532e887d6431625e1a",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "v4.33.0-rc2",
+        "manifestFile": "lake-manifest.json",
+        "name": "Cli",
+        "rev": "1319485273bf87833fa472afbcefdedecb16b45f",
+        "scope": "leanprover",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "inherited": false,
+        "inputRev": "51e6992efd06126df61a496bebf8f49482a4e129",
+        "manifestFile": "lake-manifest.json",
+        "name": "mathlib",
+        "rev": "51e6992efd06126df61a496bebf8f49482a4e129",
+        "scope": "",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      }
+    ],
+    "packagesDir": ".lake/packages",
+    "version": "1.2.0"
+  },
+  "identity": {
+    "input": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/formal-math/zeta23",
+    "jobs": 3,
+    "memory_gib": 30,
+    "subdir": "",
+    "targets": [
+      "two_thirds_on_critical_line",
+      "two_thirds_on_critical_line_cumulative",
+      "two_thirds_simple_on_critical_line",
+      "two_thirds_simple_on_critical_line_cumulative",
+      "five_sixths_distinct",
+      "five_sixths_distinct_cumulative",
+      "montgomery_taylor_on_critical_line",
+      "montgomery_taylor_simple_on_critical_line_mult",
+      "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+      "montgomery_taylor_distinct_mult",
+      "montgomery_taylor_distinct_mult_cumulative",
+      "dirichlet_two_thirds_on_critical_line",
+      "dirichlet_two_thirds_simple_on_critical_line",
+      "dirichlet_five_sixths_distinct",
+      "dirichlet_montgomery_taylor_on_critical_line",
+      "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+      "dirichlet_montgomery_taylor_distinct_mult"
+    ]
+  },
+  "repository": "anthropics/formal-math",
+  "reproduce": "proof-reducer trim https://github.com/anthropics/formal-math.git@6bb031d7ecd6f25331359cd20e5d4333f389da9b --subdir zeta23 --target two_thirds_on_critical_line --target two_thirds_on_critical_line_cumulative --target two_thirds_simple_on_critical_line --target two_thirds_simple_on_critical_line_cumulative --target five_sixths_distinct --target five_sixths_distinct_cumulative --target montgomery_taylor_on_critical_line --target montgomery_taylor_simple_on_critical_line_mult --target montgomery_taylor_simple_on_critical_line_mult_cumulative --target montgomery_taylor_distinct_mult --target montgomery_taylor_distinct_mult_cumulative --target dirichlet_two_thirds_on_critical_line --target dirichlet_two_thirds_simple_on_critical_line --target dirichlet_five_sixths_distinct --target dirichlet_montgomery_taylor_on_critical_line --target dirichlet_montgomery_taylor_simple_on_critical_line_mult --target dirichlet_montgomery_taylor_distinct_mult --out ./result",
+  "subdir": "zeta23"
+}
