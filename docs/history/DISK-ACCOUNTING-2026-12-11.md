@@ -202,3 +202,10 @@ The audit read and SHA-256 recorded **11,751 setup files / 57.240 GB** from base
 | `internal-growth.json` | 1,147,225 | `49e2b1cd6d6c4020646e41da594add657297146fdcaeecceefa4be7f240d9a94` |
 
 No approved erase has occurred, so the measured erase gain for this block is **0 bytes**.
+
+## Subsequent approved cleanup
+
+Os later authorized the proposed tiers and permanent retirement of the raw
+archive work. The [completed erase report](ERASE-2026-12-11.md) supersedes
+the proposal-only status above and records real free space per set. This
+original morning inventory remains an unchanged measurement snapshot.

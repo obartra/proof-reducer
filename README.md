@@ -87,7 +87,7 @@ Supported compiler pins: **4.33.0-rc2 (release candidate)**, 4.33.0, 4.33.1, 4.3
 
 Conservative instances, attributes, syntax, initialization and unmapped commands remain protected. `.ilean` constant references do not capture all namespace opens or elaboration effects; the build gate may restore statically eligible deletions. The method does not claim library API preservation for arbitrary non-target clients. [Comparison](docs/COMPARISON.md) and [technical report](docs/REPORT.md) include failures and scope limits.
 
-Production floors are 15 GB internal / 60 GB external plus shutdown reserves, with a 36 GiB RSS hard limit. Long external runs bind their volume identity and fail closed on disconnect. Estimated writes must fit before copy, build and export. APFS allocated folder sizes double-count shared clone blocks and do not measure reclaimable space. [History and disk proposal](docs/history/README.md); no proposed retained-data erase was performed.
+Production floors are 15 GB internal / 60 GB external plus shutdown reserves, with a 36 GiB RSS hard limit. Long external runs bind their volume identity and fail closed on disconnect. Estimated writes must fit before copy, build and export. APFS allocated folder sizes double-count shared clone blocks and do not measure reclaimable space. [History and approved disk cleanup](docs/history/README.md).
 
 ## Cite
 

@@ -1,3 +1,17 @@
+# RH archive: permanently retired
+
+On 2026-12-11, Os authorized erasing the archive checkpoints, receipts and
+workspaces. This work will not resume. The published R008 evidence bundle is
+retained locally and on the GitHub release; its rebuilt-kernel claim is
+unchanged. No completed full-baseline replay is claimed. A supported-pin
+4.33.1 dependency cache and SDK remain outside the erased archive trees.
+The running community RH rerun is separate and remains protected.
+
+The status and commands below are historical; **do not run them**. The erase
+report records completed sets and actual free-space changes.
+
+---
+
 # RH archive paused
 
 Paused 2026-12-10 00:15–00:20 UTC at Os's direction for v0.1 packaging.
