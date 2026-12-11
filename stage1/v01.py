@@ -112,6 +112,23 @@ def compiled_module_paths(adapter, root, paths, candidates):
     return {m:p for m,p in paths.items() if m in closure}
 
 
+def python_shims(state, runner):
+    """Build hooks must see the supported interpreter that runs this CLI."""
+    directory=state/'cache/python-bin'
+    runner.admit('python-build-hook-path',state,65536,basis='two interpreter aliases in the owned run cache')
+    directory.mkdir(exist_ok=True)
+    interpreter=Path(sys.executable).resolve()
+    for name in ('python3','python'):
+        link=directory/name
+        if link.is_symlink():
+            if link.resolve()!=interpreter:
+                raise ValueError('Resume requires the original Python interpreter')
+        elif link.exists():
+            raise ValueError('Interpreter alias path is not an owned symlink')
+        else:link.symlink_to(interpreter)
+    return directory
+
+
 def compiler_pin(project):
     pin = (project / 'lean-toolchain').read_text().strip()
     if pin not in SUPPORTED:
@@ -309,6 +326,9 @@ class Pipeline:
             fcntl.flock(self.heavy_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise ValueError('Another proof-reducer heavy job holds '+str(lockpath)) from exc
+        # An absolute CLI Python path need not be the ambient `python3` (macOS
+        # can still expose 3.9). Project cache hooks often invoke python3 -I.
+        os.environ['PATH']=str(python_shims(self.state,self.runner))+os.pathsep+os.environ['PATH']
         self.started = time.time()
         self.active_runner = self.runner
         def stop(*args):

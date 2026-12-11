@@ -152,6 +152,23 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(set(subset),{'Root','Dep'})
             self.assertNotIn('Unused',subset)
 
+    def test_cache_hook_uses_cli_python_with_an_older_ambient_python(self):
+        from .v01 import python_shims
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);(state/'cache').mkdir();ambient=state/'ambient';ambient.mkdir()
+            old=ambient/'python3';old.write_text('#!/bin/sh\necho old-system-python\nexit 23\n');old.chmod(0o755)
+            class Admission:
+                def admit(self,*args,**kwargs):pass
+            aliases=python_shims(state,Admission())
+            env=dict(os.environ,PATH=str(aliases)+os.pathsep+str(ambient))
+            probe=subprocess.run(['python3','-I','-c','import sys; assert sys.version_info >= (3,11); print(sys.version_info[:2])'],env=env,capture_output=True,text=True)
+            self.assertEqual(probe.returncode,0,probe.stderr)
+            self.assertNotIn('old-system-python',probe.stdout)
+            self.assertEqual((aliases/'python3').resolve(),Path(sys.executable).resolve())
+            self.assertEqual(python_shims(state,Admission()),aliases)
+            (aliases/'python').unlink();(aliases/'python').write_text('not an owned alias')
+            with self.assertRaisesRegex(ValueError,'owned symlink'):python_shims(state,Admission())
+
     def test_compiler_registry_is_cli_interface(self):
         from .adapter import COMPILERS, ExportKernelAdapter
         from .v01 import SUPPORTED
