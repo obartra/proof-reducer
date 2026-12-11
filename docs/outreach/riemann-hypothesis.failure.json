@@ -1,0 +1,24 @@
+{
+  "project": "leanprover-community/riemann-hypothesis",
+  "input_commit": "ad8a6291bfa0daef125ed7b088adfa11a0722a19",
+  "compiler": "4.37.0-rc1",
+  "runtime_commit": "2956ed38436e2187c4fc0f58f1ad7ed9e9515b3b",
+  "complete": false,
+  "phase": "baseline",
+  "baseline_kernel_gate_passed": false,
+  "removable_commands": null,
+  "patch_count": null,
+  "error": "wall budget exhausted",
+  "cache_hook_exit_code": 1,
+  "cache_hook_seconds": 3.132402707997244,
+  "cache_hook_error": "lake exe cache get needs Python 3.11 or newer on PATH",
+  "fallback": "automatic source build",
+  "source_build_seconds": 3750.9687613749993,
+  "source_build_exit_code": -15,
+  "receipts_sha256": {
+    "1796950645515795000-mathlib-cache.json": "2157c528436c1247050e47de8ed7a7c8fdb1453738f67617f74463c9145ad8e6",
+    "1796950648651612000-build-modules.json": "e36aeb16b095064345c644b62af7604cbe551c0dce6497d0a9906cb59716658e",
+    "checkpoint.json": "a57418b5c8228707034cb3ba38dab3cc1563a49ade334929ac81dd89708c24de"
+  },
+  "finding": "CLI ran under Python 3.13 but the project cache executable could not find Python >=3.11 by name. The launcher now supplies owned python3/python aliases to its exact interpreter for build hooks. The original failure is not relabelled as a successful rerun."
+}

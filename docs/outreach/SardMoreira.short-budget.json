@@ -1,0 +1,23 @@
+{
+  "input_commit": "2786449df1be8e744079aec91b2fdc7e9715264b",
+  "status": "kernel-gated unchanged result; no deletion trial admitted",
+  "complete": true,
+  "gate_tier": "kernel",
+  "source_files": 23,
+  "source_lines_before": 3823,
+  "source_lines_after": 3823,
+  "source_tokens_before": 43385,
+  "source_tokens_after": 43385,
+  "accepted_commands": 0,
+  "rebuild_trials": 0,
+  "patch_count": 0,
+  "wall_seconds": 2659.610155582428,
+  "peak_rss_bytes": 9229860864,
+  "withdrawals_by_reason": {
+    "not enough reserved time for rebuild and full gate": 75,
+    "reserved final build and full gate do not fit": 68
+  },
+  "report_sha256": "c963d3b9b1a6273c8592ae50a2dbc8aae86960434c6e5e4e0b2dd4f812212dc9",
+  "patch_gate_sha256": "e5088f764a41b33c247f0e6cbcad5363202d75cad5079ddd0d5638603baf4682",
+  "finding": "The operator-selected under-two-hour budget is smaller than the fixed 7200-second rebuild plus 3600-second gate reserve (plus inventory/reporting). This measures admission refusal, not the necessity of the 68 report candidates. A corrective run uses the normal 43200-second command budget; no source or gate is changed."
+}

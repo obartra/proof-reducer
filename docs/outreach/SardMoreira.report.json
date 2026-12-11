@@ -1,0 +1,2444 @@
+{
+  "baseline_gate_tier": "kernel",
+  "complete": true,
+  "declaration_count": 68,
+  "error": null,
+  "free_after": {
+    "internal": 104541143040,
+    "workspace": 252163973120
+  },
+  "free_before": {
+    "internal": 104960438272,
+    "workspace": 262093344768
+  },
+  "gate_tier": null,
+  "generated_family_classification": {
+    "absent_commands": 0,
+    "canonical_live_classes": {
+      "A": {
+        "assigned_compiled_records": 70,
+        "commands": 68,
+        "leanlean_tokens": 7237,
+        "lines": 576
+      },
+      "B": {
+        "assigned_compiled_records": 0,
+        "commands": 0,
+        "leanlean_tokens": 0,
+        "lines": 0
+      },
+      "C": {
+        "assigned_compiled_records": 41,
+        "commands": 7,
+        "leanlean_tokens": 822,
+        "lines": 60
+      }
+    },
+    "cohort": "all-A",
+    "cohort_live_classes": {
+      "A": {
+        "assigned_compiled_records": 70,
+        "commands": 68,
+        "leanlean_tokens": 7237,
+        "lines": 576
+      },
+      "B": {
+        "assigned_compiled_records": 0,
+        "commands": 0,
+        "leanlean_tokens": 0,
+        "lines": 0
+      },
+      "C": {
+        "assigned_compiled_records": 41,
+        "commands": 7,
+        "leanlean_tokens": 822,
+        "lines": 60
+      }
+    },
+    "dropped_edge_kinds": {
+      "other:potential_generated_realization": 25
+    },
+    "dropped_edges": [
+      {
+        "edge": {
+          "consumer": 2,
+          "evidence": {
+            "base_name": "Moreira2001.chartImplicitData",
+            "column_utf16": 5,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.ilean",
+            "ilean_sha256": "a75ee052e5e27e022024b80fbd5269f34e3348217ea42fda362b90f83aa8a2fa",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 1966,
+            "reference_start": 1949,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": true,
+                "key": [
+                  "Moreira2001",
+                  "chartImplicitData",
+                  "eq_1"
+                ],
+                "source_owner_command": 2
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "Moreira2001",
+                  "chartImplicitData",
+                  "congr_simp"
+                ],
+                "source_owner_command": 2
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 49,
+          "module": "SardMoreira.Chart",
+          "path": "SardMoreira/Chart.lean",
+          "producer": 3,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 44
+      },
+      {
+        "edge": {
+          "consumer": 2,
+          "evidence": {
+            "base_name": "Moreira2001.chartImplicitData",
+            "column_utf16": 15,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.ilean",
+            "ilean_sha256": "a75ee052e5e27e022024b80fbd5269f34e3348217ea42fda362b90f83aa8a2fa",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 2465,
+            "reference_start": 2448,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": true,
+                "key": [
+                  "Moreira2001",
+                  "chartImplicitData",
+                  "eq_1"
+                ],
+                "source_owner_command": 2
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "Moreira2001",
+                  "chartImplicitData",
+                  "congr_simp"
+                ],
+                "source_owner_command": 2
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 58,
+          "module": "SardMoreira.Chart",
+          "path": "SardMoreira/Chart.lean",
+          "producer": 4,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 45
+      },
+      {
+        "edge": {
+          "consumer": 54,
+          "evidence": {
+            "base_name": "FormalMultilinearSeries.taylorLeftInv",
+            "column_utf16": 42,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.ilean",
+            "ilean_sha256": "de2129ee5a2e1ad1e48c73adb27432e90ae7b97c5527326290621501623cfb71",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 5434,
+            "reference_start": 5421,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "FormalMultilinearSeries",
+                  "taylorLeftInv",
+                  "eq_1"
+                ],
+                "source_owner_command": 54
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 125,
+          "module": "SardMoreira.ContDiff",
+          "path": "SardMoreira/ContDiff.lean",
+          "producer": 54,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 46
+      },
+      {
+        "edge": {
+          "consumer": 54,
+          "evidence": {
+            "base_name": "FormalMultilinearSeries.taylorLeftInv",
+            "column_utf16": 38,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.ilean",
+            "ilean_sha256": "de2129ee5a2e1ad1e48c73adb27432e90ae7b97c5527326290621501623cfb71",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 10865,
+            "reference_start": 10852,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "FormalMultilinearSeries",
+                  "taylorLeftInv",
+                  "eq_1"
+                ],
+                "source_owner_command": 54
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 232,
+          "module": "SardMoreira.ContDiff",
+          "path": "SardMoreira/ContDiff.lean",
+          "producer": 66,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 47
+      },
+      {
+        "edge": {
+          "consumer": 81,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphProd",
+            "column_utf16": 7,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 6257,
+            "reference_start": 6230,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "congr_simp"
+                ],
+                "source_owner_command": 81
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "eq_1"
+                ],
+                "source_owner_command": 81
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 145,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 83,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 48
+      },
+      {
+        "edge": {
+          "consumer": 81,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphProd",
+            "column_utf16": 8,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 6848,
+            "reference_start": 6821,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "congr_simp"
+                ],
+                "source_owner_command": 81
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "eq_1"
+                ],
+                "source_owner_command": 81
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 160,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 86,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 49
+      },
+      {
+        "edge": {
+          "consumer": 81,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphProd",
+            "column_utf16": 18,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 7266,
+            "reference_start": 7239,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "congr_simp"
+                ],
+                "source_owner_command": 81
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "eq_1"
+                ],
+                "source_owner_command": 81
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 167,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 87,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 50
+      },
+      {
+        "edge": {
+          "consumer": 81,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphProd",
+            "column_utf16": 18,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 7571,
+            "reference_start": 7544,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "congr_simp"
+                ],
+                "source_owner_command": 81
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "eq_1"
+                ],
+                "source_owner_command": 81
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 172,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 88,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 51
+      },
+      {
+        "edge": {
+          "consumer": 81,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphProd",
+            "column_utf16": 26,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 8369,
+            "reference_start": 8342,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "congr_simp"
+                ],
+                "source_owner_command": 81
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "eq_1"
+                ],
+                "source_owner_command": 81
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 186,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 91,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 52
+      },
+      {
+        "edge": {
+          "consumer": 81,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphProd",
+            "column_utf16": 42,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 9271,
+            "reference_start": 9244,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "congr_simp"
+                ],
+                "source_owner_command": 81
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "eq_1"
+                ],
+                "source_owner_command": 81
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 202,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 92,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 53
+      },
+      {
+        "edge": {
+          "consumer": 81,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphProd",
+            "column_utf16": 9,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 10938,
+            "reference_start": 10911,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "congr_simp"
+                ],
+                "source_owner_command": 81
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphProd",
+                  "eq_1"
+                ],
+                "source_owner_command": 81
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 236,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 94,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 54
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 7,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 10888,
+            "reference_start": 10853,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 235,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 94,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 55
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 7,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 11465,
+            "reference_start": 11430,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 248,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 96,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 56
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 8,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 11677,
+            "reference_start": 11642,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 253,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 97,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 57
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 8,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 11859,
+            "reference_start": 11824,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 258,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 98,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 58
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 26,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 12232,
+            "reference_start": 12197,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 267,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 100,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 59
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 42,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 12956,
+            "reference_start": 12921,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 279,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 102,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 60
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 16,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 13744,
+            "reference_start": 13709,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 291,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 103,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 61
+      },
+      {
+        "edge": {
+          "consumer": 93,
+          "evidence": {
+            "base_name": "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer",
+            "column_utf16": 9,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.ilean",
+            "ilean_sha256": "520896ed772b3fe8168ef47e71c83f6b3bd507db579f3a5d3ecba0fd31f9e793",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 15836,
+            "reference_start": 15801,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "HasStrictFDerivAt",
+                  "toOpenPartialHomeomorphRangeProdKer",
+                  "congr_simp"
+                ],
+                "source_owner_command": 93
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 347,
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "SardMoreira/ImplicitFunction.lean",
+          "producer": 109,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 62
+      },
+      {
+        "edge": {
+          "consumer": 214,
+          "evidence": {
+            "base_name": "ImplicitFunctionData.parametric",
+            "column_utf16": 5,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.ilean",
+            "ilean_sha256": "a320a5151c8611d23a09a7df5fd3f4b30652003c880e0b5576f16af3539892a1",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 7927,
+            "reference_start": 7917,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "eq_1"
+                ],
+                "source_owner_command": 214
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "congr_simp"
+                ],
+                "source_owner_command": 214
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 188,
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+          "producer": 215,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 63
+      },
+      {
+        "edge": {
+          "consumer": 214,
+          "evidence": {
+            "base_name": "ImplicitFunctionData.parametric",
+            "column_utf16": 5,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.ilean",
+            "ilean_sha256": "a320a5151c8611d23a09a7df5fd3f4b30652003c880e0b5576f16af3539892a1",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 8468,
+            "reference_start": 8458,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "eq_1"
+                ],
+                "source_owner_command": 214
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "congr_simp"
+                ],
+                "source_owner_command": 214
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 197,
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+          "producer": 216,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 64
+      },
+      {
+        "edge": {
+          "consumer": 214,
+          "evidence": {
+            "base_name": "ImplicitFunctionData.parametric",
+            "column_utf16": 15,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.ilean",
+            "ilean_sha256": "a320a5151c8611d23a09a7df5fd3f4b30652003c880e0b5576f16af3539892a1",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 9071,
+            "reference_start": 9061,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "eq_1"
+                ],
+                "source_owner_command": 214
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "congr_simp"
+                ],
+                "source_owner_command": 214
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 206,
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+          "producer": 217,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 65
+      },
+      {
+        "edge": {
+          "consumer": 214,
+          "evidence": {
+            "base_name": "ImplicitFunctionData.parametric",
+            "column_utf16": 15,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.ilean",
+            "ilean_sha256": "a320a5151c8611d23a09a7df5fd3f4b30652003c880e0b5576f16af3539892a1",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 9791,
+            "reference_start": 9781,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "eq_1"
+                ],
+                "source_owner_command": 214
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "congr_simp"
+                ],
+                "source_owner_command": 214
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 217,
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+          "producer": 218,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 66
+      },
+      {
+        "edge": {
+          "consumer": 214,
+          "evidence": {
+            "base_name": "ImplicitFunctionData.parametric",
+            "column_utf16": 15,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.ilean",
+            "ilean_sha256": "a320a5151c8611d23a09a7df5fd3f4b30652003c880e0b5576f16af3539892a1",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 10461,
+            "reference_start": 10451,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "eq_1"
+                ],
+                "source_owner_command": 214
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "congr_simp"
+                ],
+                "source_owner_command": 214
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 227,
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+          "producer": 219,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 67
+      },
+      {
+        "edge": {
+          "consumer": 214,
+          "evidence": {
+            "base_name": "ImplicitFunctionData.parametric",
+            "column_utf16": 15,
+            "ilean_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.ilean",
+            "ilean_sha256": "a320a5151c8611d23a09a7df5fd3f4b30652003c880e0b5576f16af3539892a1",
+            "reason": "possible source creator of a retained generated family in its frozen canonical module; potential dependency, not individual necessity",
+            "reference_end": 11133,
+            "reference_start": 11123,
+            "retained_helpers": [
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "eq_1"
+                ],
+                "source_owner_command": 214
+              },
+              {
+                "foreign": false,
+                "in_cone": false,
+                "key": [
+                  "ImplicitFunctionData",
+                  "parametric",
+                  "congr_simp"
+                ],
+                "source_owner_command": 214
+              }
+            ]
+          },
+          "kind": "other:potential_generated_realization",
+          "line": 237,
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+          "producer": 220,
+          "strippable": false,
+          "where": "other",
+          "where_detail": "other:potential_generated_realization"
+        },
+        "frozen_edge_index": 68
+      }
+    ],
+    "kept_cohort_anchor_ids": [],
+    "note": "classification only; no generated constant is exempted from the unchanged inventory/kernel gate",
+    "proposed": {
+      "assigned_compiled_records": 70,
+      "commands": 68,
+      "leanlean_tokens": 7237,
+      "lines": 576
+    },
+    "proposed_command_ids": [
+      3,
+      41,
+      44,
+      45,
+      62,
+      66,
+      70,
+      72,
+      74,
+      83,
+      86,
+      87,
+      88,
+      91,
+      92,
+      94,
+      96,
+      97,
+      98,
+      100,
+      102,
+      103,
+      109,
+      110,
+      111,
+      113,
+      114,
+      117,
+      124,
+      131,
+      132,
+      142,
+      145,
+      166,
+      181,
+      183,
+      184,
+      185,
+      187,
+      188,
+      196,
+      197,
+      199,
+      205,
+      216,
+      217,
+      218,
+      219,
+      220,
+      222,
+      225,
+      226,
+      229,
+      230,
+      231,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+    ],
+    "retained_previous_A": {
+      "assigned_compiled_records": 47,
+      "commands": 47,
+      "leanlean_tokens": 5376,
+      "lines": 433
+    },
+    "rule": "generated-family-source-reference-v1",
+    "schema": 1
+  },
+  "input_commit": "2786449df1be8e744079aec91b2fdc7e9715264b",
+  "input_edited": false,
+  "interventions": [],
+  "keep": [],
+  "limitation": "Source reference data can omit namespace opens and elaboration dependencies. Candidates are not verified removals; only gated patches are verified.",
+  "minimum_free_bytes": 252163567616,
+  "minimum_internal_free_bytes": 104539578368,
+  "mode": "report",
+  "passes": [
+    {
+      "gate_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/baseline-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "cc0e59d59557408a0ca5d7a314d03a14f995b4104a422149c8adbdc234919e95",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${WORK_ROOT}/stage1-runs/v02-1210/outreach/runtime-v1/stage1/Native.lean",
+            "analyze",
+            "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/baseline-01/evidence/000051-target-audit-request.json",
+            "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/baseline-01/evidence/000050-target-audit.json"
+          ],
+          "evidence": "000050-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796945115157376000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 253509365760,
+          "peak_rss_bytes": 8508276736,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 22.82918066700222
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "baseline",
+      "provenance_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/baseline-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 609,
+            "files": 19,
+            "known_compiled_declarations": 609,
+            "leanlean_tokens": 40239,
+            "lines": 3513,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 609,
+            "files": 19,
+            "known_compiled_declarations": 609,
+            "leanlean_tokens": 40239,
+            "lines": 3513,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 1574.3172233104706
+    },
+    {
+      "gate_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/cone-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "23859401f21cd295046a43a31885f5cf64c4e1a574f4559ec894bbe684afbe43",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${WORK_ROOT}/stage1-runs/v02-1210/outreach/runtime-v1/stage1/Native.lean",
+            "analyze",
+            "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/baseline-01/evidence/000051-target-audit-request.json",
+            "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/baseline-01/evidence/000050-target-audit.json"
+          ],
+          "evidence": "000050-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796945115157376000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 253509365760,
+          "peak_rss_bytes": 8508276736,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 22.82918066700222
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "cone",
+      "provenance_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/passes/cone-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 609,
+            "files": 19,
+            "known_compiled_declarations": 609,
+            "leanlean_tokens": 40239,
+            "lines": 3513,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": -46,
+            "files": -4,
+            "leanlean_tokens": -3146,
+            "lines": -310
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 381.235102891922
+    }
+  ],
+  "peak_rss_bytes": 9199157248,
+  "proposal_gate_tier": null,
+  "provenance_map_path": "${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report.proof-reducer/provenance-map.json",
+  "removable_commands": 68,
+  "removable_declarations": [
+    {
+      "command_id": 3,
+      "file": "SardMoreira/Chart.lean",
+      "kind": "theorem",
+      "line_end": 52,
+      "line_start": 46,
+      "lines": 7,
+      "module": "SardMoreira.Chart",
+      "names": [
+        "Moreira2001.chartImplicitData_rightDeriv_apply_ker"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 118
+    },
+    {
+      "command_id": 41,
+      "file": "SardMoreira/ConstantRank.lean",
+      "kind": "theorem",
+      "line_end": 136,
+      "line_start": 47,
+      "lines": 82,
+      "module": "SardMoreira.ConstantRank",
+      "names": [
+        "HasStrictFDerivAt.eventually_apply_toOpenPartialHomeomorphRangeProdKer_symm_eq"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 1020
+    },
+    {
+      "command_id": 44,
+      "file": "SardMoreira/ContDiff.lean",
+      "kind": "theorem",
+      "line_end": 30,
+      "line_start": 27,
+      "lines": 4,
+      "module": "SardMoreira.ContDiff",
+      "names": [
+        "fderiv_curry"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 60
+    },
+    {
+      "command_id": 45,
+      "file": "SardMoreira/ContDiff.lean",
+      "kind": "theorem",
+      "line_end": 38,
+      "line_start": 35,
+      "lines": 4,
+      "module": "SardMoreira.ContDiff",
+      "names": [
+        "ContDiffOn.continuousAt_iteratedFDerivWithin"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 51
+    },
+    {
+      "command_id": 62,
+      "file": "SardMoreira/ContDiff.lean",
+      "kind": "theorem",
+      "line_end": 177,
+      "line_start": 174,
+      "lines": 4,
+      "module": "SardMoreira.ContDiff",
+      "names": [
+        "OpenPartialHomeomorph.injective_fderiv_symm"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 50
+    },
+    {
+      "command_id": 66,
+      "file": "SardMoreira/ContDiff.lean",
+      "kind": "theorem",
+      "line_end": 243,
+      "line_start": 228,
+      "lines": 16,
+      "module": "SardMoreira.ContDiff",
+      "names": [
+        "OpenPartialHomeomorph.iteratedFDeriv_symm_eq_taylorLeftInv"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 190
+    },
+    {
+      "command_id": 70,
+      "file": "SardMoreira/ContinuousMultilinearMap.lean",
+      "kind": "theorem",
+      "line_end": 22,
+      "line_start": 19,
+      "lines": 4,
+      "module": "SardMoreira.ContinuousMultilinearMap",
+      "names": [
+        "ContinuousMultilinearMap.prod_add_prod"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 48
+    },
+    {
+      "command_id": 72,
+      "file": "SardMoreira/ContinuousMultilinearMap.lean",
+      "kind": "theorem",
+      "line_end": 43,
+      "line_start": 40,
+      "lines": 4,
+      "module": "SardMoreira.ContinuousMultilinearMap",
+      "names": [
+        "ContinuousMultilinearMap.prod_sub_prod"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 48
+    },
+    {
+      "command_id": 74,
+      "file": "SardMoreira/ContinuousMultilinearMap.lean",
+      "kind": "theorem",
+      "line_end": 57,
+      "line_start": 52,
+      "lines": 6,
+      "module": "SardMoreira.ContinuousMultilinearMap",
+      "names": [
+        "ContinuousMultilinearMap.compContinuousLinearMap_sub"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 89
+    },
+    {
+      "command_id": 83,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 146,
+      "line_start": 144,
+      "lines": 3,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.toOpenPartialHomeomorphProd_apply"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 29
+    },
+    {
+      "command_id": 86,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 162,
+      "line_start": 159,
+      "lines": 4,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.toOpenPartialHomeomorphProd_symm_apply_self"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 43
+    },
+    {
+      "command_id": 87,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 169,
+      "line_start": 164,
+      "lines": 4,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.apply_apply_toOpenPartialHomeomorphProd_symm"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 61
+    },
+    {
+      "command_id": 88,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 174,
+      "line_start": 171,
+      "lines": 4,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.apply_toOpenPartialHomeomorphProd_symm"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 58
+    },
+    {
+      "command_id": 91,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 193,
+      "line_start": 185,
+      "lines": 9,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.hasStrictFDerivAt_toOpenPartialHomeomorphProd_symm"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 90
+    },
+    {
+      "command_id": 92,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 206,
+      "line_start": 195,
+      "lines": 7,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.hasStrictFDerivAt_comp_toOpenPartialHomeomorphProd_symm"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 99
+    },
+    {
+      "command_id": 94,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 239,
+      "line_start": 234,
+      "lines": 6,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer_eq_prod"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 29
+    },
+    {
+      "command_id": 96,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 250,
+      "line_start": 247,
+      "lines": 4,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer_apply"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 32
+    },
+    {
+      "command_id": 97,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 255,
+      "line_start": 252,
+      "lines": 4,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer_apply_fst"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 28
+    },
+    {
+      "command_id": 98,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 259,
+      "line_start": 257,
+      "lines": 3,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.toOpenPartialHomeomorphRangeProdKer_apply_snd"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 25
+    },
+    {
+      "command_id": 100,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 269,
+      "line_start": 266,
+      "lines": 4,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.hasStrictFDerivAt_toOpenPartialHomeomorphRangeProdKer"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 31
+    },
+    {
+      "command_id": 102,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 285,
+      "line_start": 275,
+      "lines": 8,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.prodEquivOfIsTopCompl_symm_apply_toOpenPartialHomeomorphRangeProdKer_symm"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 85
+    },
+    {
+      "command_id": 103,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 296,
+      "line_start": 287,
+      "lines": 8,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.hasStrictFDerivAt_projectionOntoL_toOpenPartialHomeomorphRangeProdKer_symm"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 58
+    },
+    {
+      "command_id": 109,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 348,
+      "line_start": 343,
+      "lines": 6,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.toOpenPartialHomeomorphOfFredholmPackage_eq"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 31
+    },
+    {
+      "command_id": 110,
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "kind": "theorem",
+      "line_end": 400,
+      "line_start": 364,
+      "lines": 33,
+      "module": "SardMoreira.ImplicitFunction",
+      "names": [
+        "HasStrictFDerivAt.exists_eq_add_of_ker_eq_bot"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 368
+    },
+    {
+      "command_id": 111,
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "kind": "theorem",
+      "line_end": 27,
+      "line_start": 25,
+      "lines": 3,
+      "module": "SardMoreira.LebesgueDensity",
+      "names": [
+        "absolutelyContinuous_volumeIoiPow_left"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 18
+    },
+    {
+      "command_id": 113,
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "kind": "theorem",
+      "line_end": 56,
+      "line_start": 46,
+      "lines": 11,
+      "module": "SardMoreira.LebesgueDensity",
+      "names": [
+        "MeasurableEmbedding.quasiMeasurePreserving_iff_comap"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 98
+    },
+    {
+      "command_id": 114,
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "kind": "theorem",
+      "line_end": 61,
+      "line_start": 58,
+      "lines": 4,
+      "module": "SardMoreira.LebesgueDensity",
+      "names": [
+        "MeasureTheory.QuasiMeasurePreserving.subtypeVal_volumeIoiPow"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 29
+    },
+    {
+      "command_id": 117,
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "kind": "theorem",
+      "line_end": 132,
+      "line_start": 97,
+      "lines": 28,
+      "module": "SardMoreira.LebesgueDensity",
+      "names": [
+        "exists_absolutelyContinuous_forall_pos_exists_lt_gt"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 284
+    },
+    {
+      "command_id": 124,
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "kind": "theorem",
+      "line_end": 364,
+      "line_start": 361,
+      "lines": 4,
+      "module": "SardMoreira.LebesgueDensity",
+      "names": [
+        "Metric.biInter_lt_rat_closedBall"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 56
+    },
+    {
+      "command_id": 131,
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "kind": "theorem",
+      "line_end": 496,
+      "line_start": 483,
+      "lines": 12,
+      "module": "SardMoreira.LebesgueDensity",
+      "names": [
+        "MeasurableSet.setOf_tendsto_measure_inter_closedBall_div"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 172
+    },
+    {
+      "command_id": 132,
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "kind": "theorem",
+      "line_end": 511,
+      "line_start": 498,
+      "lines": 13,
+      "module": "SardMoreira.LebesgueDensity",
+      "names": [
+        "Besicovitch.ae_tendsto_measure_sectl_inter_closedBall_div"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 170
+    },
+    {
+      "command_id": 142,
+      "file": "SardMoreira/LocalEstimates.lean",
+      "kind": "theorem",
+      "line_end": 18,
+      "line_start": 15,
+      "lines": 4,
+      "module": "SardMoreira.LocalEstimates",
+      "names": [
+        "UniformSpace.Completion.hasFDerivAt_coe"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 70
+    },
+    {
+      "command_id": 145,
+      "file": "SardMoreira/LocalEstimates.lean",
+      "kind": "theorem",
+      "line_end": 183,
+      "line_start": 174,
+      "lines": 10,
+      "module": "SardMoreira.LocalEstimates",
+      "names": [
+        "isLittleO_norm_rpow_add_one_of_fderiv_of_density_point_of_apply_eq_zero"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 189
+    },
+    {
+      "command_id": 166,
+      "file": "SardMoreira/MeasureBallSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 36,
+      "line_start": 33,
+      "lines": 4,
+      "module": "SardMoreira.MeasureBallSemicontinuous",
+      "names": [
+        "continuousWithinAt_Iic_measure_ball"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 52
+    },
+    {
+      "command_id": 181,
+      "file": "SardMoreira/MeasureNNReal.lean",
+      "kind": "theorem",
+      "line_end": 14,
+      "line_start": 14,
+      "lines": 1,
+      "module": "SardMoreira.MeasureNNReal",
+      "names": [
+        "NNReal.volume_def"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 24
+    },
+    {
+      "command_id": 183,
+      "file": "SardMoreira/NormedSpace.lean",
+      "kind": "theorem",
+      "line_end": 12,
+      "line_start": 11,
+      "lines": 2,
+      "module": "SardMoreira.NormedSpace",
+      "names": [
+        "NNReal.norm_smul"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 35
+    },
+    {
+      "command_id": 184,
+      "file": "SardMoreira/NormedSpace.lean",
+      "kind": "theorem",
+      "line_end": 15,
+      "line_start": 14,
+      "lines": 2,
+      "module": "SardMoreira.NormedSpace",
+      "names": [
+        "NNReal.nnnorm_smul"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 37
+    },
+    {
+      "command_id": 185,
+      "file": "SardMoreira/NormedSpace.lean",
+      "kind": "theorem",
+      "line_end": 18,
+      "line_start": 17,
+      "lines": 2,
+      "module": "SardMoreira.NormedSpace",
+      "names": [
+        "NNReal.enorm_smul"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 37
+    },
+    {
+      "command_id": 187,
+      "file": "SardMoreira/NormedSpace.lean",
+      "kind": "theorem",
+      "line_end": 24,
+      "line_start": 23,
+      "lines": 2,
+      "module": "SardMoreira.NormedSpace",
+      "names": [
+        "NNReal.nndist_smul"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 42
+    },
+    {
+      "command_id": 188,
+      "file": "SardMoreira/NormedSpace.lean",
+      "kind": "theorem",
+      "line_end": 27,
+      "line_start": 26,
+      "lines": 2,
+      "module": "SardMoreira.NormedSpace",
+      "names": [
+        "NNReal.edist_smul"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 45
+    },
+    {
+      "command_id": 196,
+      "file": "SardMoreira/OuterMeasureDeriv.lean",
+      "kind": "lemma",
+      "line_end": 223,
+      "line_start": 184,
+      "lines": 32,
+      "module": "SardMoreira.OuterMeasureDeriv",
+      "names": [
+        "MeasureTheory.Measure.outerMeasure_null_of_forall_le_mul_ae_null"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 392
+    },
+    {
+      "command_id": 197,
+      "file": "SardMoreira/OuterMeasureDeriv.lean",
+      "kind": "lemma",
+      "line_end": 237,
+      "line_start": 225,
+      "lines": 12,
+      "module": "SardMoreira.OuterMeasureDeriv",
+      "names": [
+        "MeasureTheory.Measure.outerMeasure_null_of_null_of_forall_exists_le_mul"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 154
+    },
+    {
+      "command_id": 199,
+      "file": "SardMoreira/OuterMeasureDeriv.lean",
+      "kind": "lemma",
+      "line_end": 279,
+      "line_start": 261,
+      "lines": 6,
+      "module": "SardMoreira.OuterMeasureDeriv",
+      "names": [
+        "MeasureTheory.Measure.measure_image_le_mul"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 135
+    },
+    {
+      "command_id": 205,
+      "file": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "kind": "theorem",
+      "line_end": 55,
+      "line_start": 53,
+      "lines": 3,
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "names": [
+        "LinearMap.coprod_def"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 45
+    },
+    {
+      "command_id": 216,
+      "file": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "kind": "theorem",
+      "line_end": 199,
+      "line_start": 191,
+      "lines": 9,
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "names": [
+        "ImplicitFunctionData.rightDeriv_parametric_apply_ker"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 174
+    },
+    {
+      "command_id": 217,
+      "file": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "kind": "theorem",
+      "line_end": 210,
+      "line_start": 201,
+      "lines": 10,
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "names": [
+        "ImplicitFunctionData.fst_implicitFunction_parametric_eventuallyEq_fst_snd"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 179
+    },
+    {
+      "command_id": 218,
+      "file": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "kind": "theorem",
+      "line_end": 220,
+      "line_start": 212,
+      "lines": 9,
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "names": [
+        "ImplicitFunctionData.fst_implicitFunction_parametric_eventuallyEq_fst"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 163
+    },
+    {
+      "command_id": 219,
+      "file": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "kind": "theorem",
+      "line_end": 230,
+      "line_start": 222,
+      "lines": 9,
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "names": [
+        "ImplicitFunctionData.apply_implicitFunction_parametric_eventuallyEq_fst"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 171
+    },
+    {
+      "command_id": 220,
+      "file": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "kind": "theorem",
+      "line_end": 240,
+      "line_start": 232,
+      "lines": 9,
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "names": [
+        "ImplicitFunctionData.apply_implicitFunction_parametric_eventuallyEq_const"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 167
+    },
+    {
+      "command_id": 222,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 36,
+      "line_start": 12,
+      "lines": 25,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "HasFDerivWithinAt.of_local_leftInverse"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 383
+    },
+    {
+      "command_id": 225,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 59,
+      "line_start": 54,
+      "lines": 6,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "ContinuousLinearEquiv.map_nhdsWithin_eq"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 87
+    },
+    {
+      "command_id": 226,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 66,
+      "line_start": 61,
+      "lines": 6,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "ContinuousLinearEquiv.map_nhdsWithin_preimage_eq"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 92
+    },
+    {
+      "command_id": 229,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 101,
+      "line_start": 97,
+      "lines": 5,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "UniqueDiffOn.frequently_smallSets"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 88
+    },
+    {
+      "command_id": 230,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 107,
+      "line_start": 103,
+      "lines": 5,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "iteratedFDeriv_apply_congr_order"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 59
+    },
+    {
+      "command_id": 231,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 130,
+      "line_start": 109,
+      "lines": 22,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "iteratedFDerivWithin_comp_of_eventually"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 309
+    },
+    {
+      "command_id": 234,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 175,
+      "line_start": 163,
+      "lines": 13,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "OrderedFinpartition.length_eq_one_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 110
+    },
+    {
+      "command_id": 235,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 180,
+      "line_start": 177,
+      "lines": 4,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "OrderedFinpartition.length_eq_one_iff_exists"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 57
+    },
+    {
+      "command_id": 236,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 196,
+      "line_start": 182,
+      "lines": 15,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "OrderedFinpartition.partSize_eq_iff_length_eq_one"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 89
+    },
+    {
+      "command_id": 237,
+      "file": "SardMoreira/Unused.lean",
+      "kind": "theorem",
+      "line_end": 204,
+      "line_start": 198,
+      "lines": 7,
+      "module": "SardMoreira.Unused",
+      "names": [
+        "OrderedFinpartition.partSize_eq_iff_eq_single"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 54
+    },
+    {
+      "command_id": 238,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 16,
+      "line_start": 14,
+      "lines": 3,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuousWithinAt_toLower_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 18
+    },
+    {
+      "command_id": 239,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 20,
+      "line_start": 18,
+      "lines": 3,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuousWithinAt_toUpper_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 18
+    },
+    {
+      "command_id": 240,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 24,
+      "line_start": 22,
+      "lines": 3,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuousAt_toLower_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 16
+    },
+    {
+      "command_id": 241,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 28,
+      "line_start": 26,
+      "lines": 3,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuousAt_toUpper_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 16
+    },
+    {
+      "command_id": 242,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 32,
+      "line_start": 30,
+      "lines": 3,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuousOn_toLower_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 21
+    },
+    {
+      "command_id": 243,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 36,
+      "line_start": 34,
+      "lines": 3,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuousOn_toUpper_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 21
+    },
+    {
+      "command_id": 244,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 39,
+      "line_start": 38,
+      "lines": 2,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuous_toLower_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 21
+    },
+    {
+      "command_id": 245,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 42,
+      "line_start": 41,
+      "lines": 2,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "Topology.continuous_toUpper_comp_iff"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 21
+    },
+    {
+      "command_id": 246,
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "kind": "theorem",
+      "line_end": 51,
+      "line_start": 47,
+      "lines": 5,
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "names": [
+        "LowerSemicontinuousOn.exists_isMinOn'"
+      ],
+      "reason": "No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.",
+      "status": "candidate; requires patched-project build and kernel gate",
+      "tokens": 78
+    }
+  ],
+  "restores": [],
+  "resume_command": "proof-reducer report https://github.com/urkud/SardMoreira.git@2786449df1be8e744079aec91b2fdc7e9715264b --target dimH_image_le_sardMoreiraBound_of_finrank_le --out ${WORK_ROOT}/stage1-runs/v02-1210/outreach/SardMoreira-report --resume --jobs 3 --memory-gib 30 --max-seconds 5400 --build-growth-bytes 16000000000 --toolchain-dir ${WORK_ROOT}/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64",
+  "schema": 1,
+  "status": "done",
+  "target": [
+    "dimH_image_le_sardMoreiraBound_of_finrank_le"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "wall_seconds": 2965.2333991527557
+}

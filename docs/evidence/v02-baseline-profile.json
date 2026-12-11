@@ -13,5 +13,20 @@
   "kernel_replay_seconds": 49.121769374993164,
   "baseline_gate_sha256": "cc0e59d59557408a0ca5d7a314d03a14f995b4104a422149c8adbdc234919e95",
   "fix": "When every registered root-package module has already been explicitly built, index that complete local set directly; compute native import closure only for a narrower selected-root baseline. Builds, inventory, kernel replay, axioms and exact target statements are unchanged.",
-  "post_fix_speedup": "Not measured yet; no projection presented as an observed saving."
+  "post_fix_speedup": "Measured above; not a declaration saving.",
+  "post_fix_measurement": {
+    "runtime_commit": "2956ed38436e2187c4fc0f58f1ad7ed9e9515b3b",
+    "baseline_wall_seconds": 449.9442250728607,
+    "wall_speed_ratio": 3.498916389149204,
+    "target_statements_equal": true,
+    "kernel_export_sha256_before": [
+      "8b393b9056f425df74af7d6f874cdb6e36c0b558db0e3444bd0249e83a53ee6a"
+    ],
+    "kernel_export_sha256_after": [
+      "8b393b9056f425df74af7d6f874cdb6e36c0b558db0e3444bd0249e83a53ee6a"
+    ],
+    "gate_sha256": "48302e35fd00385d273f60c4fb6a872811e2613ab0b9e470c8f1485a116274d0",
+    "kernel_tier_passed": true,
+    "caveat": "Two independent cold workspaces on the same host and pin; wall times also include network and machine-load variation. Both gates run."
+  }
 }
