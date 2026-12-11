@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "Experimental; original path remains default",
+  "corpus": "Batteries",
+  "attempt": "merged prototype 1",
+  "source_commit": "2b40dd45eef9a4915cd68d57028bf88bb047da8a",
+  "original_accepted_commands": 11,
+  "proposed_commands": 13,
+  "accepted_commands": null,
+  "result": "Rejected after source build by exact unknown-record inventory check; no candidate gate tier",
+  "missing_name": "_private.Batteries.Data.List.Basic.0.List.transpose.pop",
+  "mechanism": "A local where helper had no .ilean declaration range. Its .ilean constant-reference definition selector identifies the exact enclosing List.transpose command, but the original mapping omitted its key.",
+  "correction": "Opt-in mapping requires compiled canonical ownership, a local constant definition reference, a previously mapped enclosing declaration, an in-command range and exact source spelling. It adds a source anchor and planned key; source and unknown inventory checks remain exact.",
+  "tests": "Foreign owner, forged parent, incorrect range or spelling stay unmapped. A mapped helper in the cone retains the whole command. Legacy mapper default is unchanged.",
+  "intervention_count": 1,
+  "sardmoreira_started": false,
+  "zeta23_started": false,
+  "raw_checkpoint_sha256": "3658420ce65797e6d573e953aae1f0cb0e252b9b4c2f60ed9956f89cba490bd3",
+  "cleanup": {
+    "files_erased": 16,
+    "external_free_before": 374866010112,
+    "external_free_after": 374868099072,
+    "internal_free_before": 110104072192,
+    "internal_free_after": 110104072192,
+    "preserved": "sources, setup, traces, logs, receipts, provenance, evidence, dependency caches and every result link"
+  },
+  "validation": "New frozen fixture and corpus rerun pending; no performance acceptance claim"
+}

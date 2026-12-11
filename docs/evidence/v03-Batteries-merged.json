@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "corpus": "Batteries",
+  "source_commit": "de84fedd90d43b44f93178bf840fabedd4bbb6de",
+  "baseline_mode": "explicit retained kernel baseline",
+  "baseline_build_included": false,
+  "baseline_gate_sha256": "f34f5b7dfbf00f93b57a3ddde109ab61b07585d8c2c3223453ca3867219e5cff",
+  "gate_tier": "kernel",
+  "exact_statement_diff": "pass",
+  "comparison": {
+    "accepted_criterion": "same removals or gated superset",
+    "extra_declaration_commands": 2,
+    "gate_tier": "kernel",
+    "matched": true,
+    "missing": [],
+    "new_declaration_commands": 13,
+    "new_whole_modules": 269,
+    "old_commands": 11,
+    "old_covered_by_whole_module": 0,
+    "old_explicitly_matched": 11
+  },
+  "closure": {
+    "after": {
+      "declarations": 557,
+      "files": 1,
+      "known_compiled_declarations": 557,
+      "leanlean_tokens": 6779,
+      "lines": 433,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 613,
+      "files": 1,
+      "known_compiled_declarations": 613,
+      "leanlean_tokens": 7719,
+      "lines": 495,
+      "modules_without_compiled_inventory": 0
+    },
+    "reduction": {
+      "declarations": 56,
+      "files": 0,
+      "leanlean_tokens": 940,
+      "lines": 62
+    }
+  },
+  "wall_seconds": 22.650981903076172,
+  "outer_process_seconds": 23.358851750000213,
+  "peak_rss_bytes": 2243559424,
+  "peak_memory_footprint_bytes": 1091664128,
+  "source_rebuilds": 1,
+  "restores": 0,
+  "generated_changes": {
+    "disappearance": 38
+  },
+  "generated_kinds": {
+    "_f": 9,
+    "_sunfold": 9,
+    "_unsafe_rec": 9,
+    "match_1": 10,
+    "match_3": 1
+  },
+  "implementation_interventions": 1,
+  "failed_trial_seconds": 22,
+  "evidence_sha256": {
+    "report.json": "0fe10bef2c3084f808fcf22b212a2816ab6547cf4e057b926bcb60592c583303",
+    "report.md": "2e74e36fdff878439429b1d0819d6981f9f18440e00f9812afb2adafcddefa16",
+    "gate.json": "34b308fd79b45c0e75f954cefaf3e68b65b6742978fd1082c178ba0ec2f979bf",
+    "plan.json": "c2edad5c3735cb52d1264c8efa70eb32d11cd8ec3a91c0cada4efc1a04f020ac",
+    "provenance.json": "4dcc7bbf943a22ac3f2c61daa1b37492f0fbf6f14a5f33403cbf004f19ddd4be",
+    "generated-inventory-expected.json": "49f9cdaf931eac8c61ac196e215c921e3a439ae8131bae115fc5d4dc10b93044",
+    "source-build-trials.json": "ed58f4157e970d4c713f98e3c38e6080c9b2a71df538d560ae62ea3cc4313cb2",
+    "initial-subtraction-receipt.json": "56df4cb7117e2df5aca83d417593aca4e3d2df0eb89234319890d4a5e8058264",
+    "initial-subtraction-output.json": "99a6999283c1fbf0ed615d1a663ecde2b9cd00eee527337c3a4545f2dadd13de",
+    "emitted-artifacts.json": "a787ca29b3f4244ed2989226ae8198975e53cf150fcef79a527126c056e06ef4"
+  },
+  "limitation": "Warm retained-baseline trial. Not a fresh end-to-end timing; all three corpora must match before changing the default."
+}
