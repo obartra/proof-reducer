@@ -145,6 +145,32 @@ def process_tree_rss(pid):
             return sum(rss for p, _, rss in rows if p in children)
 
 
+def darwin_footprint(pid):
+    """Owned-tree committed footprint, including pages compressed/swapped out.
+
+    rusage_info_v0 is the public macOS sys/resource.h layout: ri_uuid[16],
+    followed by ten uint64 fields; ri_phys_footprint is at byte offset 72.
+    Unlike resident size this detects the stock export checker's paged heap.
+    """
+    lib=ctypes.CDLL('/usr/lib/libproc.dylib',use_errno=True)
+    lib.proc_pid_rusage.argtypes=[ctypes.c_int,ctypes.c_int,ctypes.c_void_p]
+    lib.proc_listchildpids.argtypes=[ctypes.c_int,ctypes.c_void_p,ctypes.c_int]
+    seen=set();pending=[pid];total=0
+    while pending:
+        current=pending.pop()
+        if current in seen:continue
+        seen.add(current)
+        info=(ctypes.c_uint64*12)()
+        if lib.proc_pid_rusage(current,0,info)==0:total+=info[9]
+        children=(ctypes.c_int*256)()
+        count=lib.proc_listchildpids(current,children,ctypes.sizeof(children))
+        while count>=len(children):
+            children=(ctypes.c_int*(len(children)*2))()
+            count=lib.proc_listchildpids(current,children,ctypes.sizeof(children))
+        pending.extend(children[i] for i in range(max(0,count)) if children[i]>0)
+    return total
+
+
 class Runner:
     def __init__(self, evidence, wall_seconds, *, minimum_free=MIN_FREE,
                  workspace=None, workspace_cap=None):
@@ -153,6 +179,8 @@ class Runner:
         self.interrupted = False
         self.peak = 0
         self.rss_limit_kib = min(RSS_KIB, int(os.environ.get("PROOF_REDUCER_RSS_KIB", RSS_KIB)))
+        self.peak_footprint_bytes=0
+        self.footprint_limit_bytes=self.rss_limit_kib*1024
         self.minimum_free_bytes = shutil.disk_usage(evidence).free
         self.phase_deadline = self.deadline
         self.phase_name = "run"
@@ -254,6 +282,11 @@ class Runner:
         rss_limit=getattr(self,'rss_limit_kib',RSS_KIB)
         if resident > rss_limit:
             raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded")
+        if sys.platform=='darwin':
+            footprint=darwin_footprint(os.getpid())
+            self.peak_footprint_bytes=max(self.peak_footprint_bytes,footprint)
+            if footprint>self.footprint_limit_bytes:
+                raise BudgetExceeded(f'{self.footprint_limit_bytes/2**30:g} GiB aggregate memory footprint exceeded (includes paged memory)')
 
     def run(self, step, argv, cwd, *, output=None):
         estimate = self.operation_space(step, argv, cwd)
@@ -309,6 +342,7 @@ class Runner:
                        minimum_free_bytes=self.minimum_free_bytes,
                        wall_seconds=time.monotonic() - began, stopped=reason)
         receipt['rss_stop_bytes']=getattr(self,'rss_limit_kib',RSS_KIB)*1024
+        receipt['peak_memory_footprint_bytes']=self.peak_footprint_bytes
         if admission:
             receipt["space_admission"] = admission
         atomic(prefix.with_suffix(".json"), receipt)

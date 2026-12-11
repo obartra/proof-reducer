@@ -1,0 +1,162 @@
+{
+  "corpus": "SardMoreira",
+  "engine_commit": "e84603e6d9d0306c7e8225b50709cfb9c75d48d2",
+  "baseline_mode": "explicit retained kernel baseline",
+  "timing_scope": "Warm retained verified baseline; baseline build and replay excluded. Not a paired old/new timing measurement.",
+  "outer_wall_seconds": 828.7529859542847,
+  "report_wall_seconds": 828.3871169090271,
+  "gate_tier": "kernel",
+  "complete": true,
+  "comparison": {
+    "accepted_criterion": "same removals or gated superset",
+    "extra_declaration_commands": 1,
+    "gate_tier": "kernel",
+    "matched": true,
+    "missing": [],
+    "new_declaration_commands": 69,
+    "new_whole_modules": 0,
+    "old_commands": 68,
+    "old_covered_by_whole_module": 0,
+    "old_explicitly_matched": 68
+  },
+  "passes": [
+    {
+      "pass": "baseline",
+      "wall_seconds": 0.4960329532623291,
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 609,
+            "files": 19,
+            "known_compiled_declarations": 609,
+            "leanlean_tokens": 40239,
+            "lines": 3513,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 609,
+            "files": 19,
+            "known_compiled_declarations": 609,
+            "leanlean_tokens": 40239,
+            "lines": 3513,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "c1b6c5e11d3b78e3ee58d25d8f21d435347f9a42a17451c2651df97e83aeec24"
+    },
+    {
+      "pass": "merged-candidate",
+      "wall_seconds": 390.0738549232483,
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 544,
+            "files": 19,
+            "known_compiled_declarations": 544,
+            "leanlean_tokens": 35169,
+            "lines": 3116,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 609,
+            "files": 19,
+            "known_compiled_declarations": 609,
+            "leanlean_tokens": 40239,
+            "lines": 3513,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 65,
+            "files": 0,
+            "leanlean_tokens": 5070,
+            "lines": 397
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 572,
+            "files": 23,
+            "known_compiled_declarations": 572,
+            "leanlean_tokens": 35943,
+            "lines": 3235,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 83,
+            "files": 0,
+            "leanlean_tokens": 7442,
+            "lines": 588
+          }
+        }
+      },
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "4dab99c1d960a73ed8b5647ea164b62c4f54e41bad54b6b98ecf2d75c77737b4"
+    }
+  ],
+  "restores": 0,
+  "peak_rss_bytes": 14505508864,
+  "peak_memory_footprint_bytes": 10788823064,
+  "report_sha256": "644937af4baff0373cd709816b69ceded47950208031e669f1b18a934b2c9aba",
+  "source_inventory_receipt_sha256": "107b6d325610e26f4c378a54461f781c9ae506579be941fd493fe96c4d9c94cb",
+  "fresh_run_operator_interventions": 0,
+  "implementation_interventions_prior_to_this_run": 1,
+  "patch_count": 2,
+  "patch_gate_sha256": "7d8a6afe014bb8bfbf5765cacdbc9a37d4266ea2786c2d14ba0ce89b79ecdd1d",
+  "patched_input_commit": "2786449df1be8e744079aec91b2fdc7e9715264b"
+}

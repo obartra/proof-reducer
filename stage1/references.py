@@ -396,6 +396,10 @@ def graph(
     detailed_positions=False,
 ):
     commands = {c["id"]: c for c in mapping["commands"]}
+    mapped_local_owners = {
+        (r["module"], r["name"]): r["command_id"] for r in mapping["records"]
+        if r.get("canonical_module", r["module"]) == r["module"]
+    }
     # The original eligible set is retained even when a previous PR removed some.
     proposals = {(e["module"], e["start"], e["end"]) for e in mapping["edits"]}
     eligible = {
@@ -500,11 +504,43 @@ def graph(
             continue
         ilean = read_ilean(path,module)
         evidence[module] = dict(path=str(path), sha256=artifact["sha256"])
+        # Declaration-name selectors bind a name; they do not use a homonym
+        # owned by another command. In particular, unrelated `where go`
+        # binders must not retain every private `.go` helper in the file.
+        # Only selectors of locally mapped anchors are exempt. Unresolved
+        # occurrences in bodies, macros, hints and namespace commands remain
+        # protected by the lexical backstop below.
+        for command in cs:
+            for name in command["anchors"]:
+                loc = ilean.get("decls", {}).get(name)
+                if isinstance(loc, list) and len(loc) == 8:
+                    try:
+                        a, b = positions.byte(*loc[4:6]), positions.byte(*loc[6:8])
+                        if command["start"] <= a < b <= command["end"]:
+                            resolved_ranges.add(tuple(loc[4:8]))
+                    except (ValueError, TypeError):
+                        pass  # Invalid metadata never authorizes an exemption.
         for encoded, reference in ilean.get("references", {}).items():
             try:
                 ident = json.loads(encoded).get("c")
                 if not ident:
                     continue
+                definition = reference.get("definition")
+                if ident.get("m") == module and definition and len(definition) >= 4:
+                    # A proof-local `let rec go` may have no declaration range
+                    # of its own, while its .ilean reference entry still binds
+                    # the compiled helper's definition selector. Authenticate
+                    # that selector against the helper's mapped source owner.
+                    a = positions.byte(*definition[:2])
+                    b = positions.byte(*definition[2:4])
+                    owner = consumer_at(a, b)
+                    if (owner is not None and
+                            data[a:b].decode() == ident["n"].rsplit(".", 1)[-1] and
+                            (mapped_local_owners.get((module, ident["n"])) == owner or
+                             ((module, ident["n"]) in mapped_local_owners and
+                              len(definition) > 4 and
+                              definition[4] in commands[owner]["anchors"]))):
+                        resolved_ranges.add(tuple(definition[:4]))
                 # A spelling bound to a different compiled constant is not an
                 # unresolved reference to every homonym in the whole package.
                 for loc in reference.get("usages", []):
@@ -582,6 +618,14 @@ def graph(
                 if (*coordinate(start), *coordinate(end)) in resolved_ranges:
                     continue
                 cid = consumer_at(start, end)
+                parsed = (syntax or {}).get(cid, {})
+                if parsed.get('parsed') and any(
+                        b.get('kind') == 'Lean.Parser.Term.letId' and
+                        b.get('name') == value and
+                        commands[cid]['start'] + b['start'] == start and
+                        commands[cid]['start'] + b['end'] == end
+                        for b in parsed.get('bindings', ())):
+                    continue  # This token introduces a local binder, not a use.
                 for producer in producers:
                     if (producer, start, end) in covered or cid == producer:
                         continue

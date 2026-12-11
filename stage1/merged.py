@@ -1,0 +1,461 @@
+"""One source/reference-closed proposal, one build, unchanged final gates.
+
+Analysis is not proof evidence. The subtraction replay is an additional
+planning check; it never replaces the stock checker on the emitted project.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from contextlib import closing
+from dataclasses import asdict
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sqlite3
+import time
+import zlib
+
+from .core import Edit, import_closure, module_plan, overlay
+from .fastmap import classify
+from .references import graph, fixed_point, closed_removals
+from .runtime import atomic, sha, manifest, tree_sha, CommandFailed, BudgetExceeded
+
+
+def load(path):
+    with (gzip.open(path, 'rt') if str(path).endswith('.gz') else Path(path).open()) as f:
+        return json.load(f)
+
+
+def dump(path, value):
+    with gzip.open(path, 'wt') as f:
+        json.dump(value, f, sort_keys=True)
+
+
+def compiled_edges(mapping, database):
+    """Use every root-package compiled term, not just target-cone terms.
+
+    An unmapped consumer remains an anchor. Generated constants inherit their
+    mapped source command, so their references disappear only with that command.
+    """
+    records = mapping['records']
+    owners = defaultdict(set)
+    for r in records:
+        owners[tuple(r['key'])].add(r['command_id'])
+    edges = []
+    with closing(sqlite3.connect(f'file:{database}?mode=ro', uri=True)) as db:
+        for module in sorted({r['module'] for r in records}):
+            rows = db.execute('SELECT id, edges FROM declarations WHERE owner=?', (module,))
+            for name, raw in rows:
+                key = tuple(json.loads(name))
+                consumers = owners.get(key, {None})
+                consumer = next(iter(consumers)) if len(consumers) == 1 else None
+                if isinstance(raw, bytes): raw = zlib.decompress(raw)
+                for dep in json.loads(raw):
+                    for producer in owners.get(tuple(dep), ()):
+                        if producer is not None:
+                            edges.append(dict(producer=producer, consumer=consumer,
+                                              module=module, kind='compiled_term', strippable=False))
+    return edges
+
+
+def local_compiled_edges(adapter, root, index, mapping, out):
+    """Read only root-package ModuleData; imported data is not re-indexed."""
+    from .stream import load_batch
+    binary=adapter.compile_stream_reader(root)
+    modules={r['module'] for r in index}
+    external={m for r in index for m in r['imports']} - modules
+    database=out/'local-compiled.sqlite'
+    done=set();receipts=[]
+    with closing(sqlite3.connect(database)) as db:
+        db.executescript('CREATE TABLE modules(name TEXT PRIMARY KEY,indexed INTEGER,imports TEXT);'
+            'CREATE TABLE declarations(id TEXT,owner TEXT,edges TEXT,kind TEXT,type_hash TEXT,PRIMARY KEY(id,owner));')
+        db.executemany('INSERT INTO modules VALUES (?,0,NULL)',[(m,) for m in sorted(modules)])
+        db.commit()
+        while done!=modules:
+            request=out/f'root-data-{len(receipts):04d}.json'
+            output=request.with_suffix('.jsonl')
+            atomic(request,dict(modules=sorted(modules-done),indexed=sorted(done|external)))
+            receipts.append(adapter.runner.run('root-module-data',
+                ['lake','env',str(binary),'stream',str(request),str(output)],root))
+            with output.open() as f:
+                load_batch(db,f,sorted(modules-done),lambda:adapter.runner.check(root))
+            completed={m for m, in db.execute('SELECT name FROM modules WHERE indexed=1')}
+            if not completed<=modules or completed==done:
+                raise ValueError('local compiled data reader crossed its root-package boundary')
+            done=completed
+        expected={(r['module'],tuple(d['key'])) for r in index for d in r['declarations']}
+        actual={(m,tuple(json.loads(k))) for k,m in db.execute('SELECT id,owner FROM declarations')}
+        if actual!=expected:raise ValueError('root compiled records differ from the frozen baseline inventory')
+    return compiled_edges(mapping,database),dict(database=str(database),receipts=receipts,
+              modules=len(modules),external_data_read=False)
+
+
+def candidate_ids(mapping, references, extra_edges=()):
+    eligible = {c['id'] for c in mapping['commands'] if c['bucket'] == 'deletable'
+                and c['records'] and not c['cone_keys']}
+    edges = [*references['references'], *extra_edges]
+    classes = fixed_point(eligible, edges)
+    return {cid for cid, value in classes.items() if value == 'A'}, edges
+
+
+def edits_for(mapping, ids):
+    wanted = {(alias, c['start'], c['end']) for c in mapping['commands'] if c['id'] in ids
+              for alias in c['aliases']}
+    return [Edit(e['module'], e['start'], e['end'], tuple(tuple(k) for k in e['keys']), e['whole'])
+            for e in mapping['edits'] if (e['module'], e['start'], e['end']) in wanted]
+
+
+def reference_clusters(ids, edges):
+    """Strongly connected reference components are indivisible restore units."""
+    ids=set(ids);adj={i:set() for i in ids};reverse={i:set() for i in ids}
+    for edge in edges:
+        a,b=edge['consumer'],edge['producer']
+        if a in ids and b in ids:adj[a].add(b);reverse[b].add(a)
+    seen=set();order=[]
+    for start in sorted(ids):
+        stack=[(start,False)]
+        while stack:
+            node,finished=stack.pop()
+            if finished:order.append(node);continue
+            if node in seen:continue
+            seen.add(node);stack.append((node,True))
+            stack.extend((n,False) for n in sorted(adj[node],reverse=True) if n not in seen)
+    seen=set();result=[]
+    for start in reversed(order):
+        if start in seen:continue
+        component=set();pending=[start]
+        while pending:
+            node=pending.pop()
+            if node in seen:continue
+            seen.add(node);component.add(node);pending.extend(reverse[node]-seen)
+        result.append(component)
+    return result
+
+
+def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fast_report=False):
+    from .adapter import adapter_for, target_spec
+    from .__main__ import target_owners
+    from .retained import load_retained
+    out.mkdir(); (out/'evidence').mkdir()
+    runner = pipeline.runner
+    if root is None:
+        root, identity, index, trusted = load_retained(baseline, pipeline.args.target)
+    else:
+        identity = dict(files=manifest(root), targets=pipeline.args.target)
+    targets, config = target_spec(','.join(pipeline.args.target), root)
+    adapter = adapter_for(root, runner, config, targets, 'kernel')
+    package, paths, _, packages = adapter.discover(root)
+    if index is None:
+        # Analysis-only mode never fetches/builds project artifacts.
+        built = {m:p for m,p in paths.items() if
+                 (root/'.lake/build/lib/lean'/Path(*m.split('.')).with_suffix('.olean')).is_file()}
+        if not built: raise ValueError('report --fast requires a locally compiled project; run lake build first')
+        index = adapter.index(root, built)
+    owners = target_owners(index, targets, (config or {}).get('challenge_module'))
+    from .review import keep_owners
+    protected = set(keep_owners(index, pipeline.keep_names).values())
+    if config:
+        protected.add(config['challenge_module'])
+    sources = {m:p.read_bytes() for m,p in paths.items()}
+    module_edits, closure = module_plan(index, sources, owners.values(), protected)
+    retained_paths={paths[m].resolve() for m in set(paths)-{e.module for e in module_edits}}
+    module_edits=[e for e in module_edits if paths[e.module].resolve() not in retained_paths]
+    if pipeline.review_scope:
+        module_edits = []  # Reports cover the compiled root-package scope.
+    if getattr(pipeline.args,'emit_patches',None) and not set(paths)<={r['module'] for r in index}:
+        raise ValueError('patch baseline must cover every root-package module; omit --baseline-from or use a full-scope baseline')
+    omitted = {e.module for e in module_edits}
+    live_index = [r for r in index if r['module'] not in omitted and
+                  r['module'] != (config or {}).get('challenge_module')]
+    live_paths = {r['module']:paths[r['module']] for r in live_index}
+    live_sources = {m:sources[m] for m in live_paths}
+    original_targets = adapter.targets
+    adapter.targets = list(dict.fromkeys([*targets, *pipeline.keep_names]))
+    threshold=getattr(pipeline.args,'stream_threshold',64)
+    mode='import' if len(live_index)<=threshold and not pipeline.keep_names else 'stream'
+    reach, receipt = adapter.cone(root, sorted(live_paths), mode)
+    adapter.targets = original_targets
+    mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner,
+                       reference_definitions=True)
+    refs = graph(mapping, live_sources, live_paths, root, runner=runner,
+                 imports={r['module']:r['imports'] for r in live_index}, generation_guard=False)
+    # One parser environment replaces one elaborating inventory per file.
+    # It validates proposed command spans and disambiguates local binders that
+    # older .ilean formats omit, without elaborating any source command.
+    from .reference_syntax import HELPER as syntax_helper,parser_scopes
+    wanted={c['id'] for c in mapping['commands'] if c['bucket']=='deletable'}
+    wanted.update(e['consumer'] for e in refs['references'] if
+                  e['kind']=='unresolved_lexical_reference' and e['consumer'] is not None)
+    request=out/'syntax-request.json';output=out/'syntax-output.json'
+    atomic(request,dict(modules=sorted(live_paths),commands=[dict(id=c['id'],
+        text=live_sources[c['module']][c['start']:c['end']].decode(),
+        parser_scopes=parser_scopes(live_sources[c['module']],c['start']))
+        for c in mapping['commands'] if c['id'] in wanted]))
+    syntax_receipt=runner.run('parse-merged-source',['lake','env','lean','--run',str(syntax_helper),str(request),str(output)],root)
+    syntax={r['id']:r for r in load(output)}
+    if set(syntax)!=wanted:raise ValueError('merged parser command coverage differs')
+    refs=graph(mapping,live_sources,live_paths,root,runner=runner,
+        imports={r['module']:r['imports'] for r in live_index},generation_guard=False,syntax=syntax)
+    if mode=='stream':
+        database=runner.evidence/receipt['database']
+        extra=compiled_edges(mapping,database)
+        local_receipt=None
+    else:
+        extra,local_receipt=local_compiled_edges(adapter,root,live_index,mapping,out)
+    ids, edges = candidate_ids(mapping, refs, extra)
+    unparsed={cid for cid in ids if not syntax[cid]['parsed']}
+    if unparsed:
+        ids=closed_removals(ids-unparsed,ids,edges)
+    selected = edits_for(mapping, ids)
+    # Record all candidates, scope and artifact bindings before any source edit.
+    dump(out/'mapping.json.gz', mapping)
+    dump(out/'references.json.gz', refs)
+    dump(out/'index.json.gz', index)
+    dump(out/'compiled-edges.json.gz', extra)
+    atomic(out/'identity.json', identity)
+    atomic(out/'plan.json', dict(schema=1, strategy='merged', planning_only=True,
+           baseline=str(baseline) if baseline else None, root=str(root), package=package,
+           paths={m:p.relative_to(root).as_posix() for m,p in paths.items()},
+           owners=owners, config=config, packages_dir=str(packages), closure=sorted(closure),
+           module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
+           command_ids=sorted(ids), compiled_reference_edges=len(extra),
+           cone_receipt=receipt,cone_mode=mode,local_compiled_data=local_receipt,
+           metadata_errors=refs['metadata_errors'],
+           source_syntax=dict(receipt=syntax_receipt,helper_sha256=sha(syntax_helper),
+                             request_sha256=sha(request),output_sha256=sha(output),
+                             unparsed_retained=sorted(unparsed)),
+           fast_report=fast_report, trusted_gate_sha256=sha(baseline/'gate.json') if baseline else None,
+           source_manifest=manifest(root)))
+    atomic(out/'checkpoint.json', dict(complete=True, planning_only=True))
+    return out
+
+
+def subtraction_replay(pipeline, root, modules, selected, out, label, mapping):
+    helper = Path(__file__).with_name('FilteredReplay.lean')
+    request = out/(label+'-request.json'); output = out/(label+'-output.json')
+    keys = sorted({k for e in selected for k in e.keys}, key=repr)
+    names={n for c in mapping['commands'] for n in c['anchors']}
+    anchors={tuple(r['key']) for r in mapping['records'] if r['name'] in names}
+    atomic(request, dict(modules=sorted(modules), removed=[list(k) for k in keys],
+                         source_anchors=[list(k) for k in sorted(anchors,key=repr)]))
+    receipt = pipeline.runner.run('compiled-subtraction-replay',
+              ['lake','env','lean','--run',str(helper),str(request),str(output)],root)
+    value = load(output)
+    if not value.get('passed') or not value.get('planning_only'):
+        raise ValueError('compiled subtraction replay did not pass')
+    binding = dict(receipt=receipt, helper_sha256=sha(helper), request_sha256=sha(request),
+                   output_sha256=sha(output), declarations=len(value['declarations']),
+                   planning_only=True, replaces_no_final_gate=True)
+    atomic(out/(label+'-receipt.json'), binding)
+    return binding
+
+
+def execute(pipeline, baseline, analysis, out):
+    from .__main__ import clone_baseline, edit_state, report, target_owners
+    from .adapter import adapter_for
+    from .generated_inventory import prepare, check
+    from .v01 import configure_output, emitted_artifacts
+    out.mkdir(); (out/'evidence').mkdir()
+    runner = pipeline.runner
+    plan = load(analysis/'plan.json'); mapping = load(analysis/'mapping.json.gz')
+    index = load(analysis/'index.json.gz'); refs = load(analysis/'references.json.gz')
+    extra = load(analysis/'compiled-edges.json.gz')
+    root = Path(plan['root']); trusted = load(baseline/'gate.json')
+    if sha(baseline/'gate.json') != plan['trusted_gate_sha256'] or manifest(root) != plan['source_manifest']:
+        raise ValueError('merged plan baseline changed')
+    paths = {m:root/p for m,p in plan['paths'].items()}
+    sources = {m:p.read_bytes() for m,p in paths.items()}
+    cuts = [Edit(e['module'],e['start'],e['end'],tuple(tuple(k) for k in e['keys']),True)
+            for e in plan['module_edits']]
+    omitted = {e.module for e in cuts}
+    modules = {r['module'] for r in index} - omitted
+    if plan['config']: modules.discard(plan['config']['challenge_module'])
+    universe = set(plan['command_ids']); edges = [*refs['references'],*extra]
+    selected = edits_for(mapping, universe)
+    subtraction = subtraction_replay(pipeline,root,modules,selected,out,'initial-subtraction',mapping)
+    candidate = out/'candidate'
+    clone_baseline(root,candidate,runner,root/plan['packages_dir'],isolate_shared=True)
+    candidate_paths = {m:candidate/p.relative_to(root) for m,p in paths.items()}
+    adapter = adapter_for(candidate,runner,plan['config'],pipeline.args.target,'kernel')
+    adapter.kernel_batch=True
+    make_library=not getattr(pipeline.args,'emit_patches',None)
+    name=None;before=list(index)
+    config_edits={}
+    if make_library:
+        name=configure_output(candidate,plan['owners'],out/'evidence')
+        adapter.discover(candidate)
+        aggregator=candidate/adapter.resolved_config.get('srcDir','.')/(name+'.lean')
+        aggregator.parent.mkdir(parents=True,exist_ok=True)
+        aggregator.write_text(''.join('import '+m+'\n' for m in sorted(set(plan['owners'].values()))))
+        cfg=load(out/'evidence/output-config-provenance.json')
+        config_edits[cfg['path']]=hashlib.sha256(cfg['after'].encode()).hexdigest()
+        config_edits[aggregator.relative_to(candidate).as_posix()]=sha(aggregator)
+        before.append(dict(module=name,imports=sorted(set(plan['owners'].values())),declarations=[]))
+    trials=[]; builds=None; last=None; inventory_expected=None
+    # Leave enough wall budget for the complete final stock gate and reporting.
+    reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
+                          for r in trusted.get('kernel_replay',[]))*1.5 + 120)
+    def attempt(ids):
+        nonlocal builds,last,inventory_expected
+        ids = closed_removals(ids,universe,edges)
+        if len(trials) >= 48: raise BudgetExceeded('merged source rebuild cap reached')
+        if runner.deadline-time.monotonic() <= reserve+30:
+            raise BudgetExceeded('merged final kernel gate reserve reached')
+        es = [*cuts,*edits_for(mapping,ids)]
+        expected = prepare(before,es,mapping)
+        atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
+        atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
+               command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
+        edit_state(candidate,candidate_paths,sources,es,out/'held')
+        _,current,_,_=adapter.discover(candidate)
+        started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids))
+        try:
+            with runner.phase('merged source build; final gate reserved',runner.deadline-time.monotonic()-reserve):
+                builds=adapter.build(candidate,current)
+            row['passed']=True;last=ids;inventory_expected=expected
+            return True
+        except CommandFailed as exc:
+            row.update(passed=False,receipt=exc.receipt,reason=str(exc))
+            if exc.receipt['exit_code']<0:raise BudgetExceeded('source build terminated by signal; no bisection restart')
+            return False
+        finally:
+            row['wall_seconds']=time.monotonic()-started;trials.append(row)
+            atomic(out/'source-build-trials.json',trials)
+    accepted=set(universe);restored={}
+    if not attempt(accepted):
+        # Restore dependency-closed module groups, then individual commands.
+        # No diagnostic trial is gated or indexed: only the final source set is.
+        from .sweep import leaves_first
+        groups=leaves_first(index,selected)
+        accepted=set()
+        def ids_for(es):
+            spans={(e.module,e.start,e.end) for e in es}
+            return {c['id'] for c in mapping['commands'] if
+                    any((m,c['start'],c['end']) in spans for m in c['aliases'])}
+        clusters=reference_clusters(universe,edges)
+        def visit(batch, refined=False):
+            nonlocal accepted
+            proposed=ids_for([e for group in batch for e in group])
+            trial=closed_removals(accepted|proposed,universe,edges)
+            if trial<=accepted:return
+            if attempt(trial):accepted=trial
+            elif len(batch)>1:
+                mid=len(batch)//2;visit(batch[:mid],refined);visit(batch[mid:],refined)
+            elif not refined:
+                units=[edits_for(mapping,c) for c in clusters if c & proposed]
+                if len(units)>1:visit(units,True)
+        visit(groups)
+        # Restoring a caller can retain its callee. Retry omitted groups once
+        # after other callers were removed, without creating dangling subsets.
+        visit(groups)
+        for e in edits_for(mapping,universe-accepted):
+            restored[e]='source-build failure or dependency-closed restoration; see source-build-trials.json'
+        if last!=accepted and not attempt(accepted):
+            raise ValueError('merged final source selection failed its build')
+    selected=edits_for(mapping,accepted);all_edits=[*cuts,*selected]
+    expected_source=dict(plan['source_manifest'])
+    grouped=defaultdict(list)
+    for edit in all_edits:grouped[edit.module].append(edit)
+    for module,es in grouped.items():
+        relative=plan['paths'][module]
+        if any(e.whole for e in es):expected_source.pop(relative,None)
+        else:expected_source[relative]=hashlib.sha256(overlay(sources[module],es)).hexdigest()
+    expected_source.update(config_edits)
+    if manifest(candidate)!=expected_source:
+        raise ValueError('merged candidate source differs from the exact frozen edit/config plan')
+    if accepted!=universe:
+        subtraction=subtraction_replay(pipeline,root,modules,selected,out,'final-subtraction',mapping)
+    expected=inventory_expected
+    if expected!=prepare(before,all_edits,mapping):
+        raise ValueError('final inventory plan was not frozen before its successful build')
+    atomic(out/'generated-inventory-expected.json',expected)
+    _,current,_,_=adapter.discover(candidate)
+    artifacts=emitted_artifacts(candidate,current,out/'emitted-artifacts.json')
+    actual=adapter.index(candidate,current)
+    audit=check(before,actual,all_edits,expected)
+    owners=target_owners(actual,pipeline.args.target,(plan['config'] or {}).get('challenge_module'))
+    gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds)
+    gate=adapter.compare(candidate,root,owners,trusted,gate)
+    if manifest(candidate)!=expected_source:
+        raise ValueError('merged source changed during its final gate')
+    gate.update(merged_strategy=dict(planning_only_subtraction=subtraction,source_rebuilds=len(trials),
+                generated_inventory_passed=True,source_plan_sha256=tree_sha(expected_source)),emitted_artifacts=dict(passed=True,before_gate=True,
+                modules=len(artifacts['modules']),sha256=sha(out/'emitted-artifacts.json')))
+    atomic(out/'identity.json',load(baseline/'identity.json'))
+    report(out,plan['package'],index,sources,all_edits,restored,{},gate,None,[],
+           closure=set(plan['closure']),module_edits=cuts,source_paths=paths,
+           global_families=True,actual_index=actual)
+    # Final record counts come from the rebuilt inventory, including generated
+    # drift. Whole-package source includes the new import-only output library.
+    from .sizes import size_scopes
+    actual_scopes=size_scopes(actual,{m:p.read_bytes() for m,p in current.items()},
+        import_closure(actual,owners.values()),[],[],source_paths=current)
+    size=load(out/'size.json')
+    for scope in ('closure','whole_package'):
+        row=size['scopes'][scope];row['after']=actual_scopes[scope]['after']
+        row['after_declaration_pass']=row['after']
+        row['reductions']['declaration_pass']={k:
+            row['after_module_pass'][k]-row['after'][k] if
+            row['after_module_pass'][k] is not None and row['after'][k] is not None else None
+            for k in ('files','lines','declarations','leanlean_tokens')}
+    size['total']={k:size['scopes']['whole_package'][k] for k in ('before','after')}
+    size['emission']=dict(import_only_library=name,source_files_added=int(make_library),
+                          intermediate_scopes='source accounting only; one final candidate is gated')
+    atomic(out/'size.json',size)
+    prov=load(out/'provenance.json');prov.update(generated_inventory_audit=audit,
+              compiled_subtraction=subtraction,source_build_trials=trials)
+    atomic(out/'provenance.json',prov)
+    if getattr(pipeline.args,'emit_patches',None):
+        from .compiled_cache import save as save_compiled_inventory
+        save_compiled_inventory(candidate,actual,out,runner)
+    atomic(out/'plan.json',dict(edits=[asdict(e) for e in all_edits],strategy='merged',
+           source_command_ids=sorted(accepted),analysis_sha256=sha(analysis/'plan.json')))
+    files=manifest(candidate)
+    for reserved in ('report.md','report.json'):files.pop(reserved,None)
+    atomic(out/'source-manifest.json',files)
+    atomic(out/'checkpoint.json',dict(complete=True,baseline_passed=True,phase='done',rebuilds=len(trials)))
+    (out/'result').symlink_to('candidate',target_is_directory=True)
+    return out
+
+
+def write_review(pipeline, analysis, *, baseline_verified):
+    """No source edit/rebuild/subtraction replay/stock gate in --fast mode."""
+    mapping=load(analysis/'mapping.json.gz'); plan=load(analysis/'plan.json')
+    root=Path(plan['root']); ids=set(plan['command_ids']);rows=[]
+    from .core import metrics
+    for command in mapping['commands']:
+        if command['id'] not in ids:continue
+        raw=(root/command['path']).read_bytes()
+        start,end=command['start'],command['end'];values=metrics(raw[start:end])
+        rows.append(dict(module=command['module'],file=command['path'],
+            line_start=raw.count(b'\n',0,start)+1,line_end=raw.count(b'\n',0,end-1)+1,
+            kind=command['kind'],names=command['anchors'],command_id=command['id'],
+            start=start,end=end,lines=values['lines'],tokens=values['leanlean_tokens'],
+            status='candidate, not verified',reason='Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.'))
+    rows.sort(key=lambda r:(r['file'],r['line_start']))
+    if manifest(root)!=plan['source_manifest']:raise ValueError('input changed during analysis')
+    pipeline.runner.admit('export-merged-review',pipeline.out.parent,8_000_000,basis='Markdown and JSON analysis report')
+    pipeline.out.mkdir(exist_ok=True)
+    pipeline.save('done',complete=True,result=str(pipeline.out),gate_tier=None)
+    pipeline.report();value=load(pipeline.state/'report.json')
+    value.update(mode='report --fast' if not baseline_verified else 'report --merged',
+        strategy='merged',input_edited=False,removable_declarations=rows,removable_commands=len(rows),
+        declaration_count=sum(len(r['names']) for r in rows),keep=pipeline.keep_names,
+        baseline_gate_tier='kernel' if baseline_verified else None,proposal_gate_tier=None,
+        analysis_plan_sha256=sha(analysis/'plan.json'),
+        analysis_scope='available compiled root-package modules',
+        metadata_errors=plan['metadata_errors'],
+        limitation='Candidates, not verified. Source metadata can omit elaboration dependencies. Full source build, source/unknown inventory, stock kernel replay, axiom audit and exact statements remain mandatory for trim.',
+        no_project_build_or_gate=not baseline_verified,metadata_freshness='Compiled data supplied by the input; --fast does not build or certify freshness.')
+    atomic(pipeline.out/'report.json',value)
+    text=['# Declaration candidates, not verified','',
+          f'{len(rows)} command candidates. Input edited: no. Baseline kernel gate: {baseline_verified}.',
+          '',value['limitation'],'','| Names | File | Lines | Kind | Why |',
+          '|---|---|---:|---|---|']
+    for row in rows:
+        text.append('| '+', '.join('`'+n.replace('|','\\|')+'`' for n in row['names'])+
+                    f' | {row["file"]} | {row["line_start"]}–{row["line_end"]} | {row["kind"]} | {row["reason"]} |')
+    (pipeline.out/'report.md').write_text('\n'.join(text)+'\n')
+    print(f'Candidates, not verified: {pipeline.out / "report.md"}')

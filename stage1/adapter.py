@@ -335,11 +335,23 @@ class Lean434(Lean435):
                 "module": scope,
                 "replay": self.run(root, "kernel-replay", "env", "leanchecker", "--fresh", scope),
             }]
+        required=sorted(set(owners.values()) | {
+            name for name,path in modules.items() if path.is_file()})
+        if getattr(self,'kernel_batch',False):
+            # Stock leanchecker already accepts multiple module prefixes and
+            # deduplicates their overlap. One invocation checks the same union
+            # instead of rechecking descendants for every prefix separately.
+            receipt=self.run(root,'kernel-replay','env','leanchecker','-v',*required)
+            log=(self.evidence/receipt['log']).read_text()
+            observed=sorted({line.removeprefix('replaying ').strip() for line in log.splitlines()
+                             if line.startswith('replaying ')})
+            if not set(required)<=set(observed):
+                raise ValueError('stock batched checker omitted required module coverage')
+            return {},[dict(modules=required,checked_modules=observed,replay=receipt,
+                            protocol='stock leanchecker verbose multi-prefix union; all required modules covered')]
         return {}, [
             {"module": mod, "replay": self.run(root, "kernel-replay", "env", "leanchecker", mod)}
-            for mod in sorted(set(owners.values()) | {
-                name for name, path in modules.items() if path.is_file()
-            })
+            for mod in required
         ]
 
     def compare(self, root, baseline_root, owners, baseline, result):

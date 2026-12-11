@@ -48,9 +48,78 @@ setup state, traces, dependency caches, logs, receipts, provenance and evidence;
 a surviving setup reference blocks cleanup. Free space is sampled before and
 after an authorized cleanup, so shared APFS blocks are not reported as a gain.
 
-On macOS, `--memory-gib` currently bounds owned resident memory, not anonymous
-committed memory. A checker can remain below its RSS limit while macOS pages
-its heap to internal swap. External TMPDIR/cache placement does not redirect
-that swap. The internal free-space guard still applies. The
+On macOS, `--memory-gib` now bounds both owned resident memory and the process
+tree's physical footprint (`ri_phys_footprint`), including paged memory. A
+checker can have low RSS while macOS pages its heap to internal swap; either
+limit stops the owned job. External TMPDIR/cache placement does not redirect
+that swap. Both peaks are reported, and the internal free-space guard still applies. The
 [cleanup audit](history/ERASE-2026-12-11.md#internal-writes) measured this on
 the community-RH stock replay.
+
+## Merged-candidate experiment
+
+The original pipeline remains available with `--slow` and is still the default.
+`--merged` computes one greatest removable fixpoint from the target cone, every
+root-package compiled term, and surviving source-command references. Instances,
+attributes, syntax, initialization, unmapped consumers and in-cone source owners
+remain anchors. Definition-name selectors and parser-attested local binders are
+distinguished from uses; unknown macro/elaboration spellings remain protected.
+One parser context validates candidate command spans without elaborating them.
+
+Before a source candidate is built, a separate helper loads the pinned compiled
+constants, excludes the proposed removals, and replays the remaining root-package
+declarations with Lean's stock `Environment.replay` operation against an
+external-only import seed. It rejects source anchors or planned removals already
+present in that seed. Imported generated theorem copies are recorded and must
+satisfy the stock replay operation's exact duplicate-theorem condition. This is
+additional planning evidence, not the final candidate gate.
+Unsafe/partial handling matches the stock replay operation and is recorded.
+
+The source build combines module extraction and declaration edits with output
+configuration. On a source-build failure, restoration splits by modules and
+strongly connected reference clusters; every trial is dependency closed. No
+inventory/gate rejection is reinterpreted as a successful source trial. The
+final generated-inventory plan is frozen before its successful build. Source
+anchors and unknown records remain exact; generated changes are recorded.
+The emitted artifacts, complete stock replay, axiom audit and exact target
+statement comparison remain mandatory. No experimental result becomes the
+default until its removals match the original path or form a gated superset on
+zeta23, SardMoreira and Batteries.
+
+For Lean 4.33/4.34, the merged path invokes the stock checker once with all
+required module prefixes. The checker deduplicates overlapping prefixes;
+its successful verbose receipt must name every required module. This removes
+redundant replays without omitting any module from the final gate. The original
+path retains separate invocations. Small-project analysis uses an imported cone
+and reads only local compiled records for other surviving-command dependencies;
+larger projects stream the cone (`--stream-threshold`, default 64 root modules).
+
+`report --fast` uses the compiled/source analysis without a baseline build,
+dependency-cache fetch, source deletion, subtraction replay or candidate gate.
+It requires local compiled data, reports candidates rather than accepted
+removals, and does not authenticate whether those artifacts are fresh. Precision
+must be measured against gated results, including the original path's bounded
+withdrawals rather than treating every withdrawal as necessary.
+
+[Historical per-pass and command-receipt timings](evidence/v03-historical-performance.json)
+separate original wall time, completed-pass time and failed attempts. In
+particular, 542 of zeta23's 543 recorded restorations were recovery withdrawals;
+they do not prove that those declarations were individually needed.
+
+The merged parser restores imported scoped notation named in the immutable
+source prefix, without elaborating commands or expanding macros. A parse
+failure remains a conservative retention, not proof that a declaration is
+needed. Local helpers omitted from declaration ranges need an exact compiled
+owner and authenticated definition-reference selector inside the enclosing
+command; they become explicit source anchors and planned keys.
+
+Numbered `_abel` helpers use the same generated-family audit as numbered
+`_simp` helpers. Mathlib's [Abel tactic at the measured pin](https://github.com/leanprover-community/mathlib4/blob/51e6992efd06126df61a496bebf8f49482a4e129/Mathlib/Tactic/Abel.lean#L446)
+creates these with `mkAuxTheorem`; a unique mapped source parent is required.
+Authored anchors take precedence, and unrecognized records remain exact.
+
+Patch verification can reuse a native inventory only when source, every
+root/dependency compiled artifact, the native helper and the successful gate
+binding match cryptographic hashes. Changed or unbound contexts use the native
+reader. This caches analysis only: patch application, source build, inventory
+comparison, stock replay, axiom audit and exact statements still run.

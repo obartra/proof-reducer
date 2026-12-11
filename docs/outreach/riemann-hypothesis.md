@@ -42,3 +42,7 @@ The report did not finish its baseline; no declaration count, patches or kernel-
 This exposed launcher interpreter propagation, rather than a Lean 4.37 kernel rejection. A generic launcher fix gives build hooks `python3` and `python` aliases to the interpreter running the CLI, without editing the project. Its regression uses a deliberately failing ambient Python and the same isolated child-process probe as the cache hook. That fix does not convert this failed corpus run into a passed gate.
 
 The original caller selected 4025 seconds from the remaining work window, rather than the normal 43,200-second default. This failed run does not establish that a default-budget invocation would fail. No corpus source was edited, no pruning started, and no trim/patch successor was started after that failure in this block. Both new compiler pins passed the separate fixture jobs; the corpus outcome is still unavailable.
+
+## Rerun with the merged launcher
+
+The 2026-12-11 current-main rerun built its baseline sources and passed the axiom audit, then stopped during stock kernel replay when the external-volume identity check timed out. No kernel-tier result or patches were produced. [Separate rerun report and receipts](riemann-hypothesis-rerun-2026-12-11.md).

@@ -1,0 +1,3589 @@
+{
+  "created_at": "2026-12-11T19:05:16.907426+00:00",
+  "status": "Prepared; new recall probes have not run. Existing gated v3 coverage is recorded separately.",
+  "comparison_evidence_sha256": "f26d8f059ff418b9c18c3d6bcde56b9fb18d8da640728a6a1634fa9c86a593c7",
+  "unit": "The frozen leaner-only constant names; source-command grouping is reported separately.",
+  "gates": [
+    "source build",
+    "planned source-anchor and unknown inventory exactness",
+    "stock kernel replay",
+    "axiom audit",
+    "exact target statements"
+  ],
+  "policy": "No retention filter silently drops a name from this test pool. Unmapped or untested cases remain separate from gate failures. Compiler-generated family changes follow the existing audited policy. No target or input edit.",
+  "recall_estimate": "Bounded by the tested leaner disagreement set, not whole-project recall. Report old published and final implementation coverage separately.",
+  "corpora": {
+    "Batteries": {
+      "frozen_pool_size": 58,
+      "input_commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "targets": [
+        "List.headD_eq_head?"
+      ],
+      "baseline_source_sha256": "7d9a6e461ec600187845afd939b278288a46035ee3189d6682c787c1ccbd5d8e",
+      "already_covered_by_v3_kernel": [
+        "List.toChunks",
+        "List.transpose"
+      ],
+      "mapping_counts": {
+        "unique command": 58
+      },
+      "candidates": [
+        {
+          "name": "List.Disjoint",
+          "leaner_location": {
+            "column": 1,
+            "line": 539,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.Disjoint"
+          },
+          "source_commands": [
+            {
+              "id": 65,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 21224,
+              "end": 21414,
+              "kind": "unknown",
+              "anchors": [
+                "List.Disjoint"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.Subperm",
+          "leaner_location": {
+            "column": 1,
+            "line": 994,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.Subperm"
+          },
+          "source_commands": [
+            {
+              "id": 108,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 40302,
+              "end": 40628,
+              "kind": "unknown",
+              "anchors": [
+                "List.Subperm"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.allSome",
+          "leaner_location": {
+            "column": 1,
+            "line": 848,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.allSome"
+          },
+          "source_commands": [
+            {
+              "id": 95,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 34196,
+              "end": 34461,
+              "kind": "unknown",
+              "anchors": [
+                "List.allSome"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.countBefore",
+          "leaner_location": {
+            "column": 1,
+            "line": 269,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.countBefore"
+          },
+          "source_commands": [
+            {
+              "id": 34,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 10782,
+              "end": 11058,
+              "kind": "unknown",
+              "anchors": [
+                "List.countBefore"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.countPBefore",
+          "leaner_location": {
+            "column": 1,
+            "line": 254,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.countPBefore"
+          },
+          "source_commands": [
+            {
+              "id": 33,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 10222,
+              "end": 10780,
+              "kind": "unknown",
+              "anchors": [
+                "List.countPBefore",
+                "List.countPBefore.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.dropInfix?",
+          "leaner_location": {
+            "column": 1,
+            "line": 1036,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.dropInfix?"
+          },
+          "source_commands": [
+            {
+              "id": 114,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 42061,
+              "end": 42764,
+              "kind": "unknown",
+              "anchors": [
+                "List.dropInfix?",
+                "List.dropInfix?.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.dropSlice_eq_dropSliceTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 695,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.dropSlice_eq_dropSliceTR"
+          },
+          "source_commands": [
+            {
+              "id": 82,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 27537,
+              "end": 28026,
+              "kind": "unknown",
+              "anchors": [
+                "List.dropSlice_eq_dropSliceTR",
+                "_private.Batteries.Data.List.Basic.0.List.dropSlice_eq_dropSliceTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.dropSlice_zero\u2082",
+          "leaner_location": {
+            "column": 1,
+            "line": 691,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.dropSlice_zero\u2082"
+          },
+          "source_commands": [
+            {
+              "id": 81,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 27381,
+              "end": 27535,
+              "kind": "theorem",
+              "anchors": [
+                "List.dropSlice_zero\u2082"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.dropSuffix?",
+          "leaner_location": {
+            "column": 1,
+            "line": 1029,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.dropSuffix?"
+          },
+          "source_commands": [
+            {
+              "id": 113,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 41778,
+              "end": 42059,
+              "kind": "unknown",
+              "anchors": [
+                "List.dropSuffix?"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.extractP",
+          "leaner_location": {
+            "column": 1,
+            "line": 479,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.extractP"
+          },
+          "source_commands": [
+            {
+              "id": 56,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 18723,
+              "end": 19356,
+              "kind": "unknown",
+              "anchors": [
+                "List.extractP",
+                "List.extractP.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.findIdxNth",
+          "leaner_location": {
+            "column": 1,
+            "line": 220,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.findIdxNth"
+          },
+          "source_commands": [
+            {
+              "id": 30,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 9052,
+              "end": 9640,
+              "kind": "unknown",
+              "anchors": [
+                "List.findIdxNth",
+                "List.findIdxNth.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.findIdxs",
+          "leaner_location": {
+            "column": 1,
+            "line": 205,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.findIdxs"
+          },
+          "source_commands": [
+            {
+              "id": 28,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 8246,
+              "end": 8637,
+              "kind": "unknown",
+              "anchors": [
+                "List.findIdxs"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.findIdxsValues",
+          "leaner_location": {
+            "column": 1,
+            "line": 211,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.findIdxsValues"
+          },
+          "source_commands": [
+            {
+              "id": 29,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 8639,
+              "end": 9050,
+              "kind": "unknown",
+              "anchors": [
+                "List.findIdxsValues"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.foldrIdx_eq_foldrIdxTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 199,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.foldrIdx_eq_foldrIdxTR"
+          },
+          "source_commands": [
+            {
+              "id": 27,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 7960,
+              "end": 8244,
+              "kind": "unknown",
+              "anchors": [
+                "List.foldrIdx_eq_foldrIdxTR"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.idxOfNth",
+          "leaner_location": {
+            "column": 1,
+            "line": 244,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.idxOfNth"
+          },
+          "source_commands": [
+            {
+              "id": 32,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 9954,
+              "end": 10220,
+              "kind": "unknown",
+              "anchors": [
+                "List.idxOfNth"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.idxsOf",
+          "leaner_location": {
+            "column": 1,
+            "line": 233,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.idxsOf"
+          },
+          "source_commands": [
+            {
+              "id": 31,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 9642,
+              "end": 9952,
+              "kind": "unknown",
+              "anchors": [
+                "List.idxsOf"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.inits_eq_initsTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 307,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.inits_eq_initsTR"
+          },
+          "source_commands": [
+            {
+              "id": 38,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 12053,
+              "end": 12181,
+              "kind": "unknown",
+              "anchors": [
+                "List.inits_eq_initsTR"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.insertP",
+          "leaner_location": {
+            "column": 1,
+            "line": 1009,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.insertP"
+          },
+          "source_commands": [
+            {
+              "id": 111,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 40970,
+              "end": 41456,
+              "kind": "unknown",
+              "anchors": [
+                "List.insertP",
+                "List.insertP.loop"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.isSubperm",
+          "leaner_location": {
+            "column": 1,
+            "line": 1003,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.isSubperm"
+          },
+          "source_commands": [
+            {
+              "id": 110,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 40682,
+              "end": 40968,
+              "kind": "unknown",
+              "anchors": [
+                "List.isSubperm"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.lookmap",
+          "leaner_location": {
+            "column": 1,
+            "line": 280,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.lookmap"
+          },
+          "source_commands": [
+            {
+              "id": 35,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 11060,
+              "end": 11647,
+              "kind": "unknown",
+              "anchors": [
+                "List.lookmap",
+                "List.lookmap.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.max!",
+          "leaner_location": {
+            "column": 1,
+            "line": 15,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.max!"
+          },
+          "source_commands": [
+            {
+              "id": 0,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 232,
+              "end": 522,
+              "kind": "unknown",
+              "anchors": [
+                "List.max!"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.min!",
+          "leaner_location": {
+            "column": 1,
+            "line": 22,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.min!"
+          },
+          "source_commands": [
+            {
+              "id": 1,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 524,
+              "end": 814,
+              "kind": "unknown",
+              "anchors": [
+                "List.min!"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.modifyLast",
+          "leaner_location": {
+            "column": 1,
+            "line": 121,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.modifyLast"
+          },
+          "source_commands": [
+            {
+              "id": 14,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 4580,
+              "end": 4970,
+              "kind": "unknown",
+              "anchors": [
+                "List.modifyLast",
+                "List.modifyLast.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.next?",
+          "leaner_location": {
+            "column": 1,
+            "line": 46,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.next?"
+          },
+          "source_commands": [
+            {
+              "id": 4,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 1584,
+              "end": 1748,
+              "kind": "unknown",
+              "anchors": [
+                "List.next?"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.partialProds",
+          "leaner_location": {
+            "column": 1,
+            "line": 1064,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.partialProds"
+          },
+          "source_commands": [
+            {
+              "id": 116,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 43041,
+              "end": 43321,
+              "kind": "unknown",
+              "anchors": [
+                "List.partialProds"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.partialSums",
+          "leaner_location": {
+            "column": 1,
+            "line": 1053,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.partialSums"
+          },
+          "source_commands": [
+            {
+              "id": 115,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 42766,
+              "end": 43039,
+              "kind": "unknown",
+              "anchors": [
+                "List.partialSums"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.product_eq_productTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 513,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.product_eq_productTR"
+          },
+          "source_commands": [
+            {
+              "id": 60,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 20097,
+              "end": 20270,
+              "kind": "unknown",
+              "anchors": [
+                "List.product_eq_productTR"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.replaceF_eq_replaceFTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 79,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.replaceF_eq_replaceFTR"
+          },
+          "source_commands": [
+            {
+              "id": 8,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 2787,
+              "end": 3140,
+              "kind": "unknown",
+              "anchors": [
+                "List.replaceF_eq_replaceFTR",
+                "_private.Batteries.Data.List.Basic.0.List.replaceF_eq_replaceFTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.revzip",
+          "leaner_location": {
+            "column": 1,
+            "line": 491,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.revzip"
+          },
+          "source_commands": [
+            {
+              "id": 57,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 19358,
+              "end": 19618,
+              "kind": "unknown",
+              "anchors": [
+                "List.revzip"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.rotate",
+          "leaner_location": {
+            "column": 1,
+            "line": 619,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.rotate"
+          },
+          "source_commands": [
+            {
+              "id": 74,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 24737,
+              "end": 24993,
+              "kind": "unknown",
+              "anchors": [
+                "List.rotate"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.scanAuxM",
+          "leaner_location": {
+            "column": 1,
+            "line": 163,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.scanAuxM"
+          },
+          "source_commands": [
+            {
+              "id": 23,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 6344,
+              "end": 6736,
+              "kind": "unknown",
+              "anchors": [
+                "List.scanAuxM",
+                "_private.Batteries.Data.List.Basic.0.List.scanAuxM.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.sections_eq_nil_of_isEmpty",
+          "leaner_location": {
+            "column": 1,
+            "line": 465,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.sections_eq_nil_of_isEmpty"
+          },
+          "source_commands": [
+            {
+              "id": 54,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 18197,
+              "end": 18454,
+              "kind": "theorem",
+              "anchors": [
+                "List.sections_eq_nil_of_isEmpty"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.sections_eq_sectionsTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 472,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.sections_eq_sectionsTR"
+          },
+          "source_commands": [
+            {
+              "id": 55,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 18456,
+              "end": 18721,
+              "kind": "unknown",
+              "anchors": [
+                "List.sections_eq_sectionsTR"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.sigma_eq_sigmaTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 530,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.sigma_eq_sigmaTR"
+          },
+          "source_commands": [
+            {
+              "id": 63,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 20859,
+              "end": 21030,
+              "kind": "unknown",
+              "anchors": [
+                "List.sigma_eq_sigmaTR"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.sublists",
+          "leaner_location": {
+            "column": 1,
+            "line": 347,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.sublists"
+          },
+          "source_commands": [
+            {
+              "id": 43,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 13493,
+              "end": 13811,
+              "kind": "unknown",
+              "anchors": [
+                "List.sublists"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.sublists'",
+          "leaner_location": {
+            "column": 1,
+            "line": 334,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.sublists'"
+          },
+          "source_commands": [
+            {
+              "id": 42,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 12987,
+              "end": 13491,
+              "kind": "unknown",
+              "anchors": [
+                "List.sublists'"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.sublistsFast",
+          "leaner_location": {
+            "column": 1,
+            "line": 357,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.sublistsFast"
+          },
+          "source_commands": [
+            {
+              "id": 44,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 13813,
+              "end": 14097,
+              "kind": "def",
+              "anchors": [
+                "List.sublistsFast"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.sublists_eq_sublistsFast",
+          "leaner_location": {
+            "column": 1,
+            "line": 363,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.sublists_eq_sublistsFast"
+          },
+          "source_commands": [
+            {
+              "id": 45,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 14099,
+              "end": 14370,
+              "kind": "unknown",
+              "anchors": [
+                "List.sublists_eq_sublistsFast"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.swapAtTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 1079,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.swapAtTR"
+          },
+          "source_commands": [
+            {
+              "id": 118,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 43578,
+              "end": 43942,
+              "kind": "unknown",
+              "anchors": [
+                "List.swapAtTR",
+                "_private.Batteries.Data.List.Basic.0.List.swapAtTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.swapAt_eq_swapAtTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 1087,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.swapAt_eq_swapAtTR"
+          },
+          "source_commands": [
+            {
+              "id": 119,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 43944,
+              "end": 44313,
+              "kind": "unknown",
+              "anchors": [
+                "List.swapAt_eq_swapAtTR",
+                "_private.Batteries.Data.List.Basic.0.List.swapAt_eq_swapAtTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.swapTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 1102,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.swapTR"
+          },
+          "source_commands": [
+            {
+              "id": 121,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 44675,
+              "end": 45106,
+              "kind": "unknown",
+              "anchors": [
+                "List.swapTR",
+                "_private.Batteries.Data.List.Basic.0.List.swapTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.swap_eq_swapTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 1111,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.swap_eq_swapTR"
+          },
+          "source_commands": [
+            {
+              "id": 122,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 45108,
+              "end": 45520,
+              "kind": "unknown",
+              "anchors": [
+                "List.swap_eq_swapTR",
+                "_private.Batteries.Data.List.Basic.0.List.swap_eq_swapTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.tails_eq_tailsTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 328,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.tails_eq_tailsTR"
+          },
+          "source_commands": [
+            {
+              "id": 41,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 12731,
+              "end": 12985,
+              "kind": "unknown",
+              "anchors": [
+                "List.tails_eq_tailsTR"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.takeDTR_go_eq",
+          "leaner_location": {
+            "column": 1,
+            "line": 154,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.takeDTR_go_eq"
+          },
+          "source_commands": [
+            {
+              "id": 21,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 6002,
+              "end": 6231,
+              "kind": "theorem",
+              "anchors": [
+                "List.takeDTR_go_eq"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.takeD_eq_takeDTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 159,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.takeD_eq_takeDTR"
+          },
+          "source_commands": [
+            {
+              "id": 22,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 6233,
+              "end": 6341,
+              "kind": "unknown",
+              "anchors": [
+                "List.takeD_eq_takeDTR"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.takeList_eq_takeListTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 886,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.takeList_eq_takeListTR"
+          },
+          "source_commands": [
+            {
+              "id": 98,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 35696,
+              "end": 36043,
+              "kind": "unknown",
+              "anchors": [
+                "List.takeList_eq_takeListTR",
+                "_private.Batteries.Data.List.Basic.0.List.takeList_eq_takeListTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.takeWhile\u2082_eq_takeWhile\u2082TR",
+          "leaner_location": {
+            "column": 1,
+            "line": 568,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.takeWhile\u2082_eq_takeWhile\u2082TR"
+          },
+          "source_commands": [
+            {
+              "id": 68,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 22434,
+              "end": 22879,
+              "kind": "unknown",
+              "anchors": [
+                "List.takeWhile\u2082_eq_takeWhile\u2082TR",
+                "_private.Batteries.Data.List.Basic.0.List.takeWhile\u2082_eq_takeWhile\u2082TR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.toChunks",
+          "leaner_location": {
+            "column": 1,
+            "line": 907,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.toChunks"
+          },
+          "source_commands": [
+            {
+              "id": 100,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 36538,
+              "end": 37620,
+              "kind": "def",
+              "anchors": [
+                "List.toChunks",
+                "_private.Batteries.Data.List.Basic.0.List.toChunks.go"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": true,
+          "v3_gate_sha256": "79f7b700f2961982f541048cd985b77edc678ef7df23ad219c9729091e9c9fa8",
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.transpose",
+          "leaner_location": {
+            "column": 1,
+            "line": 417,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.transpose"
+          },
+          "source_commands": [
+            {
+              "id": 51,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 16174,
+              "end": 17322,
+              "kind": "def",
+              "anchors": [
+                "List.transpose",
+                "_private.Batteries.Data.List.Basic.0.List.transpose.go",
+                "_private.Batteries.Data.List.Basic.0.List.transpose.pop"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": true,
+          "v3_gate_sha256": "79f7b700f2961982f541048cd985b77edc678ef7df23ad219c9729091e9c9fa8",
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipLeft",
+          "leaner_location": {
+            "column": 1,
+            "line": 824,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipLeft"
+          },
+          "source_commands": [
+            {
+              "id": 93,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 33300,
+              "end": 33741,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipLeft"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipLeft'",
+          "leaner_location": {
+            "column": 1,
+            "line": 753,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipLeft'"
+          },
+          "source_commands": [
+            {
+              "id": 87,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 30264,
+              "end": 30771,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipLeft'"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipRight",
+          "leaner_location": {
+            "column": 1,
+            "line": 836,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipRight"
+          },
+          "source_commands": [
+            {
+              "id": 94,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 33743,
+              "end": 34194,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipRight"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipRight'",
+          "leaner_location": {
+            "column": 1,
+            "line": 766,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipRight'"
+          },
+          "source_commands": [
+            {
+              "id": 88,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 30773,
+              "end": 31288,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipRight'"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipWithLeft'_eq_zipWithLeft'TR",
+          "leaner_location": {
+            "column": 1,
+            "line": 730,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipWithLeft'_eq_zipWithLeft'TR"
+          },
+          "source_commands": [
+            {
+              "id": 85,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 29258,
+              "end": 29679,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipWithLeft'_eq_zipWithLeft'TR",
+                "_private.Batteries.Data.List.Basic.0.List.zipWithLeft'_eq_zipWithLeft'TR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipWithLeft_eq_zipWithLeftTR",
+          "leaner_location": {
+            "column": 1,
+            "line": 803,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipWithLeft_eq_zipWithLeftTR"
+          },
+          "source_commands": [
+            {
+              "id": 91,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 32387,
+              "end": 32770,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipWithLeft_eq_zipWithLeftTR",
+                "_private.Batteries.Data.List.Basic.0.List.zipWithLeft_eq_zipWithLeftTR.go"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipWithRight",
+          "leaner_location": {
+            "column": 1,
+            "line": 811,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipWithRight"
+          },
+          "source_commands": [
+            {
+              "id": 92,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 32772,
+              "end": 33298,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipWithRight"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.zipWithRight'",
+          "leaner_location": {
+            "column": 1,
+            "line": 739,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.zipWithRight'"
+          },
+          "source_commands": [
+            {
+              "id": 86,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 29681,
+              "end": 30262,
+              "kind": "unknown",
+              "anchors": [
+                "List.zipWithRight'"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "List.\u00abterm_<+~_\u00bb",
+          "leaner_location": {
+            "column": 1,
+            "line": 1001,
+            "module": "Batteries.Data.List.Basic",
+            "name": "List.\u00abterm_<+~_\u00bb"
+          },
+          "source_commands": [
+            {
+              "id": 109,
+              "module": "Batteries.Data.List.Basic",
+              "path": "Batteries/Data/List/Basic.lean",
+              "start": 40630,
+              "end": 40680,
+              "kind": "unknown",
+              "anchors": [
+                "List.\u00abterm_<+~_\u00bb"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        }
+      ],
+      "current_gate_plan_sha256": "525beb267e20e3cf48ae9c9abc60e90481b0b476d3eb497ef08be19f4a3572cd"
+    },
+    "zeta23": {
+      "frozen_pool_size": 63,
+      "input_commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "targets": [
+        "two_thirds_on_critical_line",
+        "two_thirds_on_critical_line_cumulative",
+        "two_thirds_simple_on_critical_line",
+        "two_thirds_simple_on_critical_line_cumulative",
+        "five_sixths_distinct",
+        "five_sixths_distinct_cumulative",
+        "montgomery_taylor_on_critical_line",
+        "montgomery_taylor_simple_on_critical_line_mult",
+        "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+        "montgomery_taylor_distinct_mult",
+        "montgomery_taylor_distinct_mult_cumulative",
+        "dirichlet_two_thirds_on_critical_line",
+        "dirichlet_two_thirds_simple_on_critical_line",
+        "dirichlet_five_sixths_distinct",
+        "dirichlet_montgomery_taylor_on_critical_line",
+        "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+        "dirichlet_montgomery_taylor_distinct_mult"
+      ],
+      "baseline_source_sha256": "4be8516159d395ee5f7def210a0f09ec022e3bf72dac396d6e8845b17a6acc8b",
+      "already_covered_by_v3_kernel": [
+        "RHLinalg.rtrace_sub_decomp",
+        "Zeta23.Params.psi",
+        "Zeta23.Taper.autocorr_eq_zero_of_support",
+        "Zeta23.TaperProfile.continuous",
+        "Zeta23.two_thirds_on_critical_line",
+        "Zeta23.two_thirds_on_critical_line_cumulative"
+      ],
+      "mapping_counts": {
+        "unique command": 62,
+        "unmapped": 1
+      },
+      "candidates": [
+        {
+          "name": "CS.ext_iff",
+          "leaner_location": {
+            "column": 3,
+            "line": 22,
+            "module": "Zeta23.FromPNTPlus.Sobolev",
+            "name": "CS.ext_iff"
+          },
+          "source_commands": [
+            {
+              "id": 579,
+              "module": "Zeta23.FromPNTPlus.Sobolev",
+              "path": "Zeta23/FromPNTPlus/Sobolev.lean",
+              "start": 902,
+              "end": 1071,
+              "kind": "unknown",
+              "anchors": [
+                "CS"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "e3f254f6e772ebf941f67b4ad978858b6355b00433a943a4e318c22425959062"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Complex.differentiableAt_ofReal",
+          "leaner_location": {
+            "column": 1,
+            "line": 35,
+            "module": "Zeta23.FromPNTPlus.Auxiliary",
+            "name": "Complex.differentiableAt_ofReal"
+          },
+          "source_commands": [
+            {
+              "id": 403,
+              "module": "Zeta23.FromPNTPlus.Auxiliary",
+              "path": "Zeta23/FromPNTPlus/Auxiliary.lean",
+              "start": 1297,
+              "end": 1412,
+              "kind": "lemma",
+              "anchors": [
+                "Complex.differentiableAt_ofReal"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "8852b7ebc572ae4eda1f3c3e94f4cc072b1c744c2b71ae297bec3ebb74b00069"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Complex.hasDerivAt_ofReal",
+          "leaner_location": {
+            "column": 1,
+            "line": 29,
+            "module": "Zeta23.FromPNTPlus.Auxiliary",
+            "name": "Complex.hasDerivAt_ofReal"
+          },
+          "source_commands": [
+            {
+              "id": 401,
+              "module": "Zeta23.FromPNTPlus.Auxiliary",
+              "path": "Zeta23/FromPNTPlus/Auxiliary.lean",
+              "start": 1107,
+              "end": 1211,
+              "kind": "lemma",
+              "anchors": [
+                "Complex.hasDerivAt_ofReal"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "8852b7ebc572ae4eda1f3c3e94f4cc072b1c744c2b71ae297bec3ebb74b00069"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "ContinuousOn.rectangleBorderNoPIntegrable",
+          "leaner_location": {
+            "column": 1,
+            "line": 182,
+            "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+            "name": "ContinuousOn.rectangleBorderNoPIntegrable"
+          },
+          "source_commands": [
+            {
+              "id": 520,
+              "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+              "path": "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+              "start": 8506,
+              "end": 8897,
+              "kind": "unknown",
+              "anchors": [
+                "ContinuousOn.rectangleBorderNoPIntegrable"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7",
+          "leaner_location": {
+            "column": 1,
+            "line": 1661,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7"
+          },
+          "source_commands": [
+            {
+              "id": 771,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 84850,
+              "end": 87475,
+              "kind": "unknown",
+              "anchors": [
+                "DerivUpperBnd_aux7"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_1",
+          "leaner_location": {
+            "column": 1,
+            "line": 1572,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_1"
+          },
+          "source_commands": [
+            {
+              "id": 762,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 80815,
+              "end": 81368,
+              "kind": "lemma",
+              "anchors": [
+                "DerivUpperBnd_aux7_1"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_2",
+          "leaner_location": {
+            "column": 1,
+            "line": 1580,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_2"
+          },
+          "source_commands": [
+            {
+              "id": 763,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 81370,
+              "end": 81670,
+              "kind": "lemma",
+              "anchors": [
+                "DerivUpperBnd_aux7_2"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_3",
+          "leaner_location": {
+            "column": 1,
+            "line": 1586,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_3"
+          },
+          "source_commands": [
+            {
+              "id": 764,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 81672,
+              "end": 82423,
+              "kind": "lemma",
+              "anchors": [
+                "DerivUpperBnd_aux7_3"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_3'",
+          "leaner_location": {
+            "column": 1,
+            "line": 1601,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_3'"
+          },
+          "source_commands": [
+            {
+              "id": 765,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 82425,
+              "end": 82721,
+              "kind": "lemma",
+              "anchors": [
+                "DerivUpperBnd_aux7_3'"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_4",
+          "leaner_location": {
+            "column": 1,
+            "line": 1632,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_4"
+          },
+          "source_commands": [
+            {
+              "id": 768,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 83556,
+              "end": 83924,
+              "kind": "unknown",
+              "anchors": [
+                "DerivUpperBnd_aux7_4"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_5",
+          "leaner_location": {
+            "column": 1,
+            "line": 1640,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_5"
+          },
+          "source_commands": [
+            {
+              "id": 769,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 83926,
+              "end": 84428,
+              "kind": "unknown",
+              "anchors": [
+                "DerivUpperBnd_aux7_5"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_integral_eq",
+          "leaner_location": {
+            "column": 1,
+            "line": 1652,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_integral_eq"
+          },
+          "source_commands": [
+            {
+              "id": 770,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 84430,
+              "end": 84848,
+              "kind": "unknown",
+              "anchors": [
+                "DerivUpperBnd_aux7_integral_eq"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_nonneg",
+          "leaner_location": {
+            "column": 1,
+            "line": 1608,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_nonneg"
+          },
+          "source_commands": [
+            {
+              "id": 766,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 82723,
+              "end": 82878,
+              "kind": "lemma",
+              "anchors": [
+                "DerivUpperBnd_aux7_nonneg"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "DerivUpperBnd_aux7_tendsto",
+          "leaner_location": {
+            "column": 1,
+            "line": 1614,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "DerivUpperBnd_aux7_tendsto"
+          },
+          "source_commands": [
+            {
+              "id": 767,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 82880,
+              "end": 83554,
+              "kind": "lemma",
+              "anchors": [
+                "DerivUpperBnd_aux7_tendsto"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "HIntegral'",
+          "leaner_location": {
+            "column": 1,
+            "line": 37,
+            "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+            "name": "HIntegral'"
+          },
+          "source_commands": [
+            {
+              "id": 497,
+              "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+              "path": "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+              "start": 1550,
+              "end": 1672,
+              "kind": "def",
+              "anchors": [
+                "HIntegral'"
+              ],
+              "bucket": "generated_helper_of_in_cone_command",
+              "reason": "source command owns a cone constant",
+              "source_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "HasDerivAt.of_hasDerivAt_ofReal_comp",
+          "leaner_location": {
+            "column": 1,
+            "line": 61,
+            "module": "Zeta23.FromPNTPlus.Auxiliary",
+            "name": "HasDerivAt.of_hasDerivAt_ofReal_comp"
+          },
+          "source_commands": [
+            {
+              "id": 409,
+              "module": "Zeta23.FromPNTPlus.Auxiliary",
+              "path": "Zeta23/FromPNTPlus/Auxiliary.lean",
+              "start": 2353,
+              "end": 2974,
+              "kind": "unknown",
+              "anchors": [
+                "HasDerivAt.of_hasDerivAt_ofReal_comp"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "8852b7ebc572ae4eda1f3c3e94f4cc072b1c744c2b71ae297bec3ebb74b00069"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Mathlib.Tactic.LinearCombinationPrime.AdditiveCombination",
+          "leaner_location": {
+            "column": 1,
+            "line": 131,
+            "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+            "name": "Mathlib.Tactic.LinearCombinationPrime.AdditiveCombination"
+          },
+          "source_commands": [],
+          "mapping_status": "unmapped",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Mathlib.Tactic.LinearCombinationPrime.c_smul_pf",
+          "leaner_location": {
+            "column": 1,
+            "line": 53,
+            "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+            "name": "Mathlib.Tactic.LinearCombinationPrime.c_smul_pf"
+          },
+          "source_commands": [
+            {
+              "id": 655,
+              "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+              "path": "Zeta23/FromPNTPlus/Tactic/AdditiveCombination.lean",
+              "start": 2112,
+              "end": 2207,
+              "kind": "theorem",
+              "anchors": [
+                "Mathlib.Tactic.LinearCombinationPrime.c_smul_pf"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "0c59de0160092cc7eb521c09de7b9a35719d5a33b4fee0795bd312a5c9c3d200"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Mathlib.Tactic.LinearCombinationPrime.pf_smul_c",
+          "leaner_location": {
+            "column": 1,
+            "line": 52,
+            "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+            "name": "Mathlib.Tactic.LinearCombinationPrime.pf_smul_c"
+          },
+          "source_commands": [
+            {
+              "id": 654,
+              "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+              "path": "Zeta23/FromPNTPlus/Tactic/AdditiveCombination.lean",
+              "start": 2016,
+              "end": 2111,
+              "kind": "theorem",
+              "anchors": [
+                "Mathlib.Tactic.LinearCombinationPrime.pf_smul_c"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "0c59de0160092cc7eb521c09de7b9a35719d5a33b4fee0795bd312a5c9c3d200"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Mathlib.Tactic.LinearCombinationPrime.smul_pf",
+          "leaner_location": {
+            "column": 1,
+            "line": 54,
+            "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+            "name": "Mathlib.Tactic.LinearCombinationPrime.smul_pf"
+          },
+          "source_commands": [
+            {
+              "id": 656,
+              "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+              "path": "Zeta23/FromPNTPlus/Tactic/AdditiveCombination.lean",
+              "start": 2208,
+              "end": 2380,
+              "kind": "theorem",
+              "anchors": [
+                "Mathlib.Tactic.LinearCombinationPrime.smul_pf"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "0c59de0160092cc7eb521c09de7b9a35719d5a33b4fee0795bd312a5c9c3d200"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RHLinalg.hermForm_conj",
+          "leaner_location": {
+            "column": 1,
+            "line": 51,
+            "module": "Zeta23.LinAlg.Sylvester",
+            "name": "RHLinalg.hermForm_conj"
+          },
+          "source_commands": [
+            {
+              "id": 971,
+              "module": "Zeta23.LinAlg.Sylvester",
+              "path": "Zeta23/LinAlg/Sylvester.lean",
+              "start": 2013,
+              "end": 2349,
+              "kind": "unknown",
+              "anchors": [
+                "RHLinalg.hermForm_conj"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "2aa520bf586d06265e74b3e86967cf36f7e68e87457c1777fdb58da3d324c510"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RHLinalg.rtrace_sub_decomp",
+          "leaner_location": {
+            "column": 1,
+            "line": 192,
+            "module": "Zeta23.LinAlg.HermitianPosPart",
+            "name": "RHLinalg.rtrace_sub_decomp"
+          },
+          "source_commands": [
+            {
+              "id": 940,
+              "module": "Zeta23.LinAlg.HermitianPosPart",
+              "path": "Zeta23/LinAlg/HermitianPosPart.lean",
+              "start": 8307,
+              "end": 8489,
+              "kind": "lemma",
+              "anchors": [
+                "RHLinalg.rtrace_sub_decomp"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "f3d73476b80f31a8c2b680ef25b7471d20f2df86ed27b7f74045e56086a6a6b3"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Real.tendsto_pow_log_div_pow_atTop",
+          "leaner_location": {
+            "column": 1,
+            "line": 20,
+            "module": "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+            "name": "Real.tendsto_pow_log_div_pow_atTop"
+          },
+          "source_commands": [
+            {
+              "id": 438,
+              "module": "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+              "path": "Zeta23/FromPNTPlus/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+              "start": 828,
+              "end": 1256,
+              "kind": "theorem",
+              "anchors": [
+                "Real.tendsto_pow_log_div_pow_atTop"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "b345f59bff825700221040fb575823d6902383ff1ab340b2ff849d8382460954"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RectSubRect",
+          "leaner_location": {
+            "column": 1,
+            "line": 117,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "RectSubRect"
+          },
+          "source_commands": [
+            {
+              "id": 470,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 5103,
+              "end": 5650,
+              "kind": "unknown",
+              "anchors": [
+                "RectSubRect"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RectSubRect'",
+          "leaner_location": {
+            "column": 1,
+            "line": 126,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "RectSubRect'"
+          },
+          "source_commands": [
+            {
+              "id": 471,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 5652,
+              "end": 6172,
+              "kind": "lemma",
+              "anchors": [
+                "RectSubRect'"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RectangleIntegralHSplit",
+          "leaner_location": {
+            "column": 1,
+            "line": 196,
+            "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+            "name": "RectangleIntegralHSplit"
+          },
+          "source_commands": [
+            {
+              "id": 523,
+              "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+              "path": "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+              "start": 9340,
+              "end": 11748,
+              "kind": "lemma",
+              "anchors": [
+                "RectangleIntegralHSplit"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RectangleIntegralHSplit'",
+          "leaner_location": {
+            "column": 1,
+            "line": 242,
+            "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+            "name": "RectangleIntegralHSplit'"
+          },
+          "source_commands": [
+            {
+              "id": 524,
+              "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+              "path": "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+              "start": 11750,
+              "end": 12528,
+              "kind": "lemma",
+              "anchors": [
+                "RectangleIntegralHSplit'"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RectangleIntegralVSplit",
+          "leaner_location": {
+            "column": 1,
+            "line": 254,
+            "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+            "name": "RectangleIntegralVSplit"
+          },
+          "source_commands": [
+            {
+              "id": 525,
+              "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+              "path": "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+              "start": 12530,
+              "end": 13546,
+              "kind": "lemma",
+              "anchors": [
+                "RectangleIntegralVSplit"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RectangleIntegralVSplit'",
+          "leaner_location": {
+            "column": 1,
+            "line": 270,
+            "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+            "name": "RectangleIntegralVSplit'"
+          },
+          "source_commands": [
+            {
+              "id": 526,
+              "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+              "path": "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+              "start": 13548,
+              "end": 14338,
+              "kind": "lemma",
+              "anchors": [
+                "RectangleIntegralVSplit'"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "RectanglePullToNhdOfPole'",
+          "leaner_location": {
+            "column": 1,
+            "line": 283,
+            "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+            "name": "RectanglePullToNhdOfPole'"
+          },
+          "source_commands": [
+            {
+              "id": 527,
+              "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+              "path": "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean",
+              "start": 14340,
+              "end": 17654,
+              "kind": "unknown",
+              "anchors": [
+                "RectanglePullToNhdOfPole'"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "W21.hf",
+          "leaner_location": {
+            "column": 1,
+            "line": 229,
+            "module": "Zeta23.FromPNTPlus.Sobolev",
+            "name": "W21.hf"
+          },
+          "source_commands": [
+            {
+              "id": 629,
+              "module": "Zeta23.FromPNTPlus.Sobolev",
+              "path": "Zeta23/FromPNTPlus/Sobolev.lean",
+              "start": 8675,
+              "end": 8736,
+              "kind": "lemma",
+              "anchors": [
+                "W21.hf"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "e3f254f6e772ebf941f67b4ad978858b6355b00433a943a4e318c22425959062"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "W21.hf'",
+          "leaner_location": {
+            "column": 1,
+            "line": 231,
+            "module": "Zeta23.FromPNTPlus.Sobolev",
+            "name": "W21.hf'"
+          },
+          "source_commands": [
+            {
+              "id": 630,
+              "module": "Zeta23.FromPNTPlus.Sobolev",
+              "path": "Zeta23/FromPNTPlus/Sobolev.lean",
+              "start": 8738,
+              "end": 8845,
+              "kind": "lemma",
+              "anchors": [
+                "W21.hf'"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "e3f254f6e772ebf941f67b4ad978858b6355b00433a943a4e318c22425959062"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.AdmWindow.Av_even",
+          "leaner_location": {
+            "column": 1,
+            "line": 370,
+            "module": "Zeta23.ThmD.WindowCore",
+            "name": "Zeta23.AdmWindow.Av_even"
+          },
+          "source_commands": [
+            {
+              "id": 2337,
+              "module": "Zeta23.ThmD.WindowCore",
+              "path": "Zeta23/ThmD/WindowCore.lean",
+              "start": 16127,
+              "end": 16318,
+              "kind": "unknown",
+              "anchors": [
+                "Zeta23.AdmWindow.Av_even"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "0f61be8cd778caae29b108a57647865f1550d094e3e58f44d033d8a639b725bc"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.AdmWindow.gv_even",
+          "leaner_location": {
+            "column": 1,
+            "line": 372,
+            "module": "Zeta23.ThmD.WindowCore",
+            "name": "Zeta23.AdmWindow.gv_even"
+          },
+          "source_commands": [
+            {
+              "id": 2338,
+              "module": "Zeta23.ThmD.WindowCore",
+              "path": "Zeta23/ThmD/WindowCore.lean",
+              "start": 16319,
+              "end": 16510,
+              "kind": "unknown",
+              "anchors": [
+                "Zeta23.AdmWindow.gv_even"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "0f61be8cd778caae29b108a57647865f1550d094e3e58f44d033d8a639b725bc"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.MV.Adm.abs_bounds_closed",
+          "leaner_location": {
+            "column": 1,
+            "line": 128,
+            "module": "Zeta23.MV.Spacing",
+            "name": "Zeta23.MV.Adm.abs_bounds_closed"
+          },
+          "source_commands": [
+            {
+              "id": 1042,
+              "module": "Zeta23.MV.Spacing",
+              "path": "Zeta23/MV/Spacing.lean",
+              "start": 5578,
+              "end": 6643,
+              "kind": "unknown",
+              "anchors": [
+                "Zeta23.MV.Adm.abs_bounds_closed"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "2a5ef294bdf97c606bdb01d60d90425b0580dbca8d0a7b6cf4f5c5bfb9858626"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.Params.psi",
+          "leaner_location": {
+            "column": 1,
+            "line": 256,
+            "module": "Zeta23.Defs",
+            "name": "Zeta23.Params.psi"
+          },
+          "source_commands": [
+            {
+              "id": 246,
+              "module": "Zeta23.Defs",
+              "path": "Zeta23/Defs.lean",
+              "start": 11674,
+              "end": 11944,
+              "kind": "def",
+              "anchors": [
+                "Zeta23.Params.psi"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "216b34de76394522aea610c57d342f3dfe8aa1c3d9d6b2ec11509de92f1c6bb0"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.PrimeSide.LocalHypsCoreW.a_pos",
+          "leaner_location": {
+            "column": 1,
+            "line": 664,
+            "module": "Zeta23.PrimeSideA.Basic",
+            "name": "Zeta23.PrimeSide.LocalHypsCoreW.a_pos"
+          },
+          "source_commands": [
+            {
+              "id": 1167,
+              "module": "Zeta23.PrimeSideA.Basic",
+              "path": "Zeta23/PrimeSideA/Basic.lean",
+              "start": 36940,
+              "end": 37082,
+              "kind": "lemma",
+              "anchors": [
+                "Zeta23.PrimeSide.LocalHypsCoreW.a_pos"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "06703868b1fc098ab900c7651ec7b3c17ce83c770cb896e0033694c7645edc1f"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.PrimeSide.LocalHypsCoreW.b_pos",
+          "leaner_location": {
+            "column": 1,
+            "line": 660,
+            "module": "Zeta23.PrimeSideA.Basic",
+            "name": "Zeta23.PrimeSide.LocalHypsCoreW.b_pos"
+          },
+          "source_commands": [
+            {
+              "id": 1166,
+              "module": "Zeta23.PrimeSideA.Basic",
+              "path": "Zeta23/PrimeSideA/Basic.lean",
+              "start": 36795,
+              "end": 36938,
+              "kind": "lemma",
+              "anchors": [
+                "Zeta23.PrimeSide.LocalHypsCoreW.b_pos"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "06703868b1fc098ab900c7651ec7b3c17ce83c770cb896e0033694c7645edc1f"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.Tail.traceNorm_def",
+          "leaner_location": {
+            "column": 1,
+            "line": 47,
+            "module": "Zeta23.Tail.RankOne",
+            "name": "Zeta23.Tail.traceNorm_def"
+          },
+          "source_commands": [
+            {
+              "id": 1778,
+              "module": "Zeta23.Tail.RankOne",
+              "path": "Zeta23/Tail/RankOne.lean",
+              "start": 2192,
+              "end": 2347,
+              "kind": "unknown",
+              "anchors": [
+                "Zeta23.Tail.traceNorm_def"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "97e080ce5adcd2fa7715fc6ba5ab32ae153d9b967292650e64084afde5d2faba"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.Taper.autocorr_eq_zero_of_support",
+          "leaner_location": {
+            "column": 1,
+            "line": 105,
+            "module": "Zeta23.Taper.Decay",
+            "name": "Zeta23.Taper.autocorr_eq_zero_of_support"
+          },
+          "source_commands": [
+            {
+              "id": 1876,
+              "module": "Zeta23.Taper.Decay",
+              "path": "Zeta23/Taper/Decay.lean",
+              "start": 4990,
+              "end": 5631,
+              "kind": "theorem",
+              "anchors": [
+                "Zeta23.Taper.autocorr_eq_zero_of_support"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "8645fa3e34345a4863882939ba5082f3353759613b1129aee8edb49e0066febb"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.Taper.autocorr_even'",
+          "leaner_location": {
+            "column": 1,
+            "line": 36,
+            "module": "Zeta23.Taper.Decay",
+            "name": "Zeta23.Taper.autocorr_even'"
+          },
+          "source_commands": [
+            {
+              "id": 1871,
+              "module": "Zeta23.Taper.Decay",
+              "path": "Zeta23/Taper/Decay.lean",
+              "start": 1312,
+              "end": 1574,
+              "kind": "theorem",
+              "anchors": [
+                "Zeta23.Taper.autocorr_even'"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "8645fa3e34345a4863882939ba5082f3353759613b1129aee8edb49e0066febb"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.TaperProfile.continuous",
+          "leaner_location": {
+            "column": 1,
+            "line": 41,
+            "module": "Zeta23.Taper.Basic",
+            "name": "Zeta23.TaperProfile.continuous"
+          },
+          "source_commands": [
+            {
+              "id": 1843,
+              "module": "Zeta23.Taper.Basic",
+              "path": "Zeta23/Taper/Basic.lean",
+              "start": 1597,
+              "end": 1716,
+              "kind": "theorem",
+              "anchors": [
+                "Zeta23.TaperProfile.continuous"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "4866d1950ca20bc632c00655e2611ef690fce0fb10efafb35614d77d7cbc972c"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.ThmD.atD_tau_eq",
+          "leaner_location": {
+            "column": 1,
+            "line": 52,
+            "module": "Zeta23.ThmD.ZeroSideD",
+            "name": "Zeta23.ThmD.atD_tau_eq"
+          },
+          "source_commands": [
+            {
+              "id": 2362,
+              "module": "Zeta23.ThmD.ZeroSideD",
+              "path": "Zeta23/ThmD/ZeroSideD.lean",
+              "start": 1982,
+              "end": 2091,
+              "kind": "theorem",
+              "anchors": [
+                "Zeta23.ThmD.atD_tau_eq"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "0e58cdcae04edbe4b1d83415b0ebfab2ddd85e5829362453f75b08195e4d0e13"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.ZeroSide.ZeroBlockData.pairRepsOfLinearOrder",
+          "leaner_location": {
+            "column": 1,
+            "line": 213,
+            "module": "Zeta23.ZeroSide",
+            "name": "Zeta23.ZeroSide.ZeroBlockData.pairRepsOfLinearOrder"
+          },
+          "source_commands": [
+            {
+              "id": 2926,
+              "module": "Zeta23.ZeroSide",
+              "path": "Zeta23/ZeroSide.lean",
+              "start": 9323,
+              "end": 9940,
+              "kind": "def",
+              "anchors": [
+                "Zeta23.ZeroSide.ZeroBlockData.pairRepsOfLinearOrder"
+              ],
+              "bucket": "generated_helper_of_in_cone_command",
+              "reason": "source command owns a cone constant",
+              "source_sha256": "42e54f8fc3f7ab29c402e3b4244a9be2214e8b17af2af9c88729c2678e4edb07"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.ZeroSide.prop_block_ii_decomp",
+          "leaner_location": {
+            "column": 1,
+            "line": 82,
+            "module": "Zeta23.ZeroSide.Final",
+            "name": "Zeta23.ZeroSide.prop_block_ii_decomp"
+          },
+          "source_commands": [
+            {
+              "id": 3052,
+              "module": "Zeta23.ZeroSide.Final",
+              "path": "Zeta23/ZeroSide/Final.lean",
+              "start": 3597,
+              "end": 3854,
+              "kind": "unknown",
+              "anchors": [
+                "Zeta23.ZeroSide.prop_block_ii_decomp"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "b23c1704ff423577ae1e19badcca8f242af55d0f89c92d76c11dea0fc22693d5"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.thmA_final_of_traces",
+          "leaner_location": {
+            "column": 1,
+            "line": 273,
+            "module": "Zeta23.Main",
+            "name": "Zeta23.thmA_final_of_traces"
+          },
+          "source_commands": [
+            {
+              "id": 1074,
+              "module": "Zeta23.Main",
+              "path": "Zeta23/Main.lean",
+              "start": 14220,
+              "end": 14819,
+              "kind": "unknown",
+              "anchors": [
+                "Zeta23.thmA_final_of_traces"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "9ffe70b13e0695022bd155803190dbcb031845e748de4a0a59477e84e8242e50"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.two_thirds_on_critical_line",
+          "leaner_location": {
+            "column": 1,
+            "line": 30,
+            "module": "Zeta23.Unconditional",
+            "name": "Zeta23.two_thirds_on_critical_line"
+          },
+          "source_commands": [
+            {
+              "id": 2813,
+              "module": "Zeta23.Unconditional",
+              "path": "Zeta23/Unconditional.lean",
+              "start": 1608,
+              "end": 1862,
+              "kind": "theorem",
+              "anchors": [
+                "Zeta23.two_thirds_on_critical_line"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "fb4cd9af8e3ed2409cfbbcb69d9a802054fd826699e1d55fdbf7054196fd3ceb"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta23.two_thirds_on_critical_line_cumulative",
+          "leaner_location": {
+            "column": 1,
+            "line": 35,
+            "module": "Zeta23.Unconditional",
+            "name": "Zeta23.two_thirds_on_critical_line_cumulative"
+          },
+          "source_commands": [
+            {
+              "id": 2814,
+              "module": "Zeta23.Unconditional",
+              "path": "Zeta23/Unconditional.lean",
+              "start": 1864,
+              "end": 2097,
+              "kind": "theorem",
+              "anchors": [
+                "Zeta23.two_thirds_on_critical_line_cumulative"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "fb4cd9af8e3ed2409cfbbcb69d9a802054fd826699e1d55fdbf7054196fd3ceb"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "Zeta_eq_int_derivZeta",
+          "leaner_location": {
+            "column": 1,
+            "line": 2186,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "Zeta_eq_int_derivZeta"
+          },
+          "source_commands": [
+            {
+              "id": 794,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 112646,
+              "end": 113943,
+              "kind": "unknown",
+              "anchors": [
+                "Zeta_eq_int_derivZeta"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "analyticAt_riemannZeta",
+          "leaner_location": {
+            "column": 1,
+            "line": 156,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "analyticAt_riemannZeta"
+          },
+          "source_commands": [
+            {
+              "id": 668,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 7400,
+              "end": 7658,
+              "kind": "theorem",
+              "anchors": [
+                "analyticAt_riemannZeta"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "deriv_fun_re",
+          "leaner_location": {
+            "column": 1,
+            "line": 2177,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "deriv_fun_re"
+          },
+          "source_commands": [
+            {
+              "id": 793,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 112120,
+              "end": 112644,
+              "kind": "unknown",
+              "anchors": [
+                "deriv_fun_re"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "differentiableAt_deriv_riemannZeta",
+          "leaner_location": {
+            "column": 1,
+            "line": 161,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "differentiableAt_deriv_riemannZeta"
+          },
+          "source_commands": [
+            {
+              "id": 669,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 7660,
+              "end": 7837,
+              "kind": "theorem",
+              "anchors": [
+                "differentiableAt_deriv_riemannZeta"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "dlog_riemannZeta_bdd_on_vertical_lines_generalized",
+          "leaner_location": {
+            "column": 1,
+            "line": 2763,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "dlog_riemannZeta_bdd_on_vertical_lines_generalized"
+          },
+          "source_commands": [
+            {
+              "id": 811,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 138785,
+              "end": 141039,
+              "kind": "unknown",
+              "anchors": [
+                "dlog_riemannZeta_bdd_on_vertical_lines_generalized"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "instCoeForallRealForallComplex_zeta23",
+          "leaner_location": {
+            "column": 1,
+            "line": 24,
+            "module": "Zeta23.FromPNTPlus.Fourier",
+            "name": "instCoeForallRealForallComplex_zeta23"
+          },
+          "source_commands": [
+            {
+              "id": 420,
+              "module": "Zeta23.FromPNTPlus.Fourier",
+              "path": "Zeta23/FromPNTPlus/Fourier.lean",
+              "start": 1142,
+              "end": 1222,
+              "kind": "unknown",
+              "anchors": [
+                "instCoeForallRealForallComplex_zeta23"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "decorated/wrapped or referenced outside declaration ranges",
+              "source_sha256": "8d53e47135861fd5afaa2ff273737e09353dc9ae0ba8b6875baa16f3a167b1bc"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "left_mem_rect",
+          "leaner_location": {
+            "column": 1,
+            "line": 98,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "left_mem_rect"
+          },
+          "source_commands": [
+            {
+              "id": 467,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 4153,
+              "end": 4244,
+              "kind": "lemma",
+              "anchors": [
+                "left_mem_rect"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "logt_gt_one",
+          "leaner_location": {
+            "column": 1,
+            "line": 1246,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "logt_gt_one"
+          },
+          "source_commands": [
+            {
+              "id": 741,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 63011,
+              "end": 63155,
+              "kind": "lemma",
+              "anchors": [
+                "logt_gt_one"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "rect_subset_iff",
+          "leaner_location": {
+            "column": 1,
+            "line": 102,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "rect_subset_iff"
+          },
+          "source_commands": [
+            {
+              "id": 469,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 4342,
+              "end": 5101,
+              "kind": "lemma",
+              "anchors": [
+                "rect_subset_iff"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "rectangleBorder_subset_punctured_rect",
+          "leaner_location": {
+            "column": 1,
+            "line": 170,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "rectangleBorder_subset_punctured_rect"
+          },
+          "source_commands": [
+            {
+              "id": 476,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 8003,
+              "end": 8545,
+              "kind": "lemma",
+              "anchors": [
+                "rectangleBorder_subset_punctured_rect"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "rectangle_disjoint_singleton",
+          "leaner_location": {
+            "column": 1,
+            "line": 142,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "rectangle_disjoint_singleton"
+          },
+          "source_commands": [
+            {
+              "id": 473,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 6504,
+              "end": 7053,
+              "kind": "lemma",
+              "anchors": [
+                "rectangle_disjoint_singleton"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "rectangle_subset_punctured_rect",
+          "leaner_location": {
+            "column": 1,
+            "line": 162,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "rectangle_subset_punctured_rect"
+          },
+          "source_commands": [
+            {
+              "id": 475,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 7451,
+              "end": 8001,
+              "kind": "lemma",
+              "anchors": [
+                "rectangle_subset_punctured_rect"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "right_mem_rect",
+          "leaner_location": {
+            "column": 1,
+            "line": 100,
+            "module": "Zeta23.FromPNTPlus.Rectangle",
+            "name": "right_mem_rect"
+          },
+          "source_commands": [
+            {
+              "id": 468,
+              "module": "Zeta23.FromPNTPlus.Rectangle",
+              "path": "Zeta23/FromPNTPlus/Rectangle.lean",
+              "start": 4246,
+              "end": 4340,
+              "kind": "lemma",
+              "anchors": [
+                "right_mem_rect"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "summable_complex_then_summable_real_part",
+          "leaner_location": {
+            "column": 1,
+            "line": 2754,
+            "module": "Zeta23.FromPNTPlus.ZetaBounds",
+            "name": "summable_complex_then_summable_real_part"
+          },
+          "source_commands": [
+            {
+              "id": 809,
+              "module": "Zeta23.FromPNTPlus.ZetaBounds",
+              "path": "Zeta23/FromPNTPlus/ZetaBounds.lean",
+              "start": 138440,
+              "end": 138627,
+              "kind": "theorem",
+              "anchors": [
+                "summable_complex_then_summable_real_part"
+              ],
+              "bucket": "deletable",
+              "reason": "all mapped compiled constants of this ordinary command are outside cone",
+              "source_sha256": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        },
+        {
+          "name": "tendsto_funscale",
+          "leaner_location": {
+            "column": 1,
+            "line": 49,
+            "module": "Zeta23.FromPNTPlus.Sobolev",
+            "name": "tendsto_funscale"
+          },
+          "source_commands": [
+            {
+              "id": 585,
+              "module": "Zeta23.FromPNTPlus.Sobolev",
+              "path": "Zeta23/FromPNTPlus/Sobolev.lean",
+              "start": 1877,
+              "end": 2109,
+              "kind": "unknown",
+              "anchors": [
+                "tendsto_funscale"
+              ],
+              "bucket": "syntax_attribute_scoped_initialize",
+              "reason": "non-ordinary or unrecognized source-command head",
+              "source_sha256": "e3f254f6e772ebf941f67b4ad978858b6355b00433a943a4e318c22425959062"
+            }
+          ],
+          "mapping_status": "unique command",
+          "already_removed_in_v3_kernel_result": false,
+          "v3_gate_sha256": null,
+          "new_probe_status": "not run"
+        }
+      ],
+      "current_gate_plan_sha256": "c7101d44e644abeefb963af591aa9a40e054f6e06732cfd164e832b3cc493350"
+    }
+  }
+}

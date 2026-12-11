@@ -1,0 +1,373 @@
+{
+  "observed_at": "2026-12-11T14:22:42.113829+00:00",
+  "method": "Historical raw command receipts, unique timestamp/step, excluding embedded gate copies. Pass walls include non-subprocess work. Overall wall can include interruptions and operator time. Receipts include failed attempts; sums need not equal successful-pass walls. No fresh corpus runs.",
+  "runs": {
+    "zeta23": {
+      "report_sha256": "060809f565a1ec121db113d627731993dde602f8f311aab7531d419e6510d23e",
+      "wall_seconds": 32789.832521915436,
+      "pass_wall_seconds": {
+        "baseline": 3083.7918100357056,
+        "classify": 10.243515253067017,
+        "closure-baseline": 1.6748640537261963,
+        "cone": 181.05859184265137,
+        "emit": 3281.2955570220947,
+        "inventories": 3539.488228082657,
+        "module-closure": 3106.627923965454,
+        "reference-A-generated-audit": 8282.547673225403,
+        "references": 89.02958393096924,
+        "sweep": 8659.143029928207
+      },
+      "sum_completed_pass_seconds": 30234.900777339935,
+      "receipt_categories_seconds": {
+        "other_subprocess": 313.3779941209941,
+        "kernel_replay": 15786.285147334944,
+        "source_build": 10706.362996329932,
+        "axioms_statements_compare": 163.55902291598613,
+        "compiled_source_analysis": 4621.5667017097,
+        "dependency_cache": 98.68938041699585
+      },
+      "phase_categories_seconds": {
+        "emit-01": {
+          "other_subprocess": 36.247326044074725,
+          "kernel_replay": 3091.1024884488143,
+          "source_build": 92.15560266599641,
+          "axioms_statements_compare": 17.146239666995825,
+          "compiled_source_analysis": 38.38149700098438
+        },
+        "closure-baseline-01": {
+          "other_subprocess": 0.21489599999040365
+        },
+        "reference-A-generated-audit-01": {
+          "kernel_replay": 3214.2397899227217,
+          "other_subprocess": 34.98647095702472,
+          "compiled_source_analysis": 299.85105266800383,
+          "source_build": 4695.922059039993,
+          "axioms_statements_compare": 20.28132562499377
+        },
+        "baseline-03": {
+          "kernel_replay": 2915.328938210878,
+          "axioms_statements_compare": 15.617239707993576,
+          "other_subprocess": 2.915567292016931,
+          "source_build": 102.66833816599683,
+          "compiled_source_analysis": 33.64208583399886,
+          "dependency_cache": 10.55613541699131
+        },
+        "cone-01": {
+          "compiled_source_analysis": 109.23260462092003,
+          "other_subprocess": 9.758283707953524
+        },
+        "sweep-01": {
+          "kernel_replay": 3082.1355777072313,
+          "compiled_source_analysis": 486.6688322950795,
+          "other_subprocess": 36.278843870939454,
+          "source_build": 5021.490324040933,
+          "axioms_statements_compare": 19.613482916989597
+        },
+        "baseline-02": {
+          "kernel_replay": 519.2037483790773,
+          "other_subprocess": 3.7561566670192406,
+          "axioms_statements_compare": 18.337142958014738,
+          "source_build": 438.4700746659946,
+          "compiled_source_analysis": 19.01524562499253,
+          "dependency_cache": 14.385664750006981
+        },
+        "classify-01": {
+          "other_subprocess": 2.2993635830061976
+        },
+        "module-closure-01": {
+          "kernel_replay": 2964.2746046662214,
+          "source_build": 15.018293417000677,
+          "axioms_statements_compare": 72.56359204099863,
+          "compiled_source_analysis": 18.907778249995317,
+          "other_subprocess": 29.98833270696923
+        },
+        "inventories-01": {
+          "compiled_source_analysis": 3538.677379373723,
+          "other_subprocess": 0.20788762500160374
+        },
+        "baseline-01": {
+          "other_subprocess": 154.43863966700155,
+          "source_build": 340.63830433401745,
+          "dependency_cache": 73.74758024999755
+        },
+        "references-01": {
+          "other_subprocess": 2.2862259999965318,
+          "compiled_source_analysis": 77.1902260420029
+        }
+      },
+      "receipt_count": 1650,
+      "source_build_invocations": 70,
+      "trial_counts": {
+        "passed": 11,
+        "inventory rejection after build": 26,
+        "source build failure": 23
+      },
+      "restore_counts": {
+        "withdrawn/recovery incomplete (not individual necessity)": 542,
+        "inventory-related": 1
+      },
+      "restore_total": 543,
+      "gate_tier": "kernel",
+      "closure_before": {
+        "declarations": 6162,
+        "files": 190,
+        "known_compiled_declarations": 6162,
+        "leanlean_tokens": 677650,
+        "lines": 48950,
+        "modules_without_compiled_inventory": 0
+      },
+      "closure_after": {
+        "declarations": 5305,
+        "files": 190,
+        "known_compiled_declarations": 5305,
+        "leanlean_tokens": 605192,
+        "lines": 43809,
+        "modules_without_compiled_inventory": 0
+      },
+      "intervention_count": 2,
+      "peak_rss_bytes": 19268698112
+    },
+    "SardMoreira": {
+      "report_sha256": "b447bdd8c2ea344bf8c8c68ebdc169ff5e0a43bda67b56db492f3d40029cea7b",
+      "wall_seconds": 5634.421860933304,
+      "pass_wall_seconds": {
+        "baseline": 501.0686459541321,
+        "classify": 8.320084810256958,
+        "closure-baseline": 1.2194669246673584,
+        "cone": 397.2271258831024,
+        "emit": 364.41859197616577,
+        "inventories": 595.3065779209137,
+        "module-closure": 7.6351318359375,
+        "patches": 408.6645338535309,
+        "reference-A-generated-audit": 306.1423590183258,
+        "references": 88.69705271720886,
+        "sweep": 2950.47781085968
+      },
+      "sum_completed_pass_seconds": 5629.1773817539215,
+      "receipt_categories_seconds": {
+        "compiled_source_analysis": 2847.8578803702258,
+        "other_subprocess": 306.31347628775984,
+        "kernel_export": 159.84733254194725,
+        "kernel_replay": 225.6645243759849,
+        "axioms_statements_compare": 202.89122254197719,
+        "source_build": 1716.9366111659328,
+        "dependency_cache": 68.65326804097276
+      },
+      "phase_categories_seconds": {
+        "patches-01": {
+          "compiled_source_analysis": 131.4755532090203,
+          "other_subprocess": 32.92125607887283,
+          "kernel_export": 31.791827916982584,
+          "kernel_replay": 43.78006170800654,
+          "source_build": 86.72735354100587,
+          "axioms_statements_compare": 75.1478014169843
+        },
+        "emit-01": {
+          "other_subprocess": 34.30162512284005,
+          "axioms_statements_compare": 24.72786029195413,
+          "source_build": 101.10521370801143,
+          "compiled_source_analysis": 122.29209637601161,
+          "kernel_export": 31.21916316699935,
+          "kernel_replay": 43.52596012502909
+        },
+        "closure-baseline-01": {
+          "other_subprocess": 0.21316666703205556
+        },
+        "pipeline": {
+          "other_subprocess": 3.96205029200064
+        },
+        "baseline-01": {
+          "other_subprocess": 109.50159733305918,
+          "dependency_cache": 68.65326804097276,
+          "axioms_statements_compare": 59.006589958036784,
+          "kernel_replay": 50.54878662497504,
+          "source_build": 88.64083049999317,
+          "compiled_source_analysis": 88.02142158395145,
+          "kernel_export": 36.10845437500393
+        },
+        "reference-A-generated-audit-01": {
+          "axioms_statements_compare": 23.762311000027694,
+          "other_subprocess": 41.31169637601124,
+          "compiled_source_analysis": 79.69849908299511,
+          "source_build": 79.42707508301828,
+          "kernel_replay": 43.93665595899802,
+          "kernel_export": 30.75624550000066
+        },
+        "cone-01": {
+          "compiled_source_analysis": 300.02451912214747,
+          "other_subprocess": 26.170346374972723
+        },
+        "sweep-01": {
+          "compiled_source_analysis": 1450.94761220715,
+          "source_build": 1361.036138333904,
+          "axioms_statements_compare": 20.246659874974284,
+          "other_subprocess": 37.972694623982534,
+          "kernel_export": 29.97164158296073,
+          "kernel_replay": 43.87305995897623
+        },
+        "classify-01": {
+          "other_subprocess": 6.376907708996441
+        },
+        "module-closure-01": {
+          "other_subprocess": 6.9590928760007955
+        },
+        "inventories-01": {
+          "compiled_source_analysis": 595.0064458729466,
+          "other_subprocess": 0.20570708299055696
+        },
+        "references-01": {
+          "other_subprocess": 6.417335751000792,
+          "compiled_source_analysis": 80.3917329160031
+        }
+      },
+      "receipt_count": 311,
+      "source_build_invocations": 55,
+      "trial_counts": {
+        "passed": 14,
+        "source build failure": 18,
+        "inventory rejection after build": 18
+      },
+      "restore_counts": {
+        "inventory-related": 4,
+        "other recorded cause": 2,
+        "withdrawn/recovery incomplete (not individual necessity)": 40
+      },
+      "restore_total": 46,
+      "gate_tier": "kernel",
+      "closure_before": {
+        "declarations": 655,
+        "files": 23,
+        "known_compiled_declarations": 655,
+        "leanlean_tokens": 43385,
+        "lines": 3823,
+        "modules_without_compiled_inventory": 0
+      },
+      "closure_after": {
+        "declarations": 545,
+        "files": 19,
+        "known_compiled_declarations": 545,
+        "leanlean_tokens": 35374,
+        "lines": 3128,
+        "modules_without_compiled_inventory": 0
+      },
+      "intervention_count": 0,
+      "peak_rss_bytes": 9508634624
+    },
+    "Batteries": {
+      "report_sha256": "0da66378ce87ef72576313ec9ca08382705e0d9d220aeadbff9a9aff6c5955ae",
+      "wall_seconds": 1668.980789899826,
+      "pass_wall_seconds": {
+        "baseline": 9.41305422782898,
+        "classify": 1.466249942779541,
+        "closure-baseline": 0.2765800952911377,
+        "cone": 9.526580810546875,
+        "emit": 10.501875877380371,
+        "inventories": 3.160896062850952,
+        "module-closure": 5.896971940994263,
+        "reference-A-generated-audit": 12.171609163284302,
+        "references": 3.1294479370117188,
+        "sweep": 80.25807595252991
+      },
+      "sum_completed_pass_seconds": 135.80134201049805,
+      "receipt_categories_seconds": {
+        "other_subprocess": 21.331439126020996,
+        "compiled_source_analysis": 43.52598583709914,
+        "kernel_replay": 1.0590429999865592,
+        "axioms_statements_compare": 8.354182042006869,
+        "source_build": 51.32802408299176,
+        "kernel_export": 2.085355458955746
+      },
+      "phase_categories_seconds": {
+        "emit-01": {
+          "other_subprocess": 4.020969835022697,
+          "compiled_source_analysis": 3.343698916985886,
+          "kernel_replay": 0.21328841699869372,
+          "axioms_statements_compare": 1.679596208006842,
+          "source_build": 0.642478708003182,
+          "kernel_export": 0.415839583001798
+        },
+        "closure-baseline-01": {
+          "other_subprocess": 0.2137074169877451
+        },
+        "reference-A-generated-audit-01": {
+          "source_build": 1.2603901250113267,
+          "other_subprocess": 4.477262668020558,
+          "compiled_source_analysis": 3.325036124995677,
+          "kernel_replay": 0.20687666698358953,
+          "kernel_export": 0.4148979169840459,
+          "axioms_statements_compare": 1.676541583990911
+        },
+        "cone-01": {
+          "other_subprocess": 3.757358249014942,
+          "compiled_source_analysis": 2.7053147090482526
+        },
+        "sweep-01": {
+          "kernel_export": 0.42087024997454137,
+          "source_build": 46.087444834032794,
+          "other_subprocess": 4.42854366597021,
+          "compiled_source_analysis": 26.469688752054935,
+          "kernel_replay": 0.21270591599750333,
+          "axioms_statements_compare": 1.6613607499748468
+        },
+        "classify-01": {
+          "other_subprocess": 1.0499380819965154
+        },
+        "module-closure-01": {
+          "other_subprocess": 1.0585236249899026,
+          "axioms_statements_compare": 1.6648330000170972,
+          "compiled_source_analysis": 1.6352190829929896,
+          "source_build": 0.42008787498343736,
+          "kernel_export": 0.4237334589997772,
+          "kernel_replay": 0.21298362500965595
+        },
+        "inventories-01": {
+          "compiled_source_analysis": 2.9311362089938484,
+          "other_subprocess": 0.2123215000028722
+        },
+        "baseline-01": {
+          "compiled_source_analysis": 1.6515517080260906,
+          "other_subprocess": 1.05707391697797,
+          "source_build": 2.9176225409610197,
+          "kernel_replay": 0.21318837499711663,
+          "axioms_statements_compare": 1.6718505000171717,
+          "kernel_export": 0.41001424999558367
+        },
+        "references-01": {
+          "other_subprocess": 1.0557401670375839,
+          "compiled_source_analysis": 1.464340334001463
+        }
+      },
+      "receipt_count": 185,
+      "source_build_invocations": 52,
+      "trial_counts": {
+        "passed": 7,
+        "source build failure": 28,
+        "inventory rejection after build": 11
+      },
+      "restore_counts": {
+        "other recorded cause": 11,
+        "inventory-related": 7
+      },
+      "restore_total": 18,
+      "gate_tier": "kernel",
+      "closure_before": {
+        "declarations": 613,
+        "files": 1,
+        "known_compiled_declarations": 613,
+        "leanlean_tokens": 7719,
+        "lines": 495,
+        "modules_without_compiled_inventory": 0
+      },
+      "closure_after": {
+        "declarations": 568,
+        "files": 1,
+        "known_compiled_declarations": 568,
+        "leanlean_tokens": 7010,
+        "lines": 453,
+        "modules_without_compiled_inventory": 0
+      },
+      "intervention_count": 1,
+      "peak_rss_bytes": 1907736576
+    }
+  }
+}

@@ -1,11 +1,31 @@
 """Parse referenced source commands using retained syntax extensions, without elaboration."""
 
 import json
+import re
 from pathlib import Path
 
 from .runtime import atomic, sha
 
 HELPER = Path(__file__).with_name("ReferenceSyntax.lean")
+
+
+def parser_scopes(source, start):
+    """Imported parser scopes named before a command; no source execution.
+
+    This restores notation for parsing, not name resolution or elaboration.
+    Ignore comments, strings and inline `open ... in` wrappers. Extra scopes
+    from an earlier closed section cannot authorize an edit: all dependency
+    analysis, exact inventory, source build and kernel gates still apply.
+    """
+    from .leanlean_tokens import remove_lean_comments
+    prefix=remove_lean_comments(source[:start].decode(),mask_strings=True)
+    scopes=set()
+    for line in prefix.splitlines():
+        match=re.fullmatch(r'[ \t]*(?:open(?:[ \t]+scoped)?|namespace)[ \t]+([\w.\' \t]+)',line)
+        if match:
+            names=match[1].split()
+            if not any(n in {'in','hiding','renaming'} for n in names):scopes.update(names)
+    return sorted(scopes)
 
 
 def parser_modules(ctx):

@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "corpus": "SardMoreira",
+  "source_commit": "de84fedd90d43b44f93178bf840fabedd4bbb6de",
+  "baseline_mode": "explicit retained kernel baseline",
+  "baseline_build_included": false,
+  "gate_tier": "kernel",
+  "comparison": {
+    "accepted_criterion": "same removals or gated superset",
+    "extra_declaration_commands": 1,
+    "gate_tier": "kernel",
+    "matched": false,
+    "missing": [
+      {
+        "end": 1181,
+        "module": "SardMoreira.LebesgueDensity",
+        "start": 1012
+      },
+      {
+        "end": 2490,
+        "module": "SardMoreira.LebesgueDensity",
+        "start": 1917
+      },
+      {
+        "end": 6385,
+        "module": "SardMoreira.LebesgueDensity",
+        "start": 4571
+      },
+      {
+        "end": 26494,
+        "module": "SardMoreira.LebesgueDensity",
+        "start": 25515
+      },
+      {
+        "end": 27411,
+        "module": "SardMoreira.LebesgueDensity",
+        "start": 26496
+      },
+      {
+        "end": 9482,
+        "module": "SardMoreira.LocalEstimates",
+        "start": 8790
+      },
+      {
+        "end": 11563,
+        "module": "SardMoreira.OuterMeasureDeriv",
+        "start": 9686
+      },
+      {
+        "end": 12301,
+        "module": "SardMoreira.OuterMeasureDeriv",
+        "start": 11565
+      },
+      {
+        "end": 14671,
+        "module": "SardMoreira.OuterMeasureDeriv",
+        "start": 13509
+      }
+    ],
+    "new_declaration_commands": 60,
+    "new_whole_modules": 0,
+    "old_commands": 68,
+    "old_covered_by_whole_module": 0,
+    "old_explicitly_matched": 59
+  },
+  "closure": {
+    "after": {
+      "declarations": 555,
+      "files": 19,
+      "known_compiled_declarations": 555,
+      "leanlean_tokens": 36781,
+      "lines": 3243,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 609,
+      "files": 19,
+      "known_compiled_declarations": 609,
+      "leanlean_tokens": 40239,
+      "lines": 3513,
+      "modules_without_compiled_inventory": 0
+    },
+    "reduction": {
+      "declarations": 54,
+      "files": 0,
+      "leanlean_tokens": 3458,
+      "lines": 270
+    }
+  },
+  "whole_package": {
+    "after": {
+      "declarations": 583,
+      "files": 23,
+      "known_compiled_declarations": 583,
+      "leanlean_tokens": 37555,
+      "lines": 3362,
+      "modules_without_compiled_inventory": 0
+    },
+    "before": {
+      "declarations": 655,
+      "files": 23,
+      "known_compiled_declarations": 655,
+      "leanlean_tokens": 43385,
+      "lines": 3823,
+      "modules_without_compiled_inventory": 0
+    },
+    "reduction": {
+      "declarations": 72,
+      "files": 0,
+      "leanlean_tokens": 5830,
+      "lines": 461
+    }
+  },
+  "wall_seconds": 1042.4169008731842,
+  "outer_process_seconds": 1042.9053129170006,
+  "peak_rss_bytes": 15175499776,
+  "peak_memory_footprint_bytes": 10792525848,
+  "source_rebuilds": 1,
+  "restores": 0,
+  "patch_count": 2,
+  "patched_gate_tier": "kernel",
+  "generated_changes": {
+    "appearance": 4,
+    "disappearance": 16
+  },
+  "finding": "Passed all gates, but not the required old-removal superset: nine commands retained when parser lacked source scoped notation. Original default stays unchanged.",
+  "evidence_sha256": {
+    "gate.json": "d60d4ae65a17ef0c3a91b8e3286662ea63f79ccc7c67004d4a835623a0f82d0d",
+    "plan.json": "8afaac5e51e09426d908cf2cfbd2c4fac7facb9c1611379d17bfbe9e00092263",
+    "provenance.json": "fc9f179c2f8e30c5d7f5e4cbbb6a86a33231d9b0c79712f37f9ef9e108dd9855",
+    "source-build-trials.json": "6a88b4b159ff4ec9da7828179fcbd5d6c57ca9ff144639629cb17c71e5a79195",
+    "generated-inventory-expected.json": "9673c571a75eaa71c4f86736575621453f24f9805f86598a84e0b6e013d34a0b"
+  }
+}

@@ -152,7 +152,10 @@ def emit_patches(pipeline,source,baseline,final,out):
     targets,config=target_spec(','.join(pipeline.args.target),before)
     adapter=adapter_for(before,pipeline.runner,config,targets,'kernel')
     _,_,_,packages=adapter.discover(before)
-    clone_baseline(before,candidate,pipeline.runner,before/packages,isolate_shared=True)
+    # Reuse the already built final workspace. The actual patch bytes are still
+    # reversed/applied below, source-equality checked, built and fully gated.
+    # Matching Lake content hashes avoid elaborating the same source twice.
+    clone_baseline(after,candidate,pipeline.runner,after/packages,isolate_shared=True)
     # A private Git index produces standard quoting, EOF markers and binary-safe
     # patches. The input repository's index and objects are never written.
     env_names={k:os.environ.get(k) for k in ('GIT_AUTHOR_NAME','GIT_AUTHOR_EMAIL','GIT_COMMITTER_NAME','GIT_COMMITTER_EMAIL')}
@@ -162,6 +165,12 @@ def emit_patches(pipeline,source,baseline,final,out):
         return pipeline.runner.run(label,['git',*args],cwd,output=output)
     try:
         git('patch-init','init','--quiet')
+        for name in changed:
+            path=candidate/name
+            if name in left:
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((before/name).read_bytes())
+            elif path.exists():path.unlink()
         # Stage exactly the source manifest, including normally ignored sources.
         for i in range(0,len(left),200):git('patch-add','add','--force','--',*list(left)[i:i+200])
         git('patch-baseline','-c','core.hooksPath=/dev/null','commit','--allow-empty','--quiet','-m','Input source snapshot')
@@ -188,21 +197,27 @@ def emit_patches(pipeline,source,baseline,final,out):
         for row in series:git('patch-apply','apply',f'-p{1+len(Path(prefix).parts)}',str(staging/row['file']))
         if manifest(candidate)!=right:raise ValueError('Applied patches differ from the gated source plan')
         adapter=adapter_for(candidate,pipeline.runner,config,targets,'kernel')
+        adapter.kernel_batch=getattr(pipeline.args,'merged',False)
         _,paths,_,_=adapter.discover(candidate)
         builds=adapter.build(candidate,paths)
         from .v01 import emitted_artifacts
         emitted_artifacts(candidate,paths,out/'emitted-artifacts.json')
-        index=adapter.index(candidate,paths)
+        from .compiled_cache import load as cached_inventory
+        cached=cached_inventory(candidate,after,final,pipeline.runner)
+        index=cached if cached is not None else adapter.index(candidate,paths)
         # Recompiling the actual patches must preserve source anchors and unknown
         # inventory exactly; generated-family differences are recorded by PR G.
         from .fastmap import classify
         from .generated_inventory import prepare,check
         original_adapter=adapter_for(after,pipeline.runner,config,targets,'kernel')
         _,original_paths,_,_=original_adapter.discover(after)
-        original_index=original_adapter.index(after,original_paths)
+        original_index=cached if cached is not None else original_adapter.index(after,original_paths)
         mapping=classify(original_index,set(),{m:p.read_bytes() for m,p in original_paths.items()},original_paths,after,runner=pipeline.runner)
         audit=check(original_index,index,[],prepare(original_index,[],mapping))
-        atomic(out/'provenance.json',{'generated_inventory_audit':audit,'source_plan':'exact patch bytes reproduce the gated Stage 1 result'})
+        atomic(out/'provenance.json',{'generated_inventory_audit':audit,
+            'native_inventory_cache_reused':cached is not None,
+            'native_inventory_cache_policy':'Byte-identical source and root/dependency compiled artifacts; no gate is skipped',
+            'source_plan':'exact patch bytes reproduce the gated Stage 1 result'})
         owners=target_owners(index,targets,config['challenge_module'] if config else None)
         trusted=json.loads((final/'gate.json').read_text())
         gate=adapter.gate(candidate,paths,owners,trusted['versions'],baseline=trusted,builds=builds)

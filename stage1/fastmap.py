@@ -125,12 +125,50 @@ def longest_ancestor(name, lookup):
     return None
 
 
-def classify(index, cone, sources, paths, root, fixed=(), runner=None):
+def reference_owned_anchors(ilean, lookup, commands, module, source, local_names, positions):
+    """Authenticate source-local helpers omitted from .ilean declaration ranges.
+
+    A definition selector must name a compiled constant in this canonical
+    module, lie inside an already mapped command, and explicitly identify its
+    enclosing declaration. This adds an exact source anchor and planned key;
+    it never exempts a record from the inventory gate.
+    """
+    pending=[];mapped=[]
+    for encoded,row in ilean.get('references',{}).items():
+        try:
+            ident=json.loads(encoded).get('c');loc=row.get('definition')
+            if (ident and ident.get('m')==module and ident.get('n') in local_names and
+                    ident['n'] not in lookup and loc and len(loc)>4):
+                pending.append((ident['n'],loc))
+        except (ValueError,TypeError,KeyError):continue
+    while pending:
+        remaining=[];changed=False
+        for name,loc in pending:
+            parent=lookup.get(loc[4])
+            if parent is None:remaining.append((name,loc));continue
+            command=commands[parent]
+            try:a,b=positions.byte(*loc[:2]),positions.byte(*loc[2:4])
+            except (ValueError,TypeError):continue
+            if (not command['start']<=a<b<=command['end'] or
+                    source[a:b].decode()!=name.rsplit('.',1)[-1]):continue
+            lookup[name]=parent
+            if name not in command['anchors']:command['anchors'].append(name)
+            mapped.append(dict(module=module,name=name,command_id=parent,
+                enclosing_declaration=loc[4],definition=list(loc[:4]),
+                evidence='compiled canonical owner and .ilean local definition selector'))
+            changed=True
+        if not changed:break
+        pending=remaining
+    return mapped
+
+
+def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, reference_definitions=False):
     live = {tuple(k) for k in cone}
     fixed_keys = {k for e in fixed for k in e.keys}
     fixed_records = {(r["module"], tuple(d["key"])) for r in index for d in r["declarations"]
                      if tuple(d["key"]) in fixed_keys}
     commands, lookups, info, refs = {}, {}, {}, []
+    reference_anchors=[]
     physical = {}
     for row in index:
         module = row["module"]
@@ -182,6 +220,9 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None):
                 commands[cid]["aliases"].append(module)
             by_local[i] = cid
         lookups[module] = {name: by_local[i] for name, i in lookup.items()}
+        if reference_definitions:
+            reference_anchors.extend(reference_owned_anchors(ilean,lookups[module],commands,
+                module,sources[module],local_names,positions))
         starts = [g["start"] for g in groups]
         # A reference outside all declaration extents may be an attribute,
         # export or environment registration. Retain its source family.
@@ -318,9 +359,11 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None):
         "upper_bound_removal": {k: previous[k] - after[k] for k in previous},
         "note": "Upper bound under conservative mapped-command retention; not an accepted proof result. "
                 "Unmapped constants are excluded, not claimed unremovable. Generated copies are counted separately."}
-    return {"summary": summary, "records": records, "commands": list(commands.values()),
+    result = {"summary": summary, "records": records, "commands": list(commands.values()),
             "edits": [asdict(e) for e in edits], "instance_edits": [asdict(e) for e in instance_edits],
             "ilean_evidence": info}
+    if reference_definitions:result['reference_definition_anchors']=reference_anchors
+    return result
 
 
 def validate_sample(classification, inventories, seed=12022026, size=200):

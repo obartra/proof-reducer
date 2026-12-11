@@ -840,6 +840,9 @@ class ReferenceMechanics(unittest.TestCase):
                 ),
                 patch("stage1.runtime.STOP_RESERVE", 11_000_000_000),
                 patch("stage1.runtime.process_tree_rss", return_value=0),
+                # The clone path is simulated on Linux too; no native macOS
+                # process API belongs to this disk-admission unit test.
+                patch("stage1.runtime.darwin_footprint", return_value=0),
                 patch("stage1.__main__.sys.platform", "darwin"),
                 patch(
                     "stage1.__main__.copy_budget",

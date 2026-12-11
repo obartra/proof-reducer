@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - run: python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory stage1.test_archive stage1.test_archive_modules stage1.test_archive_cut stage1.test_archive_tiers stage1.test_archive_service stage1.test_archive_source_refs stage1.test_archive_namespaces stage1.test_archive_build_pool stage1.test_archive_profile stage1.test_release_export stage2.test_measure stage2.test_folding stage2.test_costs stage2.test_scheduling stage2.test_external stage1.test_v01.PackagingTests
+      - run: python3 -m unittest -v stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep stage1.test_references stage1.test_reference_explain stage1.test_export_capture stage1.test_expected_inventory stage1.test_archive stage1.test_archive_modules stage1.test_archive_cut stage1.test_archive_tiers stage1.test_archive_service stage1.test_archive_source_refs stage1.test_archive_namespaces stage1.test_archive_build_pool stage1.test_archive_profile stage1.test_release_export stage2.test_measure stage2.test_folding stage2.test_costs stage2.test_scheduling stage2.test_external stage1.test_v01.PackagingTests stage1.test_merged.MergedTests
 
   kernel-435:
     name: Lean 4.35.0 kernel
@@ -52,7 +52,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -81,7 +81,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -110,7 +110,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -135,7 +135,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -160,7 +160,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
