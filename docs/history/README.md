@@ -4,9 +4,11 @@ These dated reports preserve implementation history, failures, interventions, pl
 
 Historical PR numbers and source hashes refer to the private development stack before the public fresh-history release; their numbers may overlap unrelated PR numbers in this public repository. Human-readable historical PR/Actions links use the renamed development repository, which may require private access. Receipt hashes retain their original meaning. Moving a Markdown report does not rewrite embedded evidence, invalidate a recorded historical hash or turn an old projection into an accepted result. EXPORT-MANIFEST.json at the repository root describes the original v0.1 export, not the current tree.
 
-The [disk inventory and exact erase proposal](DISK-INVENTORY-2026-12-10.md) is report-only. None of the proposed retained-data erases has been authorized or performed in v0.2. Real reclaimable bytes remain unknown until a separately approved erase is measured; APFS allocated sizes overcount shared clones.
+The original [inventory and proposal](DISK-INVENTORY-2026-12-10.md) and [expanded accounting](DISK-ACCOUNTING-2026-12-11.md) are dated snapshots. Os subsequently approved the [2026-12-11 erases](ERASE-2026-12-11.md); that report gives actual before/after free space for every set. APFS allocated sizes overcount shared clones.
 
 ## Index
+
+- [Approved erases and actual free space, 2026-12-11](ERASE-2026-12-11.md)
 
 - [WORKLOG-2026-12-11-V02X.md](WORKLOG-2026-12-11-V02X.md)
 

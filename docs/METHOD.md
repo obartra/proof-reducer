@@ -47,3 +47,10 @@ that unreferenced build payload after the command finishes. It retains source,
 setup state, traces, dependency caches, logs, receipts, provenance and evidence;
 a surviving setup reference blocks cleanup. Free space is sampled before and
 after an authorized cleanup, so shared APFS blocks are not reported as a gain.
+
+On macOS, `--memory-gib` currently bounds owned resident memory, not anonymous
+committed memory. A checker can remain below its RSS limit while macOS pages
+its heap to internal swap. External TMPDIR/cache placement does not redirect
+that swap. The internal free-space guard still applies. The
+[cleanup audit](history/ERASE-2026-12-11.md#internal-writes) measured this on
+the community-RH stock replay.

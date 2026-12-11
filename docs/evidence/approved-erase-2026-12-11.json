@@ -1,0 +1,2651 @@
+{
+  "schema": 1,
+  "completed": true,
+  "measured_at": "2026-12-11T12:38:15.954637+00:00",
+  "authorization": "Os explicit ERASE safe/shelved/rebuildable proposal tiers and superseded unpublished workspaces; all RH archive checkpoints/receipts/workspaces permanently retired. Keep live communityRH, current-pin baselines/caches/SDKs, local R-ID bundles and public/devcheckouts.",
+  "before_first_erase": {
+    "internal": 88473280512,
+    "external": 171162329088
+  },
+  "immediately_after_last_erase": {
+    "internal": 83188924416,
+    "external": 374908346368
+  },
+  "settled_free_bytes": {
+    "internal": 83212324864,
+    "external": 375076429824
+  },
+  "overall_net_change_bytes": {
+    "internal": -5260955648,
+    "external": 203914100736
+  },
+  "receipts": [
+    {
+      "set": "E001",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v01-release-final-1213/public-export",
+      "started_at": "2026-12-11T12:00:28.482057+00:00",
+      "before": {
+        "internal": 88473280512,
+        "external": 171162329088
+      },
+      "existed": true,
+      "authorization": "User ERASE safe/shelved/rebuildable tiers, 2026-12-11; installed SDK and published Git common repo protected.",
+      "finished_at": "2026-12-11T12:00:29.734074+00:00",
+      "after": {
+        "internal": 88473280512,
+        "external": 171566542848
+      },
+      "remaining": false,
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 404213760
+      },
+      "private_receipt": "E001.json",
+      "receipt_sha256": "71c83189a524968f162e6c986f027c22a3f3a7e0b04914a1fb7b13f565bd53c7"
+    },
+    {
+      "set": "E002",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v01-release-final-1213/wheel-source",
+      "started_at": "2026-12-11T12:00:29.740097+00:00",
+      "before": {
+        "internal": 88473280512,
+        "external": 171566534656
+      },
+      "existed": true,
+      "authorization": "User ERASE safe/shelved/rebuildable tiers, 2026-12-11; installed SDK and published Git common repo protected.",
+      "finished_at": "2026-12-11T12:00:30.902320+00:00",
+      "after": {
+        "internal": 88477446144,
+        "external": 171704668160
+      },
+      "remaining": false,
+      "net_free_change_bytes": {
+        "internal": 4165632,
+        "external": 138133504
+      },
+      "private_receipt": "E002.json",
+      "receipt_sha256": "a2477629cc1aed3cdd734cc21d7a516f54fea85cf7e8a03cda438e9e67de5810"
+    },
+    {
+      "set": "E003",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v01-release-final-1213/export-venv",
+      "started_at": "2026-12-11T12:00:30.903090+00:00",
+      "before": {
+        "internal": 88477446144,
+        "external": 171704664064
+      },
+      "existed": true,
+      "authorization": "User ERASE safe/shelved/rebuildable tiers, 2026-12-11; installed SDK and published Git common repo protected.",
+      "finished_at": "2026-12-11T12:00:31.077093+00:00",
+      "after": {
+        "internal": 88477396992,
+        "external": 171722067968
+      },
+      "remaining": false,
+      "net_free_change_bytes": {
+        "internal": -49152,
+        "external": 17403904
+      },
+      "private_receipt": "E003.json",
+      "receipt_sha256": "616f7a26582a1662a8e8563e132fa9c8550ffd0f8961ff4d0453cc867ec189cb"
+    },
+    {
+      "set": "E004",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v01-validation-1213/lean-4.33.0-rc2-darwin_aarch64.tar.zst",
+      "started_at": "2026-12-11T12:00:31.078633+00:00",
+      "before": {
+        "internal": 88477396992,
+        "external": 171722063872
+      },
+      "existed": true,
+      "authorization": "User ERASE safe/shelved/rebuildable tiers, 2026-12-11; installed SDK and published Git common repo protected.",
+      "finished_at": "2026-12-11T12:00:31.080422+00:00",
+      "after": {
+        "internal": 88477396992,
+        "external": 172278300672
+      },
+      "remaining": false,
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 556236800
+      },
+      "private_receipt": "E004.json",
+      "receipt_sha256": "4a6b78abdca083d639bcaf40f22ef1b6f0cc70680123b23637f1b2a96b88a779"
+    },
+    {
+      "set": "S2-436",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64.tar.zst",
+      "started_at": "2026-12-11T12:00:31.081864+00:00",
+      "before": {
+        "internal": 88477396992,
+        "external": 172278296576
+      },
+      "existed": true,
+      "authorization": "User ERASE safe/shelved/rebuildable tiers, 2026-12-11; installed SDK and published Git common repo protected.",
+      "finished_at": "2026-12-11T12:00:31.083249+00:00",
+      "after": {
+        "internal": 88477396992,
+        "external": 172916248576
+      },
+      "remaining": false,
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 637952000
+      },
+      "private_receipt": "S2-436.json",
+      "receipt_sha256": "4cce26c4140bc546d26924e121d206207adb5b61ce4cfa65197b64ab9a4747ff"
+    },
+    {
+      "set": "S2-437",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02-1210/toolchains/lean-4.37.0-rc1-darwin_aarch64.tar.zst",
+      "started_at": "2026-12-11T12:00:31.083778+00:00",
+      "before": {
+        "internal": 88477396992,
+        "external": 172916244480
+      },
+      "existed": true,
+      "authorization": "User ERASE safe/shelved/rebuildable tiers, 2026-12-11; installed SDK and published Git common repo protected.",
+      "finished_at": "2026-12-11T12:00:31.084770+00:00",
+      "after": {
+        "internal": 88477396992,
+        "external": 173605650432
+      },
+      "remaining": false,
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 689405952
+      },
+      "private_receipt": "S2-437.json",
+      "receipt_sha256": "25a7421334f851e37a75aa2e4aea17c7c6ce038ab5f6071d5728783f3f0eb012"
+    },
+    {
+      "set": "H-1207",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1207",
+      "started_at": "2026-12-11T12:05:51.639721+00:00",
+      "before": {
+        "internal": 87424212992,
+        "external": 173408755712
+      },
+      "existed": true,
+      "success": false,
+      "error": "PermissionError(13, 'Permission denied')",
+      "finished_at": "2026-12-11T12:05:51.666921+00:00",
+      "after": {
+        "internal": 87424212992,
+        "external": 173408817152
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 61440
+      },
+      "private_receipt": "H-1207.json",
+      "receipt_sha256": "1950c3ea69c4023ee65d8ebbfdf2cf20dcdcf573eadbe49361f681cd50be8377"
+    },
+    {
+      "set": "H-1208",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1208",
+      "started_at": "2026-12-11T12:05:51.667607+00:00",
+      "before": {
+        "internal": 87424212992,
+        "external": 173408808960
+      },
+      "existed": true,
+      "success": false,
+      "error": "PermissionError(13, 'Permission denied')",
+      "finished_at": "2026-12-11T12:05:51.799378+00:00",
+      "after": {
+        "internal": 87423909888,
+        "external": 173458145280
+      },
+      "net_free_change_bytes": {
+        "internal": -303104,
+        "external": 49336320
+      },
+      "private_receipt": "H-1208.json",
+      "receipt_sha256": "00313859d7c4d760c1255edb5a7d81a2d2a6ed33c238b53a41e050708ca831fe"
+    },
+    {
+      "set": "H-1209",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1209",
+      "started_at": "2026-12-11T12:05:51.799767+00:00",
+      "before": {
+        "internal": 87423909888,
+        "external": 173458141184
+      },
+      "existed": true,
+      "success": false,
+      "error": "PermissionError(13, 'Permission denied')",
+      "finished_at": "2026-12-11T12:05:51.992805+00:00",
+      "after": {
+        "internal": 87423909888,
+        "external": 173875163136
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 417021952
+      },
+      "private_receipt": "H-1209.json",
+      "receipt_sha256": "5c3ef842b545a9ae3e407ee932e1e28eea81701d67bf5787bbb31d0d91364855"
+    },
+    {
+      "set": "H-1210",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1210",
+      "started_at": "2026-12-11T12:05:51.993459+00:00",
+      "before": {
+        "internal": 87423909888,
+        "external": 173875163136
+      },
+      "existed": true,
+      "success": false,
+      "error": "PermissionError(13, 'Permission denied')",
+      "finished_at": "2026-12-11T12:05:52.140614+00:00",
+      "after": {
+        "internal": 87423909888,
+        "external": 174232440832
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 357277696
+      },
+      "private_receipt": "H-1210.json",
+      "receipt_sha256": "f39c31002a42e26579c3e6c00acfece322746174df19c6f955bc0e2d6af6852f"
+    },
+    {
+      "set": "H-1211",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1211",
+      "started_at": "2026-12-11T12:05:52.141157+00:00",
+      "before": {
+        "internal": 87423909888,
+        "external": 174232436736
+      },
+      "existed": true,
+      "success": false,
+      "error": "PermissionError(13, 'Permission denied')",
+      "finished_at": "2026-12-11T12:05:52.280341+00:00",
+      "after": {
+        "internal": 87423909888,
+        "external": 174233653248
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 1216512
+      },
+      "private_receipt": "H-1211.json",
+      "receipt_sha256": "f4da1d98f38791e5afcb27ee8f447b8437f7f2bd3c5f0cd7112c83af14a2a37c"
+    },
+    {
+      "set": "H-1212",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1212",
+      "started_at": "2026-12-11T12:05:52.280886+00:00",
+      "before": {
+        "internal": 87423909888,
+        "external": 174233649152
+      },
+      "existed": true,
+      "success": false,
+      "error": "PermissionError(13, 'Permission denied')",
+      "finished_at": "2026-12-11T12:05:52.344753+00:00",
+      "after": {
+        "internal": 87423909888,
+        "external": 174235041792
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 1392640
+      },
+      "private_receipt": "H-1212.json",
+      "receipt_sha256": "4df43edeb3353bb472f6da4a12968dead369a6f46495f0e9be6ca9b672b6e8f5"
+    },
+    {
+      "set": "H-link-rh-archive-rebuilt-kernel-current",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-rebuilt-kernel-current",
+      "started_at": "2026-12-11T12:05:52.345245+00:00",
+      "before": {
+        "internal": 87423909888,
+        "external": 174235037696
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.348293+00:00",
+      "after": {
+        "internal": 87423909888,
+        "external": 174235029504
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": -8192
+      },
+      "private_receipt": "H-link-rh-archive-rebuilt-kernel-current.json",
+      "receipt_sha256": "e11552cd2e70f35b62304c5e97e3b8c2f9828a798a99f7e8ea2097edb6565f1a"
+    },
+    {
+      "set": "H-link-rh-archive-replay-current",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-replay-current",
+      "started_at": "2026-12-11T12:05:52.348672+00:00",
+      "before": {
+        "internal": 87423909888,
+        "external": 174235025408
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.348996+00:00",
+      "after": {
+        "internal": 87423909888,
+        "external": 174235021312
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": -4096
+      },
+      "private_receipt": "H-link-rh-archive-replay-current.json",
+      "receipt_sha256": "f49d9b3a4878defd558cc58f9d98a367e3738fc20b922eab04308d0da796b729"
+    },
+    {
+      "set": "H-internal-rh-archive-1210",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210",
+      "started_at": "2026-12-11T12:05:52.349402+00:00",
+      "before": {
+        "internal": 87423909888,
+        "external": 174235017216
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.351953+00:00",
+      "after": {
+        "internal": 87442833408,
+        "external": 174235013120
+      },
+      "net_free_change_bytes": {
+        "internal": 18923520,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210.json",
+      "receipt_sha256": "840b068a6e512040b717b9f586819a75e2aa10b8f6130d933e8868f95a870a29"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v10",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v10",
+      "started_at": "2026-12-11T12:05:52.352398+00:00",
+      "before": {
+        "internal": 87442833408,
+        "external": 174235009024
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.354118+00:00",
+      "after": {
+        "internal": 87461765120,
+        "external": 174235004928
+      },
+      "net_free_change_bytes": {
+        "internal": 18931712,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v10.json",
+      "receipt_sha256": "6033379030bc9883a054d98e1b613ecb42f56819cb67fdfeb26bc7a931bf265f"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v2",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v2",
+      "started_at": "2026-12-11T12:05:52.354534+00:00",
+      "before": {
+        "internal": 87461765120,
+        "external": 174235000832
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.356583+00:00",
+      "after": {
+        "internal": 87480692736,
+        "external": 174234996736
+      },
+      "net_free_change_bytes": {
+        "internal": 18927616,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v2.json",
+      "receipt_sha256": "f9a64514f099e1778488fd5e0f603abc7a7245c6fda58dd118018aa295658af6"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v4",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v4",
+      "started_at": "2026-12-11T12:05:52.357065+00:00",
+      "before": {
+        "internal": 87480692736,
+        "external": 174234992640
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.360404+00:00",
+      "after": {
+        "internal": 87499624448,
+        "external": 174234988544
+      },
+      "net_free_change_bytes": {
+        "internal": 18931712,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v4.json",
+      "receipt_sha256": "29418d74c5328f565eb036e62139f4898bc8679ece1b4c6bdb8b68e26d623d6f"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v5",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v5",
+      "started_at": "2026-12-11T12:05:52.360876+00:00",
+      "before": {
+        "internal": 87499624448,
+        "external": 174234984448
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.362699+00:00",
+      "after": {
+        "internal": 87518556160,
+        "external": 174234980352
+      },
+      "net_free_change_bytes": {
+        "internal": 18931712,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v5.json",
+      "receipt_sha256": "f6146989b33639bbc489985c44c665cd25e2aa192f799d7032c027ef1eaeb0f2"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v6",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v6",
+      "started_at": "2026-12-11T12:05:52.363074+00:00",
+      "before": {
+        "internal": 87518556160,
+        "external": 174234976256
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.364874+00:00",
+      "after": {
+        "internal": 87537487872,
+        "external": 174234972160
+      },
+      "net_free_change_bytes": {
+        "internal": 18931712,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v6.json",
+      "receipt_sha256": "c065b86095abaeca4c2d88b6949e021e2bb716505288c77214149257c3e94e0c"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v7",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v7",
+      "started_at": "2026-12-11T12:05:52.365217+00:00",
+      "before": {
+        "internal": 87537487872,
+        "external": 174234968064
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.367042+00:00",
+      "after": {
+        "internal": 87556415488,
+        "external": 174234963968
+      },
+      "net_free_change_bytes": {
+        "internal": 18927616,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v7.json",
+      "receipt_sha256": "3d760e1fca68839e16c0e4bf9e2f9b5c44f27b6f2c2c4ecfcaf7823a2b274ef3"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v8",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v8",
+      "started_at": "2026-12-11T12:05:52.367475+00:00",
+      "before": {
+        "internal": 87556415488,
+        "external": 174234959872
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.370318+00:00",
+      "after": {
+        "internal": 87575347200,
+        "external": 174234955776
+      },
+      "net_free_change_bytes": {
+        "internal": 18931712,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v8.json",
+      "receipt_sha256": "be8981809456f7182af998edc01b3aad14a404145c9375247c0dbc575816172e"
+    },
+    {
+      "set": "H-internal-rh-archive-1210-v9",
+      "path": "${HOME}/Library/Application Support/ProofReducer/rh-archive-1210-v9",
+      "started_at": "2026-12-11T12:05:52.370664+00:00",
+      "before": {
+        "internal": 87575347200,
+        "external": 174234951680
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.372786+00:00",
+      "after": {
+        "internal": 87594283008,
+        "external": 174234947584
+      },
+      "net_free_change_bytes": {
+        "internal": 18935808,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-rh-archive-1210-v9.json",
+      "receipt_sha256": "2716d837e0b19f1f20e003583fd9eb4d287e429cdfbaeeef5e59694cca1c9ed7"
+    },
+    {
+      "set": "H-internal-launch-agent",
+      "path": "${HOME}/Library/LaunchAgents/org.proofreducer.rharchive.plist",
+      "started_at": "2026-12-11T12:05:52.373142+00:00",
+      "before": {
+        "internal": 87594283008,
+        "external": 174234943488
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:05:52.373451+00:00",
+      "after": {
+        "internal": 87594287104,
+        "external": 174234939392
+      },
+      "net_free_change_bytes": {
+        "internal": 4096,
+        "external": -4096
+      },
+      "private_receipt": "H-internal-launch-agent.json",
+      "receipt_sha256": "9e6740ad900c7f667d53c442a6947e59ffef13b45b5f3e31ba6a4d715479f844"
+    },
+    {
+      "set": "H-retry-sealed-parent-1207",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1207",
+      "started_at": "2026-12-11T12:07:23.505110+00:00",
+      "before": {
+        "internal": 86419243008,
+        "external": 174171824128
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:13:02.874954+00:00",
+      "after": {
+        "internal": 86386327552,
+        "external": 184353472512
+      },
+      "net_free_change_bytes": {
+        "internal": -32915456,
+        "external": 10181648384
+      },
+      "private_receipt": "H-retry-sealed-parent-1207.json",
+      "receipt_sha256": "b00f3871ef72f76dd237043fa950980ca7342d451c3f9cad5f559a627874fe50"
+    },
+    {
+      "set": "H-retry-sealed-parent-1208",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1208",
+      "started_at": "2026-12-11T12:13:02.987177+00:00",
+      "before": {
+        "internal": 86386327552,
+        "external": 184370151424
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:14:54.167293+00:00",
+      "after": {
+        "internal": 86388731904,
+        "external": 187065933824
+      },
+      "net_free_change_bytes": {
+        "internal": 2404352,
+        "external": 2695782400
+      },
+      "private_receipt": "H-retry-sealed-parent-1208.json",
+      "receipt_sha256": "ccab2028d648226f3b407ee887e164d9eaa233d5c3878f485bad09a27bc3d309"
+    },
+    {
+      "set": "H-retry-sealed-parent-1209",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1209",
+      "started_at": "2026-12-11T12:14:54.269326+00:00",
+      "before": {
+        "internal": 86388731904,
+        "external": 187065978880
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:17:21.505779+00:00",
+      "after": {
+        "internal": 86401605632,
+        "external": 293138550784
+      },
+      "net_free_change_bytes": {
+        "internal": 12873728,
+        "external": 106072571904
+      },
+      "private_receipt": "H-retry-sealed-parent-1209.json",
+      "receipt_sha256": "4c6d857a5fde22076228170e19bbb32cee4c0423585f8f7df1948866723e160a"
+    },
+    {
+      "set": "H-retry-sealed-parent-1210",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1210",
+      "started_at": "2026-12-11T12:17:21.621501+00:00",
+      "before": {
+        "internal": 86401605632,
+        "external": 293138579456
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:17:24.564451+00:00",
+      "after": {
+        "internal": 86401552384,
+        "external": 296051462144
+      },
+      "net_free_change_bytes": {
+        "internal": -53248,
+        "external": 2912882688
+      },
+      "private_receipt": "H-retry-sealed-parent-1210.json",
+      "receipt_sha256": "021e7e76d69c5ea03b3bfc8326327792e21ba5d23fa87830e4fbd3c29f19c6af"
+    },
+    {
+      "set": "H-retry-sealed-parent-1211",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1211",
+      "started_at": "2026-12-11T12:17:24.565001+00:00",
+      "before": {
+        "internal": 86401552384,
+        "external": 296051458048
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:17:24.667148+00:00",
+      "after": {
+        "internal": 86401552384,
+        "external": 297464586240
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 1413128192
+      },
+      "private_receipt": "H-retry-sealed-parent-1211.json",
+      "receipt_sha256": "096d9379730d05af3e6e6853b6af084fdf0d8d0bd215f0fb5f4a1fa7f1c6c439"
+    },
+    {
+      "set": "H-retry-sealed-parent-1212",
+      "path": "${PROOFREDUCER_VOLUME}/stage1-runs/rh-archive-1212",
+      "started_at": "2026-12-11T12:17:24.667671+00:00",
+      "before": {
+        "internal": 86401552384,
+        "external": 297464582144
+      },
+      "existed": true,
+      "success": true,
+      "finished_at": "2026-12-11T12:17:26.775712+00:00",
+      "after": {
+        "internal": 86401581056,
+        "external": 299250221056
+      },
+      "net_free_change_bytes": {
+        "internal": 28672,
+        "external": 1785638912
+      },
+      "private_receipt": "H-retry-sealed-parent-1212.json",
+      "receipt_sha256": "daf6f892122078a31b7ae932f605e6c5898f6f9dfe09c945f35656fc494815c3"
+    },
+    {
+      "set": "S1-superseded-root-build-payload",
+      "started_at": "2026-12-11T12:17:26.785258+00:00",
+      "before": {
+        "internal": 86401581056,
+        "external": 299250294784
+      },
+      "paths": [
+        "S1-superseded-root-build-payload.jsonl.gz"
+      ],
+      "erased_files": 39293,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "finished_at": "2026-12-11T12:17:33.493357+00:00",
+      "after": {
+        "internal": 86400421888,
+        "external": 300049223680
+      },
+      "net_free_change_bytes": {
+        "internal": -1159168,
+        "external": 798928896
+      },
+      "private_receipt": "S1-superseded-root-build-payload.json",
+      "receipt_sha256": "f5ff4577e53b0e2317927e27f8e521bd6de1d05b90ee8c2b39f5616ad982dda8"
+    },
+    {
+      "set": "R1-obsolete-setup-exception",
+      "started_at": "2026-12-11T12:17:33.498726+00:00",
+      "before": {
+        "internal": 86400421888,
+        "external": 300049215488
+      },
+      "paths": [
+        "R1-obsolete-setup-exception.jsonl.gz"
+      ],
+      "erased_files": 66997,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "finished_at": "2026-12-11T12:17:41.322287+00:00",
+      "after": {
+        "internal": 86400102400,
+        "external": 319242305536
+      },
+      "net_free_change_bytes": {
+        "internal": -319488,
+        "external": 19193090048
+      },
+      "private_receipt": "R1-obsolete-setup-exception.json",
+      "receipt_sha256": "b44f8e1bd5f78f6e48160f526726f80a7fa38a4948a6f90c2b6a1a2a6712cdc7"
+    },
+    {
+      "set": "R2-unneeded-Mathlib-build-copies",
+      "started_at": "2026-12-11T12:17:41.482362+00:00",
+      "before": {
+        "internal": 86400102400,
+        "external": 319242301440
+      },
+      "paths": [
+        "R2-unneeded-Mathlib-build-copies.jsonl.gz"
+      ],
+      "erased_files": 3587468,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "finished_at": "2026-12-11T12:23:59.927147+00:00",
+      "after": {
+        "internal": 85342167040,
+        "external": 320427180032
+      },
+      "net_free_change_bytes": {
+        "internal": -1057935360,
+        "external": 1184878592
+      },
+      "private_receipt": "R2-unneeded-Mathlib-build-copies.json",
+      "receipt_sha256": "73195934645738381e5191a7aeb27df2c22179f10fee4b4b3366c2e33c2c53e9"
+    },
+    {
+      "set": "R3-generic-readers",
+      "started_at": "2026-12-11T12:23:59.931064+00:00",
+      "before": {
+        "internal": 85342167040,
+        "external": 320427175936
+      },
+      "paths": [
+        "R3-generic-readers.jsonl.gz"
+      ],
+      "erased_files": 544,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "finished_at": "2026-12-11T12:24:41.352033+00:00",
+      "after": {
+        "internal": 83193516032,
+        "external": 348424867840
+      },
+      "net_free_change_bytes": {
+        "internal": -2148651008,
+        "external": 27997691904
+      },
+      "private_receipt": "R3-generic-readers.json",
+      "receipt_sha256": "0ff1c1cd58db16ca7d182d459cc1b300f21e4f0687e305592418007ec86919e2"
+    },
+    {
+      "set": "S0-E005-E007",
+      "started_at": "2026-12-11T12:24:41.353829+00:00",
+      "before": {
+        "internal": 83193516032,
+        "external": 348424863744
+      },
+      "paths": [
+        "S0-E005-E007.jsonl.gz"
+      ],
+      "erased_files": 332,
+      "already_absent": 2325,
+      "skipped_changed": 0,
+      "finished_at": "2026-12-11T12:24:41.649219+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348438052864
+      },
+      "net_free_change_bytes": {
+        "internal": 20480,
+        "external": 13189120
+      },
+      "private_receipt": "S0-E005-E007.json",
+      "receipt_sha256": "a6cfa55afb307ba7d8311aeeb8d8deba379f8228bbc11afb33a1f8acd17ff76d"
+    },
+    {
+      "set": "U-proof-reducer-compiled-cost-50",
+      "started_at": "2026-12-11T12:24:41.652757+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348438048768
+      },
+      "paths": [
+        "proof-reducer/compiled-cost-50/artifact-project/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.676319+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348438343680
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 294912
+      },
+      "private_receipt": "U-proof-reducer-compiled-cost-50.json",
+      "receipt_sha256": "1e9e0f5aeaa4a18c803fc79ece4ce59419e7ba5ca883e9bf375ce83a0a10c6df"
+    },
+    {
+      "set": "U-proof-reducer-dev-source-round4-20",
+      "started_at": "2026-12-11T12:24:41.676711+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348438339584
+      },
+      "paths": [
+        "proof-reducer/dev-source-round4-20/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.687995+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348438454272
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 114688
+      },
+      "private_receipt": "U-proof-reducer-dev-source-round4-20.json",
+      "receipt_sha256": "7081693291eeb62b92d886f212f31466da2b79c03929bef5b406dd44020ea556"
+    },
+    {
+      "set": "U-proof-reducer-dev-source-round4-replay",
+      "started_at": "2026-12-11T12:24:41.689278+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348438450176
+      },
+      "paths": [
+        "proof-reducer/dev-source-round4-replay/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.700688+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348438564864
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 114688
+      },
+      "private_receipt": "U-proof-reducer-dev-source-round4-replay.json",
+      "receipt_sha256": "cdd8c3b4eaab81bd21af29733e13480d0176ad41d4e32557ad2b441c511c0b46"
+    },
+    {
+      "set": "U-proof-reducer-dev-tier-100-round3",
+      "started_at": "2026-12-11T12:24:41.701120+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348438560768
+      },
+      "paths": [
+        "proof-reducer/dev-tier-100-round3/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.723326+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348439269376
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 708608
+      },
+      "private_receipt": "U-proof-reducer-dev-tier-100-round3.json",
+      "receipt_sha256": "e86f91355f0d844c5c54ae0800fdef2dab5c8373073a5e700f6586bc9fc25a4c"
+    },
+    {
+      "set": "U-proof-reducer-dev-tier-150-round3",
+      "started_at": "2026-12-11T12:24:41.723932+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348439265280
+      },
+      "paths": [
+        "proof-reducer/dev-tier-150-round3/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.726332+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348439265280
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 0
+      },
+      "private_receipt": "U-proof-reducer-dev-tier-150-round3.json",
+      "receipt_sha256": "18213a253dbc8e77c0363dc9a7c13e66180bb704cd888d6503eb44d60025c7d9"
+    },
+    {
+      "set": "U-proof-reducer-dev-tier-200-first",
+      "started_at": "2026-12-11T12:24:41.726877+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348439261184
+      },
+      "paths": [
+        "proof-reducer/dev-tier-200-first/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.761736+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348440678400
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 1417216
+      },
+      "private_receipt": "U-proof-reducer-dev-tier-200-first.json",
+      "receipt_sha256": "9a83fe8f68414ca5fc02c601c20838b2392d635652769c7665b435a514d98da1"
+    },
+    {
+      "set": "U-proof-reducer-dev-tier-200-module-data",
+      "started_at": "2026-12-11T12:24:41.762229+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348440674304
+      },
+      "paths": [
+        "proof-reducer/dev-tier-200-module-data/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.793589+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348442087424
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 1413120
+      },
+      "private_receipt": "U-proof-reducer-dev-tier-200-module-data.json",
+      "receipt_sha256": "055d3e42d35795504459b39d251d06d1270eb67d80b24a71d288d252ec4b7e00"
+    },
+    {
+      "set": "U-proof-reducer-dev-tier-200-pipeline",
+      "started_at": "2026-12-11T12:24:41.794032+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348442083328
+      },
+      "paths": [
+        "proof-reducer/dev-tier-200-pipeline/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.824872+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348443492352
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 1409024
+      },
+      "private_receipt": "U-proof-reducer-dev-tier-200-pipeline.json",
+      "receipt_sha256": "11eb5e072e371914b333e6dd25e7ed1b6cfb48389f91c866595331fd115cd9b5"
+    },
+    {
+      "set": "U-proof-reducer-dev-tier-200-stream",
+      "started_at": "2026-12-11T12:24:41.825387+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348443488256
+      },
+      "paths": [
+        "proof-reducer/dev-tier-200-stream/package/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.859250+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348444889088
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 1400832
+      },
+      "private_receipt": "U-proof-reducer-dev-tier-200-stream.json",
+      "receipt_sha256": "404a36e72388f7dca8ed8dbb50ea0ca6a2a3a7121d65d384787c6739ce8669f7"
+    },
+    {
+      "set": "U-proof-reducer-stage1-migration-20261206",
+      "started_at": "2026-12-11T12:24:41.859681+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348444884992
+      },
+      "paths": [
+        "proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/wrapper-after/.lake/build",
+        "proof-reducer/stage1-migration-20261206/native-controls-434/stage2-native-b83sn9b2/wrapper-before/.lake/build",
+        "proof-reducer/stage1-migration-20261206/native-controls-435/stage2-native-lln3zwvk/wrapper-after/.lake/build",
+        "proof-reducer/stage1-migration-20261206/native-controls-435/stage2-native-lln3zwvk/wrapper-before/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 4,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:41.863763+00:00",
+      "after": {
+        "internal": 83193536512,
+        "external": 348444880896
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": -4096
+      },
+      "private_receipt": "U-proof-reducer-stage1-migration-20261206.json",
+      "receipt_sha256": "3d821fccc20bb1a8a2bcfc5b09a8c5ef58136f80b6050de88237518c9421245d"
+    },
+    {
+      "set": "U-stage1-runs-expected-f-1204",
+      "started_at": "2026-12-11T12:24:41.864170+00:00",
+      "before": {
+        "internal": 83193536512,
+        "external": 348444876800
+      },
+      "paths": [
+        "stage1-runs/expected-f-1204/grh-expected-A-resume1/A/candidate",
+        "stage1-runs/expected-f-1204/nonvanishing-expected-A-recovery2/A/candidate",
+        "stage1-runs/expected-f-1204/nonvanishing-expected-A-resume1/A/candidate",
+        "stage1-runs/expected-f-1204/retained-tiny-expected-434/A/candidate",
+        "stage1-runs/expected-f-1204/native-temp/stage1-expected-congruence-69i12gk_/.lake/build",
+        "stage1-runs/expected-f-1204/native-temp/stage1-expected-congruence-sqgqbr8r/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 6,
+      "errors": [],
+      "finished_at": "2026-12-11T12:24:54.255855+00:00",
+      "after": {
+        "internal": 84266090496,
+        "external": 348572749824
+      },
+      "net_free_change_bytes": {
+        "internal": 1072553984,
+        "external": 127873024
+      },
+      "private_receipt": "U-stage1-runs-expected-f-1204.json",
+      "receipt_sha256": "31df6af41501c246cf6f2bd8d686a45c668671075a93a2368e10c5432ceedb3a"
+    },
+    {
+      "set": "U-stage1-runs-finish-a-1203",
+      "started_at": "2026-12-11T12:24:54.257106+00:00",
+      "before": {
+        "internal": 84266090496,
+        "external": 348572745728
+      },
+      "paths": [
+        "stage1-runs/finish-a-1203/nonvanishing-all-a/A/candidate",
+        "stage1-runs/finish-a-1203/nonvanishing-finish-a/A/candidate",
+        "stage1-runs/finish-a-1203/nonvanishing-narrow-a/A/candidate",
+        "stage1-runs/finish-a-1203/nonvanishing-small-a/A/candidate",
+        "stage1-runs/finish-a-1203/nonvanishing-three-a/A/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 5,
+      "errors": [],
+      "finished_at": "2026-12-11T12:25:18.308103+00:00",
+      "after": {
+        "internal": 84267868160,
+        "external": 348768837632
+      },
+      "net_free_change_bytes": {
+        "internal": 1777664,
+        "external": 196091904
+      },
+      "private_receipt": "U-stage1-runs-finish-a-1203.json",
+      "receipt_sha256": "a9398af1106f882edbfa6ddd2a748975a1dcbf7d476fbbb19d416fa66020220b"
+    },
+    {
+      "set": "U-stage1-runs-followup-1202",
+      "started_at": "2026-12-11T12:25:18.309449+00:00",
+      "before": {
+        "internal": 84267868160,
+        "external": 348768833536
+      },
+      "paths": [
+        "stage1-runs/followup-1202/nonvanishing-budgeted/bucket-01-syntax_scoped_initialize/candidate",
+        "stage1-runs/followup-1202/nonvanishing-budgeted/bucket-02-generated_family_or_ownership_mismatch/candidate",
+        "stage1-runs/followup-1202/nonvanishing-budgeted/bucket-04-other/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 3,
+      "errors": [],
+      "finished_at": "2026-12-11T12:25:27.915670+00:00",
+      "after": {
+        "internal": 84264427520,
+        "external": 348827668480
+      },
+      "net_free_change_bytes": {
+        "internal": -3440640,
+        "external": 58834944
+      },
+      "private_receipt": "U-stage1-runs-followup-1202.json",
+      "receipt_sha256": "c17d9fe6a9b5604b1028b1bf23e8d647fdde8930f4ca69754f1ea023772ea3d3"
+    },
+    {
+      "set": "U-stage1-runs-generated-g-1204",
+      "started_at": "2026-12-11T12:25:27.916568+00:00",
+      "before": {
+        "internal": 84264427520,
+        "external": 348827664384
+      },
+      "paths": [
+        "stage1-runs/generated-g-1204/nonvanishing-generated-A2/A/candidate",
+        "stage1-runs/generated-g-1204/nonvanishing-generated-A3/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-generated-audit-8_35o7lz/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-generated-audit-c1bwws7x/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-82tcc7md/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-82tcc7md/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-82tcc7md/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-82tcc7md/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-82tcc7md/lexical-probe/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-82tcc7md/warm-stopped/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/lexical-probe/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/warm-stopped/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/warm-stopped/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/lexical-probe/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/warm-stopped/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/finished/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-audit-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/generated-relaxation-retry/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/warm-stopped/A/candidate",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-82tcc7md/first/work/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9d3jpubm/first/work/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-9oh02f52/first/work/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-dqx6ua0v/first/work/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-iswdrvji/first/work/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-s65c4ouu/first/work/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-u2nijx3_/first/work/.lake/build",
+        "stage1-runs/generated-g-1204/native-temp/stage1-reference-batches-zqw2xtk6/first/work/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 52,
+      "errors": [],
+      "finished_at": "2026-12-11T12:25:37.431094+00:00",
+      "after": {
+        "internal": 84264493056,
+        "external": 348929900544
+      },
+      "net_free_change_bytes": {
+        "internal": 65536,
+        "external": 102236160
+      },
+      "private_receipt": "U-stage1-runs-generated-g-1204.json",
+      "receipt_sha256": "c3d255e2b86906311306230fc25a440f3fddb33cc5f6eb9d4088475a59916c65"
+    },
+    {
+      "set": "U-stage1-runs-overnight-1201",
+      "started_at": "2026-12-11T12:25:37.432163+00:00",
+      "before": {
+        "internal": 84264493056,
+        "external": 348929892352
+      },
+      "paths": [
+        "stage1-runs/overnight-1201/workblock-1201/nonvanishing-bounded/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 1,
+      "errors": [],
+      "finished_at": "2026-12-11T12:25:42.084380+00:00",
+      "after": {
+        "internal": 84264349696,
+        "external": 348959391744
+      },
+      "net_free_change_bytes": {
+        "internal": -143360,
+        "external": 29499392
+      },
+      "private_receipt": "U-stage1-runs-overnight-1201.json",
+      "receipt_sha256": "0575c82922119b738cc59018989f8f5da8cd61d202cb4f94978f36b3f9678a92"
+    },
+    {
+      "set": "U-stage1-runs-reference-1202",
+      "started_at": "2026-12-11T12:25:42.085142+00:00",
+      "before": {
+        "internal": 84264349696,
+        "external": 348959387648
+      },
+      "paths": [
+        "stage1-runs/reference-1202/grh-resumed-prune/B/candidate",
+        "stage1-runs/reference-1202/nonvanishing-fallback-prune/A/candidate",
+        "stage1-runs/reference-1202/nonvanishing-fallback-prune/B/candidate",
+        "stage1-runs/reference-1202/nonvanishing-final-prune/A/candidate",
+        "stage1-runs/reference-1202/nonvanishing-prune/A/candidate",
+        "stage1-runs/reference-1202/nonvanishing-prune/B/candidate",
+        "stage1-runs/reference-1202/nonvanishing-v9-refusal-prune/A/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 7,
+      "errors": [],
+      "finished_at": "2026-12-11T12:25:47.688483+00:00",
+      "after": {
+        "internal": 84264046592,
+        "external": 348995780608
+      },
+      "net_free_change_bytes": {
+        "internal": -303104,
+        "external": 36392960
+      },
+      "private_receipt": "U-stage1-runs-reference-1202.json",
+      "receipt_sha256": "b25578b0a35948ed93aea9c8777c9478da40499873d47f1d895a33bad521e27e"
+    },
+    {
+      "set": "U-stage1-runs-relax-e-1203",
+      "started_at": "2026-12-11T12:25:47.689160+00:00",
+      "before": {
+        "internal": 84264046592,
+        "external": 348995776512
+      },
+      "paths": [
+        "stage1-runs/relax-e-1203/grh-new-a/A/candidate",
+        "stage1-runs/relax-e-1203/nonvanishing-new-a/A/candidate",
+        "stage1-runs/relax-e-1203/nonvanishing-retained-a/A/candidate",
+        "stage1-runs/relax-e-1203/nonvanishing-tested-recovery/A/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 4,
+      "errors": [],
+      "finished_at": "2026-12-11T12:26:03.876649+00:00",
+      "after": {
+        "internal": 84263870464,
+        "external": 349143310336
+      },
+      "net_free_change_bytes": {
+        "internal": -176128,
+        "external": 147533824
+      },
+      "private_receipt": "U-stage1-runs-relax-e-1203.json",
+      "receipt_sha256": "801590b002787017dff6f25b16706f144ab69810604c49534f398465cc890c82"
+    },
+    {
+      "set": "U-stage1-runs-sweep-1202",
+      "started_at": "2026-12-11T12:26:03.879128+00:00",
+      "before": {
+        "internal": 84263870464,
+        "external": 349143306240
+      },
+      "paths": [
+        "stage1-runs/sweep-1202/nonvanishing-checkpoint-sweep/ordinary/candidate",
+        "stage1-runs/sweep-1202/nonvanishing-instances-sweep/instances/candidate",
+        "stage1-runs/sweep-1202/nonvanishing-resumed-sweep/ordinary/candidate",
+        "stage1-runs/sweep-1202/nonvanishing-sweep/ordinary/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 4,
+      "errors": [],
+      "finished_at": "2026-12-11T12:26:13.181868+00:00",
+      "after": {
+        "internal": 83190747136,
+        "external": 349205893120
+      },
+      "net_free_change_bytes": {
+        "internal": -1073123328,
+        "external": 62586880
+      },
+      "private_receipt": "U-stage1-runs-sweep-1202.json",
+      "receipt_sha256": "1796392966a86f4b375a911af516c200321b7a2c4151a2ec24bd618e6616778a"
+    },
+    {
+      "set": "U-stage1-runs-v01-release-1213",
+      "started_at": "2026-12-11T12:26:13.182858+00:00",
+      "before": {
+        "internal": 83190747136,
+        "external": 349205889024
+      },
+      "paths": [
+        "stage1-runs/v01-release-1213/tmp/stage1-share-bd96ry_u/candidate",
+        "stage1-runs/v01-release-1213/tmp/stage1-share-mvk73blo/candidate",
+        "stage1-runs/v01-release-1213/tmp/stage1-share-r68q5z8u/candidate",
+        "stage1-runs/v01-release-1213/tmp/stage1-share-tt__1wqh/candidate",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-c7hj09iv/input/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-c7hj09iv/output/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-h3seaeir/input/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-h3seaeir/output/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-r3aiaftu/input/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-r3aiaftu/output/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-r65oyt3d/input/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-copy-mechanics-r65oyt3d/output/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-share-bd96ry_u/baseline/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-share-mvk73blo/baseline/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-share-r68q5z8u/baseline/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/stage1-share-tt__1wqh/baseline/.lake/build",
+        "stage1-runs/v01-release-1213/tmp/v01-native-pl3suut2/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-1213/tmp/v01-native-pl3suut2/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-1213/tmp/v01-native-pl3suut2/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-1213/tmp/v01-native-pl3suut2/out.proof-reducer/passes/sweep-01/ordinary/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 20,
+      "errors": [],
+      "finished_at": "2026-12-11T12:26:13.205660+00:00",
+      "after": {
+        "internal": 83190747136,
+        "external": 349206036480
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 147456
+      },
+      "private_receipt": "U-stage1-runs-v01-release-1213.json",
+      "receipt_sha256": "dc7a51bbffdf21036ea1b5a0d43e4635331ab50782326ba1a285d56195b0fd27"
+    },
+    {
+      "set": "U-stage1-runs-v01-release-final-1213",
+      "started_at": "2026-12-11T12:26:13.206168+00:00",
+      "before": {
+        "internal": 83190747136,
+        "external": 349206032384
+      },
+      "paths": [
+        "stage1-runs/v01-release-final-1213/tmp/stage1-share-55weoftc/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-share-7bv5dwsp/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-share-pex4yctm/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage2-native-_w7f0s28/wrapper-after",
+        "stage1-runs/v01-release-final-1213/tmp/stage2-native-_w7f0s28/wrapper-before",
+        "stage1-runs/v01-release-final-1213/tmp/stage2-native-afv06c89/wrapper-after",
+        "stage1-runs/v01-release-final-1213/tmp/stage2-native-afv06c89/wrapper-before",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-expected-congruence-i475tezb/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-expected-congruence-kef04o3u/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-expected-congruence-m53qqkc0/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-generated-audit-7_5jroy_/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-generated-audit-9aoftyxt/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-generated-audit-w0861cnf/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-outside-closure-7y_3wjhl/output/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-outside-closure-__zzba7c/output/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-outside-closure-dzrooke1/output/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-jsl0d0fz/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-prjwjjo4/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-th_yo_3o/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-iqrrn90b/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-lu6sz3pm/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-mdbjwz6s/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-28c8y9bu/out/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-28c8y9bu/out/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-ezk9zu3m/out/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-ezk9zu3m/out/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-rzg0q1w5/out/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-rzg0q1w5/out/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-shared-congruence-1cw965ey/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-shared-congruence-d9m9wn7b/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-shared-congruence-end77knk/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-1kt5hju9/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-43_fgd47/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-rispcup4/first/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-1sawjoj4/out/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-1sawjoj4/out/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-7zm5bq62/out/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-7zm5bq62/out/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-g116qbef/out/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-g116qbef/out/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-copy-mechanics-dgq27u6_/input/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-copy-mechanics-dgq27u6_/output/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-copy-mechanics-xox0fuas/input/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-copy-mechanics-xox0fuas/output/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-copy-mechanics-zchfmpcp/input/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-copy-mechanics-zchfmpcp/output/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-jsl0d0fz/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-jsl0d0fz/probe/bucket-04-other/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-jsl0d0fz/probe/bucket-05-instance/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-prjwjjo4/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-prjwjjo4/probe/bucket-04-other/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-prjwjjo4/probe/bucket-05-instance/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-th_yo_3o/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-th_yo_3o/probe/bucket-04-other/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-th_yo_3o/probe/bucket-05-instance/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-iqrrn90b/finished/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-iqrrn90b/generated-audit-retry/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-iqrrn90b/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-iqrrn90b/lexical-probe/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-iqrrn90b/warm-stopped/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-lu6sz3pm/finished/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-lu6sz3pm/generated-audit-retry/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-lu6sz3pm/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-lu6sz3pm/lexical-probe/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-lu6sz3pm/warm-stopped/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-mdbjwz6s/finished/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-mdbjwz6s/generated-audit-retry/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-mdbjwz6s/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-mdbjwz6s/lexical-probe/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-mdbjwz6s/warm-stopped/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/finished-a/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/space-recovered/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/space-refused/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/stopped/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/finished-a/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/space-recovered/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/space-refused/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/stopped/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/finished-a/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/space-recovered/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/space-refused/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/stopped/A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-share-55weoftc/baseline/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-share-7bv5dwsp/baseline/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-share-pex4yctm/baseline/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-stream-fixture-qz5jm5og/input/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-stream-fixture-tusi6n4v/input/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-stream-fixture-u1jv4cf3/input/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-1kt5hju9/finalized/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-1kt5hju9/instance-only/instances/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-1kt5hju9/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-1kt5hju9/sweep/instances/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-1kt5hju9/sweep/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-43_fgd47/finalized/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-43_fgd47/instance-only/instances/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-43_fgd47/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-43_fgd47/sweep/instances/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-43_fgd47/sweep/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-rispcup4/finalized/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-rispcup4/instance-only/instances/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-rispcup4/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-rispcup4/sweep/instances/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-rispcup4/sweep/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-baseline-fail-51hk0dpq/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-baseline-fail-884bqr63/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-baseline-fail-u6qp654r/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-cone-resume-1mn80vqr/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-cone-resume-8yo1g30x/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-cone-resume-clrigw_9/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-outside-closure-7y_3wjhl/output/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-outside-closure-__zzba7c/output/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-outside-closure-dzrooke1/output/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-jsl0d0fz/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-prjwjjo4/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-probe-th_yo_3o/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-iqrrn90b/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-lu6sz3pm/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-batches-mdbjwz6s/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/pruned/A/verified-A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-hju72ltv/pruned/B/verified-0004/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/pruned/A/verified-A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-ov14t0jw/pruned/B/verified-0004/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/pruned/A/verified-A/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-reference-x8_84ax1/pruned/B/verified-0004/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-28c8y9bu/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-ezk9zu3m/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-scoped-rzg0q1w5/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-1kt5hju9/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-43_fgd47/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-sweep-rispcup4/first/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-1sawjoj4/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-7zm5bq62/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/stage1-trim-g116qbef/out/work/.lake/build",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-0ckzz36l/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-0ckzz36l/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-0ckzz36l/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-1ujog070/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-1ujog070/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-1ujog070/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-d_c0m4fk/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-d_c0m4fk/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-d_c0m4fk/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-g8pzo3hg/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-g8pzo3hg/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-g8pzo3hg/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-t0_2ksos/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-t0_2ksos/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-t0_2ksos/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-2ku8vj6u/out1.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-2ku8vj6u/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-2ku8vj6u/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-2ku8vj6u/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-3n8x1t3x/out1.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-3n8x1t3x/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-3n8x1t3x/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-3n8x1t3x/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-gdx63q5c/out1.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-gdx63q5c/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-gdx63q5c/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-gdx63q5c/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-keyh2097/out1.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-keyh2097/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-keyh2097/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-keyh2097/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-pgqk59l5/out1.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-pgqk59l5/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-pgqk59l5/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-pgqk59l5/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-zx2eqnru/out1.proof-reducer/baseline-work",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-zx2eqnru/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-zx2eqnru/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-zx2eqnru/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-0ckzz36l/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-1ujog070/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-d_c0m4fk/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-g8pzo3hg/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-native-t0_2ksos/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-2ku8vj6u/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-3n8x1t3x/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-gdx63q5c/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-keyh2097/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-pgqk59l5/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-release-final-1213/tmp/v01-warm-root-zx2eqnru/out1.proof-reducer/passes/sweep-01/ordinary/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 189,
+      "errors": [],
+      "finished_at": "2026-12-11T12:26:13.674708+00:00",
+      "after": {
+        "internal": 83190747136,
+        "external": 349209026560
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 2994176
+      },
+      "private_receipt": "U-stage1-runs-v01-release-final-1213.json",
+      "receipt_sha256": "963a3c3f9cd39c1e0b69c199679bd4a67d47adbc28e3db13f3179712dbe3ba04"
+    },
+    {
+      "set": "U-stage1-runs-v01-validation-1213",
+      "started_at": "2026-12-11T12:26:13.675382+00:00",
+      "before": {
+        "internal": 83190747136,
+        "external": 349209006080
+      },
+      "paths": [
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-3hdds081/candidate",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-izv77v9q/candidate",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-ktn0qmju/candidate",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-lzersx_i/candidate",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-tsb_48rb/candidate",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-uvs9hx_q/candidate",
+        "stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/emit-02/candidate",
+        "stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/reference-A-generated-audit-01/A/candidate",
+        "stage1-runs/v01-validation-1213/batteries.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/reference-A-generated-audit-01/A/candidate",
+        "stage1-runs/v01-validation-1213/deepmind.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-egfo1d5b/input/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-egfo1d5b/output/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-f5j43uh9/input/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-f5j43uh9/output/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-gahns828/input/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-gahns828/output/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-mg2pbaok/input/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-mg2pbaok/output/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-njl5s1kb/input/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-njl5s1kb/output/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-uh0ve32p/input/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-copy-mechanics-uh0ve32p/output/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-3hdds081/baseline/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-izv77v9q/baseline/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-ktn0qmju/baseline/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-lzersx_i/baseline/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-tsb_48rb/baseline/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/stage1-share-uvs9hx_q/baseline/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-oekm7owi/out/.lake/build",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-0pr6lic3/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-0pr6lic3/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-_4tmjjro/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-_4tmjjro/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-_4tmjjro/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-gjg1sdhn/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-gjg1sdhn/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-gjg1sdhn/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-j8pf0zkx/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-j8pf0zkx/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-j8pf0zkx/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-lz7rib92/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-lz7rib92/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-oekm7owi/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-oekm7owi/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-roauy52a/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-roauy52a/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-roauy52a/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-t90wcnua/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-t90wcnua/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-t90wcnua/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-z34epwpb/out.proof-reducer/baseline-work",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-z34epwpb/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-z34epwpb/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-0pr6lic3/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-_4tmjjro/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-gjg1sdhn/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-j8pf0zkx/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-oekm7owi/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-roauy52a/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-t90wcnua/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/tmp/v01-native-z34epwpb/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v01-validation-1213/zeta23.proof-reducer/passes/sweep-01/ordinary/candidate/.lake/build"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 67,
+      "errors": [],
+      "finished_at": "2026-12-11T12:26:36.279441+00:00",
+      "after": {
+        "internal": 83190353920,
+        "external": 349309014016
+      },
+      "net_free_change_bytes": {
+        "internal": -393216,
+        "external": 100007936
+      },
+      "private_receipt": "U-stage1-runs-v01-validation-1213.json",
+      "receipt_sha256": "ffc82c22a0e84d2d4bdf93d07988b0ec529a2fc719a67a363c1e35720aeca2ba"
+    },
+    {
+      "set": "U-stage1-runs-v02-1210",
+      "started_at": "2026-12-11T12:26:36.280724+00:00",
+      "before": {
+        "internal": 83190353920,
+        "external": 349309005824
+      },
+      "paths": [
+        "stage1-runs/v02-1210/tmp/stage1-share-68ogka6z/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-8f6ky242/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-9tobmjfp/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-_r9tqz8c/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-ayrp0zjf/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-kprxvrtv/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-lnhj22yb/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-m9cyo21t/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-nps_pnar/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-sarwyc2g/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-vkoas47j/candidate",
+        "stage1-runs/v02-1210/tmp/stage2-native-oqoydvc0/wrapper-after",
+        "stage1-runs/v02-1210/tmp/stage2-native-oqoydvc0/wrapper-before",
+        "stage1-runs/v02-1210/tmp/stage2-native-uyq9d8gu/wrapper-after",
+        "stage1-runs/v02-1210/tmp/stage2-native-uyq9d8gu/wrapper-before",
+        "stage1-runs/v02-1210/tmp/stage2-native-y4ywamin/wrapper-after",
+        "stage1-runs/v02-1210/tmp/stage2-native-y4ywamin/wrapper-before",
+        "stage1-runs/v02-1210/tmp/stage1-expected-congruence-24xvr8dc/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-expected-congruence-5d8hf05a/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-expected-congruence-84wz_77i/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-expected-congruence-8o1hz1c_/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-expected-congruence-9zne8h5_/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-expected-congruence-czobarq2/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-expected-congruence-lpxzy_d5/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-generated-audit-0m7bafdo/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-generated-audit-1xtbbvzj/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-generated-audit-3k1tamtj/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-generated-audit-6hbzz7bg/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-generated-audit-7eqqhlqz/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-generated-audit-cs3m670h/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-generated-audit-q4l4xbof/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-7s8mzzhc/output/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-cvfyihqa/output/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-hztsglk1/output/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-jgam8xoz/output/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-q13x8x_2/output/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-yapt68pz/output/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-762hwtsu/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-bbn9jje2/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-ijsdmihm/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-kvnthu2d/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-swsrt0j9/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-zq1txdqi/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-0rpk05e_/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-cri9hseb/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-i5t92dkc/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-pn149iem/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-q_59n9ex/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-sr6fyfsj/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-umg9q9am/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-540ybqsh/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-540ybqsh/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-gxb5050g/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-gxb5050g/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-janke30r/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-janke30r/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-jjc3rocl/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-jjc3rocl/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-l_nxly7z/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-l_nxly7z/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-ody2b2wi/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-ody2b2wi/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-shared-congruence-0wgkyzqj/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-shared-congruence-awqt6spd/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-shared-congruence-b6lwm5oc/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-shared-congruence-h637zi99/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-shared-congruence-io9yj222/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-shared-congruence-rfv26m53/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-shared-congruence-sme9ethc/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-h2rt9gzv/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-ivpexqub/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-o0q6v28l/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-svelxsb_/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-tc5wt8_q/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-x3484hzj/first/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-0jpoa35z/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-0jpoa35z/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-1phhm3l6/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-1phhm3l6/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-ch0s0_nk/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-ch0s0_nk/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-oqklhm34/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-oqklhm34/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-qjbpe7zl/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-qjbpe7zl/out/module-candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-ukt0aydb/out/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-trim-ukt0aydb/out/module-candidate",
+        "stage1-runs/v02-1210/comparison/batteries/leaner-deleted/.lake/build",
+        "stage1-runs/v02-1210/comparison/batteries/leaner/.lake/build",
+        "stage1-runs/v02-1210/comparison/batteries/work/.lake/build",
+        "stage1-runs/v02-1210/comparison/zeta23/leaner-deleted/.lake/build",
+        "stage1-runs/v02-1210/comparison/zeta23/leaner/.lake/build",
+        "stage1-runs/v02-1210/comparison/zeta23/work/.lake/build",
+        "stage1-runs/v02-1210/outreach/SardMoreira-trim.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/outreach/SardMoreira-trim.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/outreach/riemann-hypothesis-report.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-2a_gwasu/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-2a_gwasu/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-47cz885z/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-47cz885z/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-62zh7dm3/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-62zh7dm3/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-9vnpm61a/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-9vnpm61a/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-c2_eynkx/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-c2_eynkx/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-mbo_876_/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-mbo_876_/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-qhc3v107/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-qhc3v107/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-st5stcdz/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-st5stcdz/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-tjls1o61/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-tjls1o61/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-xszpldr2/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-xszpldr2/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-zqrdtk2g/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-copy-mechanics-zqrdtk2g/output/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-probe-762hwtsu/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-762hwtsu/probe/bucket-04-other/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-762hwtsu/probe/bucket-05-instance/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-bbn9jje2/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-bbn9jje2/probe/bucket-04-other/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-bbn9jje2/probe/bucket-05-instance/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-ijsdmihm/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-ijsdmihm/probe/bucket-04-other/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-ijsdmihm/probe/bucket-05-instance/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-kvnthu2d/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-kvnthu2d/probe/bucket-04-other/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-kvnthu2d/probe/bucket-05-instance/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-swsrt0j9/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-swsrt0j9/probe/bucket-04-other/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-swsrt0j9/probe/bucket-05-instance/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-zq1txdqi/probe/bucket-00-decorated_or_attribute_referenced/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-zq1txdqi/probe/bucket-04-other/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-probe-zq1txdqi/probe/bucket-05-instance/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/finished-a/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/space-recovered/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/space-refused/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/finished-a/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/space-recovered/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/space-refused/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/finished-a/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/space-recovered/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/space-refused/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-0rpk05e_/finished/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-0rpk05e_/generated-audit-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-0rpk05e_/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-0rpk05e_/lexical-probe/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-0rpk05e_/warm-stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-cri9hseb/finished/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-cri9hseb/generated-audit-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-cri9hseb/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-cri9hseb/lexical-probe/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-cri9hseb/warm-stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-pn149iem/finished/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-pn149iem/generated-audit-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-pn149iem/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-pn149iem/lexical-probe/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-pn149iem/warm-stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-q_59n9ex/finished/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-q_59n9ex/generated-audit-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-q_59n9ex/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-q_59n9ex/lexical-probe/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-q_59n9ex/warm-stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-sr6fyfsj/finished/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-sr6fyfsj/generated-audit-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-sr6fyfsj/generated-relaxation-retry/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-sr6fyfsj/lexical-probe/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-sr6fyfsj/warm-stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/finished-a/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/space-recovered/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/space-refused/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/finished-a/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/space-recovered/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/space-refused/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/stopped/A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-share-68ogka6z/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-8f6ky242/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-9tobmjfp/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-_r9tqz8c/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-ayrp0zjf/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-kprxvrtv/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-lnhj22yb/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-m9cyo21t/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-nps_pnar/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-sarwyc2g/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-share-vkoas47j/baseline/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-stream-fixture-5mo4t2bp/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-stream-fixture-86scu8u5/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-stream-fixture-8e624625/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-stream-fixture-95b2ta35/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-stream-fixture-9hgt83oh/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-stream-fixture-9i8i3xzr/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-stream-fixture-fdrcecca/input/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-ivpexqub/finalized/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-ivpexqub/instance-only/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-ivpexqub/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-ivpexqub/sweep/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-ivpexqub/sweep/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-o0q6v28l/finalized/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-o0q6v28l/instance-only/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-o0q6v28l/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-o0q6v28l/sweep/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-o0q6v28l/sweep/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-svelxsb_/finalized/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-svelxsb_/instance-only/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-svelxsb_/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-svelxsb_/sweep/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-svelxsb_/sweep/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-tc5wt8_q/finalized/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-tc5wt8_q/instance-only/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-tc5wt8_q/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-tc5wt8_q/sweep/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-tc5wt8_q/sweep/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-x3484hzj/finalized/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-x3484hzj/instance-only/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-x3484hzj/rejected-finalization/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-x3484hzj/sweep/instances/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-x3484hzj/sweep/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-baseline-fail-8av_lwni/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-baseline-fail-8y2a4ug_/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-baseline-fail-fx9hp_za/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-baseline-fail-hc_j2ex_/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-baseline-fail-ovcpod_l/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-baseline-fail-wgjqjey9/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-cone-resume-7ao0_8j7/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-cone-resume-i3rmjgf5/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-cone-resume-r_nvvr32/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-cone-resume-sfp3ajxy/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-cone-resume-t2faj33a/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-cone-resume-x3p40ub6/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-7s8mzzhc/output/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-cvfyihqa/output/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-hztsglk1/output/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-jgam8xoz/output/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-q13x8x_2/output/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-outside-closure-yapt68pz/output/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-probe-762hwtsu/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-probe-bbn9jje2/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-probe-ijsdmihm/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-probe-kvnthu2d/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-probe-swsrt0j9/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-probe-zq1txdqi/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/pruned/A/verified-A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-3ehfvbqq/pruned/B/verified-0004/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/pruned/A/verified-A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-5tnjk0u5/pruned/B/verified-0004/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/pruned/A/verified-A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-7oaje2yy/pruned/B/verified-0004/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-0rpk05e_/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-cri9hseb/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-i5t92dkc/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-pn149iem/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-q_59n9ex/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-batches-sr6fyfsj/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/pruned/A/verified-A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-fdfd65n2/pruned/B/verified-0004/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/pruned/A/verified-A/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-ntfw_qdi/pruned/B/verified-0004/candidate",
+        "stage1-runs/v02-1210/tmp/stage1-reference-umg9q9am/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-540ybqsh/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-gxb5050g/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-janke30r/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-jjc3rocl/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-l_nxly7z/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-scoped-ody2b2wi/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-h2rt9gzv/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-ivpexqub/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-o0q6v28l/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-svelxsb_/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-tc5wt8_q/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-sweep-x3484hzj/first/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-trim-0jpoa35z/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-trim-1phhm3l6/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-trim-ch0s0_nk/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-trim-oqklhm34/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-trim-qjbpe7zl/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/stage1-trim-ukt0aydb/out/work/.lake/build",
+        "stage1-runs/v02-1210/tmp/v01-native-3yg4xuep/out.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-native-3yg4xuep/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-3yg4xuep/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-5clir3vy/out.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-native-5clir3vy/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-5clir3vy/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-5zg7_uok/out.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-native-5zg7_uok/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-5zg7_uok/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-cqvdgnxs/out.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-native-cqvdgnxs/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-cqvdgnxs/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-i5egi6et/out.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-native-i5egi6et/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-i5egi6et/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-jr5jmkw6/out.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-native-jr5jmkw6/out.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-jr5jmkw6/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-msc7pcfd/out.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-native-msc7pcfd/out.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-21yp1ml0/out1.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-21yp1ml0/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-21yp1ml0/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-21yp1ml0/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-6vn4baz8/out1.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-6vn4baz8/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-6vn4baz8/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-6vn4baz8/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-h958j5cu/out1.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-h958j5cu/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-hrvyjvkj/out1.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-hrvyjvkj/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-hrvyjvkj/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-hrvyjvkj/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-jfdo9f77/out1.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-jfdo9f77/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-jfdo9f77/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-jfdo9f77/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-n87grq4o/out1.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-n87grq4o/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-n87grq4o/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-n87grq4o/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-pfamxsqc/out1.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-pfamxsqc/out1.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-pfamxsqc/out1.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-pfamxsqc/out2.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cyeii22g/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-cyeii22g/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-ftqorm9f/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-fzeig241/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-fzeig241/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-g64o2nkm/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-g64o2nkm/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-hch1xw8z/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-hch1xw8z/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-i20b59ab/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-i20b59ab/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-izj3bs_9/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-izj3bs_9/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/ordinary.proof-reducer/passes/module-closure-01/module-candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/ordinary.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/ordinary.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/review.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/trimmed.proof-reducer/baseline-work",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/trimmed.proof-reducer/passes/emit-01/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/trimmed.proof-reducer/passes/patches-01/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-3yg4xuep/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-5clir3vy/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-5zg7_uok/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-cqvdgnxs/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-i5egi6et/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-native-jr5jmkw6/out.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-21yp1ml0/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-6vn4baz8/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-hrvyjvkj/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-jfdo9f77/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-n87grq4o/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v01-warm-root-pfamxsqc/out1.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-0g115yzu/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-1wnq7lej/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2nl52pbb/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-2z_zllsg/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-6lrx0zym/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_say4niw/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-_xdzimer/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-ca2vvvma/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cwvb83ct/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-cyeii22g/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d6k9vv6l/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-d9uxa_qx/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-fzeig241/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-gxf98ryd/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-hch1xw8z/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-i20b59ab/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-izj3bs_9/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-jpfrvkon/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-kngn4y62/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-lndjuckb/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-mq41c5a5/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-nl36riw8/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-p2cnrz9r/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sbajp10f/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-sye6reyv/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-xb6i2bg3/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/ordinary.proof-reducer/passes/sweep-01/ordinary/candidate",
+        "stage1-runs/v02-1210/tmp/v02-review-zuq2hzhh/trimmed.proof-reducer/passes/sweep-01/ordinary/candidate"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 555,
+      "errors": [],
+      "finished_at": "2026-12-11T12:27:09.772455+00:00",
+      "after": {
+        "internal": 83188920320,
+        "external": 370217693184
+      },
+      "net_free_change_bytes": {
+        "internal": -1433600,
+        "external": 20908687360
+      },
+      "private_receipt": "U-stage1-runs-v02-1210.json",
+      "receipt_sha256": "c18265d392322ac6947547fa8c8fc48fe0044380206ac4a923924bc99f12db44"
+    },
+    {
+      "set": "U-stage2-runs-fold-s2-1205",
+      "started_at": "2026-12-11T12:27:09.774984+00:00",
+      "before": {
+        "internal": 83188920320,
+        "external": 370217639936
+      },
+      "paths": [
+        "stage2-runs/fold-s2-1205/native-controls/stage2-native-9089_udp/wrapper-after",
+        "stage2-runs/fold-s2-1205/native-controls/stage2-native-9089_udp/wrapper-before",
+        "stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-after",
+        "stage2-runs/fold-s2-1205/native-controls/stage2-native-bty4ly77/wrapper-before",
+        "stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-after",
+        "stage2-runs/fold-s2-1205/native-controls/stage2-native-xkhzjf1_/wrapper-before"
+      ],
+      "erased_files": 0,
+      "already_absent": 0,
+      "skipped_changed": 0,
+      "erased_directories": 6,
+      "errors": [],
+      "finished_at": "2026-12-11T12:27:09.784942+00:00",
+      "after": {
+        "internal": 83188920320,
+        "external": 370217648128
+      },
+      "net_free_change_bytes": {
+        "internal": 0,
+        "external": 8192
+      },
+      "private_receipt": "U-stage2-runs-fold-s2-1205.json",
+      "receipt_sha256": "186e7fbe1c13f724c451f8601bf5e27a17a688ea584f2496e2de16eeefd813e3"
+    },
+    {
+      "set": "C06-current-finished-fixture-products",
+      "root": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/test-tmp",
+      "before": {
+        "internal": 83188920320,
+        "external": 370217590784
+      },
+      "started_at": "2026-12-11T12:27:09.804131+00:00",
+      "manifest_sha256": "473eef0586a240b90872975b087cfb5972413ccd5eadd6b4882091223892af8e",
+      "erased_files": 7728,
+      "skipped_changed": 0,
+      "already_absent": 0,
+      "after": {
+        "internal": 83188924416,
+        "external": 374908346368
+      },
+      "finished_at": "2026-12-11T12:27:11.447128+00:00",
+      "net_free_change_bytes": {
+        "internal": 4096,
+        "external": 4690755584
+      },
+      "private_receipt": "C06-current-finished-fixture-products.json",
+      "receipt_sha256": "d0431088020c1ccd673e032abc0761e70b3bb7ca85dfb2bea05801de262c3050"
+    }
+  ],
+  "private_manifest_hashes": {
+    "R1-obsolete-setup-exception-skipped.jsonl.gz": {
+      "sha256": "6c8ef28fcd06118983e67eb62806b3fb335d77c1724d5e38f579e8a88d50ca14",
+      "bytes": 67
+    },
+    "R1-obsolete-setup-exception.jsonl.gz": {
+      "sha256": "c8ee998c74e4accfc01ed4e25ccd001336211211de931f82504d1e4f791282c1",
+      "bytes": 2358745
+    },
+    "R2-unneeded-Mathlib-build-copies-skipped.jsonl.gz": {
+      "sha256": "3b9907678df970bfc0b3b3dcf4055605c3f7cc0af7f26ad5327815e8cd1afd81",
+      "bytes": 72
+    },
+    "R2-unneeded-Mathlib-build-copies.jsonl.gz": {
+      "sha256": "0a0576e69d655a219b4c3bc761a936569ea307da2d4046eefd5df30a3f233870",
+      "bytes": 89988101
+    },
+    "R3-generic-readers-skipped.jsonl.gz": {
+      "sha256": "8c28ab3e57f7c0355421212ef831b37143c04ebf41b39b2ae30e849b0e9867f3",
+      "bytes": 58
+    },
+    "R3-generic-readers.jsonl.gz": {
+      "sha256": "5311e3544be3e8314eab4aeb7fa97a72e15537bcadd1693917801725f518514a",
+      "bytes": 17798
+    },
+    "S0-E005-E007-skipped.jsonl.gz": {
+      "sha256": "d97faf69b03ac1b586e28b4e7a7558a7d70827cd62110d6f3876454b22848233",
+      "bytes": 52
+    },
+    "S0-E005-E007.jsonl.gz": {
+      "sha256": "94ebe2f5a5f30a020ce9f9f6c7177a27c522ddba3848022380397595e74ef19a",
+      "bytes": 37584
+    },
+    "S1-superseded-root-build-payload-skipped.jsonl.gz": {
+      "sha256": "d6d1fb22391e427439f7478f984d29307f59cd8067966a2ba5dbcf19d1c0b464",
+      "bytes": 72
+    },
+    "S1-superseded-root-build-payload.jsonl.gz": {
+      "sha256": "606372c0dbce93e58e894bdb6161885e2c9f419f3d0b946540cd7128b86f4303",
+      "bytes": 1110281
+    },
+    "current-fixture-compiled-files.jsonl.gz": {
+      "sha256": "473eef0586a240b90872975b087cfb5972413ccd5eadd6b4882091223892af8e",
+      "bytes": 162157
+    },
+    "current-fixture-plan.json": {
+      "sha256": "ce9212822b2f11a2bb96292f3b6e2f0a939bea0c3ffca6fe6141f8f9133ae60c",
+      "bytes": 570
+    },
+    "nonarchive-plan.json": {
+      "sha256": "47962fa25c25eef69761ea5e35a87202ae30bae94e0c46c8e7f507f0148ee219",
+      "bytes": 369778
+    },
+    "protected-validation.json": {
+      "sha256": "b1e49e64dd5a6dc949083a04d0b71f6855cf5fce79e38f325d493557f8ad0f3c",
+      "bytes": 3266
+    },
+    "published-bundle-protection.json": {
+      "sha256": "3945e60b7ab1028478467b9bec13e813b7eaf6242a28386ba13ffd9d4519f135",
+      "bytes": 1610
+    },
+    "retained-433-cache-manifest.jsonl.gz": {
+      "sha256": "1b12b26fb84cf37bee1f3e6ef4889b89e8f9528ad6b7ffb3b84f67c15c3a1d69",
+      "bytes": 6723776
+    },
+    "retained-433-cache.json": {
+      "sha256": "7daa531aa10d844c95452926381699f963d74fce558c6057971fcd5e54194ef0",
+      "bytes": 595
+    }
+  },
+  "protected_validation": {
+    "checked_at": "2026-12-11T12:35:47.038248+00:00",
+    "required_roots": [
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/runtime-rh-v1",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/baseline-work",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache",
+      "${PROOFREDUCER_VOLUME}/cold-2026-11-30/lean-4.33.1-darwin_aarch64",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v01-validation-1213/lean-4.33.0-rc2-darwin_aarch64",
+      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64",
+      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v02-1210/toolchains/lean-4.37.0-rc1-darwin_aarch64",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v01-validation-1213/batteries.proof-reducer/baseline-work",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v01-validation-1213/zeta23.proof-reducer/baseline-work",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v01-validation-1213/deepmind.proof-reducer/baseline-work",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/overnight-1201/grh-closure-retained",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/overnight-1201/nonvanishing-closure-retained",
+      "${PROOFREDUCER_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work"
+    ],
+    "all_required_roots_present": true,
+    "current_links_resolve": true,
+    "published_bundles_sha256_match": 11,
+    "all_six_archive_roots_absent": true,
+    "stable_433_dependency_cache_kept": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.33.1-819816b2e0a3/Darwin-arm64/retained-mathlib-0df444a-packages"
+  },
+  "public_dev_checkouts_preserved": 27,
+  "owned_write_audit": {
+    "before_observed_at": "2026-12-11T11:57:31.365191+00:00",
+    "after_observed_at": "2026-12-11T12:35:47.155075+00:00",
+    "internal_writable_regular_files": [],
+    "writable_files": [
+      {
+        "pid": 23736,
+        "fd": "1",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/passes/baseline-01/evidence/1796986647541084000-kernel-replay.log"
+      },
+      {
+        "pid": 23736,
+        "fd": "2",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/passes/baseline-01/evidence/1796986647541084000-kernel-replay.log"
+      },
+      {
+        "pid": 24235,
+        "fd": "1",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/passes/baseline-01/evidence/1796986647541084000-kernel-replay.log"
+      },
+      {
+        "pid": 24235,
+        "fd": "2",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/passes/baseline-01/evidence/1796986647541084000-kernel-replay.log"
+      },
+      {
+        "pid": 79583,
+        "fd": "1",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/logs/rh-service.log"
+      },
+      {
+        "pid": 79583,
+        "fd": "2",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/logs/rh-service.log"
+      },
+      {
+        "pid": 79583,
+        "fd": "3",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-service.lock"
+      },
+      {
+        "pid": 79583,
+        "fd": "4",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/logs/rh-report.log"
+      },
+      {
+        "pid": 79584,
+        "fd": "1",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/logs/rh-service.log"
+      },
+      {
+        "pid": 79584,
+        "fd": "2",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/logs/rh-service.log"
+      },
+      {
+        "pid": 79587,
+        "fd": "1",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/logs/rh-report.log"
+      },
+      {
+        "pid": 79587,
+        "fd": "2",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/logs/rh-report.log"
+      },
+      {
+        "pid": 79587,
+        "fd": "3",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/.proof-reducer-heavy.lock"
+      },
+      {
+        "pid": 79587,
+        "fd": "4",
+        "access": "w",
+        "type": "REG",
+        "path": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/passes/baseline-01/evidence/1796986647541084000-kernel-replay.log"
+      }
+    ],
+    "child_environments": {
+      "23736": {
+        "TMPDIR": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/tmp",
+        "XDG_CACHE_HOME": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/cache",
+        "MATHLIB_CACHE_DIR": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/mathlib",
+        "LAKE_CACHE_DIR": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/lake",
+        "ELAN_HOME": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/elan",
+        "CLANG_MODULE_CACHE_PATH": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/cache/clang",
+        "STAGE1_STREAM_CACHE": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/native-helpers",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/runtime-rh-v1:${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/runtime-rh-v1"
+      },
+      "24235": {
+        "TMPDIR": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/tmp",
+        "XDG_CACHE_HOME": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/cache",
+        "MATHLIB_CACHE_DIR": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/mathlib",
+        "LAKE_CACHE_DIR": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/lake",
+        "ELAN_HOME": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/elan",
+        "CLANG_MODULE_CACHE_PATH": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-report.proof-reducer/cache/clang",
+        "STAGE1_STREAM_CACHE": "${PROOFREDUCER_VOLUME}/stage1-runs/shared-compiler-cache/4.37.0-rc1-0b77e12952ad/Darwin-arm64/native-helpers",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/runtime-rh-v1:${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/runtime-rh-v1"
+      },
+      "79583": {
+        "TMPDIR": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-tmp",
+        "XDG_CACHE_HOME": null,
+        "MATHLIB_CACHE_DIR": null,
+        "LAKE_CACHE_DIR": null,
+        "ELAN_HOME": null,
+        "CLANG_MODULE_CACHE_PATH": null,
+        "STAGE1_STREAM_CACHE": null,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": null
+      },
+      "79584": {
+        "TMPDIR": null,
+        "XDG_CACHE_HOME": null,
+        "MATHLIB_CACHE_DIR": null,
+        "LAKE_CACHE_DIR": null,
+        "ELAN_HOME": null,
+        "CLANG_MODULE_CACHE_PATH": null,
+        "STAGE1_STREAM_CACHE": null,
+        "PYTHONDONTWRITEBYTECODE": null,
+        "PYTHONPATH": null
+      },
+      "79587": {
+        "TMPDIR": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/rh-tmp",
+        "XDG_CACHE_HOME": null,
+        "MATHLIB_CACHE_DIR": null,
+        "LAKE_CACHE_DIR": null,
+        "ELAN_HOME": null,
+        "CLANG_MODULE_CACHE_PATH": null,
+        "STAGE1_STREAM_CACHE": null,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "${PROOFREDUCER_VOLUME}/stage1-runs/v02x-1211/runtime-rh-v1"
+      }
+    },
+    "current_swap_usage": "vm.swapusage: total = 22528.00M  used = 21488.62M  free = 1039.38M  (encrypted)",
+    "current_swap_allocated_bytes": 23622320128,
+    "earlier_swap_allocated_bytes": 9663676416,
+    "caveat": "The owned stock checker has substantial swapped anonymous memory; RSS alone understates its memory use. macOS compressed swap bytes are not attributed exactly by vmmap. No internal project artifact write destination was found to move. OS swap cannot be redirected per job under this folder-only cleanup authorization.",
+    "stock_checker_vmmap": {
+      "observed_at": "2026-12-11T12:48Z",
+      "pid": 24235,
+      "physical_footprint": "33.3G",
+      "physical_footprint_peak": "33.3G",
+      "resident": "6.2G",
+      "swapped_logical_pages": "27.2G",
+      "raw_vmmap_sha256": "a2ccf9b6b628632fd0f1b495a77a8c327a26305041b7e9e112c83613cbc34cb2",
+      "interpretation": "The stock checker is responsible for substantial anonymous-memory paging. Logical swapped pages are not identical to compressed on-disk bytes. All project files/caches are external, but OS-managed swap remains internal and cannot be redirected per job through TMPDIR."
+    }
+  },
+  "accounting": "Host free space before/after each set. Includes concurrent writers, APFS metadata and delayed reclamation; do not add directory allocations. Initial permission failures and successful retries are both recorded.",
+  "holds": "Current results/baselines/cache and setup-held build/packages subtrees remain. 438 cold-checkout files were excluded. Nonarchive logs, receipts, provenance, source inventories and proof exports were kept for profiling.",
+  "restoration": "Archive resume commands are retired. Published R008 stays rebuilt-kernel; no full-baseline replay claim. One SHA-verified supported 4.33.1 dependency cache remains, with all SDK pins."
+}
