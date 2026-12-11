@@ -1,0 +1,216 @@
+"""Merged planning retains source/compiled anchors and all final gates."""
+import gzip
+from contextlib import closing
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from .merged import candidate_ids, compiled_edges, reference_clusters, local_compiled_edges
+
+
+class MergedTests(unittest.TestCase):
+    def test_explicit_baseline_is_protected_before_any_state_write(self):
+        from .v01 import Pipeline
+        from argparse import Namespace
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d)/'baseline';base.mkdir();work=base/'work';work.mkdir()
+            with self.assertRaisesRegex(ValueError,'Retained baseline'):
+                Pipeline(Namespace(project='https://example.invalid/repo.git@abcd1234',
+                    out=work/'result',baseline_from=base))
+            self.assertEqual(list(work.iterdir()),[])
+
+    def test_local_compiled_reader_does_not_stream_external_package_and_checks_inventory(self):
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);index=[dict(module='M',imports=['Foreign'],declarations=[dict(key=['a']),dict(key=['b'])])]
+            mapping=dict(records=[dict(module='M',key=['a'],command_id=1),dict(module='M',key=['b'],command_id=2)])
+            rows=[dict(module='M',imports=['Foreign'],count=2),dict(key=['a'],edges=[],kind='other',typeHash=1),
+                  dict(key=['b'],edges=[['a']],kind='theorem',typeHash=2),dict(complete='M')]
+            def run(step,argv,cwd):
+                self.assertEqual(json.loads(Path(argv[-2]).read_text())['indexed'],['Foreign'])
+                Path(argv[-1]).write_text(''.join(json.dumps(r)+'\n' for r in rows))
+                return dict(step=step,exit_code=0)
+            adapter=Mock();adapter.runner.run=run;adapter.compile_stream_reader.return_value=Path('reader')
+            edges,receipt=local_compiled_edges(adapter,root,index,mapping,root)
+            self.assertEqual([(e['producer'],e['consumer']) for e in edges],[(1,2)])
+            self.assertFalse(receipt['external_data_read'])
+    def test_stock_batched_replay_requires_and_records_every_required_module(self):
+        from .adapter import Lean434
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);paths={m:root/(m+'.lean') for m in ['A','A.B']}
+            for p in paths.values():p.write_text('')
+            runner=Mock(evidence=root);adapter=Lean434(runner,None,['t'],'kernel')
+            adapter.kernel_batch=True
+            (root/'replay.log').write_text('replaying A\nreplaying A.B\n')
+            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0))
+            _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
+            adapter.run.assert_called_once_with(root,'kernel-replay','env','leanchecker','-v','A','A.B')
+            self.assertEqual(rows[0]['checked_modules'],['A','A.B'])
+            (root/'replay.log').write_text('replaying A\n')
+            with self.assertRaisesRegex(ValueError,'omitted required module'):
+                adapter.kernel_replay(root,dict(t='A.B'),paths)
+
+    def test_artifact_hashing_preserves_the_requested_checkpoint_phase_name(self):
+        from .v01 import Pipeline
+        with tempfile.TemporaryDirectory() as d:
+            pipeline=Pipeline.__new__(Pipeline);pipeline.state=Path(d)
+            (pipeline.state/'evidence').mkdir();(pipeline.state/'passes').mkdir()
+            pipeline.checkpoint=dict(passes={},attempts={});pipeline.save=lambda *a,**k:None
+            def action(out):
+                out.mkdir();(out/'mapping.json.gz').write_bytes(b'bound mapping');return out
+            result=pipeline.phase('emit',action)
+            self.assertEqual(set(pipeline.checkpoint['passes']),{'emit'})
+            self.assertIn(str(result/'mapping.json.gz'),pipeline.checkpoint['passes']['emit']['artifacts'])
+
+    def test_reference_cycle_is_an_indivisible_bisection_unit(self):
+        edges=[dict(producer=1,consumer=2),dict(producer=2,consumer=1),
+               dict(producer=2,consumer=3),dict(producer=4,consumer=5)]
+        clusters=reference_clusters({1,2,3,4,5},edges)
+        self.assertIn({1,2},clusters)
+        self.assertEqual(set().union(*clusters),{1,2,3,4,5})
+        self.assertEqual(sum(map(len,clusters)),5)
+
+    def test_paged_memory_is_stopped_even_when_rss_is_small(self):
+        from unittest.mock import patch
+        from .runtime import Runner,BudgetExceeded
+        with tempfile.TemporaryDirectory() as d:
+            runner=Runner(Path(d),60);runner.footprint_limit_bytes=30*2**30
+            with patch('stage1.runtime.sys.platform','darwin'),\
+                 patch('stage1.runtime.process_tree_rss',return_value=1024),\
+                 patch('stage1.runtime.darwin_footprint',return_value=31*2**30):
+                with self.assertRaisesRegex(BudgetExceeded,'footprint exceeded'):
+                    runner.check(Path(d))
+            self.assertEqual(runner.peak_footprint_bytes,31*2**30)
+    def test_compiled_consumer_outside_target_cone_is_still_an_anchor(self):
+        mapping=dict(commands=[dict(id=i,bucket='deletable',records=[i],cone_keys=[]) for i in [1,2]])
+        refs=dict(references=[])
+        selected,_=candidate_ids(mapping,refs,[dict(producer=1,consumer=99),dict(producer=2,consumer=1)])
+        self.assertEqual(selected,set())
+        selected,_=candidate_ids(mapping,refs,[dict(producer=1,consumer=2),dict(producer=2,consumer=1)])
+        self.assertEqual(selected,{1,2})
+
+    def test_instance_or_cone_owner_never_becomes_eligible(self):
+        m=dict(commands=[dict(id=1,bucket='instance',records=[1],cone_keys=[]),
+                         dict(id=2,bucket='deletable',records=[2],cone_keys=[['target']])])
+        self.assertEqual(candidate_ids(m,dict(references=[]))[0],set())
+
+    def test_compiled_record_with_unknown_source_owner_retains_its_dependencies(self):
+        with tempfile.TemporaryDirectory() as d:
+            dbpath=Path(d)/'compiled.sqlite'
+            with closing(sqlite3.connect(dbpath)) as db:
+                db.execute('CREATE TABLE declarations(id TEXT, owner TEXT, edges TEXT)')
+                db.execute('INSERT INTO declarations VALUES (?,?,?)',('["helper"]','M','[["dead"]]'))
+                db.commit()
+            m=dict(records=[dict(key=['helper'],module='M',command_id=None),
+                            dict(key=['dead'],module='M',command_id=1)])
+            edges=compiled_edges(m,dbpath)
+            self.assertEqual(len(edges),1)
+            self.assertEqual((edges[0]['producer'],edges[0]['consumer']),(1,None))
+
+    def test_cli_preserves_slow_and_requires_fast_report_to_be_analysis_only(self):
+        from unittest.mock import patch
+        from .v01 import main
+        with patch('stage1.v01.Pipeline') as p:
+            self.assertEqual(main(['trim','input','--target','t','--out','result','--slow']),0)
+            self.assertTrue(p.call_args.args[0].slow)
+        with patch('stage1.v01.Pipeline') as p:
+            self.assertEqual(main(['report','input','--target','t','--out','result','--fast']),0)
+            self.assertTrue(p.call_args.args[0].fast)
+
+    def test_compiled_local_binder_is_not_a_reference_to_unrelated_private_go(self):
+        from .references import graph
+        from .runtime import sha
+        text=b'def kept := let rec go := 0; go\ndef unused := let rec go := 0; go\n'
+        boundary=text.index(b'\n')+1
+        commands=[dict(id=i,module='M',aliases=['M'],path='M.lean',start=a,end=b,
+                       anchors=[name],records=[i],cone_keys=[],kind='def',bucket='deletable')
+                  for i,(name,a,b) in enumerate([('kept',0,boundary),('unused',boundary,len(text))])]
+        commands[0]['bucket']='generated_helper_of_in_cone_command'
+        records=[dict(command_id=0,module='M',name='kept',key=['kept']),
+                 dict(command_id=1,module='M',name='_private.M.0.unused.go',key=['_private','M',0,'unused','go']),
+                 dict(command_id=None,module='M',name='_private.M.0.kept.go',key=['_private','M',0,'kept','go'])]
+        definition=text.index(b'go')
+        use=text.index(b'go',definition+2)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);p=root/'.lake/build/lib/lean/M.ilean';p.parent.mkdir(parents=True)
+            raw=dict(version=5,module='M',decls={},directImports=[],references={
+                json.dumps(dict(c=dict(m='M',n='_private.M.0.kept.go'))):
+                    dict(definition=[0,definition,0,definition+2,'kept'],usages=[[0,use,0,use+2]])})
+            p.write_text(json.dumps(raw))
+            mapping=dict(commands=commands,records=records,edits=[dict(module='M',start=boundary,end=len(text))],
+                         ilean_evidence=dict(M=dict(sha256=sha(p))))
+            value=graph(mapping,dict(M=text),dict(M=root/'M.lean'),root)
+            self.assertEqual(value['classes']['A']['commands'],1)
+            # Unknown macro/elaboration spelling is still a surviving anchor.
+            value=graph(mapping,dict(M=text+b'macro_use go\n'),dict(M=root/'M.lean'),root)
+            self.assertEqual(value['classes']['C']['commands'],1)
+            # A forged enclosing-owner name does not authorize a binder exemption.
+            next(iter(raw['references'].values()))['definition'][4]='different'
+            p.write_text(json.dumps(raw));mapping['ilean_evidence']['M']['sha256']=sha(p)
+            records[2]['command_id']=None
+            value=graph(mapping,dict(M=text),dict(M=root/'M.lean'),root)
+            self.assertEqual(value['classes']['C']['commands'],1)
+
+
+@unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE')=='1','opt-in native merged pipeline')
+class NativeMergedTests(unittest.TestCase):
+    def test_merged_matches_slow_and_fast_report_has_no_project_build_or_gate(self):
+        from .adapter import PIN
+        from .runtime import manifest
+        root=Path(tempfile.mkdtemp(prefix='v03-merged-'))
+        source=root/'input';source.mkdir()
+        (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
+        (source/'lakefile.toml').write_text('name="Fixture"\ndefaultTargets=["Fixture"]\n[[lean_lib]]\nname="Fixture"\nglobs=["Fixture.*"]\n')
+        (source/'Fixture').mkdir()
+        (source/'Fixture/A.lean').write_text('def needed : Nat := 0\ntheorem unusedA : True := .intro\n'
+            'def unusedWithGo (n : Nat) : Nat := go n\nwhere go (n : Nat) : Nat := n\n')
+        (source/'Fixture/Unrelated.lean').write_text('theorem unrelated : True := .intro\n')
+        (source/'Fixture.lean').write_text('import Fixture.A\ntheorem target : needed = 0 := by\n'
+            '  have go : True := .intro\n  rfl\ntheorem unusedRoot : True := .intro\n')
+        subprocess.run(['lake','update'],cwd=source,check=True,stdout=subprocess.DEVNULL)
+        before=manifest(source)
+        common=[str(source),'--target','target','--jobs','1','--memory-gib','8','--max-seconds','900']
+        def run(*argv):
+            p=subprocess.run([sys.executable,'-B','-m','stage1.v01',*argv],capture_output=True,text=True)
+            self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        slow=root/'slow';run('trim',*common,'--out',str(slow),'--slow')
+        state=slow.with_name(slow.name+'.proof-reducer')
+        ck=json.loads((state/'checkpoint.json').read_text());baseline=Path(ck['passes']['baseline']['path'])
+        merged=root/'merged';run('trim',*common,'--out',str(merged),'--merged','--baseline-from',str(baseline))
+        report=json.loads((merged/'report.json').read_text())
+        self.assertEqual(report['gate_tier'],'kernel')
+        self.assertEqual(before,manifest(source))
+        new=merged.with_name(merged.name+'.proof-reducer')
+        c=json.loads((new/'checkpoint.json').read_text());final=Path(c['passes']['merged-candidate']['path'])
+        self.assertEqual(len(json.loads((final/'source-build-trials.json').read_text())),1)
+        self.assertTrue(json.loads((final/'initial-subtraction-output.json').read_text())['passed'])
+        inventory=json.loads((final/'emitted-artifacts.json').read_text())
+        self.assertTrue(inventory['passed']);self.assertTrue(inventory['before_gate'])
+        for row in inventory['modules']:
+            self.assertIn('.olean',row['outputs']);self.assertIn('.ilean',row['outputs'])
+        self.assertNotIn('unusedA',(merged/'Fixture/A.lean').read_text())
+        self.assertNotIn('unusedWithGo',(merged/'Fixture/A.lean').read_text())
+        self.assertNotIn('unusedRoot',(merged/'Fixture.lean').read_text())
+        oldfinal=Path(ck['passes']['reference-A-generated-audit']['path'])
+        oldedits=json.loads((oldfinal/'plan.json').read_text())['edits']
+        newedits=json.loads((final/'plan.json').read_text())['edits']
+        spans=lambda rows:{(e['module'],e['start'],e['end']) for e in rows if not e['whole']}
+        self.assertLessEqual(spans(oldedits),spans(newedits))
+        # Fast analysis works from already compiled input without a baseline gate.
+        fast=root/'fast';run('report',str(merged),'--target','target','--out',str(fast),'--fast','--jobs','1')
+        value=json.loads((fast/'report.json').read_text())
+        self.assertTrue(value['no_project_build_or_gate']);self.assertIsNone(value['baseline_gate_tier'])
+        self.assertIsNone(value['proposal_gate_tier'])
+        # A bad subtraction cannot prove a target whose type uses the deleted name.
+        request=root/'bad-plan.json';request.write_text(json.dumps(dict(modules=['Fixture.A','Fixture'],removed=[['needed']])))
+        p=subprocess.run(['lake','env','lean','--run',str(Path(__file__).with_name('FilteredReplay.lean')),str(request),str(root/'bad-output.json')],cwd=baseline/'work',capture_output=True,text=True)
+        self.assertNotEqual(p.returncode,0);self.assertFalse((root/'bad-output.json').exists())
+
+
+if __name__=='__main__':unittest.main()

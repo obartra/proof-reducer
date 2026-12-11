@@ -26,6 +26,8 @@ Savings on newly tested AI-written code matched the human-written control in sca
 
 The RH 8.35% is a source-constant module-token upper bound, not accepted dead-code removal: namespace and elaboration dependencies can reduce it. A005 passed every rebuilt-module gate, but unchanged-module baseline replay is pending (8,171/146,440 modules when paused). No archive result is at accepted kernel tier. [All results, including failed outreach](docs/RESULTS.md).
 
+The original archive work is retired permanently; its raw checkpoints were erased after approval. Published evidence remains. The [community RH rerun](docs/outreach/riemann-hypothesis-rerun-2026-12-11.md) built its sources and passed the axiom audit, then stopped during kernel replay after the external-volume identity query timed out. It produced no verified removals or patches.
+
 ## Install and commands
 
 macOS or Linux, Python 3.11+, Git, curl and tar with zstd support are required. Install from a checkout; no package-index release is required:
@@ -50,6 +52,29 @@ proof-reducer trim https://github.com/leanprover-community/batteries.git@66e4691
 ```
 
 `report` writes Markdown and JSON candidates with names, file, line range, kind and the compiled/source-reference reason. It builds and checks the baseline but does not test deletion of every candidate. A report candidate is not an accepted removal.
+
+The working branch adds an analysis-only first look and an experimental merged
+candidate path. They are being compared with the original path before changing
+the default:
+
+```sh
+proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --merged
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --slow
+```
+
+`report --fast` reads existing compiled data and `.ilean` references. It does not
+build the project, fetch project caches, or run a kernel gate; its output says
+**candidates, not verified**. Build the input first. Missing compiled targets
+fail instead of starting a build. Compiled-data freshness is not certified.
+`--merged` combines source and compiled dependencies before testing one candidate;
+its subtraction replay is a planning check, followed by every final gate.
+`--slow` retains the original sweep/reference pipeline. An explicit
+`--baseline-from /work/previous.proof-reducer/passes/baseline-01` reuses a retained
+kernel-gated baseline only when source, manifest, compiler and targets match;
+warm timings using this option are reported separately from fresh baseline runs.
+Patch mode preserves the input module layout and Lake configuration; its
+fully applied patch series passes a separate final gate.
 
 `--emit-patches` requires a clean committed Git input. It preserves the original module layout and Lake configuration, disabling module extraction. Each directory gets a patch that individually applies to the input commit. The complete series is applied to a private copy and kernel-gated before publication to the requested local patch directory. Arbitrary subsets are not gate claims. Nothing is submitted upstream.
 
@@ -88,6 +113,10 @@ Supported compiler pins: **4.33.0-rc2 (release candidate)**, 4.33.0, 4.33.1, 4.3
 Conservative instances, attributes, syntax, initialization and unmapped commands remain protected. `.ilean` constant references do not capture all namespace opens or elaboration effects; the build gate may restore statically eligible deletions. The method does not claim library API preservation for arbitrary non-target clients. [Comparison](docs/COMPARISON.md) and [technical report](docs/REPORT.md) include failures and scope limits.
 
 Production floors are 15 GB internal / 60 GB external plus shutdown reserves, with a 36 GiB RSS hard limit. Long external runs bind their volume identity and fail closed on disconnect. Estimated writes must fit before copy, build and export. APFS allocated folder sizes double-count shared clone blocks and do not measure reclaimable space. [History and approved disk cleanup](docs/history/README.md).
+
+On macOS, the memory guard also bounds the owned processes' committed physical
+footprint, including paged memory, using the same `--memory-gib` budget. External
+temporary files do not redirect macOS swap. Reports record both memory measures.
 
 ## Cite
 

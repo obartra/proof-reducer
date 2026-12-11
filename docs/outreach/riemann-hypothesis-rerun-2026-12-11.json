@@ -1,0 +1,203 @@
+{
+  "input_commit": "65de4a3902e669b4cdaa65fc850dbf37c25fe262",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "engine_commit": "542f92fd729b8040a19e324cd2cb9e2b8873b84a",
+  "observed_at": "2026-12-11T14:06:45.663627+00:00",
+  "outcome": "stopped during baseline stock kernel replay; baseline unverified",
+  "source_build_passed": true,
+  "axiom_audit_passed": true,
+  "kernel_replay_passed": false,
+  "gate_tier": null,
+  "removals": null,
+  "patch_count": 0,
+  "trim_started": false,
+  "retry": false,
+  "cause": "controller external-volume identity check diskutil info -plist exceeded its 10-second timeout; child SIGTERM; final status/report writes failed the same identity check",
+  "disconnect_proven": false,
+  "last_status_is_stale": true,
+  "kernel_replay": {
+    "exit_code": -15,
+    "peak_rss_bytes": 18857918464,
+    "rss_stop_bytes": 32212254720,
+    "stopped": "SIGTERM received",
+    "wall_seconds": 9503.996273417026
+  },
+  "kernel_export": {
+    "bytes": 4857497734,
+    "wall_seconds": 355.90147275000345,
+    "exit_code": 0
+  },
+  "targets": [
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "riemannHypothesis",
+      "type": "RiemannHypothesis"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "riemannZeta_eq_zero_re",
+      "type": "RiemannZetaZerosOnLine"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "type": "DirichletLNonvanishingRightOfHalf"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "LFunction_eq_zero_re",
+      "type": "DirichletLZerosOnLine"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Main",
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "type": "PrimitiveDirichletLZerosOnLine"
+    }
+  ],
+  "receipts": [
+    {
+      "file": "1796983051398725000-lean-version.json",
+      "sha256": "d8c10d79fab0e7d5e41d11729adb380b32cdef5f5deecacd75e2b7c86231fd87",
+      "step": "lean-version",
+      "wall_seconds": 211.50334100000327,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796983262903837000-lake-version.json",
+      "sha256": "f1de84d5b819f913d5de7194abe66303e8cb6c7ec150c2e80c7967e2782a1c9b",
+      "step": "lake-version",
+      "wall_seconds": 0.2092164580244571,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796983263114093000-check-help.json",
+      "sha256": "714af5263df55b9add1917fa46ced0fc4bcd6b932c8f978a6b1551b6972fe76a",
+      "step": "check-help",
+      "wall_seconds": 0.2046742499805987,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796983263320299000-lake-config.json",
+      "sha256": "2d9cbbab3495a88844ebf10cd3303ab2c4b14edb32e4d22dc12caf6f52e6ae63",
+      "step": "lake-config",
+      "wall_seconds": 0.20606250001583248,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796983263942779000-mathlib-cache.json",
+      "sha256": "22dcef01e1468e362569c887dabb229a51fc1c3995a43b7a943139f7a81a96c8",
+      "step": "mathlib-cache",
+      "wall_seconds": 1033.406860499992,
+      "exit_code": 1,
+      "stopped": null
+    },
+    {
+      "file": "1796984297389777000-build-modules.json",
+      "sha256": "a98c92c7ecd88b3bd046a7c409ce958fb46fb08632b50dd317565ff0753b4e29",
+      "step": "build-modules",
+      "wall_seconds": 990.9595558330184,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796985288311449000-build-modules.json",
+      "sha256": "67cbce294ce9085aac8411d65e7ba9884b42809c1efc3f817886127fde56ad32",
+      "step": "build-modules",
+      "wall_seconds": 104.44277883297764,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796985392758325000-build-modules.json",
+      "sha256": "1e8361f00e71e68ae5e2bcac693463a4876031a11da6e4e728908f66e328821c",
+      "step": "build-modules",
+      "wall_seconds": 679.2977365420084,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796986072055350000-build-modules.json",
+      "sha256": "8a02eedf9510f1f804c168cea00de5b12a612da48e40ad01b06c2496eac81b02",
+      "step": "build-modules",
+      "wall_seconds": 22.799478250031825,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796986094859044000-build-modules.json",
+      "sha256": "3a8fc6f8b317a8b38771135eb067b198ef6c96f4ffc8f43e9709308a2ce66394",
+      "step": "build-modules",
+      "wall_seconds": 12.601394042023458,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796986107463878000-index.json",
+      "sha256": "a34272761e6d11950dc43dbfa29a0a11d4c5e8e51a6201ac6fa45440587edb26",
+      "step": "index",
+      "wall_seconds": 115.7374277090421,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796986223304573000-target-audit.json",
+      "sha256": "d71ea7afcc087cff4ed4fecdc12f7dea96f8ee20e43b1c16c88b1bf5bfa5d932",
+      "step": "target-audit",
+      "wall_seconds": 68.3323091249913,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796986291639001000-kernel-export.json",
+      "sha256": "0ee0471b2d44f688e2d0fabbd70ffbbb027498c3f5b128de4ecc55f08cae4777",
+      "step": "kernel-export",
+      "wall_seconds": 355.90147275000345,
+      "exit_code": 0,
+      "stopped": null
+    },
+    {
+      "file": "1796986647541084000-kernel-replay.json",
+      "sha256": "c2e68e9205562f93f15d7540f24fab3da98acd5b059f1abfb05e157718208766",
+      "step": "kernel-replay",
+      "wall_seconds": 9503.996273417026,
+      "exit_code": -15,
+      "stopped": "SIGTERM received"
+    }
+  ],
+  "logs_sha256": {
+    "rh-service.log": "f3e181f1830e7b9c33af001a1d80134d593b55a1151e17354404e42fda9b1190",
+    "rh-report.log": "a125152b584cbc6d75689da04b56047ecb72ac18b03817bd1d27757301b1238b"
+  },
+  "raw_checkpoint_sha256": "5a112aa405ba93b9ea2b7f2c381104ee6a93f79b017ccc70aad8a8d24566eae6",
+  "service_status_sha256": "f5f8af305ec2f6546bb9f6d262b521c6af2500dfdce8307117d4191770441956",
+  "controller_log_modified_utc": "2026-12-11T13:36:38.518746+00:00"
+}

@@ -152,7 +152,10 @@ def emit_patches(pipeline,source,baseline,final,out):
     targets,config=target_spec(','.join(pipeline.args.target),before)
     adapter=adapter_for(before,pipeline.runner,config,targets,'kernel')
     _,_,_,packages=adapter.discover(before)
-    clone_baseline(before,candidate,pipeline.runner,before/packages,isolate_shared=True)
+    # Reuse the already built final workspace. The actual patch bytes are still
+    # reversed/applied below, source-equality checked, built and fully gated.
+    # Matching Lake content hashes avoid elaborating the same source twice.
+    clone_baseline(after,candidate,pipeline.runner,after/packages,isolate_shared=True)
     # A private Git index produces standard quoting, EOF markers and binary-safe
     # patches. The input repository's index and objects are never written.
     env_names={k:os.environ.get(k) for k in ('GIT_AUTHOR_NAME','GIT_AUTHOR_EMAIL','GIT_COMMITTER_NAME','GIT_COMMITTER_EMAIL')}
@@ -162,6 +165,12 @@ def emit_patches(pipeline,source,baseline,final,out):
         return pipeline.runner.run(label,['git',*args],cwd,output=output)
     try:
         git('patch-init','init','--quiet')
+        for name in changed:
+            path=candidate/name
+            if name in left:
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((before/name).read_bytes())
+            elif path.exists():path.unlink()
         # Stage exactly the source manifest, including normally ignored sources.
         for i in range(0,len(left),200):git('patch-add','add','--force','--',*list(left)[i:i+200])
         git('patch-baseline','-c','core.hooksPath=/dev/null','commit','--allow-empty','--quiet','-m','Input source snapshot')
@@ -188,6 +197,7 @@ def emit_patches(pipeline,source,baseline,final,out):
         for row in series:git('patch-apply','apply',f'-p{1+len(Path(prefix).parts)}',str(staging/row['file']))
         if manifest(candidate)!=right:raise ValueError('Applied patches differ from the gated source plan')
         adapter=adapter_for(candidate,pipeline.runner,config,targets,'kernel')
+        adapter.kernel_batch=getattr(pipeline.args,'merged',False)
         _,paths,_,_=adapter.discover(candidate)
         builds=adapter.build(candidate,paths)
         from .v01 import emitted_artifacts

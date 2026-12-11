@@ -26,6 +26,23 @@ partial def syntaxNodes (stx : Syntax) (inValue : Bool := false)
   for arg in stx.getArgs do result := result ++ syntaxNodes arg inValue inSignature
   return result
 
+partial def firstIdent (stx : Syntax) : Option Syntax :=
+  if stx.isIdent then some stx else stx.getArgs.findSome? firstIdent
+
+/-- Binder selectors only. No guessed scope or identifier-use resolution. -/
+partial def binderSites (stx : Syntax) : Array Json := Id.run do
+  let mut result := #[]
+  if stx.getKind == ``Parser.Term.letId then
+    if let some ident := firstIdent stx then
+      if let some start := ident.getPos? then
+        if let some stop := ident.getTailPos? then
+          result := result.push <| Json.mkObj [
+            ("kind", toJson "Lean.Parser.Term.letId"),
+            ("name", toJson ident.getId.toString),
+            ("start", toJson start.byteIdx), ("end", toJson stop.byteIdx)]
+  for arg in stx.getArgs do result := result ++ binderSites arg
+  return result
+
 unsafe def main (args : List String) : IO Unit := do
   let [input, output] := args | throw (IO.userError "expected request output")
   Lean.initSearchPath (← Lean.findSysroot)
@@ -40,7 +57,8 @@ unsafe def main (args : List String) : IO Unit := do
     let text ← IO.ofExcept <| command.getObjValAs? String "text"
     match Parser.runParserCategory env `command text with
     | .ok stx => rows := rows.push <| Json.mkObj [
-        ("id", toJson id), ("parsed", toJson true), ("nodes", .arr (syntaxNodes stx))]
+        ("id", toJson id), ("parsed", toJson true), ("nodes", .arr (syntaxNodes stx)),
+        ("bindings", .arr (binderSites stx))]
     | .error message => rows := rows.push <| Json.mkObj [
         ("id", toJson id), ("parsed", toJson false), ("error", toJson message)]
   IO.FS.writeFile output ((Json.arr rows).compress ++ "\n")

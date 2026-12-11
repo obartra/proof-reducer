@@ -19,7 +19,7 @@ from .adapter import PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter
 from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
-PASS_ORDER=('baseline','module-closure','closure-baseline','cone','inventories',
+PASS_ORDER=('baseline','compiled-plan','merged-candidate','module-closure','closure-baseline','cone','inventories',
             'classify','sweep','references','reference-A-generated-audit','patches','emit')
 
 
@@ -287,6 +287,13 @@ class Pipeline:
             for destination in (self.out.resolve(),self.state.resolve()):
                 if local==destination or destination.is_relative_to(local) or local.is_relative_to(destination):
                     raise ValueError('Input and output/state must be disjoint')
+        previous=getattr(args,'baseline_from',None)
+        if previous:
+            for protected in (previous.resolve(),(previous/'work').resolve(),(previous/'result').resolve()):
+                for destination in (self.out.resolve(),self.state.resolve()):
+                    if (protected==destination or destination.is_relative_to(protected) or
+                            protected.is_relative_to(destination)):
+                        raise ValueError('Retained baseline and output/state must be disjoint')
         external_environment(self.state)
         if self.out.exists() and not args.resume:
             raise ValueError('--out must not exist; use --resume for this exact run')
@@ -352,6 +359,11 @@ class Pipeline:
         if self.keep_names or self.review_scope:
             identity.update(command=getattr(args,'command','trim'),keep=self.keep_names,
                             emit_patches=str(getattr(args,'emit_patches',None)))
+        if getattr(args,'merged',False) or getattr(args,'fast',False):
+            identity.update(strategy='merged',analysis_only=getattr(args,'fast',False),
+                            stream_threshold=getattr(args,'stream_threshold',64))
+        if getattr(args,'baseline_from',None):
+            identity['baseline_from']=str(args.baseline_from.resolve())
         self.checkpoint = json_read(self.state / 'checkpoint.json') if args.resume else {
             'schema': 1, 'identity': identity, 'passes': {}, 'attempts': {}, 'complete': False,
             'started_at': self.started, 'interventions': []}
@@ -404,6 +416,12 @@ class Pipeline:
             'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json',
             'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
         artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
+        for artifact_name in ('mapping.json.gz','references.json.gz','index.json.gz','compiled-edges.json.gz',
+                     'generated-inventory-expected.json','source-build-trials.json',
+                     'syntax-request.json','syntax-output.json',
+                     'initial-subtraction-request.json','initial-subtraction-output.json','initial-subtraction-receipt.json',
+                     'final-subtraction-request.json','final-subtraction-output.json','final-subtraction-receipt.json'):
+            if (result/artifact_name).is_file():artifacts[str(result/artifact_name)]=sha(result/artifact_name)
         if (result/'emitted-artifacts.json').is_file():
             artifacts[str(result/'emitted-artifacts.json')]=sha(result/'emitted-artifacts.json')
         if (result/'source-manifest.json').is_file():
@@ -546,6 +564,7 @@ class Pipeline:
         self.active_runner = runner
         targets, config = target_spec(','.join(self.args.target), root)
         adapter = adapter_for(root, runner, config, targets, 'kernel', 'v0.1 kernel-tier command')
+        adapter.kernel_batch=getattr(self.args,'merged',False)
         if not (root/'lake-manifest.json').exists():
             adapter.run(root, 'dependencies', '--keep-toolchain', 'update')
         # Lake fetches pinned dependencies automatically; cache failure is an
@@ -696,7 +715,36 @@ class Pipeline:
         os.environ.update({key:str(path) for key,path in cache_paths.items()})
         atomic(self.state/'cache-layout.json',dict(root=str(self.shared_cache),pin=pin,paths={key:str(path) for key,path in cache_paths.items()},mutable_build_trees_shared=False))
         self.toolchain(pin)
-        baseline=self.phase('baseline',lambda out:self.baseline(source,out))
+        if getattr(self.args,'fast',False):
+            from .merged import analyze, write_review
+            analysis=self.phase('compiled-plan',lambda out:analyze(self,None,out,root=source,fast_report=True))
+            return write_review(self,analysis,baseline_verified=False)
+        if getattr(self.args,'baseline_from',None):
+            baseline=self.phase('baseline',lambda out:self.reuse_baseline(source,self.args.baseline_from))
+        else:
+            baseline=self.phase('baseline',lambda out:self.baseline(source,out))
+        if getattr(self.args,'merged',False):
+            from .merged import analyze,execute,write_review
+            analysis=self.phase('compiled-plan',lambda out:analyze(self,baseline,out))
+            if getattr(self.args,'command','trim')=='report':
+                return write_review(self,analysis,baseline_verified=True)
+            emitted=self.phase('merged-candidate',lambda out:execute(self,baseline,analysis,out))
+            if getattr(self.args,'emit_patches',None):
+                from .review import emit_patches,destination_parent
+                patches=self.phase('patches',lambda out:emit_patches(self,source,baseline,emitted,out))
+                summary=json_read(patches/'patch-summary.json')
+                if not self.args.emit_patches.exists():
+                    self.runner.check(destination_parent(self.args.emit_patches))
+                    self.args.emit_patches.parent.mkdir(parents=True,exist_ok=True)
+                    self.args.emit_patches.symlink_to(os.path.relpath(patches/'series',self.args.emit_patches.parent),target_is_directory=True)
+                if self.args.emit_patches.resolve()!=(patches/'series').resolve():
+                    raise ValueError('Patch output path changed after its gate')
+                for row in summary['patches']:
+                    if sha(self.args.emit_patches/row['file'])!=row['sha256']:
+                        raise ValueError('Published patch bytes changed after their gate')
+                if json_read(self.args.emit_patches/'summary.json')!=summary:
+                    raise ValueError('Patch summary changed after its gate')
+            return self.publish_emission(emitted)
         if getattr(self.args,'command','trim')=='report':
             return self.run_review(baseline)
         module=self.phase('module-closure',lambda out:self.legacy_trim(baseline,out,'--module-only'))
@@ -744,6 +792,25 @@ class Pipeline:
                 raise ValueError('Patch summary changed after its gate')
         self.phase('emit', lambda out:self.emit(final, out))
         emitted=Path(self.checkpoint['passes']['emit']['path'])
+        return self.publish_emission(emitted)
+
+    def reuse_baseline(self, source, previous):
+        """Explicit warm run from an unchanged, already kernel-gated baseline."""
+        from .retained import load_retained
+        root,identity,_,trusted=load_retained(previous,self.args.target)
+        original=manifest(source,allow_internal_file_links=True)
+        if original!=identity['files']:
+            raise ValueError('--baseline-from requires the exact source and dependency manifest of its verified baseline')
+        if compiler_pin(source)!=identity['toolchain']:
+            raise ValueError('warm baseline compiler differs')
+        atomic(self.state/'evidence/reused-baseline.json',dict(
+            path=str(previous.resolve()),identity_sha256=sha(previous/'identity.json'),
+            gate_sha256=sha(previous/'gate.json'),tier=trusted['tier'],
+            source_tree_sha256=tree_sha(original),baseline_rebuild=False,
+            policy='explicit retained-baseline reuse; final source build and all final gates mandatory'))
+        return previous.resolve()
+
+    def publish_emission(self, emitted):
         destination=(emitted/'result').resolve()
         if not self.out.exists():
             self.out.symlink_to(os.path.relpath(destination,self.out.parent),target_is_directory=True)
@@ -853,6 +920,7 @@ class Pipeline:
     def report(self):
         old=json_read(self.state/'report.json') if (self.state/'report.json').is_file() else {}
         rows=[]; peak=max(self.runner.peak*1024,old.get('peak_rss_bytes',0)); restores=[]
+        footprint=max(self.runner.peak_footprint_bytes,old.get('peak_memory_footprint_bytes',0))
         minimum_free=min(self.runner.minimum_free_bytes,old.get('minimum_free_bytes',self.runner.minimum_free_bytes))
         minimum_internal=self.runner.external.minimum_internal_free if self.runner.external else self.runner.minimum_free_bytes
         if old.get('minimum_internal_free_bytes') is not None:
@@ -879,6 +947,7 @@ class Pipeline:
             try:
                 data=json_read(receipt)
                 peak=max(peak,data.get('peak_rss_bytes',0))
+                footprint=max(footprint,data.get('peak_memory_footprint_bytes',0))
                 minimum_free=min(minimum_free,data.get('minimum_free_bytes',minimum_free))
             except (ValueError,TypeError,AttributeError):pass
         rows=measured_rows(rows)
@@ -889,6 +958,10 @@ class Pipeline:
         value={'schema':1,'complete':self.checkpoint['complete'],'status':self.checkpoint['phase'],
                'error':self.checkpoint.get('error'),'target':self.args.target,'toolchain':self.checkpoint.get('pin'),
                'passes':rows,'wall_seconds':time.time()-self.checkpoint['started_at'],'peak_rss_bytes':peak,
+               'peak_memory_footprint_bytes':footprint,
+               'memory_footprint_metric':'macOS ri_phys_footprint' if sys.platform=='darwin' else 'not measured',
+               'baseline_mode':('not run; analysis only' if getattr(self.args,'fast',False) else
+                                'explicit retained kernel baseline' if getattr(self.args,'baseline_from',None) else 'fresh baseline phase'),
                'restores':restores,'gate_tier':self.checkpoint.get('gate_tier'),
                'provenance_map_path':str(self.state/'provenance-map.json'),
                'interventions':self.checkpoint['interventions'],'resume_command':self.resume_command(),
@@ -927,6 +1000,12 @@ class Pipeline:
         if getattr(self.args,'erase_finished_scratch',False):argv+=['--erase-finished-scratch']
         if self.args.subdir:argv+=['--subdir',self.args.subdir]
         if self.args.toolchain_dir:argv+=['--toolchain-dir',str(self.args.toolchain_dir)]
+        if getattr(self.args,'merged',False):argv+=['--merged']
+        if getattr(self.args,'slow',False):argv+=['--slow']
+        if getattr(self.args,'fast',False):argv+=['--fast']
+        if getattr(self.args,'baseline_from',None):argv+=['--baseline-from',str(self.args.baseline_from)]
+        if getattr(self.args,'merged',False) or getattr(self.args,'fast',False):
+            argv+=['--stream-threshold',str(self.args.stream_threshold)]
         return shlex.join(argv)
 
 
@@ -948,6 +1027,12 @@ def main(argv=None):
         parser.add_argument('--erase-finished-scratch',action='store_true',help='explicitly erase unreferenced finished candidate build payload; retain sources, setup, logs and records')
         parser.add_argument('--subdir',default='');parser.add_argument('--toolchain-dir',type=Path)
         parser.add_argument('--keep',type=Path,help='UTF-8 file of fully qualified declaration names, one per line')
+        strategy=parser.add_mutually_exclusive_group()
+        strategy.add_argument('--merged',action='store_true',help='experimental merged candidate; final kernel gate unchanged')
+        strategy.add_argument('--slow',action='store_true',help='original sweep then reference-A pipeline')
+        parser.add_argument('--baseline-from',type=Path,help='explicit warm reuse of the identical retained kernel-gated baseline')
+        parser.add_argument('--stream-threshold',type=int,default=64,help='merged/fast analysis streams the cone above this root-package module count')
+        if command=='report':parser.add_argument('--fast',action='store_true',help='compiled-data analysis only; no project build, cache fetch or gate; candidates not verified')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
     args=p.parse_args(argv)
     if args.out is None:
@@ -960,7 +1045,10 @@ def main(argv=None):
     if args.keep:args.keep=args.keep.expanduser().resolve()
     if args.toolchain_dir:
         args.toolchain_dir=args.toolchain_dir.expanduser().resolve()
-    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or not 0<args.baseline_seconds<=21600:
+    if args.baseline_from:args.baseline_from=args.baseline_from.expanduser().resolve()
+    if getattr(args,'fast',False) and (args.slow or args.baseline_from):
+        p.error('--fast is analysis only and cannot use --slow or --baseline-from')
+    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.stream_threshold<0 or not 0<args.baseline_seconds<=21600:
         p.error('positive budgets required; memory must be at most 36 GiB')
     pipeline=None
     try:
