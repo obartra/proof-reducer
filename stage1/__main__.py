@@ -330,6 +330,9 @@ def cleanup_candidate(path, out, baseline):
         raise ValueError("cleanup path is not a generated candidate")
     if path.resolve() == baseline.resolve() or (out / "result").exists():
         raise ValueError("cannot clean a baseline or a published run")
+    if os.getenv('PROOF_REDUCER_NO_ERASE')=='1':
+        atomic(out/'evidence'/f'cleanup-deferred-{path.name}.json',{'path':str(path),'erased_files':0,'reason':'explicit erase authorization required'})
+        return
     before = shutil.disk_usage(out).free
     allocation = allocated_bytes(path)
     preserved = []

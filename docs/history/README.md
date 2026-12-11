@@ -1,12 +1,14 @@
 # Historical work records
 
-These dated reports preserve implementation history, failures, interventions, plans and receipts. They are not the current interface or support policy. Read [results](../RESULTS.md), [method](../METHOD.md), [gate](../GATE.md), [comparison](../COMPARISON.md) and [outreach](../outreach/SardMoreira.md) first.
+These dated reports preserve implementation history, failures, interventions, plans and receipts. They are not the current interface or support policy. Read [results](../RESULTS.md), [method](../METHOD.md), [gate](../GATE.md), [comparison](../COMPARISON.md) and [outreach](../outreach/sardmoreira.md) first.
 
 Historical PR numbers and source hashes refer to the private development stack before the public fresh-history release; their numbers may overlap unrelated PR numbers in this public repository. Human-readable historical PR/Actions links use the renamed development repository, which may require private access. Receipt hashes retain their original meaning. Moving a Markdown report does not rewrite embedded evidence, invalidate a recorded historical hash or turn an old projection into an accepted result. EXPORT-MANIFEST.json at the repository root describes the original v0.1 export, not the current tree.
 
 The [disk inventory and exact erase proposal](DISK-INVENTORY-2026-12-10.md) is report-only. None of the proposed retained-data erases has been authorized or performed in v0.2. Real reclaimable bytes remain unknown until a separately approved erase is measured; APFS allocated sizes overcount shared clones.
 
 ## Index
+
+- [WORKLOG-2026-12-11-V02X.md](WORKLOG-2026-12-11-V02X.md)
 
 - [DISK-INVENTORY-2026-12-10.md](DISK-INVENTORY-2026-12-10.md)
 - [HANDOFF_STAGE1.md](HANDOFF_STAGE1.md)
@@ -57,3 +59,5 @@ The [disk inventory and exact erase proposal](DISK-INVENTORY-2026-12-10.md) is r
 - [plan.md](plan.md)
 - [prompts.md](prompts.md)
 - [research.md](research.md)
+
+- [2026-12-11 disk accounting and exact erase proposals](DISK-ACCOUNTING-2026-12-11.md) (no erases).

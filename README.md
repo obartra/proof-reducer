@@ -57,6 +57,17 @@ proof-reducer trim https://github.com/leanprover-community/batteries.git@66e4691
 
 Both the output and its sibling `<out>.proof-reducer` state directory must be kept. Reports record per-pass counts, restores, provenance, gate results, time and RSS. Repeat the same command with `--resume` after interruption; checkpoints bind input, arguments and artifact hashes. Defaults are 12 hours and machine-derived parallelism/memory; overrides include `--jobs`, `--memory-gib` (maximum 36), `--max-seconds`, `--build-growth-bytes` and `--toolchain-dir`.
 
+The storage controls below are on `main`; the v0.2.0 tag is unchanged.
+Install from `@main` to use them. Use one stable `--cache-dir` for repeated runs; caches are isolated by compiler
+pin and build identity. Matching verified baselines are COW-cloned on APFS;
+the new run repeats every baseline gate. `--max-run-bytes` defaults to a conservative 100 GB cap on
+real volume free-space loss, including shared caches and other writers. The cap
+and its measurements appear in `report.json`; APFS clone sizes are not summed.
+The baseline has a cumulative six-hour limit. Finished scratch is retained unless
+`--erase-finished-scratch` explicitly authorizes cleanup of unpublished build
+payload. Sources, setup state, caches and records remain protected. See
+[disk policy](docs/METHOD.md#bounded-disk-use).
+
 Expect minutes for fixtures, tens of minutes for small corpora, and hours for larger closures: the Batteries validation took 28 minutes including maintenance, zeta23 9.1 hours and up to 18 GiB RSS. The tool reserves rebuild and final-gate time; short budgets can withdraw every proposal without testing it. That is not evidence that no declaration is removable. Cache misses can require a large source build. Projects and Lake hooks are trusted executable inputs.
 
 Supported compiler pins: **4.33.0-rc2 (release candidate)**, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and **4.37.0-rc1 (release candidate)**. Unsupported versions fail before copying/building. Official SDK downloads are SHA-256 checked and compiler commits are pinned. Newer-pin support is for Stage 1, not the experimental Stage 2 tools. A new pin adds official commit/download hashes to the shared `CompilerSpec` interface, certifies the native/stock replay and `.ilean` codec, and adds a separate kernel CI job. ABI changes belong in protocol implementations, not corpus-specific adapters.

@@ -238,6 +238,11 @@ def cleanup_failed_changes(candidate, before, evidence, trial):
         raise ValueError("not a private real candidate")
     if (candidate.parent / "published-workspace.json").exists():
         raise ValueError("cannot clean published output")
+    import os
+    if os.getenv('PROOF_REDUCER_NO_ERASE')=='1':
+        row=dict(candidate=str(candidate),trial=trial,erased_files=0,reason='explicit erase authorization required')
+        atomic(evidence/f'failed-artifact-cleanup-{trial:04d}.json',row)
+        return row
     free_before = shutil.disk_usage(candidate).free
     after = artifact_snapshot(candidate)
     removed = []

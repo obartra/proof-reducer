@@ -89,6 +89,8 @@ def write_review(pipeline,baseline,classification,refs):
     admit_destination(pipeline.runner,'export-declaration-review',pipeline.out,8_000_000,basis='Markdown and JSON review receipts')
     pipeline.out.mkdir(exist_ok=True)
     pipeline.save('done',complete=True,result=str(pipeline.out),gate_tier=None)
+    from .storage import finished_scratch
+    finished_scratch(pipeline.state,erase=getattr(pipeline.args,'erase_finished_scratch',False))
     pipeline.report()
     value=json.loads((pipeline.state/'report.json').read_text())
     value.update(mode='report',input_edited=False,input_commit=pipeline.checkpoint.get('input_commit'),

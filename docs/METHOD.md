@@ -13,3 +13,37 @@ Review mode retains the full root-package module layout. `report` stops with a d
 Source-constant reference data is incomplete for elaboration: namespace-only `open` commands, notation and tactic behavior may depend on imports without recorded constant uses. The RH archive canary demonstrated this. Reference closure is an upper bound on eligibility, not a substitute for rebuilding. A target-statement check does not promise that all non-target API clients still compile.
 
 Lines exclude blank lines and comments. LeanLean tokens use the repository counter consistently before and after a pass. Compiled records may include repeated copies of a constant in module environments; their count differs from source commands. Whole-package extraction and within-closure declaration savings have separate denominators. Measurements and historical experimental Stage 2 folding are in [RESULTS](RESULTS.md); folding is not part of this command.
+
+## Bounded disk use
+
+`--cache-dir` selects a stable shared cache root. Its subdirectories bind the
+exact compiler pin, compiler commit, OS and architecture. Mathlib/Lake downloads
+are content addressed; native readers also include their source hash. Mutable
+project and dependency build workspaces stay isolated. On APFS, an exact
+verified baseline can seed the next workspace by copy-on-write clone; its
+identity, gate and compiled root-artifact hashes are checked first. The new
+workspace still runs the complete baseline build and every kernel gate. No
+writable build tree is shared between runs. Existing caches are not erased or
+moved automatically. Use the same cache root for successive runs and outputs.
+
+`--max-run-bytes` defaults to 100,000,000,000 bytes. The limit measures the maximum
+observed decline in real filesystem free space from the original starting sample,
+including shared-cache writes, APFS metadata and other writers on that volume.
+It does not sum cloned folder sizes and is not an exclusive ownership estimate.
+Other writers may therefore make a run stop early. Admissions reserve the next
+step's estimated writes and the shutdown reserve; the live supervisor stops
+before the limit. The starting sample and high-water mark survive `--resume`.
+The existing absolute free-space floors and RSS limit remain mandatory.
+`report.json` records the cap, samples, accounting rule and cache locations.
+
+The baseline phase has its own cumulative six-hour limit (`--baseline-seconds`,
+which may only reduce that limit), within the overall command budget. An
+interruption does not reset the baseline clock.
+
+Finished scratch is preserved by default. Each terminal run writes
+`finished-scratch.json`, listing unpublished candidate build payload and every
+protected result link. `--erase-finished-scratch` explicitly opts into deleting
+that unreferenced build payload after the command finishes. It retains source,
+setup state, traces, dependency caches, logs, receipts, provenance and evidence;
+a surviving setup reference blocks cleanup. Free space is sampled before and
+after an authorized cleanup, so shared APFS blocks are not reported as a gain.
