@@ -98,6 +98,20 @@ def preserve_git_context(source, root, state, runner):
     runner.run('private-git-index',['git','reset','--mixed','--quiet','HEAD'],root)
 
 
+def compiled_module_paths(adapter, root, paths, candidates):
+    """All explicitly built root modules already form the complete local scope."""
+    candidates=set(candidates)
+    if not candidates <= paths.keys():raise ValueError('unknown baseline build module')
+    if candidates==set(paths):
+        return dict(paths)
+    closure=set()
+    for module in sorted(candidates):
+        request=adapter.new_path('build-root','.txt');request.write_text(module)
+        imported,_=adapter.native(root,'build-root-closure',['closure',str(request)])
+        closure.update(imported)
+    return {m:p for m,p in paths.items() if m in closure}
+
+
 def compiler_pin(project):
     pin = (project / 'lean-toolchain').read_text().strip()
     if pin not in SUPPORTED:
@@ -520,12 +534,11 @@ class Pipeline:
             candidates=set(build_paths)
         adapter.closure_build=True
         builds = adapter.build(root, {m:build_paths[m] for m in candidates})
-        closure=set()
-        for module in sorted(candidates):
-            request=adapter.new_path('build-root','.txt');request.write_text(module)
-            imported,_=adapter.native(root,'build-root-closure',['closure',str(request)])
-            closure.update(imported)
-        compiled_paths={m:p for m,p in build_paths.items() if m in closure}
+        compiled_paths=compiled_module_paths(adapter,root,build_paths,candidates)
+        atomic(ev/'baseline-root-scope.json',dict(
+            explicitly_built_modules=sorted(candidates),indexed_modules=sorted(compiled_paths),
+            repeated_imports_skipped=set(candidates)==set(build_paths),
+            reason='Every registered root-package module was explicitly built' if set(candidates)==set(build_paths) else 'Native import closure of the selected roots'))
         index = adapter.index(root, compiled_paths)
         owners = target_owners(index, targets, challenge)
         from .review import keep_owners
