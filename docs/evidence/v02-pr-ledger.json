@@ -1,0 +1,48 @@
+{
+  "repository": "obartra/proof-reducer",
+  "hosted_runner_policy": "public standard Ubuntu only; no paid service",
+  "prs": [
+    {
+      "number": 2,
+      "scope": "disk inventory; no erase",
+      "merge": "416e81dc20a2e568741dfb7feb35aab75a8bb147",
+      "ci": 48627665865,
+      "result": "5 jobs passed"
+    },
+    {
+      "number": 3,
+      "scope": "report, patches, keep",
+      "merge": "a364afd27ef156fe1aa60a99c08d959f557f5f6d",
+      "ci": 48645953215,
+      "result": "5 jobs passed"
+    },
+    {
+      "number": 4,
+      "scope": "comparison measurements",
+      "merge": "80ce4016349187400c66d371adf1b5e6e025c358",
+      "ci": 48648024067,
+      "result": "5 jobs passed"
+    },
+    {
+      "number": 5,
+      "scope": "shared compiler interface and 4.36/4.37RC1 support",
+      "merge": "90db5e0b745b8d704ff03cf887a609265cdf3847",
+      "ci": 48668229953,
+      "result": "7 jobs passed"
+    },
+    {
+      "number": 6,
+      "scope": "full-root baseline import optimization",
+      "merge": "62c26ff87d6afd83b00ea83d90ea249f6013a69f",
+      "ci": 48678859691,
+      "result": "7 jobs passed"
+    },
+    {
+      "number": 7,
+      "scope": "propagate CLI Python to project cache hooks",
+      "merge": "0449412e16b0368f227d05548adc0a4a96775c1e",
+      "ci": 48696894149,
+      "result": "7 jobs passed"
+    }
+  ]
+}
