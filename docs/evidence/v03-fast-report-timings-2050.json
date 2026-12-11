@@ -1,0 +1,290 @@
+{
+  "engine_commit": "e84603e6d9d0306c7e8225b50709cfb9c75d48d2",
+  "observed_at": "2026-12-11T20:54:56.679785+00:00",
+  "precision_unit": "Source-command span (module, original byte start, original byte end), matched against exact accepted edits or whole-module deletions. Names and generated records are not denominators.",
+  "rows": [
+    {
+      "accepted_plan_sha256": {
+        "merged_v3": "107b5369df01daa19e5c253bb7d403589af934f69d193a1b29f92a1af4b34bc6",
+        "published_slow": "dd53086e4a5dc15b6cf1890f1890024ce27149e7b6e86e1007968c7c633dee89"
+      },
+      "cache_scope": "analysis cache; compiled input already exists; no baseline build/replay or source/gate work",
+      "candidate_source_commands": 69,
+      "condition": "cold",
+      "corpus": "SardMoreira",
+      "gate_tier": null,
+      "no_project_build_or_gate": true,
+      "os_file_cache": "uncontrolled",
+      "outer_wall_seconds": 201.060783334,
+      "peak_memory_footprint_bytes": 2783693112,
+      "peak_rss_bytes": 8757248000,
+      "precision": {
+        "merged_v3": {
+          "accepted_source_commands": 69,
+          "candidate_source_commands": 69,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 69,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": []
+        },
+        "published_slow": {
+          "accepted_source_commands": 68,
+          "candidate_source_commands": 69,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 68,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": [
+            {
+              "end": 12522,
+              "module": "SardMoreira.ContDiff",
+              "names": [
+                "FormalMultilinearSeries.compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_isBigO"
+              ],
+              "start": 11664
+            }
+          ]
+        }
+      },
+      "report_json_sha256": "0f3fe0a9c8c55eeed4514b2db8f8fafcdb8e9765c15e7feebbf32dfc1bc9f68e",
+      "report_md_sha256": "ca8ad0ceaffb25e91557b8f4afe81a85d25c362796f87c56b777e42d2c792bf1",
+      "wall_seconds": 200.80602407455444
+    },
+    {
+      "accepted_plan_sha256": {
+        "merged_v3": "107b5369df01daa19e5c253bb7d403589af934f69d193a1b29f92a1af4b34bc6",
+        "published_slow": "dd53086e4a5dc15b6cf1890f1890024ce27149e7b6e86e1007968c7c633dee89"
+      },
+      "cache_scope": "analysis cache; compiled input already exists; no baseline build/replay or source/gate work",
+      "candidate_source_commands": 69,
+      "condition": "warm",
+      "corpus": "SardMoreira",
+      "gate_tier": null,
+      "no_project_build_or_gate": true,
+      "os_file_cache": "uncontrolled",
+      "outer_wall_seconds": 106.53383537500122,
+      "peak_memory_footprint_bytes": 2779039960,
+      "peak_rss_bytes": 8585854976,
+      "precision": {
+        "merged_v3": {
+          "accepted_source_commands": 69,
+          "candidate_source_commands": 69,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 69,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": []
+        },
+        "published_slow": {
+          "accepted_source_commands": 68,
+          "candidate_source_commands": 69,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 68,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": [
+            {
+              "end": 12522,
+              "module": "SardMoreira.ContDiff",
+              "names": [
+                "FormalMultilinearSeries.compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_isBigO"
+              ],
+              "start": 11664
+            }
+          ]
+        }
+      },
+      "report_json_sha256": "2430a07aaa21a759c4fab81d570103fa94ff7275778b09de574b5d0fbe71b7f0",
+      "report_md_sha256": "ca8ad0ceaffb25e91557b8f4afe81a85d25c362796f87c56b777e42d2c792bf1",
+      "wall_seconds": 106.23998498916626
+    },
+    {
+      "accepted_plan_sha256": {
+        "merged_v3": "c7101d44e644abeefb963af591aa9a40e054f6e06732cfd164e832b3cc493350",
+        "published_slow": "2ed6549cafe293d3ba986332faf17babac37db1cff7a3ba565e080c8982e0ef5"
+      },
+      "cache_scope": "analysis cache; compiled input already exists; no baseline build/replay or source/gate work",
+      "candidate_source_commands": 502,
+      "condition": "cold",
+      "corpus": "zeta23",
+      "gate_tier": null,
+      "no_project_build_or_gate": true,
+      "os_file_cache": "uncontrolled",
+      "outer_wall_seconds": 400.0739143339997,
+      "peak_memory_footprint_bytes": 2926189040,
+      "peak_rss_bytes": 8595619840,
+      "precision": {
+        "merged_v3": {
+          "accepted_source_commands": 502,
+          "candidate_source_commands": 502,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 502,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": []
+        },
+        "published_slow": {
+          "accepted_source_commands": 495,
+          "candidate_source_commands": 502,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 495,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": [
+            {
+              "end": 11944,
+              "module": "Zeta23.Defs",
+              "names": [
+                "Zeta23.Params.psi"
+              ],
+              "start": 11674
+            },
+            {
+              "end": 8489,
+              "module": "Zeta23.LinAlg.HermitianPosPart",
+              "names": [
+                "RHLinalg.rtrace_sub_decomp"
+              ],
+              "start": 8307
+            },
+            {
+              "end": 1716,
+              "module": "Zeta23.Taper.Basic",
+              "names": [
+                "Zeta23.TaperProfile.continuous"
+              ],
+              "start": 1597
+            },
+            {
+              "end": 5631,
+              "module": "Zeta23.Taper.Decay",
+              "names": [
+                "Zeta23.Taper.autocorr_eq_zero_of_support"
+              ],
+              "start": 4990
+            },
+            {
+              "end": 13776,
+              "module": "Zeta23.ThmE.Hypotheses",
+              "names": [
+                "Zeta23.ThmE.ChebyshevMertensCoprimeBounded"
+              ],
+              "start": 13256
+            },
+            {
+              "end": 1862,
+              "module": "Zeta23.Unconditional",
+              "names": [
+                "Zeta23.two_thirds_on_critical_line"
+              ],
+              "start": 1608
+            },
+            {
+              "end": 2097,
+              "module": "Zeta23.Unconditional",
+              "names": [
+                "Zeta23.two_thirds_on_critical_line_cumulative"
+              ],
+              "start": 1864
+            }
+          ]
+        }
+      },
+      "report_json_sha256": "b65ed8726b1df594da379ccecaf8b842b9e3efa28a8cf9f794323ef804280925",
+      "report_md_sha256": "1c98d21a88a7c06b069187ffe321b98fc8306f468bbb87325f7624a56b9ee895",
+      "wall_seconds": 399.73625922203064
+    },
+    {
+      "accepted_plan_sha256": {
+        "merged_v3": "c7101d44e644abeefb963af591aa9a40e054f6e06732cfd164e832b3cc493350",
+        "published_slow": "2ed6549cafe293d3ba986332faf17babac37db1cff7a3ba565e080c8982e0ef5"
+      },
+      "cache_scope": "analysis cache; compiled input already exists; no baseline build/replay or source/gate work",
+      "candidate_source_commands": 502,
+      "condition": "warm",
+      "corpus": "zeta23",
+      "gate_tier": null,
+      "no_project_build_or_gate": true,
+      "os_file_cache": "uncontrolled",
+      "outer_wall_seconds": 317.4363019170014,
+      "peak_memory_footprint_bytes": 2943637904,
+      "peak_rss_bytes": 8614461440,
+      "precision": {
+        "merged_v3": {
+          "accepted_source_commands": 502,
+          "candidate_source_commands": 502,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 502,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": []
+        },
+        "published_slow": {
+          "accepted_source_commands": 495,
+          "candidate_source_commands": 502,
+          "covered_by_whole_module_removal": 0,
+          "explicit_command_matches": 495,
+          "interpretation": "Overlap with a kernel-gated deletion set, not a new gate run. An unmatched proposal is not thereby proved necessary.",
+          "not_accepted_by_this_path": [
+            {
+              "end": 11944,
+              "module": "Zeta23.Defs",
+              "names": [
+                "Zeta23.Params.psi"
+              ],
+              "start": 11674
+            },
+            {
+              "end": 8489,
+              "module": "Zeta23.LinAlg.HermitianPosPart",
+              "names": [
+                "RHLinalg.rtrace_sub_decomp"
+              ],
+              "start": 8307
+            },
+            {
+              "end": 1716,
+              "module": "Zeta23.Taper.Basic",
+              "names": [
+                "Zeta23.TaperProfile.continuous"
+              ],
+              "start": 1597
+            },
+            {
+              "end": 5631,
+              "module": "Zeta23.Taper.Decay",
+              "names": [
+                "Zeta23.Taper.autocorr_eq_zero_of_support"
+              ],
+              "start": 4990
+            },
+            {
+              "end": 13776,
+              "module": "Zeta23.ThmE.Hypotheses",
+              "names": [
+                "Zeta23.ThmE.ChebyshevMertensCoprimeBounded"
+              ],
+              "start": 13256
+            },
+            {
+              "end": 1862,
+              "module": "Zeta23.Unconditional",
+              "names": [
+                "Zeta23.two_thirds_on_critical_line"
+              ],
+              "start": 1608
+            },
+            {
+              "end": 2097,
+              "module": "Zeta23.Unconditional",
+              "names": [
+                "Zeta23.two_thirds_on_critical_line_cumulative"
+              ],
+              "start": 1864
+            }
+          ]
+        }
+      },
+      "report_json_sha256": "66bb97c0c92b86d08f1d4fe1a38b4c8c0b8ce3b6b05f7071a2a33b83770682df",
+      "report_md_sha256": "1c98d21a88a7c06b069187ffe321b98fc8306f468bbb87325f7624a56b9ee895",
+      "wall_seconds": 317.0591731071472
+    }
+  ],
+  "schema": 1,
+  "snapshot_sha256": "1f254e268748b204a7439fbc2023bc09dcc8359ed6635ce67a809273b03ba17c",
+  "status": "Four analysis-only cases complete; matched end-to-end old/new pairs remain in progress. No speedup claim."
+}

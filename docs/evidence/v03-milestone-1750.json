@@ -1,0 +1,75 @@
+{
+  "observed_at": "2026-12-11T17:50:00Z",
+  "source_commit": "e84603e6d9d0306c7e8225b50709cfb9c75d48d2",
+  "ci": {
+    "run": 48832118328,
+    "url": "https://github.com/obartra/proof-reducer/actions/runs/48832118328",
+    "jobs": [
+      {
+        "name": "Lean 4.33.0-rc2 kernel",
+        "conclusion": "success",
+        "id": 150149014063
+      },
+      {
+        "name": "Pure checks",
+        "conclusion": "success",
+        "id": 150149014406
+      },
+      {
+        "name": "Lean 4.37.0-rc1 kernel",
+        "conclusion": "success",
+        "id": 150149014446
+      },
+      {
+        "name": "Full tier",
+        "conclusion": "success",
+        "id": 150149014561
+      },
+      {
+        "name": "Lean 4.34.1 kernel",
+        "conclusion": "success",
+        "id": 150149014649
+      },
+      {
+        "name": "Lean 4.35.0 kernel",
+        "conclusion": "success",
+        "id": 150149014712
+      },
+      {
+        "name": "Lean 4.36.0 kernel",
+        "conclusion": "success",
+        "id": 150149014961
+      }
+    ]
+  },
+  "local": {
+    "fixture": {
+      "pin": "4.35.0",
+      "passed": true,
+      "wall_seconds": 69.97522995799955,
+      "peak_rss_bytes": 2217459712,
+      "peak_memory_footprint_bytes": 1035368704
+    },
+    "native_matrix": {
+      "passed": {
+        "4.35.0": {
+          "wall_seconds": 992.9511211669997,
+          "peak_rss_bytes": 3624370176,
+          "peak_memory_footprint_bytes": 2431843976
+        },
+        "4.34.1": {
+          "wall_seconds": 1194.349500541999,
+          "peak_rss_bytes": 3656220672,
+          "peak_memory_footprint_bytes": 2455633064
+        }
+      },
+      "running": "4.33.0-rc2",
+      "pending": [
+        "4.36.0",
+        "4.37.0-rc1"
+      ]
+    },
+    "corpus_sequence": "not started; waiting for successful native matrix"
+  },
+  "promotion": "Not permitted: corpus matching and complete local matrix are pending; original path stays default."
+}

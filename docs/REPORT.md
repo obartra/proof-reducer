@@ -12,6 +12,64 @@ A module pass extracts the target import closure. A declaration pass maps compil
 
 Nonvanishing (R001) extracted 2,924 files from 189,309 and removed a further 26.9% of closure tokens. Readable GRH (R002) removed 0.45%. Fresh AI-generated zeta23 (R003) removed 10.69%; DeepMind symbolic security (R004) removed 0% after generic packaging fixes. The human-written Batteries target (R005) removed 9.19%. Savings on newly tested AI-written code matched the human control in scale, so these observations do not establish an AI-specific phenomenon. Large additional reductions in dependency-heavy proofs need proof rewriting, which this command does not perform. Experimental folding results R008–R009 are separate from the CLI.
 
+The current v0.3 experiments are separate from the released results. Precision
+is accepted source commands divided by the commands proposed by the same
+frozen analysis. A failed gate, a restore and an untested budget withdrawal are
+distinct outcomes. No untested proposal is counted as a proved false positive.
+
+| Experimental corpus | Closure tokens saved | Precision: accepted / candidates | Recall test status |
+| --- | ---: | ---: | --- |
+| Batteries | 940 / 7,719 (12.18%) | 13 / 13 commands | 2 of 58 leaner-only names already covered by the new gated result; remaining tests pending |
+| SardMoreira | 5,070 / 40,239 (12.60%) | 69 / 69 commands | Outside the requested disagreement test |
+| zeta23 | 72,914 / 677,650 (10.76%) | 502 / 502 commands | 6 of 63 leaner-only names already covered by the new gated result; remaining tests pending |
+
+The [frozen recall pool](evidence/v03-leaner-only-recall-pool.json) comes from
+the original comparison, preserving its 63 zeta23 and 58 Batteries names. Each
+name will be tested individually or in a dependency-safe source-command group
+against the same mandatory gates, including names retained by conservative
+rules. Group membership and any additional generated family will be explicit.
+An unmapped case is untested, not a failed gate. General causes will receive a
+regression and a rerun. The resulting recall estimate is limited to this tested
+disagreement pool; it cannot establish complete project-wide recall. Coverage
+of the old published path and the final implementation will be reported
+separately, without mixing command and constant-name denominators.
+
+Matched timing measurements are pending; current merged retained-baseline
+trials are not paired comparisons against the historical original runs.
+
+| Corpus | Condition | Original `--slow` | Experimental `--merged` | Included work |
+| --- | --- | --- | --- | --- |
+| SardMoreira | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
+| SardMoreira | Warm | Running | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
+| zeta23 | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
+| zeta23 | Warm | Pending | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
+
+Both paths use the same source pin, targets, patch mode, parallelism and memory
+limit. SDK installation is excluded from both. Cache setup and verification are
+reported separately; OS file-cache state is uncontrolled. Analysis-only
+`report --fast` requires compiled input and is timed separately. No speedup
+multiple is claimed before the paired cold and warm tables are measured.
+
+
+Analysis-only `report --fast` measurements are complete. Cold here means an empty
+analysis cache on an already compiled input, not a fresh project build. Both
+conditions read the same source and compiled artifacts. No source rebuild,
+baseline verification or candidate gate ran in these four commands.
+
+| Corpus | Cold analysis cache | Warm analysis cache | Candidates | Accepted by published path | Accepted by merged v3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SardMoreira | 201.061 s | 106.534 s | 69 commands | 68 / 69 | 69 / 69 |
+| zeta23 | 400.074 s | 317.436 s | 502 commands | 495 / 502 | 502 / 502 |
+
+Times are outer command wall times; cache preparation is excluded. Acceptance
+is exact source-command-span overlap with independently kernel-gated deletion
+sets, not a gate performed by `--fast`. All cold/warm candidate spans match.
+A candidate absent from the published result is not thereby proved necessary.
+The merged result accepts those additional commands. These finite samples do
+not establish recall; the separate leaner-only gate tests remain pending.
+
+[Timing and precision receipts](evidence/v03-fast-report-timings-2050.json).
+
 The original RH archive's source-constant module analysis found an 8.35% token upper bound (R006), not a verified deletion set. A005 removed 71 modules, 4,534 lines and 74,838 tokens at rebuilt-kernel tier (R007); unchanged-module replay remains incomplete. Larger canaries failed on source/elaboration dependencies absent from a constant-reference closure. The old 13.53% projection is superseded and is not a saving.
 
 [COMPARISON](COMPARISON.md) measures leaner and `#show_unused` on the same retained unpruned target closures. Leaner reported 522 zeta23 and 63 Batteries findings; its unmodified deletion outputs failed to build on both inputs. `#show_unused` found 162 Batteries warnings, including all 13 names accepted by this tool, and zero in the zeta23 root wrapper file. Its file-local warning analysis is not a whole-library minimizer. This comparison covers two inputs and does not establish a general tool ranking.

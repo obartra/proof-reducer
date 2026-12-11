@@ -126,3 +126,33 @@ The control command itself is not a patch generator.
 
 [Machine-readable counts, complete overlaps, target list and receipt hashes](evidence/comparison-2026-12-10.json)
 are part of this repository. All raw logs and failed outputs remain retained.
+
+## Recall test before v0.3.0
+
+The [frozen test pool](evidence/v03-leaner-only-recall-pool.json) contains the
+original 63 leaner-only zeta23 names and 58 Batteries names. It is not replaced
+by a smaller disagreement set after improving our implementation. Two Batteries
+names, `List.transpose` and `List.toChunks`, are already removed by the new
+kernel-gated result; they were misses of the published path. New probe runs
+have not started. Of the 121 names, 120 currently map to unique source commands.
+The remaining zeta23 name is the named tactic syntax
+`Mathlib.Tactic.LinearCombinationPrime.AdditiveCombination`; its source is
+identified, but its source-command mapping needs certification before a probe.
+It remains in the denominator and is not classified as a gate failure.
+
+Each name will be tested individually or in a documented dependency-safe
+source-command group, together with the already accepted removals. Only a
+passing source build, exact planned source/unknown inventory, stock kernel
+replay, axiom audit and exact target statements count as an accepted removal.
+Every failure will retain its exact evidence and cause; an unmapped, skipped or
+budget-withdrawn case remains untested. General causes will be fixed with a
+regression and rerun. Group results will identify inseparable source commands,
+additional generated-family records, and any dependent source commands.
+
+Report source-command precision as accepted commands / proposed commands.
+Report the recall estimate using the named disagreement pool, with completed
+tests and unresolved cases visible, separately for the published and final
+paths. Neither number establishes project-wide complete recall. The README and
+technical report keep these metrics beside savings and matched cold/cold and
+warm/warm timing tables. No speedup multiple is claimed before those measured
+tables exist.

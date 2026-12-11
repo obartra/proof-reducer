@@ -1,0 +1,159 @@
+{
+  "corpus": "Batteries",
+  "engine_commit": "e84603e6d9d0306c7e8225b50709cfb9c75d48d2",
+  "baseline_mode": "explicit retained kernel baseline",
+  "timing_scope": "Warm retained verified baseline; baseline build and replay excluded. Not a paired old/new timing measurement.",
+  "outer_wall_seconds": 26.299798011779785,
+  "report_wall_seconds": 26.102043867111206,
+  "gate_tier": "kernel",
+  "complete": true,
+  "comparison": {
+    "accepted_criterion": "same removals or gated superset",
+    "extra_declaration_commands": 2,
+    "gate_tier": "kernel",
+    "matched": true,
+    "missing": [],
+    "new_declaration_commands": 13,
+    "new_whole_modules": 269,
+    "old_commands": 11,
+    "old_covered_by_whole_module": 0,
+    "old_explicitly_matched": 11
+  },
+  "passes": [
+    {
+      "pass": "baseline",
+      "wall_seconds": 0.042448997497558594,
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": null,
+            "files": 270,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 229700,
+            "lines": 20548,
+            "modules_without_compiled_inventory": 269
+          },
+          "before": {
+            "declarations": null,
+            "files": 270,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 229700,
+            "lines": 20548,
+            "modules_without_compiled_inventory": 269
+          },
+          "reduction": {
+            "declarations": null,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "gate_results": {
+        "comparator": {
+          "reason": "v0.1 kernel-tier command",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "f34f5b7dfbf00f93b57a3ddde109ab61b07585d8c2c3223453ca3867219e5cff"
+    },
+    {
+      "pass": "merged-candidate",
+      "wall_seconds": 14.039079904556274,
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 557,
+            "files": 1,
+            "known_compiled_declarations": 557,
+            "leanlean_tokens": 6779,
+            "lines": 433,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 613,
+            "files": 1,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 7719,
+            "lines": 495,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 56,
+            "files": 0,
+            "leanlean_tokens": 940,
+            "lines": 62
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 557,
+            "files": 2,
+            "known_compiled_declarations": 557,
+            "leanlean_tokens": 6779,
+            "lines": 434,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": null,
+            "files": 270,
+            "known_compiled_declarations": 613,
+            "leanlean_tokens": 229700,
+            "lines": 20548,
+            "modules_without_compiled_inventory": 269
+          },
+          "reduction": {
+            "declarations": null,
+            "files": 268,
+            "leanlean_tokens": 222921,
+            "lines": 20114
+          }
+        }
+      },
+      "gate_results": {
+        "comparator": {
+          "reason": "kernel tier explicitly selected",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "79f7b700f2961982f541048cd985b77edc678ef7df23ad219c9729091e9c9fa8"
+    }
+  ],
+  "restores": 0,
+  "peak_rss_bytes": 2233204736,
+  "peak_memory_footprint_bytes": 1062991984,
+  "report_sha256": "71e600e4cd80ef0306218d8155dbe38c6c6859fb1ddbd6ac01ab57191fc5632a",
+  "source_inventory_receipt_sha256": "49f9cdaf931eac8c61ac196e215c921e3a439ae8131bae115fc5d4dc10b93044",
+  "fresh_run_operator_interventions": 0,
+  "implementation_interventions_prior_to_this_run": 1
+}

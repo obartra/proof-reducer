@@ -1,0 +1,205 @@
+{
+  "engine_commit": "e84603e6d9d0306c7e8225b50709cfb9c75d48d2",
+  "status": "Armed; blocked until all three v3 corpus gates and old-removal matching pass. No measurements started at launch.",
+  "corpora": {
+    "SardMoreira": {
+      "pin": "leanprover/lean4:v4.36.0",
+      "targets": [
+        "dimH_image_le_sardMoreiraBound_of_finrank_le"
+      ],
+      "emit_patches": true,
+      "source_identity_sha256": "3501ee81d22272f9736e60b3ccde5ec14c162d0412bd88127ac907b685d8f5c2"
+    },
+    "zeta23": {
+      "pin": "leanprover/lean4:v4.33.0-rc2",
+      "targets": [
+        "two_thirds_on_critical_line",
+        "two_thirds_on_critical_line_cumulative",
+        "two_thirds_simple_on_critical_line",
+        "two_thirds_simple_on_critical_line_cumulative",
+        "five_sixths_distinct",
+        "five_sixths_distinct_cumulative",
+        "montgomery_taylor_on_critical_line",
+        "montgomery_taylor_simple_on_critical_line_mult",
+        "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+        "montgomery_taylor_distinct_mult",
+        "montgomery_taylor_distinct_mult_cumulative",
+        "dirichlet_two_thirds_on_critical_line",
+        "dirichlet_two_thirds_simple_on_critical_line",
+        "dirichlet_five_sixths_distinct",
+        "dirichlet_montgomery_taylor_on_critical_line",
+        "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+        "dirichlet_montgomery_taylor_distinct_mult"
+      ],
+      "emit_patches": false,
+      "source_identity_sha256": "989b025ef1148c68c04e60e87b8909a295743233fc9e4a0f51f6ad7854d5fd6c"
+    }
+  },
+  "queue": [
+    {
+      "id": "SardMoreira-report-fast-report-cold",
+      "corpus": "SardMoreira",
+      "command": "report",
+      "strategy": "fast-report",
+      "condition": "cold"
+    },
+    {
+      "id": "SardMoreira-report-fast-report-warm",
+      "corpus": "SardMoreira",
+      "command": "report",
+      "strategy": "fast-report",
+      "condition": "warm"
+    },
+    {
+      "id": "zeta23-report-fast-report-cold",
+      "corpus": "zeta23",
+      "command": "report",
+      "strategy": "fast-report",
+      "condition": "cold"
+    },
+    {
+      "id": "zeta23-report-fast-report-warm",
+      "corpus": "zeta23",
+      "command": "report",
+      "strategy": "fast-report",
+      "condition": "warm"
+    },
+    {
+      "id": "SardMoreira-trim-slow-warm",
+      "corpus": "SardMoreira",
+      "command": "trim",
+      "strategy": "slow",
+      "condition": "warm"
+    },
+    {
+      "id": "SardMoreira-trim-merged-warm",
+      "corpus": "SardMoreira",
+      "command": "trim",
+      "strategy": "merged",
+      "condition": "warm"
+    },
+    {
+      "id": "zeta23-trim-slow-warm",
+      "corpus": "zeta23",
+      "command": "trim",
+      "strategy": "slow",
+      "condition": "warm"
+    },
+    {
+      "id": "zeta23-trim-merged-warm",
+      "corpus": "zeta23",
+      "command": "trim",
+      "strategy": "merged",
+      "condition": "warm"
+    },
+    {
+      "id": "SardMoreira-trim-slow-cold",
+      "corpus": "SardMoreira",
+      "command": "trim",
+      "strategy": "slow",
+      "condition": "cold"
+    },
+    {
+      "id": "SardMoreira-trim-merged-cold",
+      "corpus": "SardMoreira",
+      "command": "trim",
+      "strategy": "merged",
+      "condition": "cold"
+    },
+    {
+      "id": "zeta23-trim-slow-cold",
+      "corpus": "zeta23",
+      "command": "trim",
+      "strategy": "slow",
+      "condition": "cold"
+    },
+    {
+      "id": "zeta23-trim-merged-cold",
+      "corpus": "zeta23",
+      "command": "trim",
+      "strategy": "merged",
+      "condition": "cold"
+    },
+    {
+      "id": "SardMoreira-report-slow-warm",
+      "corpus": "SardMoreira",
+      "command": "report",
+      "strategy": "slow",
+      "condition": "warm"
+    },
+    {
+      "id": "SardMoreira-report-merged-warm",
+      "corpus": "SardMoreira",
+      "command": "report",
+      "strategy": "merged",
+      "condition": "warm"
+    },
+    {
+      "id": "zeta23-report-slow-warm",
+      "corpus": "zeta23",
+      "command": "report",
+      "strategy": "slow",
+      "condition": "warm"
+    },
+    {
+      "id": "zeta23-report-merged-warm",
+      "corpus": "zeta23",
+      "command": "report",
+      "strategy": "merged",
+      "condition": "warm"
+    },
+    {
+      "id": "SardMoreira-report-slow-cold",
+      "corpus": "SardMoreira",
+      "command": "report",
+      "strategy": "slow",
+      "condition": "cold"
+    },
+    {
+      "id": "SardMoreira-report-merged-cold",
+      "corpus": "SardMoreira",
+      "command": "report",
+      "strategy": "merged",
+      "condition": "cold"
+    },
+    {
+      "id": "zeta23-report-slow-cold",
+      "corpus": "zeta23",
+      "command": "report",
+      "strategy": "slow",
+      "condition": "cold"
+    },
+    {
+      "id": "zeta23-report-merged-cold",
+      "corpus": "zeta23",
+      "command": "report",
+      "strategy": "merged",
+      "condition": "cold"
+    }
+  ],
+  "limits": {
+    "jobs": 3,
+    "memory_gib": 30,
+    "hard_memory_gib": 36,
+    "internal_floor_bytes": 15000000000,
+    "external_floor_bytes": 60000000000,
+    "shutdown_reserve_bytes": 11000000000,
+    "max_run_bytes": 100000000000,
+    "each_original_max_seconds": 43200,
+    "each_original_baseline_seconds": 21600,
+    "retry_on_failure": false
+  },
+  "timing_policy": {
+    "cold": "Empty independent cache namespaces; fetch/build/baseline replay included; no retained baseline reuse. SDK installation excluded on both paths.",
+    "warm": "Same retained kernel baseline; byte-verified identical seed-cache clones. Baseline build/replay excluded from both.",
+    "fast_report": "Cold/warm analysis cache only; compiled input always required. Not a cold uncompiled-project run. No project build/fetch/gate.",
+    "setup": "Cache preparation and SHA verification measured separately, outside command wall times on both paths.",
+    "os_file_cache": "Uncontrolled; no flush or OS modification.",
+    "removal_safety": "Old/new gated set differences must be reported; no hard-coded expected set is planner input."
+  },
+  "config_sha256": "03f71f4ff07248773a347ae7eb6eb655fca9e397a696586471153644fe8f5873",
+  "launcher_sha256": "e261682290db9f869b9a75318ab9afac90eb2d248a6f5d5910f4bb6624e69831",
+  "wait": "Kernel process-exit event, not polling; verify predecessor terminal success and each corpus gate and comparison.",
+  "baseline_policy": "Fresh measurement identities and original budgets. Prior failed validation budgets and receipts remain unchanged; no retries.",
+  "cleanup": "No erases, including caches; namespace creation and APFS clones only."
+}
