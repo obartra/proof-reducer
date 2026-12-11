@@ -55,7 +55,12 @@ unsafe def main (args : List String) : IO Unit := do
   for command in commands do
     let id ← IO.ofExcept <| command.getObjValAs? Nat "id"
     let text ← IO.ofExcept <| command.getObjValAs? String "text"
-    match Parser.runParserCategory env `command text with
+    -- Opening an imported namespace activates its scoped parser entries too.
+    -- These names come from the immutable source prefix; no command is
+    -- elaborated and no macro is expanded to restore that parsing context.
+    let scopes := (command.getObjValAs? (Array String) "parser_scopes").toOption.getD #[]
+    let scopedEnv := scopes.foldl (fun e n => Parser.parserExtension.activateScoped e n.toName) env
+    match Parser.runParserCategory scopedEnv `command text with
     | .ok stx => rows := rows.push <| Json.mkObj [
         ("id", toJson id), ("parsed", toJson true), ("nodes", .arr (syntaxNodes stx)),
         ("bindings", .arr (binderSites stx))]

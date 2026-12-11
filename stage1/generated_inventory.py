@@ -17,10 +17,13 @@ from .expected_inventory import digest, inventory
 RULE = "source-exact-generated-audit-v1"
 DEPENDENCY_RULE = "source-exact-generated-audit-v2"
 RULES = {RULE, DEPENDENCY_RULE}
+# Mathlib's Abel tactic calls mkAuxTheorem(kind? := `_abel); Lean's
+# mkAuxDeclName numbers those compiler-owned children. As with `_simp`, only
+# a unique mapped source parent qualifies, and an authored anchor wins first.
 FAMILY = re.compile(
     r"(?:congr_simp|eq_def|eq_unfold|eq_\d+(?:_\d+)*|_?match_\d+(?:_\d+)*|_?proof(?:_\d+)*|"
     r"_simp_\d+(?:_\d+)*|_auxLemma(?:\.\d+)?|_closed_\d+|_lambda_\d+|"
-    r"_sunfold|_unary|_mutual|_unsafe_rec|_redArg)\Z")
+    r"_abel_\d+(?:_\d+)*|_sunfold|_unary|_mutual|_unsafe_rec|_redArg)\Z")
 
 
 def named_family(key, anchors):

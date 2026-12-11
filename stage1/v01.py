@@ -433,6 +433,7 @@ class Pipeline:
             'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
         artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
         for artifact_name in ('mapping.json.gz','references.json.gz','index.json.gz','compiled-edges.json.gz',
+                     'compiled-inventory.json.gz','compiled-inventory-cache.json',
                      'generated-inventory-expected.json','source-build-trials.json',
                      'syntax-request.json','syntax-output.json',
                      'initial-subtraction-request.json','initial-subtraction-output.json','initial-subtraction-receipt.json',

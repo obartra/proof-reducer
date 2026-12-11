@@ -145,6 +145,26 @@ class ExpectedInventory(unittest.TestCase):
 
 
 class GeneratedAudit(unittest.TestCase):
+    def test_abel_tactic_helper_renumbering_is_audited_but_source_and_unknown_stay_exact(self):
+        from .generated_inventory import prepare,check
+        before,_,mapping=fixture()
+        old=['foo','_abel_1_1'];new=['foo','_abel_1_3']
+        before[0]['declarations'].append(dict(key=old,name='foo._abel_1_1',canonical_module='Base',theorem=True))
+        mapping['records'].append(dict(module='Base',key=old,name='foo._abel_1_1',command_id=0,in_cone=True))
+        selected=[Edit('Base',6,10,(('proof',),))]
+        expected=prepare(before,selected,mapping)
+        after=deepcopy(before);after[0]['declarations']=[d for d in after[0]['declarations'] if d['key'] not in [old,['proof']]]
+        after[0]['declarations'].append(dict(key=new,name='foo._abel_1_3',canonical_module='Base',theorem=True))
+        receipt=check(before,after,selected,expected)
+        self.assertEqual(receipt['change_counts'],dict(disappearance=1,appearance=1))
+        self.assertTrue(all(c['command_id']==0 for c in receipt['generated_changes']))
+        for key in [['unknown','_abel_1_3'],['foo','_abel_user']]:
+            bad=deepcopy(after);bad[0]['declarations'].append(dict(key=key,name='.'.join(key),canonical_module='Base',theorem=True))
+            with self.assertRaisesRegex(ValueError,'source/unknown'):check(before,bad,selected,expected)
+        mapping['commands'].append(dict(id=9,anchors=['foo._abel_1_3']))
+        with self.assertRaisesRegex(ValueError,'source/unknown'):
+            check(before,after,selected,prepare(before,selected,mapping))
+
     def test_dependency_helpers_are_bound_to_cached_source_anchors(self):
         from .generated_inventory import prepare, check, DEPENDENCY_RULE
         before, selected, mapping = fixture()

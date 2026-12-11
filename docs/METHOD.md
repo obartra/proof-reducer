@@ -105,3 +105,21 @@ withdrawals rather than treating every withdrawal as necessary.
 separate original wall time, completed-pass time and failed attempts. In
 particular, 542 of zeta23's 543 recorded restorations were recovery withdrawals;
 they do not prove that those declarations were individually needed.
+
+The merged parser restores imported scoped notation named in the immutable
+source prefix, without elaborating commands or expanding macros. A parse
+failure remains a conservative retention, not proof that a declaration is
+needed. Local helpers omitted from declaration ranges need an exact compiled
+owner and authenticated definition-reference selector inside the enclosing
+command; they become explicit source anchors and planned keys.
+
+Numbered `_abel` helpers use the same generated-family audit as numbered
+`_simp` helpers. Mathlib's [Abel tactic at the measured pin](https://github.com/leanprover-community/mathlib4/blob/51e6992efd06126df61a496bebf8f49482a4e129/Mathlib/Tactic/Abel.lean#L446)
+creates these with `mkAuxTheorem`; a unique mapped source parent is required.
+Authored anchors take precedence, and unrecognized records remain exact.
+
+Patch verification can reuse a native inventory only when source, every
+root/dependency compiled artifact, the native helper and the successful gate
+binding match cryptographic hashes. Changed or unbound contexts use the native
+reader. This caches analysis only: patch application, source build, inventory
+comparison, stock replay, axiom audit and exact statements still run.

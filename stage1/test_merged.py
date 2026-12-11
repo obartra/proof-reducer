@@ -14,6 +14,33 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_inventory_analysis_cache_binds_source_dependency_artifacts_and_gate(self):
+        from .compiled_cache import save,load
+        from unittest.mock import Mock
+        import shutil
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d);root=base/'after';root.mkdir();out=base/'records';out.mkdir()
+            (root/'M.lean').write_text('def x := 0\n')
+            art=root/'.lake/build/lib/lean/M.olean';art.parent.mkdir(parents=True);art.write_bytes(b'root artifact')
+            dependency=root/'.lake/packages/P/.lake/build/lib/lean/P.olean';dependency.parent.mkdir(parents=True);dependency.write_bytes(b'dependency')
+            (out/'gate.json').write_text('{"passed": true}')
+            index=[dict(module='M',declarations=[dict(key=['x'])])];runner=Mock()
+            save(root,index,out,runner)
+            candidate=base/'candidate';shutil.copytree(root,candidate)
+            self.assertEqual(load(candidate,root,out,runner),index)
+            changed=candidate/dependency.relative_to(root);changed.write_bytes(b'changed dependency')
+            self.assertIsNone(load(candidate,root,out,runner))
+            changed.write_bytes(dependency.read_bytes());(candidate/'M.lean').write_text('def x := 1\n')
+            self.assertIsNone(load(candidate,root,out,runner))
+            (candidate/'M.lean').write_bytes((root/'M.lean').read_bytes())
+            (out/'gate.json').write_text('{"passed": false}')
+            with self.assertRaisesRegex(ValueError,'cache evidence changed'):load(candidate,root,out,runner)
+
+    def test_parser_scopes_come_from_source_prefix_not_comments_or_wrappers(self):
+        from .reference_syntax import parser_scopes
+        source=b'-- open Forged\nopen scoped A B.C\nopen MeasureTheory\nnamespace N\nopen Inline in\ndef x := 0\nopen Future\n'
+        self.assertEqual(parser_scopes(source,source.index(b'def x')),['A','B.C','MeasureTheory','N'])
+
     def test_missing_where_range_requires_exact_local_definition_and_parent(self):
         from .fastmap import classify
         source=b'def parent : Nat := go where\n  pop : Nat := 0\n  go : Nat := pop\n'
@@ -220,6 +247,8 @@ class NativeMergedTests(unittest.TestCase):
         (source/'lakefile.toml').write_text('name="Fixture"\ndefaultTargets=["Fixture"]\n[[lean_lib]]\nname="Fixture"\nglobs=["Fixture.*"]\n')
         (source/'Fixture').mkdir()
         (source/'Fixture/A.lean').write_text('def needed : Nat := 0\ntheorem unusedA : True := .intro\n'
+            'namespace FixtureNotation\nscoped notation "fixtureNat" => (0 : Nat)\nend FixtureNotation\n'
+            'open scoped FixtureNotation\ntheorem unusedScoped : fixtureNat = 0 := rfl\n'
             'def unusedWithGo (n : Nat) : Nat := go n\nwhere\n'
             '  pop (n : Nat) : Nat := n\n  go (n : Nat) : Nat := pop n\n')
         (source/'Fixture/Unrelated.lean').write_text('theorem unrelated : True := .intro\n')
@@ -248,6 +277,7 @@ class NativeMergedTests(unittest.TestCase):
             self.assertIn('.olean',row['outputs']);self.assertIn('.ilean',row['outputs'])
         self.assertNotIn('unusedA',(merged/'Fixture/A.lean').read_text())
         self.assertNotIn('unusedWithGo',(merged/'Fixture/A.lean').read_text())
+        self.assertNotIn('unusedScoped',(merged/'Fixture/A.lean').read_text())
         self.assertNotIn('unusedRoot',(merged/'Fixture.lean').read_text())
         oldfinal=Path(ck['passes']['reference-A-generated-audit']['path'])
         oldedits=json.loads((oldfinal/'plan.json').read_text())['edits']

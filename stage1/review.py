@@ -202,17 +202,22 @@ def emit_patches(pipeline,source,baseline,final,out):
         builds=adapter.build(candidate,paths)
         from .v01 import emitted_artifacts
         emitted_artifacts(candidate,paths,out/'emitted-artifacts.json')
-        index=adapter.index(candidate,paths)
+        from .compiled_cache import load as cached_inventory
+        cached=cached_inventory(candidate,after,final,pipeline.runner)
+        index=cached if cached is not None else adapter.index(candidate,paths)
         # Recompiling the actual patches must preserve source anchors and unknown
         # inventory exactly; generated-family differences are recorded by PR G.
         from .fastmap import classify
         from .generated_inventory import prepare,check
         original_adapter=adapter_for(after,pipeline.runner,config,targets,'kernel')
         _,original_paths,_,_=original_adapter.discover(after)
-        original_index=original_adapter.index(after,original_paths)
+        original_index=cached if cached is not None else original_adapter.index(after,original_paths)
         mapping=classify(original_index,set(),{m:p.read_bytes() for m,p in original_paths.items()},original_paths,after,runner=pipeline.runner)
         audit=check(original_index,index,[],prepare(original_index,[],mapping))
-        atomic(out/'provenance.json',{'generated_inventory_audit':audit,'source_plan':'exact patch bytes reproduce the gated Stage 1 result'})
+        atomic(out/'provenance.json',{'generated_inventory_audit':audit,
+            'native_inventory_cache_reused':cached is not None,
+            'native_inventory_cache_policy':'Byte-identical source and root/dependency compiled artifacts; no gate is skipped',
+            'source_plan':'exact patch bytes reproduce the gated Stage 1 result'})
         owners=target_owners(index,targets,config['challenge_module'] if config else None)
         trusted=json.loads((final/'gate.json').read_text())
         gate=adapter.gate(candidate,paths,owners,trusted['versions'],baseline=trusted,builds=builds)

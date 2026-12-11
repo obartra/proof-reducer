@@ -184,13 +184,14 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     # One parser environment replaces one elaborating inventory per file.
     # It validates proposed command spans and disambiguates local binders that
     # older .ilean formats omit, without elaborating any source command.
-    from .reference_syntax import HELPER as syntax_helper
+    from .reference_syntax import HELPER as syntax_helper,parser_scopes
     wanted={c['id'] for c in mapping['commands'] if c['bucket']=='deletable'}
     wanted.update(e['consumer'] for e in refs['references'] if
                   e['kind']=='unresolved_lexical_reference' and e['consumer'] is not None)
     request=out/'syntax-request.json';output=out/'syntax-output.json'
     atomic(request,dict(modules=sorted(live_paths),commands=[dict(id=c['id'],
-        text=live_sources[c['module']][c['start']:c['end']].decode())
+        text=live_sources[c['module']][c['start']:c['end']].decode(),
+        parser_scopes=parser_scopes(live_sources[c['module']],c['start']))
         for c in mapping['commands'] if c['id'] in wanted]))
     syntax_receipt=runner.run('parse-merged-source',['lake','env','lean','--run',str(syntax_helper),str(request),str(output)],root)
     syntax={r['id']:r for r in load(output)}
@@ -406,6 +407,9 @@ def execute(pipeline, baseline, analysis, out):
     prov=load(out/'provenance.json');prov.update(generated_inventory_audit=audit,
               compiled_subtraction=subtraction,source_build_trials=trials)
     atomic(out/'provenance.json',prov)
+    if getattr(pipeline.args,'emit_patches',None):
+        from .compiled_cache import save as save_compiled_inventory
+        save_compiled_inventory(candidate,actual,out,runner)
     atomic(out/'plan.json',dict(edits=[asdict(e) for e in all_edits],strategy='merged',
            source_command_ids=sorted(accepted),analysis_sha256=sha(analysis/'plan.json')))
     files=manifest(candidate)

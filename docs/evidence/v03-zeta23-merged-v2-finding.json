@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "corpus": "zeta23",
+  "result": "Source build passed; original unknown-record gate rejected a new Abel tactic helper. No kernel-tier candidate result.",
+  "source_rebuild_seconds": 855.8641794999994,
+  "analysis_seconds": 344.71,
+  "new_helper": "RHLinalg.posIndex_add_le._abel_1_3",
+  "old_helper": "RHLinalg.posIndex_add_le._abel_1_1",
+  "source_owner": "RHLinalg.posIndex_add_le",
+  "source_owner_unchanged_sha256": "a4e038268ceaf050ae1648ccad96c36dba9c8de89d3eb72c35c5ae57333c95a0",
+  "compiler_origin": {
+    "mathlib_commit": "51e6992efd06126df61a496bebf8f49482a4e129",
+    "path": "Mathlib/Tactic/Abel.lean",
+    "line": 446,
+    "call": "Lean.Meta.mkAuxTheorem type proof (zetaDelta := true) (kind? := `_abel)",
+    "lean_path": "Lean/Meta/Tactic/AuxLemma.lean",
+    "lean_line": 49
+  },
+  "correction": "Recognize only numbered _abel helpers under a unique mapped source owner; authored anchors still take precedence. Foreign/unmapped parents and arbitrary names remain exact.",
+  "preserved_failed_audit_corrected_with_new_rule": true,
+  "generated_change_counts": {
+    "disappearance": 319,
+    "appearance": 20
+  },
+  "status": "Requires fresh source build and every final gate; corrected audit alone is not acceptance"
+}
