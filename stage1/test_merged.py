@@ -14,6 +14,44 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_missing_where_range_requires_exact_local_definition_and_parent(self):
+        from .fastmap import classify
+        source=b'def parent : Nat := go where\n  pop : Nat := 0\n  go : Nat := pop\n'
+        name='_private.M.0.parent.pop'
+        index=[dict(module='M',imports=[],declarations=[
+            dict(name='parent',key=['parent']),
+            dict(name=name,key=['_private','M',0,'parent','pop'])])]
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);path=root/'M.lean';path.write_bytes(source)
+            artifact=root/'.lake/build/lib/lean/M.ilean';artifact.parent.mkdir(parents=True)
+            raw=dict(version=5,module='M',directImports=[],
+                decls=dict(parent=[0,0,2,15,0,4,0,10]),references={
+                    json.dumps(dict(c=dict(m='M',n=name))):
+                        dict(definition=[1,2,1,5,'parent'],usages=[[2,14,2,17,'parent']])})
+            # Use a valid use coordinate inside the enclosing command.
+            raw['decls']['parent'][3]=len(source.decode().splitlines()[2])
+            artifact.write_text(json.dumps(raw))
+            def mapped(cone=(),**kwargs):
+                return classify(index,cone,dict(M=source),dict(M=path),root,**kwargs)
+            legacy=mapped()
+            self.assertIsNone(legacy['records'][1]['command_id'])
+            exact=mapped(reference_definitions=True)
+            self.assertEqual(exact['records'][1]['command_id'],0)
+            self.assertIn(name,exact['commands'][0]['anchors'])
+            self.assertIn(tuple(index[0]['declarations'][1]['key']),exact['edits'][0]['keys'])
+            self.assertEqual(len(exact['reference_definition_anchors']),1)
+            retained=mapped([index[0]['declarations'][1]['key']],reference_definitions=True)
+            self.assertEqual(retained['edits'],[])
+            self.assertEqual(retained['commands'][0]['bucket'],'generated_helper_of_in_cone_command')
+            reference=next(iter(raw['references'].values()))
+            for loc in [[1,2,1,5,'forged'],[0,0,0,3,'parent'],[3,0,3,3,'parent']]:
+                reference['definition']=loc;artifact.write_text(json.dumps(raw))
+                self.assertIsNone(mapped(reference_definitions=True)['records'][1]['command_id'])
+            reference['definition']=[1,2,1,5,'parent']
+            raw['references']={json.dumps(dict(c=dict(m='Foreign',n=name))):reference}
+            artifact.write_text(json.dumps(raw))
+            self.assertIsNone(mapped(reference_definitions=True)['records'][1]['command_id'])
+
     def test_explicit_baseline_is_protected_before_any_state_write(self):
         from .v01 import Pipeline
         from argparse import Namespace
@@ -120,8 +158,21 @@ class MergedTests(unittest.TestCase):
             self.assertEqual(main(['trim','input','--target','t','--out','result','--slow']),0)
             self.assertTrue(p.call_args.args[0].slow)
         with patch('stage1.v01.Pipeline') as p:
-            self.assertEqual(main(['report','input','--target','t','--out','result','--fast']),0)
+            with tempfile.TemporaryDirectory() as source:
+                self.assertEqual(main(['report',source,'--target','t','--out','result','--fast']),0)
             self.assertTrue(p.call_args.args[0].fast)
+
+    def test_fast_analysis_refuses_missing_artifacts_and_dependencies_before_lake(self):
+        from .v01 import compiled_input_ready
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            with self.assertRaisesRegex(ValueError,'locally compiled'):compiled_input_ready(root)
+            art=root/'.lake/build/lib/lean/M.olean';art.parent.mkdir(parents=True);art.write_bytes(b'compiled')
+            (root/'lake-manifest.json').write_text(json.dumps(dict(packages=[dict(name='Missing',type='git')])))
+            with self.assertRaisesRegex(ValueError,'will not fetch missing dependency Missing'):
+                compiled_input_ready(root)
+            (root/'.lake/packages/Missing').mkdir(parents=True)
+            compiled_input_ready(root)
 
     def test_compiled_local_binder_is_not_a_reference_to_unrelated_private_go(self):
         from .references import graph
@@ -169,7 +220,8 @@ class NativeMergedTests(unittest.TestCase):
         (source/'lakefile.toml').write_text('name="Fixture"\ndefaultTargets=["Fixture"]\n[[lean_lib]]\nname="Fixture"\nglobs=["Fixture.*"]\n')
         (source/'Fixture').mkdir()
         (source/'Fixture/A.lean').write_text('def needed : Nat := 0\ntheorem unusedA : True := .intro\n'
-            'def unusedWithGo (n : Nat) : Nat := go n\nwhere go (n : Nat) : Nat := n\n')
+            'def unusedWithGo (n : Nat) : Nat := go n\nwhere\n'
+            '  pop (n : Nat) : Nat := n\n  go (n : Nat) : Nat := pop n\n')
         (source/'Fixture/Unrelated.lean').write_text('theorem unrelated : True := .intro\n')
         (source/'Fixture.lean').write_text('import Fixture.A\ntheorem target : needed = 0 := by\n'
             '  have go : True := .intro\n  rfl\ntheorem unusedRoot : True := .intro\n')

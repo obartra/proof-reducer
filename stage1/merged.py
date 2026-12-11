@@ -177,7 +177,8 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     mode='import' if len(live_index)<=threshold and not pipeline.keep_names else 'stream'
     reach, receipt = adapter.cone(root, sorted(live_paths), mode)
     adapter.targets = original_targets
-    mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner)
+    mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner,
+                       reference_definitions=True)
     refs = graph(mapping, live_sources, live_paths, root, runner=runner,
                  imports={r['module']:r['imports'] for r in live_index}, generation_guard=False)
     # One parser environment replaces one elaborating inventory per file.
@@ -440,6 +441,8 @@ def write_review(pipeline, analysis, *, baseline_verified):
         declaration_count=sum(len(r['names']) for r in rows),keep=pipeline.keep_names,
         baseline_gate_tier='kernel' if baseline_verified else None,proposal_gate_tier=None,
         analysis_plan_sha256=sha(analysis/'plan.json'),
+        analysis_scope='available compiled root-package modules',
+        metadata_errors=plan['metadata_errors'],
         limitation='Candidates, not verified. Source metadata can omit elaboration dependencies. Full source build, source/unknown inventory, stock kernel replay, axiom audit and exact statements remain mandatory for trim.',
         no_project_build_or_gate=not baseline_verified,metadata_freshness='Compiled data supplied by the input; --fast does not build or certify freshness.')
     atomic(pipeline.out/'report.json',value)

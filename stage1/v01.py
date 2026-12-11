@@ -136,6 +136,22 @@ def compiler_pin(project):
     return pin
 
 
+def compiled_input_ready(project):
+    """Refuse fast analysis before Lake can fetch missing project dependencies."""
+    library=project/'.lake/build/lib/lean'
+    if not library.is_dir() or next(library.rglob('*.olean'),None) is None:
+        raise ValueError('report --fast requires a locally compiled project; run lake build first')
+    lock=project/'lake-manifest.json'
+    if lock.is_file():
+        data=json_read(lock);directory=Path(data.get('packagesDir') or '.lake/packages')
+        if directory.is_absolute() or '..' in directory.parts:
+            raise ValueError('fast-analysis package directory must stay inside the project')
+        for package in data.get('packages',[]):
+            path=(project/package['dir']) if package.get('type')=='path' and package.get('dir') else project/directory/package['name']
+            if not path.is_dir():
+                raise ValueError('report --fast will not fetch missing dependency '+package['name'])
+
+
 def validate_local_dependencies(project):
     """Apply the existing trimmer's copied-workspace boundary before Lake."""
     import tomllib
@@ -700,6 +716,7 @@ class Pipeline:
 
     def run(self):
         source=self.source()
+        if getattr(self.args,'fast',False):compiled_input_ready(source)
         if getattr(self.args,'emit_patches',None):
             from .review import validate_patch_input
             validate_patch_input(source)
@@ -1048,6 +1065,8 @@ def main(argv=None):
     if args.baseline_from:args.baseline_from=args.baseline_from.expanduser().resolve()
     if getattr(args,'fast',False) and (args.slow or args.baseline_from):
         p.error('--fast is analysis only and cannot use --slow or --baseline-from')
+    if getattr(args,'fast',False) and not Path(args.project).expanduser().is_dir():
+        p.error('report --fast requires a local compiled checkout; git URLs need a full run first')
     if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.stream_threshold<0 or not 0<args.baseline_seconds<=21600:
         p.error('positive budgets required; memory must be at most 36 GiB')
     pipeline=None
