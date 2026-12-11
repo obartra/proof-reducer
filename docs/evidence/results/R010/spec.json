@@ -1,0 +1,15 @@
+{
+  "command": "proof-reducer trim https://github.com/urkud/SardMoreira.git@2786449df1be8e744079aec91b2fdc7e9715264b --target dimH_image_le_sardMoreiraBound_of_finrank_le --out ./sard-trimmed --emit-patches ./sard-patches",
+  "commit": "2786449df1be8e744079aec91b2fdc7e9715264b",
+  "compiler": "4.36.0",
+  "jobs": 3,
+  "mathlib": "883bd4ca0e5833c055051316e60e5ee67590ea61",
+  "max_seconds": 43200,
+  "memory_gib": 30,
+  "repository": "urkud/SardMoreira",
+  "runtime_commit": "2956ed38436e2187c4fc0f58f1ad7ed9e9515b3b",
+  "scope": "whole original root package; patch mode disables module extraction",
+  "targets": [
+    "dimH_image_le_sardMoreiraBound_of_finrank_le"
+  ]
+}

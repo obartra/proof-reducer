@@ -1,0 +1,1688 @@
+{
+  "complete": true,
+  "error": null,
+  "free_after": {
+    "internal": 105360740352,
+    "workspace": 203561623552
+  },
+  "free_before": {
+    "internal": 105264046080,
+    "workspace": 216348667904
+  },
+  "gate_tier": "kernel",
+  "interventions": [],
+  "minimum_free_bytes": 203561680896,
+  "minimum_internal_free_bytes": 104621412352,
+  "passes": [
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "c1b6c5e11d3b78e3ee58d25d8f21d435347f9a42a17451c2651df97e83aeec24",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/runtime-v2/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000005-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000004-target-audit.json"
+          ],
+          "evidence": "000004-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796954771467363000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 207709888512,
+          "peak_rss_bytes": 7577878528,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 59.006589958036784
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "baseline",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 501.0686459541321
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/module-closure-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "9da03b4d94c113a158b15f6f2af2856ee9cdfd2867ad3f2a0f6c9c038f871114",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/runtime-v2/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000005-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000004-target-audit.json"
+          ],
+          "evidence": "000004-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796954771467363000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 207709888512,
+          "peak_rss_bytes": 7577878528,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 59.006589958036784
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "module-closure",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/module-closure-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 7.6351318359375
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/closure-baseline-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "906436d47b0468791ad1812112a4e967103462438fcf0684525b50622f47fff5",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/runtime-v2/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000005-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000004-target-audit.json"
+          ],
+          "evidence": "000004-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796954771467363000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 207709888512,
+          "peak_rss_bytes": 7577878528,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 59.006589958036784
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "closure-baseline",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/closure-baseline-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 1.2194669246673584
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/cone-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "trusted baseline",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "05a1d75f5f5fab9c6f498b537ec13ea34fc99699b4617904daf33cef8344d86e",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/runtime-v2/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000005-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/baseline-01/evidence/000004-target-audit.json"
+          ],
+          "evidence": "000004-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796954771467363000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 207709888512,
+          "peak_rss_bytes": 7577878528,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 59.006589958036784
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "cone",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/cone-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": 0,
+            "leanlean_tokens": 0,
+            "lines": 0
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 397.2271258831024
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "38a791da43678b481dd1735379283ca747af572080c25498c9fa782dbcb20348",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/runtime-v2/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/000063-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/000062-target-audit.json"
+          ],
+          "evidence": "000062-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796958783148479000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 205523668992,
+          "peak_rss_bytes": 8518909952,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 20.246659874974284
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "sweep",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 626,
+            "files": 23,
+            "known_compiled_declarations": 626,
+            "leanlean_tokens": 41166,
+            "lines": 3664,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 29,
+            "files": 0,
+            "leanlean_tokens": 2219,
+            "lines": 159
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 626,
+            "files": 23,
+            "known_compiled_declarations": 626,
+            "leanlean_tokens": 41166,
+            "lines": 3664,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 655,
+            "files": 23,
+            "known_compiled_declarations": 655,
+            "leanlean_tokens": 43385,
+            "lines": 3823,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 29,
+            "files": 0,
+            "leanlean_tokens": 2219,
+            "lines": 159
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 626,
+          "files": 23,
+          "known_compiled_declarations": 626,
+          "leanlean_tokens": 41166,
+          "lines": 3664,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 655,
+          "files": 23,
+          "known_compiled_declarations": 655,
+          "leanlean_tokens": 43385,
+          "lines": 3823,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 2950.47781085968
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/reference-A-generated-audit-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "744f802980db63067709e773409d1af01a43493360dd15ced98e31615b90692d",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/runtime-v2/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/reference-A-generated-audit-01/evidence/000007-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/reference-A-generated-audit-01/evidence/000006-target-audit.json"
+          ],
+          "evidence": "000006-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796959173485727000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 205034270720,
+          "peak_rss_bytes": 8523825152,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 23.762311000027694
+        },
+        "build": 1,
+        "stock_kernel_replay": 1
+      },
+      "pass": "reference-A-generated-audit",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/reference-A-generated-audit-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 573,
+            "files": 23,
+            "known_compiled_declarations": 573,
+            "leanlean_tokens": 36148,
+            "lines": 3247,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 626,
+            "files": 23,
+            "known_compiled_declarations": 626,
+            "leanlean_tokens": 41166,
+            "lines": 3664,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 53,
+            "files": 0,
+            "leanlean_tokens": 5018,
+            "lines": 417
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 573,
+            "files": 23,
+            "known_compiled_declarations": 573,
+            "leanlean_tokens": 36148,
+            "lines": 3247,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 626,
+            "files": 23,
+            "known_compiled_declarations": 626,
+            "leanlean_tokens": 41166,
+            "lines": 3664,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 53,
+            "files": 0,
+            "leanlean_tokens": 5018,
+            "lines": 417
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 573,
+          "files": 23,
+          "known_compiled_declarations": 573,
+          "leanlean_tokens": 36148,
+          "lines": 3247,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 626,
+          "files": 23,
+          "known_compiled_declarations": 626,
+          "leanlean_tokens": 41166,
+          "lines": 3664,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 306.1423590183258
+    },
+    {
+      "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/emit-01/gate.json",
+      "gate_results": {
+        "comparator": {
+          "reason": "4.36.0 kernel tier; Comparator not validated for this pin",
+          "status": "not run"
+        },
+        "exact_statement_diff": "pass",
+        "passed": true,
+        "tier": "kernel"
+      },
+      "gate_sha256": "5f92b16035ce91c229c977dde582741ca50312f2563c77e3977ef16cfd1db9a3",
+      "gate_tier": "kernel",
+      "mandatory_receipts": {
+        "axiom_audit": {
+          "argv": [
+            "lake",
+            "env",
+            "lean",
+            "--run",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/runtime-v2/stage1/Native.lean",
+            "analyze",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/evidence/000011-target-audit-request.json",
+            "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/evidence/000010-target-audit.json"
+          ],
+          "evidence": "000010-target-audit.json",
+          "evidence_sha256": "6047011cc2d909db3b01088bd2447b94e0683289507a59e69d57f5821081cae4",
+          "exit_code": 0,
+          "log": "1796959945671243000-target-audit.log",
+          "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+          "minimum_free_bytes": 203980374016,
+          "peak_rss_bytes": 8509849600,
+          "rss_stop_bytes": 32212254720,
+          "step": "target-audit",
+          "stopped": null,
+          "wall_seconds": 24.72786029195413
+        },
+        "build": 2,
+        "stock_kernel_replay": 1
+      },
+      "pass": "emit",
+      "provenance_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/emit-01/provenance.json",
+      "scopes": {
+        "closure": {
+          "after": {
+            "declarations": 545,
+            "files": 19,
+            "known_compiled_declarations": 545,
+            "leanlean_tokens": 35374,
+            "lines": 3128,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 573,
+            "files": 23,
+            "known_compiled_declarations": 573,
+            "leanlean_tokens": 36148,
+            "lines": 3247,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 28,
+            "files": 4,
+            "leanlean_tokens": 774,
+            "lines": 119
+          }
+        },
+        "whole_package": {
+          "after": {
+            "declarations": 573,
+            "files": 24,
+            "known_compiled_declarations": 573,
+            "leanlean_tokens": 36148,
+            "lines": 3248,
+            "modules_without_compiled_inventory": 0
+          },
+          "before": {
+            "declarations": 573,
+            "files": 23,
+            "known_compiled_declarations": 573,
+            "leanlean_tokens": 36148,
+            "lines": 3247,
+            "modules_without_compiled_inventory": 0
+          },
+          "reduction": {
+            "declarations": 0,
+            "files": -1,
+            "leanlean_tokens": 0,
+            "lines": -1
+          }
+        }
+      },
+      "total": {
+        "after": {
+          "declarations": 573,
+          "files": 24,
+          "known_compiled_declarations": 573,
+          "leanlean_tokens": 36148,
+          "lines": 3248,
+          "modules_without_compiled_inventory": 0
+        },
+        "before": {
+          "declarations": 573,
+          "files": 23,
+          "known_compiled_declarations": 573,
+          "leanlean_tokens": 36148,
+          "lines": 3247,
+          "modules_without_compiled_inventory": 0
+        }
+      },
+      "wall_seconds": 364.41859197616577
+    }
+  ],
+  "patches": {
+    "gate_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/patches-01/gate.json",
+    "gate_sha256": "cc4a00fd27acfc6e2ac65c6788738829c2eaf6fcf056a178d804dbef0959afe7",
+    "gate_tier": "kernel",
+    "input_commit": "2786449df1be8e744079aec91b2fdc7e9715264b",
+    "input_edited": false,
+    "patch_count": 2,
+    "patches": [
+      {
+        "directory": "SardMoreira",
+        "file": "0001-SardMoreira.patch",
+        "paths": [
+          "SardMoreira/Chart.lean",
+          "SardMoreira/ConstantRank.lean",
+          "SardMoreira/ContDiff.lean",
+          "SardMoreira/ContinuousMultilinearMap.lean",
+          "SardMoreira/ImplicitFunction.lean",
+          "SardMoreira/LebesgueDensity.lean",
+          "SardMoreira/LocalEstimates.lean",
+          "SardMoreira/MeasureBallSemicontinuous.lean",
+          "SardMoreira/MeasureNNReal.lean",
+          "SardMoreira/NormedSpace.lean",
+          "SardMoreira/OuterMeasureDeriv.lean",
+          "SardMoreira/Unused.lean",
+          "SardMoreira/UpperLowerSemicontinuous.lean"
+        ],
+        "sha256": "ffa247621514baef129f0b7dba0a4069234ceb1bed9078a8295ac052f32ff1e0"
+      },
+      {
+        "directory": "SardMoreira/ToMathlib",
+        "file": "0002-SardMoreira-ToMathlib.patch",
+        "paths": [
+          "SardMoreira/ToMathlib/ImplicitParametric.lean"
+        ],
+        "sha256": "29542c4a502af3137f900123f5df6012d21334e472df612cb2a6d712303fa239"
+      }
+    ],
+    "schema": 1,
+    "scope": "Declaration passes on the original project; module extraction is disabled for reviewable patches.",
+    "source_manifest": {
+      ".github/workflows/blueprint.yml": "152f1ceb9d619f3dace0d56b2472b115bbfe57a07f82e1cb4a73ec45b480a568",
+      ".gitignore": "b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e",
+      ".pre-commit-config.yaml": "808b2679e7b9e2781eddcc34fe3b9933f46007a1b4c38092f2faf52ce5605571",
+      "LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "README.md": "cc393444d6553bbd16af2e7097fe198abd2d5c890be93429fbc5ee815059fae4",
+      "SardMoreira.lean": "dcf626fd1e047c551b4c32c3224863e896656df98544b88c078b2ccb285f9738",
+      "SardMoreira/Chart.lean": "5be80b9d5a7a17050e5ccdd31a1392b33d1106215bf418bf89abfd33f2d87ef2",
+      "SardMoreira/ChartEstimates.lean": "883dbc98251eb8a6c92fc93bec674a7cff99529a64a729cc8f596af990a8d2de",
+      "SardMoreira/ConstantRank.lean": "249da4cb3e8f3ea18d24bb6e60ad27c889524cf6a30bdf705fd121aad55771e0",
+      "SardMoreira/ContDiff.lean": "ac887124596cbebffb6d250e5771664bcb1dfa0c8b5ad0ea6ba54fa888456f59",
+      "SardMoreira/ContDiffMoreiraHolder.lean": "5dc687429a0441fa517fbac3e13b494cba5c59b70aef64feff8d28b4cafa0abf",
+      "SardMoreira/ContinuousMultilinearMap.lean": "0d1e5d5af3af509431e0f9e4e91d240572b90c370edba172a3b2d7e00e609e75",
+      "SardMoreira/ImplicitFunction.lean": "14f51f50cf7f74e1f22ece9755bdf7684a492a8745a60aaf5c56823a37fe61eb",
+      "SardMoreira/LebesgueDensity.lean": "0a5ea964b29f8601db3fcd0abedbebca8febde6a349d9df025928de114f81e36",
+      "SardMoreira/LinearAlgebra.lean": "6ee4ca1d7702191762aeb3b6d0af4e50866c82d04b83ecc6450634ff16f93f0b",
+      "SardMoreira/LocalEstimates.lean": "b013a37b3c22be753a014140185835f13f5122cf802a54bd34b66f9d5296de3d",
+      "SardMoreira/MainTheorem.lean": "a7e60a9fae8a9102464cdb1ec51f7101e67e8d2933ea78125d1fe9c6d2398eca",
+      "SardMoreira/MeasureBallSemicontinuous.lean": "6627918df7a3d1f31e8217bc619841f7d5515009fcc0d330d8cbe1af5290bb48",
+      "SardMoreira/MeasureComap.lean": "5faa01ba7bbb4db8db86a2bf4def8efd80c37eec1ac188f45afde872c401f75f",
+      "SardMoreira/MeasureNNReal.lean": "54965464f9e804578bbdea895839ea848da1c85380258b74efe76b36030ca215",
+      "SardMoreira/NormedSpace.lean": "fd60496ea2474a7247ee9ee26fe0cfc38607710de5a834a0294a84cf30347fdc",
+      "SardMoreira/OuterMeasureDeriv.lean": "5dc6a9faa5ab6d1653eda5265429e6f689fa5e383e974b9913b2f0adda9ed138",
+      "SardMoreira/ToMathlib/ContinuousLinearMap.lean": "3f3ddcf38f9fb84e494f53201874369a91c8291dce3df80f4cd7a014962a1838",
+      "SardMoreira/ToMathlib/ImplicitParametric.lean": "2f309cba2ed0cb6a5548e5d0f833bb086c7a07c733e3e8d8d79397a08cd126f8",
+      "SardMoreira/ToMathlib/README.org": "0c8a59bb6782c0f5104e731e2d17bed9e8965442ce814c26fa3e85725476796b",
+      "SardMoreira/UnifDoublingCover.lean": "d298905fe346ef0d9b33065cd004ebb9d2a5ed91f99b5f36addea2cc6e041ce3",
+      "SardMoreira/Unused.lean": "318e9c9c6125b28a59d71b6a4539f951353d575c12edaf933c22c30c0f213378",
+      "SardMoreira/UpperLowerSemicontinuous.lean": "28117faf2d1ebe08544cfdb126ae1fc943a4c667121ca962f358d8ee27f7247b",
+      "SardMoreira/WithRPowDist.lean": "0d0307191b63d3890d76aec45243699122767e3f168bb917d5c08865c5cef3cf",
+      "blueprint/src/blueprint.sty": "3b72cde0b170609cf60f78144966f642e0181142adf2a6063abfce559c465824",
+      "blueprint/src/content.tex": "df0eb17f3aba9c18bca5215f4539822f972f19324c1ed630174deea01acdd1fb",
+      "blueprint/src/extra_styles.css": "8a6de2b5e316c55a6497c16dc833cfc04f3ac24a87e27e60c517c9cc825da3f6",
+      "blueprint/src/latexmkrc": "1471f9ca62d893594661ec4424c4ec0d2f88828d3da2d2057de0b7a31dd813b6",
+      "blueprint/src/macros/common.tex": "ae55c3e636493d5bdec7a7f65ce5e942d8b1b67030fc08db90abfdb6fff213be",
+      "blueprint/src/macros/print.tex": "61558368db14f5dbd172e8d29b2afa39f7ccd087dd8dd9399433bfc47f1e14b5",
+      "blueprint/src/macros/web.tex": "d9808629571ca0f0a76449fc486df3a964702eba28ddd1a698fe6642aa4a621b",
+      "blueprint/src/plastex.cfg": "73023a4a63649958764544c480cbdef3ba8fafd37b4f529841ad6a4a706f339d",
+      "blueprint/src/print.tex": "ad2b8cb11de901e431c6e0841e98474c26ba6e6ea4323deffa33387cda770457",
+      "blueprint/src/web.tex": "fcfb3e81f576c17aacb9fa5f61c7c9e595a7c98bb630642f95f25a0ff0fe3195",
+      "home_page/404.html": "2ecc4c87548e466cc23e0dd6945c751ebd88d808d9ac28a419d983309f750a2d",
+      "home_page/Gemfile": "3bb25d756ec4ec8ba5d10c61638aeb87278f6b3e8d80237819913d43a58fb240",
+      "home_page/Gemfile.lock": "ea5f3327b28d56aa3d42f294ce2274089e448455baa2e43fbb8222a9f234496d",
+      "home_page/_config.yml": "e0c7fa014c2ad004e65d832d937383d7203cd4a3b11bf462d7b1c2016e3bf7c4",
+      "home_page/_include/mathjax.html": "47c45276bf458161d39a8cf85b5b6bc6117c872fee6bc2ffc85fd4e80ccb982c",
+      "home_page/_layouts/default.html": "59d4f13b1ec02fa1e923bdfd1c50f67e999577348ced3f403b854731af2afef2",
+      "home_page/assets/css/style.scss": "ff4541fc03c993f5b8569baddcb21e392b8f5a73ffd44468d26385ab420b0bd0",
+      "home_page/index.md": "f478c84d987b888414e8f983911f26e09b9c0b5cfdb178edf090cc58d0aef67e",
+      "lake-manifest.json": "635f4c9307938c803905f5a7d2cfe2fa97f4aedfb9398c3a2ba1ad4a73982775",
+      "lakefile.toml": "eac1565fca6076b36db886bdcba758d2743c6a7857079b5ee5ddf0c2cd177b54",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "source_plan_sha256": "dd53086e4a5dc15b6cf1890f1890024ce27149e7b6e86e1007968c7c633dee89"
+  },
+  "peak_rss_bytes": 9508634624,
+  "provenance_map_path": "${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/provenance-map.json",
+  "restores": [
+    {
+      "end": 4299,
+      "keys": [
+        [
+          "UniqueDiffOn",
+          "frequently_smallSets"
+        ]
+      ],
+      "module": "SardMoreira.Unused",
+      "reason": "trial 0039: candidate compiled inventory differs from its edit plan: ['SardMoreira.Unused']",
+      "start": 3925,
+      "whole": false
+    },
+    {
+      "end": 7528,
+      "keys": [
+        [
+          "OrderedFinpartition",
+          "length_eq_one_iff"
+        ]
+      ],
+      "module": "SardMoreira.Unused",
+      "reason": "trial 0034: build-modules failed, see 1796957907472130000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957907472130000-build-modules.log",
+      "start": 6930,
+      "whole": false
+    },
+    {
+      "end": 7771,
+      "keys": [
+        [
+          "OrderedFinpartition",
+          "length_eq_one_iff_exists"
+        ]
+      ],
+      "module": "SardMoreira.Unused",
+      "reason": "trial 0032: build-modules failed, see 1796957881700760000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957881700760000-build-modules.log",
+      "start": 7530,
+      "whole": false
+    },
+    {
+      "end": 8301,
+      "keys": [
+        [
+          "OrderedFinpartition",
+          "partSize_eq_iff_length_eq_one"
+        ]
+      ],
+      "module": "SardMoreira.Unused",
+      "reason": "trial 0030: candidate compiled inventory differs from its edit plan: ['SardMoreira.Unused']",
+      "start": 7773,
+      "whole": false
+    },
+    {
+      "end": 11563,
+      "keys": [
+        [
+          "MeasureTheory",
+          "Measure",
+          "outerMeasure_null_of_forall_le_mul_ae_null"
+        ]
+      ],
+      "module": "SardMoreira.OuterMeasureDeriv",
+      "reason": "trial 0045: candidate compiled inventory differs from its edit plan: ['SardMoreira.OuterMeasureDeriv']",
+      "start": 9686,
+      "whole": false
+    },
+    {
+      "end": 7738,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "eventually_apply_toOpenPartialHomeomorphRangeProdKer_symm_eq"
+        ]
+      ],
+      "module": "SardMoreira.ConstantRank",
+      "reason": "trial 0046: candidate compiled inventory differs from its edit plan: ['SardMoreira.ConstantRank']",
+      "start": 1913,
+      "whole": false
+    },
+    {
+      "end": 2157,
+      "keys": [
+        [
+          "Moreira2001",
+          "chartImplicitData_rightDeriv_apply_ker"
+        ],
+        [
+          "Moreira2001",
+          "chartImplicitData_rightDeriv_apply_ker",
+          "_proof_1"
+        ]
+      ],
+      "module": "SardMoreira.Chart",
+      "reason": "module failed; command recovery pending: trial 0011: build-modules failed, see 1796956658002508000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956658002508000-build-modules.log",
+      "start": 1694,
+      "whole": false
+    },
+    {
+      "end": 2970,
+      "keys": [
+        [
+          "Moreira2001",
+          "fderiv_implicitFunction_chartImplicitData_apply_mk_zero"
+        ]
+      ],
+      "module": "SardMoreira.Chart",
+      "reason": "module failed; command recovery pending: trial 0011: build-modules failed, see 1796956658002508000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956658002508000-build-modules.log",
+      "start": 2159,
+      "whole": false
+    },
+    {
+      "end": 2139,
+      "keys": [
+        [
+          "LinearMap",
+          "coprod_def"
+        ]
+      ],
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "reason": "module failed; command recovery pending: trial 0013: build-modules failed, see 1796956713079109000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956713079109000-build-modules.log",
+      "start": 2004,
+      "whole": false
+    },
+    {
+      "end": 8047,
+      "keys": [
+        [
+          "ImplicitFunctionData",
+          "rightDeriv_parametric_apply_ker'"
+        ]
+      ],
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "reason": "module failed; command recovery pending: trial 0013: build-modules failed, see 1796956713079109000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956713079109000-build-modules.log",
+      "start": 7489,
+      "whole": false
+    },
+    {
+      "end": 8672,
+      "keys": [
+        [
+          "ImplicitFunctionData",
+          "rightDeriv_parametric_apply_ker"
+        ],
+        [
+          "ImplicitFunctionData",
+          "rightDeriv_parametric_apply_ker",
+          "_proof_1"
+        ]
+      ],
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "reason": "module failed; command recovery pending: trial 0013: build-modules failed, see 1796956713079109000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956713079109000-build-modules.log",
+      "start": 8049,
+      "whole": false
+    },
+    {
+      "end": 9396,
+      "keys": [
+        [
+          "ImplicitFunctionData",
+          "fst_implicitFunction_parametric_eventuallyEq_fst_snd"
+        ]
+      ],
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "reason": "module failed; command recovery pending: trial 0013: build-modules failed, see 1796956713079109000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956713079109000-build-modules.log",
+      "start": 8674,
+      "whole": false
+    },
+    {
+      "end": 10064,
+      "keys": [
+        [
+          "ImplicitFunctionData",
+          "fst_implicitFunction_parametric_eventuallyEq_fst"
+        ]
+      ],
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "reason": "module failed; command recovery pending: trial 0013: build-modules failed, see 1796956713079109000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956713079109000-build-modules.log",
+      "start": 9398,
+      "whole": false
+    },
+    {
+      "end": 10734,
+      "keys": [
+        [
+          "ImplicitFunctionData",
+          "apply_implicitFunction_parametric_eventuallyEq_fst"
+        ]
+      ],
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "reason": "module failed; command recovery pending: trial 0013: build-modules failed, see 1796956713079109000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956713079109000-build-modules.log",
+      "start": 10066,
+      "whole": false
+    },
+    {
+      "end": 11407,
+      "keys": [
+        [
+          "ImplicitFunctionData",
+          "apply_implicitFunction_parametric_eventuallyEq_const"
+        ]
+      ],
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "reason": "module failed; command recovery pending: trial 0013: build-modules failed, see 1796956713079109000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796956713079109000-build-modules.log",
+      "start": 10736,
+      "whole": false
+    },
+    {
+      "end": 1181,
+      "keys": [
+        [
+          "absolutelyContinuous_volumeIoiPow_left"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 1012,
+      "whole": false
+    },
+    {
+      "end": 1915,
+      "keys": [
+        [
+          "MeasureTheory",
+          "Measure",
+          "AbsolutelyContinuous",
+          "comap"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 1183,
+      "whole": false
+    },
+    {
+      "end": 2490,
+      "keys": [
+        [
+          "MeasurableEmbedding",
+          "quasiMeasurePreserving_iff_comap"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 1917,
+      "whole": false
+    },
+    {
+      "end": 2786,
+      "keys": [
+        [
+          "MeasureTheory",
+          "QuasiMeasurePreserving",
+          "subtypeVal_volumeIoiPow"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 2492,
+      "whole": false
+    },
+    {
+      "end": 6385,
+      "keys": [
+        [
+          "exists_absolutelyContinuous_forall_pos_exists_lt_gt"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 4571,
+      "whole": false
+    },
+    {
+      "end": 18644,
+      "keys": [
+        [
+          "Metric",
+          "biInter_lt_rat_closedBall"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 18396,
+      "whole": false
+    },
+    {
+      "end": 26494,
+      "keys": [
+        [
+          "MeasurableSet",
+          "setOf_tendsto_measure_inter_closedBall_div"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 25515,
+      "whole": false
+    },
+    {
+      "end": 27411,
+      "keys": [
+        [
+          "Besicovitch",
+          "ae_tendsto_measure_sectl_inter_closedBall_div"
+        ]
+      ],
+      "module": "SardMoreira.LebesgueDensity",
+      "reason": "module failed; command recovery pending: trial 0017: candidate compiled inventory differs from its edit plan: ['SardMoreira.LebesgueDensity']",
+      "start": 26496,
+      "whole": false
+    },
+    {
+      "end": 6302,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "toOpenPartialHomeomorphProd_apply"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 6171,
+      "whole": false
+    },
+    {
+      "end": 7018,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "toOpenPartialHomeomorphProd_symm_apply_self"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 6759,
+      "whole": false
+    },
+    {
+      "end": 7462,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "apply_apply_toOpenPartialHomeomorphProd_symm"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 7020,
+      "whole": false
+    },
+    {
+      "end": 7763,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "apply_toOpenPartialHomeomorphProd_symm"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 7464,
+      "whole": false
+    },
+    {
+      "end": 8816,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "hasStrictFDerivAt_toOpenPartialHomeomorphProd_symm"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 8255,
+      "whole": false
+    },
+    {
+      "end": 9554,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "hasStrictFDerivAt_comp_toOpenPartialHomeomorphProd_symm"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 8818,
+      "whole": false
+    },
+    {
+      "end": 11113,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "toOpenPartialHomeomorphRangeProdKer_eq_prod"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 10792,
+      "whole": false
+    },
+    {
+      "end": 11568,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "toOpenPartialHomeomorphRangeProdKer_apply"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 11363,
+      "whole": false
+    },
+    {
+      "end": 11750,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "toOpenPartialHomeomorphRangeProdKer_apply_fst"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 11570,
+      "whole": false
+    },
+    {
+      "end": 11920,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "toOpenPartialHomeomorphRangeProdKer_apply_snd"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 11752,
+      "whole": false
+    },
+    {
+      "end": 12386,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "hasStrictFDerivAt_toOpenPartialHomeomorphRangeProdKer"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 12107,
+      "whole": false
+    },
+    {
+      "end": 13371,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "prodEquivOfIsTopCompl_symm_apply_toOpenPartialHomeomorphRangeProdKer_symm"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 12599,
+      "whole": false
+    },
+    {
+      "end": 13996,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "hasStrictFDerivAt_projectionOntoL_toOpenPartialHomeomorphRangeProdKer_symm"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 13373,
+      "whole": false
+    },
+    {
+      "end": 14584,
+      "keys": [
+        [
+          "ContinuousLinearMap",
+          "FredholmPackage",
+          "isTopCompl_range"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 14475,
+      "whole": false
+    },
+    {
+      "end": 14690,
+      "keys": [
+        [
+          "ContinuousLinearMap",
+          "FredholmPackage",
+          "isTopCompl_ker"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 14586,
+      "whole": false
+    },
+    {
+      "end": 15890,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "toOpenPartialHomeomorphOfFredholmPackage_eq"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 15580,
+      "whole": false
+    },
+    {
+      "end": 18384,
+      "keys": [
+        [
+          "HasStrictFDerivAt",
+          "exists_eq_add_of_ker_eq_bot"
+        ]
+      ],
+      "module": "SardMoreira.ImplicitFunction",
+      "reason": "module failed; command recovery pending: trial 0022: build-modules failed, see 1796957377859884000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957377859884000-build-modules.log",
+      "start": 16269,
+      "whole": false
+    },
+    {
+      "end": 1122,
+      "keys": [
+        [
+          "fderiv_curry"
+        ]
+      ],
+      "module": "SardMoreira.ContDiff",
+      "reason": "module failed; command recovery pending: trial 0025: build-modules failed, see 1796957508034715000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957508034715000-build-modules.log",
+      "start": 922,
+      "whole": false
+    },
+    {
+      "end": 1462,
+      "keys": [
+        [
+          "ContDiffOn",
+          "continuousAt_iteratedFDerivWithin"
+        ]
+      ],
+      "module": "SardMoreira.ContDiff",
+      "reason": "module failed; command recovery pending: trial 0025: build-modules failed, see 1796957508034715000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957508034715000-build-modules.log",
+      "start": 1194,
+      "whole": false
+    },
+    {
+      "end": 5597,
+      "keys": [
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_1"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_10"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_11"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_12"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_13"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_14"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_15"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_16"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_17"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_18"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_19"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_2"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_20"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_21"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_22"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_23"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_24"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_25"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_26"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_27"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_28"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_29"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_3"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_30"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_31"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_4"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_5"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_6"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_7"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_8"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "_proof_9"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "eq_1"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "eq_def"
+        ],
+        [
+          "FormalMultilinearSeries",
+          "taylorLeftInv",
+          "induct_unfolding"
+        ]
+      ],
+      "module": "SardMoreira.ContDiff",
+      "reason": "module failed; command recovery pending: trial 0025: build-modules failed, see 1796957508034715000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957508034715000-build-modules.log",
+      "start": 5149,
+      "whole": false
+    },
+    {
+      "end": 7847,
+      "keys": [
+        [
+          "OpenPartialHomeomorph",
+          "injective_fderiv_symm"
+        ]
+      ],
+      "module": "SardMoreira.ContDiff",
+      "reason": "module failed; command recovery pending: trial 0025: build-modules failed, see 1796957508034715000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957508034715000-build-modules.log",
+      "start": 7594,
+      "whole": false
+    },
+    {
+      "end": 11443,
+      "keys": [
+        [
+          "OpenPartialHomeomorph",
+          "iteratedFDeriv_symm_eq_taylorLeftInv"
+        ]
+      ],
+      "module": "SardMoreira.ContDiff",
+      "reason": "module failed; command recovery pending: trial 0025: build-modules failed, see 1796957508034715000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957508034715000-build-modules.log",
+      "start": 10497,
+      "whole": false
+    },
+    {
+      "end": 12522,
+      "keys": [
+        [
+          "FormalMultilinearSeries",
+          "compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_isBigO"
+        ]
+      ],
+      "module": "SardMoreira.ContDiff",
+      "reason": "module failed; command recovery pending: trial 0025: build-modules failed, see 1796957508034715000-build-modules.log; log ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/passes/sweep-01/evidence/1796957508034715000-build-modules.log",
+      "start": 11664,
+      "whole": false
+    }
+  ],
+  "resume_command": "proof-reducer trim https://github.com/urkud/SardMoreira.git@2786449df1be8e744079aec91b2fdc7e9715264b --target dimH_image_le_sardMoreiraBound_of_finrank_le --out ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget --resume --jobs 3 --memory-gib 30 --max-seconds 43200 --build-growth-bytes 16000000000 --emit-patches ${RUN_VOLUME}/stage1-runs/v02-1210/outreach/SardMoreira-patches-full-budget --toolchain-dir ${RUN_VOLUME}/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64",
+  "schema": 1,
+  "status": "done",
+  "target": [
+    "dimH_image_le_sardMoreiraBound_of_finrank_le"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "wall_seconds": 5634.421860933304
+}

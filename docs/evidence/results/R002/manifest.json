@@ -1,0 +1,98 @@
+{
+  "entries": [
+    {
+      "bytes": 449,
+      "original_gzip_layers": 0,
+      "original_sha256": "d3055e9e18cc468675bd88a51db9ac6af207b70dc15ee6ecac55ef5bc3dcfa9b",
+      "path": "spec.json",
+      "redactions": {},
+      "rendered_sha256": "d3055e9e18cc468675bd88a51db9ac6af207b70dc15ee6ecac55ef5bc3dcfa9b",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 213,
+      "original_gzip_layers": 0,
+      "original_sha256": "73647e6223deaa8a5ce90f49569a374fd1cbd406ada5eebe238752e09d355c4f",
+      "path": "report.json",
+      "redactions": {},
+      "rendered_sha256": "73647e6223deaa8a5ce90f49569a374fd1cbd406ada5eebe238752e09d355c4f",
+      "source": "curated measurement from linked receipts"
+    },
+    {
+      "bytes": 1759,
+      "original_gzip_layers": 0,
+      "original_sha256": "aee6341de07c3a394203eaff6fcabb28c80327b62b015cf04847cd9316db309f",
+      "path": "raw-spec.json",
+      "redactions": {},
+      "rendered_sha256": "aee6341de07c3a394203eaff6fcabb28c80327b62b015cf04847cd9316db309f",
+      "source": "spec.json"
+    },
+    {
+      "bytes": 51594,
+      "original_gzip_layers": 0,
+      "original_sha256": "51815b54b230811d4eb0054eeac69c5dfffe6a6e99c7b1e23b6f04ec3920bec4",
+      "path": "gate.json",
+      "redactions": {},
+      "rendered_sha256": "51815b54b230811d4eb0054eeac69c5dfffe6a6e99c7b1e23b6f04ec3920bec4",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 4904,
+      "original_gzip_layers": 0,
+      "original_sha256": "7ecaf336ce8694f5d5d801f564963108b4586ef4f59959b1a18c735d6b81cd78",
+      "path": "size.json",
+      "redactions": {},
+      "rendered_sha256": "7ecaf336ce8694f5d5d801f564963108b4586ef4f59959b1a18c735d6b81cd78",
+      "source": "size.json"
+    },
+    {
+      "bytes": 355485,
+      "original_gzip_layers": 1,
+      "original_sha256": "7a92e7a2bc703088b2a77756fdad9626afdb8c96cf9a0dbbb9300a25ee3a3411",
+      "path": "receipts.json",
+      "redactions": {},
+      "rendered_sha256": "dbb89e4add955104ae775359e7fedea9355984ea6834e6ee5fca1d81f99d7232",
+      "source": "receipts.json.gz"
+    },
+    {
+      "bytes": 48502,
+      "original_gzip_layers": 0,
+      "original_sha256": "4c9f643d3b71aac2236e50c0f629d433a6a5de12da316082d7ccd27133ba1a17",
+      "path": "plan.json",
+      "redactions": {},
+      "rendered_sha256": "4c9f643d3b71aac2236e50c0f629d433a6a5de12da316082d7ccd27133ba1a17",
+      "source": "plan.json"
+    },
+    {
+      "bytes": 26330,
+      "original_gzip_layers": 0,
+      "original_sha256": "d527eb10044473838615763500994add8885e35c281c515d8cf0cc76fba952c5",
+      "path": "independent-validation.json",
+      "redactions": {},
+      "rendered_sha256": "d527eb10044473838615763500994add8885e35c281c515d8cf0cc76fba952c5",
+      "source": "independent-result-validation.json"
+    },
+    {
+      "bytes": 11357,
+      "original_gzip_layers": 0,
+      "original_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "path": "CORPUS-LICENSE.txt",
+      "redactions": {},
+      "rendered_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "LICENSE"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R002",
+  "schema": 1,
+  "tier": "accepted kernel",
+  "title": "Readable GRH, Stage 1"
+}

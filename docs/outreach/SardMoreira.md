@@ -27,7 +27,7 @@ Compiler certification passed on all five CI pins, including the two current-mai
 |---|---|---:|---|---:|
 | report | complete | 68 | baseline kernel; proposals unverified | 2965.233 |
 | initial trim | unchanged source; no rebuild trials | 0 accepted | kernel, including empty patch set | 2659.610 |
-| default-budget trim | running | not yet accepted | pending | pending |
+| default-budget trim | complete | 68 accepted | kernel, including complete patched input | 5634.422 |
 
 The historical list and current report share 44 names; 167 historical names are absent from this report and 24 current names are new to that list. This is a cross-commit diagnostic comparison, not a deletion-build claim.
 
@@ -37,4 +37,20 @@ Of the historical 211 names, 112 still appear in current root-package compiled r
 
 The first trim completed the kernel gates on unchanged source: 0 accepted commands and 0 patches. It performed **0 deletion rebuilds**. There were 75 sweep withdrawals and 68 reference-A withdrawals on time admission, not compiler/proof failure. The selected budget was below the tool's fixed rebuild-plus-gate reserve. This does not refute the 68 diagnostic candidates. The command took 2659.610 seconds with 9229860864 bytes peak RSS. [Receipts and finding](SardMoreira.short-budget.json).
 
-A corrective run started after the RH report exited, with the normal 43,200-second budget and the same source commit, target, compiler, source transforms and mandatory gates. The earlier result and every receipt remain. This budget correction is an operator intervention; no accepted saving is claimed for the retry until its patch gate completes.
+The corrective run used the normal 43,200-second budget, with the same source commit, target, compiler, transforms and mandatory gates. It completed without an intervention during the command. The earlier result and every receipt remain; choosing a corrective budget is a disclosed operator intervention.
+
+## Final gated patches (R010)
+
+| Step | Source commands accepted | Source lines | LeanLean tokens | Compiled records | Rebuilds |
+|---|---:|---:|---:|---:|---:|
+| Baseline, original root package | — | 3,823 | 43,385 | 655 | — |
+| Sweep | 29 | 3,664 | 41,166 | 626 | 48 |
+| Reference A / generated audit | 39 more | 3,247 | 36,148 | 573 | 2 |
+
+The accepted source reduction is 68 commands / 576 lines / 7,237 tokens (16.68%) / 82 net compiled records. All 23 original source modules remain; 14 source files change in two patches, one for `SardMoreira` and one for `SardMoreira/ToMathlib`. Both independently apply to the pinned input, and the complete series passes build, stock kernel replay, axiom audit, exact target-statement diff and source-exact/generated-audit inventory. Final emitted-project gates also pass. Its extra import-only root is excluded from source savings. These are original-package patch-mode counts, not a module-extraction percentage.
+
+The completed command took 5634.422 seconds and peaked at 9,508,634,624 bytes RSS. The report records 46 phase withdrawal entries; these are not a count of ultimately necessary commands. The sweep reached its 48-rebuild cap after accepting 29 of 75 proposals; reference A subsequently accepted 39 of the remaining 46, leaving seven retained. No source proof or statement was hand-edited.
+
+Accepted source names overlap 44 of the historical 211. The final accepted set has 0 diagnostic names not accepted and 0 accepted names outside the diagnostic list. Generated-record changes use a different unit and are not silently added to that name comparison. [Accepted names](SardMoreira.accepted.json), [final report](SardMoreira.trim.json), [patch gate summary](SardMoreira.patches.json). Evidence and the patch series are attached to result R010 at the v0.2.0 release; nothing was posted upstream.
+
+Operator actions for this corpus: one immutable-runtime coordinator handoff after the original report (no source edit or report restart), and one retry after the caller selected an insufficient budget. The corrective command itself was unattended.

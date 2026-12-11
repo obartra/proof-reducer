@@ -29,7 +29,7 @@ python3.13 stage2/run.py exec audit python3.13 stage2/audit.py
 
 Paths to current links, frozen Stage 1 import databases and installed toolchains
 are explicit in `prepare.py`, `analyze.py`, and `run.py`. Reproduce the pinned
-results in `docs/STAGE2-MEASURE.md`, rather than a newer current link. `audit.py`
+results in `docs/history/STAGE2-MEASURE.md`, rather than a newer current link. `audit.py`
 exports evidence to the dated repository directory; use a separate worktree for
 a reproduction so that published evidence is preserved.
 

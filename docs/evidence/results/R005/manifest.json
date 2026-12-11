@@ -1,0 +1,77 @@
+{
+  "entries": [
+    {
+      "bytes": 830,
+      "original_gzip_layers": 0,
+      "original_sha256": "56e79fbca7139bb34e59233527e924beb0201fe899142a467f6e90e6cde7088f",
+      "path": "spec.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "41b3ff92b7da99d3e963a2513a6db47dfb50bb09df672766d9b184a973c8ebfa",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 40468,
+      "original_gzip_layers": 0,
+      "original_sha256": "0da66378ce87ef72576313ec9ca08382705e0d9d220aeadbff9a9aff6c5955ae",
+      "path": "report.json",
+      "redactions": {
+        "personal_path": 50
+      },
+      "rendered_sha256": "6e2a9259df5a1d07f335f9562f1f42122dcd9bd3c0031a896f3afa0ff1b3423a",
+      "source": "retained report"
+    },
+    {
+      "bytes": 7671,
+      "original_gzip_layers": 0,
+      "original_sha256": "77471edc8c9ae2dabeeb72b62fa8db082223d56b1d91bf1ec91bf642a37aa5ea",
+      "path": "gate.json",
+      "redactions": {
+        "personal_path": 4
+      },
+      "rendered_sha256": "5a222a4b2940b6da86f455cf5f4a7fa54e26740b4f67ef4973fc608fffba8b2d",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 1393,
+      "original_gzip_layers": 0,
+      "original_sha256": "e3a1d608c8baed23060e7b840e006dc811cfc2f24b3b9f182d75ac16ee766efe",
+      "path": "size.json",
+      "redactions": {},
+      "rendered_sha256": "e3a1d608c8baed23060e7b840e006dc811cfc2f24b3b9f182d75ac16ee766efe",
+      "source": "size.json"
+    },
+    {
+      "bytes": 1209,
+      "original_gzip_layers": 0,
+      "original_sha256": "c250236977598eb6d6be1e2994f8b635d53ece7bf2fab9b35d0bb9d267e30d8f",
+      "path": "receipts/output-config-provenance.json",
+      "redactions": {},
+      "rendered_sha256": "c250236977598eb6d6be1e2994f8b635d53ece7bf2fab9b35d0bb9d267e30d8f",
+      "source": "output-config-provenance.json"
+    },
+    {
+      "bytes": 11357,
+      "original_gzip_layers": 0,
+      "original_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "path": "CORPUS-LICENSE.txt",
+      "redactions": {},
+      "rendered_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "LICENSE"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R005",
+  "schema": 1,
+  "tier": "kernel",
+  "title": "Batteries human control"
+}

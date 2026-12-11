@@ -36,6 +36,39 @@ class ReleaseExportFixtures(unittest.TestCase):
         self.assertTrue(release.readme(files).startswith('# proof-reducer v0.1'))
         self.assertIn('proof-reducer trim PROJECT',release.readme(files))
 
+    def test_organized_public_readme_does_not_require_working_reports(self):
+        files={'README.md':b'# proof-reducer\n\nSee docs/RESULTS.md and docs/GATE.md.\n',
+               'docs/RESULTS.md':b'# Results\n'}
+        self.assertEqual(release.readme(files),files['README.md'].decode())
+        text=release.readme(files,dict(checked_modules=8171,required_modules=146440,observed_utc='2026-12-10T14:36:27Z'))
+        self.assertIn('8171/146440',text)
+        self.assertIn('remains pending',text)
+        self.assertNotIn('## Stage 1',text)
+
+    def test_export_organized_tree_keeps_front_page_and_public_metadata(self):
+        import os, json, subprocess, tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);repo=root/'repo';repo.mkdir();(repo/'docs').mkdir()
+            files={'README.md':'# Tool\n\nCurrent user documentation.\n','docs/RESULTS.md':'# Results\n',
+                   'LICENSE':'Apache License 2.0\n','NOTICE':'Tool notice\n','CITATION.cff':'cff-version: 1.2.0\n',
+                   'CHANGELOG.md':'# Changelog\n','CONTRIBUTING.md':'# Contributing\n','EXPORT-MANIFEST.json':'{"old": true}\n'}
+            for name,text in files.items():(repo/name).write_text(text)
+            env=dict(os.environ,GIT_AUTHOR_NAME='Fixture',GIT_AUTHOR_EMAIL='',GIT_COMMITTER_NAME='Fixture',GIT_COMMITTER_EMAIL='')
+            for args in (['init','-q'],['add','.'],['-c','core.hooksPath=/dev/null','commit','-qm','fixture']):
+                subprocess.run(['git',*args],cwd=repo,env=env,check=True)
+            policy=root/'policy.json';policy.write_text('{"excluded_identifiers": []}')
+            class Guard:
+                def check(self,*args,**kwargs):pass
+            with patch('stage1.volume_guard.active',return_value=Guard()):
+                result=release.export(repo,'HEAD',root/'out',policy,root/'report.json')
+            self.assertEqual((root/'out/README.md').read_text(),files['README.md'])
+            self.assertEqual((root/'out/CITATION.cff').read_text(),files['CITATION.cff'])
+            self.assertEqual(result['remaining_findings'],[])
+            self.assertEqual(result['commits'],1)
+            manifest=json.loads((root/'out/EXPORT-MANIFEST.json').read_text())
+            self.assertIn('source_commit',manifest);self.assertNotIn('old',manifest)
+
     def test_scanner_does_not_rewrite_its_own_patterns(self):
         import ast
         source=Path(release.__file__).read_text();clean,_=release.sanitize(source,[])

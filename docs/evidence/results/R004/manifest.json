@@ -1,0 +1,77 @@
+{
+  "entries": [
+    {
+      "bytes": 8011,
+      "original_gzip_layers": 0,
+      "original_sha256": "85ead76b30e24b0f2a2d7cce0ed04e4f9fc96907e10b06964d8cf0c63514bcaa",
+      "path": "spec.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "1421244f8291e9a5ff3f201e6cccb11f9480f21d583cf9e1588d9661c0440a5d",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 592451,
+      "original_gzip_layers": 0,
+      "original_sha256": "fad3bd3dc34f2b7f298db8e25c3722b52e85beb4c4ce2eebb09eb0dec8c371fa",
+      "path": "report.json",
+      "redactions": {
+        "personal_path": 404
+      },
+      "rendered_sha256": "b8458cb9dee3c45ce3b648d407c77ed172452f1d80456adaef0daef377f89a11",
+      "source": "retained report"
+    },
+    {
+      "bytes": 17949,
+      "original_gzip_layers": 0,
+      "original_sha256": "333a517fb05a94fdd1844e2d1d2af37a465569a44859000b03e3e616244278af",
+      "path": "gate.json",
+      "redactions": {
+        "personal_path": 4
+      },
+      "rendered_sha256": "1f5544e84c7c9b5898c8fe58d5b2eb037ee95610c6fd157f909644e2df4f8971",
+      "source": "gate.json"
+    },
+    {
+      "bytes": 1435,
+      "original_gzip_layers": 0,
+      "original_sha256": "deee639f09b97a73e13235b22ba39102ec480028ba60760cd3e1f46280f9b4af",
+      "path": "size.json",
+      "redactions": {},
+      "rendered_sha256": "deee639f09b97a73e13235b22ba39102ec480028ba60760cd3e1f46280f9b4af",
+      "source": "size.json"
+    },
+    {
+      "bytes": 137608,
+      "original_gzip_layers": 0,
+      "original_sha256": "cb96a846aa0026db479f1089d90aacf082d1b1b4bed444706c2eeb6edaacbf7a",
+      "path": "receipts/output-config-provenance.json",
+      "redactions": {},
+      "rendered_sha256": "cb96a846aa0026db479f1089d90aacf082d1b1b4bed444706c2eeb6edaacbf7a",
+      "source": "output-config-provenance.json"
+    },
+    {
+      "bytes": 1687,
+      "original_gzip_layers": 0,
+      "original_sha256": "0ea74c19e0f5ec47eb1124b1aadccc688a29c58bbe7e207d0b5b465aba551c73",
+      "path": "CORPUS-LICENSE.txt",
+      "redactions": {},
+      "rendered_sha256": "0ea74c19e0f5ec47eb1124b1aadccc688a29c58bbe7e207d0b5b465aba551c73",
+      "source": "LICENSE"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R004",
+  "schema": 1,
+  "tier": "kernel",
+  "title": "DeepMind symbolic security"
+}

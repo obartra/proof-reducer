@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "release": "v0.2.0",
+  "results": [
+    {
+      "id": "R001",
+      "title": "openai/math Nonvanishing, Stage 1",
+      "tier": "accepted kernel",
+      "asset": "R001-evidence.tar.gz",
+      "asset_sha256": "71b8163d51342de0b5513979fd2fda7e76337542f43bc1b23718095c17c77936",
+      "asset_bytes": 307215,
+      "manifest_sha256": "4f10cc1e47d02d2f353c6f249bf9f1decd5b2f1cf06e4a1b10365f1a354d4510",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R001-evidence.tar.gz"
+    },
+    {
+      "id": "R002",
+      "title": "Readable GRH, Stage 1",
+      "tier": "accepted kernel",
+      "asset": "R002-evidence.tar.gz",
+      "asset_sha256": "d5d25a259d9631b37ca1436098dd5a9ca22712ee6e9a0d5687657476e8772196",
+      "asset_bytes": 62030,
+      "manifest_sha256": "3499d1fe681138bd05e4c79bb41c2eec8831a8cc0632d72e4f65537e2ef21a7b",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R002-evidence.tar.gz"
+    },
+    {
+      "id": "R003",
+      "title": "Anthropic zeta23",
+      "tier": "kernel",
+      "asset": "R003-evidence.tar.gz",
+      "asset_sha256": "4716d1aeb6fdd3d314316ba7640080e0e96945b7d9554f4d501afed3bd41a9f4",
+      "asset_bytes": 35084,
+      "manifest_sha256": "501686efa70132a7942985ec490a7ed9509795152085d25be84c91a1f24667ec",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R003-evidence.tar.gz"
+    },
+    {
+      "id": "R004",
+      "title": "DeepMind symbolic security",
+      "tier": "kernel",
+      "asset": "R004-evidence.tar.gz",
+      "asset_sha256": "e378b731dd237c611d74a011c2a249f6af957f76641bde8d495d03633b060223",
+      "asset_bytes": 66744,
+      "manifest_sha256": "832536107c64d49645b1c2f13abbfe807b9b414dd7fe119da74c504fa4ef5bc0",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R004-evidence.tar.gz"
+    },
+    {
+      "id": "R005",
+      "title": "Batteries human control",
+      "tier": "kernel",
+      "asset": "R005-evidence.tar.gz",
+      "asset_sha256": "fbc2d5e9429bb37ebadaada30dd5840e82007fe4886cb05a4ecf389dbbe859aa",
+      "asset_bytes": 11306,
+      "manifest_sha256": "4a3da5516fa4cef7f78454ed2f9c9b4c85afc7d711b553c920a38179f300cead",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R005-evidence.tar.gz"
+    },
+    {
+      "id": "R006",
+      "title": "RH archive source-constant module upper bound",
+      "tier": "measurement only; no removal gate",
+      "asset": "R006-evidence.tar.gz",
+      "asset_sha256": "e7afcba7faa0c5b15326c84deb0d3c5300a0101371111128565f54a8aec3e845",
+      "asset_bytes": 4325,
+      "manifest_sha256": "7efdbbb64387a934704a59b0f67f1cfc008e8be1a7c580cffd8f97948bcaafb0",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R006-evidence.tar.gz"
+    },
+    {
+      "id": "R007",
+      "title": "RH archive A005 component result",
+      "tier": "rebuilt-kernel",
+      "asset": "R007-evidence.tar.gz",
+      "asset_sha256": "b39316e877db7e27b1e43051357f7e869cab15d5dbd25c66ee18b6c153b1a06e",
+      "asset_bytes": 1539439,
+      "manifest_sha256": "da074b0ce8a8fa12f6171082fe183e58c0b9ae194da3366e1cdf0b003436282e",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R007-evidence.tar.gz"
+    },
+    {
+      "id": "R008",
+      "title": "nonvanishing experimental Stage 2 cumulative result",
+      "tier": "kernel; experimental folding, not trim",
+      "asset": "R008-evidence.tar.gz",
+      "asset_sha256": "53b95248ae04eca0fbc07cfa4079b617f203024e95625e7f9dbccbc430140927",
+      "asset_bytes": 12174,
+      "manifest_sha256": "1f3a46bd26191c9f3990daa4313cde1546b414853dbcd0e8527c71a6eeab5bfe",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R008-evidence.tar.gz"
+    },
+    {
+      "id": "R009",
+      "title": "grh experimental Stage 2 cumulative result",
+      "tier": "kernel; experimental folding, not trim",
+      "asset": "R009-evidence.tar.gz",
+      "asset_sha256": "25c3eca95e931751b0a17735b64f69932fbb9389abc2ba3da09630f90ea00cc4",
+      "asset_bytes": 18662,
+      "manifest_sha256": "c632044d50da6ab5969dc381438b2c3fb45a24e31f5efdbe94132d4433e47a28",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R009-evidence.tar.gz"
+    },
+    {
+      "id": "R010",
+      "title": "SardMoreira current-main gated directory patches",
+      "tier": "kernel",
+      "asset": "R010-evidence.tar.gz",
+      "asset_sha256": "afc6d114193109dd3e3dda632cf99fe8105dbe57c715d54f1a216264650ab40a",
+      "asset_bytes": 56810,
+      "manifest_sha256": "efe672e845a7552ab7fb1bfd26037570ba9a15ac3cd678c18ab023530ca9eed1",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R010-evidence.tar.gz"
+    },
+    {
+      "id": "R011",
+      "title": "Community riemann-hypothesis current-main outreach failure",
+      "tier": "failed baseline; no candidate gate",
+      "asset": "R011-evidence.tar.gz",
+      "asset_sha256": "45954e9e4af6fcad4ed9befdc12b61ceb6cf276fbdf7b08343d8bfe290257f0f",
+      "asset_bytes": 4963,
+      "manifest_sha256": "eaf04f41d413cb9b49e9e680f24d7deac089ed20ca1b1ee76a82771261154430",
+      "release_url": "https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R011-evidence.tar.gz"
+    }
+  ]
+}

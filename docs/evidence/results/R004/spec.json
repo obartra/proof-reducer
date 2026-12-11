@@ -1,0 +1,252 @@
+{
+  "checkpoint_sha256": "357cae654e36a69b342ecc73eae65e53182d837d95f82df258545c23736eb35f",
+  "commit": "72cffaefbd014bdc9dea1765251eb851cf02914a",
+  "compiler": "leanprover/lean4:v4.35.0",
+  "dependency_manifest": {
+    "fixedToolchain": false,
+    "lakeDir": ".lake",
+    "name": "\u00abcrypto-verification\u00bb",
+    "packages": [
+      {
+        "configFile": "lakefile.toml",
+        "inherited": false,
+        "inputRev": "v4.35.0",
+        "manifestFile": "lake-manifest.json",
+        "name": "dylean",
+        "rev": "113edd274418290b85c585778f2a1c5a2b20e032",
+        "scope": "",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/BobDyLean/dylean"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "inherited": false,
+        "inputRev": "88efe9715a9fa9e7d89635c38cf70259836766c2",
+        "manifestFile": "lake-manifest.json",
+        "name": "VCVio",
+        "rev": "88efe9715a9fa9e7d89635c38cf70259836766c2",
+        "scope": "",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/Verified-zkEVM/VCVio"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "copy": false,
+        "dir": "arm64-semantics/VerifiedLibraries",
+        "inherited": false,
+        "manifestFile": "lake-manifest.json",
+        "name": "\u00abverified-libraries\u00bb",
+        "scope": "",
+        "type": "path"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "copy": false,
+        "dir": "arm64-semantics",
+        "inherited": false,
+        "manifestFile": "lake-manifest.json",
+        "name": "\u00abarm64-semantics\u00bb",
+        "scope": "",
+        "type": "path"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "copy": false,
+        "dir": "scripts/lake-facets",
+        "inherited": false,
+        "manifestFile": "lake-manifest.json",
+        "name": "\u00abcv-input-facet\u00bb",
+        "scope": "",
+        "type": "path"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "inherited": true,
+        "inputRev": "v4.35.0",
+        "manifestFile": "lake-manifest.json",
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "ef4c157b3c6775fb55864303d96f9b400428d5f0",
+        "manifestFile": "lake-manifest.json",
+        "name": "PolyFun",
+        "rev": "ef4c157b3c6775fb55864303d96f9b400428d5f0",
+        "scope": "",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/Verified-zkEVM/PolyFun"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "copy": false,
+        "dir": "arm64-semantics/ProofLib",
+        "inherited": true,
+        "manifestFile": "lake-manifest.json",
+        "name": "prooflib",
+        "scope": "",
+        "type": "path"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "copy": false,
+        "dir": "arm64-semantics/Arm64",
+        "inherited": true,
+        "manifestFile": "lake-manifest.json",
+        "name": "arm64",
+        "scope": "",
+        "type": "path"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "copy": false,
+        "dir": "arm64-semantics/Arm64/Testing",
+        "inherited": true,
+        "manifestFile": "lake-manifest.json",
+        "name": "\u00abarm64-testing\u00bb",
+        "scope": "",
+        "type": "path"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "copy": false,
+        "dir": "scripts/lake-facets/leaf",
+        "inherited": true,
+        "manifestFile": "lake-manifest.json",
+        "name": "\u00abcv-input-facet-leaf\u00bb",
+        "scope": "",
+        "type": "path"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "configFile": "lakefile.lean",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "master",
+        "manifestFile": "lake-manifest.json",
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "master",
+        "manifestFile": "lake-manifest.json",
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "main",
+        "manifestFile": "lake-manifest.json",
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "scope": "leanprover-community",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "v4.35.0",
+        "manifestFile": "lake-manifest.json",
+        "name": "cslib",
+        "rev": "5b56df99362532c46e1175381fbbdd755bd56030",
+        "scope": "leanprover",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover/cslib"
+      },
+      {
+        "configFile": "lakefile.toml",
+        "inherited": true,
+        "inputRev": "v4.35.0",
+        "manifestFile": "lake-manifest.json",
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "scope": "leanprover",
+        "subDir": null,
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      }
+    ],
+    "packagesDir": ".lake/packages",
+    "version": "1.3.0"
+  },
+  "identity": {
+    "input": "${RUN_VOLUME}/stage1-runs/v01-validation-1213/inputs/code-verification",
+    "jobs": 3,
+    "memory_gib": 30,
+    "subdir": "",
+    "targets": [
+      "Proven.ForwardSecrecy.forward_secrecy"
+    ]
+  },
+  "repository": "google-deepmind/code-verification",
+  "reproduce": "proof-reducer trim https://github.com/google-deepmind/code-verification.git@72cffaefbd014bdc9dea1765251eb851cf02914a --target Proven.ForwardSecrecy.forward_secrecy --out ./result",
+  "subdir": ""
+}

@@ -1,0 +1,128 @@
+{
+  "entries": [
+    {
+      "bytes": 470,
+      "original_gzip_layers": 0,
+      "original_sha256": "dded60ccf831204fa83b0ef3d0405c11e3aaa4a647b972f06b55adb4c13a880e",
+      "path": "spec.json",
+      "redactions": {},
+      "rendered_sha256": "dded60ccf831204fa83b0ef3d0405c11e3aaa4a647b972f06b55adb4c13a880e",
+      "source": "curated spec; embedded raw-spec hashes retain their original meaning"
+    },
+    {
+      "bytes": 194,
+      "original_gzip_layers": 0,
+      "original_sha256": "e24e2153d9c0ccc83a75f25464a9503f80ee1c3156c398dfa6785f0dc9183b0e",
+      "path": "report.json",
+      "redactions": {},
+      "rendered_sha256": "e24e2153d9c0ccc83a75f25464a9503f80ee1c3156c398dfa6785f0dc9183b0e",
+      "source": "curated measurement from linked receipts"
+    },
+    {
+      "bytes": 58077,
+      "original_gzip_layers": 0,
+      "original_sha256": "cc960bfd63d42dffa6a7873eab351d108a41607e1385ca9290e78d4046d4da30",
+      "path": "receipts/plan.json",
+      "redactions": {},
+      "rendered_sha256": "cc960bfd63d42dffa6a7873eab351d108a41607e1385ca9290e78d4046d4da30",
+      "source": "plan.json"
+    },
+    {
+      "bytes": 667,
+      "original_gzip_layers": 0,
+      "original_sha256": "e1efb73e78358b9f32ef43178eb71683aadd37c315ad69cd86fc22fbfc589dfc",
+      "path": "receipts/source-reference-admission.json",
+      "redactions": {
+        "personal_path": 1
+      },
+      "rendered_sha256": "0925374879fdf79b431f0a868d5c60f5583407c54ccbf25417eb508d3de54db6",
+      "source": "source-reference-admission.json"
+    },
+    {
+      "bytes": 5584603,
+      "original_gzip_layers": 0,
+      "original_sha256": "691b6965daad6e3a0466f83cc96b12284b3cb34d73e2db5a29e39e1375ed5e3d",
+      "path": "receipts/compiled-inventory-audit.json",
+      "redactions": {
+        "personal_path": 8
+      },
+      "rendered_sha256": "b5e4695d82acc31cef7ea2471fc9ca992e578ec8ebcaaf5eed26820987472fa1",
+      "source": "compiled-inventory-audit.json"
+    },
+    {
+      "bytes": 6040,
+      "original_gzip_layers": 0,
+      "original_sha256": "db98c0c81aaef9f1888736f0a7447a65ce97838023f46f0971fa79a1aab02247",
+      "path": "receipts/source-edit-audit.json",
+      "redactions": {},
+      "rendered_sha256": "db98c0c81aaef9f1888736f0a7447a65ce97838023f46f0971fa79a1aab02247",
+      "source": "source-edit-audit.json"
+    },
+    {
+      "bytes": 48013,
+      "original_gzip_layers": 0,
+      "original_sha256": "cc4e1df572fdd640d5708b3101729c0f802da608bf1958e3b9c4e319261b5cfd",
+      "path": "receipts/rebuilt-replay.json",
+      "redactions": {
+        "personal_path": 93
+      },
+      "rendered_sha256": "fce5996766d72a401c51488d18c6d6d262da44c9787798e9deccca4769064511",
+      "source": "rebuilt-replay.json"
+    },
+    {
+      "bytes": 13722170,
+      "original_gzip_layers": 0,
+      "original_sha256": "4a67227772d2fd8cdfa08bd29a270449b63bef0d3d1c79d035c0660684cb9aa6",
+      "path": "receipts/replay-coverage.json",
+      "redactions": {},
+      "rendered_sha256": "4a67227772d2fd8cdfa08bd29a270449b63bef0d3d1c79d035c0660684cb9aa6",
+      "source": "replay-coverage.json"
+    },
+    {
+      "bytes": 5510,
+      "original_gzip_layers": 0,
+      "original_sha256": "40d3c7914607f1c2c3b0afb3af2e3ad8937fec4b62c323f93f8a886b06570c46",
+      "path": "receipts/target-gates.json",
+      "redactions": {
+        "personal_path": 9
+      },
+      "rendered_sha256": "b4d0a57a6162ba1ce90366f7369db03eb5658cd923d21bdbdd30aded12164c97",
+      "source": "target-gates.json"
+    },
+    {
+      "bytes": 4829,
+      "original_gzip_layers": 0,
+      "original_sha256": "875dd5f2870714530d63d9abfbda2c614eb2549b2aeb51c4e3b7ffcdadbde208",
+      "path": "receipts/service-target-audits.json",
+      "redactions": {
+        "personal_path": 8
+      },
+      "rendered_sha256": "6f8c711f247f23ee3718905c619a19a63b50c9c87bd7eeef8edf808f4eec2a48",
+      "source": "service-target-audits.json"
+    },
+    {
+      "bytes": 271,
+      "original_gzip_layers": 0,
+      "original_sha256": "bbc42e2f8b444dd93398b464a4d79967550ded7744c32cf072acbfb9d78b1f4d",
+      "path": "receipts/PUBLISHED.json",
+      "redactions": {
+        "personal_path": 2
+      },
+      "rendered_sha256": "c88e23d53a6c8a71982455d866031ad223b30175ae9c594158e1068a64fe277a",
+      "source": "PUBLISHED.json"
+    },
+    {
+      "bytes": 593,
+      "original_gzip_layers": 0,
+      "original_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "path": "README.md",
+      "redactions": {},
+      "rendered_sha256": "85bc29bfdd7f8d4987d9a82a3631b2251fc6b1e07941cb4a86419c04e395a38c",
+      "source": "bundle documentation"
+    }
+  ],
+  "id": "R007",
+  "schema": 1,
+  "tier": "rebuilt-kernel",
+  "title": "RH archive A005 component result"
+}

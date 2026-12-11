@@ -1,0 +1,15 @@
+# Method
+
+The unit of reduction is a source command, not an arbitrary compiled constant. A declaration can generate equation lemmas, match helpers and copied compiler families; deleting just one compiled name does not necessarily correspond to a valid source edit.
+
+The command copies a pinned input, resolves Lake dependencies, tries available caches and builds a baseline. It streams compiled module data to compute the target's proof-owner cone. The normal module pass retains the target's import closure and removes root-package modules outside it. Dependency packages are excluded from reported source counts. Emission adds an import-only default library; that synthetic file is reported separately from source savings.
+
+Within the closure, compiled records are mapped to source commands using `.ilean` declaration ranges and source inventories. The sweep proposes eligible out-of-cone commands with all their generated constants outside the protected cone. Instances, syntax, attributes, scoped commands, initialization and unmapped commands are conservatively retained. Source references from surviving commands are added transitively to reach a fixpoint. References from other deletable commands do not alone make a command necessary. Mapped generated-family references do not protect an otherwise eligible authored command; their changes are recorded separately.
+
+A proposed deletion is accepted only after build and mandatory proof gates. Failed batches are bisected and culprits restored. A failed source build is not a kernel unsoundness finding, and a time-admission withdrawal is not proof of necessity. The source plan remains exact for authored anchors and unknown records. Mapped non-source generated appearances, disappearances and ownership changes are audit events.
+
+Review mode retains the full root-package module layout. `report` stops with a diagnostic list; `trim --emit-patches` applies the existing declaration passes, exports per-directory diffs against the input commit, then reapplies the complete series in a private copy and gates it. A keep file seeds additional protected declarations and dependencies. The input is never edited. See [gate policy](GATE.md) for the assurance boundary.
+
+Source-constant reference data is incomplete for elaboration: namespace-only `open` commands, notation and tactic behavior may depend on imports without recorded constant uses. The RH archive canary demonstrated this. Reference closure is an upper bound on eligibility, not a substitute for rebuilding. A target-statement check does not promise that all non-target API clients still compile.
+
+Lines exclude blank lines and comments. LeanLean tokens use the repository counter consistently before and after a pass. Compiled records may include repeated copies of a constant in module environments; their count differs from source commands. Whole-package extraction and within-closure declaration savings have separate denominators. Measurements and historical experimental Stage 2 folding are in [RESULTS](RESULTS.md); folding is not part of this command.

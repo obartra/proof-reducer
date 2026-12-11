@@ -1,0 +1,42 @@
+{
+  "pure": {
+    "tests": 262,
+    "passed": 255,
+    "native_skips": 7,
+    "log_sha256": "6df968da66901f378c2033386391c6fdaba17ef679614c6bf78002391c09d853"
+  },
+  "actionlint": "passed",
+  "citation_schema": "cffconvert2.0.0: CFF1.2.0 valid",
+  "issue_forms": "valid YAML; unique field IDs",
+  "canonical_markdown_links": "passed",
+  "source_scan": {
+    "files": 6097,
+    "bytes": 173538100,
+    "findings": [],
+    "large": [],
+    "scope": "working tree snapshot before this check receipt and final index entry"
+  },
+  "bundle_check": {
+    "bundles": 11,
+    "members": 108,
+    "expanded_bytes": 26050656,
+    "findings": [],
+    "patch_bytes_unchanged": true,
+    "sha256_verified": true
+  },
+  "resources": {
+    "at": "2026-12-11T03:47:42.119358+00:00",
+    "internal_free": 105256882176,
+    "external_free": 203483451392,
+    "corrective_command": {
+      "wall_seconds": 5634.421860933304,
+      "peak_rss_bytes": 9508634624,
+      "minimum_internal_free_bytes": 104621412352,
+      "minimum_external_free_bytes": 203561680896,
+      "restores": 46,
+      "gate_tier": "kernel"
+    },
+    "all_corpus_services_terminal": true
+  },
+  "native_local": "Earlier five-pin serial matrices and affected end-to-end regressions passed; see worklog. Final code changes here affect export/document paths; public seven-job CI certifies the merge."
+}

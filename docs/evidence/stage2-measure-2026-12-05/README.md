@@ -1,6 +1,6 @@
 # Stage 2 S1 measurement evidence
 
-[Report](../../STAGE2-MEASURE.md). JSON gzip files are UTF-8; the duplicate
+[Report](../../history/STAGE2-MEASURE.md). JSON gzip files are UTF-8; the duplicate
 normalized statement file is JSONL gzip. IDs index the per-project command
 inventory and duplicate cluster IDs index the duplicate ledger.
 
