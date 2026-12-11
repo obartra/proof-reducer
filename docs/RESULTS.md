@@ -43,7 +43,7 @@ The historical [Stage 1 table](history/STAGE1-RESULTS.md) separates each rule's 
 
 ## Weak and failed results
 
-New AI-generated validation did not reproduce a general 20% saving: zeta23 10.69%, DeepMind 0%, human control 9.19%. The two-input [tool comparison](COMPARISON.md) includes leaner deletion build failures and the file-local scope of `#show_unused`. Current-main [SardMoreira](outreach/SardMoreira.md) and [riemann-hypothesis](outreach/riemann-hypothesis.md) reports retain static candidates, time-admission failures and incomplete gates separately.
+New AI-generated validation did not reproduce a general 20% saving: zeta23 10.69%, DeepMind 0%, human control 9.19%. The two-input [tool comparison](COMPARISON.md) includes leaner deletion build failures and the file-local scope of `#show_unused`. Current-main [SardMoreira](outreach/sardmoreira.md) and [riemann-hypothesis](outreach/riemann-hypothesis.md) reports retain static candidates, time-admission failures and incomplete gates separately.
 
 R006's old 13.53% projection was superseded by an 8.35% source-constant upper bound. Namespace-only dependencies still defeated a later build canary, so even that bound is not elaboration-safe. R007's 71-module removal includes the earlier A002 five-module result; do not add them. Every one of its 93 rebuilt modules passed stock replay, and axiom/statement gates passed. Full unchanged baseline replay is paused at 8,171/146,440, so R007 remains rebuilt-kernel. Larger rejected B plans have zero published savings.
 

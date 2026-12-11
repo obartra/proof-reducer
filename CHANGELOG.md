@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Share compiler-isolated download and native-reader caches and COW-clone exact
+  verified baselines while rerunning all baseline gates.
+- Enforce resumable volume-growth and cumulative six-hour baseline limits.
+- Preserve finished scratch by default; record an exact cleanup proposal.
+- Expand disk accounting and provide the SardMoreira maintainer summary.
+
 ## 0.2.0 — 2026-12-11
 
 - Add read-only `report`, gated per-directory `--emit-patches`, and `--keep` protection.

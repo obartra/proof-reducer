@@ -40,3 +40,11 @@ launchctl bootout gui/$(id -u)/org.proofreducer.rharchive
 Checkpoint: `${RUN_VOLUME}/stage1-runs/rh-archive-1207/checkpoints/kernel/kernel.sqlite3`.
 Runtime: immutable v10, source `6e6d382`. Previous report:
 [RH archive replay profiling](STAGE1-RH-ARCHIVE-2026-12-12.md).
+
+## Read-only inventory update, 2026-12-11
+
+The original checkpoint database now records 8,171 / 146,440 successful
+module replay receipts (138,269 remaining). This supersedes only the progress
+count in the earlier paused snapshot, not its gate tier. Archive work remains
+shelved; no service was resumed. The inventory and proposed superseded build
+payload erases are in [disk accounting](DISK-ACCOUNTING-2026-12-11.md).

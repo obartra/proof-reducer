@@ -166,6 +166,8 @@ class Runner:
         self.workspace_cap = workspace_cap
         self.workspace_bytes = 0
         self.workspace_checked = 0
+        from .storage import active_budget
+        self.volume_budget = active_budget()
 
     def workspace_check(self, *, need=0, force=False):
         if self.workspace is None or self.workspace_cap is None:
@@ -208,6 +210,8 @@ class Runner:
         if need < 0:
             raise ValueError("negative space budget")
         free = self.free(cwd)
+        if getattr(self,'volume_budget',None):
+            self.volume_budget.sample(need=need, reserve=STOP_RESERVE)
         required = self.minimum_free + STOP_RESERVE + need
         row = dict(step=step, free_bytes=free, growth_budget_bytes=need,
                    hard_floor_bytes=self.minimum_free, shutdown_reserve_bytes=STOP_RESERVE,
@@ -243,6 +247,8 @@ class Runner:
         # Host deltas include unrelated writers; the absolute floor + shutdown
         # reserve above remains the live stop condition even if an estimate was low.
         self.workspace_check()
+        if getattr(self,'volume_budget',None):
+            self.volume_budget.sample(reserve=STOP_RESERVE)
         resident = process_tree_rss(os.getpid())
         self.peak = max(self.peak, resident)
         rss_limit=getattr(self,'rss_limit_kib',RSS_KIB)

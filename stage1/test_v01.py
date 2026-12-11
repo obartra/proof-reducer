@@ -12,6 +12,111 @@ from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_cand
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
 
 class PackagingTests(unittest.TestCase):
+    def test_cli_default_volume_growth_cap_is_100_gb(self):
+        from .v01 import main
+        with patch('stage1.v01.Pipeline') as pipeline:
+            self.assertEqual(main(['report','fixture','--target','t','--out','fixture-report']),0)
+            self.assertEqual(pipeline.call_args.args[0].max_run_bytes,100_000_000_000)
+
+    def test_copied_dependency_can_be_unsealed_without_touching_seed(self):
+        import shutil
+        from .storage import writable_clone
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);seed=root/'seed';seed.mkdir();(seed/'module').write_bytes(b'cached')
+            (seed/'module').chmod(0o444)
+            clone=root/'clone';shutil.copytree(seed,clone)
+            class Check:
+                def check(self,*args):pass
+            self.assertEqual(writable_clone(clone,Check()),1)
+            self.assertFalse((seed/'module').stat().st_mode & 0o200)
+            self.assertTrue((clone/'module').stat().st_mode & 0o200)
+            self.assertEqual((clone/'module').read_bytes(),b'cached')
+
+    def test_baseline_cache_binds_gate_identity_and_compiled_bytes(self):
+        from .storage import remember_baseline,cached_baseline
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);cache=root/'cache';cache.mkdir();seed=root/'baseline';seed.mkdir()
+            work=seed/'work';art=work/'.lake/build/lib/lean/M.olean';art.parent.mkdir(parents=True);art.write_bytes(b'compiled')
+            identity=dict(source_tree_sha256='original',targets=['t'],files={})
+            for name,value in [('identity',identity),('checkpoint',dict(complete=True,baseline_passed=True)),('gate',dict(passed=True,tier='kernel'))]:
+                (seed/(name+'.json')).write_text(json.dumps(value))
+            remember_baseline(cache,seed)
+            self.assertEqual(cached_baseline(cache,identity),seed)
+            self.assertIsNone(cached_baseline(cache,{**identity,'targets':['other']}))
+            art.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'compiled artifact changed'):cached_baseline(cache,identity)
+            (seed/'gate.json').write_text(json.dumps(dict(passed=False,tier='kernel')))
+            with self.assertRaisesRegex(ValueError,'completed kernel baseline'):remember_baseline(cache,seed)
+
+    def test_shared_caches_reuse_pin_but_isolate_compilers(self):
+        from .storage import cache_layout
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d)
+            a,paths=cache_layout(base,'leanprover/lean4:v4.36.0','a'*40)
+            (paths['MATHLIB_CACHE_DIR']/'content-addressed.ltar').write_bytes(b'cache')
+            b,again=cache_layout(base,'leanprover/lean4:v4.36.0','a'*40)
+            self.assertEqual(a,b)
+            self.assertEqual((again['MATHLIB_CACHE_DIR']/'content-addressed.ltar').read_bytes(),b'cache')
+            other,_=cache_layout(base,'leanprover/lean4:v4.37.0-rc1','b'*40)
+            self.assertNotEqual(a,other)
+            (a/'identity.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError,'compiler identity'):cache_layout(base,'leanprover/lean4:v4.36.0','a'*40)
+
+    def test_real_volume_cap_admits_steps_and_survives_resume(self):
+        from .storage import create_budget,VolumeBudget
+        from .runtime import BudgetExceeded
+        with tempfile.TemporaryDirectory() as d,patch('stage1.volume_guard.active',return_value=None):
+            root=Path(d);path=root/'volume-budget.json'
+            def disk(free):return type('Usage',(),{'free':free})()
+            with patch('stage1.storage.shutil.disk_usage',return_value=disk(1000)):
+                create_budget(path,root,600)
+            budget=VolumeBudget(path)
+            with patch('stage1.storage.shutil.disk_usage',return_value=disk(700)):
+                self.assertTrue(budget.sample(need=100,reserve=50)['admitted'])
+                with self.assertRaisesRegex(BudgetExceeded,'volume-growth cap'):budget.sample(need=250,reserve=50)
+            # Another writer frees space; resume must preserve the high-water
+            # mark, rather than silently granting the command a new budget.
+            with patch('stage1.storage.shutil.disk_usage',return_value=disk(1000)):
+                create_budget(path,root,600)
+                self.assertEqual(VolumeBudget(path).sample()['peak_volume_growth_bytes'],300)
+                with self.assertRaisesRegex(ValueError,'Resume storage'):create_budget(path,root,601)
+            with patch('stage1.storage.shutil.disk_usage',return_value=disk(350)):
+                row=budget.sample(enforce=False)
+                self.assertFalse(row['admitted'])
+                self.assertEqual(row['peak_volume_growth_bytes'],650)
+
+    def test_finished_scratch_defaults_to_proposal_and_protects_result(self):
+        from .storage import finished_scratch
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);passes=state/'passes';passes.mkdir()
+            for name in ('failed','kept'):
+                work=passes/name/'candidate';ir=work/'.lake/build/ir';ir.mkdir(parents=True)
+                (ir/'M.olean').write_bytes(b'generated')
+                (ir/'M.setup.json').write_text('{}')
+                (work/'M.lean').write_text('theorem t : True := .intro')
+            (passes/'kept/result').symlink_to('candidate',target_is_directory=True)
+            proposal=finished_scratch(state)
+            self.assertEqual(proposal['erased_files'],0)
+            self.assertEqual(len(proposal['proposals']),1)
+            self.assertTrue((passes/'failed/candidate/.lake/build/ir/M.olean').exists())
+            row=finished_scratch(state,erase=True)
+            self.assertEqual(row['erased_files'],1)
+            self.assertTrue((passes/'failed/candidate/.lake/build/ir/M.setup.json').exists())
+            self.assertTrue((passes/'failed/candidate/M.lean').exists())
+            self.assertTrue((passes/'kept/candidate/.lake/build/ir/M.olean').exists())
+
+    def test_runner_refuses_build_at_run_cap_before_start(self):
+        from .runtime import Runner,BudgetExceeded,STOP_RESERVE
+        from .storage import create_budget
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);ev=root/'evidence';ev.mkdir();path=root/'volume-budget.json'
+            create_budget(path,root,STOP_RESERVE+1024)
+            with patch.dict(os.environ,PROOF_REDUCER_VOLUME_BUDGET=str(path)):
+                runner=Runner(ev,60)
+                with self.assertRaisesRegex(BudgetExceeded,'volume-growth cap'):
+                    runner.run('build-modules',[sys.executable,'-c',f'open({str(root/"should-not-exist")!r},"w").write("bad")'],root)
+            self.assertFalse((root/'should-not-exist').exists())
+
     def test_review_export_admission_before_output_exists_without_volume_guard(self):
         from .review import admit_destination
         from .runtime import Runner
@@ -369,6 +474,10 @@ class NativePipelineTests(unittest.TestCase):
         out=root/'trimmed';patches=root/'patches'
         run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--emit-patches',str(patches)],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        if sys.platform=='darwin':
+            warm=out.with_name(out.name+'.proof-reducer')/'passes/baseline-01/evidence/warm-baseline.json'
+            self.assertTrue(warm.is_file(),'second command must COW-clone the shared exact baseline')
+            self.assertTrue(json.loads(warm.read_text())['all_baseline_gates_rerun'])
         summary=json.loads((patches/'summary.json').read_text())
         self.assertEqual(summary['gate_tier'],'kernel');self.assertGreaterEqual(summary['patch_count'],2)
         for row in summary['patches']:

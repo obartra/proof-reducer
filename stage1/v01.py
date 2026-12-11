@@ -328,6 +328,13 @@ class Pipeline:
             raise ValueError('Another proof-reducer heavy job holds '+str(lockpath)) from exc
         # An absolute CLI Python path need not be the ambient `python3` (macOS
         # can still expose 3.9). Project cache hooks often invoke python3 -I.
+        from .storage import create_budget, VolumeBudget
+        cap=getattr(args,'max_run_bytes',100_000_000_000)
+        budget_path=self.state/'volume-budget.json'
+        create_budget(budget_path,self.state,cap)
+        os.environ['PROOF_REDUCER_VOLUME_BUDGET']=str(budget_path)
+        self.runner.volume_budget=VolumeBudget(budget_path)
+        os.environ['PROOF_REDUCER_NO_ERASE']='1'  # only the terminal, payload-only cleanup may erase
         os.environ['PATH']=str(python_shims(self.state,self.runner))+os.pathsep+os.environ['PATH']
         self.started = time.time()
         self.active_runner = self.runner
@@ -382,6 +389,9 @@ class Pipeline:
         out = self.state / 'passes' / f'{name}-{number:02d}'
         self.save(name)
         began = time.time()
+        if name=='baseline' and 'baseline_started_at' not in self.checkpoint:
+            self.checkpoint['baseline_started_at']=began
+            self.save(name)
         atomic(self.state/'evidence'/f'{name}-{number:02d}-engine.json',
                {'modules':{p.name:sha(p) for p in Path(__file__).parent.glob('*.py')},
                 'at':began})
@@ -406,7 +416,7 @@ class Pipeline:
     def clean_failed_scratch(self, out):
         # Internal erases require Os's explicit erase; this block's automatic
         # cleanup is limited to our failed generated scratch on the drive.
-        if not self.runner.external or not out.exists():
+        if os.getenv('PROOF_REDUCER_NO_ERASE')=='1' or not self.runner.external or not out.exists():
             return
         from .__main__ import cleanup_candidate
         protected={(p.parent/p.readlink()).resolve() for p in self.state.glob('passes/**/result') if p.is_symlink()}
@@ -474,6 +484,8 @@ class Pipeline:
             candidates.append(Path(found).resolve().parent.parent)
         candidates += [getattr(self,'previous_elan_home',Path.home()/'.elan')/'toolchains'/pin.replace('/', '--').replace(':', '---')]
         candidates += list((self.state / 'cache').glob(f'lean-{version}-*'))
+        toolchain_cache=getattr(self,'shared_cache',self.state/'cache')
+        candidates += list(toolchain_cache.glob(f'lean-{version}-*'))
         for root in candidates:
             # Do not execute an ambient elan shim: it can select/download the
             # caller's default compiler rather than this project's pin.
@@ -498,13 +510,13 @@ class Pipeline:
         asset = next((a for a in release['assets'] if a['name'] == name), None)
         if not asset or not re.fullmatch('sha256:[0-9a-f]{64}', asset.get('digest', '')):
             raise ValueError('Official Lean release has no SHA-256 for this platform')
-        archive = self.state / 'cache' / name
+        archive = toolchain_cache / name
         if not archive.exists() or sha(archive) != asset['digest'][7:]:
             self.runner.run('download-toolchain', ['curl','--fail','--location','--retry','2','--max-time','900',asset['browser_download_url'],'-o',str(archive)], self.state)
         if sha(archive) != asset['digest'][7:]:
             raise ValueError('Lean archive SHA-256 mismatch')
-        root = self.state/'cache'/name.removesuffix('.tar.zst')
-        self.runner.run('extract-toolchain', ['tar','--zstd','-xf',str(archive),'-C',str(self.state/'cache')], self.state)
+        root = toolchain_cache/name.removesuffix('.tar.zst')
+        self.runner.run('extract-toolchain', ['tar','--zstd','-xf',str(archive),'-C',str(toolchain_cache)], self.state)
         atomic(self.state/'compiler-download.json', {'asset':asset, 'archive_sha256':sha(archive), 'pin':pin})
         self.set_toolchain(root)
         return root
@@ -529,7 +541,8 @@ class Pipeline:
         preserve_git_context(source,root,self.state,self.runner)
         out.mkdir(parents=True)
         ev = out/'evidence'; ev.mkdir()
-        runner = Runner(ev, self.remaining(), minimum_free=15_000_000_000)
+        runner = Runner(ev, min(self.remaining(),getattr(self.args,'baseline_seconds',21600)), minimum_free=15_000_000_000)
+        runner.deadline-=max(0,time.time()-self.checkpoint.get('baseline_started_at',time.time()))
         self.active_runner = runner
         targets, config = target_spec(','.join(self.args.target), root)
         adapter = adapter_for(root, runner, config, targets, 'kernel', 'v0.1 kernel-tier command')
@@ -540,6 +553,23 @@ class Pipeline:
         versions = adapter.preflight(root)
         package, paths, roots, packages_dir = adapter.discover(root)
         resolved = json_read(root/'lake-manifest.json')
+        # Preserve newly resolved metadata, then reuse the exact built workspace
+        # with APFS COW. This is an accelerator: build/replay/audit/diff all rerun.
+        from .storage import cached_baseline
+        seed_files=manifest(root)
+        seed_identity=dict(files=seed_files,source_tree_sha256=tree_sha(seed_files),git_revision=git_rev(root),
+                           toolchain=compiler_pin(root),manifest_sha256=seed_files.get('lake-manifest.json'),targets=targets)
+        seed=cached_baseline(self.shared_cache,seed_identity,check=lambda:runner.check(root)) if sys.platform=='darwin' else None
+        if seed is not None and seed.resolve()!=out.resolve():
+            from .__main__ import clone_baseline_seed
+            self.runner.check(seed)
+            if (seed/'work/.lake').stat().st_dev==root.stat().st_dev:
+                if (root/'.lake').exists():(root/'.lake').rename(out/'preseed-lake')
+                clone_baseline_seed(seed,root,seed_identity,runner)
+                from .storage import writable_clone
+                writable_clone(root/'.lake',runner)
+                atomic(ev/'warm-baseline.json',dict(seed=str(seed),identity_sha256=sha(seed/'identity.json'),
+                       cloned=True,all_baseline_gates_rerun=True,previous_lake_preserved=str(out/'preseed-lake')))
         if any(p['name'] == 'mathlib' for p in resolved.get('packages', [])):
             try:
                 adapter.run(root, 'mathlib-cache', 'exe', 'cache', 'get')
@@ -583,6 +613,8 @@ class Pipeline:
         atomic(out/'plan.json', {'edits':[]})
         atomic(out/'checkpoint.json', {'complete':True,'baseline_passed':True,'phase':'done'})
         (out/'result').symlink_to('work', target_is_directory=True)
+        from .storage import remember_baseline
+        remember_baseline(self.shared_cache,out,check=lambda:runner.check(root))
         self.active_runner = self.runner
         return out
 
@@ -652,7 +684,18 @@ class Pipeline:
         if getattr(self.args,'emit_patches',None):
             from .review import validate_patch_input
             validate_patch_input(source)
-        self.toolchain(compiler_pin(source))
+        from .storage import cache_layout
+        pin=compiler_pin(source)
+        cache_base=getattr(self.args,'cache_dir',None) or self.state.parent/'.proof-reducer-cache'
+        cache_base=cache_base.expanduser().resolve()
+        if cache_base.is_relative_to(self.state) or self.state.is_relative_to(cache_base):
+            raise ValueError('Shared cache and run state must be disjoint')
+        from .review import destination_parent
+        self.runner.admit('shared-cache',destination_parent(cache_base),65536,basis='compiler-isolated cache directories')
+        self.shared_cache,cache_paths=cache_layout(cache_base,pin,SUPPORTED[pin])
+        os.environ.update({key:str(path) for key,path in cache_paths.items()})
+        atomic(self.state/'cache-layout.json',dict(root=str(self.shared_cache),pin=pin,paths={key:str(path) for key,path in cache_paths.items()},mutable_build_trees_shared=False))
+        self.toolchain(pin)
         baseline=self.phase('baseline',lambda out:self.baseline(source,out))
         if getattr(self.args,'command','trim')=='report':
             return self.run_review(baseline)
@@ -713,6 +756,8 @@ class Pipeline:
         if actual!=expected:
             raise ValueError('Emitted source changed after its kernel gate')
         self.save('done',complete=True,result=str(self.out),gate_tier='kernel')
+        from .storage import finished_scratch
+        finished_scratch(self.state,erase=getattr(self.args,'erase_finished_scratch',False))
         self.report()
         for name in ('report.md','report.json'):
             shutil.copy2(self.state/name,self.out/name)
@@ -849,6 +894,9 @@ class Pipeline:
                'interventions':self.checkpoint['interventions'],'resume_command':self.resume_command(),
                'minimum_free_bytes':minimum_free,
                'minimum_internal_free_bytes':minimum_internal,
+               'storage':{'cap':self.runner.volume_budget.sample(enforce=False) if self.runner.volume_budget else None,
+                          'shared_cache':json_read(self.state/'cache-layout.json') if (self.state/'cache-layout.json').exists() else None,
+                          'scratch_cleanup':{'receipt_path':str(self.state/'finished-scratch.json'), 'erase_authorized':getattr(self.args,'erase_finished_scratch',False), 'policy':'sources, setup, caches and every pass result retained; unpublished build payload only'}},
                'free_before':self.checkpoint.get('free_before'),
                'free_after':{'internal':shutil.disk_usage(Path.home()).free,'workspace':shutil.disk_usage(self.state).free}}
         patch_record=self.checkpoint['passes'].get('patches')
@@ -874,6 +922,9 @@ class Pipeline:
                '--max-seconds',str(self.args.max_seconds),'--build-growth-bytes',str(self.args.build_growth_bytes)]
         if getattr(self.args,'keep',None):argv+=['--keep',str(self.args.keep)]
         if getattr(self.args,'emit_patches',None):argv+=['--emit-patches',str(self.args.emit_patches)]
+        argv+=['--max-run-bytes',str(getattr(self.args,'max_run_bytes',100_000_000_000)), '--baseline-seconds',str(getattr(self.args,'baseline_seconds',21600))]
+        if getattr(self.args,'cache_dir',None):argv+=['--cache-dir',str(self.args.cache_dir)]
+        if getattr(self.args,'erase_finished_scratch',False):argv+=['--erase-finished-scratch']
         if self.args.subdir:argv+=['--subdir',self.args.subdir]
         if self.args.toolchain_dir:argv+=['--toolchain-dir',str(self.args.toolchain_dir)]
         return shlex.join(argv)
@@ -890,7 +941,11 @@ def main(argv=None):
         parser.add_argument('--resume',action='store_true')
         parser.add_argument('--jobs',type=int,default=jobs);parser.add_argument('--memory-gib',type=int,default=memory)
         parser.add_argument('--max-seconds',type=int,default=43200)
+        parser.add_argument('--baseline-seconds',type=int,default=21600,help='cumulative baseline phase limit, maximum six hours')
         parser.add_argument('--build-growth-bytes',type=int,default=4_000_000_000)
+        parser.add_argument('--max-run-bytes',type=int,default=100_000_000_000,help='hard cap on maximum observed volume free-space decline, including shared caches and other writers')
+        parser.add_argument('--cache-dir',type=Path,help='shared compiler-isolated downloads/readers (default: output parent/.proof-reducer-cache)')
+        parser.add_argument('--erase-finished-scratch',action='store_true',help='explicitly erase unreferenced finished candidate build payload; retain sources, setup, logs and records')
         parser.add_argument('--subdir',default='');parser.add_argument('--toolchain-dir',type=Path)
         parser.add_argument('--keep',type=Path,help='UTF-8 file of fully qualified declaration names, one per line')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
@@ -905,14 +960,17 @@ def main(argv=None):
     if args.keep:args.keep=args.keep.expanduser().resolve()
     if args.toolchain_dir:
         args.toolchain_dir=args.toolchain_dir.expanduser().resolve()
-    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0:
+    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or not 0<args.baseline_seconds<=21600:
         p.error('positive budgets required; memory must be at most 36 GiB')
     pipeline=None
     try:
         pipeline=Pipeline(args);pipeline.run()
     except (ValueError,OSError,BudgetExceeded,CommandFailed,RuntimeError,subprocess.SubprocessError) as exc:
         if pipeline:
-            pipeline.save('stopped',error=str(exc),complete=False,gate_tier=None);pipeline.report()
+            pipeline.save('stopped',error=str(exc),complete=False,gate_tier=None)
+            from .storage import finished_scratch
+            finished_scratch(pipeline.state,erase=getattr(args,'erase_finished_scratch',False))
+            pipeline.report()
         print(f'proof-reducer: {exc}',file=sys.stderr)
         return 1
     return 0
