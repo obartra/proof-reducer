@@ -1,0 +1,115 @@
+{
+  "stage": "Batteries complete revised kernel gate passed",
+  "policy": "kernel-plus-root-target-body-identity-v5",
+  "runtime": "runtimes/revised-R1-root-gate-v4",
+  "pin": "leanprover/lean4:v4.35.0",
+  "targets": [
+    "List.headD_eq_head?"
+  ],
+  "accepted_source_commands": 13,
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 557,
+        "files": 1,
+        "known_compiled_declarations": 557,
+        "leanlean_tokens": 6779,
+        "lines": 433,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 613,
+        "files": 1,
+        "known_compiled_declarations": 613,
+        "leanlean_tokens": 7719,
+        "lines": 495,
+        "modules_without_compiled_inventory": 0
+      },
+      "reduction": {
+        "declarations": 56,
+        "files": 0,
+        "leanlean_tokens": 940,
+        "lines": 62
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 557,
+        "files": 2,
+        "known_compiled_declarations": 557,
+        "leanlean_tokens": 6779,
+        "lines": 434,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": null,
+        "files": 270,
+        "known_compiled_declarations": 613,
+        "leanlean_tokens": 229700,
+        "lines": 20548,
+        "modules_without_compiled_inventory": 269
+      },
+      "reduction": {
+        "declarations": null,
+        "files": 268,
+        "leanlean_tokens": 222921,
+        "lines": 20114
+      }
+    }
+  },
+  "oracle_superset": true,
+  "missing_oracle_spans": [],
+  "protected_root_target_definitions": 0,
+  "retained_helper_identities_checked": 402,
+  "compiled_removed_owner_disappearances": 38,
+  "dependency_checks": [
+    {
+      "side": "baseline",
+      "wall_seconds": 12.477789707991178,
+      "peak_rss_bytes": 2306146304,
+      "peak_memory_footprint_bytes": 1122990072,
+      "output": {
+        "artifact": "revised-R1-corpora-v4/Batteries.proof-reducer/evidence/000011-dependency-audit.jsonl",
+        "sha256": "1dced386660988a1f642274b42facbd834cf7b42e9abace6e4dbcb1c154c0ed8"
+      }
+    },
+    {
+      "side": "candidate",
+      "wall_seconds": 10.633822125004372,
+      "peak_rss_bytes": 2307227648,
+      "peak_memory_footprint_bytes": 1124530192,
+      "output": {
+        "artifact": "revised-R1-corpora-v4/Batteries.proof-reducer/evidence/000014-dependency-audit.jsonl",
+        "sha256": "69b1a4e8fc20c70a6341c483179f8b9f398af83fa0b7d42615f8ff5df1a5bb77"
+      }
+    }
+  ],
+  "complete_trim_wall_seconds": 88.57842707633972,
+  "complete_trim_peak_rss_bytes": 2307227648,
+  "complete_trim_peak_memory_footprint_bytes": 1124530192,
+  "bindings": [
+    {
+      "artifact": "revised-R1-corpora-v4/Batteries.proof-reducer/passes/merged-candidate-01/gate.json",
+      "sha256": "2ddcdf4bbfa299b4f6332c0325a1f80478b45e0416d8e9774f0786f589ee4a74"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/Batteries/report.json",
+      "sha256": "6d80dcbe9827caf94247f15a19c9c18e8b6e2e55c539cbcfc3146239d55d11f3"
+    },
+    {
+      "artifact": "revised-R1-Batteries-v4/Batteries-verified.json",
+      "sha256": "ececef7883ec0da40d9a4d9f583ddd1f611cbf894dfe1afdfbc0905afffd5ac2"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/Batteries.proof-reducer/evidence/000013-dependency-audit-request.json",
+      "sha256": "706ae6e678b2bcd170c511a7ab67a74c585d80c321f45f789b8c0da8ebe0a902"
+    }
+  ],
+  "v5_metadata_request_equivalence": {
+    "Lean_helper_unchanged": true,
+    "candidate_metadata_keys_intersect_actual_disappearances": false,
+    "meaning": "The only v5 request-collection change subtracts actual disappearance keys from inspect/value requests. This accepted Batteries request has empty overlap, so the exact Lean request and all gates are unchanged. Keep original v4 receipts and runtime labels; no receipt or policy upgrade."
+  },
+  "all_corpora_accepted": false,
+  "release_ready": false
+}

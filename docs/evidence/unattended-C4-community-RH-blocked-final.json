@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T04:20:55.501456+00:00",
+  "status": "BLOCKED",
+  "corpus": "community-riemann-hypothesis",
+  "commit": "d2b019fd1a88c07003e3c33d0c2e890bf5d7190e",
+  "pin": "Lean4.37.0-rc1",
+  "overall_attempt": 2,
+  "no_third": true,
+  "failed_step": "register-exact-sdk",
+  "exact_error": "error: 'leanprover/lean4:v4.37.0-rc1' is already installed",
+  "cause": "The preparation precheck already registered the exact SDK; corrected executor tried the same non-idempotent elan link command. Executor setup failure before second cache/build/report, not kernel rejection or neededness.",
+  "wall_seconds": 0.31480524998914916,
+  "original_clock_and_volume_budget_preserved": true,
+  "report_produced": false,
+  "patches_emitted": false,
+  "current_gate_passed": false,
+  "artifacts": [
+    {
+      "path": "c-outreach-community-RH-v2/status.json",
+      "sha256": "c51d0ff398d7963628013863c55353b3dac2cdb64d9fa59a8b0f649630055b62"
+    },
+    {
+      "path": "c-outreach-community-RH-v2/evidence/1797132669530727000-register-exact-sdk.json",
+      "sha256": "fd1f7c2bef73a53c0ea623aa70cba34835c1efe925d0b685f9f7506ea18d8796"
+    },
+    {
+      "path": "c-outreach-community-RH-v2/evidence/1797132669530727000-register-exact-sdk.log",
+      "sha256": "d19db23076ba704d39ef7faac9edd95953bda9f063d275d8270a0903bd583bf6"
+    },
+    {
+      "path": "evidence/C-report-corrections-v2.json",
+      "sha256": "cc34b62b6f10c534fa26375572ba77bdb9d4e99f5391906e74e67df842900042"
+    }
+  ]
+}

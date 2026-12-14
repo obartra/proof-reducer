@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "policy": "kernel-plus-target-body-identity-v3",
+  "scope": "new candidate-only module provenance regression, fixture setup",
+  "passed": false,
+  "pin": "4.35.0",
+  "exact_failure": "Lake error: unknown module `NewOutput`",
+  "stage": "candidate source build before candidate dependency audit",
+  "cause": "Native test created a new Lean module but omitted its lean_lib registration. Production configure_output already registers its output library.",
+  "general_fixture_fix": "Register the new test lean_lib in candidate lakefile.toml, as the real output path does. No source/gate/provenance checks removed.",
+  "gate_and_accounting_code_changed": false,
+  "native_log_sha256": "2d4a29bdd8b8ce6ecab80b2096e14b4333904f741eec86dd418969b35435745c",
+  "build_log_sha256": "7b279ab73884d3f5a859695451ddb2c7e12cd5654b1c9a1b437c3ce920ca6412",
+  "first_attempt_seconds": 101.06059408187866,
+  "remaining_control_seconds": 1098,
+  "corrected_overall_attempt": 2,
+  "second_failure": "BLOCKED/no third",
+  "B_second_attempt_started": false
+}

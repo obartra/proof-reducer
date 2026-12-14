@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T06:26:13.057176+00:00",
+  "status": "ANALYSIS_EQUIVALENCE_PASSED_NO_END_TO_END_BENEFIT_ESTABLISHED",
+  "runtime": "runtimes/d5-batch-commit-v1",
+  "scope": "One experimental warm report per already compiled unpruned corpus; analysis objects/SQL rows only, no source build/proof gate/patch/precision/recall",
+  "current_gate_passed": false,
+  "release": "HELD",
+  "default_changed": false,
+  "rows": [
+    {
+      "corpus": "SardMoreira",
+      "pin": "leanprover/lean4:v4.36.0",
+      "candidate_source_commands": 69,
+      "source_manifest_sha256": "dcb580655fd5d846fb0c388773d4a39861518c7eb2d97edafb4d1224eda836c7",
+      "compiled_manifest_sha256": "c6a0c7187e4975a9b99214ed8bcdb752290b05418bd05436ee8f44c6eefb7616",
+      "whole_supervised_wall_seconds": 388.6845817499998,
+      "analysis_wall_seconds": 387.23864529099956,
+      "analysis_cpu_seconds": 275.44454,
+      "analysis_peak_rss_bytes": 8746205184,
+      "analysis_peak_memory_footprint_bytes": 2769077984,
+      "reference_warm_supervised_wall_seconds": 299.54865491700184,
+      "reference_warm_analysis_wall_seconds": 298.14140804100316,
+      "analysis_equivalence": {
+        "all_four_analysis_objects_equal": {
+          "compiled-edges.json.gz": "9af8fc2e5a3cdeeb0aaaebced029542f8e3b7ba03f15c79c853f9045c7cac856",
+          "index.json.gz": "527a32cddfdd48d1f9be10915c6915d0b0c45d45446d8fa78be17b0c5c8a9fd9",
+          "mapping.json.gz": "e21630100e278e5139040d73da8e49b9da21eee1bb72ddfef9027a37d005d530",
+          "references.json.gz": "b7857a23930e9d8e7bc3be79b6e5215180d0fef7d17ba1d4d40e3bd19e1fc718"
+        },
+        "all_ordered_compiled_SQLite_rows_equal": {
+          "declarations": {
+            "rows": 655,
+            "sha256": "9b5262ae0b104e53472869988b4c4e13a17e09469e65840090f82bfff4d31d42"
+          },
+          "modules": {
+            "rows": 56,
+            "sha256": "1e7e713b8a6803a775a5aadc04dad54331fdfa476e586dd1e7b5687ddf25dbbf"
+          }
+        },
+        "plan_fields_equal": [
+          "module_edits",
+          "edits",
+          "command_ids",
+          "owners",
+          "closure",
+          "metadata_errors",
+          "mapped_category_counts",
+          "category_counts",
+          "compiled_reference_edges",
+          "source_manifest"
+        ],
+        "proof_gate_run": false,
+        "scope": "analysis equivalence only; current all-three-corpus full-gate acceptance remains blocked"
+      },
+      "worker_policy": {
+        "boundary": "before native command; a running atomic command is not interrupted",
+        "hid_idle_seconds": 73686.365136958,
+        "madrid_time": "2026-12-13T06:28:38.090246+01:00",
+        "maximum_workers": 5,
+        "reason": "Madrid 01:00\u201308:00",
+        "workers": 5
+      },
+      "residual": {
+        "cpu_seconds": 10.331947999999954,
+        "peak_memory_footprint_bytes": null,
+        "peak_rss_bytes": null,
+        "scope": "whole supervised command minus compiled-plan, includes startup/report publication/supervision; per-bucket memory unknown",
+        "wall_seconds": 1.4459364590002224
+      }
+    },
+    {
+      "corpus": "zeta23",
+      "pin": "leanprover/lean4:v4.33.0-rc2",
+      "candidate_source_commands": 502,
+      "source_manifest_sha256": "b9eff4705eb5d4a6845442e2ddd2d593741c9df85a74f1a21200c1f4ef42d6d3",
+      "compiled_manifest_sha256": "df25ad5a4adba177a32b96ec9aee6410c6cc48f888b84246a8c02df8e3648494",
+      "whole_supervised_wall_seconds": 1077.0460319590056,
+      "analysis_wall_seconds": 1072.075286959007,
+      "analysis_cpu_seconds": 934.201458,
+      "analysis_peak_rss_bytes": 8600567808,
+      "analysis_peak_memory_footprint_bytes": 2948683912,
+      "reference_warm_supervised_wall_seconds": 968.9055789590057,
+      "reference_warm_analysis_wall_seconds": 964.641082208007,
+      "analysis_equivalence": {
+        "all_four_analysis_objects_equal": {
+          "compiled-edges.json.gz": "57b90d793b1f88767a6212a0797a748ae7961be37b4080688e976a3f9382163a",
+          "index.json.gz": "a2683cb83eab2896ee0527895806589be0633a8096f8de8a8a9480e31ffac1f2",
+          "mapping.json.gz": "c950aaa62ddb84ed1dcfcbf17af4601e73f62574511e23ece01e29cadd9ebcb6",
+          "references.json.gz": "11915658344e357a604a49b3e2469d3834264b823136c8774d112ef8055d75c6"
+        },
+        "all_ordered_compiled_SQLite_rows_equal": {
+          "declarations": {
+            "rows": 777597,
+            "sha256": "7bca933f288a982c9262caee989cfb59a0e0cf6911cdee5f2a00083f70f3484d"
+          },
+          "modules": {
+            "rows": 10679,
+            "sha256": "b37c9eaa81d544e5fcdfe6d45fa27a7091fb946486718ce8d8bcc0914ca7fcc6"
+          }
+        },
+        "plan_fields_equal": [
+          "module_edits",
+          "edits",
+          "command_ids",
+          "owners",
+          "closure",
+          "metadata_errors",
+          "mapped_category_counts",
+          "category_counts",
+          "compiled_reference_edges",
+          "source_manifest"
+        ],
+        "proof_gate_run": false,
+        "scope": "analysis equivalence only; current all-three-corpus full-gate acceptance remains blocked"
+      },
+      "worker_policy": {
+        "boundary": "before native command; a running atomic command is not interrupted",
+        "hid_idle_seconds": 74079.980513375,
+        "madrid_time": "2026-12-13T06:35:11.732135+01:00",
+        "maximum_workers": 5,
+        "reason": "Madrid 01:00\u201308:00",
+        "workers": 5
+      },
+      "residual": {
+        "cpu_seconds": 32.53816800000004,
+        "peak_memory_footprint_bytes": null,
+        "peak_rss_bytes": null,
+        "scope": "whole supervised command minus compiled-plan, includes startup/report publication/supervision; per-bucket memory unknown",
+        "wall_seconds": 4.970744999998715
+      }
+    }
+  ],
+  "interpretation": [
+    "Both complete mapping/reference/index/compiled-edge JSON objects, source-plan fields and every ordered SQLite module/declaration row match D1 warm controls. Candidate counts alone were not the equivalence test.",
+    "Whole supervised and analysis wall observations are higher in both experimental runs. zeta SQLite ingestion observed 146.715s versus 201.837s, nested within analysis; direct compiled-part batches observed 442.060s versus 402.179s. No end-to-end benefit established.",
+    "Initial pre-warm D1 cache fingerprint was not saved; experimental seeds clone completed D1 cache. OS page cache uncontrolled, one observation per cell; not a strict matched-seed speedup experiment and no multiple or repeatability claim.",
+    "Report-only explicit flag remains experimental; default per-module transactions unchanged. D2-D4/current all-three trim acceptance blocked by A6; no retry for favorable timings. D6 internal scratch unused."
+  ],
+  "artifacts": [
+    {
+      "path": "d5-batch-commit-SardMoreira-v1/analysis-cache-warm-profile.json",
+      "sha256": "913b14ca00f6dab7e6e84dcf7dd3f1453951639c2d8caf300d28f6a01d484999"
+    },
+    {
+      "path": "d5-batch-commit-SardMoreira-v1/status.json",
+      "sha256": "e17a8329e2245c64a51506e614f9535ccb7a48708a0768804a6b5f2fb9fbf0ee"
+    },
+    {
+      "path": "d5-batch-commit-SardMoreira-v1/analysis-cache-warm.proof-reducer/checkpoint.json",
+      "sha256": "63afcacc4717c19965938c6429f6b09df286792fc803e497c0ee761ac7715cc3"
+    },
+    {
+      "path": "d5-batch-commit-SardMoreira-v1/analysis-cache-warm.proof-reducer/passes/compiled-plan-01/plan.json",
+      "sha256": "10c1f87295c8d02e67385aa7b19a4d689be8eee6258c80daf200f48c77c6ca74"
+    },
+    {
+      "path": "d5-batch-commit-zeta23-v1/analysis-cache-warm-profile.json",
+      "sha256": "5834f2f6fc73da850010e8cb2dbbf5c2f6d5035c7d03f4fb630862cdbbf5c255"
+    },
+    {
+      "path": "d5-batch-commit-zeta23-v1/status.json",
+      "sha256": "04353a076946095f10d62c393cd1956192e74a3e7db3c3373a6b16c0249fc6a7"
+    },
+    {
+      "path": "d5-batch-commit-zeta23-v1/analysis-cache-warm.proof-reducer/checkpoint.json",
+      "sha256": "76a2fb4808f5d7b550b6f02d351e7a7335134742bcf904ecab83078f0bab2cce"
+    },
+    {
+      "path": "d5-batch-commit-zeta23-v1/analysis-cache-warm.proof-reducer/passes/compiled-plan-01/plan.json",
+      "sha256": "0fea95875b5b581528ad33452eece321f212945c13f2d135b61549ab6cd2da6a"
+    }
+  ]
+}

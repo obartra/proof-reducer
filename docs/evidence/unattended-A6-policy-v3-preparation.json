@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "policy": "kernel-plus-target-body-identity-v3",
+  "status": "implemented; native controls and fresh corpora pending",
+  "decision": "Decided by Os, not an unresolved approval: permit helper disappearance with an authenticated removed source command, compiled encoded-prefix ownership, and no kept compiled references. Keep strict body identity for helpers of every kept declaration. Other changes need Lean auxiliary/proof authority. Anything else fails.",
+  "ownership_evidence": [
+    "baseline compiled key and canonical module",
+    "unique authenticated source-command anchor, exact range and source hash",
+    "helper mapping agrees with that command",
+    "actual selected source range or whole module includes owner",
+    "native compiled prefix-owner certificate",
+    "zero kept references in owner and downstream imported modules, including out-of-target declarations",
+    "mandatory fresh stock kernel replay"
+  ],
+  "native_controls": [
+    "actual structural recursion _f disappears with removed owner: must pass",
+    "kept definition outside target cone changes generated helper body: must fail",
+    "definition body under unchanged target statement: must fail",
+    "32769-node live DAG with repeated roots: exact Merkle hash"
+  ],
+  "pure_controls": {
+    "at": "2026-12-12T16:20:41.780740+00:00",
+    "files": 44,
+    "privacy_findings": 0,
+    "missing_doc_links": [],
+    "pure_tests": 332,
+    "pure_passed": 322,
+    "native_skipped": 10,
+    "wall_seconds": 2.763,
+    "pure_log_sha256": "7b8f4226585fc3c87484ae4b9d0cedf769f6774e3aa083c056ffe508441bc68f"
+  },
+  "helper_sha256": "7f1b7761b791208a8666ea9c92906178c6b7dc42b813dada55d948e71ebd669b",
+  "python_audit_sha256": "5c2b92d1a8cbc77bef40dcf924565de35e90541507dd895e35d60594ea1cf865",
+  "new_policy_attempts_authorized": [
+    "Batteries",
+    "SardMoreira",
+    "zeta23"
+  ],
+  "historical_attempts": "Preserved without mutation or receipt upgrade; earlier blocked/timeout outcomes are not current-policy acceptance. Fresh outputs and new policy revision were explicitly authorized.",
+  "phase_admission_deadline": "2026-12-12T20:18:11Z",
+  "resources": "One heavy job, idle-aware 1/5 workers, 30GiB requested RSS and footprint, 36GiB hard, 15/60GB floors plus11GB reserve, 100GB growth cap."
+}

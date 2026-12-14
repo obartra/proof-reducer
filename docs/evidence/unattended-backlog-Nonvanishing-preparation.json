@@ -1,0 +1,29 @@
+{
+  "prepared_at": "2026-12-13T07:22:47.682480+00:00",
+  "id": "backlog-report-Nonvanishing-v1",
+  "runtime": "runtimes/e1-aggressive-proposals-v1",
+  "executor": "services/run-backlog-analysis-v1.py",
+  "executor_sha256": "05a956b0f70395ff14e4369be0fab96a34891d7b18d2ad8f169ab3ec89c569de",
+  "config": "services/backlog-Nonvanishing-v1-config.json",
+  "config_sha256": "d9063609615fa4ef21b081d65296464773ad53ce5f5d586c6f6cb0511cc2da7c",
+  "scope": "Authenticated retained unpruned R001 target closure, available compiled root modules; read-only fast diagnostic only. This is not a full-package extraction or current-default/new-gate trim rerun.",
+  "source_manifest_sha256": "8d6ac27ffe371e56b53435c96563fea311f352ebbfe2ed7ede761a9ba1f65c73",
+  "compiled_manifest_sha256": "1c89e88036266d3159b53e59ce7f6bebb0868c996d47d2466a563e1d668e56f1",
+  "retained_identity_sha256": "e0ed7f01204d638248162fd3aa95ec2d054a54d4d91efa43e5b97b27310bbbb1",
+  "source_files_authenticated": 3635,
+  "pin": "leanprover/lean4:v4.34.1",
+  "commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "targets": [
+    "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+  ],
+  "budget_seconds": 7200,
+  "current_gate_passed": false,
+  "trim": "BLOCKED existing A6; no third attempt",
+  "resources": "Unchanged oneheavy/caffeinate/idle1up5/30GiB RSSandfoot36hard/15GBinternal60external+11reserve/100GBrealgrowth/allwritesexternal",
+  "schema": 1,
+  "status": "PREPARED_ANALYSIS_ONLY",
+  "source": "Original R001 retained unpruned target closure; all3635 source/config files equal retained authenticated manifest",
+  "project_build_run": false,
+  "patches_emitted": false,
+  "public_gate_helper_changed": false
+}

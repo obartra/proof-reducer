@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T06:33:52.710155+00:00",
+  "status": "PASSED_ANALYSIS_ONLY",
+  "pin": "leanprover/lean4:v4.35.0",
+  "runtime": "runtimes/e1-aggressive-proposals-v1",
+  "scope": "Disposable proposal mechanics fixture; no strengthened A6 audit, trim or proof gate",
+  "wall_seconds": 47.62953520800511,
+  "peak_rss_bytes": 1907376128,
+  "peak_memory_footprint_bytes": 712883032,
+  "assertions": [
+    "unused root simp lemma and instance are separate public_api_removal proposals",
+    "actual kept compiled/source references restore declarations",
+    "private decorated declaration and external attribute registration retained",
+    "one exact parsed declaration/source hash/range required",
+    "ordinary proposal plan not extended with public API selectors, input bytes unchanged",
+    "trim/full report/internal scope rejected; no cluster bisection claimed"
+  ],
+  "public_api_proposals": [
+    {
+      "category": "public_api_removal",
+      "command_id": 0,
+      "end": 64,
+      "file": "Fixture.lean",
+      "kind": "attribute_lemma",
+      "module": "Fixture",
+      "names": [
+        "freeSimp"
+      ],
+      "source_sha256": "6b97abc60bd778cadb3cbce98dd599c34393efa19cde139e58f0c2a53a38e55f",
+      "start": 0,
+      "status": "proposal only, not verified or edited"
+    },
+    {
+      "category": "public_api_removal",
+      "command_id": 6,
+      "end": 378,
+      "file": "Fixture.lean",
+      "kind": "instance",
+      "module": "Fixture",
+      "names": [
+        "freeBool"
+      ],
+      "source_sha256": "6b97abc60bd778cadb3cbce98dd599c34393efa19cde139e58f0c2a53a38e55f",
+      "start": 338,
+      "status": "proposal only, not verified or edited"
+    }
+  ],
+  "current_gate_passed": false,
+  "patches_emitted": false,
+  "artifacts": [
+    {
+      "path": "e1-analysis-fixture-v1/status.json",
+      "sha256": "b063e87b405021c939ad22b0c582e785b91d5b62c190732bb0c4049bbea55a11"
+    },
+    {
+      "path": "e1-analysis-fixture-v1/evidence/1797143427661774000-aggressive-analysis-only-435.log",
+      "sha256": "6154db83ce77bff3b643ec1fe033eab476ed7e7e898bbcdf0baa6cd56293cced"
+    },
+    {
+      "path": "e1-analysis-fixture-v1/tmp/stage1-aggressive-report-p4oflbqc/report/report.json",
+      "sha256": "5fa044bd1d33b7943edb413e1bbc6887f076fa6bf006ec145d557cbbef528c50"
+    },
+    {
+      "path": "e1-analysis-fixture-v1/tmp/stage1-aggressive-report-p4oflbqc/report.proof-reducer/passes/compiled-plan-01/plan.json",
+      "sha256": "5a5c7e692a6994163333a124a077b9e339eb9cfe6373c093b56f83e55c68fb1d"
+    },
+    {
+      "path": "e1-analysis-fixture-v1/tmp/stage1-aggressive-report-p4oflbqc/report.proof-reducer/checkpoint.json",
+      "sha256": "b0f55844b4cef9e0bf1fbce665140b75107a29be85a304a0c78d0207e0ac3cda"
+    },
+    {
+      "path": "e1-analysis-fixture-v1/tmp/stage1-aggressive-report-p4oflbqc/project/Fixture.lean",
+      "sha256": "6b97abc60bd778cadb3cbce98dd599c34393efa19cde139e58f0c2a53a38e55f"
+    }
+  ]
+}

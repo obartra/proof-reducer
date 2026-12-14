@@ -1,0 +1,101 @@
+{
+  "stage": "SardMoreira first revised attempt failed during dependency replay; no accepted trim or patches",
+  "policy": "kernel-plus-root-target-body-identity-v5",
+  "pin": "leanprover/lean4:v4.36.0",
+  "failure": "kernel constant has already been declared",
+  "declaration": "MeasureTheory.Measure.FiniteSpanningSetsIn.comap",
+  "compiled_owner": "SardMoreira.MeasureComap",
+  "request_root_modules": [
+    "SardMoreira",
+    "SardMoreira.Chart",
+    "SardMoreira.ChartEstimates",
+    "SardMoreira.ConstantRank",
+    "SardMoreira.ContDiff",
+    "SardMoreira.ContDiffMoreiraHolder",
+    "SardMoreira.ContinuousMultilinearMap",
+    "SardMoreira.ImplicitFunction",
+    "SardMoreira.LebesgueDensity",
+    "SardMoreira.LinearAlgebra",
+    "SardMoreira.LocalEstimates",
+    "SardMoreira.MainTheorem",
+    "SardMoreira.MeasureBallSemicontinuous",
+    "SardMoreira.MeasureComap",
+    "SardMoreira.MeasureNNReal",
+    "SardMoreira.NormedSpace",
+    "SardMoreira.OuterMeasureDeriv",
+    "SardMoreira.ToMathlib.ContinuousLinearMap",
+    "SardMoreira.ToMathlib.ImplicitParametric",
+    "SardMoreira.UnifDoublingCover",
+    "SardMoreira.Unused",
+    "SardMoreira.UpperLowerSemicontinuous",
+    "SardMoreira.WithRPowDist"
+  ],
+  "requested_replay_modules": [
+    "SardMoreira",
+    "SardMoreira.Chart",
+    "SardMoreira.ChartEstimates",
+    "SardMoreira.ConstantRank",
+    "SardMoreira.ContDiff",
+    "SardMoreira.ContDiffMoreiraHolder",
+    "SardMoreira.ContinuousMultilinearMap",
+    "SardMoreira.ImplicitFunction",
+    "SardMoreira.LebesgueDensity",
+    "SardMoreira.LinearAlgebra",
+    "SardMoreira.LocalEstimates",
+    "SardMoreira.MainTheorem",
+    "SardMoreira.MeasureBallSemicontinuous",
+    "SardMoreira.MeasureComap",
+    "SardMoreira.OuterMeasureDeriv",
+    "SardMoreira.ToMathlib.ContinuousLinearMap",
+    "SardMoreira.ToMathlib.ImplicitParametric",
+    "SardMoreira.Unused",
+    "SardMoreira.WithRPowDist"
+  ],
+  "root_modules_wrongly_eligible_as_external_seed": [
+    "SardMoreira.MeasureNNReal",
+    "SardMoreira.NormedSpace",
+    "SardMoreira.UnifDoublingCover",
+    "SardMoreira.UpperLowerSemicontinuous"
+  ],
+  "captured_root_import_paths_to_duplicate": [
+    [
+      "SardMoreira.MeasureNNReal",
+      "SardMoreira.MeasureComap"
+    ]
+  ],
+  "diagnosis": "Replay setup excluded only requested modules from the dependency seed. Other authenticated root modules were seeded as dependencies and transitively imported a root definition before replay. No body or statement inequality was reported.",
+  "general_correction": "Replay every authenticated root module in the loaded import closure; seed only imports outside that complete root closure. No exception handler, duplicate skip or equality exemption added. Kernel replay still checks all replay declarations.",
+  "regression": "Scope -> Bridge -> Hidden import chain; request Scope and Hidden while Bridge is omitted. Require replayed_root_modules to include all three, payload owner Hidden, core bodies excluded and full propext axiom traversal retained.",
+  "first_substantive_replay_failure_general_correction_used": true,
+  "infrastructure_cause": "own replay root/dependency partition",
+  "dependency_check_wall_seconds": 286.08992612498696,
+  "dependency_check_peak_rss_bytes": 12200525824,
+  "dependency_check_peak_memory_footprint_bytes": 10965868400,
+  "whole_attempt_wall_seconds": 1848.606707250001,
+  "whole_attempt_peak_rss_bytes": 14053326848,
+  "whole_attempt_peak_memory_footprint_bytes": 10987283032,
+  "bindings": [
+    {
+      "artifact": "revised-R1-corpora-v2/SardMoreira.proof-reducer/evidence/000009-dependency-audit-request.json",
+      "sha256": "2c49dea5c372352436c961c9bcb9c9846d1e9b63054ab0d6430b507c55859241"
+    },
+    {
+      "artifact": "revised-R1-corpora-v2/SardMoreira.proof-reducer/passes/compiled-plan-01/index.json.gz",
+      "sha256": "538b8b5adde6ce265577431f0e2c1e754437da2e785b3aca4c1857e668bf9c97"
+    },
+    {
+      "artifact": "revised-R1-corpora-v2/SardMoreira.proof-reducer/evidence/1797158307157507000-dependency-audit.json",
+      "sha256": "78e8870b22a89feef228917c01ca6d3d36cfb6a0067c2d53db926a66395900fb"
+    },
+    {
+      "artifact": "revised-R1-corpora-v2/SardMoreira.proof-reducer/evidence/1797158307157507000-dependency-audit.log",
+      "sha256": "aa4ab4c9bb254f34b7e56a1d4095e40b725d8f2c752a606f3f94083916c70bb2"
+    },
+    {
+      "artifact": "revised-R1-SardMoreira-v2/evidence/corpus-SardMoreira/1797156745259170000-corpus-SardMoreira.json",
+      "sha256": "fed603abc2aee8147e1f5f11d748ba8b1674672dee3ee7279b23e650b2699e03"
+    }
+  ],
+  "corpus_accepted": false,
+  "emitted_patches_accepted": false
+}

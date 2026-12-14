@@ -1,0 +1,187 @@
+{
+  "comparison": {
+    "accepted_commands_each": 69,
+    "same_accepted_source_command_spans": true,
+    "same_cache_seed": true,
+    "same_gate_tiers": true,
+    "same_normalized_arguments": true,
+    "same_patch_files_byte_for_byte": true
+  },
+  "condition": "warm retained verified baseline",
+  "corpus": "SardMoreira",
+  "engine_commit": "e84603e6d9d0306c7e8225b50709cfb9c75d48d2",
+  "observed_at": "2026-12-11T21:55:03.569730+00:00",
+  "rows": [
+    {
+      "accepted_source_commands": 69,
+      "cache_seed_tree_sha256": "356228f6c98d4e3b9dcd1da03215809081869acdde9dfc8d85af056c3e82401a",
+      "candidate_plan_sha256": "bf33940a237009e088e356d05a9bc90c939fe523b2317648419209b2cf272a64",
+      "closure_after": {
+        "declarations": 544,
+        "files": 19,
+        "known_compiled_declarations": 544,
+        "leanlean_tokens": 35169,
+        "lines": 3116,
+        "modules_without_compiled_inventory": 0
+      },
+      "closure_before": {
+        "declarations": 655,
+        "files": 23,
+        "known_compiled_declarations": 655,
+        "leanlean_tokens": 43385,
+        "lines": 3823,
+        "modules_without_compiled_inventory": 0
+      },
+      "final_gate_sha256": "9c26e414e20baad49670830120af5f9ebfb032bb23efad9243a27a7047ec80cf",
+      "fully_applied_patch_gate_sha256": "ac3b941f73211ae130221c47cca5a6652d4b296e76e15b3748af5aeff02c51b8",
+      "gate_tier": "kernel",
+      "inventory_audits": [
+        {
+          "audit_passed": true,
+          "candidate_inventory_sha256": "0350581325f57faa60f5863ec3ca903794cbdc5be7d043c9ceaf9354b79a923d",
+          "change_counts": {
+            "appearance": 4,
+            "disappearance": 18
+          },
+          "expected_sha256": "e40ec9d8f9086ddb90e31364eb17dbabdd306cf08394d92463bd19fe1b4f6ecd",
+          "pass": "reference-A-generated-audit-01",
+          "provenance_sha256": "489b4501c517ec8a0f12db00493a9ae2d941706cfc63f19916a2046a2e01f850"
+        },
+        {
+          "audit_passed": true,
+          "candidate_inventory_sha256": "798bc99631020abef33574bf1e625d3d3391dd4ed4ae151b73edba9654be01a0",
+          "change_counts": {},
+          "expected_sha256": "1abe993601d39c8cb858c2e182ede48a94f911f8a4c3fd1df422aa087587ba5a",
+          "pass": "emit-01",
+          "provenance_sha256": "a33e4df63cd1d45958e06198e0c91553ba106a3d7e69346eda3946fc7c6df94c"
+        },
+        {
+          "audit_passed": true,
+          "candidate_inventory_sha256": "0350581325f57faa60f5863ec3ca903794cbdc5be7d043c9ceaf9354b79a923d",
+          "change_counts": {},
+          "expected_sha256": "7699c2f6d251c81653e5dcbe4d5216112c9e9a35cdbf866ce18ce7dda9397d14",
+          "pass": "patches-01",
+          "provenance_sha256": "7b2b39eb37fd063a5d5c76d95fb00de839aa12da1cfb177d5a555eb6a1a0b1b4"
+        }
+      ],
+      "outer_wall_seconds": 4642.145058209,
+      "pass_wall_seconds": [
+        {
+          "pass": "baseline",
+          "seconds": 0.49121832847595215
+        },
+        {
+          "pass": "module-closure",
+          "seconds": 14.446011066436768
+        },
+        {
+          "pass": "closure-baseline",
+          "seconds": 0.9319899082183838
+        },
+        {
+          "pass": "cone",
+          "seconds": 338.92179012298584
+        },
+        {
+          "pass": "sweep",
+          "seconds": 2471.453287124634
+        },
+        {
+          "pass": "reference-A-generated-audit",
+          "seconds": 423.49778389930725
+        },
+        {
+          "pass": "emit",
+          "seconds": 416.19032311439514
+        }
+      ],
+      "patch_count": 2,
+      "patch_hashes": {
+        "0001-SardMoreira.patch": "4c9b9868bd875b84a6637583d93c32a171b63f04d65a3c4d9cbdb16b445a5b0b",
+        "0002-SardMoreira-ToMathlib.patch": "29542c4a502af3137f900123f5df6012d21334e472df612cb2a6d712303fa239"
+      },
+      "peak_memory_footprint_bytes": 2846886896,
+      "peak_rss_bytes": 9539682304,
+      "preparation_seconds": 0.344088077545166,
+      "report_md_sha256": "d704d21006d9b11a9e6eb1e0b91af54998ff9e93e7fe36571ff04c8b77911fe9",
+      "report_restore_entries": 46,
+      "report_sha256": "48cd4d36ede95be575aa92ee14ef328411667113a3c73d54a254ebf05cc4cc10",
+      "report_wall_seconds": 4641.820710897446,
+      "restore_note": "Historical path records sweep withdrawals separately from final retained commands; exact accepted span and patch comparison is authoritative.",
+      "strategy": "slow"
+    },
+    {
+      "accepted_source_commands": 69,
+      "cache_seed_tree_sha256": "356228f6c98d4e3b9dcd1da03215809081869acdde9dfc8d85af056c3e82401a",
+      "candidate_plan_sha256": "5426e291a1e944aacefdf6f5cb113458724be19226a9de418e41b4ef171c76ce",
+      "closure_after": {
+        "declarations": 544,
+        "files": 19,
+        "known_compiled_declarations": 544,
+        "leanlean_tokens": 35169,
+        "lines": 3116,
+        "modules_without_compiled_inventory": 0
+      },
+      "closure_before": {
+        "declarations": 609,
+        "files": 19,
+        "known_compiled_declarations": 609,
+        "leanlean_tokens": 40239,
+        "lines": 3513,
+        "modules_without_compiled_inventory": 0
+      },
+      "final_gate_sha256": "58586a627d55dbcd3ada577b0554f6aa4fbc7d4186b863103e251f80763766e2",
+      "fully_applied_patch_gate_sha256": "887a0db26bb909b8ed2b68624c7eacb132735a96008244e1676c672febb835aa",
+      "gate_tier": "kernel",
+      "inventory_audits": [
+        {
+          "audit_passed": true,
+          "candidate_inventory_sha256": "0350581325f57faa60f5863ec3ca903794cbdc5be7d043c9ceaf9354b79a923d",
+          "change_counts": {
+            "appearance": 4,
+            "disappearance": 18
+          },
+          "expected_sha256": "be95eeac091f7d1fc8ca549e3106e4bb1b6124c00d0576f067a5315bb76dc0e9",
+          "pass": "merged-candidate-01",
+          "provenance_sha256": "16e97a8d1f14403a6872d48f312b2225f8fa022a3a18cc951473cc202df4ee12"
+        },
+        {
+          "audit_passed": true,
+          "candidate_inventory_sha256": "0350581325f57faa60f5863ec3ca903794cbdc5be7d043c9ceaf9354b79a923d",
+          "change_counts": {},
+          "expected_sha256": "9f0c6af267584ef38ce891128bf6b7f8d8e91c337fa57512b3962cf8ea1cfcb3",
+          "pass": "patches-01",
+          "provenance_sha256": "1a463b98ad5b990e370fcbe8186d223f827de776b0870784ba64876bc7105411"
+        }
+      ],
+      "outer_wall_seconds": 809.0336185839988,
+      "pass_wall_seconds": [
+        {
+          "pass": "baseline",
+          "seconds": 0.4810340404510498
+        },
+        {
+          "pass": "merged-candidate",
+          "seconds": 376.4908239841461
+        }
+      ],
+      "patch_count": 2,
+      "patch_hashes": {
+        "0001-SardMoreira.patch": "4c9b9868bd875b84a6637583d93c32a171b63f04d65a3c4d9cbdb16b445a5b0b",
+        "0002-SardMoreira-ToMathlib.patch": "29542c4a502af3137f900123f5df6012d21334e472df612cb2a6d712303fa239"
+      },
+      "peak_memory_footprint_bytes": 10786480200,
+      "peak_rss_bytes": 12264701952,
+      "preparation_seconds": 0.3392179012298584,
+      "report_md_sha256": "3685a456fadfacbbcce455cfcbf1f714bf85989b8c14cf8c61990694b13591f7",
+      "report_restore_entries": 0,
+      "report_sha256": "bdb3f1ad0cc0af964ef0b9a9d96b534ad06e8d87aa0ae27f7dc573613b11f3cb",
+      "report_wall_seconds": 808.8480288982391,
+      "restore_note": "Historical path records sweep withdrawals separately from final retained commands; exact accepted span and patch comparison is authoritative.",
+      "strategy": "merged"
+    }
+  ],
+  "schema": 1,
+  "snapshot_sha256": "4bd6b96b2863be9b822daa1df5be92f0c2a284a9d7acee310cbc9fff22fc3d46",
+  "timing_scope": "Baseline build/replay excluded from BOTH; same source, targets, patch mode, SDK and byte-identical initial cache seeds. Cache clone/hash preparation excluded. OS page cache uncontrolled. Cold/cold and remaining pairs pending; no speedup multiple."
+}

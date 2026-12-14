@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-12T14:21:41.005065+00:00",
+  "gate_policy": "kernel-plus-target-body-identity-v2",
+  "scope": "Native changed-definition negative/restored positive and forced-value metadata controls, all five pins; not complete kernel suites or corpus acceptance",
+  "runtime_version": "a6-native-matrix-v4; original memo get/set, before exclusive insertion correction",
+  "helper_sha256": "3a49ec694ca3a87740f87af5f6b0cd396d39891e7598c46329f3810b1ae7cd82",
+  "test_sha256": "a06c4615a2fe71163abe2e5f6b4ede8501c70de68918303dd31fbd8a593ca2aa",
+  "pins": [
+    {
+      "pin": "4.33.0-rc2",
+      "status": "passed",
+      "wall_seconds": 102.77599000930786,
+      "exit_code": 0,
+      "peak_rss_bytes": 1894842368,
+      "peak_memory_footprint_bytes": 714387144,
+      "actual_workers": 5,
+      "receipt_sha256": "5109159506a280d0190978374130ec34ec96a248b6eb8d0890672a82c9939178",
+      "log_sha256": "10a8e9a05f67db8d8588275dfcb0564464f403fba03217fe76c6e14a1940bc29"
+    },
+    {
+      "pin": "4.34.1",
+      "status": "passed",
+      "wall_seconds": 95.63372921943665,
+      "exit_code": 0,
+      "peak_rss_bytes": 1908932608,
+      "peak_memory_footprint_bytes": 717665744,
+      "actual_workers": 5,
+      "receipt_sha256": "1a4ff4bb3fb5aa49bd786df8220c27ad23ccabe1f0334ab54c6504b60057d596",
+      "log_sha256": "c4f060ecc67e7c52b3bc395f0936ef5d47518b4890c4715b1e633fbed5593931"
+    },
+    {
+      "pin": "4.35.0",
+      "status": "passed",
+      "wall_seconds": 93.79104518890381,
+      "exit_code": 0,
+      "peak_rss_bytes": 1884717056,
+      "peak_memory_footprint_bytes": 700594480,
+      "actual_workers": 5,
+      "receipt_sha256": "0ba34285cb0f2075d438b040efab9271a9423865c9967480541065d9391e4ab0",
+      "log_sha256": "5791c78860bef381c646005ec0113789a57c244ce830f9a999d6915fb60678d0"
+    },
+    {
+      "pin": "4.36.0",
+      "status": "passed",
+      "wall_seconds": 100.71201205253601,
+      "exit_code": 0,
+      "peak_rss_bytes": 1892646912,
+      "peak_memory_footprint_bytes": 683639536,
+      "actual_workers": 5,
+      "receipt_sha256": "691da8ef969038401bd09c02618a52038d8e4bd00fac8857a7b219dcbab1498c",
+      "log_sha256": "33f608e56b7f325c4626a35e861455e06da9642427ee026a687f5b43b316db6a"
+    },
+    {
+      "pin": "4.37.0-rc1",
+      "status": "passed",
+      "wall_seconds": 97.14041185379028,
+      "exit_code": 0,
+      "peak_rss_bytes": 1745534976,
+      "peak_memory_footprint_bytes": 669700064,
+      "actual_workers": 5,
+      "receipt_sha256": "617b95bde09303b6d31c95708ac9e21b59d632ecf4d55d4f52596cc69e7c19b3",
+      "log_sha256": "16ca941c0d95a526aeef66cba50944e0947446faa1bf7682b4e51dfd2931c4c3"
+    }
+  ],
+  "full_local_suites": "running; first 4.35.0 active at scheduled snapshot",
+  "memo_correction_v5": "queued only, large-DAG native regression not yet run",
+  "corpus_acceptance": false
+}

@@ -1,0 +1,97 @@
+{
+  "prepared_at": "2026-12-13T07:29:06.645802+00:00",
+  "overall_attempt": 2,
+  "no_third": true,
+  "runtime": "runtimes/backlog-package-path-v2",
+  "executor": "services/run-backlog-analysis-v2.py",
+  "executor_sha256": "93cb873827b4535aa09ebd52e4ffacfcb88f851fc76208927716ecd53e2117b8",
+  "config": "services/backlog-Nonvanishing-v2-config.json",
+  "config_sha256": "24146b9efc3082639470191f5e32d6b6dc5a173c1871167f6961313278369f49",
+  "original_started_at": 1797146573.720609,
+  "original_deadline": "2026-12-13T09:22:53.720609+00:00",
+  "original_volume_budget": "backlog-Nonvanishing-v1/volume-budget.json",
+  "first_failure": "Fast preflight looked for literal \u00abdoc-gen4\u00bb although actual pinned dependency exists as doc-gen4. Analysis never started.",
+  "general_fix": "Decode serialized quoted Lake Name components to stock PackageEntry.dirName representation; retain safe path and missing dependency failure; no dependency fetch, source input edit, gate/unknown relaxation or A6 retry.",
+  "native_diagnosis": "First diagnostic helper imported only Lake and could not see PackageEntry; explicit Lake.Load.Manifest import correction passed .416022s. Every actual manifest package dirName exactly equals Python decoding. First script/log preserved. Native regression including synthetic cases must pass inside v2 before report.",
+  "native_manifest_packages": 59,
+  "gate_files_unchanged": true,
+  "source_manifest_sha256": "8d6ac27ffe371e56b53435c96563fea311f352ebbfe2ed7ede761a9ba1f65c73",
+  "compiled_manifest_sha256": "1c89e88036266d3159b53e59ce7f6bebb0868c996d47d2466a563e1d668e56f1",
+  "schema": 1,
+  "status": "NATIVE_NAME_CONTROL_PASSED_REPORT_RUNNING",
+  "current_gate_passed": false,
+  "project_build_run": false,
+  "patches_emitted": false,
+  "pure_suite": "368tests354pass14native skips2.898s",
+  "pure_log_sha256": "40124f89a846b69074cc2e3a219c4dba8e398ed8cf2d8d41146751a9e9791654",
+  "artifacts": [
+    {
+      "path": "backlog-Nonvanishing-v1/status.json",
+      "sha256": "dd2c03108243a2c063d004dd07f7a659f594d64c619f8494d8968a79af007cef"
+    },
+    {
+      "path": "backlog-Nonvanishing-v1/report.proof-reducer/checkpoint.json",
+      "sha256": "2de5d1d267732b09f0d1ebdad8b83e33af54a9bc8ad86de3e0fa6249b48e1f59"
+    },
+    {
+      "path": "backlog-package-diagnosis-v1/PackageDirs.lean",
+      "sha256": "814f840ec7f80ace0ae324c2425af674d5fabb9bb9c48520d35cf2cf3e6a40eb"
+    },
+    {
+      "path": "backlog-package-diagnosis-v2/PackageDirs.lean",
+      "sha256": "3471f7b2005eccc2c60b4bb7aeb64795bd7ac0df0f1495d5118cc9ea2baa30fd"
+    },
+    {
+      "path": "backlog-package-diagnosis-v2/output.json",
+      "sha256": "b5ed84e0f9980f4209bca9f01efb18bd675d3d6a49512e4b5a9c47af5a61be6d"
+    },
+    {
+      "path": "backlog-Nonvanishing-v1/evidence/1797146574135410000-report-fast-backlog.log",
+      "sha256": "4f81408e2df768fef7be2333e515630edca40e9d89eaa1e20deadc37fce50174"
+    },
+    {
+      "path": "backlog-Nonvanishing-v1/evidence/1797146574135410000-report-fast-backlog.json",
+      "sha256": "daa7cfe7a7c6415b3c6d6b8bd0dec33f77e0b790589f1be0c04316b5937293d1"
+    },
+    {
+      "path": "backlog-Nonvanishing-v1/evidence/1797146574135410000-report-fast-backlog-workers.json",
+      "sha256": "834e1ce21627284a532cc90ffd435a08c7123c0cfbd26a3d5a66047784349234"
+    },
+    {
+      "path": "backlog-package-diagnosis-v1/evidence/1797146864899635000-stock-lake-directory-diagnosis.json",
+      "sha256": "cf76c4a4386b2203260822148d8cc792327e9c10eb5a02545821ca961c931931"
+    },
+    {
+      "path": "backlog-package-diagnosis-v1/evidence/1797146864899635000-stock-lake-directory-diagnosis.log",
+      "sha256": "5a6001f3641c36fc3384c457de5989af9d33258cf25840f3d7f1f0a592b0f6fb"
+    },
+    {
+      "path": "backlog-package-diagnosis-v1/evidence/1797146864899635000-stock-lake-directory-diagnosis-workers.json",
+      "sha256": "600a3cb310bbb6030cb717ed87a80eaf43c409fde3c4af0866087af2e54755c9"
+    },
+    {
+      "path": "backlog-package-diagnosis-v2/evidence/1797146892322725000-stock-lake-directory-diagnosis.json",
+      "sha256": "b2db0b366a7233cb9ebcb7209c8a43f749a6ea573a148955c2c6f0bf12c02609"
+    },
+    {
+      "path": "backlog-package-diagnosis-v2/evidence/1797146892322725000-stock-lake-directory-diagnosis.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backlog-package-diagnosis-v2/evidence/1797146892322725000-stock-lake-directory-diagnosis-workers.json",
+      "sha256": "86ad19cf9bc747d792311e7c4804272cb022d98697e95d9f71a75ee67feb0697"
+    },
+    {
+      "path": "backlog-Nonvanishing-v2/evidence/1797146961591362000-stock-lake-directory-control.log",
+      "sha256": "2c186accdab7480fd993aceff1f54c655d433c2d20ab4957db573a628005c34b"
+    },
+    {
+      "path": "milestones/0718/backlog-Nonvanishing-v2-startup.json",
+      "sha256": "d56e8f6658c53774d0f31d0f7e24d126ffa6152c770fb8aa2bd4d9872c0ef382"
+    }
+  ],
+  "native_control_wall_seconds": 2.116313167003682,
+  "native_control_peak_rss_bytes": 506626048,
+  "native_control_peak_memory_footprint_bytes": 121404608,
+  "native_control_cases": "Four synthetic quoted/hierarchical names plus all59 actual manifest entries match stock Lake.PackageEntry.dirName"
+}
