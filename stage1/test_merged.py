@@ -110,16 +110,28 @@ class MergedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);paths={m:root/(m+'.lean') for m in ['A','A.B']}
             for p in paths.values():p.write_text('')
-            runner=Mock(evidence=root);adapter=Lean434(runner,None,['t'],'kernel')
+            runner=Mock(evidence=root,peak_footprint_bytes=11*2**30);adapter=Lean434(runner,None,['t'],'kernel')
             adapter.kernel_batch=True
             (root/'replay.log').write_text('replaying A\nreplaying A.B\n')
-            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0))
+            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
+                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=10*2**30))
             _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
-            adapter.run.assert_called_once_with(root,'kernel-replay','env','leanchecker','-v','A','A.B')
+            self.assertEqual(adapter.run.call_args.args,
+                (root,'kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A','A.B'))
+            self.assertEqual(adapter.run.call_args_list[0].args,
+                (root,'kernel-replay-pilot','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A.B'))
+            self.assertLess(rows[0]['parallelism']['projected_footprint_bytes'],24*2**30)
             self.assertEqual(rows[0]['checked_modules'],['A','A.B'])
             (root/'replay.log').write_text('replaying A\n')
             with self.assertRaisesRegex(ValueError,'omitted required module'):
                 adapter.kernel_replay(root,dict(t='A.B'),paths)
+
+    def test_replay_worker_admission_refuses_unmeasured_or_oversized_worker(self):
+        from .replay_budget import choose_workers
+        for samples in [[],[0],[25*2**30]]:
+            with self.assertRaises(ValueError):choose_workers(samples,0,5)
+        self.assertEqual(choose_workers([10*2**30],11*2**30,5)['workers'],1)
+        self.assertEqual(choose_workers([2**30],2**30,1)['workers'],1)
 
     def test_artifact_hashing_preserves_the_requested_checkpoint_phase_name(self):
         from .v01 import Pipeline

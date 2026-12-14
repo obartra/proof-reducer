@@ -89,7 +89,12 @@ def dependency_sources(artifacts):
     return sorted(result, key=lambda x: x['module']), anchors
 
 
-def prepare(baseline, selected, mapping, *, dependency_artifacts=None):
+def prepare(baseline, selected, mapping, *, dependency_artifacts=None, owner_policy=True):
+    # An output-only import aggregator has no baseline artifact or declarations.
+    # Its provenance is explicit, never inferred from a missing file/name.
+    for row in baseline:
+        if row.get('candidate_only') and row['declarations']:
+            raise ValueError('candidate-only module cannot contain baseline declarations')
     by_name = defaultdict(set)
     for r in mapping["records"]:
         by_name[r["name"]].add(tuple(r["key"]))
@@ -134,6 +139,39 @@ def prepare(baseline, selected, mapping, *, dependency_artifacts=None):
                                 for k, v in sorted(authored.items(), key=lambda x: repr(x[0]))],
                 generated=[generated[k] for k in sorted(generated, key=repr)],
                 policy="source and unknown inventory exact; generated appearances, disappearances, owner and kind changes audited, including retained source owners")
+    if owner_policy:
+        # Authority needs a compiled source anchor AND the compiled helper's
+        # resolved source command. A family spelling alone never qualifies.
+        commands = {c['id']: c for c in mapping['commands']}
+        witnesses = []
+        compiled = {tuple(d['key']): d for row in baseline for d in row['declarations']}
+        for record in mapping['records']:
+            key = tuple(record['key']); info = generated.get(key)
+            if info is None:
+                continue
+            parent = tuple(info['source_key']); cid = roots.get(parent)
+            if cid is None:
+                continue
+            c = commands[cid]
+            if (parent not in compiled or roots.get(parent) != cid or info['command_id'] != cid
+                    or (key[:len(parent)] != parent and not info.get('private_copy')) or len(key) <= len(parent)
+                    or c.get('invalid_metadata') or not c.get('source_sha256')):
+                continue
+            owner = compiled[parent].get('canonical_module', c['module'])
+            helper_owner = compiled[key].get('canonical_module', record['module'])
+            if owner != helper_owner or owner not in c['aliases']:
+                continue
+            witnesses.append(dict(key=list(key), source_key=list(parent), command_id=cid,
+                module=owner, path=c['path'], start=c['start'], end=c['end'],
+                aliases=c['aliases'], source_sha256=c['source_sha256'],
+                private_resolution=bool(info.get('private_copy') and key[:len(parent)] != parent)))
+        unique = {}
+        for witness in witnesses:
+            key = tuple(witness['key'])
+            if key in unique and unique[key] != witness:
+                raise ValueError('ambiguous compiled source-command owner witness')
+            unique[key] = witness
+        result['removed_source_owners'] = [unique[k] for k in sorted(unique, key=repr)]
     if dependencies is not None:
         result['dependency_artifacts'] = dependencies
     return result
@@ -183,8 +221,69 @@ def check(baseline, candidate, selected, expected):
                                     after=list(new) if new is not None else None))
     if differences:
         raise ValueError("candidate source/unknown inventory differs from plan: " + repr(differences))
+    present_keys = {key for declarations in after.values() for key in declarations}
+    retained_helpers = {}
+    retained_modules = set()
+    for module in wanted_modules:
+        for key in before[module]:
+            info = helper(key)
+            if info is not None and tuple(info['source_key']) in present_keys:
+                retained_helpers[key] = dict(info)
+                retained_modules.add(module)
+    # Bind the exception to the actual selected source range (or whole module),
+    # never merely to an arbitrary planned compiled key.
+    removed_owners = []
+    for witness in expected.get('removed_source_owners', []):
+        if tuple(witness['key']) in present_keys:
+            continue
+        parent = tuple(witness['source_key'])
+        if parent not in gone and not any(parent in before.get(m, {}) for m in whole):
+            continue
+        if not any((e.whole and e.module in witness['aliases']) or
+                   (not e.whole and e.module in witness['aliases'] and
+                    e.start == witness['start'] and e.end == witness['end'] and parent in e.keys)
+                   for e in selected):
+            continue
+        removed_owners.append(witness)
+    # Unrelated statement-stub modules must not be co-imported into the real
+    # solution environment. Include every indexed downstream root module.
+    reference_modules = {w['module'] for w in removed_owners}
+    changed = True
+    while changed:
+        changed = False
+        for row in baseline:
+            if (not row.get('candidate_only') and row['module'] not in reference_modules
+                    and reference_modules.intersection(row.get('imports', []))):
+                reference_modules.add(row['module']); changed = True
     return dict(schema=1, rule=expected['rule'], passed=True, expected_sha256=digest(expected),
                 candidate_sha256=digest(candidate), generated_changes=changes,
+                removed_source_owners=removed_owners, reference_modules=sorted(reference_modules),
+                actually_removed_keys=[list(k) for k in sorted(({k for ds in before.values() for k in ds} - present_keys), key=repr)],
+                planned_removed_keys=[list(k) for k in sorted(gone | {k for m in whole for k in before.get(m, {})}, key=repr)],
+                retained_helpers=[retained_helpers[k] for k in sorted(retained_helpers, key=repr)],
+                retained_helper_modules=sorted(retained_modules),
                 change_counts=dict(Counter(x["kind"] for x in changes)),
                 family_counts=dict(Counter(x["family"] for x in changes)),
                 records_before=sum(map(len, before.values())), records_after=sum(map(len, after.values())))
+
+
+def exact_plan(baseline, selected, *, mapping=None, sources=None, paths=None, root=None, runner=None):
+    """Freeze body-gate metadata before an exact-inventory path's source build.
+
+    This adds no allowance: exact_check below first applies the original exact
+    compiled inventory check, then labels any planned generated disappearances
+    for the separate authoritative Lean auxiliary audit.
+    """
+    if mapping is None:
+        from .fastmap import classify
+        mapping = classify(baseline, set(), sources, paths, root,
+                           runner=runner, reference_definitions=True)
+    return prepare(baseline, selected, mapping)
+
+
+def exact_check(baseline, candidate, selected, expected):
+    from .__main__ import check_inventory
+    check_inventory(baseline, candidate, selected)
+    audit = check(baseline, candidate, selected, expected)
+    audit['exact_compiled_inventory'] = True
+    return audit

@@ -198,6 +198,10 @@ def run(args):
                 atomic(out / "checkpoint.json", {"phase": "probe", "bucket": bucket, "trial": trials,
                        "active_edits": [asdict(e) for e in active], "complete": False,
                        "last_verified_result": str(current)})
+                from .generated_inventory import exact_plan, exact_check
+                body_expected = exact_plan(index, active, sources=sources, paths=paths, root=baseline, runner=runner) if verify else None
+                if verify:
+                    atomic(out / "evidence" / f"body-inventory-{trials:04d}-expected.json", body_expected)
                 edit_state(candidate, candidate_modules, sources, active, trial_out / "held")
                 ident = f"{trials:04d}"
                 try:
@@ -208,9 +212,9 @@ def run(args):
                             # Reject a wrong generated-family prediction before
                             # spending a full stock replay. The accepted path
                             # still receives every unchanged validity check.
-                            check_inventory(index, adapter.index(candidate, candidate_modules), active)
+                            inventory_audit = exact_check(index, adapter.index(candidate, candidate_modules), active, body_expected)
                             gate = adapter.gate(candidate, candidate_modules, owners, versions,
-                                                baseline=trusted, builds=builds)
+                                                baseline=trusted, builds=builds, inventory_audit=inventory_audit)
                             gate = adapter.compare(candidate, baseline, owners, trusted, gate)
                             if gate.get("comparator", {}).get("status") == "failed":
                                 raise ValueError("Comparator rejected the probe")

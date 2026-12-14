@@ -80,7 +80,8 @@ def local_compiled_edges(adapter, root, index, mapping, out):
             receipts.append(adapter.runner.run('root-module-data',
                 ['lake','env',str(binary),'stream',str(request),str(output)],root))
             with output.open() as f:
-                load_batch(db,f,sorted(modules-done),lambda:adapter.runner.check(root))
+                load_batch(db,f,sorted(modules-done),lambda:adapter.runner.check(root),
+                           batch_commit=getattr(adapter,'analysis_batch_commit',False))
             completed={m for m, in db.execute('SELECT name FROM modules WHERE indexed=1')}
             if not completed<=modules or completed==done:
                 raise ValueError('local compiled data reader crossed its root-package boundary')
@@ -146,6 +147,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         identity = dict(files=manifest(root), targets=pipeline.args.target)
     targets, config = target_spec(','.join(pipeline.args.target), root)
     adapter = adapter_for(root, runner, config, targets, 'kernel')
+    adapter.analysis_batch_commit = bool(getattr(pipeline.args,'analysis_batch_commit',False))
     package, paths, _, packages = adapter.discover(root)
     if index is None:
         # Analysis-only mode never fetches/builds project artifacts.
@@ -162,7 +164,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     module_edits, closure = module_plan(index, sources, owners.values(), protected)
     retained_paths={paths[m].resolve() for m in set(paths)-{e.module for e in module_edits}}
     module_edits=[e for e in module_edits if paths[e.module].resolve() not in retained_paths]
-    if pipeline.review_scope:
+    if pipeline.review_scope or getattr(pipeline.args, 'only', None):
         module_edits = []  # Reports cover the compiled root-package scope.
     if getattr(pipeline.args,'emit_patches',None) and not set(paths)<={r['module'] for r in index}:
         raise ValueError('patch baseline must cover every root-package module; omit --baseline-from or use a full-scope baseline')
@@ -179,13 +181,19 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     adapter.targets = original_targets
     mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner,
                        reference_definitions=True)
+    from .categories import annotate, counts, limit_ids, validate_selection, POLICY as CATEGORY_POLICY
+    annotate(mapping, live_sources)
     refs = graph(mapping, live_sources, live_paths, root, runner=runner,
                  imports={r['module']:r['imports'] for r in live_index}, generation_guard=False)
     # One parser environment replaces one elaborating inventory per file.
     # It validates proposed command spans and disambiguates local binders that
     # older .ilean formats omit, without elaborating any source command.
     from .reference_syntax import HELPER as syntax_helper,parser_scopes
+    aggressive = bool(getattr(pipeline.args, 'aggressive', False))
+    from .aggressive import potential, propose
+    aggressive_kinds = potential(mapping, live_sources) if aggressive else {}
     wanted={c['id'] for c in mapping['commands'] if c['bucket']=='deletable'}
+    wanted.update(aggressive_kinds)
     wanted.update(e['consumer'] for e in refs['references'] if
                   e['kind']=='unresolved_lexical_reference' and e['consumer'] is not None)
     request=out/'syntax-request.json';output=out/'syntax-output.json'
@@ -208,7 +216,11 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     unparsed={cid for cid in ids if not syntax[cid]['parsed']}
     if unparsed:
         ids=closed_removals(ids-unparsed,ids,edges)
+    only = getattr(pipeline.args, 'only', None)
+    ids = limit_ids(mapping, ids, edges, only)
+    validate_selection(mapping, ids, only, module_edits)
     selected = edits_for(mapping, ids)
+    aggressive_proposals = propose(mapping, live_sources, syntax, aggressive_kinds, edges, ids) if aggressive else None
     # Record all candidates, scope and artifact bindings before any source edit.
     dump(out/'mapping.json.gz', mapping)
     dump(out/'references.json.gz', refs)
@@ -221,12 +233,17 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            owners=owners, config=config, packages_dir=str(packages), closure=sorted(closure),
            module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
            command_ids=sorted(ids), compiled_reference_edges=len(extra),
+           only=only, category_policy=CATEGORY_POLICY,
+           category_counts=counts(mapping, ids), mapped_category_counts=counts(mapping),
+           category_scope='authenticated mapped source commands; counts do not inventory unmapped examples or diagnostic commands',
            cone_receipt=receipt,cone_mode=mode,local_compiled_data=local_receipt,
            metadata_errors=refs['metadata_errors'],
            source_syntax=dict(receipt=syntax_receipt,helper_sha256=sha(syntax_helper),
                              request_sha256=sha(request),output_sha256=sha(output),
                              unparsed_retained=sorted(unparsed)),
            fast_report=fast_report, trusted_gate_sha256=sha(baseline/'gate.json') if baseline else None,
+           aggressive_proposals=aggressive_proposals,
+           analysis_batch_commit=adapter.analysis_batch_commit,
            source_manifest=manifest(root)))
     atomic(out/'checkpoint.json', dict(complete=True, planning_only=True))
     return out
@@ -267,12 +284,20 @@ def execute(pipeline, baseline, analysis, out):
         raise ValueError('merged plan baseline changed')
     paths = {m:root/p for m,p in plan['paths'].items()}
     sources = {m:p.read_bytes() for m,p in paths.items()}
+    from .categories import annotate, counts, validate_selection, POLICY as CATEGORY_POLICY
+    only = getattr(pipeline.args, 'only', None)
+    if plan.get('only') != only:
+        raise ValueError('source-command category filter differs from frozen plan')
+    if only and plan.get('category_policy') != CATEGORY_POLICY:
+        raise ValueError('source-command category policy differs from frozen plan')
+    annotate(mapping, sources)
     cuts = [Edit(e['module'],e['start'],e['end'],tuple(tuple(k) for k in e['keys']),True)
             for e in plan['module_edits']]
     omitted = {e.module for e in cuts}
     modules = {r['module'] for r in index} - omitted
     if plan['config']: modules.discard(plan['config']['challenge_module'])
     universe = set(plan['command_ids']); edges = [*refs['references'],*extra]
+    validate_selection(mapping, universe, only, cuts)
     selected = edits_for(mapping, universe)
     subtraction = subtraction_replay(pipeline,root,modules,selected,out,'initial-subtraction',mapping)
     candidate = out/'candidate'
@@ -292,7 +317,7 @@ def execute(pipeline, baseline, analysis, out):
         cfg=load(out/'evidence/output-config-provenance.json')
         config_edits[cfg['path']]=hashlib.sha256(cfg['after'].encode()).hexdigest()
         config_edits[aggregator.relative_to(candidate).as_posix()]=sha(aggregator)
-        before.append(dict(module=name,imports=sorted(set(plan['owners'].values())),declarations=[]))
+        before.append(dict(module=name,imports=sorted(set(plan['owners'].values())),declarations=[],candidate_only=True))
     trials=[]; builds=None; last=None; inventory_expected=None
     # Leave enough wall budget for the complete final stock gate and reporting.
     reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
@@ -355,6 +380,7 @@ def execute(pipeline, baseline, analysis, out):
         if last!=accepted and not attempt(accepted):
             raise ValueError('merged final source selection failed its build')
     selected=edits_for(mapping,accepted);all_edits=[*cuts,*selected]
+    validate_selection(mapping, accepted, only, cuts)
     expected_source=dict(plan['source_manifest'])
     grouped=defaultdict(list)
     for edit in all_edits:grouped[edit.module].append(edit)
@@ -376,7 +402,7 @@ def execute(pipeline, baseline, analysis, out):
     actual=adapter.index(candidate,current)
     audit=check(before,actual,all_edits,expected)
     owners=target_owners(actual,pipeline.args.target,(plan['config'] or {}).get('challenge_module'))
-    gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds)
+    gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
     gate=adapter.compare(candidate,root,owners,trusted,gate)
     if manifest(candidate)!=expected_source:
         raise ValueError('merged source changed during its final gate')
@@ -410,7 +436,11 @@ def execute(pipeline, baseline, analysis, out):
     if getattr(pipeline.args,'emit_patches',None):
         from .compiled_cache import save as save_compiled_inventory
         save_compiled_inventory(candidate,actual,out,runner)
+    atomic(out/'category-summary.json',dict(policy=CATEGORY_POLICY,only=only,
+           proposed=counts(mapping,universe),accepted=counts(mapping,accepted),
+           scope='source commands; generated co-removals remain in the full inventory audit'))
     atomic(out/'plan.json',dict(edits=[asdict(e) for e in all_edits],strategy='merged',
+           only=only,category_policy=CATEGORY_POLICY,
            source_command_ids=sorted(accepted),analysis_sha256=sha(analysis/'plan.json')))
     files=manifest(candidate)
     for reserved in ('report.md','report.json'):files.pop(reserved,None)
@@ -425,13 +455,16 @@ def write_review(pipeline, analysis, *, baseline_verified):
     mapping=load(analysis/'mapping.json.gz'); plan=load(analysis/'plan.json')
     root=Path(plan['root']); ids=set(plan['command_ids']);rows=[]
     from .core import metrics
+    from .categories import annotate, counts
+    annotate(mapping,{c['module']:(root/c['path']).read_bytes() for c in mapping['commands']})
     for command in mapping['commands']:
         if command['id'] not in ids:continue
         raw=(root/command['path']).read_bytes()
         start,end=command['start'],command['end'];values=metrics(raw[start:end])
         rows.append(dict(module=command['module'],file=command['path'],
             line_start=raw.count(b'\n',0,start)+1,line_end=raw.count(b'\n',0,end-1)+1,
-            kind=command['kind'],names=command['anchors'],command_id=command['id'],
+            kind=command['kind'],category=command.get('category','unknown'),
+            category_reason=command.get('category_reason'),names=command['anchors'],command_id=command['id'],
             start=start,end=end,lines=values['lines'],tokens=values['leanlean_tokens'],
             status='candidate, not verified',reason='Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.'))
     rows.sort(key=lambda r:(r['file'],r['line_start']))
@@ -443,19 +476,40 @@ def write_review(pipeline, analysis, *, baseline_verified):
     value.update(mode='report --fast' if not baseline_verified else 'report --merged',
         strategy='merged',input_edited=False,removable_declarations=rows,removable_commands=len(rows),
         declaration_count=sum(len(r['names']) for r in rows),keep=pipeline.keep_names,
+        only=plan.get('only'),category_counts=counts(mapping,ids),
+        analysis_batch_commit=bool(plan.get('analysis_batch_commit',False)),
+        mapped_category_counts=counts(mapping),category_scope=plan.get('category_scope') or 'authenticated mapped source commands; unmapped examples and diagnostics are not inventoried',
         baseline_gate_tier='kernel' if baseline_verified else None,proposal_gate_tier=None,
         analysis_plan_sha256=sha(analysis/'plan.json'),
         analysis_scope='available compiled root-package modules',
         metadata_errors=plan['metadata_errors'],
         limitation='Candidates, not verified. Source metadata can omit elaboration dependencies. Full source build, source/unknown inventory, stock kernel replay, axiom audit and exact statements remain mandatory for trim.',
         no_project_build_or_gate=not baseline_verified,metadata_freshness='Compiled data supplied by the input; --fast does not build or certify freshness.')
+    aggressive = plan.get('aggressive_proposals')
+    if aggressive is not None:
+        extra_rows = []
+        for c in mapping['commands']:
+            if c['id'] not in aggressive['command_ids']:continue
+            extra_rows.append(dict(command_id=c['id'],module=c['module'],file=c['path'],
+                start=c['start'],end=c['end'],names=c['anchors'],source_sha256=c['source_sha256'],
+                category='public_api_removal',kind=aggressive['kinds'][str(c['id'])],
+                status='proposal only, not verified or edited'))
+        value.update(aggressive=True,public_api_proposals=extra_rows,aggressive_proposals=aggressive)
     atomic(pipeline.out/'report.json',value)
     text=['# Declaration candidates, not verified','',
           f'{len(rows)} command candidates. Input edited: no. Baseline kernel gate: {baseline_verified}.',
-          '',value['limitation'],'','| Names | File | Lines | Kind | Why |',
-          '|---|---|---:|---|---|']
+          '',value['limitation'],'',value['category_scope'],'','| Names | File | Lines | Kind | Category | Why |',
+          '|---|---|---:|---|---|---|']
     for row in rows:
         text.append('| '+', '.join('`'+n.replace('|','\\|')+'`' for n in row['names'])+
-                    f' | {row["file"]} | {row["line_start"]}–{row["line_end"]} | {row["kind"]} | {row["reason"]} |')
+                    f' | {row["file"]} | {row["line_start"]}–{row["line_end"]} | {row["kind"]} | {row["category"]} | {row["reason"]} |')
+    if aggressive is not None:
+        text += ['', '## Experimental public API proposals', '',
+                 aggressive['limitation'], '',
+                 f"{len(extra_rows)} additional command proposals; trim unsupported, no gate or cluster bisection run.", '',
+                 '| Names | File | Kind | Category |', '|---|---|---|---|']
+        for row in extra_rows:
+            names=', '.join('`'+n.replace('|','\\|')+'`' for n in row['names'])
+            text.append(f"| {names} | {row['file']} | {row['kind']} | public_api_removal |")
     (pipeline.out/'report.md').write_text('\n'.join(text)+'\n')
     print(f'Candidates, not verified: {pipeline.out / "report.md"}')

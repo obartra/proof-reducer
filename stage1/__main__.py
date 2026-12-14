@@ -443,10 +443,11 @@ def report(out, package, index, sources, selected, restored, reasons, gate, fall
                                "unchanged_unbuilt_modules": sum(name not in indexed and name not in module_names
                                                                  for name in all_sources)})
     atomic(out / "gate.json", gate)
+    comparator = gate.get("comparator", {"status": "not run", "reason": "retained baseline; no new candidate comparison"})
     (out / "REPORT.md").write_text(
         f"# Stage 1 result\n\n{fallback or 'Pruned copy passed its validity gate.'}\n\n"
-        f"Gate tier: **{gate['tier']}**. Comparator: {gate['comparator']['status']}"
-        f"{' (' + gate['comparator']['reason'] + ')' if 'reason' in gate['comparator'] else ''}.\n\n"
+        f"Gate tier: **{gate['tier']}**. Comparator: {comparator['status']}"
+        f"{' (' + comparator['reason'] + ')' if 'reason' in comparator else ''}.\n\n"
         f"Files {totals['before']['files']} → {totals['after']['files']}, LeanLean tokens "
         f"{totals['before']['leanlean_tokens']} → {totals['after']['leanlean_tokens']}.\n\n"
         f"See size.json for closure/whole-package counts and separate module/declaration pass reductions.\n\n"
@@ -722,11 +723,15 @@ def trim(args):
                     surviving = {mod: path for mod, path in module_paths.items()
                                  if path.is_file() and mod in modules and mod != challenge}
                     adapter.closure_build = True
+                    from .generated_inventory import exact_plan, exact_check
+                    body_expected = exact_plan(index, proposed_modules, sources=sources, paths=full_modules, root=baseline, runner=runner)
+                    atomic(evidence / "module-body-inventory-expected.json", body_expected)
                     builds = adapter.build(module_candidate, surviving)
+                    body_inventory = exact_check(index, adapter.index(module_candidate, [mod for mod in modules
+                                    if module_paths[mod].is_file()]), proposed_modules, body_expected)
                     module_gate = adapter.gate(module_candidate, surviving, owners, versions,
-                                               baseline=trusted, builds=builds)
-                    check_inventory(index, adapter.index(module_candidate, [mod for mod in modules
-                                    if module_paths[mod].is_file()]), proposed_modules)
+                                               baseline=trusted, builds=builds, inventory_audit=body_inventory)
+                    module_gate = adapter.compare(module_candidate, baseline, owners, trusted, module_gate)
                     atomic(evidence / "module-pass-gate.json", module_gate)
                     copies["module_candidate_allocated_after_gate"] = allocated_bytes(module_candidate)
                 module_edits = proposed_modules
@@ -843,6 +848,11 @@ def trim(args):
                     ident = str(time.time_ns())
                     checkpoint("build-and-gate", attempt=ident,
                                active_edits=[asdict(e) for e in active])
+                    from .generated_inventory import exact_plan, exact_check
+                    scoped_index = [row for row in index if row["module"] in candidate_modules]
+                    body_expected = exact_plan(scoped_index, active, sources=sources, paths=full_modules, root=baseline, runner=runner) if verify else None
+                    if verify:
+                        atomic(evidence / f"body-inventory-{ident}-expected.json", body_expected)
                     edit_state(candidate, candidate_modules, sources, active, out / "held-declarations")
                     free_before = shutil.disk_usage(out).free
                     try:
@@ -850,8 +860,14 @@ def trim(args):
                             builds = adapter.build(candidate, candidate_modules)
                         if verify:
                             with runner.phase("candidate gate", args.gate_seconds):
+                                # Module removals were already checked against the full
+                                # inventory. This stage audits every surviving build-scope
+                                # module; frozen challenges are handled by Comparator.
+                                scoped_index = [row for row in index if row["module"] in candidate_modules]
+                                body_inventory = exact_check(scoped_index, adapter.index(candidate, candidate_modules), active, body_expected)
                                 last_gate = adapter.gate(candidate, candidate_modules, owners, versions,
-                                                         baseline=trusted, builds=builds)
+                                                         baseline=trusted, builds=builds, inventory_audit=body_inventory)
+                                last_gate = adapter.compare(candidate, baseline, owners, trusted, last_gate)
                             atomic(evidence / f"gate-{ident}.json", last_gate)
                         else:
                             atomic(evidence / f"build-{ident}.json", {"passed": True, "build": builds})

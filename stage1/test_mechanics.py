@@ -18,6 +18,29 @@ from .accounting import account, affected_counts, probe_plan, PROBE_ORDER
 
 
 class MechanicsFixtures(unittest.TestCase):
+    def test_unchanged_baseline_report_does_not_invent_a_comparator_or_policy(self):
+        from .__main__ import report
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp);gate={'tier':'kernel','passed':True}
+            report(out,'Fixture',[],{},[],{},{},gate,'No new candidate gate passed',[])
+            saved=json.loads((out/'gate.json').read_text())
+            self.assertEqual(saved,gate)
+            self.assertNotIn('gate_policy',saved)
+            self.assertIn('Comparator: not run (retained baseline; no new candidate comparison)',(out/'REPORT.md').read_text())
+
+    def test_idle_aware_workers_use_madrid_night_and_conservative_unknown_state(self):
+        import datetime
+        from .worker_policy import choose
+        day=datetime.datetime(2026,12,12,12,tzinfo=datetime.timezone.utc)
+        self.assertEqual(choose(idle_seconds=599,now=day,maximum=5,cpu_count=8)['workers'],1)
+        self.assertEqual(choose(idle_seconds=600,now=day,maximum=5,cpu_count=8)['workers'],5)
+        self.assertEqual(choose(idle_seconds=None,now=day,maximum=5,cpu_count=8)['workers'],1)
+        night=datetime.datetime(2026,12,12,0,tzinfo=datetime.timezone.utc)
+        self.assertEqual(choose(idle_seconds=0,now=night,maximum=5,cpu_count=8)['workers'],5)
+        end=datetime.datetime(2026,12,12,7,tzinfo=datetime.timezone.utc)
+        self.assertEqual(choose(idle_seconds=0,now=end,maximum=5,cpu_count=8)['workers'],1)
+        self.assertEqual(choose(idle_seconds=600,now=day,maximum=5,cpu_count=2)['workers'],2)
+
     def test_probe_cli_preserves_configured_floor_and_fifteen_gb_default(self):
         import contextlib
         import io

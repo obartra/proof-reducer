@@ -136,6 +136,40 @@ def compiler_pin(project):
     return pin
 
 
+def lake_package_directory_name(encoded):
+    """Lake PackageEntry.dirName is Name.toString(escape := false).
+
+    Decode serialized quoted Name components, then require a single safe path
+    component. No guessed alias, missing-directory fallback or dependency fetch.
+    Unknown/malformed encodings stay rejected before Lake can resolve packages.
+    """
+    if not isinstance(encoded, str) or not encoded or encoded == '[anonymous]':
+        raise ValueError('invalid Lake package name')
+    parts, i = [], 0
+    while i < len(encoded):
+        if encoded[i] == '«':
+            end = encoded.find('»', i + 1)
+            if end < 0:raise ValueError('invalid quoted Lake package name')
+            part = encoded[i + 1:end];i = end + 1
+            if '«' in part:raise ValueError('invalid quoted Lake package name')
+        else:
+            end = encoded.find('.', i)
+            if end < 0:end = len(encoded)
+            part = encoded[i:end];i = end
+            if any(c.isspace() or c in '«»' for c in part):
+                raise ValueError('invalid Lake package name')
+        if not part:raise ValueError('empty Lake package name component')
+        parts.append(part)
+        if i < len(encoded):
+            if encoded[i] != '.' or i + 1 == len(encoded):
+                raise ValueError('invalid Lake package name separator')
+            i += 1
+    value = '.'.join(parts)
+    if value in {'.','..'} or any(c in '/\\' or ord(c) < 32 or ord(c) == 127 for c in value):
+        raise ValueError('Lake package name is not a safe directory component')
+    return value
+
+
 def compiled_input_ready(project):
     """Refuse fast analysis before Lake can fetch missing project dependencies."""
     library=project/'.lake/build/lib/lean'
@@ -147,7 +181,7 @@ def compiled_input_ready(project):
         if directory.is_absolute() or '..' in directory.parts:
             raise ValueError('fast-analysis package directory must stay inside the project')
         for package in data.get('packages',[]):
-            path=(project/package['dir']) if package.get('type')=='path' and package.get('dir') else project/directory/package['name']
+            path=(project/package['dir']) if package.get('type')=='path' and package.get('dir') else project/directory/lake_package_directory_name(package['name'])
             if not path.is_dir():
                 raise ValueError('report --fast will not fetch missing dependency '+package['name'])
 
@@ -289,6 +323,13 @@ def external_environment(path):
         guard.check(path)
 
 
+def check_resume_identity(stored, expected):
+    if stored.get('gate_policy') != expected.get('gate_policy'):
+        raise ValueError('--resume gate policy differs from the original run; use its frozen runtime or a fresh output, never upgrade an old receipt')
+    if stored != expected:
+        raise ValueError('--resume arguments differ from the original run')
+
+
 class Pipeline:
     def __init__(self, args):
         self.args = args
@@ -369,15 +410,28 @@ class Pipeline:
         from .review import read_keep
         self.keep_names = read_keep(getattr(args, 'keep', None))
         keep_path=self.state/'keep.json'
-        self.review_scope=getattr(args,'command','trim')=='report' or bool(getattr(args,'emit_patches',None))
+        self.review_scope=(getattr(args,'command','trim')=='report' or
+                           bool(getattr(args,'emit_patches',None)) or bool(getattr(args,'only',None)))
+        from .dependency_audit import POLICY
         identity = {'input': args.project, 'targets': args.target, 'subdir': args.subdir,
-                    'jobs': args.jobs, 'memory_gib': args.memory_gib}
+                    'jobs': args.jobs, 'memory_gib': args.memory_gib,
+                    'gate_policy':'analysis-only-no-gate' if getattr(args,'fast',False) else POLICY}
         if self.keep_names or self.review_scope:
             identity.update(command=getattr(args,'command','trim'),keep=self.keep_names,
                             emit_patches=str(getattr(args,'emit_patches',None)))
         if getattr(args,'merged',False) or getattr(args,'fast',False):
             identity.update(strategy='merged',analysis_only=getattr(args,'fast',False),
                             stream_threshold=getattr(args,'stream_threshold',64))
+        if getattr(args,'only',None):
+            from .categories import POLICY as CATEGORY_POLICY
+            identity.update(only=args.only,category_policy=CATEGORY_POLICY)
+        if getattr(args,'profile',False):
+            identity['profile']='phase-cpu-memory-v1'
+        if getattr(args,'aggressive',False):
+            from .aggressive import POLICY as AGGRESSIVE_POLICY
+            identity['aggressive']=AGGRESSIVE_POLICY
+        if getattr(args,'analysis_batch_commit',False):
+            identity['analysis_batch_commit']='verified-batch-transaction-v1'
         if getattr(args,'baseline_from',None):
             identity['baseline_from']=str(args.baseline_from.resolve())
         self.checkpoint = json_read(self.state / 'checkpoint.json') if args.resume else {
@@ -387,8 +441,7 @@ class Pipeline:
         if 'free_before' not in self.checkpoint:
             self.checkpoint['free_before']={'internal':shutil.disk_usage(Path.home()).free,
                                            'workspace':shutil.disk_usage(self.state).free}
-        if self.checkpoint['identity'] != identity:
-            raise ValueError('--resume arguments differ from the original run')
+        check_resume_identity(self.checkpoint['identity'], identity)
         atomic(keep_path,self.keep_names)
         os.environ['PROOF_REDUCER_KEEP_FILE']=str(keep_path)
         self.save('starting',error=None)
@@ -423,15 +476,23 @@ class Pipeline:
         atomic(self.state/'evidence'/f'{name}-{number:02d}-engine.json',
                {'modules':{p.name:sha(p) for p in Path(__file__).parent.glob('*.py')},
                 'at':began})
+        from contextlib import nullcontext
+        from .profiling import PhaseProfile
+        profile = PhaseProfile() if getattr(getattr(self, 'args', None), 'profile', False) else None
+        profile_path = self.state/'evidence'/f'{name}-{number:02d}-profile.json'
         try:
-            result = action(out)
+            with profile if profile else nullcontext():
+                result = action(out)
         except BaseException:
+            if profile: atomic(profile_path, dict(phase=name, **profile.result))
             self.clean_failed_scratch(out)
             raise
+        if profile: atomic(profile_path, dict(phase=name, **profile.result))
         artifacts = {str(p): sha(p) for p in result.iterdir() if p.name in {
-            'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json',
+            'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json', 'category-summary.json',
             'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
         artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
+        if profile: artifacts[str(profile_path)] = sha(profile_path)
         for artifact_name in ('mapping.json.gz','references.json.gz','index.json.gz','compiled-edges.json.gz',
                      'compiled-inventory.json.gz','compiled-inventory-cache.json',
                      'generated-inventory-expected.json','source-build-trials.json',
@@ -840,7 +901,11 @@ class Pipeline:
             actual.pop(name,None)
         if actual!=expected:
             raise ValueError('Emitted source changed after its kernel gate')
-        self.save('done',complete=True,result=str(self.out),gate_tier='kernel')
+        from .dependency_audit import POLICY
+        final_gate=json_read(emitted/'gate.json')
+        if final_gate.get('gate_policy')!=POLICY or not final_gate.get('dependency_identity',{}).get('passed'):
+            raise ValueError('Emitted result lacks the current dependency identity gate; no old receipt upgrade')
+        self.save('done',complete=True,result=str(self.out),gate_tier='kernel',gate_policy=POLICY)
         from .storage import finished_scratch
         finished_scratch(self.state,erase=getattr(self.args,'erase_finished_scratch',False))
         self.report()
@@ -911,7 +976,7 @@ class Pipeline:
                'output_config_provenance':str(receipt_dir/'evidence/output-config-provenance.json')})
         trusted=json_read(final/'gate.json')
         owners=target_owners(index,targets,config['challenge_module'] if config else None)
-        gate=adapter.gate(candidate,modules,owners,trusted['versions'],baseline=trusted,builds=builds)
+        gate=adapter.gate(candidate,modules,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
         gate=adapter.compare(candidate,root,owners,trusted,gate)
         gate['emission_inventory']={'rule':audit['rule'],'passed':True,
             'provenance_sha256':sha(receipt_dir/'provenance.json'),
@@ -981,6 +1046,7 @@ class Pipeline:
                'baseline_mode':('not run; analysis only' if getattr(self.args,'fast',False) else
                                 'explicit retained kernel baseline' if getattr(self.args,'baseline_from',None) else 'fresh baseline phase'),
                'restores':restores,'gate_tier':self.checkpoint.get('gate_tier'),
+               'gate_policy':self.checkpoint.get('gate_policy'),
                'provenance_map_path':str(self.state/'provenance-map.json'),
                'interventions':self.checkpoint['interventions'],'resume_command':self.resume_command(),
                'minimum_free_bytes':minimum_free,
@@ -993,6 +1059,11 @@ class Pipeline:
         patch_record=self.checkpoint['passes'].get('patches')
         if patch_record:
             value['patches']=json_read(Path(patch_record['path'])/'patch-summary.json')
+        value['only']=getattr(self.args,'only',None)
+        merged_record=self.checkpoint['passes'].get('merged-candidate')
+        if merged_record:
+            summary=Path(merged_record['path'])/'category-summary.json'
+            if summary.is_file():value['removal_categories']=json_read(summary)
         atomic(self.state/'report.json',value)
         text=['# proof-reducer trim report','',f'Status: {value["status"]}; gate tier: {value["gate_tier"] or "pending"}.','',
               '| Pass | Files before → after | Lines before → after | Tokens before → after | Wall seconds | Tier |',
@@ -1012,6 +1083,10 @@ class Pipeline:
         argv+=['--out',str(self.out),'--resume','--jobs',str(self.args.jobs),'--memory-gib',str(self.args.memory_gib),
                '--max-seconds',str(self.args.max_seconds),'--build-growth-bytes',str(self.args.build_growth_bytes)]
         if getattr(self.args,'keep',None):argv+=['--keep',str(self.args.keep)]
+        if getattr(self.args,'only',None):argv+=['--only',self.args.only]
+        if getattr(self.args,'profile',False):argv+=['--profile']
+        if getattr(self.args,'aggressive',False):argv+=['--aggressive']
+        if getattr(self.args,'analysis_batch_commit',False):argv+=['--analysis-batch-commit']
         if getattr(self.args,'emit_patches',None):argv+=['--emit-patches',str(self.args.emit_patches)]
         argv+=['--max-run-bytes',str(getattr(self.args,'max_run_bytes',100_000_000_000)), '--baseline-seconds',str(getattr(self.args,'baseline_seconds',21600))]
         if getattr(self.args,'cache_dir',None):argv+=['--cache-dir',str(self.args.cache_dir)]
@@ -1036,6 +1111,9 @@ def main(argv=None):
         parser.add_argument('project');parser.add_argument('--target',action='append',required=True)
         parser.add_argument('--out',type=Path,required=command=='trim')
         parser.add_argument('--resume',action='store_true')
+        parser.add_argument('--profile',action='store_true',help='record phase CPU and sampled aggregate memory; observations never replace proof gates')
+        parser.add_argument('--aggressive',action='store_true',help='experimental report --fast public API proposals only; trim unavailable pending gate validation')
+        parser.add_argument('--analysis-batch-commit',action='store_true',help='experimental report --fast ingestion: commit complete verified batches, roll back partial batches')
         parser.add_argument('--jobs',type=int,default=jobs);parser.add_argument('--memory-gib',type=int,default=memory)
         parser.add_argument('--max-seconds',type=int,default=43200)
         parser.add_argument('--baseline-seconds',type=int,default=21600,help='cumulative baseline phase limit, maximum six hours')
@@ -1045,6 +1123,7 @@ def main(argv=None):
         parser.add_argument('--erase-finished-scratch',action='store_true',help='explicitly erase unreferenced finished candidate build payload; retain sources, setup, logs and records')
         parser.add_argument('--subdir',default='');parser.add_argument('--toolchain-dir',type=Path)
         parser.add_argument('--keep',type=Path,help='UTF-8 file of fully qualified declaration names, one per line')
+        parser.add_argument('--only',choices=['internal'],help='restrict removals to explicit private source commands; preserve other commands and whole modules')
         strategy=parser.add_mutually_exclusive_group()
         strategy.add_argument('--merged',action='store_true',help='experimental merged candidate; final kernel gate unchanged')
         strategy.add_argument('--slow',action='store_true',help='original sweep then reference-A pipeline')
@@ -1053,6 +1132,13 @@ def main(argv=None):
         if command=='report':parser.add_argument('--fast',action='store_true',help='compiled-data analysis only; no project build, cache fetch or gate; candidates not verified')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
     args=p.parse_args(argv)
+    if args.aggressive and (not (args.command=='report' and args.fast) or args.only):
+        p.error('--aggressive currently requires report --fast without --only; gated trim is not validated')
+    if args.analysis_batch_commit and not (args.command=='report' and args.fast):
+        p.error('--analysis-batch-commit is experimental and requires report --fast')
+    if args.only:
+        if args.slow:p.error('--only internal cannot use --slow')
+        args.merged=True
     if args.out is None:
         local=Path(args.project).expanduser()
         args.out=(local.resolve().with_name(local.resolve().name+'-report')

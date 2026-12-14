@@ -161,10 +161,20 @@ def load_publication(previous, baseline, selected, plan):
     check_policy = generated_inventory.check if audit else check
     kwargs = ({'dependency_artifacts': expected['dependency_artifacts']}
               if audit and 'dependency_artifacts' in expected else {})
+    if audit:
+        kwargs['owner_policy'] = 'removed_source_owners' in expected
     if expected != prepare_policy(baseline, selected, mapping, **kwargs):
         raise ValueError("accepted generated allowance differs from frozen source owners")
     with gzip.open(paths["actual"], "rt") as stream:
         actual = json.load(stream)
-    if json.loads(paths["check"].read_text()) != check_policy(baseline, actual, selected, expected):
+    stored_check = json.loads(paths["check"].read_text())
+    recomputed_check = check_policy(baseline, actual, selected, expected)
+    # Historical receipts bind every original inventory field. A new derived
+    # list of planned keys does not retroactively grant the new body gate.
+    if audit:
+        for derived in ("planned_removed_keys", "retained_helpers", "retained_helper_modules", "removed_source_owners", "reference_modules", "actually_removed_keys"):
+            if derived not in stored_check:
+                recomputed_check.pop(derived, None)
+    if stored_check != recomputed_check:
         raise ValueError("accepted generated inventory result changed")
     return actual

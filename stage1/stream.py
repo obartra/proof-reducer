@@ -19,7 +19,27 @@ def key(components):
     return json.dumps(components, ensure_ascii=False, separators=(",", ":"))
 
 
-def load_batch(db, lines, batch, check, compact=False):
+def load_batch(db, lines, batch, check, compact=False, *, batch_commit=False):
+    """Optionally commit one verified batch, rolling back every partial batch.
+
+    The default preserves historical per-module durability. The opt-in changes
+    transaction boundaries only; coverage, counts, ownership and edges use the
+    identical parser. It must not commit an unrelated caller transaction.
+    """
+    if not batch_commit:
+        return _load_batch(db, lines, batch, check, compact, commit_modules=True)
+    if db.in_transaction:
+        raise ValueError('batch ingestion requires a clean transaction boundary')
+    db.execute('BEGIN')
+    try:
+        _load_batch(db, lines, batch, check, compact, commit_modules=False)
+        db.commit()
+    except BaseException:
+        db.rollback()
+        raise
+
+
+def _load_batch(db, lines, batch, check, compact, *, commit_modules):
     """Commit a complete module at a time. Never use a partial module."""
     current, count, imports = None, 0, []
     done = set()
@@ -46,7 +66,8 @@ def load_batch(db, lines, batch, check, compact=False):
             db.executemany("INSERT OR IGNORE INTO modules(name, indexed) VALUES (?, 0)",
                            [(name,) for name in imports])
             db.execute("UPDATE modules SET indexed=1, imports=? WHERE name=?", (key(imports), current))
-            db.commit()
+            if commit_modules:
+                db.commit()
             allowed.update(imports)
             done.add(current)
             current = None
@@ -156,7 +177,8 @@ def build_cone(adapter, root, modules):
             began = time.monotonic()
             try:
                 with (gzip.open(output, "rt", encoding="utf-8") if compact else output.open()) as stream:
-                    load_batch(db, stream, batch, check, compact)
+                    load_batch(db, stream, batch, check, compact,
+                               batch_commit=getattr(adapter, 'analysis_batch_commit', False))
             except sqlite3.IntegrityError as exc:
                 raise ValueError("ambiguous compiled declaration owner") from exc
             ingest_seconds += time.monotonic() - began
