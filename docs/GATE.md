@@ -68,10 +68,13 @@ and local declarations are replayed before proposition certification. Unsafe or
 partial declarations cannot gain proposition authority from skipped replay.
 
 For module-based stock replay, one-worker pilot modules measure committed
-footprint before the complete replay. Admission uses the larger of those
-measurements and the pipeline high-water mark, adds a 25% margin, and sizes the
-worker pool so its projected footprint stays below 24 GiB. The child checker
-receives an explicit thread limit; active-use and idle worker caps still apply.
+footprint before the complete replay. Admission uses the largest current replay
+measurement, adds a 25% margin, and sizes the worker pool so its projected
+footprint stays below 24 GiB. Each sample includes the owned driver tree; the
+earlier build/index high-water mark is recorded as telemetry rather than treated
+as the footprint of a replay worker after that memory has been released. The
+active-use or idle cap is sampled again immediately before admission. The child
+checker receives an explicit thread limit.
 The full replay must report coverage of every required module. Sampling cannot
 predict every later module, so the existing 30 GiB requested RSS and committed
 footprint guards and 36 GiB hard limit remain in force. This adds no kernel

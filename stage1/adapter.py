@@ -354,7 +354,10 @@ class Lean434(Lean435):
                 # Non-macOS CI has no ri_phys_footprint; use sampled RSS there.
                 samples.append(footprint or pilot['peak_rss_bytes'])
             measured=getattr(self.runner,'peak_footprint_bytes',0)
-            decision=choose_workers(samples,measured,int(os.getenv('LEAN_NUM_THREADS','1')))
+            from .worker_policy import choose, sample_idle
+            idle_cap=choose(idle_seconds=sample_idle())
+            decision=choose_workers(samples,measured,idle_cap['workers'])
+            decision['idle_admission']=idle_cap
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
             receipt=self.run(root,'kernel-replay','env','env',f"LEAN_NUM_THREADS={decision['workers']}",'leanchecker','-v',*required)
             log=(self.evidence/receipt['log']).read_text()

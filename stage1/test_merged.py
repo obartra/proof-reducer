@@ -133,6 +133,17 @@ class MergedTests(unittest.TestCase):
         self.assertEqual(choose_workers([10*2**30],11*2**30,5)['workers'],1)
         self.assertEqual(choose_workers([2**30],2**30,1)['workers'],1)
 
+    def test_replay_admission_uses_current_samples_after_build_memory_is_released(self):
+        from .replay_budget import choose_workers
+        samples=[930_000_000,600_000_000]
+        decision=choose_workers(samples,11*2**30,5)
+        self.assertEqual(decision['workers'],5)
+        self.assertEqual(decision['observed_pipeline_peak_bytes'],11*2**30)
+        self.assertLess(decision['projected_footprint_bytes'],24*2**30)
+        self.assertEqual(choose_workers(samples,11*2**30,1)['workers'],1)
+        # A larger actual replay sample still reduces concurrency.
+        self.assertEqual(choose_workers([8*2**30],0,5)['workers'],2)
+
     def test_artifact_hashing_preserves_the_requested_checkpoint_phase_name(self):
         from .v01 import Pipeline
         with tempfile.TemporaryDirectory() as d:
