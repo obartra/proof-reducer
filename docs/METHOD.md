@@ -123,3 +123,59 @@ root/dependency compiled artifact, the native helper and the successful gate
 binding match cryptographic hashes. Changed or unbound contexts use the native
 reader. This caches analysis only: patch application, source build, inventory
 comparison, stock replay, axiom audit and exact statements still run.
+
+## LeanLean token metric and scopes
+
+`stage1.leanlean_tokens.count_lean_tokens_in_source` applies the repository's
+small Lean Refactor lexer. It removes nested block comments, line comments,
+docstrings and whole import-command lines before counting. The remaining
+source includes statements, proof bodies, definitions, attributes and other
+commands. Runs of letters/digits and `._'` form tokens; punctuation is split
+and the counter's fixed operator table rejoins operators. Empty whitespace
+fields do not count. This is a source-size metric, not an LLM tokenizer or
+the number of elaborated constants. The same counter hash must be used for
+before/after numbers.
+
+Closure scope counts only root-package modules in the targets' import
+closure; dependency-package source is excluded. Whole-package scope counts
+every root-package source module. Patch mode preserves that layout and
+reports both scopes. Synthetic output-library files are identified
+separately. A whole-package reduction must not be divided by closure tokens.
+The [SardMoreira reconciliation](RESULTS.md#sardmoreira-scope-reconciliation)
+shows both denominators for the same patched outputs.
+
+## Policy-bound resume
+
+Current run identities bind the gate-policy revision. `--resume` preserves
+the original wall and storage budgets and refuses a different policy, including
+a completed legacy receipt without that revision. Resume it with its frozen
+runtime, or use a fresh output and the explicit authenticated baseline option.
+An old kernel receipt is never silently upgraded to a newer body/helper audit.
+LeanLean tokens exclude import commands; the separately reported nonblank,
+non-comment source-line metric includes import lines.
+
+## Source-command categories and internal-only scope
+
+Category counts use authenticated mapped source commands, not constant names or
+all parser commands in the file. `internal` currently requires an explicit
+`private` modifier on an ordinary command. A public declaration's generated
+private helpers do not make that public source command internal. Non-private
+lemmas and definitions are separate categories; these labels are not a promise
+about exported API stability. Examples, diagnostics and unknown syntax are
+labelled when mapped; missing mappings are not counted as zero occurrences.
+Unknown wrappers and attributes are retained by the internal filter.
+
+`--only internal` restricts the existing eligible set; it does not make a
+protected declaration eligible. Whole-module removals are disabled. After the
+category restriction, dependency closure runs again so that a kept public caller
+retains its private callee. The exact source hash, command extents, category
+policy and resume arguments are bound before editing. The same full final build,
+source/unknown inventory, stock replay, axiom and statement gates remain required.
+Generated co-removals are audited separately from source-command category counts.
+
+[The analysis-only Lean4.35 fixture](evidence/unattended-C1-internal-report-native-435.json)
+checks the filter on real compiled input. It is not a trim acceptance or a
+validation of the blocked dependency-identity gate. No current internal-only
+patch series is presented as accepted. Diff hygiene that would remove comments,
+blocks, `open` or `variable` commands remains deferred; guessed extents and
+unverified elaboration dependencies are not exempted from the gate.

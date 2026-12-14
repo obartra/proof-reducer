@@ -10,9 +10,12 @@ A module pass extracts the target import closure. A declaration pass maps compil
 
 ## Results
 
-Nonvanishing (R001) extracted 2,924 files from 189,309 and removed a further 26.9% of closure tokens. Readable GRH (R002) removed 0.45%. Fresh AI-generated zeta23 (R003) removed 10.69%; DeepMind symbolic security (R004) removed 0% after generic packaging fixes. The human-written Batteries target (R005) removed 9.19%. Savings on newly tested AI-written code matched the human control in scale, so these observations do not establish an AI-specific phenomenon. Large additional reductions in dependency-heavy proofs need proof rewriting, which this command does not perform. Experimental folding results R008–R009 are separate from the CLI.
+The R001–R005 declaration percentages below count target-closure tokens.
 
-The current v0.3 experiments are separate from the released results. Precision
+Nonvanishing (R001) extracted 2,924 files from 189,309 and removed a further 26.9% of closure tokens. Readable GRH (R002) removed 0.45%. Fresh AI-generated zeta23 (R003) removed 10.69%; DeepMind symbolic security (R004) removed 0% after generic packaging fixes. The human-written Batteries target (R005) removed 9.19%. SardMoreira (R010) is a second, mid-size human control: it saved 12.09% of closure tokens and 16.68% of whole-package tokens in patch mode. Savings varied more by project than by author in these measurements: the reported, scope-specific declaration reductions span 0–27% for AI-written projects and 9–17% for human-written projects. These small samples and different denominators do not establish an AI-specific effect. Large additional reductions in dependency-heavy proofs need proof rewriting, which this command does not perform. Experimental folding results R008–R009 are separate from the CLI.
+
+The current v0.3 experiments are separate from the released results and use
+the earlier kernel policy; the stronger policy is being validated. Precision
 is accepted source commands divided by the commands proposed by the same
 frozen analysis. A failed gate, a restore and an untested budget withdrawal are
 distinct outcomes. No untested proposal is counted as a proved false positive.
@@ -22,6 +25,32 @@ distinct outcomes. No untested proposal is counted as a proved false positive.
 | Batteries | 940 / 7,719 (12.18%) | 13 / 13 commands | 2 of 58 leaner-only names already covered by the new gated result; remaining tests pending |
 | SardMoreira | 5,070 / 40,239 (12.60%) | 69 / 69 commands | Outside the requested disagreement test |
 | zeta23 | 72,914 / 677,650 (10.76%) | 502 / 502 commands | 6 of 63 leaner-only names already covered by the new gated result; remaining tests pending |
+
+The experimental SardMoreira patches save 7,442 / 43,385 whole-package tokens
+(17.15%), versus 5,070 / 40,239 closure tokens (12.60%). Whole-package lines
+are 3,823 → 3,235 across 23 files; closure lines are 3,513 → 3,116 across
+19 files. [Same-counter source metrics](evidence/unattended-sard-source-scope-metrics.json).
+
+The current gate is revision 6, following Os's proof-irrelevance decision.
+Exact type/body identity covers root-package target dependencies and helpers
+whose types are not propositions. Proof declarations may change type, body or
+owner, or disappear, only with kernel proposition certificates for every
+present side. Data definitions, data instances and their computational helpers
+remain exact. Pinned dependencies are outside the body-hash domain; stock
+replay, the full axiom audit and exact target statements remain mandatory.
+All eight revision-6 native component methods pass on all five pins, and fresh
+Batteries validation accepts all 13 planned source-command removals.
+Original-plan SardMoreira accepts all 69 commands at the candidate gate;
+independent patch validation needs a corrected inventory-baseline pairing.
+One-worker zeta23 replay stayed within memory but exhausted its four-hour
+wall budget; it has no complete gate result. Corrected SardMoreira patch
+validation, full native suites and public CI remain pending. Earlier-policy
+passes retain their original scope.
+[Preparation and validation scope](evidence/unattended-v3-R1-preparation.json).
+[Five-pin controls](evidence/unattended-v3-R1-five-pin-components.json) and
+[Batteries kernel result](evidence/unattended-v3-R1-Batteries-kernel-pass.json).
+V0.3.0 and fast-default promotion await the required results. See
+[the gate](GATE.md).
 
 The [frozen recall pool](evidence/v03-leaner-only-recall-pool.json) comes from
 the original comparison, preserving its 63 zeta23 and 58 Batteries names. Each
@@ -40,9 +69,22 @@ trials are not paired comparisons against the historical original runs.
 | Corpus | Condition | Original `--slow` | Experimental `--merged` | Included work |
 | --- | --- | --- | --- | --- |
 | SardMoreira | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
-| SardMoreira | Warm | Running | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
+| SardMoreira | Warm | 4,642.145 s | 809.034 s | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
 | zeta23 | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
 | zeta23 | Warm | Pending | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
+
+The completed SardMoreira warm pair accepted the same 69 source commands and
+produced byte-identical two-patch series. Both final projects and fully applied
+patch series passed kernel tier. Source, targets, limits and initial cache seed
+match. [Paired receipts](evidence/v03-SardMoreira-matched-warm-2150.json).
+Cold/cold measurements and the zeta23 pairs remain pending; no speedup multiple
+is stated.
+
+One run is scheduled for each corpus/path/warm-or-cold trim cell. Duplicate
+full-report measurements are cancelled. Zeta23's original cold run is capped
+at 12 hours and will be reported as a stopped-time lower bound if it times out;
+a timeout is not a kernel acceptance. No repeat is planned unless a result
+shows a documented anomaly.
 
 Both paths use the same source pin, targets, patch mode, parallelism and memory
 limit. SDK installation is excluded from both. Cache setup and verification are

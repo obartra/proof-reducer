@@ -5,8 +5,8 @@ IDs identify a corpus, target set and measured step; they are not a ranking of w
 | ID | Corpus / step | Files | Lines | Tokens | Tier |
 |---|---|---:|---:|---:|---|
 | R001 | Nonvanishing package → import closure | 189,309 → 2,924 | 27,659,537 → 441,096 | 437,103,926 → 5,842,590 | kernel |
-| R001 | Nonvanishing closure declarations | 2,924 → 2,924 | 441,096 → 338,757 | 5,842,590 → 4,268,818 | accepted kernel |
-| R002 | Readable GRH closure declarations | 803 → 803 | 299,902 → 298,537 | 4,512,645 → 4,492,258 | accepted kernel |
+| R001 | Nonvanishing closure declarations | 2,924 → 2,924 | 441,096 → 338,757 | 5,842,590 → 4,268,818 | kernel |
+| R002 | Readable GRH closure declarations | 803 → 803 | 299,902 → 298,537 | 4,512,645 → 4,492,258 | kernel |
 | R003 | zeta23 package → import closure | 323 → 190 | 80,911 → 48,950 | 1,151,257 → 677,650 | kernel |
 | R003 | zeta23 closure declarations | 190 → 190 | 48,950 → 43,809 | 677,650 → 605,192 | kernel |
 | R004 | DeepMind package → import closure | 7,479 → 67 | 4,809,582 → 17,705 | 63,035,047 → 205,365 | kernel |
@@ -14,10 +14,11 @@ IDs identify a corpus, target set and measured step; they are not a ranking of w
 | R005 | Batteries package → import closure | 270 → 1 | 20,548 → 495 | 229,700 → 7,719 | kernel |
 | R005 | Batteries closure declarations | 1 → 1 | 495 → 453 | 7,719 → 7,010 | kernel |
 | R006 | RH archive outside source-constant cone | 17,777 modules | 1,271,622 outside-cone lines | 19,809,807 / 237,123,043 (8.35%) | measurement only; upper bound |
-| R007 | RH archive A005 | −71 | −4,534 | −74,838 | rebuilt-kernel; not accepted kernel |
-| R008 | Nonvanishing experimental Stage 2, after R001 | 2,924 → 2,924 | 338,757 → 338,452 | 4,268,818 → 4,251,027 | kernel |
-| R009 | GRH experimental Stage 2, after R002 | 803 → 803 | 298,537 → 298,503 | 4,492,258 → 4,485,418 | kernel |
-| R010 | SardMoreira original-package patches | 23 → 23 | 3,823 → 3,247 | 43,385 → 36,148 | kernel; 68 commands, 2 patches |
+| R007 | RH archive A005 root-package component | −71 | −4,534 | −74,838 | rebuilt-kernel; not kernel |
+| R008 | Nonvanishing closure Stage 2, after R001 | 2,924 → 2,924 | 338,757 → 338,452 | 4,268,818 → 4,251,027 | kernel |
+| R009 | GRH closure Stage 2, after R002 | 803 → 803 | 298,537 → 298,503 | 4,492,258 → 4,485,418 | kernel |
+| R010 | SardMoreira whole-package patches | 23 → 23 | 3,823 → 3,247 | 43,385 → 36,148 | kernel; 68 commands, 2 patches |
+| R010 | SardMoreira closure within the same patches | 19 → 19 | 3,513 → 3,128 | 40,239 → 35,374 | kernel; same 68 commands, 2 patches |
 | R011 | Community RH baseline | unavailable | unavailable | unavailable | failed baseline; no patches |
 
 Current outreach IDs are R010 (SardMoreira) and R011 (community riemann-hypothesis). R011 is a failed baseline, with no removable count or patch gate; its failure bundle is deliberately not a verified-result claim. R010 accepted all 68 diagnostic source names (44 from the historical 211-name list), with 50 rebuilds, 46 sweep withdrawal entries and seven ultimately retained sweep proposals. It took 5,634.422 seconds and 9,508,634,624 bytes peak RSS. Original-package patch-mode counts preserve all modules; they are not module-extraction savings.
@@ -43,10 +44,44 @@ The historical [Stage 1 table](history/STAGE1-RESULTS.md) separates each rule's 
 
 ## Weak and failed results
 
-New AI-generated validation did not reproduce a general 20% saving: zeta23 10.69%, DeepMind 0%, human control 9.19%. The two-input [tool comparison](COMPARISON.md) includes leaner deletion build failures and the file-local scope of `#show_unused`. Current-main [SardMoreira](outreach/sardmoreira.md) and [riemann-hypothesis](outreach/riemann-hypothesis.md) reports retain static candidates, time-admission failures and incomplete gates separately.
+New AI-generated validation did not reproduce a general 20% saving in closure tokens: zeta23 10.69%, DeepMind 0%, human control 9.19%. The two-input [tool comparison](COMPARISON.md) includes leaner deletion build failures and the file-local scope of `#show_unused`. Current-main [SardMoreira](outreach/sardmoreira.md) and [riemann-hypothesis](outreach/riemann-hypothesis.md) reports retain static candidates, time-admission failures and incomplete gates separately.
 
 R006's old 13.53% projection was superseded by an 8.35% source-constant upper bound. Namespace-only dependencies still defeated a later build canary, so even that bound is not elaboration-safe. R007's 71-module removal includes the earlier A002 five-module result; do not add them. Every one of its 93 rebuilt modules passed stock replay, and axiom/statement gates passed. Full unchanged baseline replay is paused at 8,171/146,440, so R007 remains rebuilt-kernel. Larger rejected B plans have zero published savings.
 
 ## Evidence bundles
 
 The [registry](evidence/results/registry.json) contains each permanent ID, tier, asset name and SHA-256. Per-ID spec and manifest files under `docs/evidence/results/` bind original and sanitized bytes. Download `R001-evidence.tar.gz`, and similarly for each ID, from [v0.2.0 release assets](https://github.com/obartra/proof-reducer/releases/tag/v0.2.0). Bundles contain a spec, report.json and gate/measurement receipts. They are sanitized renderings, not raw byte-identical receipts or compiled archives; historical hashes inside them continue to refer to original evidence. Large compiled data and caches must be regenerated from the pins to independently replay the result.
+
+## SardMoreira scope reconciliation
+
+One unchanged LeanLean counter was applied to the pinned baseline and both
+fully patched outputs (Lean 4.36.0, commit `2786449d`). Comments, docstrings
+and import commands are excluded in both. These are measurements under the
+prior kernel policy; dependency-body revalidation is pending.
+
+| Result | Scope | Baseline tokens | Output tokens | Saved tokens | Source commands, whole package |
+|---|---|---:|---:|---:|---:|
+| R010 | Target import closure, 19 files | 40,239 | 35,374 | 4,865 | 68 |
+| R010 | Whole package, 23 files | 43,385 | 36,148 | 7,237 | 68 |
+| Experimental merged path | Target import closure, 19 files | 40,239 | 35,169 | 5,070 | 69 |
+| Experimental merged path | Whole package, 23 files | 43,385 | 35,943 | 7,442 | 69 |
+
+Both paths remove 2,372 tokens outside the closure: 1,020 in
+`SardMoreira/ConstantRank.lean`, 24 in `SardMoreira/MeasureNNReal.lean` and
+1,328 in `SardMoreira/Unused.lean`. The merged path additionally removes
+`FormalMultilinearSeries.compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_isBigO`
+in `SardMoreira/ContDiff.lean`, saving 205 closure tokens. Thus the apparent
+2,167-token discrepancy is 2,372 outside-closure tokens minus that 205-token
+addition. Every R010 source-command span is included in the merged plan.
+The ToMathlib patch is identical; the other directory patch differs by the
+additional command. [Per-file counts and patch hashes](evidence/v03-sardmoreira-scope-reconciliation.json).
+
+The matched warm timing pair compares the **current slow path** with the
+merged path. Its 69 removals are not R010's 68, and the slow timing is not
+a measurement of the v0.2 release.
+
+Recounted source scopes, including both patch-mode line counts, are bound in
+[the source-scope metrics](evidence/unattended-sard-source-scope-metrics.json).
+Historical kernel receipts use the earlier policy. The stronger body/helper
+policy is being validated separately; Batteries is currently BLOCKED by its
+auxiliary-authority check and has no new accepted saving.

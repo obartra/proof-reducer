@@ -10,20 +10,22 @@ Files, nonblank non-comment lines and LeanLean tokens count root-package source,
 | ID / corpus | Step | Files before → after | Lines before → after | Tokens before → after | Tier / pin |
 |---|---|---:|---:|---:|---|
 | R001 openai/math Nonvanishing | Module extraction | 189,309 → 2,924 | 27,659,537 → 441,096 | 437,103,926 → 5,842,590 | kernel; `3344da59`, Lean 4.34.1 |
-| R001 openai/math Nonvanishing | Closure declarations | 2,924 → 2,924 | 441,096 → 338,757 | 5,842,590 → 4,268,818 (−26.9%) | accepted kernel; same pin |
-| R002 readable GRH | Closure declarations | 803 → 803 | 299,902 → 298,537 | 4,512,645 → 4,492,258 (−0.45%) | accepted kernel; `72fead10`, Lean 4.35.0 |
+| R001 openai/math Nonvanishing | Closure declarations | 2,924 → 2,924 | 441,096 → 338,757 | 5,842,590 → 4,268,818 (−26.9%) | kernel; same pin |
+| R002 readable GRH | Closure declarations | 803 → 803 | 299,902 → 298,537 | 4,512,645 → 4,492,258 (−0.45%) | kernel; `72fead10`, Lean 4.35.0 |
 | R003 Anthropic zeta23 | Closure declarations | 190 → 190 | 48,950 → 43,809 | 677,650 → 605,192 (−10.69%) | kernel; `6bb031d7`, Lean 4.33.0-rc2 |
 | R004 DeepMind symbolic security | Module extraction | 7,479 → 67 | 4,809,582 → 17,705 | 63,035,047 → 205,365 | kernel; `72cffaef`, Lean 4.35.0 |
 | R004 DeepMind symbolic security | Closure declarations | 67 → 67 | 17,705 → 17,705 | 205,365 → 205,365 (0%) | kernel; `72cffaef`, Lean 4.35.0 |
 | R005 Batteries human control | Module extraction | 270 → 1 | 20,548 → 495 | 229,700 → 7,719 | kernel; `66e46918`, Lean 4.35.0 |
 | R005 Batteries human control | Closure declarations | 1 → 1 | 495 → 453 | 7,719 → 7,010 (−9.19%) | kernel; `66e46918`, Lean 4.35.0 |
 | R006 original RH archive | Module measurement only | 17,777 outside-cone modules | 1,271,622 outside-cone lines | 19,809,807 outside-cone tokens (8.35%) | upper bound, no removal gate; Lean 4.33.1 |
-| R007 original RH archive A005 | Component removal | −71 | −4,534 | −74,838 | rebuilt-kernel; Lean 4.33.1 |
-| R010 SardMoreira outreach | Original-package patch mode | 23 → 23 | 3,823 → 3,247 | 43,385 → 36,148 (−16.68%) | kernel; `2786449d`, Lean 4.36.0 |
+| R007 original RH archive A005 | Root-package component removal | −71 | −4,534 | −74,838 | rebuilt-kernel; Lean 4.33.1 |
+| R010 SardMoreira outreach | Whole-package patch mode | 23 → 23 | 3,823 → 3,247 | 43,385 → 36,148 (−16.68%) | kernel; `2786449d`, Lean 4.36.0 |
+| R010 SardMoreira outreach | Closure within the same patches | 19 → 19 | 3,513 → 3,128 | 40,239 → 35,374 (−12.09%) | kernel; `2786449d`, Lean 4.36.0 |
 | R011 community RH outreach | Baseline did not complete | unavailable | unavailable | unavailable | no gate; `ad8a6291`, Lean 4.37.0-rc1 |
 
 The v0.3 evaluation below is experimental and separate from those released
-results. Precision counts source commands accepted by every gate divided by
+results. These measurements used the earlier kernel policy; revalidation under
+the new target-dependency body-identity policy is in progress. Precision counts source commands accepted by every gate divided by
 source commands proposed by the same frozen analysis. It is not a claim that
 all dead code was found. Recall testing uses the frozen leaner-only name sets;
 its estimate will cover that disagreement pool, not the entire project.
@@ -34,15 +36,43 @@ its estimate will cover that disagreement pool, not the entire project.
 | SardMoreira | 5,070 / 40,239 (12.60%) | 69 / 69 commands | Not in the requested recall pool |
 | zeta23 | 72,914 / 677,650 (10.76%) | 502 / 502 commands | Pending: 6 of 63 names already covered by the new gated result; 57 remain to test |
 
+SardMoreira's experimental patch result also preserves all 23 root-package
+files: whole-package lines 3,823 → 3,235 and tokens 43,385 → 35,943
+(7,442 saved, 17.15%). Its 19-file closure has lines 3,513 → 3,116 and
+tokens 40,239 → 35,169 (5,070 saved, 12.60%). These counts use the earlier
+kernel policy. [Both scopes and the fixed counter](docs/evidence/unattended-sard-source-scope-metrics.json).
+
+The current gate is revision 6, following Os's proof-irrelevance decision.
+Exact type/body identity covers root-package target dependencies and helpers
+whose types are not propositions. Proof declarations may change type, body or
+owner, or disappear, only with kernel proposition certificates for every
+present side. Data definitions, data instances and their computational helpers
+remain exact. Pinned dependencies are outside the body-hash domain; stock
+replay, the full axiom audit and exact target statements remain mandatory.
+All eight revision-6 native component methods pass on all five pins, and fresh
+Batteries validation accepts all 13 planned source-command removals.
+Original-plan SardMoreira accepts all 69 commands at the candidate gate;
+independent patch validation needs a corrected inventory-baseline pairing.
+One-worker zeta23 replay stayed within memory but exhausted its four-hour
+wall budget; it has no complete gate result. Corrected SardMoreira patch
+validation, full native suites and public CI remain pending. Earlier-policy
+passes retain their original scope.
+[Preparation and validation scope](docs/evidence/unattended-v3-R1-preparation.json).
+[Five-pin controls](docs/evidence/unattended-v3-R1-five-pin-components.json) and
+[Batteries kernel result](docs/evidence/unattended-v3-R1-Batteries-kernel-pass.json).
+V0.3.0 and fast-default promotion await the required results. See
+[the gate](docs/GATE.md).
+
 The [recall pool](docs/evidence/v03-leaner-only-recall-pool.json) preserves all
 121 names, including unmapped cases. Passes, gate failures and untested cases
-will be reported separately. Final precision and recall findings, and the
-[matched cold/cold and warm/warm timings](#install-and-commands), are release requirements.
+will be reported separately. Recall and the remaining
+[matched cold/cold and warm/warm timings](#install-and-commands) are incomplete
+Phase B measurements; v0.3.0 may ship with that limitation stated.
 No speedup multiple is claimed before those paired timings exist.
 
-Savings on newly tested AI-written code matched the human-written control in scale: zeta23 saved 10.69%, Batteries 9.19%, and DeepMind 0%. These measurements do not support an AI-specific saving claim. Large additional reductions in dependency-heavy proofs need proof rewriting, which this command does not do. Experimental Stage 2 folding results R008–R009 are reported separately and are not part of `trim`.
+Savings varied more by project than by author in these measurements: reported declaration savings were 0–27% for AI-written projects and 9–17% for human-written projects. Each percentage uses the closure or whole-package scope shown in its result row; these small samples and different scopes are not an author-effect estimate. SardMoreira is a second, mid-size human control alongside Batteries. These descriptive ranges do not support an AI-specific saving claim. Large additional reductions in dependency-heavy proofs need proof rewriting, which this command does not do. Experimental Stage 2 folding results R008–R009 are reported separately and are not part of `trim`.
 
-The RH 8.35% is a source-constant module-token upper bound, not accepted dead-code removal: namespace and elaboration dependencies can reduce it. A005 passed every rebuilt-module gate, but unchanged-module baseline replay is pending (8,171/146,440 modules when paused). No archive result is at accepted kernel tier. [All results, including failed outreach](docs/RESULTS.md).
+The RH 8.35% is a source-constant module-token upper bound, not accepted dead-code removal: namespace and elaboration dependencies can reduce it. A005 passed every rebuilt-module gate, but unchanged-module baseline replay is pending (8,171/146,440 modules when paused). No archive result is at kernel tier. [All results, including failed outreach](docs/RESULTS.md).
 
 The original archive work is retired permanently; its raw checkpoints were erased after approval. Published evidence remains. The [community RH rerun](docs/outreach/riemann-hypothesis-rerun-2026-12-11.md) built its sources and passed the axiom audit, then stopped during kernel replay after the external-volume identity query timed out. It produced no verified removals or patches.
 
@@ -71,6 +101,24 @@ proof-reducer trim https://github.com/leanprover-community/batteries.git@66e4691
 
 `report` writes Markdown and JSON candidates with names, file, line range, kind and the compiled/source-reference reason. It builds and checks the baseline but does not test deletion of every candidate. A report candidate is not an accepted removal.
 
+Reports include source-command categories: explicit private/internal commands,
+non-private lemmas, non-private definitions, examples, diagnostic commands and
+unknown syntax. Counts cover authenticated mapped commands; zero examples does
+not assert there are no unmapped examples. Names such as `_helper` do not make a
+public source command internal.
+
+```sh
+proof-reducer report ./already-built-project --target Namespace.main --out ./internal-review --fast --only internal
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --only internal
+```
+
+`--only internal` keeps public commands and whole modules, including private
+callees still referenced by kept commands. It uses the merged planner and is
+incompatible with `--slow`. Unknown wrappers stay retained. This new filter has
+analysis-fixture and pure-test coverage; current full kernel validation remains
+blocked, so no new internal-only patch is presented as accepted.
+
+
 The working branch adds an analysis-only first look and an experimental merged
 candidate path. They are being compared with the original path before changing
 the default:
@@ -94,15 +142,29 @@ warm timings using this option are reported separately from fresh baseline runs.
 Patch mode preserves the input module layout and Lake configuration; its
 fully applied patch series passes a separate final gate.
 
-Timing comparisons of the original and merged paths are pending. They will use
+The current slow path is not the v0.2 release. Remaining timing comparisons of
+the current slow and merged paths are pending. They will use
 the same corpus pin, targets, patch mode, parallelism and memory limit:
 
 | Corpus | Condition | Original `--slow` | Experimental `--merged` | Included work |
 | --- | --- | --- | --- | --- |
 | SardMoreira | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
-| SardMoreira | Warm | Running | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
+| SardMoreira | Warm | 4,642.145 s | 809.034 s | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
 | zeta23 | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
 | zeta23 | Warm | Pending | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
+
+The completed SardMoreira warm pair accepted the same 69 source commands and
+produced byte-identical two-patch series. Both final projects and fully applied
+patch series passed kernel tier. Source, targets, limits and initial cache seed
+match. [Paired receipts](docs/evidence/v03-SardMoreira-matched-warm-2150.json).
+Cold/cold measurements and the zeta23 pairs remain pending; no speedup multiple
+is stated.
+
+One run is scheduled for each corpus/path/warm-or-cold trim cell. Duplicate
+full-report measurements are cancelled. Zeta23's original cold run is capped
+at 12 hours and will be reported as a stopped-time lower bound if it times out;
+a timeout is not a kernel acceptance. No repeat is planned unless a result
+shows a documented anomaly.
 
 Compiler installation is shared and excluded from both conditions. OS file-cache
 state is uncontrolled. The current merged-only retained-baseline trials are
@@ -156,7 +218,7 @@ Supported compiler pins: **4.33.0-rc2 (release candidate)**, 4.33.0, 4.33.1, 4.3
 | Tier | Checks | Claim |
 |---|---|---|
 | report / measurement | Baseline checks when completed; static compiled/source reference analysis | Diagnostic candidates or upper bounds, no candidate acceptance |
-| kernel (accepted kernel in historical reports) | Build, stock kernel replay, allowed-axiom audit, exact target-statement diff; source/unknown inventory exact; mapped generated changes recorded | The emitted candidate passed these checks |
+| kernel (historically called accepted kernel) | Build, stock kernel replay, allowed-axiom audit, exact target-statement diff; source/unknown inventory exact; mapped generated changes recorded | The emitted candidate passed these checks |
 | rebuilt-kernel (archive only) | Every rebuilt module built and replayed, axiom audit and exact target-statement diff; pinned unchanged artifacts reused | Full replay of unchanged modules is pending |
 | full | Kernel checks plus independent Comparator on a supported configured challenge | Claimed only when its receipt passes; public fixtures cover 4.34.1 and 4.35.0 |
 
@@ -183,3 +245,5 @@ Cite the version and result ID used. Machine-readable metadata is in [CITATION.c
 ## Acknowledgments
 
 This project is independent of Anthropic, OpenAI and the Lean FRO. An AI coding agent wrote most of the code under the author's review. The work uses Lean, Mathlib, Batteries, stock kernel replay and independent Comparator tooling, and draws on source-mapping and unused-declaration work including leaner and `#show_unused`. Corpus maintainers supplied the projects measured here; measurement is not their endorsement.
+
+Experimental report-only public API proposals are described in [effectiveness modes](docs/EFFECTIVENESS.md). Current gate validation and releases remain held.

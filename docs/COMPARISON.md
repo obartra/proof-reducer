@@ -2,16 +2,21 @@
 
 Measured 2026-12-10 on the same retained, unpruned target closures used for the
 v0.1 results. No original source, baseline or published result was modified.
-These are two corpus measurements, not a general ranking.
+These are two corpus measurements, not a general ranking. Every overlap in
+the following table counts **constant names**, not source commands, against
+the same proof-reducer v0.1 accepted set. The 13 Batteries names correspond
+to 11 source commands. Later merged-path command precision and the frozen
+leaner-only recall pool are separate measurements, not a mixed-version
+overlap table.
 
-| Corpus | Tool | Reported constant names | Overlap with our accepted names | Analysis seconds | Edited output builds? |
+| Corpus | Tool | Reported constant names | Overlap with v0.1 accepted constant names | Analysis seconds | Edited output builds? |
 |---|---|---:|---:|---:|---|
 | Batteries | leaner | 63 | 5 / 13 | 1.515 | No: its `--delete` output fails |
 | Batteries | `#show_unused` | 162 (146 mapped source names) | 13 / 13 | 1.226 | Read-only diagnostic; instrumented file elaborates |
-| Batteries | proof-reducer v0.1 | 13 names / 11 commands removed | 13 / 13 | See end-to-end times below | Yes, accepted kernel tier |
+| Batteries | proof-reducer v0.1 | 13 names / 11 commands removed | 13 / 13 | See end-to-end times below | Yes, kernel tier |
 | zeta23 | leaner | 522 (520 mapped source names) | 459 / 495 | 108.178 | No: its `--delete` output fails |
 | zeta23 | `#show_unused` | 0, in `Solution` only | 0 / 495 | 88.499 | Read-only diagnostic; instrumented file elaborates |
-| zeta23 | proof-reducer v0.1 | 495 names / 495 commands removed | 495 / 495 | See end-to-end times below | Yes, accepted kernel tier |
+| zeta23 | proof-reducer v0.1 | 495 names / 495 commands removed | 495 / 495 | See end-to-end times below | Yes, kernel tier |
 
 `leaner` finds more candidates than our accepted set. Its automatic deletion did
 not yield a building project on either input. `#show_unused` is faster and
@@ -127,14 +132,20 @@ The control command itself is not a patch generator.
 [Machine-readable counts, complete overlaps, target list and receipt hashes](evidence/comparison-2026-12-10.json)
 are part of this repository. All raw logs and failed outputs remain retained.
 
-## Recall test before v0.3.0
+## Recall measurement (Phase B; incomplete)
+
+The current run schedules these tests after the v0.3.0 gate work. That release
+may precede recall measurement, with this limitation stated; no recall result
+is inferred from the existing accepted sets.
 
 The [frozen test pool](evidence/v03-leaner-only-recall-pool.json) contains the
 original 63 leaner-only zeta23 names and 58 Batteries names. It is not replaced
 by a smaller disagreement set after improving our implementation. Two Batteries
-names, `List.transpose` and `List.toChunks`, are already removed by the new
-kernel-gated result; they were misses of the published path. New probe runs
-have not started. Of the 121 names, 120 currently map to unique source commands.
+names, `List.transpose` and `List.toChunks`, were removed by the prior-policy
+merged kernel-gated result; they were misses of the published path. Neither
+that coverage nor the six previously covered zeta names is acceptance under
+revision4. Its compiler validation is blocked, so no current-policy probe has
+started and all original name denominators remain intact. Of the 121 names, 120 currently map to unique source commands.
 The remaining zeta23 name is the named tactic syntax
 `Mathlib.Tactic.LinearCombinationPrime.AdditiveCombination`; its source is
 identified, but its source-command mapping needs certification before a probe.
@@ -156,3 +167,41 @@ paths. Neither number establishes project-wide complete recall. The README and
 technical report keep these metrics beside savings and matched cold/cold and
 warm/warm timing tables. No speedup multiple is claimed before those measured
 tables exist.
+
+## Deferred comparisons
+
+`kim-em/lean-minimizer` is not part of this comparison run: it targets
+single-file bug reproductions, a different preservation objective. No result
+from it is claimed. The phase-B update will report recall and `lake shake`
+measurements separately.
+
+
+## Independent import experiment (Phase B; partial)
+
+With current-gate validation blocked, `lake shake` is measured separately on
+APFS copies of retained prior-policy trimmed outputs. An import edit or building
+output here is not a new proof-reducer gate receipt. Builds measure incremental
+work on an already compiled output; no clean-build speedup is inferred.
+
+On Batteries/Lean4.35.0 the unchanged output built in 0.938s. `lake shake --fix`
+then returned “only works with `module`s currently” after 2.996s, before edits.
+No import reduction or post-edit build result is claimed, and the sources were
+not converted to evade the tool's limitation.
+[Input scope and receipt hashes](evidence/unattended-B2-Batteries-shake-unsupported.json).
+The other experiments are also terminal:
+
+| Retained prior-policy output / pin | Unchanged incremental build | Shake | Post-edit build | Finding |
+|---|---:|---:|---:|---|
+| Batteries / 4.35.0 | 0.938s | 2.996s | not run | Unsupported module format |
+| SardMoreira / 4.36.0 | 52.715s | 219.232s | 91.523s, failed | Import edits did not preserve a building project |
+| zeta23 / 4.33.0-rc2 | 34.438s | 132.767s | not run | Unsupported module format |
+
+SardMoreira changed 23 files and expanded raw import lines from 96 to 844.
+Its rebuild reported missing `CategoryTheory.types_congr_hom` (private import
+visibility) and `measurableEquiv_symm_apply`, among other errors. This is not an
+accepted import reduction. No competing-tool repair or source conversion was
+applied. zeta23 returned the same module-format error as Batteries.
+[SardMoreira receipts and before/after hashes](evidence/unattended-B2-SardMoreira-shake-final.json),
+[zeta23 receipts](evidence/unattended-B2-zeta23-shake-final.json).
+All inputs, failures and clone setup corrections are retained; no current-policy
+proof-reducer gate or clean-build speedup is inferred. `--shake` is not added.
