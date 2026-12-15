@@ -7,3 +7,13 @@ Current-policy Batteries 13 and SardMoreira 69 source-command gates, including b
 The intermediate standalone Comparator needed the same frozen challenge-source staging already provided at final publication. The shared helper preserves generated copies outside candidates on success or rejection; the stock Comparator and all other gates still run. Public full tier now passes.
 
 See [release notes](../releases/v0.3.0.md) and [portable readiness evidence](../evidence/unattended-takeover-v030-readiness.json). Earlier phase checkpoints remain historical, including obsolete policy blocks and failed receipts. Phase 2 still requires exact causes for the 28 Batteries misses, grouped counts, sound fixes with gated results or retained-protection explanations, followed by the mapped Zeta probe. Recall counts use names and commands separately. Cold timings remain an incomplete pair.
+
+
+## Actual closure: 15 December 2026 at 08:52 UTC
+
+v0.3.0 was published at 08:52:17 UTC. All seven main CI jobs passed on merge commit `64b4237827f4d5cf028e0e3df8e38f9fc1785908`; the published tag points to that exact commit. The publisher is terminal and must not be restarted. Batteries passed 13 source-command removals and SardMoreira passed all 69 original commands, including emitted patches. Zeta was explicitly disclosed as resource incomplete, with no substantive rejection waived. The fresh authorized ten-hour Zeta v7 run continues unchanged.
+
+Phase 2 starts at the publication timestamp and ends at 18:52:17 UTC on 15 December. Its required recall-cause addendum remains pending. The 100 GB growth cap applies independently to each new heavy run; resumes preserve that run's origin and highwater. Historical shared budgets and failures remain preserved.
+
+Release: https://github.com/obartra/proof-reducer/releases/tag/v0.3.0
+The private run checkpoint retains receipt hashes and timing boundaries.

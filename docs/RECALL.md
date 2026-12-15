@@ -1,0 +1,11 @@
+# Recall measurements
+
+The Batteries leaner-only comparison has 56 names. Of these, 28 additional names jointly passed the current gate, eight were needed by retained project code or compilation registrations, and twenty remain protected. Sixteen protected names are compilation simplification (`csimp`) lemmas; those stay protected because they affect compiled behavior. The existing classification evidence lists every name.
+
+All 28 gate-removable misses were retained by one analysis cause: the blanket `attribute_or_wrapper` branch in `fastmap.classify`. They map to 28 distinct commands. Each witness in [the cause evidence](evidence/unattended-takeover-Batteries-recall-causes.json) records the original rule, source range, command identity and source hash. None was in the target cone. Surviving references may provide additional retention after a correction.
+
+The general correction proposes a definition only when Lean's parser certifies exactly one whole ordinary definition and every attribute range contains only bare `expose`, `inline` or `specialize`. These compiler attributes concern the owning definition's exposure, inlining or specialization. They do not justify blanket protection for an otherwise unused definition. Source and compiled reference closure still restore definitions used by retained commands. Unknown wrappers and attributes, arguments, `simp`, `csimp`, external registrations, instances, deriving and invalid inventories stay protected. All source builds, stock replay, data identity, axiom and exact statement checks remain mandatory.
+
+The correction passes pure controls. Native validation and a fresh Batteries gate run are pending. No increased accepted count or savings is claimed yet. Within the 28-name gate-removable subset, released-analysis recall is **0 / 28 names**; the post-fix numerator is pending. This is a scoped miss-set measurement, not whole-package recall. Names and commands are separate units even though these names each map to one command.
+
+Zeta23's 56 mapped leaner-only names have not yet been tested under this recall protocol. They have no gate-removable denominator or recall ratio yet. The original 63-name comparison pool remains preserved, including unmapped syntax. A completed base corpus gate alone does not classify this recall set.

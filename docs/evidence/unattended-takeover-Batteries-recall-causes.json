@@ -1,0 +1,736 @@
+{
+  "corpus": "Batteries",
+  "universe": "28 jointly gate-removable leaner-only names retained by released v0.3.0 analysis",
+  "names": 28,
+  "distinct_commands": 28,
+  "cause_counts": {
+    "attribute_or_wrapper blanket protection": 28
+  },
+  "rows": [
+    {
+      "name": "List.Disjoint",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 21224,
+        "end": 21414,
+        "command_id": 65,
+        "anchors": [
+          "List.Disjoint"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "c72664bd9aaf463d0e7de4cf1956c1868a081961473c5d425f22f2dd99ffc2a7",
+        "display_only_attribute_lines": [
+          "@[expose] def Disjoint (l\u2081 l\u2082 : List \u03b1) : Prop :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.allSome",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 34196,
+        "end": 34461,
+        "command_id": 95,
+        "anchors": [
+          "List.allSome"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "5de5202e520d2c39c2968dfcffa6c56d8c00051c7b6b42f63fe662beadc0974c",
+        "display_only_attribute_lines": [
+          "@[inline] def allSome (l : List (Option \u03b1)) : Option (List \u03b1) := l.mapM id"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.countBefore",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 10782,
+        "end": 11058,
+        "command_id": 34,
+        "anchors": [
+          "List.countBefore"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "219268460c34ca1b8bdcc4257aca7280e798213b587c3c57db7d0e02a9cee85c",
+        "display_only_attribute_lines": [
+          "@[expose] def countBefore [BEq \u03b1] (a : \u03b1) : List \u03b1 \u2192 Nat \u2192 Nat :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.countPBefore",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 10222,
+        "end": 10780,
+        "command_id": 33,
+        "anchors": [
+          "List.countPBefore",
+          "List.countPBefore.go"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "5fcd4bbab9262569ca015ff33456607e096c4e690da8e5fa0b9ad32a5482a3f7",
+        "display_only_attribute_lines": [
+          "@[expose] def countPBefore (p : \u03b1 \u2192 Bool) (xs : List \u03b1) (i : Nat) : Nat := go xs i 0 where",
+          "  @[specialize] go : (xs : List \u03b1) \u2192 (i : Nat) \u2192 (s : Nat) \u2192 Nat"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.dropInfix?",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 42061,
+        "end": 42764,
+        "command_id": 114,
+        "anchors": [
+          "List.dropInfix?",
+          "List.dropInfix?.go"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "dc37f002948bc7adf33c95bd2312a57efc250854ae2a055aa82bfabd5cf500d6",
+        "display_only_attribute_lines": [
+          "@[expose] def dropInfix? [BEq \u03b1] (l i : List \u03b1) : Option (List \u03b1 \u00d7 List \u03b1) :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.dropSuffix?",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 41778,
+        "end": 42059,
+        "command_id": 113,
+        "anchors": [
+          "List.dropSuffix?"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "37f23c77a6858555d6c0b604bc13b8e41639426f6c79b3c2b9b7343255770fd0",
+        "display_only_attribute_lines": [
+          "@[expose] def dropSuffix? [BEq \u03b1] (l s : List \u03b1) : Option (List \u03b1) :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.extractP",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 18723,
+        "end": 19356,
+        "command_id": 56,
+        "anchors": [
+          "List.extractP",
+          "List.extractP.go"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "4e857dfae98e47ec4edead3469b160f6ed0aab2829747ea324063e35940c01e0",
+        "display_only_attribute_lines": [
+          "@[expose] def extractP (p : \u03b1 \u2192 Bool) (l : List \u03b1) : Option \u03b1 \u00d7 List \u03b1 := go l #[] where"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.findIdxNth",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 9052,
+        "end": 9640,
+        "command_id": 30,
+        "anchors": [
+          "List.findIdxNth",
+          "List.findIdxNth.go"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "c86ae9764b4e4c34f856243dfb9f2d8fd06beddb7d5039110fbaba9fca73bd65",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def findIdxNth (p : \u03b1 \u2192 Bool) (xs : List \u03b1) (n : Nat) : Nat := go xs n 0 where",
+          "  @[specialize] go : (xs : List \u03b1) \u2192 (n : Nat) \u2192 (s : Nat) \u2192 Nat"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.findIdxs",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 8246,
+        "end": 8637,
+        "command_id": 28,
+        "anchors": [
+          "List.findIdxs"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "dccdb984d72039f03de1f4b0eb71c966631638081c2bc86568160895680afbe5",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def findIdxs (p : \u03b1 \u2192 Bool) (l : List \u03b1) (start : Nat := 0) : List Nat :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.findIdxsValues",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 8639,
+        "end": 9050,
+        "command_id": 29,
+        "anchors": [
+          "List.findIdxsValues"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "3ee9aabf9c9476cfc8668023a615e11278e8755f854e4f0c07760e65c4bfddda",
+        "display_only_attribute_lines": [
+          "@[expose, inline]"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.idxOfNth",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 9954,
+        "end": 10220,
+        "command_id": 32,
+        "anchors": [
+          "List.idxOfNth"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "d9eb98b1484054b4c7fb851f3d2242eb64227da7f64a6921eaccecf6ce938e11",
+        "display_only_attribute_lines": [
+          "@[expose] def idxOfNth [BEq \u03b1] (a : \u03b1) (xs : List \u03b1) (n : Nat) : Nat :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.idxsOf",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 9642,
+        "end": 9952,
+        "command_id": 31,
+        "anchors": [
+          "List.idxsOf"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "d8955c86f8821e308517bb1921cf6277e13efd0c3a1b8347ea71ee9f868b688a",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def idxsOf [BEq \u03b1] (a : \u03b1) (xs : List \u03b1) (start : Nat := 0) : List Nat :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.insertP",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 40970,
+        "end": 41456,
+        "command_id": 111,
+        "anchors": [
+          "List.insertP",
+          "List.insertP.loop"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "b8671562dd71fcc98050b6be7ee21d54597ef62dbad0c00a17b494db6c389efb",
+        "display_only_attribute_lines": [
+          "@[expose] def insertP (p : \u03b1 \u2192 Bool) (a : \u03b1) (l : List \u03b1) : List \u03b1 :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.isSubperm",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 40682,
+        "end": 40968,
+        "command_id": 110,
+        "anchors": [
+          "List.isSubperm"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "e309ae1ffd6ade4e820430baec3035721d17c89ff348a3ba52e5cad66fdc30b9",
+        "display_only_attribute_lines": [
+          "@[expose] def isSubperm [BEq \u03b1] (l\u2081 l\u2082 : List \u03b1) : Bool := \u2200 x \u2208 l\u2081, count x l\u2081 \u2264 count x l\u2082"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.lookmap",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 11060,
+        "end": 11647,
+        "command_id": 35,
+        "anchors": [
+          "List.lookmap",
+          "List.lookmap.go"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "a893c0e6d2469aec67010b1f31fc2b78f558cb9c4cc4970b9ffd2d2bf4e48639",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def lookmap (f : \u03b1 \u2192 Option \u03b1) (l : List \u03b1) : List \u03b1 := go l #[] where",
+          "  @[specialize] go : List \u03b1 \u2192 Array \u03b1 \u2192 List \u03b1"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.min!",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 524,
+        "end": 814,
+        "command_id": 1,
+        "anchors": [
+          "List.min!"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "6b9167419ba2011a210ce759c48e9ca7edcb375d50364d98f88cdc73894ac07c",
+        "display_only_attribute_lines": [
+          "@[expose] def min! {\u03b1} [Inhabited \u03b1] [Min \u03b1] (xs : List \u03b1) : \u03b1 :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.modifyLast",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 4580,
+        "end": 4970,
+        "command_id": 14,
+        "anchors": [
+          "List.modifyLast",
+          "List.modifyLast.go"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "cf8f168501384cfdea995073c1090e2fff28f946aff6eb219167504a6d85d6ff",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def modifyLast (f : \u03b1 \u2192 \u03b1) (l : List \u03b1) : List \u03b1 := go l #[] where",
+          "  @[specialize] go : List \u03b1 \u2192 Array \u03b1 \u2192 List \u03b1"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.partialProds",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 43041,
+        "end": 43321,
+        "command_id": 116,
+        "anchors": [
+          "List.partialProds"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "d4689e7fe37b687bd48938e11b9d99bbceca05f6cd688bd094e4b11a1552aaca",
+        "display_only_attribute_lines": [
+          "@[expose] def partialProds [Mul \u03b1] [One \u03b1] (l : List \u03b1) : List \u03b1 :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.partialSums",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 42766,
+        "end": 43039,
+        "command_id": 115,
+        "anchors": [
+          "List.partialSums"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "56ddcabfefe3139065f79c4803d984b77de5733df4569a669e84802a98f3c3e4",
+        "display_only_attribute_lines": [
+          "@[expose] def partialSums [Add \u03b1] [Zero \u03b1] (l : List \u03b1) : List \u03b1 :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.revzip",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 19358,
+        "end": 19618,
+        "command_id": 57,
+        "anchors": [
+          "List.revzip"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "9aac69ef71978ddd589c03f4bcc5acdef514abcef15e4b06cd7dfab79c909ed9",
+        "display_only_attribute_lines": [
+          "@[expose] def revzip (l : List \u03b1) : List (\u03b1 \u00d7 \u03b1) := zip l l.reverse"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.scanAuxM",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 6344,
+        "end": 6736,
+        "command_id": 23,
+        "anchors": [
+          "List.scanAuxM",
+          "_private.Batteries.Data.List.Basic.0.List.scanAuxM.go"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "3e2aecc9edf48f0e4d8b9abb5811e257dc1d3adbee3af31aa40ebe3a8bed1029",
+        "display_only_attribute_lines": [
+          "@[inline]",
+          "  @[specialize] go : List \u03b1 \u2192 \u03b2 \u2192 List \u03b2 \u2192 m (List \u03b2)"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.sublists'",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 12987,
+        "end": 13491,
+        "command_id": 42,
+        "anchors": [
+          "List.sublists'"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "ffb176c539e467f155fc0d573ac7008685c4f0d611b0b7b7621e4a42feaa27b3",
+        "display_only_attribute_lines": [
+          "@[expose] def sublists' (l : List \u03b1) : List (List \u03b1) :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.zipLeft",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 33300,
+        "end": 33741,
+        "command_id": 93,
+        "anchors": [
+          "List.zipLeft"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "7e41826d902c0bcb893486d34b5dc91ac05680363816829f620a16a45273dc7e",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def zipLeft : List \u03b1 \u2192 List \u03b2 \u2192 List (\u03b1 \u00d7 Option \u03b2) := zipWithLeft Prod.mk"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.zipLeft'",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 30264,
+        "end": 30771,
+        "command_id": 87,
+        "anchors": [
+          "List.zipLeft'"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "6eb43a10d83c3bcecb1ebe34d49affc3d728903c7f8641b4dde99f181a6a81da",
+        "display_only_attribute_lines": [
+          "@[expose, inline]"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.zipRight",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 33743,
+        "end": 34194,
+        "command_id": 94,
+        "anchors": [
+          "List.zipRight"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "d03e76da178e749c9c4df69b8351b71d3e01ba0f7d6d8a6ca91100dc5314995b",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def zipRight : List \u03b1 \u2192 List \u03b2 \u2192 List (Option \u03b1 \u00d7 \u03b2) := zipWithRight Prod.mk"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.zipRight'",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 30773,
+        "end": 31288,
+        "command_id": 88,
+        "anchors": [
+          "List.zipRight'"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "c68557d44f719c92ea6366856b9b8a0676ef7203d57ea58f79380c808292e23b",
+        "display_only_attribute_lines": [
+          "@[expose, inline]"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.zipWithRight",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 32772,
+        "end": 33298,
+        "command_id": 92,
+        "anchors": [
+          "List.zipWithRight"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "b897ad168612c8841bd79158f049d62a62e068848b7ec6bf2eab3fa82ef35466",
+        "display_only_attribute_lines": [
+          "@[expose, inline] def zipWithRight (f : Option \u03b1 \u2192 \u03b2 \u2192 \u03b3) (as : List \u03b1) (bs : List \u03b2) : List \u03b3 :="
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    },
+    {
+      "name": "List.zipWithRight'",
+      "cause": "attribute_or_wrapper blanket protection in fastmap.classify",
+      "witness": {
+        "module": "Batteries.Data.List.Basic",
+        "path": "Batteries/Data/List/Basic.lean",
+        "source_sha256": "b87e5d37d918faa1b7fad43d450a6d8269e54816a4e7e6a439356e9f3120a429",
+        "start": 29681,
+        "end": 30262,
+        "command_id": 86,
+        "anchors": [
+          "List.zipWithRight'"
+        ],
+        "bucket": "syntax_attribute_scoped_initialize",
+        "reason": "decorated/wrapped or referenced outside declaration ranges",
+        "attribute_or_wrapper": true,
+        "target_cone_records": 0,
+        "selected_for_removal": false,
+        "source_command_sha256": "5293f789fdd33be69a94de66b1257e8062ad844d293145d1eb68dd2c9a94b86f",
+        "display_only_attribute_lines": [
+          "@[expose, inline]"
+        ]
+      },
+      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+    }
+  ],
+  "general_fix": {
+    "policy": "parsed-compiler-attribute-definitions-v1",
+    "decision": "Sound to propose one exactly Lean-parsed ordinary definition with only bare expose, inline or specialize, subject to retained source/compiled references and every full final gate",
+    "status": "implemented and pure-tested; native controls and corpus rerun pending; no new accepted count or savings claimed",
+    "protected": "csimp, simp, extern, unknown attributes, arguments, scoped/local registrations, instances, wrappers, deriving and unmapped commands stay retained"
+  },
+  "recall": {
+    "released_tool_names_in_28": 0,
+    "joint_gate_removable_names": 28,
+    "post_fix_tool_names": null,
+    "unit": "names; these 28 map to 28 distinct commands"
+  }
+}
