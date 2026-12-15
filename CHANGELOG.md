@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-15
+
+- Make merged trimming the default, retaining `--slow`; keep `report --fast` analysis-only.
+- Protect root target-dependent data and computational helpers by exact identity; use kernel-certified proof irrelevance for propositions. Pinned dependency bodies remain outside the hash boundary, with stock replay and complete axiom checks mandatory.
+- Keep independent challenge and solution audit environments separate and supply frozen trusted challenge sources to every standalone comparison.
+- Bound measured replay concurrency by the explicit worker request and idle cap without raising memory limits.
+- Accept Batteries 13 and SardMoreira 69 command removals, including both Sard patches. Mark Zeta23 resource-incomplete, and recall/cold measurements partial.
+- Add source-command categories, report-only internal filtering and public API proposals. Leave SQLite batching off by default; no end-to-end benefit was established.
+
+See [release notes](docs/releases/v0.3.0.md) for scopes, limits and validation.
+
+## Earlier unreleased work included in 0.3.0
 
 - Share compiler-isolated download and native-reader caches and COW-clone exact
   verified baselines while rerunning all baseline gates.

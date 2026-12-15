@@ -16,7 +16,7 @@ Patch mode adds checks that each patch applies independently to the original inp
 
 Full tier additionally uses the independent Comparator with a configured trusted challenge and compatible pin. Public fixtures exercise full tier on 4.35.0 and 4.34.1. The CLI and corpus table do not claim full tier merely because those fixtures pass.
 
-## Root-package target dependency identities (revision 6, validation pending)
+## Root-package target dependency identities (revision 6)
 
 `kernel-plus-root-data-identity-proof-irrelevance-v6` supplements stock replay, exact
 source/unknown inventory, the axiom audit and exact target statement comparison.
@@ -74,7 +74,9 @@ footprint stays below 24 GiB. Each sample includes the owned driver tree; the
 earlier build/index high-water mark is recorded as telemetry rather than treated
 as the footprint of a replay worker after that memory has been released. The
 active-use or idle cap is sampled again immediately before admission. The child
-checker receives an explicit thread limit.
+checker receives an explicit thread limit, bounded by the CLI worker request as
+well as the fresh idle cap and measured projection. Candidate and patched-input
+gates receive the same maximum.
 The full replay must report coverage of every required module. Sampling cannot
 predict every later module, so the existing 30 GiB requested RSS and committed
 footprint guards and 36 GiB hard limit remain in force. This adds no kernel
@@ -85,7 +87,9 @@ There is no derived `BEq` dependency for `ConstantInfo`, any of its eight payloa
 records, or recursor rules. Name, level and expression equality and primitive
 fields are available on every supported pin. All payload fields were checked
 against the five SDK definitions; native fixtures mutate each field independently.
-Full five-pin, three-corpus and public validation remains pending.
+All five native compiler pins and all seven public CI jobs pass on the release code.
+Batteries and SardMoreira have current revision-6 corpus gates; Zeta23 is resource-incomplete
+and has no current corpus acceptance. See the [release validation record](evidence/unattended-takeover-v030-readiness.json).
 
 Historical revision 4 failed to compile on Lean 4.34 because record equality was
 unavailable ([first failure](evidence/unattended-A6-policy-v4-native-434-compatibility-failure.json),
@@ -117,5 +121,5 @@ downstream reference modules. Targets are checked only in their actual solution
 owner contexts, with the complete target axiom walk. Data and helper comparisons
 remain exact within each context; a collision never authorizes a changed value.
 Nine component methods, including the isolated-context and data-change
-controls, pass on all five pins. Corpus, final entrypoint and public CI
-validation for the correction remain pending.
+controls, pass on all five pins. Final entrypoint and public CI validation pass.
+Zeta23 remains resource-incomplete; these fixture passes do not certify its corpus.

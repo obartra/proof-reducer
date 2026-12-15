@@ -54,20 +54,16 @@ including isolated duplicate-name environments and data-change rejection.
 Batteries validation accepts all 13 planned source-command removals.
 SardMoreira accepts all 69 original commands, including independently checked
 emitted patches. These confirm the scoped savings above under the current policy.
-Zeta23 completed stock replay in 2,836 seconds at one worker, then encountered
-an infrastructure error when the identity auditor combined independent modules.
-The corrected audit is running in a new output, with its original ten-hour
-clock preserved. No complete Zeta23 gate result is claimed.
-The five full native suites passed on the preceding frozen revision; final
-entrypoint validation and all seven public CI jobs remain pending for the
-prepared context-loader and default-path changes. Earlier-policy receipts
-retain their original scope.
-[Five-pin context controls](docs/evidence/unattended-takeover-five-pin-context-controls.json),
-[Batteries kernel result](docs/evidence/unattended-v3-R1-Batteries-kernel-pass.json), and
-[SardMoreira kernel and patch result](docs/evidence/unattended-v3-R1-SardMoreira-kernel-patch-pass.json).
-V0.3.0 awaits the required native and public CI results; the working default
-change remains under validation. See
-[the gate](docs/GATE.md).
+Zeta23 is resource-incomplete: five-worker replay hit the memory guard;
+scheduling corrections consumed the original clock and the shared growth cap
+prevented the final corrected retry. No current Zeta gate or actual one-worker
+memory failure is claimed. Earlier-policy receipts retain their original scope.
+All five public kernel jobs, pure checks and the full-tier Comparator fixture
+pass on the release code, including the default entrypoint and independent
+contexts. [Release validation and limitations](docs/releases/v0.3.0.md),
+[five-pin controls](docs/evidence/unattended-takeover-five-pin-context-controls.json),
+[Batteries kernel result](docs/evidence/unattended-v3-R1-Batteries-kernel-pass.json),
+and [Sard kernel/patch result](docs/evidence/unattended-v3-R1-SardMoreira-kernel-patch-pass.json).
 
 The [recall pool](docs/evidence/v03-leaner-only-recall-pool.json) preserves all
 121 names, including unmapped cases. Passes, gate failures and untested cases
@@ -125,9 +121,11 @@ analysis-fixture and pure-test coverage; current full kernel validation remains
 blocked, so no new internal-only patch is presented as accepted.
 
 
-The working branch prepares the merged candidate path as the `trim` default.
-Its entrypoint and independent-module audit validation are still pending;
-v0.3.0 has not been released. The original path remains available explicitly:
+The merged candidate path is the `trim` default for v0.3.0. Its default entrypoint,
+independent-module audit and all five compiler pins pass public kernel fixtures.
+SardMoreira accepts the original 69-command plan and both emitted patches.
+Zeta23 remains incomplete due to resource limits; it has no current gate claim.
+See the [v0.3.0 release notes](docs/releases/v0.3.0.md). The original path remains available explicitly:
 
 ```sh
 proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast
@@ -152,9 +150,9 @@ The current slow path is not the v0.2 release. Remaining timing comparisons of
 the current slow and merged paths are pending. They will use
 the same corpus pin, targets, patch mode, parallelism and memory limit:
 
-| Corpus | Condition | Original `--slow` | Experimental `--merged` | Included work |
+| Corpus | Condition | Original `--slow` | Merged path | Included work |
 | --- | --- | --- | --- | --- |
-| SardMoreira | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
+| SardMoreira | Cold, incomplete pair | 9,785.747 s | Stopped before gate | Dedicated empty root build/cache; shared SDK/dependencies excluded; OS page cache uncontrolled |
 | SardMoreira | Warm | 4,642.145 s | 809.034 s | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
 | zeta23 | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
 | zeta23 | Warm | Pending | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
@@ -193,8 +191,9 @@ Times are outer command wall times; cache preparation is excluded. Acceptance
 is exact source-command-span overlap with independently kernel-gated deletion
 sets, not a gate performed by `--fast`. All cold/warm candidate spans match.
 A candidate absent from the published result is not thereby proved necessary.
-The merged result accepts those additional commands. These finite samples do
-not establish recall; the separate leaner-only gate tests remain pending.
+The historical merged result accepted those additional commands under its recorded
+policy. These finite samples do not establish current recall; the separate
+leaner-only cause tracing and Zeta gate tests remain incomplete.
 
 [Timing and precision receipts](docs/evidence/v03-fast-report-timings-2050.json).
 
@@ -252,4 +251,4 @@ Cite the version and result ID used. Machine-readable metadata is in [CITATION.c
 
 This project is independent of Anthropic, OpenAI and the Lean FRO. An AI coding agent wrote most of the code under the author's review. The work uses Lean, Mathlib, Batteries, stock kernel replay and independent Comparator tooling, and draws on source-mapping and unused-declaration work including leaner and `#show_unused`. Corpus maintainers supplied the projects measured here; measurement is not their endorsement.
 
-Experimental report-only public API proposals are described in [effectiveness modes](docs/EFFECTIVENESS.md). Current gate validation and releases remain held.
+Experimental report-only public API proposals are described in [effectiveness modes](docs/EFFECTIVENESS.md). Proposals are separate from gated removals; aggressive trimming is not enabled.
