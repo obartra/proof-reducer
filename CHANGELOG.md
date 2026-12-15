@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-15
+
+Parser-certified compiler attributes no longer blanket-protect unused definitions. Batteries accepts 46 commands; SardMoreira 69 and zeta23 502 pass the same implementation, including Sard patches. Scoped miss-set recall is 28/28 Batteries names and 0/47 Zeta names; protections and context-dependent failures are explicit. Cold timing remains incomplete.
+
+See [release notes](docs/releases/v0.3.1.md) and [recall evidence](docs/RECALL.md).
+
 ## 0.3.0 — 2026-12-15
 
 - Make merged trimming the default, retaining `--slow`; keep `report --fast` analysis-only.

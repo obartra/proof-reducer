@@ -30,7 +30,12 @@
           "@[expose] def Disjoint (l\u2081 l\u2082 : List \u03b1) : Prop :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.allSome",
@@ -55,7 +60,12 @@
           "@[inline] def allSome (l : List (Option \u03b1)) : Option (List \u03b1) := l.mapM id"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.countBefore",
@@ -80,7 +90,12 @@
           "@[expose] def countBefore [BEq \u03b1] (a : \u03b1) : List \u03b1 \u2192 Nat \u2192 Nat :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.countPBefore",
@@ -107,7 +122,12 @@
           "  @[specialize] go : (xs : List \u03b1) \u2192 (i : Nat) \u2192 (s : Nat) \u2192 Nat"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.dropInfix?",
@@ -133,7 +153,12 @@
           "@[expose] def dropInfix? [BEq \u03b1] (l i : List \u03b1) : Option (List \u03b1 \u00d7 List \u03b1) :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.dropSuffix?",
@@ -158,7 +183,12 @@
           "@[expose] def dropSuffix? [BEq \u03b1] (l s : List \u03b1) : Option (List \u03b1) :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.extractP",
@@ -184,7 +214,12 @@
           "@[expose] def extractP (p : \u03b1 \u2192 Bool) (l : List \u03b1) : Option \u03b1 \u00d7 List \u03b1 := go l #[] where"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.findIdxNth",
@@ -211,7 +246,12 @@
           "  @[specialize] go : (xs : List \u03b1) \u2192 (n : Nat) \u2192 (s : Nat) \u2192 Nat"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.findIdxs",
@@ -236,7 +276,12 @@
           "@[expose, inline] def findIdxs (p : \u03b1 \u2192 Bool) (l : List \u03b1) (start : Nat := 0) : List Nat :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.findIdxsValues",
@@ -261,7 +306,12 @@
           "@[expose, inline]"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.idxOfNth",
@@ -286,7 +336,12 @@
           "@[expose] def idxOfNth [BEq \u03b1] (a : \u03b1) (xs : List \u03b1) (n : Nat) : Nat :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.idxsOf",
@@ -311,7 +366,12 @@
           "@[expose, inline] def idxsOf [BEq \u03b1] (a : \u03b1) (xs : List \u03b1) (start : Nat := 0) : List Nat :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.insertP",
@@ -337,7 +397,12 @@
           "@[expose] def insertP (p : \u03b1 \u2192 Bool) (a : \u03b1) (l : List \u03b1) : List \u03b1 :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.isSubperm",
@@ -362,7 +427,12 @@
           "@[expose] def isSubperm [BEq \u03b1] (l\u2081 l\u2082 : List \u03b1) : Bool := \u2200 x \u2208 l\u2081, count x l\u2081 \u2264 count x l\u2082"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.lookmap",
@@ -389,7 +459,12 @@
           "  @[specialize] go : List \u03b1 \u2192 Array \u03b1 \u2192 List \u03b1"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.min!",
@@ -414,7 +489,12 @@
           "@[expose] def min! {\u03b1} [Inhabited \u03b1] [Min \u03b1] (xs : List \u03b1) : \u03b1 :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.modifyLast",
@@ -441,7 +521,12 @@
           "  @[specialize] go : List \u03b1 \u2192 Array \u03b1 \u2192 List \u03b1"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.partialProds",
@@ -466,7 +551,12 @@
           "@[expose] def partialProds [Mul \u03b1] [One \u03b1] (l : List \u03b1) : List \u03b1 :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.partialSums",
@@ -491,7 +581,12 @@
           "@[expose] def partialSums [Add \u03b1] [Zero \u03b1] (l : List \u03b1) : List \u03b1 :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.revzip",
@@ -516,7 +611,12 @@
           "@[expose] def revzip (l : List \u03b1) : List (\u03b1 \u00d7 \u03b1) := zip l l.reverse"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.scanAuxM",
@@ -543,7 +643,12 @@
           "  @[specialize] go : List \u03b1 \u2192 \u03b2 \u2192 List \u03b2 \u2192 m (List \u03b2)"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.sublists'",
@@ -568,7 +673,12 @@
           "@[expose] def sublists' (l : List \u03b1) : List (List \u03b1) :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.zipLeft",
@@ -593,7 +703,12 @@
           "@[expose, inline] def zipLeft : List \u03b1 \u2192 List \u03b2 \u2192 List (\u03b1 \u00d7 Option \u03b2) := zipWithLeft Prod.mk"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.zipLeft'",
@@ -618,7 +733,12 @@
           "@[expose, inline]"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.zipRight",
@@ -643,7 +763,12 @@
           "@[expose, inline] def zipRight : List \u03b1 \u2192 List \u03b2 \u2192 List (Option \u03b1 \u00d7 \u03b2) := zipWithRight Prod.mk"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.zipRight'",
@@ -668,7 +793,12 @@
           "@[expose, inline]"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.zipWithRight",
@@ -693,7 +823,12 @@
           "@[expose, inline] def zipWithRight (f : Option \u03b1 \u2192 \u03b2 \u2192 \u03b3) (as : List \u03b1) (bs : List \u03b2) : List \u03b3 :="
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     },
     {
       "name": "List.zipWithRight'",
@@ -718,19 +853,98 @@
           "@[expose, inline]"
         ]
       },
-      "fix_status": "prepared trace only; evaluate general authenticated declaration-attribute handling in Phase2, no protection lifted/no new gate acceptance"
+      "fix_status": "general parser-backed compiler-attribute correction accepted by complete current gate",
+      "post_fix_result": {
+        "accepted": true,
+        "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+        "unit": "one named declaration; one distinct source command"
+      }
     }
   ],
   "general_fix": {
     "policy": "parsed-compiler-attribute-definitions-v1",
     "decision": "Sound to propose one exactly Lean-parsed ordinary definition with only bare expose, inline or specialize, subject to retained source/compiled references and every full final gate",
-    "status": "implemented and pure-tested; native controls and corpus rerun pending; no new accepted count or savings claimed",
+    "status": "native 4.35 control and fresh complete Batteries gate passed; all 28 original misses accepted",
     "protected": "csimp, simp, extern, unknown attributes, arguments, scoped/local registrations, instances, wrappers, deriving and unmapped commands stay retained"
   },
   "recall": {
     "released_tool_names_in_28": 0,
     "joint_gate_removable_names": 28,
-    "post_fix_tool_names": null,
-    "unit": "names; these 28 map to 28 distinct commands"
-  }
+    "post_fix_tool_names": 28,
+    "unit": "names; these 28 map to 28 distinct commands",
+    "post_fix_ratio": "28 / 28 names within the gate-removable subset of the fixed 56-name protocol",
+    "scope": "20 named-rule protected and 8 context-needed names excluded from gate-removable denominator; no claim of global package recall"
+  },
+  "accepted_commands_before": 13,
+  "accepted_commands_after": 46,
+  "new_commands_outside_28_name_miss_set": 5,
+  "closure_savings_before_tokens": 940,
+  "closure_savings_after_tokens": 2700,
+  "closure_tokens_before": 7719,
+  "closure_tokens_after": 5019,
+  "scopes": {
+    "closure": {
+      "after": {
+        "declarations": 465,
+        "files": 1,
+        "known_compiled_declarations": 465,
+        "leanlean_tokens": 5019,
+        "lines": 329,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": 613,
+        "files": 1,
+        "known_compiled_declarations": 613,
+        "leanlean_tokens": 7719,
+        "lines": 495,
+        "modules_without_compiled_inventory": 0
+      },
+      "reduction": {
+        "declarations": 148,
+        "files": 0,
+        "leanlean_tokens": 2700,
+        "lines": 166
+      }
+    },
+    "whole_package": {
+      "after": {
+        "declarations": 465,
+        "files": 2,
+        "known_compiled_declarations": 465,
+        "leanlean_tokens": 5019,
+        "lines": 330,
+        "modules_without_compiled_inventory": 0
+      },
+      "before": {
+        "declarations": null,
+        "files": 270,
+        "known_compiled_declarations": 613,
+        "leanlean_tokens": 229700,
+        "lines": 20548,
+        "modules_without_compiled_inventory": 269
+      },
+      "reduction": {
+        "declarations": null,
+        "files": 268,
+        "leanlean_tokens": 224681,
+        "lines": 20218
+      }
+    }
+  },
+  "bindings": {
+    "gate_sha256": "c30c5cd3e12273df3a0a15172b2dc8c94357c6d9043315ceb48731581c08763a",
+    "report_sha256": "47b08169cd314e1f217d10b9186a3dd78f84be2db228d16e0679dbaca8bf88c1",
+    "candidate_plan_sha256": "97eb85e7f55c3865f24d99e79e7e583bb269c679495d7b977eafe9ead6a157a4"
+  },
+  "supervised_wall_seconds": 68.46153712272644,
+  "peak_rss_bytes": 2359721984,
+  "peak_committed_footprint_bytes": 1169603920,
+  "one_analysis_cause": "blanket attribute/wrapper protection retained all28 names",
+  "root_attribute_form_counts": {
+    "expose only": 14,
+    "expose and inline": 12,
+    "inline only": 2
+  },
+  "fix_per_form": "All three use the same general Lean-parser-certified definition and reviewed compiler-attribute rule, retained-reference closure and full final gates; all28 accepted."
 }

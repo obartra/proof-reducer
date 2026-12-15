@@ -1,0 +1,124 @@
+{
+  "corpus": "zeta23",
+  "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+  "gate_tier": "kernel",
+  "passed": true,
+  "implementation_manifest_sha256": "df3e5ebe32e055c1a8de3401bc1a6e37299dfcd40dec4b4378853976c8a020d2",
+  "same_implementation_as_Batteries": true,
+  "targets": [
+    "two_thirds_on_critical_line",
+    "two_thirds_on_critical_line_cumulative",
+    "two_thirds_simple_on_critical_line",
+    "two_thirds_simple_on_critical_line_cumulative",
+    "five_sixths_distinct",
+    "five_sixths_distinct_cumulative",
+    "montgomery_taylor_on_critical_line",
+    "montgomery_taylor_simple_on_critical_line_mult",
+    "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+    "montgomery_taylor_distinct_mult",
+    "montgomery_taylor_distinct_mult_cumulative",
+    "dirichlet_two_thirds_on_critical_line",
+    "dirichlet_two_thirds_simple_on_critical_line",
+    "dirichlet_five_sixths_distinct",
+    "dirichlet_montgomery_taylor_on_critical_line",
+    "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+    "dirichlet_montgomery_taylor_distinct_mult"
+  ],
+  "earlier_source_commands": 502,
+  "fixed_source_commands": 502,
+  "earlier_whole_module_cuts": 132,
+  "fixed_whole_module_cuts": 132,
+  "missing_earlier_spans": [],
+  "scopes": {
+    "closure": {
+      "before": {
+        "declarations": 6162,
+        "files": 190,
+        "known_compiled_declarations": 6162,
+        "leanlean_tokens": 677650,
+        "lines": 48950,
+        "modules_without_compiled_inventory": 0
+      },
+      "earlier_after": {
+        "declarations": 5291,
+        "files": 190,
+        "known_compiled_declarations": 5291,
+        "leanlean_tokens": 604736,
+        "lines": 43777,
+        "modules_without_compiled_inventory": 0
+      },
+      "fixed_after": {
+        "declarations": 5291,
+        "files": 190,
+        "known_compiled_declarations": 5291,
+        "leanlean_tokens": 604736,
+        "lines": 43777,
+        "modules_without_compiled_inventory": 0
+      },
+      "earlier_savings": {
+        "declarations": 871,
+        "files": 0,
+        "leanlean_tokens": 72914,
+        "lines": 5173
+      },
+      "fixed_savings": {
+        "declarations": 871,
+        "files": 0,
+        "leanlean_tokens": 72914,
+        "lines": 5173
+      },
+      "additional_token_savings": 0,
+      "additional_line_savings": 0
+    },
+    "whole_package": {
+      "before": {
+        "declarations": null,
+        "files": 323,
+        "known_compiled_declarations": 6195,
+        "leanlean_tokens": 1151257,
+        "lines": 80911,
+        "modules_without_compiled_inventory": 132
+      },
+      "earlier_after": {
+        "declarations": 5324,
+        "files": 192,
+        "known_compiled_declarations": 5324,
+        "leanlean_tokens": 606125,
+        "lines": 43864,
+        "modules_without_compiled_inventory": 0
+      },
+      "fixed_after": {
+        "declarations": 5324,
+        "files": 192,
+        "known_compiled_declarations": 5324,
+        "leanlean_tokens": 606125,
+        "lines": 43864,
+        "modules_without_compiled_inventory": 0
+      },
+      "earlier_savings": {
+        "declarations": null,
+        "files": 131,
+        "leanlean_tokens": 545132,
+        "lines": 37047
+      },
+      "fixed_savings": {
+        "declarations": null,
+        "files": 131,
+        "leanlean_tokens": 545132,
+        "lines": 37047
+      },
+      "additional_token_savings": 0,
+      "additional_line_savings": 0
+    }
+  },
+  "gate_sha256": "e58802d30d42c3e2cc7e85d5ab556f6f69a9088ab5a0765d7e1f4eca79c44550",
+  "checkpoint_sha256": "922b2596dd08b20b05b350bdb59a3b8039183061027691d49ada9ee1b81fe09e",
+  "report_sha256": "dd01335e16bfa5e0ac22987f8ec65a17197cf74f8f3c2296c4e0e86752636606",
+  "gate_bytes_verified": true,
+  "caveat": "Command counts are distinct module/source-range units, separate from compiler-generated declarations and whole-module cuts. Whole-package declaration totals may be unknown when the baseline lacks compiled inventory.",
+  "pin": "leanprover/lean4:v4.33.0-rc2",
+  "supervised_wall_seconds": 4347.321802125021,
+  "peak_rss_bytes": 23574265856,
+  "peak_committed_footprint_bytes": 11180047808,
+  "measurement_note": "Fresh same-version full gate; not a matched timing pair or cold build speedup."
+}
