@@ -1,0 +1,95 @@
+{
+  "stage": "native component infrastructure failure; no corpus started",
+  "policy": "kernel-plus-root-target-body-identity-v5",
+  "pin": "leanprover/lean4:v4.34.1",
+  "passed_methods": [
+    "all payload fields without record BEq",
+    "changed definition negative/restored positive",
+    "32769-node shared DAG",
+    "removed structural helper positive/changed kept-helper body negative",
+    "root-only hashes/full dependency axiom walk"
+  ],
+  "failed_methods": [
+    "Prop helper owner change: kernel certification unavailable",
+    "unchanged private helper: expected kernel Prop certificate false"
+  ],
+  "diagnosis": "Stock replay succeeded. Elaborator Environment.find? omitted private constants that the replayed Kernel.Environment contains; canCertify stayed false before Kernel.check. Query the actual replayed kernel map, preserving required Kernel.check/whnf and safe/partial filters.",
+  "classification": "infrastructure: helper environment lookup; corrected generally within unchanged phase clock; not a kernel rejection or removal neededness finding",
+  "receipt": {
+    "artifact": "revised-R1-controls-v1/evidence/body-fixture-4.34.1/1797150683660080000-body-fixture-4.34.json",
+    "sha256": "76944cace93c102c3456c9ccbb0cf49536c52c3a27ca197b0bcec21451688313",
+    "wall_seconds": 488.11792820799747,
+    "peak_rss_bytes": 5761515520,
+    "peak_memory_footprint_bytes": 4568613016
+  },
+  "log": {
+    "artifact": "revised-R1-controls-v1/evidence/body-fixture-4.34.1/1797150683660080000-body-fixture-4.34.log",
+    "sha256": "262fb443395508bd28202d90738b9fae7be957747a722eaa06cdb150e6049f17"
+  },
+  "witnesses": {
+    "revised-R1-controls-v1/tmp/stage1-helper-owner-prop-re0x6_2_/evidence/000010-dependency-audit.jsonl": {
+      "sha256": "129ff891143d39bf1f60f18d74501fe75e1fc3949e533131a0fada750986caab",
+      "rows": [
+        {
+          "declaration": [
+            "d",
+            "_proof_1"
+          ],
+          "owner": "A",
+          "kernel_proposition": false,
+          "kernel_proposition_checked": false
+        }
+      ]
+    },
+    "revised-R1-controls-v1/tmp/stage1-helper-owner-prop-re0x6_2_/evidence/000013-dependency-audit.jsonl": {
+      "sha256": "83b8cd192c444651ffca197fd32ce7a16065c73e249e91307f298a5eaf8f7016",
+      "rows": [
+        {
+          "declaration": [
+            "d",
+            "_proof_1"
+          ],
+          "owner": "B",
+          "kernel_proposition": false,
+          "kernel_proposition_checked": false
+        }
+      ]
+    },
+    "revised-R1-controls-v1/tmp/stage1-private-proof-helper-e4_v7b5h/evidence/000010-dependency-audit.jsonl": {
+      "sha256": "b3e301216b0e1e1701b98cccadfb39f3c25f5ecff990df61b05bc45752af43a3",
+      "rows": [
+        {
+          "declaration": [
+            "_private",
+            "PrivateProof",
+            0,
+            "hidden",
+            "_proof_1_1"
+          ],
+          "owner": "PrivateProof",
+          "kernel_proposition": false,
+          "kernel_proposition_checked": false
+        }
+      ]
+    },
+    "revised-R1-controls-v1/tmp/stage1-private-proof-helper-e4_v7b5h/evidence/000013-dependency-audit.jsonl": {
+      "sha256": "b3e301216b0e1e1701b98cccadfb39f3c25f5ecff990df61b05bc45752af43a3",
+      "rows": [
+        {
+          "declaration": [
+            "_private",
+            "PrivateProof",
+            0,
+            "hidden",
+            "_proof_1_1"
+          ],
+          "owner": "PrivateProof",
+          "kernel_proposition": false,
+          "kernel_proposition_checked": false
+        }
+      ]
+    }
+  },
+  "corpus_acceptance": false,
+  "fix": "All five checked-environment lookups use checked.toKernelEnv.find?, never a name-pattern or metadata exemption."
+}

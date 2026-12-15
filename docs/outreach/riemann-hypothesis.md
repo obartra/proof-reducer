@@ -1,48 +1,36 @@
-# Riemann-hypothesis local review
+# Community riemann-hypothesis — diagnostic preparation
 
-Input: [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/tree/ad8a6291bfa0daef125ed7b088adfa11a0722a19), current main resolved on 2026-12-10.
-Compiler: Lean 4.37.0-rc1 (release candidate). Mathlib: `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
-Targets: `riemannHypothesis`, `riemannZeta_eq_zero_re`, `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re`, `LFunction_eq_zero_re_of_isPrimitive`.
+Current `main` observed on 13 December 2026:
+[`d2b019fd1a88c07003e3c33d0c2e890bf5d7190e`](https://github.com/leanprover-community/riemann-hypothesis/tree/d2b019fd1a88c07003e3c33d0c2e890bf5d7190e),
+Lean 4.37.0-rc1. This is a fresh local experiment, not a resumption of the retired
+archive or the earlier interrupted community run.
 
-The complete Git tree contains 815 Lean files, 306,702 nonblank non-comment lines and 4,393,328 LeanLean tokens, including challenge/cache support files outside the 807-file proof source tree. These are input inventory counts, not accepted savings.
+The repository's pinned README, AGENTS and GUIDE were reviewed. They prioritize
+readability, visible mathematical steps, reuse of library results, and one change
+per proposed PR. A declaration's absence from the five selected compiled target
+cones would not establish that it should be removed from a readable library.
+No curated task was claimed; no issue, message or PR was posted upstream.
 
-README.md, AGENTS.md, GUIDE.md and CACHE.md were read. Relevant rules:
+The five targets are `riemannHypothesis`, `riemannZeta_eq_zero_re`,
+`LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re`, and
+`LFunction_eq_zero_re_of_isPrimitive`. The fresh preparation follows the README's
+cache-then-build order before running a diagnostic `report --fast --only internal`.
+The report is restricted to explicit private source commands, retaining their
+public callers and all source/compiled dependencies. Candidates remain unverified.
 
-- Preserve visible mathematical steps; do not inline single-use lemmas or drop theorem conclusions or iff directions. This command uses Stage 1 deletion, without Stage 2 folding.
-- Respect local/scoped instances, notation, simp sets and global elaboration settings. The conservative retention and unchanged build gate remain mandatory.
-- Use the pinned cache before edits, including Mathlib, Tau Ceti and the project's anonymous artifact cache. Its identity checks require original Git HEAD and source/lockfile agreement. The command keeps a private Git context rather than writing to the input.
-- Upstream requests should be one change per PR, follow Mathlib title conventions and avoid local “it builds”/comparator claims. Curated-task claiming and reviewer approval rules apply to upstream contributions. No task was claimed and nothing was posted upstream; our local gate receipts are for this tool's audit, not an upstream approval claim.
+The current proof-reducer dependency-identity gate is blocked. No verified
+removal count, internal-only patch series, application instructions for a new
+patch, or release claim is available. No current diagnostic report was produced; candidate counts and file-level
+removal reasons remain unavailable. Maintainers can retain named declarations with
+`--keep names.txt` when the complete gate is available. Do not apply diagnostic
+candidates as if they were a verified patch.
 
-```sh
-proof-reducer report https://github.com/leanprover-community/riemann-hypothesis.git@ad8a6291bfa0daef125ed7b088adfa11a0722a19 \
-  --target riemannHypothesis --target riemannZeta_eq_zero_re \
-  --target LFunction_ne_zero_of_half_lt_re --target LFunction_eq_zero_re \
-  --target LFunction_eq_zero_re_of_isPrimitive --out /work/rh-report
-proof-reducer trim https://github.com/leanprover-community/riemann-hypothesis.git@ad8a6291bfa0daef125ed7b088adfa11a0722a19 \
-  --target riemannHypothesis --target riemannZeta_eq_zero_re \
-  --target LFunction_ne_zero_of_half_lt_re --target LFunction_eq_zero_re \
-  --target LFunction_eq_zero_re_of_isPrimitive --out /work/rh-trimmed \
-  --emit-patches /work/rh-patches
-```
-
-Compiler certification passed on all five CI pins, including the two current-main pins. Run outcomes below distinguish diagnostic candidates from gated patches.
-
-## Measured run
-
-| Mode | Status | Command candidates | Final tier | Seconds |
-|---|---|---:|---|---:|
-| report | failed in baseline | unavailable | none | 4024.963 |
-| trim | not started after failed baseline | unavailable | none | — |
-
-
-## Current-main outcome
-
-The report did not finish its baseline; no declaration count, patches or kernel-tier result is claimed. The cache hook failed in 3.132 seconds with `lake exe cache get needs Python 3.11 or newer on PATH`. The CLI itself was running under Python 3.13. Automatic source-build fallback ran for 3,750.969 seconds, then the command exhausted its remaining budget and stopped its owned build with SIGTERM. No candidate pruning began. [Failure receipts](riemann-hypothesis.failure.json).
-
-This exposed launcher interpreter propagation, rather than a Lean 4.37 kernel rejection. A generic launcher fix gives build hooks `python3` and `python` aliases to the interpreter running the CLI, without editing the project. Its regression uses a deliberately failing ambient Python and the same isolated child-process probe as the cache hook. That fix does not convert this failed corpus run into a passed gate.
-
-The original caller selected 4025 seconds from the remaining work window, rather than the normal 43,200-second default. This failed run does not establish that a default-budget invocation would fail. No corpus source was edited, no pruning started, and no trim/patch successor was started after that failure in this block. Both new compiler pins passed the separate fixture jobs; the corpus outcome is still unavailable.
-
-## Rerun with the merged launcher
-
-The 2026-12-11 current-main rerun built its baseline sources and passed the axiom audit, then stopped during stock kernel replay when the external-volume identity check timed out. No kernel-tier result or patches were produced. [Separate rerun report and receipts](riemann-hypothesis-rerun-2026-12-11.md).
+The fresh experiment is **blocked after two setup attempts**, rather than a
+proof or neededness failure. The first README cache command downloaded and
+verified artifacts but required a missing real `elan` executable. The environment
+correction installed real elan on the external drive and linked the exact SDK;
+the precheck had already registered it, so the second runner's repeated link
+command exited with “already installed.” No second cache/build/report was run.
+Original clocks, cache downloads and storage-budget origins were preserved.
+No third attempt or upstream tool patch is planned in this phase.
+[Exact failure evidence](../evidence/unattended-C4-community-RH-blocked-final.json).

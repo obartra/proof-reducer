@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "policy": "kernel-plus-target-body-identity-v3",
+  "scope": "extended candidate-only output module native regression, 4.35.0 only; other pins pending",
+  "passed": true,
+  "wall_seconds": 171.67093416700664,
+  "log_sha256": "7999c7f0af228c9f9d4e5e6655295ed009ea4b5639155aae44094717025ee06d",
+  "positive_gate_sha256": "764b3f48cbe15029d18d7c30efc522bdf7d2cb4a8794eb17908368348cd52714",
+  "negative_receipt_sha256": "771fd4ca4deb072747eb102ae48bc04fe1072dd879f45221e9558d614e9d816d",
+  "fixture_sha256": "442ab2750f4fae90838df50e1452a6d7d0ea41bf421edf16f8106777b388c926",
+  "dependency_helper_sha256": "7f1b7761b791208a8666ea9c92906178c6b7dc42b813dada55d948e71ebd669b",
+  "dependency_python_sha256": "5c2b92d1a8cbc77bef40dcf924565de35e90541507dd895e35d60594ea1cf865",
+  "source_inventory_policy_sha256": "ef50f5572adc585e0e62809ea93502c760c8d9a1bb7520e8d0134bf57606ee60",
+  "positive": "Removed structural _f helper with owner, candidate includes newly registered import-only NewOutput absent from baseline; compiled owner/no-kept-reference/full stock gate passed.",
+  "negative": "Changed generated helper of kept definition outside target cone rejected after stock subgate; body identity mandatory.",
+  "corpus_acceptance": false,
+  "outer_wall_seconds": 171.78162908554077,
+  "wall_seconds_scope": "native command receipt, outer executor wall reported separately"
+}

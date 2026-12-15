@@ -61,6 +61,8 @@ def load_gzip(path):
 
 def review_rows(mapping,ref,sources):
     from .reference_relax import relax
+    from .categories import annotate
+    annotate(mapping,sources)
     ref,selected,audit=relax(ref,mapping,[],all_relaxed_a=True)
     commands={c['id']:c for c in mapping['commands']}
     result=[]
@@ -70,7 +72,8 @@ def review_rows(mapping,ref,sources):
         start=source[:row['start']].count(b'\n')+1
         end=source[:max(row['start'],row['end']-1)].count(b'\n')+1
         result.append(dict(file=row['path'],line_start=start,line_end=end,
-            kind=command['kind'],names=row['names'],module=row['module'],
+            kind=command['kind'],category=command.get('category','unknown'),
+            category_reason=command.get('category_reason'),names=row['names'],module=row['module'],
             command_id=row['command_id'],lines=row['lines'],tokens=row['leanlean_tokens'],
             reason='No target reaches this command in the compiled cone; no surviving source-command reference after the deletion-set fixpoint.',
             status='candidate; requires patched-project build and kernel gate'))
@@ -99,15 +102,19 @@ def write_review(pipeline,baseline,classification,refs):
                  keep=pipeline.keep_names,baseline_gate_tier='kernel',proposal_gate_tier=None,
                  generated_family_classification=audit,
                  limitation='Source reference data can omit namespace opens and elaboration dependencies. Candidates are not verified removals; only gated patches are verified.')
+    from .categories import counts
+    value.update(category_counts=counts(mapping,[r['command_id']for r in rows]),
+                 mapped_category_counts=counts(mapping),
+                 category_scope='authenticated mapped source commands; unmapped examples and diagnostics are not inventoried')
     atomic(pipeline.out/'report.json',value)
     text=['# Declaration review','',f'Input commit: `{value["input_commit"] or "uncommitted input"}`.',
           f'{len(rows)} removable-command candidates. Input edited: no. Baseline: kernel tier.',
           '',value['limitation'],'',
-          '| Declaration(s) | File | Lines | Kind | Why removable |',
-          '|---|---|---:|---|---|']
+          '| Declaration(s) | File | Lines | Kind | Category | Why removable |',
+          '|---|---|---:|---|---|---|']
     for r in rows:
         text.append('| '+', '.join('`'+n.replace('|','\\|')+'`' for n in r['names'])+
-                    f' | {r["file"]} | {r["line_start"]}–{r["line_end"]} | {r["kind"]} | {r["reason"]} |')
+                    f' | {r["file"]} | {r["line_start"]}–{r["line_end"]} | {r["kind"]} | {r["category"]} | {r["reason"]} |')
     (pipeline.out/'report.md').write_text('\n'.join(text)+'\n')
     print(f'Declaration review: {pipeline.out / "report.md"} (candidates; input unchanged)')
 
@@ -198,6 +205,7 @@ def emit_patches(pipeline,source,baseline,final,out):
         if manifest(candidate)!=right:raise ValueError('Applied patches differ from the gated source plan')
         adapter=adapter_for(candidate,pipeline.runner,config,targets,'kernel')
         adapter.kernel_batch=getattr(pipeline.args,'merged',False)
+        adapter.kernel_max_workers=pipeline.args.jobs
         _,paths,_,_=adapter.discover(candidate)
         builds=adapter.build(candidate,paths)
         from .v01 import emitted_artifacts
@@ -220,8 +228,12 @@ def emit_patches(pipeline,source,baseline,final,out):
             'source_plan':'exact patch bytes reproduce the gated Stage 1 result'})
         owners=target_owners(index,targets,config['challenge_module'] if config else None)
         trusted=json.loads((final/'gate.json').read_text())
-        gate=adapter.gate(candidate,paths,owners,trusted['versions'],baseline=trusted,builds=builds)
-        gate=adapter.compare(candidate,before,owners,trusted,gate)
+        gate=adapter.gate(candidate,paths,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
+        # This inventory certificate compares the already gated final project
+        # with its byte-identical patched copy. The original source was checked
+        # by the final gate; pairing its different helper inventory here would
+        # request generated declarations from the wrong compiled environment.
+        gate=adapter.compare(candidate,after,owners,trusted,gate)
         if not gate.get('passed') or gate.get('tier')!='kernel':raise ValueError('Patched input failed the mandatory kernel gate')
         atomic(out/'gate.json',gate)
         summary=dict(schema=1,input_commit=commit,patches=series,patch_count=len(series),

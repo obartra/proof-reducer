@@ -1,0 +1,61 @@
+{
+  "stage": "SardMoreira v4 candidate audit failed; no accepted trim or patches",
+  "policy": "kernel-plus-root-target-body-identity-v5",
+  "pin": "leanprover/lean4:v4.36.0",
+  "missing_helper": [
+    "_private",
+    "SardMoreira",
+    "MainTheorem",
+    0,
+    "Moreira2001",
+    "hausdorffMeasure_image_nhdsWithin_null_of_finrank_eq",
+    "_proof_1_4"
+  ],
+  "kept_source_parent": [
+    "Moreira2001",
+    "hausdorffMeasure_image_nhdsWithin_null_of_finrank_eq"
+  ],
+  "baseline_helper": {
+    "kind": "theorem",
+    "owner": "SardMoreira.MainTheorem",
+    "kernel_proposition_checked": true,
+    "kernel_proposition": true,
+    "protected": false
+  },
+  "candidate_compiled_helper_absent": true,
+  "candidate_source_parent_present": true,
+  "explicit_protected_request": false,
+  "erroneous_metadata_requests": [
+    "inspect_keys",
+    "value_keys"
+  ],
+  "diagnosis": "Known compiled disappearance of a kept theorem proof helper was still requested from the candidate, failing metadata export before the allowed baseline kernel Prop certificate could be used.",
+  "correction": "Subtract only actually_removed_keys from candidate inspect/value requests. Baseline certificate is retained and mandatory. Protected required dependencies are never filtered; missing protected targets still fail. No name-pattern or metadata-flag exemption.",
+  "classification": "infrastructure: request collection for already certified optional Prop helper disappearance",
+  "audit_wall_seconds": 342.36335979199794,
+  "audit_peak_rss_bytes": 13837189120,
+  "audit_peak_memory_footprint_bytes": 11035483728,
+  "bindings": [
+    {
+      "artifact": "revised-R1-corpora-v4/SardMoreira.proof-reducer/evidence/000010-dependency-audit.jsonl",
+      "sha256": "4489353fe15c0b062db3858b64a37051e193194815cc8fe906a5dc2ff57626e1"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/SardMoreira.proof-reducer/evidence/000012-dependency-audit-request.json",
+      "sha256": "3e7f16c6b90dcb74e4feca6596693d272594fc5f09d525a5973e4620d84e75b8"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/SardMoreira.proof-reducer/evidence/000004-index.json",
+      "sha256": "10030c6bfad11be47c7ede63718ad5cfba2dab8e418b930a3d0526e1def78b6e"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/SardMoreira.proof-reducer/evidence/1797166730390613000-dependency-audit.json",
+      "sha256": "fd4709ea347cde424d8e60a863069f3aea818318732d82bb6a8488d8ad8e43bf"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/SardMoreira.proof-reducer/evidence/1797166730390613000-dependency-audit.log",
+      "sha256": "880016da7c55fe3c29120559e3ed4a7f24fb7d217e7773fa85da5fe322cd4aa4"
+    }
+  ],
+  "corpus_accepted": false
+}

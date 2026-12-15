@@ -677,6 +677,10 @@ def run(args):
                                  basis="finite generated-key/module allowance computed solely from frozen baseline and selected source commands")
                     atomic(expected_path, expected)
                     row["pre_build_expected_inventory"] = dict(path=str(expected_path), sha256=sha(expected_path))
+                from .generated_inventory import prepare as body_inventory_plan, check as body_inventory_check
+                body_expected = body_inventory_plan(index, active, mapping, dependency_artifacts=expected.get("dependency_artifacts") if expected_mode else None) if verify else None
+                if verify:
+                    atomic(out / "evidence" / f"body-inventory-{rebuilds:04d}-expected.json", body_expected)
                 artifact_before = None
                 if getattr(args, "finish_class_a", False):
                     from .reference_batches import artifact_snapshot
@@ -740,12 +744,13 @@ def run(args):
                             actual = adapter.index(candidate, candidate_modules)
                             try:
                                 if expected_mode:
-                                    check_expected(index, actual, active, expected)
+                                    inventory_audit = check_expected(index, actual, active, expected)
                                     row["expected_generated_inventory"] = persist_inventory(
                                         f"inventory-{rebuilds:04d}", active, expected, actual,
                                         origin="fresh post-build inventory; pre-build allowance hash in trial receipt")
                                 else:
                                     check_inventory(index, actual, active)
+                                    inventory_audit = None
                             except ValueError:
                                 gone = {k for e in active for k in e.keys}
                                 expected = {
@@ -795,6 +800,8 @@ def run(args):
                                 raise
                         row["inventory_passed"] = True
                         if verify:
+                            inventory_audit = body_inventory_check(index, actual, active, body_expected)
+                        if verify:
                             with runner.phase(
                                 "unchanged complete kernel gate", args.gate_seconds
                             ):
@@ -804,7 +811,7 @@ def run(args):
                                     owners,
                                     ctx["versions"],
                                     baseline=ctx["trusted"],
-                                    builds=builds,
+                                    builds=builds, inventory_audit=inventory_audit,
                                 )
                                 gate = adapter.compare(
                                     candidate, baseline, owners, ctx["trusted"], gate

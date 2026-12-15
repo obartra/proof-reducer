@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "corpus": "SardMoreira",
+  "pin": "Lean4.36.0",
+  "status": "FAILED_REBUILD",
+  "overall_attempt": 2,
+  "no_third": true,
+  "scope": "lake shake/import and incremental build on APFS copy of prior-policy retained trimmed output; no current policy4 gate",
+  "steps": {
+    "build-before": {
+      "wall_seconds": 52.71510216699971,
+      "exit_code": 0,
+      "peak_rss_bytes": 902496256,
+      "peak_memory_footprint_bytes": 298678424,
+      "log_sha256": "ed2819b7e5c20c591b3baa7c3414a6c84790a5e399611d93ba78d0eab4dee2f9"
+    },
+    "build-after": {
+      "wall_seconds": 91.5232778339996,
+      "exit_code": 1,
+      "peak_rss_bytes": 8275001344,
+      "peak_memory_footprint_bytes": 2108846752,
+      "log_sha256": "d6850084830ef670d800f0a558ee3821ffde7174054d0d65a70372e877ab3ff5"
+    },
+    "shake-fix": {
+      "wall_seconds": 219.23212633300136,
+      "exit_code": 0,
+      "peak_rss_bytes": 8400420864,
+      "peak_memory_footprint_bytes": 1650285144,
+      "log_sha256": "0dc16104874b4aecd8cb3271beef34a7ef8393f3536d516c851c4427621e1672"
+    },
+    "clone-output": {
+      "wall_seconds": 90.48133841700474,
+      "exit_code": 0,
+      "peak_rss_bytes": 31064064,
+      "peak_memory_footprint_bytes": 21742672,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "exact_first_errors": [
+    "error: SardMoreira/WithRPowDist.lean:79:2: Unknown constant `CategoryTheory.types_congr_hom`",
+    "error: SardMoreira/WithRPowDist.lean:149:21: Unknown identifier `measurableEquiv_symm_apply`",
+    "error: SardMoreira/WithRPowDist.lean:147:70: unsolved goals",
+    "error: SardMoreira/WithRPowDist.lean:155:23: Unknown identifier `measurableEquiv_symm_apply`",
+    "error: SardMoreira/WithRPowDist.lean:154:18: unsolved goals"
+  ],
+  "current_gate_passed": false,
+  "accepted_import_reduction": false,
+  "clean_build_speedup": null,
+  "artifacts": [
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125461321720000-build-before.json",
+      "sha256": "4b5f9be1c9b754a4308a7fa83e8465f28ff0cb9b176b698c2d051e6c914e7529"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125461321720000-build-before.log",
+      "sha256": "ed2819b7e5c20c591b3baa7c3414a6c84790a5e399611d93ba78d0eab4dee2f9"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125734112037000-build-after.json",
+      "sha256": "0ac135a67739da0e0f8b16b1b2604fc36b38a5baa6c449ad4f597e6d0c98b820"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125734112037000-build-after.log",
+      "sha256": "d6850084830ef670d800f0a558ee3821ffde7174054d0d65a70372e877ab3ff5"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125514235056000-shake-fix.json",
+      "sha256": "2672c044afa12a9105806edbb2c9be13c5cde0cc14ec9ff5ae6a9a1167a0bad5"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125514235056000-shake-fix.log",
+      "sha256": "0dc16104874b4aecd8cb3271beef34a7ef8393f3536d516c851c4427621e1672"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125359475358000-clone-output.json",
+      "sha256": "509a8e30fa1ce48ab6233dffe0b7b52106fa5727e09f893646451d8169673d70"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/evidence/1797125359475358000-clone-output.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/sources-before.json",
+      "sha256": "f3359a4560f1a0c3d9fd577e18f636dabb3131422b8642858e1d7f03017853c1"
+    },
+    {
+      "path": "phase-b-shake-SardMoreira-v2/sources-after.json",
+      "sha256": "7b7c21d2afe7ed32caceb8dad426454b5962d03ae280da9de7b1a893c7ca12be"
+    }
+  ],
+  "changed_files": 23,
+  "raw_import_lines_before": 96,
+  "raw_import_lines_after": 844,
+  "meaning": "23 files changed; import line expansion96to844, not accepted reduction; missing identifiers/public import visibility after edits. No tool repair/retry."
+}

@@ -284,18 +284,26 @@ class Runner:
             raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded")
         if sys.platform=='darwin':
             footprint=darwin_footprint(os.getpid())
+            self.current_footprint_bytes=footprint
             self.peak_footprint_bytes=max(self.peak_footprint_bytes,footprint)
             if footprint>self.footprint_limit_bytes:
                 raise BudgetExceeded(f'{self.footprint_limit_bytes/2**30:g} GiB aggregate memory footprint exceeded (includes paged memory)')
 
     def run(self, step, argv, cwd, *, output=None):
+        from .profiling import snapshot, elapsed
+        from .worker_policy import apply as apply_worker_policy
+        workers = apply_worker_policy()
         estimate = self.operation_space(step, argv, cwd)
         admission = self.admit(step, cwd, estimate[0], basis=estimate[1]) if estimate else None
         if not estimate: self.check(cwd)
         prefix = self.evidence / f"{time.time_ns()}-{step}"
+        if workers is not None:
+            atomic(prefix.with_name(prefix.name + "-workers.json"), workers)
         log = prefix.with_suffix(".log")
         began = time.monotonic()
+        cpu_began = snapshot()
         peak = 0
+        command_footprint = 0
         reason = None
         failure = None
         with log.open("wb") as stream:
@@ -306,6 +314,7 @@ class Runner:
                 try:
                     while process.poll() is None:
                         self.check(cwd)
+                        command_footprint=max(command_footprint,getattr(self,'current_footprint_bytes',0))
                         # Include the Python driver and its in-memory source/index
                         # data, as well as the owned child process group.
                         peak = max(peak, process_tree_rss(os.getpid()))
@@ -314,6 +323,7 @@ class Runner:
                             raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded")
                         time.sleep(0.2)
                 except BaseException as exc:
+                    command_footprint=max(command_footprint,getattr(self,'current_footprint_bytes',0))
                     reason = str(exc)
                     failure = exc
                     try:
@@ -341,8 +351,13 @@ class Runner:
                        log=log.name, log_sha256=sha(log), peak_rss_bytes=peak * 1024,
                        minimum_free_bytes=self.minimum_free_bytes,
                        wall_seconds=time.monotonic() - began, stopped=reason)
+        receipt['process_cpu'] = elapsed(cpu_began)
+        if workers is not None: receipt['worker_policy'] = workers
         receipt['rss_stop_bytes']=getattr(self,'rss_limit_kib',RSS_KIB)*1024
         receipt['peak_memory_footprint_bytes']=self.peak_footprint_bytes
+        receipt['command_peak_memory_footprint_bytes']=command_footprint
+        if self.external and getattr(self.external,'last_identity_attempts',None):
+            receipt['external_identity_query_attempts']=list(self.external.last_identity_attempts)
         if admission:
             receipt["space_admission"] = admission
         atomic(prefix.with_suffix(".json"), receipt)

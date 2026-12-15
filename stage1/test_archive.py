@@ -58,7 +58,9 @@ class ArchiveFixtures(unittest.TestCase):
             self.assertIsInstance(adapter,Lean433)
             self.assertEqual(adapter.commit,'819816b2e0a3bf405af45ae5c7af2491d8f5bee6')
             adapter.gate_preflight(root)
-            self.assertEqual(adapter.compare(root,root,{}, {},{})['comparator']['status'],'not run')
+            # This pure control exercises protocol selection, not native body identity.
+            with patch('stage1.dependency_audit.audit_pair', return_value={'passed': True}):
+                self.assertEqual(adapter.compare(root,root,{}, {},{})['comparator']['status'],'not run')
             adapter.tier='full'
             with self.assertRaisesRegex(ValueError,'kernel tier only'):adapter.gate_preflight(root)
             adapter.tier='kernel';adapter.nanoda='/tool'

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T00:20:42.686552+00:00",
+  "policy": "kernel-plus-target-body-identity-v4",
+  "pin": "Lean4.34.1",
+  "status": "FAILED_COMPILER_COMPATIBILITY",
+  "exact_error": "DependencyAudit.lean:111:15: failed to synthesize BEq ConstantInfo",
+  "meaning": "All five methods errored compiling the common helper; not a kernel rejection or corpus-neededness finding. First native 4.34 attempt under revision4.",
+  "command_seconds_charged": 249.1889622499948,
+  "corrected_control_remaining_seconds": 2150,
+  "corrected_overall_attempt": 2,
+  "second_failure": "BLOCKED/no third on 4.34",
+  "general_fix": "Explicit constructor-by-constructor structural ConstantInfo equality, using every payload field. QuotVal additionally compares every ConstantVal field and its exact QuotKind. Same semantics as the derived equality available on newer pins; theorem duplicate stock rule remains unchanged. No check skipped.",
+  "regression": "Actual native large-DAG program now also checks identical definition/quotient payload positives, changed definition body/quotient kind negatives and different-constructor negative. Entire 4.35 component suite revalidates the changed helper.",
+  "before_helper_sha256": "95f8773d4aa1343b62c172633d88d8223426c568a6ef376be2bb47150d49cb29",
+  "after_helper_sha256": "0b3455dcb8da2f5deea385d1677e4e82259b4a560183f13ed7bad8ededff38b3",
+  "after_fixture_sha256": "a1e075221794de43674a6a17df00bde6a45499cf6367ddc16b03217c78d27cf8",
+  "unchanged_production_sha256": {
+    "stage1/dependency_audit.py": "6bae3af91ab805e2a24b224a323b4825e19ab213f273fa86be627d47dabe6588",
+    "stage1/generated_inventory.py": "275f3462337afb8cefee45c6a9990ee603946192631d55e0aadee0bbf431b0e3",
+    "stage1/adapter.py": "09e5e08f7b093edf49b122fd01f945a8c0c8f7015e8f6b45a7da40bbb1fc376a",
+    "stage1/Native.lean": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7"
+  },
+  "artifacts": [
+    {
+      "path": "policy4-controls-v2/evidence/body-fixture-4.34.1/1797118388213692000-body-fixture-4.34.json",
+      "sha256": "7bae27adc78ac8ab26d8e1ef8f2080f9b353803a446ceb9263afc6b785814cc0"
+    },
+    {
+      "path": "policy4-controls-v2/evidence/body-fixture-4.34.1/1797118388213692000-body-fixture-4.34.log",
+      "sha256": "dc49b549e82bbb4e149f7c22ac4ac10477c5fe01140c2d9f06e09f826607b886"
+    },
+    {
+      "path": "policy4-controls-v2/tmp/stage1-body-identity-w4zliurw/evidence/1797118409570383000-dependency-audit.log",
+      "sha256": "f28555fb9c5234773afeecfd2e356b4dc14203d5d9df33a822042c1b7aaa6345"
+    }
+  ],
+  "current_corpus_attempts": 0,
+  "remaining_pins": "4.33RC2/4.36/4.37RC1 first component attempts; no complete five-pin acceptance"
+}

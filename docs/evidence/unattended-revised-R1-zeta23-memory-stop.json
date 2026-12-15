@@ -1,0 +1,111 @@
+{
+  "stage": "zeta23 current revised trial stopped by aggregate committed-memory limit during stock kernel replay",
+  "policy": "kernel-plus-root-target-body-identity-v5",
+  "runtime": "runtimes/revised-R1-root-gate-v4",
+  "pin": "leanprover/lean4:v4.33.0-rc2",
+  "targets": 17,
+  "stop": "30 GiB aggregate memory footprint exceeded (includes paged memory)",
+  "classification": "resource limit; stock replay incomplete, no semantic rejection or counterexample established",
+  "whole_attempt_wall_seconds": 13059.690463584004,
+  "peak_rss_bytes": 25197887488,
+  "peak_memory_footprint_bytes": 32226716360,
+  "requested_memory_bytes": 32212254720,
+  "hard_memory_bytes": 38654705664,
+  "stock_replay_wall_seconds": 7545.834242958008,
+  "stock_replay_peak_rss_bytes": 16924835840,
+  "stock_replay_peak_memory_footprint_bytes": 32200468496,
+  "stock_replay_module_prefixes": 192,
+  "stock_replay_log_empty": true,
+  "passed_subchecks": [
+    {
+      "step": "build",
+      "wall_seconds": 3823.039595082999,
+      "receipt": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797168505456427000-build.json",
+        "sha256": "1beee277c62d4134663cafb5b71012fd5481fec1b504406183b8c0865966a3b2"
+      },
+      "log": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797168505456427000-build.log",
+        "sha256": "f64bb357f7f49853a5349a84a11f65a56d0607f3e17dfb560f149f3fad1c15d1"
+      }
+    },
+    {
+      "step": "build-modules",
+      "wall_seconds": 19.376056415989297,
+      "receipt": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172328615225000-build-modules.json",
+        "sha256": "5f858d9b8cdb58ad3f17630e5da8ff36ae0a646df70655b2c4b8e28d25f0a7a1"
+      },
+      "log": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172328615225000-build-modules.log",
+        "sha256": "e68c888bdc8ce7cb44bc3593afd0f5e7bde0d7848d15c4ceabed083cdab8ea28"
+      }
+    },
+    {
+      "step": "index",
+      "wall_seconds": 90.24651054099377,
+      "receipt": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172350024364000-index.json",
+        "sha256": "38fe6f1a3ec329837c580aa94ec55e60e13f9df22779dc8da3a0dcaa1fd042e0"
+      },
+      "log": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172350024364000-index.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "challenge-index",
+      "wall_seconds": 76.03353129200696,
+      "receipt": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172440362603000-challenge-index.json",
+        "sha256": "630dad213bd52fe2dbebc7bace3cc10b4705a910e6d89479d38e792f67c4693e"
+      },
+      "log": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172440362603000-challenge-index.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "target-audit",
+      "wall_seconds": 72.18413766600133,
+      "receipt": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172516749882000-target-audit.json",
+        "sha256": "d0db2a4f29567c07f8d09cbc9fb9e50ad66c73285769fec0ada341b9725e7b8c"
+      },
+      "log": {
+        "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172516749882000-target-audit.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "artifact": "revised-R1-zeta23-v4/evidence/corpus-zeta23/1797167075986777000-corpus-zeta23.json",
+      "sha256": "99e3020b21ac3df504db0277e96852833a36a600923151894a8db4564dc1c2ff"
+    },
+    {
+      "artifact": "revised-R1-zeta23-v4/evidence/corpus-zeta23/1797167075986777000-corpus-zeta23.log",
+      "sha256": "2b005a18fb6d816ff8e13c7a987c53a6dd2fbdbf85c65d70a72ffc2e469dc15f"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172589017722000-kernel-replay.json",
+      "sha256": "9227a1791a39e52bc6efeb74a921d10ffa2ca29ede30c67606b714b2f47de6b4"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/evidence/1797172589017722000-kernel-replay.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifact": "revised-R1-zeta23-v4/status.json",
+      "sha256": "e5d9238ba582bd37d150872130bda660aaf9d4c4b395aad8f04e28354253ad06"
+    },
+    {
+      "artifact": "revised-R1-corpora-v4/zeta23.proof-reducer/checkpoint.json",
+      "sha256": "21b2ab02a13db58015a1f3eb062e1e4996a95261fa4f5872bba990ee80b14133"
+    }
+  ],
+  "corpus_accepted": false,
+  "accepted_removals": null,
+  "complete_identity_check": null,
+  "decision": "Keep original failed trial and clock unchanged. No blind identical retry or resource increase. Continue corrected SardMoreira and mandatory full native checks. A memory stop does not satisfy the optional one-substantive-corpus-failure release allowance. v0.3.0 remains held; investigate equivalent memory-bounded replay under the planned optimization work, without skipping stock kernel checks."
+}

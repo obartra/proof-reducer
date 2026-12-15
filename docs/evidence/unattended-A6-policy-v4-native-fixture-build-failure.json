@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-12T23:26:51.327971+00:00",
+  "scope": "Lean4.35.0 policy4 component suite only, first attempt; not full native suites or corpus acceptance",
+  "status": "FAILED_FIXTURE_BUILD",
+  "passed_methods": [
+    "changed-definition negative/restored positive",
+    "32769-node DAG",
+    "unchanged actual private theorem proof helper",
+    "removed structural helper positive/changed kept definition helper negative"
+  ],
+  "uncompleted_method": "Prop owner-change positive and non-Prop owner-change negative",
+  "exact_errors": [
+    "Support.lean:4:74: unexpected identifier; expected '}'",
+    "Support.lean:7:74: unexpected identifier; expected '}'",
+    "Support.lean:8:64: unexpected token ','; expected identifier"
+  ],
+  "general_fix": "TEST ONLY: use separate layout-safe typed TheoremVal/DefinitionVal records, then pass the same declarations to addDecl. Production gate code is byte-identical. No proof policy change.",
+  "first_command_seconds": 352.4446192079995,
+  "corrected_control_remaining_seconds": 2047,
+  "corrected_overall_attempt": 2,
+  "second_failure": "BLOCKED/no third",
+  "other_pins": "first attempts, 2400s each",
+  "native_corpora_started_under_revision4": 0,
+  "resources": {
+    "peak_rss_bytes": 5714493440,
+    "peak_memory_footprint_bytes": 4529063000
+  },
+  "production_unchanged_sha256": {
+    "stage1/DependencyAudit.lean": "95f8773d4aa1343b62c172633d88d8223426c568a6ef376be2bb47150d49cb29",
+    "stage1/dependency_audit.py": "6bae3af91ab805e2a24b224a323b4825e19ab213f273fa86be627d47dabe6588",
+    "stage1/generated_inventory.py": "275f3462337afb8cefee45c6a9990ee603946192631d55e0aadee0bbf431b0e3",
+    "stage1/adapter.py": "09e5e08f7b093edf49b122fd01f945a8c0c8f7015e8f6b45a7da40bbb1fc376a",
+    "stage1/Native.lean": "f2c2ff9d329b82da0241cedf7227758090312bdecb37982fd42372942dd4f9d7"
+  },
+  "fixture_before_sha256": "f521bc153d0070fbb05cc6a49d8fee77e767f07ae74a1a27ecd20ffe699b08d9",
+  "fixture_after_sha256": "c4f4aa1b244d43c3a19cd3806980820e7c154d593bf00708ed5632bf5b85247a",
+  "artifacts": [
+    {
+      "path": "policy4-controls-v1/evidence/body-fixture-4.35.0/1797115704306808000-body-fixture-4.35.json",
+      "sha256": "783b28a825b20f6730a9a3923baa974e5b16320554503c89ef7a2e534cc9ba0b"
+    },
+    {
+      "path": "policy4-controls-v1/evidence/body-fixture-4.35.0/1797115704306808000-body-fixture-4.35.log",
+      "sha256": "f6f25d794badd15ee2db69f4f568d5df2f1ea3e7a1fadb5f38339a269230d222"
+    },
+    {
+      "path": "policy4-controls-v1/tmp/stage1-helper-owner-prop-zfdliaph/evidence/1797115827386871000-build.log",
+      "sha256": "a2852f0e8441e091c301702d6e866bf74ff114d977eb26333eb0d59edb316ecf"
+    },
+    {
+      "path": "policy4-controls-v1/tmp/stage1-removed-source-owner-oywrd9jr/evidence/removed-owner-positive-gate.json",
+      "sha256": "7864d571bc7874ace142600ca080cb0ead50c063ebd9331959027e859a7c863e"
+    },
+    {
+      "path": "policy4-controls-v1/tmp/stage1-private-proof-helper-m12q6awz/evidence/unchanged-private-proof-positive-gate.json",
+      "sha256": "ca3fc6ac207b5d05e21d563f37f6f592799be9d45442a75ba4aeb1517683e7a2"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "stage": "first full current native suite on Lean4.35 failed three legacy fixture launches",
+  "runtime": "runtimes/revised-R1-root-gate-v5",
+  "pin": "leanprover/lean4:v4.35.0",
+  "classification": "infrastructure: test-only time multiplier exceeded existing legacy CLI unapproved 600-second admission limit",
+  "tests_total": 69,
+  "passed": 66,
+  "failures": 3,
+  "native_suite_wall_seconds": 4112.303,
+  "supervised_wall_seconds": 4113.691845459005,
+  "peak_rss_bytes": 5732270080,
+  "peak_memory_footprint_bytes": 4544562120,
+  "failed_methods": [
+    "test_full_sweep_ilean_mapping_and_required_instance_restore",
+    "test_reference_class_a_affected_batches_share_one_warm_workspace",
+    "test_reference_fixpoint_and_atomic_hint_restore"
+  ],
+  "exact_error": "runs over ten minutes require an approved dashboard attempt or a direct approval receipt",
+  "seven_current_dependency_identity_methods_passed": true,
+  "stage2_controls_passed": true,
+  "correction": "Test-only budget transformer caps legacy trim --max-seconds at existing600s unapproved boundary. Keep production admission rules, gate checks and resource limits unchanged. No approval receipt generated. Expanded other phase seconds preserved; pure regression verifies bounded trim and unchanged sweep semantics.",
+  "retry": "Immutable full-native-v7 reruns each full pin from beginning after active corrective SardMoreira; original R1 phase admission applies. Preserve original failed clock/status/log. Infrastructure failures are not attempt-count blocked.",
+  "bindings": [
+    {
+      "artifact": "revised-R1-full-native-v5/evidence/full-native-4.35.0/1797183141300651000-full-native-4.35.json",
+      "sha256": "586aa141925c9f3a4356461844deed82505fa0950ecfe99437eef4d5192d031a"
+    },
+    {
+      "artifact": "revised-R1-full-native-v5/evidence/full-native-4.35.0/1797183141300651000-full-native-4.35.log",
+      "sha256": "4939cbdd40eb9b638ad37bb38ac92eb584794c5c0f1a4ba64e04df2e9739d128"
+    },
+    {
+      "artifact": "revised-R1-full-native-v5/status.json",
+      "sha256": "7458d96bc069e79693399c9bc59d8fd7f08e87cecb4652b03160183dc0aacb94"
+    }
+  ],
+  "full_native_accepted": false,
+  "release_ready": false
+}

@@ -12,6 +12,102 @@ from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_cand
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
 
 class PackagingTests(unittest.TestCase):
+    def test_patch_revalidation_uses_the_inventory_certificates_baseline(self):
+        """Generated helpers may differ between original and verified sources."""
+        import shutil
+        from types import SimpleNamespace
+        from .review import emit_patches
+        from .runtime import manifest
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'input';source.mkdir()
+            baseline=root/'baseline';(baseline/'work').mkdir(parents=True)
+            final=root/'final';(final/'candidate').mkdir(parents=True)
+            original='theorem spare : True := .intro\ntheorem target : True := .intro\n'
+            verified='theorem target : True := .intro\n'
+            for path,text in [(source,original),(baseline/'work',original),(final/'candidate',verified)]:
+                (path/'M.lean').write_text(text)
+                (path/'lean-toolchain').write_text('fixture-pin\n')
+            (final/'result').symlink_to('candidate',target_is_directory=True)
+            (final/'gate.json').write_text(json.dumps({'passed':True,'tier':'kernel','versions':{}}))
+            (final/'plan.json').write_text('{}')
+            out=root/'patch-pass';destination=root/'published-patches';comparisons=[]
+            class Runner:
+                def check(self,*a,**kw):pass
+                def admit(self,*a,**kw):pass
+                def run(self,label,argv,cwd,output=None):
+                    if label=='patch-diff':output.write_text('fixture patch bytes\n')
+                    if label=='patch-reset':(cwd/'M.lean').write_text(original)
+                    if label=='patch-apply':(cwd/'M.lean').write_text(verified)
+                    return {'exit_code':0}
+            class Adapter:
+                def discover(self,path):return 'Fixture',{'M':path/'M.lean'},None,Path('.lake/packages')
+                def build(self,*a):return []
+                def index(self,path,*a):
+                    self._check_verified(path)
+                    return [{'module':'M','helper':'new-proof-helper'}]
+                def _check_verified(self,path):
+                    if (path/'M.lean').read_text()!=verified:
+                        raise ValueError('inventory helper absent from this baseline')
+                def gate(self,*a,**kw):return {'passed':True,'tier':'kernel'}
+                def compare(self,candidate,reference,owners,trusted,gate):
+                    self._check_verified(reference)
+                    if manifest(candidate)!=manifest(reference):raise ValueError('zero-edit inventory baseline differs')
+                    comparisons.append((candidate,reference));return gate
+            adapter=Adapter()
+            def clone(before,after,*a,**kw):shutil.copytree(before,after)
+            def inventory(before,after,*a):
+                self.assertEqual(before,after)
+                return {'passed':True,'generated_changes':[]}
+            pipeline=SimpleNamespace(args=SimpleNamespace(emit_patches=destination,target=['target'],merged=True,jobs=1),
+                                     runner=Runner(),out=root/'trim-output',state=root/'trim-state')
+            with patch('stage1.review.validate_patch_input',return_value=(source,'','commit')), \
+                 patch('stage1.__main__.clone_baseline',side_effect=clone), \
+                 patch('stage1.__main__.target_owners',return_value={'target':'M'}), \
+                 patch('stage1.adapter.target_spec',return_value=(['target'],None)), \
+                 patch('stage1.adapter.adapter_for',return_value=adapter), \
+                 patch('stage1.v01.emitted_artifacts'), \
+                 patch('stage1.compiled_cache.load',return_value=None), \
+                 patch('stage1.fastmap.classify',return_value={}), \
+                 patch('stage1.generated_inventory.prepare',return_value={}), \
+                 patch('stage1.generated_inventory.check',side_effect=inventory):
+                emit_patches(pipeline,source,baseline,final,out)
+            self.assertEqual(comparisons,[(out/'candidate',(final/'candidate').resolve())])
+            self.assertEqual((source/'M.lean').read_text(),original)
+            self.assertTrue(json.loads((out/'gate.json').read_text())['passed'])
+
+    def test_fast_dependency_guard_uses_lake_quoted_directory_semantics(self):
+        from .v01 import compiled_input_ready, lake_package_directory_name
+        cases={'normal':'normal','«doc-gen4»':'doc-gen4','scope.«pkg-name»':'scope.pkg-name',
+               '«pkg.with.dot»':'pkg.with.dot'}
+        for encoded,name in cases.items():self.assertEqual(lake_package_directory_name(encoded),name)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);lib=root/'.lake/build/lib/lean';lib.mkdir(parents=True);(lib/'M.olean').write_bytes(b'compiled fixture marker')
+            package=root/'.lake/packages/doc-gen4';package.mkdir(parents=True)
+            (root/'lake-manifest.json').write_text(json.dumps({'packages':[{'type':'git','name':'«doc-gen4»'}]}))
+            compiled_input_ready(root)
+            package.rmdir()
+            with self.assertRaisesRegex(ValueError,'will not fetch missing'):compiled_input_ready(root)
+            # A directory named after the quoted spelling is not Lake's path.
+            (root/'.lake/packages/«doc-gen4»').mkdir()
+            with self.assertRaisesRegex(ValueError,'will not fetch missing'):compiled_input_ready(root)
+
+    def test_package_directory_decoding_rejects_escape_and_malformed_names(self):
+        from .v01 import lake_package_directory_name
+        for name in ['', '[anonymous]', '«..»','«/tmp»','«x/y»','«x\\y»','«bad','bad»','«x»tail','x..y','x.','«»','«x«y»','x\n','«x\x00»']:
+            with self.subTest(name=name),self.assertRaises(ValueError):lake_package_directory_name(name)
+
+    def test_resume_never_upgrades_a_completed_legacy_gate_receipt(self):
+        from .v01 import check_resume_identity
+        from .dependency_audit import POLICY
+        expected={'input':'fixture','gate_policy':POLICY}
+        with self.assertRaisesRegex(ValueError,'gate policy differs'):
+            check_resume_identity({'input':'fixture'},expected)
+        with self.assertRaisesRegex(ValueError,'gate policy differs'):
+            check_resume_identity({'input':'fixture','gate_policy':'earlier-policy'},expected)
+        check_resume_identity(dict(expected),expected)
+        with self.assertRaisesRegex(ValueError,'arguments differ'):
+            check_resume_identity({**expected,'input':'other'},expected)
+
     def test_cli_default_volume_growth_cap_is_100_gb(self):
         from .v01 import main
         with patch('stage1.v01.Pipeline') as pipeline:
@@ -515,7 +611,7 @@ class NativePipelineTests(unittest.TestCase):
             (source/'docs/README.md').symlink_to('../README.md')
             before=manifest(source,allow_internal_file_links=True);out=root/'out'
             argv=[sys.executable,'-B','-m','stage1.v01','trim',str(source),
-                  '--target','used','--out',str(out),'--jobs','1','--max-seconds','43200']
+                  '--target','used','--out',str(out),'--slow','--jobs','1','--max-seconds','43200']
             result=subprocess.run(argv,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
             self.assertEqual(before,manifest(source,allow_internal_file_links=True))
@@ -561,7 +657,7 @@ class NativePipelineTests(unittest.TestCase):
         for number in (1,2):
             out=root/f'out{number}'
             argv=[sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','used',
-                  '--out',str(out),'--jobs','1','--max-seconds','43200']
+                  '--out',str(out),'--slow','--jobs','1','--max-seconds','43200']
             state=root/(out.name+'.proof-reducer')
             if number==2:
                 first=root/'out1.proof-reducer'
@@ -581,3 +677,27 @@ class NativePipelineTests(unittest.TestCase):
                 trace=out/'.lake/build/lib/lean/ProofReducerTrimmed.trace'
                 self.assertTrue(json.loads(trace.read_text()).get('synthetic'),
                                 'regression must actually exercise a Lake artifact-cache hit')
+
+
+@unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'requires native Lake package-name control')
+class NativePackageDirectoryTests(unittest.TestCase):
+    def test_directory_decoder_matches_stock_lake_manifest_entries(self):
+        from .v01 import lake_package_directory_name
+        from .runtime import Runner
+        root=Path(tempfile.mkdtemp(prefix='stage1-lake-package-name-')).resolve();evidence=root/'evidence';evidence.mkdir()
+        entries=[dict(name=n,type='git',url='https://example.invalid/fixture.git',rev='0'*40,inherited=False)
+                 for n in ['normal','«doc-gen4»','scope.«pkg-name»','«pkg.with.dot»']]
+        if os.getenv('STAGE1_TEST_PACKAGE_MANIFEST'):
+            entries+=json.loads(Path(os.environ['STAGE1_TEST_PACKAGE_MANIFEST']).read_text())['packages']
+        helper=root/'PackageDirectories.lean'
+        helper.write_text("""import Lake.Load.Manifest
+open Lean Lake
+unsafe def main (args : List String) : IO Unit := do
+  let [input, output] := args | throw (IO.userError "expected input output")
+  let value ← IO.ofExcept <| Json.parse (← IO.FS.readFile input)
+  let entries ← IO.ofExcept (fromJson? value : Except String (Array PackageEntry))
+  IO.FS.writeFile output ((toJson (entries.map PackageEntry.dirName)).compress ++ "\\n")
+""")
+        request=root/'request.json';output=root/'output.json';request.write_text(json.dumps(entries))
+        Runner(evidence,120).run('stock-lake-package-directory-control',['lean','--run',str(helper),str(request),str(output)],root)
+        self.assertEqual(json.loads(output.read_text()),[lake_package_directory_name(e['name'])for e in entries])

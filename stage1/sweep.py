@@ -240,6 +240,10 @@ def run(args):
                     raise BudgetExceeded("reserved final rebuild/kernel gate time reached")
                 rebuilds += 1
                 active = [*selected, *extra]
+                from .generated_inventory import exact_plan, exact_check
+                body_expected = exact_plan(index, active, mapping=mapping) if verify else None
+                if verify:
+                    atomic(out / "evidence" / f"body-inventory-{rebuilds:04d}-expected.json", body_expected)
                 runner.check(out)
                 checkpoint = {"phase": phase, "rebuild": rebuilds, "verified": False,
                               "active_edits": [asdict(e) for e in active], "complete": False,
@@ -275,10 +279,11 @@ def run(args):
                                 atomic(out / "evidence" / f"inventory-diff-{rebuilds:04d}.json", diff)
                                 raise
                         row["inventory_passed"] = True
+                        body_inventory = exact_check(index, actual_index, active, body_expected) if verify else None
                         if verify:
                             with runner.phase("unchanged complete kernel gate", args.gate_seconds):
                                 gate = adapter.gate(candidate, candidate_modules, owners, ctx["versions"],
-                                                    baseline=ctx["trusted"], builds=builds)
+                                                    baseline=ctx["trusted"], builds=builds, inventory_audit=body_inventory)
                                 gate = adapter.compare(candidate, baseline, owners, ctx["trusted"], gate)
                                 if gate.get("comparator", {}).get("status") == "failed":
                                     raise ValueError("Comparator rejected sweep")

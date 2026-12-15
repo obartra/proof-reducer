@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "policy": "kernel-plus-target-body-identity-v3",
+  "scope": "native controls only, not full CI suites or corpus acceptance",
+  "helper_sha256": "7f1b7761b791208a8666ea9c92906178c6b7dc42b813dada55d948e71ebd669b",
+  "python_audit_sha256": "5c2b92d1a8cbc77bef40dcf924565de35e90541507dd895e35d60594ea1cf865",
+  "fixture_sha256": "df67e34c1e7b83028d6cc1105ed15e2517e82346415d303cbe001b403a70baaa",
+  "passed": true,
+  "pins": {
+    "4.33.0-rc2": {
+      "passed": true,
+      "wall_seconds": 201.30415745900245,
+      "log_sha256": "9a51c8407282322ce65f85a9d3845591e671acbf8ad97a9bc8e4cff685cf62f8",
+      "peak_rss_bytes": 1904050176,
+      "peak_memory_footprint_bytes": 723349240,
+      "controls": [
+        "definition-body negative/restored positive",
+        "32769-node shared DAG identity",
+        "removed structural _f positive",
+        "kept-helper-body negative"
+      ],
+      "removed_owner_positive_gate_sha256": "ad4a69aaac417912952fafbaca993a901bb2d647fd25ba2a86dcf897f11759e9",
+      "kept_helper_negative_sha256": "23a665ea30f31f7f0c3f0f98fa810c7dc213b597de82e856aadf6b8955564391",
+      "removed_owner_disappearances": 4
+    },
+    "4.34.1": {
+      "passed": true,
+      "wall_seconds": 186.848728166995,
+      "log_sha256": "e91d8181b169e7afbaf781c818560b941d7b8edb8876cc478320fe712274e73b",
+      "peak_rss_bytes": 1915273216,
+      "peak_memory_footprint_bytes": 725939688,
+      "controls": [
+        "definition-body negative/restored positive",
+        "32769-node shared DAG identity",
+        "removed structural _f positive",
+        "kept-helper-body negative"
+      ],
+      "removed_owner_positive_gate_sha256": "c5376a0db40ae72f17b1242838e68df8d053bc4f20c4075e8bfa7dac61896a79",
+      "kept_helper_negative_sha256": "0875f9f4334bb010700a51e9567c102b44ab36e3af3430a99abcc8a0f53fd466",
+      "removed_owner_disappearances": 4
+    },
+    "4.35.0": {
+      "passed": true,
+      "wall_seconds": 169.9684513339962,
+      "log_sha256": "62f2301002f0c9112339048a1d8fb56a4a6942f3d527ddc6d279ecb98db03cf9",
+      "peak_rss_bytes": 1894137856,
+      "peak_memory_footprint_bytes": 709409096,
+      "controls": [
+        "definition-body negative/restored positive",
+        "32769-node shared DAG identity",
+        "removed structural _f positive",
+        "kept-helper-body negative"
+      ],
+      "removed_owner_positive_gate_sha256": "147d0830b4b2f4c84e9ffea7a3a655a2f6fd27eb0da0fa0d16a5ac05cff89b6b",
+      "kept_helper_negative_sha256": "8f906bc7144a8adc9b76be98c0f3460660e07e9cb3e1237c9783814f510fa4dd",
+      "removed_owner_disappearances": 4
+    },
+    "4.36.0": {
+      "passed": true,
+      "wall_seconds": 189.8373442919983,
+      "log_sha256": "474a9e16ad41a044886b9b38f6d2808084bb03dae49f7b9fe4d2129131787e71",
+      "peak_rss_bytes": 1895825408,
+      "peak_memory_footprint_bytes": 681755400,
+      "controls": [
+        "definition-body negative/restored positive",
+        "32769-node shared DAG identity",
+        "removed structural _f positive",
+        "kept-helper-body negative"
+      ],
+      "removed_owner_positive_gate_sha256": "e61bce28b4fafcbfc53960291afe71e480a53a71b077ffb237eadf014068ff09",
+      "kept_helper_negative_sha256": "5107c69b3522595200c66f57b7274e567b932b764b431ee6f1414b738c1cdeba",
+      "removed_owner_disappearances": 4
+    },
+    "4.37.0-rc1": {
+      "passed": true,
+      "wall_seconds": 169.27753900000243,
+      "log_sha256": "e3ec7551d8d22812e3b4884f8d716d00f312460c95870932fb365128e964bf75",
+      "peak_rss_bytes": 1750614016,
+      "peak_memory_footprint_bytes": 678465576,
+      "controls": [
+        "definition-body negative/restored positive",
+        "32769-node shared DAG identity",
+        "removed structural _f positive",
+        "kept-helper-body negative"
+      ],
+      "removed_owner_positive_gate_sha256": "9b8ee0b03064a8964ffb0d20b950f998693e0274b069d4e5d8d943b2bf2afe77",
+      "kept_helper_negative_sha256": "00a3acb4c0081994d4a1af3185528fcde80bc0c7d772633bdf651993810c1bda",
+      "removed_owner_disappearances": 4
+    }
+  },
+  "note": "Components before candidate-only baseline-import accounting correction and extended new-module regression, not current fullsuite/corpus acceptance."
+}

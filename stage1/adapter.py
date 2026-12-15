@@ -210,7 +210,7 @@ class Lean435:
             "modules": sorted(modules), "targets": self.targets, "walk": cone,
         })
 
-    def gate(self, root, modules, owners, versions, baseline=None, builds=None):
+    def gate(self, root, modules, owners, versions, baseline=None, builds=None, inventory_audit=None):
         builds = self.build(root, modules) if builds is None else list(builds)
         evidence, audit = self.inspect_targets(root, set(owners.values()))
         statements = {row["name"]: row for row in evidence["targets"]}
@@ -229,7 +229,7 @@ class Lean435:
         return dict(passed=True, tier="kernel", versions=versions, build=builds,
                     kernel_replay=replays, statements=statements, axiom_audit=audit,
                     exact_statement_diff="pass" if baseline else "trusted baseline",
-                    solution_exports=exports)
+                    solution_exports=exports, inventory_audit=inventory_audit)
 
     def kernel_replay(self, root, owners, modules):
         exports, replays = {}, []
@@ -258,6 +258,8 @@ class Lean435:
         return exports, replays
 
     def compare(self, root, baseline_root, owners, baseline, result):
+        from .dependency_audit import audit_pair, POLICY
+        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         """Add Comparator only to an already verified kernel result."""
         reason = self.comparator_reason
         if reason is None and self.tier == "kernel":
@@ -341,13 +343,32 @@ class Lean434(Lean435):
             # Stock leanchecker already accepts multiple module prefixes and
             # deduplicates their overlap. One invocation checks the same union
             # instead of rechecking descendants for every prefix separately.
-            receipt=self.run(root,'kernel-replay','env','leanchecker','-v',*required)
+            from .replay_budget import choose_workers
+            leaves=[m for m in required if not any(n.startswith(m+'.') for n in required)]
+            pilots=list(dict.fromkeys([m for m in sorted(set(owners.values())) if m in leaves]+leaves[-1:]))[:2]
+            samples=[];pilot_receipts=[]
+            for module in pilots:
+                pilot=self.run(root,'kernel-replay-pilot','env','env','LEAN_NUM_THREADS=1','leanchecker','-v',module)
+                pilot_receipts.append(dict(module=module,replay=pilot))
+                footprint=pilot.get('command_peak_memory_footprint_bytes',0)
+                # Non-macOS CI has no ri_phys_footprint; use sampled RSS there.
+                samples.append(footprint or pilot['peak_rss_bytes'])
+            measured=getattr(self.runner,'peak_footprint_bytes',0)
+            from .worker_policy import choose, sample_idle
+            idle_cap=choose(idle_seconds=sample_idle(),maximum=int(os.getenv('PROOF_REDUCER_IDLE_MAX_WORKERS','5')))
+            requested=min(idle_cap['workers'],getattr(self,'kernel_max_workers',5))
+            decision=choose_workers(samples,measured,requested)
+            decision['requested_maximum_workers']=getattr(self,'kernel_max_workers',5)
+            decision['idle_admission']=idle_cap
+            atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
+            receipt=self.run(root,'kernel-replay','env','env',f"LEAN_NUM_THREADS={decision['workers']}",'leanchecker','-v',*required)
             log=(self.evidence/receipt['log']).read_text()
             observed=sorted({line.removeprefix('replaying ').strip() for line in log.splitlines()
                              if line.startswith('replaying ')})
             if not set(required)<=set(observed):
                 raise ValueError('stock batched checker omitted required module coverage')
             return {},[dict(modules=required,checked_modules=observed,replay=receipt,
+                            parallelism=decision,pilots=pilot_receipts,
                             protocol='stock leanchecker verbose multi-prefix union; all required modules covered')]
         return {}, [
             {"module": mod, "replay": self.run(root, "kernel-replay", "env", "leanchecker", mod)}
@@ -355,6 +376,8 @@ class Lean434(Lean435):
         ]
 
     def compare(self, root, baseline_root, owners, baseline, result):
+        from .dependency_audit import audit_pair, POLICY
+        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         reason = self.comparator_reason
         if reason is None and self.tier == "kernel":
             reason = "kernel tier explicitly selected"
@@ -403,6 +426,8 @@ class Lean433(Lean434):
             raise ValueError("4.33.1 adapter supports kernel tier only; no pinned Comparator")
 
     def compare(self, root, baseline_root, owners, baseline, result):
+        from .dependency_audit import audit_pair, POLICY
+        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         return {**result, "comparator": {"status": "not run", "reason":
                 f"{self.version} kernel tier; no pinned Comparator adapter"}}
 
@@ -426,6 +451,8 @@ class ExportKernelAdapter(Lean435):
         self.run(root, "check-help", "help", "check")
 
     def compare(self, root, baseline_root, owners, baseline, result):
+        from .dependency_audit import audit_pair, POLICY
+        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         return {**result, "comparator": {"status": "not run", "reason":
                 f"{self.version} kernel tier; Comparator not validated for this pin"}}
 

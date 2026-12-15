@@ -145,6 +145,29 @@ class ExpectedInventory(unittest.TestCase):
 
 
 class GeneratedAudit(unittest.TestCase):
+    def test_exact_path_records_planned_generated_loss_for_lean_authority(self):
+        from .generated_inventory import exact_plan, exact_check
+        baseline, _, mapping = fixture()
+        selected = [Edit('Base', 0, 5, (('foo',), ('foo', 'congr_simp')))]
+        expected = exact_plan(baseline, selected, mapping=mapping)
+        after = deepcopy(baseline);after[0]['declarations'].pop(0)
+        for row in after[1:]:row['declarations']=[]
+        audit = exact_check(baseline, after, selected, expected)
+        self.assertTrue(audit['exact_compiled_inventory'])
+        self.assertEqual(len(audit['generated_changes']),2)
+        self.assertEqual({r['kind'] for r in audit['generated_changes']},{'disappearance'})
+
+    def test_module_cuts_outside_compiled_scope_have_no_invented_keys(self):
+        from .generated_inventory import prepare as prepare_generated, check as check_generated
+        baseline, _, mapping = fixture()
+        selected = [Edit('OutsideIndexedClosure', 0, 100, (), True)]
+        expected = prepare_generated(baseline, selected, mapping)
+        checked = check_generated(baseline, deepcopy(baseline), selected, expected)
+        self.assertEqual(checked['planned_removed_keys'], [])
+        bad = deepcopy(baseline);bad[0]['declarations'].pop()
+        with self.assertRaisesRegex(ValueError, 'source/unknown inventory'):
+            check_generated(baseline, bad, selected, expected)
+
     def test_abel_tactic_helper_renumbering_is_audited_but_source_and_unknown_stay_exact(self):
         from .generated_inventory import prepare,check
         before,_,mapping=fixture()
@@ -272,3 +295,56 @@ class GeneratedAudit(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class RemovedOwnerWitnesses(unittest.TestCase):
+    def data(self):
+        ds=[dict(key=k,name='.'.join(k),canonical_module='M',theorem=False)
+            for k in [['d'],['d','_f']]]
+        baseline=[dict(module='M',imports=[],declarations=ds)]
+        command=dict(id=0,module='M',path='M.lean',aliases=['M'],start=0,end=20,
+                     anchors=['d'],source_sha256='bound-authentic-source')
+        mapping=dict(commands=[command],records=[dict(module='M',key=d['key'],name=d['name'],
+                     canonical_module='M',command_id=0) for d in ds])
+        selected=[Edit('M',0,20,(('d',),('d','_f')))]
+        after=[dict(module='M',imports=[],declarations=[])]
+        return baseline,selected,mapping,after
+    def test_nonpattern_structural_helper_has_compiled_and_source_range_witness(self):
+        from .generated_inventory import prepare,check
+        b,e,m,a=self.data();expected=prepare(b,e,m);audit=check(b,a,e,expected)
+        self.assertEqual(audit['removed_source_owners'][0]['key'],['d','_f'])
+        self.assertEqual({tuple(k) for k in audit['actually_removed_keys']},{('d',),('d','_f')})
+        self.assertEqual(audit['reference_modules'],['M'])
+    def test_wrong_source_span_does_not_authorize_owner(self):
+        from .generated_inventory import prepare,check
+        b,e,m,a=self.data();e=[Edit('M',1,20,e[0].keys)]
+        self.assertEqual(check(b,a,e,prepare(b,e,m))['removed_source_owners'],[])
+    def test_missing_authentic_source_metadata_cannot_authorize(self):
+        from .generated_inventory import prepare
+        b,e,m,a=self.data();m['commands'][0].pop('source_sha256')
+        self.assertEqual(prepare(b,e,m)['removed_source_owners'],[])
+    def test_authored_helper_looking_name_is_not_a_helper_witness(self):
+        from .generated_inventory import prepare
+        b,e,m,a=self.data();m['commands'][0]['anchors'].append('d._f')
+        self.assertEqual(prepare(b,e,m)['removed_source_owners'],[])
+    def test_kept_generated_record_is_not_actually_removed_or_authorized(self):
+        from .generated_inventory import prepare,check
+        b,e,m,a=self.data();a[0]['declarations']=[b[0]['declarations'][1]]
+        audit=check(b,a,e,prepare(b,e,m))
+        self.assertEqual(audit['removed_source_owners'],[])
+        self.assertEqual(audit['actually_removed_keys'],[['d']])
+
+    def test_candidate_only_empty_aggregator_is_not_a_baseline_import(self):
+        from .generated_inventory import prepare,check
+        b,e,m,a=self.data()
+        aggregator=dict(module='NewOutput',imports=['M'],declarations=[],candidate_only=True)
+        b.append(aggregator);a.append(deepcopy(aggregator))
+        receipt=check(b,a,e,prepare(b,e,m))
+        self.assertEqual(receipt['reference_modules'],['M'])
+        # A real kept downstream module is still required by the baseline scan.
+        b.append(dict(module='KeptDownstream',imports=['M'],declarations=[]))
+        a.append(deepcopy(b[-1]))
+        self.assertEqual(check(b,a,e,prepare(b,e,m))['reference_modules'],['KeptDownstream','M'])
+    def test_candidate_only_label_cannot_hide_a_baseline_declaration(self):
+        from .generated_inventory import prepare
+        b,e,m,a=self.data();b[0]['candidate_only']=True
+        with self.assertRaisesRegex(ValueError,'cannot contain baseline declarations'):prepare(b,e,m)

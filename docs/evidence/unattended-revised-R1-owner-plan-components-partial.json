@@ -1,0 +1,41 @@
+{
+  "stage": "partial native component matrix; captured once at11:18",
+  "runtime": "runtimes/revised-R1-root-gate-v3",
+  "policy": "kernel-plus-root-target-body-identity-v5",
+  "passed_pins": [
+    {
+      "pin": "4.33.0-rc2",
+      "command_wall_seconds": 657.1306162920082,
+      "peak_rss_bytes": 5697716224,
+      "peak_memory_footprint_bytes": 4522604992,
+      "log": {
+        "artifact": "revised-R1-controls-v3/evidence/body-fixture-4.33.0-rc2/1797159905556376000-body-fixture-4.33.log",
+        "sha256": "bc5d613493eb8d17eb679b343ddf3a21d10744a481c9761fed6ca4a7ab7cebd6"
+      }
+    },
+    {
+      "pin": "4.34.1",
+      "command_wall_seconds": 685.2249145419919,
+      "peak_rss_bytes": 5767380992,
+      "peak_memory_footprint_bytes": 4568908360,
+      "log": {
+        "artifact": "revised-R1-controls-v3/evidence/body-fixture-4.34.1/1797158596622719000-body-fixture-4.34.log",
+        "sha256": "b7b640b78f6ad76344b471e8ab3de124d3b6ac251d0911ecd347f87c14ef1c7e"
+      }
+    },
+    {
+      "pin": "4.35.0",
+      "command_wall_seconds": 622.8538570419914,
+      "peak_rss_bytes": 5719998464,
+      "peak_memory_footprint_bytes": 4533748824,
+      "log": {
+        "artifact": "revised-R1-controls-v3/evidence/body-fixture-4.35.0/1797159282263753000-body-fixture-4.35.log",
+        "sha256": "1374cf487f39ea6dcb732f2ca6516b3290467ce3306789ab82fbbca6cf7db3f7"
+      }
+    }
+  ],
+  "active_at_capture": "body-fixture-4.36.0",
+  "scope": "Before full root replay-closure correction; no v4 component or corpus acceptance",
+  "full_native_accepted": false,
+  "corpus_accepted": false
+}

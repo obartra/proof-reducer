@@ -1,0 +1,277 @@
+"""Dependency-body identities from a streamed compiled-expression DAG.
+
+This audit supplements stock replay; neither this parser nor its hashes replace
+kernel checking. The authoritative auxiliary flags come from Lean extensions.
+"""
+import hashlib,json
+from pathlib import Path
+
+RULE='root-target-data-identity-proof-irrelevance-v6'
+POLICY='kernel-plus-root-data-identity-proof-irrelevance-v6'
+SCOPE='root-package-target-dependencies-v1'
+HELPER=Path(__file__).with_name('DependencyAudit.lean')
+ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}
+def digest(value):
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def kernel_proposition(row):
+    return row is not None and row.get('kernel_proposition_checked') is True and row.get('kernel_proposition') is True
+
+def read_snapshot(path):
+    nodes=[];decls={};header=None;complete=None;removed_owners=None
+    with Path(path).open() as stream:
+        for line in stream:
+            row=json.loads(line)
+            if complete is not None:raise ValueError('dependency audit has data after its completion record')
+            if 'schema' in row:
+                if header is not None or nodes or decls or row['schema']!=1:raise ValueError('invalid dependency audit header')
+                header=row;continue
+            if header is None:raise ValueError('dependency audit omitted header')
+            if 'removed_owner_certificate' in row:
+                if removed_owners is not None:raise ValueError('duplicate removed-owner certificate')
+                removed_owners=row['removed_owner_certificate'];continue
+            if 'node' in row:
+                if type(row['node']) is not int or row['node']!=len(nodes):raise ValueError('dependency DAG node sequence differs')
+                if any(type(n) is not int or not 0<=n<len(nodes) for n in row['children']):raise ValueError('dependency DAG has forward or unknown edge')
+                nodes.append(digest(['expression-v1',row['tag'],row['payload'],[nodes[i] for i in row['children']]]));continue
+            if 'declaration' in row:
+                key=tuple(row['declaration'])
+                if key in decls:raise ValueError('duplicate dependency declaration')
+                ids=[row['type_node'],*row['value_nodes']]
+                if any(type(n) is not int or not 0<=n<len(nodes) for n in ids):raise ValueError('dependency declaration references missing expression')
+                row['type_sha256']=nodes[row['type_node']];row['value_sha256']=[nodes[i] for i in row['value_nodes']]
+                row['identity_sha256']=digest([row['kind'],row['level_params'],row['type_sha256'],row['value_sha256'],row['extra']])
+                decls[key]=row;continue
+            if row.get('complete') is True:complete=row;continue
+            raise ValueError('unknown dependency audit record')
+    if complete is None or complete['nodes']!=len(nodes) or complete['declarations']!=len(decls):raise ValueError('dependency audit is incomplete')
+    if header.get('identity_scope')!=SCOPE or not header.get('root_modules') or not set(header['modules'])<=set(header['root_modules']):
+        raise ValueError('dependency audit root-package identity scope is absent or invalid')
+    if any(row.get('owner') not in set(header['root_modules']) for row in decls.values()):
+        raise ValueError('dependency audit hashed a declaration outside its root-package scope')
+    if set(complete['axioms'])-ALLOWED_AXIOMS:raise ValueError('forbidden axiom in complete target dependency environment: '+repr(sorted(set(complete['axioms'])-ALLOWED_AXIOMS)))
+    if header.get('required'):
+        raise ValueError('dependency audit requires encoded private/name keys, not strings')
+    if not set(header['targets'])<={row['name'] for row in decls.values()}:
+        raise ValueError('dependency audit omitted requested declaration')
+    keys={tuple(key) for key in header.get('required_keys',[])+header.get('inspect_keys',[])+header.get('value_keys',[])}
+    if not keys<=decls.keys():raise ValueError('dependency audit omitted requested encoded name')
+    return {'header':header,'declarations':decls,'axioms':complete['axioms'],'nodes':len(nodes),'removed_owner_certificate':removed_owners,'external_declarations_traversed':complete.get('external_declarations_traversed',0)}
+
+def compare_snapshots(before,after):
+    if before['header']['targets']!=after['header']['targets']:raise ValueError('dependency audit targets differ')
+    required={key:row for key,row in before['declarations'].items() if row['protected']}
+    differences=[]
+    for key,old in required.items():
+        new=after['declarations'].get(key)
+        if kernel_proposition(old) and (new is None or kernel_proposition(new)):
+            continue
+        if new is None or new['identity_sha256']!=old['identity_sha256']:
+            differences.append({'name':old['name'],'kind':old['kind'],'reason':'missing' if new is None else 'type, body, universe, inductive or recursor identity changed'})
+    if differences:raise ValueError('target dependency identity changed: '+json.dumps(differences,sort_keys=True))
+    return {'rule':RULE,'identity_scope':SCOPE,'dependency_trust_boundary':'Pinned dependency declaration bodies are not hashed; complete target axiom walk, stock replay and exact statements remain mandatory','passed':True,'protected_declarations':len(required),'before_declarations':len(before['declarations']),'after_declarations':len(after['declarations']),'axioms':sorted(set(after['axioms']))}
+
+def snapshot(adapter,root,modules,*,required=(),inspect=(),values=(),removed_owners=(),removed=(),targets=None):
+    from .runtime import atomic,sha
+    request=adapter.new_path('dependency-audit-request');output=adapter.new_path('dependency-audit','.jsonl')
+    for key in [*required,*inspect,*values]:
+        if not isinstance(key,(list,tuple)) or any(type(p) not in (int,str) for p in key):
+            raise ValueError('dependency audit names must use encoded Name components')
+    _,root_paths,_,_=adapter.discover(root)
+    root_modules=sorted(root_paths)
+    if not set(modules)<=set(root_modules):
+        raise ValueError('dependency audit import modules are outside authenticated root package')
+    atomic(request,{'root_modules':root_modules,'modules':sorted(set(modules)),'targets':adapter.targets if targets is None else targets,'required_keys':list(required),'inspect_keys':list(inspect),'value_keys':list(values),'removed_owner_checks':list(removed_owners),'planned_removed_keys':list(removed)})
+    receipt=adapter.run(root,'dependency-audit','env','lean','--run',str(HELPER),str(request),str(output))
+    data=read_snapshot(output)
+    if data['header'].get('root_modules')!=root_modules or data['header']['modules']!=sorted(set(modules)):
+        raise ValueError('dependency audit changed its authenticated root scope')
+    return data,{'removed_owner_affected_modules':(data.get('removed_owner_certificate') or {}).get('affected_modules',[]),'identity_scope':SCOPE,'root_modules':root_modules,'request':request.name,'request_sha256':sha(request),'output':output.name,'output_sha256':sha(output),'helper_sha256':sha(HELPER),'receipt':receipt}
+
+
+def removed_owner_authority(before, after, inventory_audit):
+    witnesses=inventory_audit.get('removed_source_owners',[])
+    if not witnesses:return {}
+    cert=before.get('removed_owner_certificate')
+    if not cert or cert.get('complete') is not True or cert.get('kept_references') != []:
+        raise ValueError('removed-owner helpers need complete compiled no-kept-reference certificate')
+    actual={tuple(w['key']):w for w in cert['owners']}
+    if len(actual)!=len(cert['owners']) or set(actual)!={tuple(w['key']) for w in witnesses}:
+        raise ValueError('removed-owner certificate coverage differs')
+    removed={tuple(k) for k in inventory_audit.get('planned_removed_keys',[])}
+    disappeared={tuple(k) for k in inventory_audit.get('actually_removed_keys',[])}
+    for witness in witnesses:
+        key=tuple(witness['key']);parent=tuple(witness['source_key']);row=actual[key]
+        if (row.get('compiled_prefix_owner') is not True or row['source_key']!=list(parent)
+                or row['module']!=witness['module'] or (key[:len(parent)]!=parent and not (witness.get('private_resolution') and row.get('private_name_resolution') and tuple(row.get('resolved_name',[]))[:len(parent)]==parent)) or len(key)<=len(parent)
+                or key not in disappeared or parent not in disappeared or parent not in removed
+                or key not in before['declarations'] or parent not in before['declarations']
+                or key in after['declarations'] or parent in after['declarations']
+                or not witness.get('source_sha256') or type(witness.get('command_id')) is not int):
+            raise ValueError('removed-source owner witness is incomplete or differs from compiled inventory')
+    return {tuple(w['key']):w for w in witnesses}
+
+
+def audit_auxiliary_changes(before, after, inventory_audit):
+    """Generated-looking names are never authority to change a declaration.
+
+    This supplements exact source/unknown inventory. A removed-source exception
+    needs compiled prefix ownership and a complete no-kept-reference certificate;
+    other changes need positive Lean authority. No spelling-only fallback exists.
+    """
+    if inventory_audit is None:
+        return {'passed':True,'changes':0,'policy':'exact inventory path; no generated allowance supplied'}
+    if not inventory_audit.get('passed'):
+        raise ValueError('dependency audit requires a passed source inventory audit')
+    if inventory_audit.get('removed_helper_copies') or inventory_audit.get('canonical_owner_changes'):
+        raise ValueError('legacy generated changes lack authoritative Lean auxiliary metadata')
+    removed={tuple(key) for key in inventory_audit.get('planned_removed_keys',[])}
+    events=inventory_audit.get('generated_changes',[])
+    allowed=removed_owner_authority(before,after,inventory_audit)
+    checked=[]
+    def same(old,new):
+        return (old is not None and new is not None and
+                old['identity_sha256']==new['identity_sha256'] and old.get('owner')==new.get('owner'))
+    def certify(key,old,new,kind):
+        # Unchanged helpers need no auxiliary/proof metadata, private or public.
+        if same(old,new) and kind not in {'owner_change','kind_change'}:
+            return 'identical compiled type/body and owner; no proof certification needed'
+        present=[row for row in [old,new] if row is not None]
+        if present and all(kernel_proposition(row) for row in present):
+            return 'proof-irrelevant: each present type checked as Prop in the replayed kernel environment'
+        if old is not None and new is not None and old['identity_sha256']!=new['identity_sha256']:
+            raise ValueError('kept helper type or body identity changed: '+repr((kind,key)))
+        raise ValueError('helper change lacks replayed kernel proposition authority: '+repr((kind,key)))
+    for event in events:
+        key=tuple(event['key']);parent=tuple(event['source_key'])
+        old=before['declarations'].get(key);new=after['declarations'].get(key)
+        if (event['kind']=='disappearance' and event['after'] is None and key in allowed
+                and tuple(allowed[key]['source_key'])==parent):
+            authority='compiled removed source-command owner; no kept compiled references'
+        else:
+            # Exact source/unknown checking already classified this as a helper.
+            # Missing metadata on a purported present side is never ignored.
+            for label,snapshot in [('before',before),('after',after)]:
+                if event[label] is not None and key not in snapshot['declarations']:
+                    raise ValueError('helper change lacks compiled metadata: '+repr((key,label)))
+            authority=certify(key,old,new,event['kind'])
+        checked.append({'key':list(key),'kind':event['kind'],'module':event['module'],'authority':authority})
+    kept_checked=[];proof_changes=[]
+    for item in inventory_audit.get('retained_helpers',[]):
+        key=tuple(item['key']);parent=tuple(item['source_key'])
+        if before['declarations'].get(parent) is None:
+            raise ValueError('kept-helper source parent lacks compiled metadata: '+repr(parent))
+        old=before['declarations'].get(key);new=after['declarations'].get(key)
+        authority=certify(key,old,new,'retained helper')
+        if not same(old,new):proof_changes.append({'key':list(key),'authority':authority})
+        kept_checked.append(list(key))
+    return {'passed':True,'changes':len(checked),'events':checked,
+            'kept_definition_helpers_checked':kept_checked,'kernel_certified_kept_helper_changes':proof_changes,
+            'removed_owner_disappearances':len(allowed),
+            'policy':'Identical helpers need no flags; changed kept helpers need replayed kernel type : Prop; removed-owner helpers need compiled ownership and no kept references'}
+
+
+
+def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
+    events=(inventory_audit or {}).get('generated_changes',[])
+    modules={'before':set(owners.values()),'after':set(owners.values())}
+    forced=(inventory_audit or {}).get('_context_import_modules',[])
+    if forced:
+        modules['before'].update(forced)
+        _,candidate_modules,_,_=adapter.discover(root)
+        modules['after'].update(set(forced) & set(candidate_modules))
+    requested={'before':set(),'after':set()}
+    removed={tuple(key) for key in (inventory_audit or {}).get('planned_removed_keys',[])}
+    for event in events:
+        parent=tuple(event['source_key'])
+        # Every event occurs in a surviving root module. Inspect its baseline
+        # source parent even when the helper itself is a new appearance.
+        for side in ['before','after']:
+            modules[side].add(event['module'])
+            if side=='before' or parent not in removed:
+                requested[side].add(parent)
+            if event[side] is not None:
+                modules[side].add(event[side][0])
+                requested[side].add(tuple(event['key']))
+    values=set()
+    for item in (inventory_audit or {}).get('retained_helpers',[]):
+        key=tuple(item['key']);parent=tuple(item['source_key'])
+        values.add(key)
+        for side in ['before','after']:
+            requested[side].update([key,parent])
+    # The retained helper may be outside the target owners' import closure.
+    # Source parent modules are explicit fields of the finite inventory audit.
+    for module in (inventory_audit or {}).get('retained_helper_modules',[]):
+        modules['before'].add(module);modules['after'].add(module)
+    removed_owners=(inventory_audit or {}).get('removed_source_owners',[])
+    if removed_owners:
+        modules['before'].update(inventory_audit['reference_modules'])
+        for witness in removed_owners:
+            requested['before'].update([tuple(witness['key']),tuple(witness['source_key'])])
+    before,binding=snapshot(adapter,baseline_root,modules['before'],inspect=sorted(requested['before'],key=repr),values=sorted(values,key=repr),removed_owners=removed_owners,removed=(inventory_audit or {}).get('actually_removed_keys',[]),targets=sorted(owners))
+    required=[list(key) for key,row in before['declarations'].items() if row['protected'] and not kernel_proposition(row)]
+    # The exact compiled inventory can certify a helper's disappearance.
+    # Its baseline Prop certificate remains mandatory; asking the candidate
+    # to export that absent helper would fail before the authority check.
+    # Protected target dependencies stay in `required` and still fail missing.
+    absent_after={tuple(key) for key in (inventory_audit or {}).get('actually_removed_keys',[])}
+    after,other=snapshot(adapter,root,modules['after'],required=required,inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
+    result=compare_snapshots(before,after)
+    if inventory_audit is None and Path(root).resolve()!=Path(baseline_root).resolve():
+        raise ValueError("new kernel policy requires an explicit source/unknown inventory certificate for a candidate")
+    result.update(auxiliary_changes=audit_auxiliary_changes(before,after,inventory_audit),baseline=binding,candidate=other)
+    return result
+
+
+def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
+    rows=(inventory_audit or {}).get('compiled_context_modules')
+    if rows is None:
+        return _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit)
+    from .audit_contexts import plan_contexts
+    wanted=set(owners.values())
+    for event in inventory_audit.get('generated_changes',[]):
+        wanted.add(event['module'])
+        wanted.update(event[side][0] for side in ['before','after'] if event[side] is not None)
+    wanted.update(inventory_audit.get('retained_helper_modules',[]))
+    wanted.update(inventory_audit.get('reference_modules',[]))
+    contexts=plan_contexts(rows,wanted,owners)
+    keys_by_module={row['module']:{tuple(d['key']) for d in row['declarations']} for row in rows}
+    results=[];covered_helpers=set();covered_events=set();affected=set()
+    for context in contexts:
+        cone=set(context['closure'])
+        present=set().union(*(keys_by_module[m] for m in cone))
+        sub=dict(inventory_audit)
+        sub.pop('compiled_context_modules',None)
+        sub['_context_import_modules']=context['modules']
+        sub['generated_changes']=[e for e in inventory_audit.get('generated_changes',[]) if e['module'] in cone]
+        for event in sub['generated_changes']:
+            if any(event[side] is not None and event[side][0] not in cone for side in ['before','after']):
+                raise ValueError('helper owner change crosses incompatible compiled contexts')
+            covered_events.add((event['module'],event['kind'],tuple(event['key'])))
+        sub['retained_helpers']=[h for h in inventory_audit.get('retained_helpers',[]) if tuple(h['key']) in present]
+        covered_helpers.update(tuple(h['key']) for h in sub['retained_helpers'])
+        sub['retained_helper_modules']=sorted(cone & set(inventory_audit.get('retained_helper_modules',[])))
+        sub['removed_source_owners']=[w for w in inventory_audit.get('removed_source_owners',[]) if w['module'] in cone]
+        sub['reference_modules']=sorted(cone & set(inventory_audit.get('reference_modules',[])))
+        context_owners={t:owners[t] for t in context['targets']}
+        result=_audit_pair_single(adapter,root,baseline_root,context_owners,sub)
+        result['context']=context
+        # The native certificate scans every imported downstream root module.
+        # Bind actual native coverage, rather than trusting this partition alone.
+        actual=result['baseline'].get('removed_owner_affected_modules',[])
+        affected.update(actual)
+        results.append(result)
+    if covered_helpers!={tuple(h['key']) for h in inventory_audit.get('retained_helpers',[])}:
+        raise ValueError('compiled context helper coverage differs')
+    if covered_events!={(e['module'],e['kind'],tuple(e['key'])) for e in inventory_audit.get('generated_changes',[])}:
+        raise ValueError('compiled context event coverage differs')
+    if inventory_audit.get('removed_source_owners') and not set(inventory_audit.get('reference_modules',[]))<=affected:
+        raise ValueError('compiled context kept-reference coverage differs')
+    if len(results)==1:
+        return results[0]
+    return dict(rule=RULE,identity_scope=SCOPE,passed=True,
+        protected_declarations=sum(r['protected_declarations'] for r in results),
+        declaration_count_scope='sum of isolated compiled contexts; shared declarations can occur in multiple contexts',
+        axioms=sorted({a for r in results for a in r['axioms']}),contexts=results,
+        auxiliary_changes=dict(passed=True,context_count=len(results)),
+        dependency_trust_boundary='Pinned dependency bodies are not hashed; stock replay, complete target axiom walk and exact statements remain mandatory')

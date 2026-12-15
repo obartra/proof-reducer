@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T04:29:23.395278+00:00",
+  "status": "PREPARED_PURE_VALIDATED_PROFILES_RUNNING",
+  "scope": "New Phase D diagnostic CPU/memory profiling, one analysis-cache cold/warm cell per compiled corpus; no baseline build/full trim/gate acceptance",
+  "pure": {
+    "tests": 355,
+    "passed": 342,
+    "skipped_native": 13,
+    "wall_seconds": 2.846,
+    "log": "logs/D1-profiling-pure.log",
+    "sha256": "68ef0879743807d3cc35307e821d241ecc1433d22593f47c168fd55f993f756e"
+  },
+  "runtime": "runtimes/d1-profile-v1",
+  "executor_sha256": "5fafb136e448a889c061ee6b614acc9621b72d9c877b517c5c5cdd525b74b492",
+  "jobs": [
+    {
+      "id": "D1-profile-SardMoreira-v1",
+      "config": "services/d1-profile-SardMoreira-v1-config.json",
+      "config_sha256": "cc10cfdc69d0236452fb719faf23da5aa1df38a1ca19a29653e6611e123c80e0",
+      "output": "d1-profile-SardMoreira-v1"
+    },
+    {
+      "id": "D1-profile-zeta23-v1",
+      "config": "services/d1-profile-zeta23-v1-config.json",
+      "config_sha256": "9439b64543d8b9703e3abf59d44389771cf169a2dae4baa095859286fb8008b6",
+      "output": "d1-profile-zeta23-v1"
+    }
+  ],
+  "instrumentation": "Opt-in checkpoint/resume-bound --profile, POSIX driver/waited-child CPU, 200ms aggregate RSS/footprint samples, original failures propagated. No gate authority.",
+  "source_hashes": {
+    "stage1/profiling.py": "f481ef2c33c476695eb88833fc61a52055bb0dabafcd02a53c9c0d46980fecdc",
+    "stage1/test_profiling.py": "b7ec8ab398e2d3be57471a0ec76f62656bef7516d3bda16549d817bd010b5598",
+    "stage1/runtime.py": "7b2c8b67cba2ce25e753562c29423e38f2bd121108690f64f2654de2806e86a8",
+    "stage1/v01.py": "1f583783caaec8cc5e97bc299e1f0c80a8abb7e8ee9f448504e3d95e41002172"
+  },
+  "unchanged_gate_files": [
+    "DependencyAudit.lean",
+    "dependency_audit.py",
+    "generated_inventory.py",
+    "adapter.py",
+    "Native.lean"
+  ],
+  "current_gate_passed": false,
+  "trim_profiles": "BLOCKED prerequisite",
+  "release": "HELD",
+  "implementation_correction": "An existing pure fixture constructed Pipeline without args; opt-in profiler now tolerates absence of args. Failed first validation log retained; corrected fullpure pass. No native/gate retry.",
+  "artifacts": [
+    {
+      "path": "logs/D1-profiling-pure.log",
+      "sha256": "68ef0879743807d3cc35307e821d241ecc1433d22593f47c168fd55f993f756e"
+    },
+    {
+      "path": "logs/D1-profiling-pure-first-failure.log",
+      "sha256": "9e1466695d6faee46412f3c797fee4433034391abd44d51a7e2bbf5f09a4a1d6"
+    },
+    {
+      "path": "evidence/D1-profiling-v1-preparation.json",
+      "sha256": "c5f6ccc1deb5c51a074e869cd0b9edd99d4a1d3febf973018dfeabe57b1a6c20"
+    },
+    {
+      "path": "milestones/0418/D1-profile-startup.json",
+      "sha256": "a8f3026a710b48d41e546b11b88c66b969658681bd3ebd0e23b9ae465b6ef79a"
+    }
+  ]
+}

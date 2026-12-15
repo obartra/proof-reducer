@@ -12,7 +12,7 @@ R=pathlib.Path(__file__).resolve().parents[1]
 class NativeFixtures(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.previous=dict(os.environ);cls.root=pathlib.Path(tempfile.mkdtemp(prefix='stage2-native-',dir=os.environ.get('STAGE2_NATIVE_OUT'))).resolve();(cls.root/'evidence').mkdir();cls.runner=Runner(cls.root/'evidence',600,minimum_free=MIN_FREE);cls.previous_signal=signal.getsignal(signal.SIGTERM);signal.signal(signal.SIGTERM,cls.runner.stop)
+  cls.previous=dict(os.environ);cls.root=pathlib.Path(tempfile.mkdtemp(prefix='stage2-native-',dir=os.environ.get('STAGE2_NATIVE_OUT'))).resolve();(cls.root/'evidence').mkdir();cls.runner=Runner(cls.root/'evidence',2400,minimum_free=MIN_FREE);cls.previous_signal=signal.getsignal(signal.SIGTERM);signal.signal(signal.SIGTERM,cls.runner.stop)
   lean=shutil.which('lean');assert lean,'select pinned Lean on PATH'
   cls.bin=pathlib.Path(lean).resolve().parent;cls.tool=cls.bin.parent
   os.environ['LEAN_SYSROOT']=str(cls.tool);os.environ['LEAN_NUM_THREADS']='2';os.environ.pop('ELAN_TOOLCHAIN',None)

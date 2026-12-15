@@ -1,8 +1,13 @@
-# SardMoreira: 68 target-relative removals
+# SardMoreira: historical target-relative removals
+
+The measurements below are historical, under the prior gate policy. Current main
+was checked at the same commit on 13 December; the new internal-only diagnostic
+report completed with no candidates in its mapped scope. The corrected gate is blocked, so no new verified
+internal-only patch series or release is claimed.
 
 Commit: [`2786449df1be8e744079aec91b2fdc7e9715264b`](https://github.com/urkud/SardMoreira/tree/2786449df1be8e744079aec91b2fdc7e9715264b). Lean 4.36.0; Mathlib `883bd4ca0e5833c055051316e60e5ee67590ea61`. Target: `dimH_image_le_sardMoreiraBound_of_finrank_le`.
 
-68 source commands in 14 files were removed: 576 lines, 7,237 LeanLean tokens (43,385 → 36,148; 16.68%), and 82 net compiled records. The emitted project and the complete patched input both passed the kernel tier: build, stock kernel replay, axiom audit, exact target-statement diff, exact source/unknown inventory and generated-family audit. The run took 94 minutes, peaked at 8.86 GiB RSS and used 50 rebuilds. No manual proof edits were made during this run.
+68 source commands in 14 files were removed: 576 lines, 7,237 whole-package LeanLean tokens (43,385 → 36,148; 16.68%), and 82 net compiled records. The emitted project and the complete patched input both passed the kernel tier: build, stock kernel replay, axiom audit, exact target-statement diff, exact source/unknown inventory and generated-family audit. The run took 94 minutes, peaked at 8.86 GiB RSS and used 50 rebuilds. No manual proof edits were made during this run. In closure scope the same R010 patches save 4,865/40,239 tokens (40,239 → 35,374). The experimental 69-command path saves 5,070 closure tokens or 7,442 whole-package tokens; see the [scope reconciliation](../RESULTS.md#sardmoreira-scope-reconciliation).
 
 These removals preserve the selected target, rather than every downstream API. Material intended for Mathlib may be worth keeping. No message, issue or PR was sent upstream.
 
@@ -148,3 +153,18 @@ proof-reducer trim https://github.com/urkud/SardMoreira.git@2786449df1be8e744079
 Put fully qualified declaration names in `keep.txt`, one per line; their compiled dependencies are protected too. Omit `--keep` to reproduce the measured selection. Use `proof-reducer report` with the same target for a read-only review.
 
 [Accepted names and counts](SardMoreira.accepted.json) · [Full run and earlier budget failure](sardmoreira-details.md).
+
+## Current internal-only diagnostic (13 December 2026)
+
+At the same commit and target, `report --fast --only internal` completed in
+414.757 seconds (415.830 seconds including outer supervision), with **0 internal
+source-command candidates**. The mapped scope contains 178 public lemmas,
+34 public definitions and 55 unknown commands; no explicit private command was
+mapped. These are counts of authenticated mapped commands, rather than a complete
+inventory of every source command or compiler helper in the package.
+
+Input source stayed unchanged. This diagnostic did not build the project, replay
+the kernel or produce a patch. There is no new patch series to apply and no
+current-policy removal acceptance. Peak aggregate RSS was 8.784 GB and committed
+footprint 2.784 GB (decimal). The earlier executor lock failure and original
+one-hour clock were retained. [Current report evidence](../evidence/unattended-C3-SardMoreira-internal-report.json).

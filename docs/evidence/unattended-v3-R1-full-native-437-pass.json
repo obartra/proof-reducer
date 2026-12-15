@@ -1,0 +1,32 @@
+{
+  "stage": "current v3 full native Lean4.37RC1 suite passed",
+  "policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+  "runtime": "runtimes/v3-R1-patch-baseline-v2",
+  "pin": "4.37.0-rc1",
+  "tests": 66,
+  "result": "OK",
+  "exit_code": 0,
+  "unittest_wall_seconds": 4553.805,
+  "supervised_wall_seconds": 4554.775605834002,
+  "peak_rss_bytes": 5971345408,
+  "peak_memory_footprint_bytes": 4893268960,
+  "bindings": [
+    {
+      "artifact": "v3-R1-full-native-v3/evidence/full-native-4.37.0-rc1/1797248615128692000-full-native-4.37.log",
+      "sha256": "098b322bfe5b661f2a10c122319dbf489c23ccadb02760ebda9c7a5b16ba2970"
+    },
+    {
+      "artifact": "v3-R1-full-native-v3/evidence/full-native-4.37.0-rc1/1797248615128692000-full-native-4.37.json",
+      "sha256": "a63a44afab058b51f7b279b79578bb5b2bbea48450ee8edc51247d2e5cd9bd60"
+    },
+    {
+      "artifact": "services/v3-R1-full-native-v3-config.json",
+      "sha256": "a62987a8d158c6dd486f80450447a27c93f91c6534e58193029013f38126dee5"
+    }
+  ],
+  "full_435_current_revalidation": "unstarted/deferred at12:31 admission cutoff",
+  "dispatcher_wrapper_exit": "passed means executor exited normally; inner sequence DEFERRED, not all-five acceptance",
+  "all_five_full_suites_passed": false,
+  "public_ci_passed": false,
+  "release_ready": false
+}

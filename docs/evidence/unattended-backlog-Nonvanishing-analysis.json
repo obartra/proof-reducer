@@ -1,0 +1,35 @@
+{
+  "stage": "read-only report complete; not trim acceptance",
+  "corpus": "Nonvanishing",
+  "commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "pin": "leanprover/lean4:v4.34.1",
+  "targets": [
+    "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+  ],
+  "scope": "Authenticated retained unpruned R001 target closure, available compiled root modules; read-only fast diagnostic only. This is not a full-package extraction or current-default/new-gate trim rerun.",
+  "ordinary_candidate_commands": 5766,
+  "candidate_categories": {
+    "example": 0,
+    "internal": 146,
+    "public_definition": 566,
+    "public_lemma": 5054,
+    "scratch": 0,
+    "unknown": 0
+  },
+  "wall_seconds": 3708.188413124997,
+  "peak_rss_bytes": 12750110720,
+  "peak_memory_footprint_bytes": 7356782752,
+  "source_manifest_sha256": "8d6ac27ffe371e56b53435c96563fea311f352ebbfe2ed7ede761a9ba1f65c73",
+  "compiled_manifest_sha256": "1c89e88036266d3159b53e59ce7f6bebb0868c996d47d2466a563e1d668e56f1",
+  "report": {
+    "artifact": "backlog-Nonvanishing-v2/report/report.json",
+    "sha256": "9573d99f0d6fd09def0f0254c674de675cdac35a1f87ac13629b5c57b6ac1768"
+  },
+  "result": {
+    "artifact": "backlog-Nonvanishing-v2/result.json",
+    "sha256": "4c2c4284e7f3f73493ce968c20eb099ed51617e9c40ceed3071a6430c82058db"
+  },
+  "current_gate_passed": false,
+  "patches_emitted": false,
+  "precision_or_recall_claim": false
+}

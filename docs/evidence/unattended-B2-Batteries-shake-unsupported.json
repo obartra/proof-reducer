@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "corpus": "Batteries",
+  "pin": "Lean4.35.0",
+  "status": "UNSUPPORTED_ON_RETAINED_INPUT",
+  "scope": "Independent lake shake/build experiment on prior-policy trimmed output, no current revision4 assurance",
+  "exact_error": "error: `lake shake` only works with `module`s currently",
+  "unchanged_incremental_build_seconds": 0.9377431250031805,
+  "shake_seconds": 2.9963116669969168,
+  "shake_peak_rss_bytes": 388759552,
+  "shake_peak_memory_footprint_bytes": 83778928,
+  "imports_removed": null,
+  "post_shake_build": null,
+  "current_gate_passed": false,
+  "overall_attempt": 2,
+  "no_third": true,
+  "setup_first_failure": "cp -P copied publication result symlink; one general fix resolves real retained directory before cloning. Original7200s clock and disk-budget origin/highwater retained.",
+  "artifacts": [
+    {
+      "path": "phase-b-shake-Batteries-v2/evidence/1797125353700454000-shake-fix.json",
+      "sha256": "f0279b06d2737e5105b6bdc3dfb581c640b3d686ac2e1b8cd12df70eedf532bc"
+    },
+    {
+      "path": "phase-b-shake-Batteries-v2/evidence/1797125353700454000-shake-fix.log",
+      "sha256": "e76ea853b077dea9145e18e841c44e8f0d1d53da6aecd2b7dc566f5627115585"
+    },
+    {
+      "path": "phase-b-shake-Batteries-v2/evidence/1797125352703713000-build-before.json",
+      "sha256": "cf31ba7497a4c72495acc8ee966e817ffbe3e1eb119bb0f53129227fa71bdb9a"
+    },
+    {
+      "path": "phase-b-shake-Batteries-v2/evidence/1797125352703713000-build-before.log",
+      "sha256": "aee3d70d3b2c9bacc17719f0f81462902128b1735583320360093bc2f7ae9f37"
+    }
+  ]
+}

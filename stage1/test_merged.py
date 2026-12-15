@@ -110,16 +110,56 @@ class MergedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);paths={m:root/(m+'.lean') for m in ['A','A.B']}
             for p in paths.values():p.write_text('')
-            runner=Mock(evidence=root);adapter=Lean434(runner,None,['t'],'kernel')
+            runner=Mock(evidence=root,peak_footprint_bytes=11*2**30);adapter=Lean434(runner,None,['t'],'kernel')
             adapter.kernel_batch=True
             (root/'replay.log').write_text('replaying A\nreplaying A.B\n')
-            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0))
+            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
+                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=10*2**30))
             _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
-            adapter.run.assert_called_once_with(root,'kernel-replay','env','leanchecker','-v','A','A.B')
+            self.assertEqual(adapter.run.call_args.args,
+                (root,'kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A','A.B'))
+            self.assertEqual(adapter.run.call_args_list[0].args,
+                (root,'kernel-replay-pilot','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A.B'))
+            self.assertLess(rows[0]['parallelism']['projected_footprint_bytes'],24*2**30)
             self.assertEqual(rows[0]['checked_modules'],['A','A.B'])
             (root/'replay.log').write_text('replaying A\n')
             with self.assertRaisesRegex(ValueError,'omitted required module'):
                 adapter.kernel_replay(root,dict(t='A.B'),paths)
+
+    def test_replay_honors_requested_cap_even_when_idle_allows_five(self):
+        from .adapter import Lean433
+        from unittest.mock import Mock, patch
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'A.lean').write_text('')
+            adapter=Lean433.__new__(Lean433);adapter.kernel_batch=True;adapter.fresh_kernel_replay=False
+            adapter.kernel_max_workers=1;adapter.evidence=root;adapter.serial=0
+            adapter.runner=Mock(peak_footprint_bytes=2**30)
+            (root/'replay.log').write_text('replaying A\n')
+            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
+                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
+            with patch('stage1.worker_policy.choose',return_value={'workers':5}), patch('stage1.worker_policy.sample_idle',return_value=1000):
+                _,rows=adapter.kernel_replay(root,dict(t='A'),{'A':root/'A.lean'})
+            self.assertEqual(rows[0]['parallelism']['workers'],1)
+            self.assertEqual(rows[0]['parallelism']['requested_maximum_workers'],1)
+            self.assertIn('LEAN_NUM_THREADS=1',adapter.run.call_args.args)
+
+    def test_replay_worker_admission_refuses_unmeasured_or_oversized_worker(self):
+        from .replay_budget import choose_workers
+        for samples in [[],[0],[25*2**30]]:
+            with self.assertRaises(ValueError):choose_workers(samples,0,5)
+        self.assertEqual(choose_workers([10*2**30],11*2**30,5)['workers'],1)
+        self.assertEqual(choose_workers([2**30],2**30,1)['workers'],1)
+
+    def test_replay_admission_uses_current_samples_after_build_memory_is_released(self):
+        from .replay_budget import choose_workers
+        samples=[930_000_000,600_000_000]
+        decision=choose_workers(samples,11*2**30,5)
+        self.assertEqual(decision['workers'],5)
+        self.assertEqual(decision['observed_pipeline_peak_bytes'],11*2**30)
+        self.assertLess(decision['projected_footprint_bytes'],24*2**30)
+        self.assertEqual(choose_workers(samples,11*2**30,1)['workers'],1)
+        # A larger actual replay sample still reduces concurrency.
+        self.assertEqual(choose_workers([8*2**30],0,5)['workers'],2)
 
     def test_artifact_hashing_preserves_the_requested_checkpoint_phase_name(self):
         from .v01 import Pipeline
@@ -177,6 +217,18 @@ class MergedTests(unittest.TestCase):
             edges=compiled_edges(m,dbpath)
             self.assertEqual(len(edges),1)
             self.assertEqual((edges[0]['producer'],edges[0]['consumer']),(1,None))
+
+    def test_trim_default_selects_merged_and_slow_is_explicit(self):
+        from unittest.mock import patch
+        from .v01 import main
+        for flags,expected in [([],True),(['--merged'],True),(['--slow'],False)]:
+            with self.subTest(flags=flags),patch('stage1.v01.Pipeline') as pipeline:
+                self.assertEqual(main(['trim','input','--target','t','--out','result',*flags]),0)
+                self.assertEqual(pipeline.call_args.args[0].merged,expected)
+        # Full report behaviour remains unchanged; --fast is still analysis only.
+        with patch('stage1.v01.Pipeline') as pipeline:
+            self.assertEqual(main(['report','input','--target','t','--out','result']),0)
+            self.assertFalse(pipeline.call_args.args[0].merged)
 
     def test_cli_preserves_slow_and_requires_fast_report_to_be_analysis_only(self):
         from unittest.mock import patch
@@ -269,6 +321,13 @@ class NativeMergedTests(unittest.TestCase):
         self.assertEqual(before,manifest(source))
         new=merged.with_name(merged.name+'.proof-reducer')
         c=json.loads((new/'checkpoint.json').read_text());final=Path(c['passes']['merged-candidate']['path'])
+        admissions=list(new.rglob('*kernel-replay-admission.json'))
+        if os.getenv('STAGE1_FIXTURE_PIN',PIN) in {'leanprover/lean4:v4.34.1','leanprover/lean4:v4.33.0-rc2','leanprover/lean4:v4.33.0'}:
+            self.assertTrue(admissions,'batched replay must record measured admission')
+        for admission in admissions:
+            measured=json.loads(admission.read_text())
+            self.assertEqual(measured['requested_maximum_workers'],1)
+            self.assertEqual(measured['workers'],1)
         self.assertEqual(len(json.loads((final/'source-build-trials.json').read_text())),1)
         self.assertTrue(json.loads((final/'initial-subtraction-output.json').read_text())['passed'])
         inventory=json.loads((final/'emitted-artifacts.json').read_text())

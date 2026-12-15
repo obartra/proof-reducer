@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-12T13:26:32.970962+00:00",
+  "corpus": "SardMoreira",
+  "pin": "2786449df1be8e744079aec91b2fdc7e9715264b",
+  "compiler": "4.36.0",
+  "scope": "whole-package patch-mode candidate; no final accepted removal report or patch series",
+  "status": "BUDGET_EXHAUSTED",
+  "attempts": 1,
+  "original_budget_seconds": 14400,
+  "wall_seconds": 14400.775724334,
+  "exact_failure": "wall budget exhausted; child received SIGTERM while producing baseline dependency-body snapshot",
+  "full_gate_passed": false,
+  "completed_subchecks": {
+    "source_build_exit_code": 0,
+    "explicit_module_build_exit_code": 0,
+    "target_audit_exit_code": 0,
+    "kernel_export_exit_code": 0,
+    "stock_kernel_replay_exit_code": 0,
+    "stock_kernel_replay_seconds": 192.48754366600042
+  },
+  "incomplete_step": {
+    "step": "dependency-audit",
+    "exit_code": -15,
+    "wall_seconds": 13146.432861665999,
+    "complete_stream": false,
+    "complete_nodes_observed": 1140200,
+    "complete_declarations_observed": 27221,
+    "partial_final_line": true
+  },
+  "peak_rss_bytes": 14092255232,
+  "peak_memory_footprint_bytes": 10785972368,
+  "bindings": {
+    "1797067329621848000-corpus-SardMoreira.json": "d2f9f3bf94f144543a6541a5f11a1104e08ec4a9167abd0e9946eb3f35a43f8a",
+    "1797068583701256000-dependency-audit.json": "7d296af4162ff985b4f37d1dc12dbecec1db512017d0a41b6d1d7c57c961503d",
+    "000009-dependency-audit-request.json": "647f552c5662599ad560f0b084ad15ec5d920f66522488cd83b01ff7d9c9adad",
+    "000010-dependency-audit.jsonl": "5651c3116078ae3f14d954cd9185782c0edea57597bcfd611734157126daee5b",
+    "1797067925744653000-build.json": "8458adf9e6ce8feeb42fdcbb914738e98c30f56d42d3ba511af9484e249b35f6",
+    "1797068124700004000-build-modules.json": "c31beed74bde6626b099997b3ff4865475023bab28c49bbdb06e1a0c4832c945",
+    "1797068256486061000-target-audit.json": "6fd0daa9208205dae63969abe0b72cf1e016b8ce6536de224ac6b9d5f9bd338a",
+    "1797068306767496000-kernel-export.json": "a609825d9294921663f6462409e98e2684960b024004ff43a4585dd793e5ca07",
+    "1797068390721718000-kernel-replay.json": "9319774afb94627081717ae2f081737b3df482a41635fd9862fc3e9b9821058d",
+    "checkpoint.json": "c0eeda9946d8aa386a4944f3f2aa80f695a2d9ee0e662ebda3edd3214bf6202b"
+  },
+  "general_correction": {
+    "status": "PREPARED; native performance/equivalence validation pending",
+    "change": "Exclusive IO.Ref.modifyGet memo insertion replaces get/set sharing, preserving node IDs, serialized DAG and Merkle policy",
+    "reason": "The old get/set keeps the hash table shared during each insertion and can copy its backing storage. This static diagnosis has not yet been quantified.",
+    "native_regression": "32769 live expression DAG nodes, repeated roots reuse IDs, independent final Merkle hash; queued for all five pins"
+  },
+  "interpretation": "No full body identity, final statement comparison, emitted project or patch gate completed. Original corpus budget is exhausted and is not reset. No acceptance or speedup follows. Zeta23 is still never-started."
+}

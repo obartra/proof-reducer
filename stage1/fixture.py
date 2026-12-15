@@ -16,6 +16,33 @@ from .core import Edit, import_closure, metrics, module_plan, plan, recover
 from .runtime import MIN_FREE, Runner
 
 
+def native_fixture_argv(argv):
+    """Reserve time for the added mandatory audits in native test commands.
+
+    This test-only profile changes seconds, not checks, rebuild counts or
+    production defaults. Negative controls still run their full failing gate.
+    """
+    args = list(argv)
+    if '-m' not in args or args[args.index('-m') + 1] != 'stage1':
+        return args
+    for i, flag in enumerate(args[:-1]):
+        if isinstance(flag, str) and flag.startswith('--') and flag.endswith('-seconds'):
+            value = int(args[i + 1])
+            if value > 0:
+                args[i + 1] = str(value * 4)
+    # Legacy trim admission requires a separate approval above ten minutes.
+    # Keep these small disposable fixtures within that existing bound; do not
+    # manufacture approval receipts or change production admission rules.
+    if args[args.index('-m') + 2] == 'trim' and '--max-seconds' in args:
+        pos = args.index('--max-seconds') + 1
+        args[pos] = str(min(int(args[pos]), 600))
+    return args
+
+
+def fixture_run(argv, **kwargs):
+    return subprocess.run(native_fixture_argv(argv), **kwargs)
+
+
 SOURCES = {
     "Fixture.lean": """import Fixture.EmptyAfter
 namespace Example
@@ -76,6 +103,24 @@ globs = ["Fixture.*"]
 
 
 class PlannerFixtures(unittest.TestCase):
+    def test_native_time_profile_preserves_gate_and_resource_options(self):
+        args=['python3','-m','stage1','sweep','--max-seconds','180',
+              '--gate-seconds','20','--max-rebuilds','1','--memory-gib','30',
+              '--minimum-free-bytes','60000000000','--finalize-checkpoint-from','saved']
+        actual=native_fixture_argv(args)
+        self.assertEqual(actual[actual.index('--max-seconds')+1],'720')
+        self.assertEqual(actual[actual.index('--gate-seconds')+1],'80')
+        for flag in ['--max-rebuilds','--memory-gib','--minimum-free-bytes','--finalize-checkpoint-from']:
+            self.assertEqual(actual[actual.index(flag)+1],args[args.index(flag)+1])
+        self.assertEqual(args[args.index('--max-seconds')+1],'180')
+        trim = args.copy()
+        trim[trim.index('sweep')] = 'trim'
+        bounded = native_fixture_argv(trim)
+        self.assertEqual(bounded[bounded.index('--max-seconds') + 1], '600')
+        self.assertEqual(bounded[bounded.index('--gate-seconds') + 1], '80')
+        other=['leanchecker','--fresh','F']
+        self.assertEqual(native_fixture_argv(other),other)
+
     def test_conservative_plan(self):
         def row(name, kind="theorem"):
             return {"start": 0, "end": len(name), "keys": [[name]],
@@ -173,9 +218,9 @@ class IntegrationFixtures(unittest.TestCase):
                   '@[simp] theorem keepEssential (n : Nat) : 0 + n = n := by simp only [essential]\n'
                   'theorem proof : True := True.intro\n')
         (source/'Solution.lean').write_text(original)
-        subprocess.run(['lake','update'],cwd=source,check=True,capture_output=True)
+        fixture_run(['lake','update'],cwd=source,check=True,capture_output=True)
         first,accepted,mapping,refs,pruned=[root/s for s in ['first','accepted','mapping','refs','pruned']]
-        proc=subprocess.run([sys.executable,'-m','stage1','trim','--project',str(source),'--targets','proof',
+        proc=fixture_run([sys.executable,'-m','stage1','trim','--project',str(source),'--targets','proof',
             '--out',str(first),'--tier','kernel','--cone','stream','--max-seconds','180'],capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         accepted.mkdir();(accepted/'evidence').symlink_to(first/'evidence',target_is_directory=True)
@@ -223,7 +268,7 @@ class IntegrationFixtures(unittest.TestCase):
         atomic(old/'reference-input.json',dict(sha256=sha(refs/'references.json.gz')))
         (old/'result').symlink_to(first/'work',target_is_directory=True)
         baseline_fingerprint=manifest(first/'work')
-        proc=subprocess.run([sys.executable,'-m','stage1','reference-prune','--resume-verified',str(first),
+        proc=fixture_run([sys.executable,'-m','stage1','reference-prune','--resume-verified',str(first),
             '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--references',str(refs),
             '--targets','proof','--out',str(pruned),'--max-seconds','240','--rebuild-seconds','10',
             '--final-rebuild-seconds','10','--gate-seconds','20','--max-rebuilds','12',
@@ -263,13 +308,13 @@ class IntegrationFixtures(unittest.TestCase):
             '--final-rebuild-seconds','20','--gate-seconds','20','--inventory-seconds','20',
             '--max-rebuilds','4','--minimum-free-bytes',str(MIN_FREE),'--only-class','A']
         refused=root/'space-refused'
-        proc=subprocess.run([*common,'--out',str(refused),'--build-growth-bytes',str(10**15)],capture_output=True,text=True)
+        proc=fixture_run([*common,'--out',str(refused),'--build-growth-bytes',str(10**15)],capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         refusal=json.loads((refused/'reference-results.json').read_text())
         self.assertEqual(refusal['removed_commands'],0)
         self.assertIn('refused build',refusal['phases']['A']['reason'])
         recovered=root/'space-recovered'
-        proc=subprocess.run([*common,'--out',str(recovered),'--space-fallback-from',str(refused),
+        proc=fixture_run([*common,'--out',str(recovered),'--space-fallback-from',str(refused),
             '--build-growth-bytes',str(256*1024**2),'--fallback-module-limit','1',
             '--fallback-affected-module-limit','1'],capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
@@ -279,7 +324,7 @@ class IntegrationFixtures(unittest.TestCase):
         # The disk-budgeted mode uses build-only batches, then the unchanged
         # full gate. Reusing a verified descendant cannot propose its old cuts.
         finished=root/'finished-a'
-        proc=subprocess.run([*common,'--out',str(finished),'--finish-class-a',
+        proc=fixture_run([*common,'--out',str(finished),'--finish-class-a',
             '--build-growth-bytes',str(256*1024**2),'--a-affected-module-limit','1'],capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         finish_result=json.loads((finished/'reference-results.json').read_text())
@@ -289,7 +334,7 @@ class IntegrationFixtures(unittest.TestCase):
         no_op=root/'finish-descendant'
         resumed_common=list(common)
         resumed_common[resumed_common.index('--accepted-run')+1]=str(pruned)
-        proc=subprocess.run([*resumed_common,'--out',str(no_op),'--finish-class-a',
+        proc=fixture_run([*resumed_common,'--out',str(no_op),'--finish-class-a',
             '--build-growth-bytes',str(256*1024**2)],capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         self.assertEqual(json.loads((no_op/'reference-results.json').read_text())['phases']['A']['proposed_commands'],0)
@@ -314,9 +359,9 @@ class IntegrationFixtures(unittest.TestCase):
         (source/'Left.lean').write_text('theorem leftDead : True := True.intro\ntheorem shadowDead : True := True.intro\n')
         (source/'Right.lean').write_text('theorem rightDead : True := True.intro\n')
         (source/'Solution.lean').write_text('import Left\nimport Right\ntheorem proof : True := by\n  let shadowDead : True := True.intro\n  exact shadowDead\n')
-        subprocess.run(['lake','update'],cwd=source,check=True,capture_output=True)
+        fixture_run(['lake','update'],cwd=source,check=True,capture_output=True)
         first=root/'first'
-        proc=subprocess.run([sys.executable,'-m','stage1','trim','--project',str(source),'--targets','proof',
+        proc=fixture_run([sys.executable,'-m','stage1','trim','--project',str(source),'--targets','proof',
             '--out',str(first),'--tier','kernel','--cone','stream','--max-seconds','180'],capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         accepted=root/'accepted';accepted.mkdir()
@@ -345,7 +390,7 @@ class IntegrationFixtures(unittest.TestCase):
         reference_classify(args)
         result=root/'finished'
         fingerprint=manifest(first/'work')
-        proc=subprocess.run([sys.executable,'-m','stage1','reference-prune','--resume-verified',str(first),
+        proc=fixture_run([sys.executable,'-m','stage1','reference-prune','--resume-verified',str(first),
             '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--references',str(refs),
             '--targets','proof','--out',str(result),'--finish-class-a','--only-class','A',
             '--a-affected-module-limit','2','--build-growth-bytes',str(256*1024**2),
@@ -381,12 +426,12 @@ class IntegrationFixtures(unittest.TestCase):
         atomic(wrong_ids,dict(schema=1,frozen_reference_sha256='0'*64,command_ids=[one]))
         wrong=list(argv);rejected=root/'wrong-proposal-input';wrong[wrong.index('--out')+1]=str(rejected)
         wrong[wrong.index('--proposal-ids')+1]=str(wrong_ids)
-        proc=subprocess.run(wrong,capture_output=True,text=True)
+        proc=fixture_run(wrong,capture_output=True,text=True)
         self.assertNotEqual(proc.returncode,0)
         self.assertIn('exact frozen reference graph',proc.stderr)
         self.assertFalse((rejected/'A/candidate').exists())
         atomic(proposal_ids,dict(schema=1,frozen_reference_sha256=sha(refs/'references.json.gz'),command_ids=[one]))
-        proc=subprocess.run(argv,capture_output=True,text=True)
+        proc=fixture_run(argv,capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         self.assertEqual(json.loads((relaxed/'reference-results.json').read_text())['removed_commands'],1)
         self.assertTrue(json.loads((relaxed/'gate.json').read_text())['passed'])
@@ -399,7 +444,7 @@ class IntegrationFixtures(unittest.TestCase):
         audit_argv=list(argv)
         audit_argv[audit_argv.index('--expected-generated-inventory')]='--audit-generated-inventory'
         audit_argv[audit_argv.index('--out')+1]=str(audited)
-        proc=subprocess.run(audit_argv,capture_output=True,text=True)
+        proc=fixture_run(audit_argv,capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         self.assertEqual(json.loads((audited/'plan.json').read_text())['compiled_family_coverage'],
                          'source-exact-generated-audit-v1')
@@ -437,14 +482,14 @@ class IntegrationFixtures(unittest.TestCase):
             warm_argv.extend(['--fresh-kernel-replay','--scope-module','Solution'])
         warm_argv[warm_argv.index('--gate-seconds')+1]='90'
         warm_argv[warm_argv.index('--max-seconds')+1]='240'
-        proc=subprocess.run(warm_argv,capture_output=True,text=True)
+        proc=fixture_run(warm_argv,capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         # A clone still carrying setup paths from its origin must be refused.
         self.assertEqual(json.loads((resumed/'reference-results.json').read_text())['removed_commands'],0)
         self.assertIn('setup state changed during build',(resumed/'trial-summary.json').read_text())
         resumed=root/'warm-generated-retry-correct-path'
         warm_argv[warm_argv.index('--out')+1]=str(resumed)
-        proc=subprocess.run(warm_argv,capture_output=True,text=True)
+        proc=fixture_run(warm_argv,capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         self.assertEqual(json.loads((resumed/'reference-results.json').read_text())['removed_commands'],1)
         self.assertTrue(all(t['warm_setup_unchanged'] for t in json.loads((resumed/'trial-summary.json').read_text())))
@@ -460,7 +505,7 @@ class IntegrationFixtures(unittest.TestCase):
         lexical=root/'lexical-probe';probe=list(argv);probe.remove('--retry-retained-a')
         probe[probe.index('--out')+1]=str(lexical);probe.append('--retry-lexical')
         probe[probe.index('--proposal-ids')+1]=str(lexical_ids)
-        proc=subprocess.run(probe,capture_output=True,text=True)
+        proc=fixture_run(probe,capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
         self.assertEqual(json.loads((lexical/'reference-results.json').read_text())['removed_commands'],1)
         self.assertTrue(json.loads((lexical/'gate.json').read_text())['passed'])
@@ -489,10 +534,10 @@ class IntegrationFixtures(unittest.TestCase):
             '@[simp] theorem unusedDecorated : (0 : Nat) = 0 := rfl\n')
         (source / "Solution.lean").write_text('import Base\n#synth Needed\n'
             'theorem proof : True := True.intro\n')
-        setup = subprocess.run(["lake", "update"], cwd=source, capture_output=True, text=True)
+        setup = fixture_run(["lake", "update"], cwd=source, capture_output=True, text=True)
         self.assertEqual(setup.returncode, 0, setup.stderr)
         first, accepted, mapping, sweep = [root / s for s in ['first','accepted','mapping','sweep']]
-        proc = subprocess.run([sys.executable, '-m', 'stage1', 'trim', '--project', str(source),
+        proc = fixture_run([sys.executable, '-m', 'stage1', 'trim', '--project', str(source),
             '--targets','proof','--out',str(first),'--tier','kernel','--cone','stream','--max-seconds','180'],
             capture_output=True,text=True)
         self.assertEqual(proc.returncode,0,proc.stderr)
@@ -517,7 +562,7 @@ class IntegrationFixtures(unittest.TestCase):
         self.assertTrue(validation['passed'],validation)
         data['fixed']=[];write_classification(mapping,data)
         atomic(mapping/'identity.json',ctx['identity']);atomic(mapping/'sample-validation.json',validation)
-        proc=subprocess.run([sys.executable,'-m','stage1','sweep','--resume-verified',str(first),
+        proc=fixture_run([sys.executable,'-m','stage1','sweep','--resume-verified',str(first),
             '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--classification',str(mapping),
             '--targets','proof','--out',str(sweep),'--max-seconds','180','--rebuild-seconds','10',
             '--final-rebuild-seconds','10','--gate-seconds','20','--max-rebuilds','12',
@@ -536,7 +581,7 @@ class IntegrationFixtures(unittest.TestCase):
         self.assertFalse(any(p.name.endswith('-build.log') for p in (sweep/'evidence').iterdir()))
         # A separate instance pass must leave all ordinary proposals alone.
         only=root/'instance-only'
-        proc=subprocess.run([sys.executable,'-m','stage1','sweep','--resume-verified',str(first),
+        proc=fixture_run([sys.executable,'-m','stage1','sweep','--resume-verified',str(first),
             '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--classification',str(mapping),
             '--targets','proof','--out',str(only),'--max-seconds','90','--rebuild-seconds','10',
             '--final-rebuild-seconds','10','--gate-seconds','20','--max-rebuilds','4',
@@ -554,7 +599,7 @@ class IntegrationFixtures(unittest.TestCase):
         # A stopped build-only checkpoint is untrusted search evidence. Even
         # an exact classified subset must rebuild and pass a fresh full gate.
         def finalize(previous, output):
-            return subprocess.run([sys.executable,'-m','stage1','sweep','--resume-verified',str(first),
+            return fixture_run([sys.executable,'-m','stage1','sweep','--resume-verified',str(first),
                 '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--classification',str(mapping),
                 '--targets','proof','--out',str(output),'--max-seconds','90','--rebuild-seconds','10',
                 '--final-rebuild-seconds','10','--gate-seconds','20','--max-rebuilds','1',
@@ -593,10 +638,10 @@ class IntegrationFixtures(unittest.TestCase):
             '#synth Needed\ndef survivingUse : Nat := Needed.value\n'
             '@[simp] theorem unusedDecorated : (0 : Nat) = 0 := rfl\n'
             'theorem proof : True := True.intro\n')
-        setup = subprocess.run(["lake", "update"], cwd=source, capture_output=True, text=True)
+        setup = fixture_run(["lake", "update"], cwd=source, capture_output=True, text=True)
         self.assertEqual(setup.returncode, 0, setup.stderr)
         first, probe = root / "first", root / "probe"
-        trim = subprocess.run([sys.executable, "-m", "stage1", "trim", "--project", str(source),
+        trim = fixture_run([sys.executable, "-m", "stage1", "trim", "--project", str(source),
             "--targets", "proof", "--out", str(first), "--tier", "kernel", "--cone", "stream",
             "--max-seconds", "120"], capture_output=True, text=True)
         self.assertEqual(trim.returncode, 0, trim.stderr)
@@ -617,7 +662,7 @@ class IntegrationFixtures(unittest.TestCase):
         atomic(baseline / "plan.json", {"edits": [], "retention": {}})
         (baseline / "evidence").symlink_to(first / "evidence", target_is_directory=True)
         (baseline / "result").symlink_to(first / "work", target_is_directory=True)
-        proc = subprocess.run([sys.executable, "-m", "stage1", "probe", "--resume-verified", str(first),
+        proc = fixture_run([sys.executable, "-m", "stage1", "probe", "--resume-verified", str(first),
             "--accepted-run", str(baseline), "--reuse-cone-from", str(first), "--inventory-from", str(first),
             "--targets", "proof", "--out", str(probe), "--max-seconds", "120",
             "--rebuild-seconds", "10", "--gate-seconds", "15",
@@ -644,14 +689,14 @@ class IntegrationFixtures(unittest.TestCase):
         (source / "Solution.lean").write_text("theorem proof : True := True.intro\n")
         # A reusable input includes Lake's resolved manifest before identity is
         # captured. Generate the correct format for each pinned Lake version.
-        setup = subprocess.run(["lake", "update"], cwd=source, capture_output=True, text=True)
+        setup = fixture_run(["lake", "update"], cwd=source, capture_output=True, text=True)
         self.assertEqual(setup.returncode, 0, setup.stderr)
         first, resumed = root / "first", root / "resumed"
         common = [sys.executable, "-m", "stage1", "trim", "--project", str(source),
                   "--targets", "proof", "--tier", "kernel", "--max-seconds", "120"]
         for output, extra in ((first, []), (resumed, ["--resume-verified", str(first),
                 "--reuse-cone-from", str(first), "--max-declaration-modules", "1"])):
-            proc = subprocess.run([*common, "--out", str(output), *extra], capture_output=True, text=True)
+            proc = fixture_run([*common, "--out", str(output), *extra], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertTrue(json.loads((output / "gate.json").read_text())["passed"])
         state = json.loads((resumed / "checkpoint.json").read_text())
@@ -672,7 +717,7 @@ class IntegrationFixtures(unittest.TestCase):
             'initialize unrelatedState : IO.Ref Nat ← IO.mkRef 0\n'
             'macro "unrelatedZero" : term => `(0)\n'
             'theorem unrelatedProof : True := True.intro\n')
-        proc = subprocess.run([
+        proc = fixture_run([
             sys.executable, "-m", "stage1", "trim", "--project", str(source), "--targets", "proof",
             "--out", str(out), "--tier", os.environ.get("STAGE1_FIXTURE_TIER", "kernel"),
             "--max-seconds", "60",
@@ -706,7 +751,9 @@ class IntegrationFixtures(unittest.TestCase):
             (root / f"Probe/{side}.lean").write_text(
                 f"import Probe.Base\ntheorem proof{side} (a b : Nat) (h : a = b) : "
                 "demo a = demo b := demo.congr_simp a b h\n")
-        adapter = adapter_for(root, Runner(root / "evidence", 30), None, ["proofLeft"], "kernel")
+        # Build and import Lean before comparing the two compiled copies, as in
+        # the adjacent generated-inventory fixture. A cold import can exceed 30 s.
+        adapter = adapter_for(root, Runner(root / "evidence", 180), None, ["proofLeft"], "kernel")
         adapter.build(root, {})
         rows = adapter.index(root, ["Probe.Base", "Probe.Left", "Probe.Right"])
         self.assertEqual([(row["module"], decl["canonical_module"])
@@ -859,7 +906,7 @@ class IntegrationFixtures(unittest.TestCase):
         original.mkdir()
         create_project(original, broken)
         start = time.monotonic()
-        proc = subprocess.run([
+        proc = fixture_run([
             sys.executable, "-m", "stage1", "trim", "--project", str(original),
             "--targets", "used", "--out", str(root / "out"), "--max-seconds", "120",
             "--tier", os.environ.get("STAGE1_FIXTURE_TIER", "auto"),
@@ -895,21 +942,22 @@ class IntegrationFixtures(unittest.TestCase):
         self.assertEqual({m: r["status"] for m, r in modules.items()},
                          {"Fixture": "kept", "Fixture.EmptyAfter": "kept", "Fixture.Unused": "outside-closure"})
         rows = {d["name"]: d["status"] for row in modules.values() for d in row["declarations"]}
-        self.assertEqual({name for name, state in rows.items() if state == "restored-after-failure"},
-                         {"trigger"})
         self.assertEqual(rows["wholeUnused"], "outside-closure")
-        expected_removed = {"unused", "onlyUnused", "deadMatch",
-                            "deadWhere", "deadWhere.aux", "deadWhere.aux.match_1",
+        expected_removed = {"unused", "onlyUnused", "deadMatch"}
+        protected_families = {"deadWhere", "deadWhere.aux", "deadWhere.aux.match_1",
                             "deadWhere.aux._f", "deadWhere.aux._sunfold",
                             "deadWhere.aux._unsafe_rec", "DeadStructure.field",
                             "DeadStructure.mk._flat_ctor"}
         generated = {"", "._sizeOf_1", "._sizeOf_inst", ".casesOn", ".ctorIdx",
                      ".mk", ".mk.inj", ".mk.injEq", ".mk.noConfusion", ".mk.sizeOf_spec",
                      ".noConfusion", ".noConfusionType", ".rec", ".recOn"}
-        expected_removed |= {family + suffix for family in ("DeadStructure", "DeadInductive")
-                             for suffix in generated}
-        self.assertEqual({name for name, state in rows.items() if state == "removed"},
-                         expected_removed)
+        protected_families |= {family + suffix for family in ("DeadStructure", "DeadInductive")
+                               for suffix in generated}
+        # Compiled helpers of removed source commands may disappear only with
+        # compiled owner attribution and no references from kept declarations.
+        expected_removed |= protected_families
+        self.assertEqual({name for name, state in rows.items() if state == "restored-after-failure"}, {"trigger"})
+        self.assertEqual({name for name, state in rows.items() if state == "removed"}, expected_removed)
         expected_kept = {
             "used", "onlyPick", "localSimp", "globalSimp", "hidden", "other",
             "_private.Fixture.0.privateProof", "termFixtureZero", "termFixturePlain",
@@ -968,7 +1016,7 @@ class StandaloneFixture(unittest.TestCase):
                                       "solution_module": "Solution", "theorem_names": ["proof"],
                                       "permitted_axioms": sorted({"propext", "Classical.choice",
                                                                   "Quot.sound"})}))
-        proc = subprocess.run([
+        proc = fixture_run([
             sys.executable, "-m", "stage1", "trim", "--project", str(source),
             "--targets", str(config), "--out", str(out), "--tier", "full", "--max-seconds", "60",
         ], capture_output=True, text=True, check=False)
@@ -977,7 +1025,17 @@ class StandaloneFixture(unittest.TestCase):
         self.assertEqual(gate["tier"], "full", gate)
         self.assertEqual(gate["comparator"]["status"], "pass")
         actual = (out / "result" / "Solution.lean").read_text()
-        self.assertEqual(actual.strip(), "theorem proof : True := True.intro")
+        rejected=[]
+        for receipt in sorted((out/'evidence').glob('gate-*.json')):
+            value=json.loads(receipt.read_text())
+            if not value.get('passed'):rejected.append(value)
+        diagnostic={'gate':gate,'rejected_candidate_gates':rejected,'stdout':proc.stdout,'stderr':proc.stderr}
+        for rel in ['plan.json','module-plan.json','checkpoint.json','evidence/search-fallback.json']:
+            path=out/rel
+            diagnostic[rel]=json.loads(path.read_text()) if path.exists() else None
+        diagnostic['comparator_logs']={path.name:path.read_text()[-8000:] for path in (out/'evidence').glob('*comparator-434.log')}
+        self.assertEqual(actual.strip(), "theorem proof : True := True.intro",
+                         json.dumps(diagnostic,sort_keys=True))
 
 
 @unittest.skipUnless(os.getenv("STAGE1_TEST_STREAM") == "1" and shutil.which("lake"),

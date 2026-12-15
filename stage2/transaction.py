@@ -430,7 +430,8 @@ class Transaction:
             phase = 'kernel axiom and exact statement gate'
             atomic(trial / 'progress.json', dict(phase='mandatory kernel replay, axiom audit and exact statements', at=time.time()))
             with self.runner.phase('mandatory kernel replay axiom and exact target statement gate', reserves(self.project)['gate']):
-                gate = self.adapter.gate(candidate, {m: candidate / p.relative_to(self.original) for m, p in self.paths.items()}, self.owners, self.versions, baseline=self.gate, builds=builds)
+                gate = self.adapter.gate(candidate, {m: candidate / p.relative_to(self.original) for m, p in self.paths.items()}, self.owners, self.versions, baseline=self.gate, builds=builds, inventory_audit=check)
+                gate = self.adapter.compare(candidate, self.original, self.owners, self.gate, gate)
             atomic(trial / 'gate.json', gate)
             totals = lambda vs: dict(collections.Counter({k: sum((metrics(v)[k] for v in vs.values())) for k in ('files', 'lines', 'leanlean_tokens')}))
             result.update(passed=True, before=totals(self.sources), after=totals(values), source_commands_removed=len(plans), net_compiled_records_removed=sum((len(m['declarations']) for m in self.baseline_index)) - sum((len(m['declarations']) for m in actual)), generated_changes=check['change_counts'])

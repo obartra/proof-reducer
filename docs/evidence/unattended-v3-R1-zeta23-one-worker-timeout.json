@@ -1,0 +1,108 @@
+{
+  "stage": "fresh v3 zeta incomplete: original four-hour wall budget exhausted at one replay worker",
+  "policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+  "pin": "leanprover/lean4:v4.33.0-rc2",
+  "targets": [
+    "two_thirds_on_critical_line",
+    "two_thirds_on_critical_line_cumulative",
+    "two_thirds_simple_on_critical_line",
+    "two_thirds_simple_on_critical_line_cumulative",
+    "five_sixths_distinct",
+    "five_sixths_distinct_cumulative",
+    "montgomery_taylor_on_critical_line",
+    "montgomery_taylor_simple_on_critical_line_mult",
+    "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+    "montgomery_taylor_distinct_mult",
+    "montgomery_taylor_distinct_mult_cumulative",
+    "dirichlet_two_thirds_on_critical_line",
+    "dirichlet_two_thirds_simple_on_critical_line",
+    "dirichlet_five_sixths_distinct",
+    "dirichlet_montgomery_taylor_on_critical_line",
+    "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+    "dirichlet_montgomery_taylor_distinct_mult"
+  ],
+  "classification": "time/resource budget; no kernel, statement, definition or axiom counterexample established",
+  "reason": "outer wall budget exhausted; child SIGTERM after owned supervisor stop",
+  "total_attempt": {
+    "wall_seconds": 14400.858185332996,
+    "peak_rss_bytes": 25649332224,
+    "peak_memory_footprint_bytes": 10345837352,
+    "stopped": "wall budget exhausted",
+    "exit_code": 1
+  },
+  "replay": {
+    "workers": 1,
+    "wall_seconds": 8593.399524790992,
+    "command_peak_memory_footprint_bytes": 926675160,
+    "peak_rss_bytes": 6272401408,
+    "requested_module_prefixes": 192,
+    "complete": false,
+    "verbose_replaying_lines": "Start/progress indications only; never counted as completed module coverage",
+    "pilot_measurements": [
+      {
+        "module": "Solution",
+        "wall_seconds": 81.70177762501407,
+        "command_peak_memory_footprint_bytes": 880881952,
+        "log": {
+          "artifact": "v3-R1-corpora-v1/zeta23.proof-reducer/evidence/1797220980534811000-kernel-replay-pilot.log",
+          "sha256": "46c3f9bd09303d06b900724eccca4c80936728af20eed04d14e3ad99f70a3362"
+        }
+      },
+      {
+        "module": "Zeta23.ZetaReflect",
+        "wall_seconds": 40.142462167015765,
+        "command_peak_memory_footprint_bytes": 595138424,
+        "log": {
+          "artifact": "v3-R1-corpora-v1/zeta23.proof-reducer/evidence/1797221062305984000-kernel-replay-pilot.log",
+          "sha256": "4cabee6d2df5d8e292a7813e71eca75e25975bd99551b69dd669c49b1f92fb9b"
+        }
+      }
+    ],
+    "projected_footprint_bytes": 12902599220,
+    "target_bytes": 25769803776,
+    "projection_margin": 1.25
+  },
+  "completed_subchecks": {
+    "compiled_plan_wall_seconds": 997.1228427886963,
+    "source_build_wall_seconds": 4004.5327087909973,
+    "target_audit_wall_seconds": 75.13902137501282
+  },
+  "definition_identity_audit": "not executed; stock replay incomplete",
+  "accepted_removals": null,
+  "accepted_report": false,
+  "memory_limit_raised": false,
+  "original_clock_and_budget_preserved": true,
+  "release_exception_decision": "Do not treat this wall-time stop as proving the specifically authorized one-worker memory-limit exception. Release remains held pending complete required validation. No identical blind retry queued.",
+  "bindings": [
+    {
+      "artifact": "v3-R1-zeta23-v1/status.json",
+      "sha256": "97e8ed9771d68c1c489aec0f4fb8889fce44afe0502feee52f413b5b6ef5bb46"
+    },
+    {
+      "artifact": "v3-R1-corpora-v1/zeta23.proof-reducer/checkpoint.json",
+      "sha256": "dd06c6e2e248087f05b390027725e47f965379029ecd4cae5a2b5e2810156ada"
+    },
+    {
+      "artifact": "v3-R1-zeta23-v1/evidence/corpus-zeta23/1797215295841869000-corpus-zeta23.json",
+      "sha256": "268120c7887836e7b3609234514e0415eaed4bb902cb7e216dcfb91577da6b60"
+    },
+    {
+      "artifact": "v3-R1-zeta23-v1/evidence/corpus-zeta23/1797215295841869000-corpus-zeta23.log",
+      "sha256": "2b005a18fb6d816ff8e13c7a987c53a6dd2fbdbf85c65d70a72ffc2e469dc15f"
+    },
+    {
+      "artifact": "v3-R1-corpora-v1/zeta23.proof-reducer/evidence/000011-kernel-replay-admission.json",
+      "sha256": "ece69efd2bf585596a4889982661b83313c0efe5376c4717679db40e14fad473"
+    },
+    {
+      "artifact": "v3-R1-corpora-v1/zeta23.proof-reducer/evidence/1797221102529443000-kernel-replay.json",
+      "sha256": "be869d21d098d38934d7e28be011cd479271669c0c54c218aea501a885beb3f7"
+    },
+    {
+      "artifact": "v3-R1-corpora-v1/zeta23.proof-reducer/evidence/1797221102529443000-kernel-replay.log",
+      "sha256": "b2f0d4c6ef92522a4796d854f1faea865afbea65c0497b4e4fdda6e675b6d66f"
+    }
+  ],
+  "gate_passed": false,
+  "release_ready": false
+}

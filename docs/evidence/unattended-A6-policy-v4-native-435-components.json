@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T00:20:42.686552+00:00",
+  "policy": "kernel-plus-target-body-identity-v4",
+  "pin": "Lean4.35.0",
+  "status": "PASSED_COMPONENT_SUITE",
+  "scope": "Five NativeDependencyIdentityTests methods on 4.35 only, before subsequent structurally equivalent compatibility change; not full native suites or any corpus gate",
+  "command_seconds": 450.96641966600146,
+  "prior_fixture_syntax_seconds_charged": 352.444619208,
+  "total_435_command_seconds": 803.4110388740014,
+  "required_controls": [
+    "unchanged actual private theorem proof helper passes",
+    "changed kept definition helper body rejected",
+    "kernel-certified Prop helper owner A to B passes",
+    "non-Prop helper owner A to B rejected",
+    "removed structural recursion helper passes with source-owner certificate",
+    "changed target dependency body rejected/restored unchanged baseline passes",
+    "32769-node shared DAG exact hash/reuse"
+  ],
+  "peak_rss_bytes": 5716590592,
+  "peak_memory_footprint_bytes": 4531225688,
+  "helper_sha256": "95f8773d4aa1343b62c172633d88d8223426c568a6ef376be2bb47150d49cb29",
+  "fixture_sha256": "c4f4aa1b244d43c3a19cd3806980820e7c154d593bf00708ed5632bf5b85247a",
+  "artifacts": [
+    {
+      "path": "policy4-controls-v2/evidence/body-fixture-4.35.0/1797117936913349000-body-fixture-4.35.json",
+      "sha256": "e975023fc3755f40efa83e14086ee7e687df9165254c7c7104202af9616438a6"
+    },
+    {
+      "path": "policy4-controls-v2/evidence/body-fixture-4.35.0/1797117936913349000-body-fixture-4.35.log",
+      "sha256": "9ce1cf8ef9ed7f1fedde5b5ba015f913a62d0e3893f41fe34e6cb0d34f000a6f"
+    },
+    {
+      "path": "policy4-controls-v2/tmp/stage1-removed-source-owner-pa_wj51r/evidence/removed-owner-positive-gate.json",
+      "sha256": "470d19bb44e9a6e3b03c0daed8c08da67abd70c83dc270b15ccaeecdc2cedcec"
+    },
+    {
+      "path": "policy4-controls-v2/tmp/stage1-helper-owner-prop-3bu5zi0c/evidence/kernel-prop-owner-positive-gate.json",
+      "sha256": "b6c5bab61e903d393a92d6d59dcfc0a891c1f7453776f0987bc9a664d213af9d"
+    },
+    {
+      "path": "policy4-controls-v2/tmp/stage1-helper-owner-data-kmvjac2a/evidence/nonprop-owner-negative.json",
+      "sha256": "80b51854269605a5a0db8eb48ea95a712da2ab589a3db9b91e2278435df4c9a3"
+    },
+    {
+      "path": "policy4-controls-v2/tmp/stage1-private-proof-helper-hlwrfbjy/evidence/unchanged-private-proof-positive-gate.json",
+      "sha256": "2df48fd0a9531a2cb83d627d9049c49e69638effb5cb94a3eb78d9438161389b"
+    }
+  ]
+}

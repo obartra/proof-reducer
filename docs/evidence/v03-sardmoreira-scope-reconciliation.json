@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "corpus": "urkud/SardMoreira",
+  "input_commit": "2786449df1be8e744079aec91b2fdc7e9715264b",
+  "compiler": "Lean 4.36.0",
+  "counter": "stage1.leanlean_tokens.count_lean_tokens_in_source",
+  "counter_sha256": "382d71a148b6c29e4b3ac538fc451dd041c63b75b504730a522d93d37f0ddd2c",
+  "comments_docstrings_and_import_commands": "excluded from both outputs using the same counter",
+  "scope_counts": {
+    "closure": {
+      "baseline": 40239,
+      "R010": 35374,
+      "fast": 35169,
+      "R010_saved": 4865,
+      "fast_saved": 5070
+    },
+    "whole_package": {
+      "baseline": 43385,
+      "R010": 36148,
+      "fast": 35943,
+      "R010_saved": 7237,
+      "fast_saved": 7442
+    }
+  },
+  "commands": {
+    "R010": 68,
+    "fast": 69
+  },
+  "extra_commands": [
+    {
+      "module": "SardMoreira.ContDiff",
+      "start": 11664,
+      "end": 12522,
+      "anchors": [
+        "FormalMultilinearSeries.compAlongOrderedFinpartition_sub_compAlongOrderedFinpartition_isBigO"
+      ]
+    }
+  ],
+  "missing_R010_commands": 0,
+  "outside_closure_saved": {
+    "R010": 2372,
+    "fast": 2372
+  },
+  "per_file": [
+    {
+      "module": "SardMoreira",
+      "file": "SardMoreira.lean",
+      "in_closure": false,
+      "baseline": 1,
+      "R010": 1,
+      "fast": 1,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.Chart",
+      "file": "SardMoreira/Chart.lean",
+      "in_closure": true,
+      "baseline": 3888,
+      "R010": 3770,
+      "fast": 3770,
+      "R010_saved": 118,
+      "fast_saved": 118
+    },
+    {
+      "module": "SardMoreira.ChartEstimates",
+      "file": "SardMoreira/ChartEstimates.lean",
+      "in_closure": true,
+      "baseline": 3474,
+      "R010": 3474,
+      "fast": 3474,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.ConstantRank",
+      "file": "SardMoreira/ConstantRank.lean",
+      "in_closure": false,
+      "baseline": 1156,
+      "R010": 136,
+      "fast": 136,
+      "R010_saved": 1020,
+      "fast_saved": 1020
+    },
+    {
+      "module": "SardMoreira.ContDiff",
+      "file": "SardMoreira/ContDiff.lean",
+      "in_closure": true,
+      "baseline": 2571,
+      "R010": 2220,
+      "fast": 2015,
+      "R010_saved": 351,
+      "fast_saved": 556
+    },
+    {
+      "module": "SardMoreira.ContDiffMoreiraHolder",
+      "file": "SardMoreira/ContDiffMoreiraHolder.lean",
+      "in_closure": true,
+      "baseline": 1356,
+      "R010": 1356,
+      "fast": 1356,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.ContinuousMultilinearMap",
+      "file": "SardMoreira/ContinuousMultilinearMap.lean",
+      "in_closure": true,
+      "baseline": 1136,
+      "R010": 951,
+      "fast": 951,
+      "R010_saved": 185,
+      "fast_saved": 185
+    },
+    {
+      "module": "SardMoreira.ImplicitFunction",
+      "file": "SardMoreira/ImplicitFunction.lean",
+      "in_closure": true,
+      "baseline": 2357,
+      "R010": 1290,
+      "fast": 1290,
+      "R010_saved": 1067,
+      "fast_saved": 1067
+    },
+    {
+      "module": "SardMoreira.LebesgueDensity",
+      "file": "SardMoreira/LebesgueDensity.lean",
+      "in_closure": true,
+      "baseline": 5009,
+      "R010": 4182,
+      "fast": 4182,
+      "R010_saved": 827,
+      "fast_saved": 827
+    },
+    {
+      "module": "SardMoreira.LinearAlgebra",
+      "file": "SardMoreira/LinearAlgebra.lean",
+      "in_closure": true,
+      "baseline": 955,
+      "R010": 955,
+      "fast": 955,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.LocalEstimates",
+      "file": "SardMoreira/LocalEstimates.lean",
+      "in_closure": true,
+      "baseline": 1904,
+      "R010": 1645,
+      "fast": 1645,
+      "R010_saved": 259,
+      "fast_saved": 259
+    },
+    {
+      "module": "SardMoreira.MainTheorem",
+      "file": "SardMoreira/MainTheorem.lean",
+      "in_closure": true,
+      "baseline": 6510,
+      "R010": 6510,
+      "fast": 6510,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.MeasureBallSemicontinuous",
+      "file": "SardMoreira/MeasureBallSemicontinuous.lean",
+      "in_closure": true,
+      "baseline": 927,
+      "R010": 875,
+      "fast": 875,
+      "R010_saved": 52,
+      "fast_saved": 52
+    },
+    {
+      "module": "SardMoreira.MeasureComap",
+      "file": "SardMoreira/MeasureComap.lean",
+      "in_closure": true,
+      "baseline": 691,
+      "R010": 691,
+      "fast": 691,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.MeasureNNReal",
+      "file": "SardMoreira/MeasureNNReal.lean",
+      "in_closure": false,
+      "baseline": 82,
+      "R010": 58,
+      "fast": 58,
+      "R010_saved": 24,
+      "fast_saved": 24
+    },
+    {
+      "module": "SardMoreira.NormedSpace",
+      "file": "SardMoreira/NormedSpace.lean",
+      "in_closure": true,
+      "baseline": 265,
+      "R010": 69,
+      "fast": 69,
+      "R010_saved": 196,
+      "fast_saved": 196
+    },
+    {
+      "module": "SardMoreira.OuterMeasureDeriv",
+      "file": "SardMoreira/OuterMeasureDeriv.lean",
+      "in_closure": true,
+      "baseline": 4243,
+      "R010": 3562,
+      "fast": 3562,
+      "R010_saved": 681,
+      "fast_saved": 681
+    },
+    {
+      "module": "SardMoreira.ToMathlib.ContinuousLinearMap",
+      "file": "SardMoreira/ToMathlib/ContinuousLinearMap.lean",
+      "in_closure": true,
+      "baseline": 753,
+      "R010": 753,
+      "fast": 753,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.ToMathlib.ImplicitParametric",
+      "file": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "in_closure": true,
+      "baseline": 2401,
+      "R010": 1502,
+      "fast": 1502,
+      "R010_saved": 899,
+      "fast_saved": 899
+    },
+    {
+      "module": "SardMoreira.UnifDoublingCover",
+      "file": "SardMoreira/UnifDoublingCover.lean",
+      "in_closure": true,
+      "baseline": 602,
+      "R010": 602,
+      "fast": 602,
+      "R010_saved": 0,
+      "fast_saved": 0
+    },
+    {
+      "module": "SardMoreira.Unused",
+      "file": "SardMoreira/Unused.lean",
+      "in_closure": false,
+      "baseline": 1907,
+      "R010": 579,
+      "fast": 579,
+      "R010_saved": 1328,
+      "fast_saved": 1328
+    },
+    {
+      "module": "SardMoreira.UpperLowerSemicontinuous",
+      "file": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "in_closure": true,
+      "baseline": 280,
+      "R010": 50,
+      "fast": 50,
+      "R010_saved": 230,
+      "fast_saved": 230
+    },
+    {
+      "module": "SardMoreira.WithRPowDist",
+      "file": "SardMoreira/WithRPowDist.lean",
+      "in_closure": true,
+      "baseline": 917,
+      "R010": 917,
+      "fast": 917,
+      "R010_saved": 0,
+      "fast_saved": 0
+    }
+  ],
+  "patches": [
+    {
+      "file": "0001-SardMoreira.patch",
+      "R010_sha256": "ffa247621514baef129f0b7dba0a4069234ceb1bed9078a8295ac052f32ff1e0",
+      "fast_sha256": "4c9b9868bd875b84a6637583d93c32a171b63f04d65a3c4d9cbdb16b445a5b0b",
+      "identical": false,
+      "diff_sha256": "7d7a428f5b7b3aeb4de4c52893a66c6841933dbb96bef8e93528f94ad03531c4"
+    },
+    {
+      "file": "0002-SardMoreira-ToMathlib.patch",
+      "R010_sha256": "29542c4a502af3137f900123f5df6012d21334e472df612cb2a6d712303fa239",
+      "fast_sha256": "29542c4a502af3137f900123f5df6012d21334e472df612cb2a6d712303fa239",
+      "identical": true,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "gate_tier": "prior kernel policy; A6 revalidation pending",
+  "timing_pair_label": "current slow path vs merged path, not v0.2 release"
+}

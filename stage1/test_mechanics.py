@@ -18,6 +18,57 @@ from .accounting import account, affected_counts, probe_plan, PROBE_ORDER
 
 
 class MechanicsFixtures(unittest.TestCase):
+    def test_standalone_comparison_restores_trusted_source_only_for_check(self):
+        from .__main__ import compare_with_trusted_challenge
+        from .adapter import PIN434
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);baseline=root/'baseline';candidate=root/'candidate'
+            baseline.mkdir();candidate.mkdir()
+            challenge=baseline/'Challenge.lean';challenge.write_text('theorem proof : True := by sorry\n')
+            original=challenge.read_bytes();calls=[]
+            def compare(result,*args):
+                self.assertEqual((result/'Challenge.lean').read_bytes(),original)
+                calls.append(True)
+                if len(calls)==2:raise ValueError('comparison rejected')
+                return {'passed':True}
+            adapter=SimpleNamespace(pin=PIN434,compare=compare)
+            runner=SimpleNamespace(admit=lambda *a,**k:None,check=lambda *a,**k:None)
+            kwargs=dict(challenge='Challenge',index=[{'module':'Challenge','imports':[]}],
+                        paths={'Challenge':challenge},out=root,runner=runner,tier='full')
+            self.assertTrue(compare_with_trusted_challenge(adapter,candidate,baseline,{}, {},{},**kwargs)['passed'])
+            self.assertFalse((candidate/'Challenge.lean').exists())
+            with self.assertRaisesRegex(ValueError,'comparison rejected'):
+                compare_with_trusted_challenge(adapter,candidate,baseline,{}, {},{},**kwargs)
+            self.assertFalse((candidate/'Challenge.lean').exists())
+            self.assertEqual(challenge.read_bytes(),original)
+            copies=list((root/'comparator-challenge-source').rglob('Challenge.lean'))
+            self.assertEqual(len(copies),2)
+            self.assertTrue(all(p.read_bytes()==original for p in copies))
+
+    def test_unchanged_baseline_report_does_not_invent_a_comparator_or_policy(self):
+        from .__main__ import report
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp);gate={'tier':'kernel','passed':True}
+            report(out,'Fixture',[],{},[],{},{},gate,'No new candidate gate passed',[])
+            saved=json.loads((out/'gate.json').read_text())
+            self.assertEqual(saved,gate)
+            self.assertNotIn('gate_policy',saved)
+            self.assertIn('Comparator: not run (retained baseline; no new candidate comparison)',(out/'REPORT.md').read_text())
+
+    def test_idle_aware_workers_use_madrid_night_and_conservative_unknown_state(self):
+        import datetime
+        from .worker_policy import choose
+        day=datetime.datetime(2026,12,12,12,tzinfo=datetime.timezone.utc)
+        self.assertEqual(choose(idle_seconds=599,now=day,maximum=5,cpu_count=8)['workers'],1)
+        self.assertEqual(choose(idle_seconds=600,now=day,maximum=5,cpu_count=8)['workers'],5)
+        self.assertEqual(choose(idle_seconds=None,now=day,maximum=5,cpu_count=8)['workers'],1)
+        night=datetime.datetime(2026,12,12,0,tzinfo=datetime.timezone.utc)
+        self.assertEqual(choose(idle_seconds=0,now=night,maximum=5,cpu_count=8)['workers'],5)
+        end=datetime.datetime(2026,12,12,7,tzinfo=datetime.timezone.utc)
+        self.assertEqual(choose(idle_seconds=0,now=end,maximum=5,cpu_count=8)['workers'],1)
+        self.assertEqual(choose(idle_seconds=600,now=day,maximum=5,cpu_count=2)['workers'],2)
+
     def test_probe_cli_preserves_configured_floor_and_fifteen_gb_default(self):
         import contextlib
         import io

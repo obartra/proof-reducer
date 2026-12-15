@@ -1,0 +1,44 @@
+{
+  "stage": "general patch-validation baseline correction prepared and pure validated; corrected native/corpus validation pending",
+  "policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+  "policy_changed": false,
+  "cause": "review.emit_patches checks inventory from final result to its byte-identical patched copy, but passed the original source workspace to adapter.compare. Generated helper sets can differ between original and final sources.",
+  "fix": "Compare the patched copy to the already gated final result, matching the inventory certificate and trusted gate. The original-to-final comparison remains in the first candidate gate; all patch source-byte/build/replay/axiom/statement/body checks remain.",
+  "source_files": {
+    "stage1/test_v01.py": "3e4100fc8c0784179e3585c7c4fc887d9aa5994036d87ecf8e45b5de328bd231",
+    "stage1/review.py": "50f0b06458de4ba52a6581b0b669fcfde486aecaa0591535f16a98895ed39f46"
+  },
+  "gate_files_byte_identical_to_passed_five_pin_controls": true,
+  "pure": {
+    "tests": 382,
+    "passed": 365,
+    "native_skipped": 17,
+    "wall_seconds": 2.961
+  },
+  "pure_log": {
+    "artifact": "logs/v3-patch-baseline-v2-pure.log",
+    "sha256": "31035eb9e358bb3ccabfb21232c21795b498c3f6febc3ff3e852a2da7b90f716"
+  },
+  "counterfactual_old_code_expected_failure": {
+    "artifact": "logs/v3-patch-baseline-regression-old-code-rejects.log",
+    "sha256": "81b100591e1c0c4baed81674037701fc164cf6a56ae6d2dbc21ac49eddf8f7b5"
+  },
+  "original_failure_evidence": "unattended-v3-R1-SardMoreira-patch-baseline-failure.json",
+  "old_trial_wall_seconds": 3150.6023130830145,
+  "old_trial_budget_seconds": 14400,
+  "corrected_attempt_execution_budget_seconds": 11249,
+  "clock_accounting": "Original failed attempt and clock retained, its execution charged. New corrected attempt at admission uses only unspent execution allowance; all elapsed time remains charged to unchanged extended R1 phase deadline12:31UTC. No old checkpoint reset or upgrade.",
+  "configs": {
+    "SardMoreira": {
+      "artifact": "services/v3-R1-SardMoreira-v2-config.json",
+      "sha256": "fe4bb0233af5d62ff859b077cb3c0855cbb0f2d29d839cb15f95a210116cfb6d"
+    },
+    "full-native": {
+      "artifact": "services/v3-R1-full-native-v2-config.json",
+      "sha256": "10db22a5ea52d351f9188e49a75917122c773f86b7ee6c451e64554e650b6dfd"
+    }
+  },
+  "queue": "Unchanged active zeta v1, corrected fresh Sard v2, full native v2; immutable v1 executor/config/runtime retained",
+  "native_correction_accepted": false,
+  "release_ready": false
+}
