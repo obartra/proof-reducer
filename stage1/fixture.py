@@ -1029,8 +1029,12 @@ class StandaloneFixture(unittest.TestCase):
         for receipt in sorted((out/'evidence').glob('gate-*.json')):
             value=json.loads(receipt.read_text())
             if not value.get('passed'):rejected.append(value)
+        diagnostic={'gate':gate,'rejected_candidate_gates':rejected,'stdout':proc.stdout,'stderr':proc.stderr}
+        for rel in ['plan.json','module-plan.json','checkpoint.json','evidence/search-fallback.json']:
+            path=out/rel
+            diagnostic[rel]=json.loads(path.read_text()) if path.exists() else None
         self.assertEqual(actual.strip(), "theorem proof : True := True.intro",
-                         json.dumps({'rejected_candidate_gates':rejected,'plan':json.loads((out/'plan.json').read_text()),'stdout':proc.stdout,'stderr':proc.stderr},sort_keys=True))
+                         json.dumps(diagnostic,sort_keys=True))
 
 
 @unittest.skipUnless(os.getenv("STAGE1_TEST_STREAM") == "1" and shutil.which("lake"),
