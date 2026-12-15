@@ -124,3 +124,31 @@ owner/Prop authority remain unchanged. No kernel-result cache is permitted.
 Small internal scratch remains unused; the observed setup residual gives no
 reason to activate it. v0.5.0 remains held. The report-only transaction experiment
 stays behind its explicit flag, with no default promotion or acceptance claim.
+
+
+## Root-only compiled analysis experiment
+
+The opt-in `report --fast --root-analysis` prototype reads complete root-package compiled declarations, but emits only needed dependency name/owner metadata. It does not traverse dependency bodies or import an environment to index declarations or construct the root cone. It still uses the byte-identical authenticated source parser, compiled to a native helper, with the complete imported syntax environment. Parsing is restricted to root source commands; imported notation and scoped syntax remain authoritative. The prototype therefore does not yet eliminate the parser's dependency-environment load.
+
+The minimal cone is supported only when compiled imports contain no dependency-to-root back edge and dependency declarations do not overlap root declaration keys. Unsupported overlaps fail closed and require ordinary analysis. Shared theorem ownership within root modules uses compiled import order and the existing duplicate-theorem resolution rule. Root term edges are reused without changing reference closure. The new flag is rejected for trimming, full reports and SQLite batching. It is checkpoint-bound and leaves the default path unchanged.
+
+Pure boundary controls pass. Native controls compare authentic imported inventories, the root-key cone, full mapping/reference/index/compiled-edge objects, and final candidate source spans on all five pins. Corpus before/after measurements and candidate equality are still pending. No speed improvement or new accepted removal is claimed. Both helper compilation and actual analysis steps must be reported; cached compilation, dedicated analysis caches and uncontrolled OS page caches are separate conditions.
+
+
+The first root-only corpus profiles stopped on shared theorem realizations stored in both root and dependency modules. Successful ordinary cold/warm cells are retained as validation references. The next collector certifies canonical ownership and target reachability from compiled data in one bounded process. It traverses dependency proof bodies transiently, without importing an environment or serializing a dependency body index. The source parser still imports syntax dependencies. Optimized corpus retries retain their original clocks and storage origins; complete analysis objects and source spans must agree before any speed claim. No end-to-end benefit is established yet.
+
+The compiled-parser attempt subsequently failed on both corpora because an imported external declaration had no interpreter implementation in that executable. The next prototype restores the existing interpreted `ReferenceSyntax.lean` path, preserving imported syntax and command extents. Five-pin controls and corpus retries must pass before promotion. Original clocks, cache evidence and failures are retained.
+
+
+## Root compiled-data report observations, 15 December 2026
+
+The report-only prototype preserves complete mapping, reference, index and root-edge objects, plus every compared candidate-plan field and source span: 69 SardMoreira candidates and 502 zeta23 candidates. These are unverified reports, not new removal acceptance. Five-pin native equivalence controls pass.
+
+| Corpus | Ordinary cold / warm (s) | Root collector cold / warm (s) | Root cold / warm peak RSS (GB) | Root cold / warm committed footprint (GB) |
+| --- | ---: | ---: | ---: | ---: |
+| SardMoreira, Lean 4.36 | 220.313 / 146.253 | 145.835 / 51.419 | 7.914 / 8.576 | 2.774 / 2.775 |
+| zeta23, Lean 4.33 RC2 | 487.418 / 325.325 | 158.348 / 57.389 | 8.739 / 8.756 | 3.060 / 3.066 |
+
+These are whole supervised report commands, decimal GB. The under-60-second Sard goal is met only warm; its cold report misses. The under-five-minute zeta goal is observed cold and warm. There is one observation per cell, no repeatability or speedup-multiple claim. Analysis caches start empty for cold cells; warm cells reuse their own cold cache. Inputs were already compiled and unpruned. SDKs are shared/excluded and OS page cache is uncontrolled. Successful ordinary cells were retained by artifact hashes after two infrastructure corrections; original two-hour corpus clocks and storage origins/highwaters include the failures and downtime. Cold includes helper compilation.
+
+The collector reads compiled data in one process, retains only root index/reference records and minimal dependency metadata, and traverses dependency proof bodies transiently to certify exact reachability and shared theorem ownership. It does not import an environment. The authentic interpreted source parser still imports dependencies for syntax, and dominates remaining warm time and memory. Default analysis remains unchanged. Per-command wall and peak observations, overlapping nested analysis measurements, cache limitations and hashes are in [the evidence](evidence/unattended-takeover-root-analysis-results.json). Do not add nested walls or peaks.
