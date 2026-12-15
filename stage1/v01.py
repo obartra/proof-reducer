@@ -643,6 +643,7 @@ class Pipeline:
         targets, config = target_spec(','.join(self.args.target), root)
         adapter = adapter_for(root, runner, config, targets, 'kernel', 'v0.1 kernel-tier command')
         adapter.kernel_batch=getattr(self.args,'merged',False)
+        adapter.kernel_max_workers=self.args.jobs
         if not (root/'lake-manifest.json').exists():
             adapter.run(root, 'dependencies', '--keep-toolchain', 'update')
         # Lake fetches pinned dependencies automatically; cache failure is an

@@ -126,6 +126,23 @@ class MergedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'omitted required module'):
                 adapter.kernel_replay(root,dict(t='A.B'),paths)
 
+    def test_replay_honors_requested_cap_even_when_idle_allows_five(self):
+        from .adapter import Lean433
+        from unittest.mock import Mock, patch
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'A.lean').write_text('')
+            adapter=Lean433.__new__(Lean433);adapter.kernel_batch=True;adapter.fresh_kernel_replay=False
+            adapter.kernel_max_workers=1;adapter.evidence=root;adapter.serial=0
+            adapter.runner=Mock(peak_footprint_bytes=2**30)
+            (root/'replay.log').write_text('replaying A\n')
+            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
+                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
+            with patch('stage1.worker_policy.choose',return_value={'workers':5}), patch('stage1.worker_policy.sample_idle',return_value=1000):
+                _,rows=adapter.kernel_replay(root,dict(t='A'),{'A':root/'A.lean'})
+            self.assertEqual(rows[0]['parallelism']['workers'],1)
+            self.assertEqual(rows[0]['parallelism']['requested_maximum_workers'],1)
+            self.assertIn('LEAN_NUM_THREADS=1',adapter.run.call_args.args)
+
     def test_replay_worker_admission_refuses_unmeasured_or_oversized_worker(self):
         from .replay_budget import choose_workers
         for samples in [[],[0],[25*2**30]]:

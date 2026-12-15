@@ -355,8 +355,10 @@ class Lean434(Lean435):
                 samples.append(footprint or pilot['peak_rss_bytes'])
             measured=getattr(self.runner,'peak_footprint_bytes',0)
             from .worker_policy import choose, sample_idle
-            idle_cap=choose(idle_seconds=sample_idle())
-            decision=choose_workers(samples,measured,idle_cap['workers'])
+            idle_cap=choose(idle_seconds=sample_idle(),maximum=int(os.getenv('PROOF_REDUCER_IDLE_MAX_WORKERS','5')))
+            requested=min(idle_cap['workers'],getattr(self,'kernel_max_workers',5))
+            decision=choose_workers(samples,measured,requested)
+            decision['requested_maximum_workers']=getattr(self,'kernel_max_workers',5)
             decision['idle_admission']=idle_cap
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
             receipt=self.run(root,'kernel-replay','env','env',f"LEAN_NUM_THREADS={decision['workers']}",'leanchecker','-v',*required)
