@@ -14,6 +14,84 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_compiler_attributes_require_exact_lean_declaration_and_ranges(self):
+        from .decorated import certify
+        import copy, hashlib
+        raw=b'@[inline] def unused : Nat := 0\n'
+        c=dict(id=0,module='M',start=0,end=len(raw),source_sha256=hashlib.sha256(raw).hexdigest())
+        row=dict(id=0,parsed=True,nodes=[
+            dict(kind='Lean.Parser.Command.declaration',start=0,end=len(raw.rstrip())),
+            dict(kind='Lean.Parser.Command.definition',start=10,end=len(raw.rstrip())),
+            dict(kind='Lean.Parser.Term.attributes',start=0,end=9)])
+        self.assertTrue(certify(c,raw,row))
+        for mutate in [lambda r:r.update(parsed=False),lambda r:r.update(id=1),
+                       lambda r:r['nodes'][0].update(start=1),
+                       lambda r:r['nodes'].append(copy.deepcopy(r['nodes'][0])),
+                       lambda r:r['nodes'][1].update(kind='Lean.Parser.Command.instance'),
+                       lambda r:r['nodes'][2].update(end=8),
+                       lambda r:r.update(nodes=r['nodes'][:2])]:
+            bad=copy.deepcopy(row);mutate(bad)
+            self.assertFalse(certify(c,raw,bad))
+        with self.assertRaisesRegex(ValueError,'source differs'):
+            certify(c,raw+b' ',row)
+
+    def test_compiler_attribute_doc_comment_needs_native_doc_extent(self):
+        from .decorated import certify
+        import hashlib, copy
+        prefix=b'/-- A documented definition. --/\n'
+        raw=prefix+b'@[inline] def unused : Nat := 0\n';a=len(prefix)
+        c=dict(id=0,start=0,end=len(raw),source_sha256=hashlib.sha256(raw).hexdigest())
+        row=dict(id=0,parsed=True,nodes=[
+            dict(kind='Lean.Parser.Command.declaration',start=0,end=len(raw.rstrip())),
+            dict(kind='Lean.Parser.Command.docComment',start=0,end=a-1),
+            dict(kind='Lean.Parser.Command.definition',start=a+10,end=len(raw.rstrip())),
+            dict(kind='Lean.Parser.Term.attributes',start=a,end=a+9)])
+        self.assertTrue(certify(c,raw,row))
+        for mutate in [lambda r:r['nodes'].pop(1),
+                       lambda r:r['nodes'][1].update(start=1),
+                       lambda r:r['nodes'][1].update(end=a+1)]:
+            bad=copy.deepcopy(row);mutate(bad);self.assertFalse(certify(c,raw,bad))
+
+    def test_compiler_attribute_shortlist_does_not_lift_registered_or_cone_protections(self):
+        from .decorated import potential
+        import copy
+        c=dict(id=0,bucket='syntax_attribute_scoped_initialize',attribute_or_wrapper=True,
+               records=[0],cone_keys=[])
+        m=dict(commands=[c],records=[dict(in_cone=False,already_removed=False)])
+        self.assertEqual(potential(m),{0})
+        for key,value in [('attribute_reference',True),('invalid_metadata',True),
+                          ('deriving',True),('cone_keys',[['live']]),('bucket','instance')]:
+            bad=copy.deepcopy(m);bad['commands'][0][key]=value
+            self.assertFalse(potential(bad))
+        for key in ['in_cone','already_removed']:
+            bad=copy.deepcopy(m);bad['records'][0][key]=True
+            self.assertFalse(potential(bad))
+
+    def test_compiler_attribute_promotion_still_obeys_all_retained_references(self):
+        from .decorated import promote, potential
+        import hashlib
+        for attr,allowed in [('inline',True),('expose',True),('specialize',True),
+                             ('inline, expose',True),('csimp',False),('simp',False),
+                             ('extern "x"',False),('local inline',False),
+                             ('specialize n',False),('custom',False)]:
+            raw=('@['+attr+'] def unused : Nat := 0\n').encode();end=len(('@['+attr+']').encode())
+            c=dict(id=0,module='M',start=0,end=len(raw),source_sha256=hashlib.sha256(raw).hexdigest(),
+                   records=[0],cone_keys=[],aliases=['M'],attribute_or_wrapper=True,
+                   bucket='syntax_attribute_scoped_initialize',reason='blanket protection')
+            m=dict(commands=[c],records=[dict(in_cone=False,already_removed=False,key=['unused'])],edits=[])
+            row=dict(id=0,parsed=True,nodes=[
+                dict(kind='Lean.Parser.Command.declaration',start=0,end=len(raw.rstrip())),
+                dict(kind='Lean.Parser.Command.definition',start=end+1,end=len(raw.rstrip())),
+                dict(kind='Lean.Parser.Term.attributes',start=0,end=end)])
+            result=promote(m,{'M':raw},{0:row},potential(m))
+            self.assertEqual(result['parser_certified'],[0] if allowed else [],attr)
+            if allowed:
+                self.assertEqual(len(m['edits']),1)
+                self.assertEqual(candidate_ids(m,{'references':[]})[0],{0})
+                for kind in ['source','compiled_term','unresolved_lexical_reference']:
+                    self.assertFalse(candidate_ids(m,{'references':[dict(consumer=None,producer=0,kind=kind)]})[0])
+            else:self.assertFalse(m['edits'])
+
     def test_inventory_analysis_cache_binds_source_dependency_artifacts_and_gate(self):
         from .compiled_cache import save,load
         from unittest.mock import Mock
@@ -298,7 +376,7 @@ class NativeMergedTests(unittest.TestCase):
         (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
         (source/'lakefile.toml').write_text('name="Fixture"\ndefaultTargets=["Fixture"]\n[[lean_lib]]\nname="Fixture"\nglobs=["Fixture.*"]\n')
         (source/'Fixture').mkdir()
-        (source/'Fixture/A.lean').write_text('def needed : Nat := 0\ntheorem unusedA : True := .intro\n'
+        (source/'Fixture/A.lean').write_text('@[inline] def needed : Nat := 0\n/-- An unused compiler-decorated declaration. -/\n@[inline] def unusedInline : Nat := 17\ntheorem unusedA : True := .intro\n'
             'namespace FixtureNotation\nscoped notation "fixtureNat" => (0 : Nat)\nend FixtureNotation\n'
             'open scoped FixtureNotation\ntheorem unusedScoped : fixtureNat = 0 := rfl\n'
             'def unusedWithGo (n : Nat) : Nat := go n\nwhere\n'
@@ -334,6 +412,9 @@ class NativeMergedTests(unittest.TestCase):
         self.assertTrue(inventory['passed']);self.assertTrue(inventory['before_gate'])
         for row in inventory['modules']:
             self.assertIn('.olean',row['outputs']);self.assertIn('.ilean',row['outputs'])
+        self.assertNotIn('unusedInline',(merged/'Fixture/A.lean').read_text())
+        planned=json.loads((Path(c['passes']['compiled-plan']['path'])/'plan.json').read_text())
+        self.assertTrue(planned['compiler_attributes']['parser_certified'])
         self.assertNotIn('unusedA',(merged/'Fixture/A.lean').read_text())
         self.assertNotIn('unusedWithGo',(merged/'Fixture/A.lean').read_text())
         self.assertNotIn('unusedScoped',(merged/'Fixture/A.lean').read_text())

@@ -194,6 +194,9 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     aggressive_kinds = potential(mapping, live_sources) if aggressive else {}
     wanted={c['id'] for c in mapping['commands'] if c['bucket']=='deletable'}
     wanted.update(aggressive_kinds)
+    from .decorated import potential as decorated_potential, promote as promote_decorated
+    decorated_ids = decorated_potential(mapping)
+    wanted.update(decorated_ids)
     wanted.update(e['consumer'] for e in refs['references'] if
                   e['kind']=='unresolved_lexical_reference' and e['consumer'] is not None)
     request=out/'syntax-request.json';output=out/'syntax-output.json'
@@ -204,6 +207,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     syntax_receipt=runner.run('parse-merged-source',['lake','env','lean','--run',str(syntax_helper),str(request),str(output)],root)
     syntax={r['id']:r for r in load(output)}
     if set(syntax)!=wanted:raise ValueError('merged parser command coverage differs')
+    compiler_attributes = promote_decorated(mapping, live_sources, syntax, decorated_ids)
     refs=graph(mapping,live_sources,live_paths,root,runner=runner,
         imports={r['module']:r['imports'] for r in live_index},generation_guard=False,syntax=syntax)
     if mode=='stream':
@@ -233,6 +237,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            owners=owners, config=config, packages_dir=str(packages), closure=sorted(closure),
            module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
            command_ids=sorted(ids), compiled_reference_edges=len(extra),
+           compiler_attributes=compiler_attributes,
            only=only, category_policy=CATEGORY_POLICY,
            category_counts=counts(mapping, ids), mapped_category_counts=counts(mapping),
            category_scope='authenticated mapped source commands; counts do not inventory unmapped examples or diagnostic commands',

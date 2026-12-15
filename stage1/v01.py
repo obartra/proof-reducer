@@ -420,6 +420,8 @@ class Pipeline:
             identity.update(command=getattr(args,'command','trim'),keep=self.keep_names,
                             emit_patches=str(getattr(args,'emit_patches',None)))
         if getattr(args,'merged',False) or getattr(args,'fast',False):
+            from .decorated import POLICY as DECORATED_POLICY
+            identity['compiler_attribute_policy'] = DECORATED_POLICY
             identity.update(strategy='merged',analysis_only=getattr(args,'fast',False),
                             stream_threshold=getattr(args,'stream_threshold',64))
         if getattr(args,'only',None):
