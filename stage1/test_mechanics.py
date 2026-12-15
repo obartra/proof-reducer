@@ -18,6 +18,34 @@ from .accounting import account, affected_counts, probe_plan, PROBE_ORDER
 
 
 class MechanicsFixtures(unittest.TestCase):
+    def test_standalone_comparison_restores_trusted_source_only_for_check(self):
+        from .__main__ import compare_with_trusted_challenge
+        from .adapter import PIN434
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);baseline=root/'baseline';candidate=root/'candidate'
+            baseline.mkdir();candidate.mkdir()
+            challenge=baseline/'Challenge.lean';challenge.write_text('theorem proof : True := by sorry\n')
+            original=challenge.read_bytes();calls=[]
+            def compare(result,*args):
+                self.assertEqual((result/'Challenge.lean').read_bytes(),original)
+                calls.append(True)
+                if len(calls)==2:raise ValueError('comparison rejected')
+                return {'passed':True}
+            adapter=SimpleNamespace(pin=PIN434,compare=compare)
+            runner=SimpleNamespace(admit=lambda *a,**k:None,check=lambda *a,**k:None)
+            kwargs=dict(challenge='Challenge',index=[{'module':'Challenge','imports':[]}],
+                        paths={'Challenge':challenge},out=root,runner=runner,tier='full')
+            self.assertTrue(compare_with_trusted_challenge(adapter,candidate,baseline,{}, {},{},**kwargs)['passed'])
+            self.assertFalse((candidate/'Challenge.lean').exists())
+            with self.assertRaisesRegex(ValueError,'comparison rejected'):
+                compare_with_trusted_challenge(adapter,candidate,baseline,{}, {},{},**kwargs)
+            self.assertFalse((candidate/'Challenge.lean').exists())
+            self.assertEqual(challenge.read_bytes(),original)
+            copies=list((root/'comparator-challenge-source').rglob('Challenge.lean'))
+            self.assertEqual(len(copies),2)
+            self.assertTrue(all(p.read_bytes()==original for p in copies))
+
     def test_unchanged_baseline_report_does_not_invent_a_comparator_or_policy(self):
         from .__main__ import report
         with tempfile.TemporaryDirectory() as tmp:

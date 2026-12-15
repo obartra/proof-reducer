@@ -1033,6 +1033,7 @@ class StandaloneFixture(unittest.TestCase):
         for rel in ['plan.json','module-plan.json','checkpoint.json','evidence/search-fallback.json']:
             path=out/rel
             diagnostic[rel]=json.loads(path.read_text()) if path.exists() else None
+        diagnostic['comparator_logs']={path.name:path.read_text()[-8000:] for path in (out/'evidence').glob('*comparator-434.log')}
         self.assertEqual(actual.strip(), "theorem proof : True := True.intro",
                          json.dumps(diagnostic,sort_keys=True))
 

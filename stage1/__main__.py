@@ -133,6 +133,29 @@ def challenge_closure(challenge, index):
     return protected
 
 
+def compare_with_trusted_challenge(adapter, result, baseline, owners, trusted, gate,
+                                   *, challenge, index, paths, out, runner, tier):
+    """Supply the frozen challenge source to every standalone comparison."""
+    transient=[]
+    try:
+        if adapter.pin == PIN434 and tier != 'kernel' and result != baseline and challenge:
+            for module in challenge_closure(challenge,index):
+                if module not in paths:continue
+                original=paths[module]
+                path=result/original.relative_to(baseline)
+                if not path.exists():
+                    path.parent.mkdir(parents=True,exist_ok=True)
+                    copy_file(original,path,runner)
+                    transient.append(path)
+        return adapter.compare(result,baseline,owners,trusted,gate)
+    finally:
+        for path in transient:
+            # Preserve each generated copy separately, including on failure.
+            held=out/'comparator-challenge-source'/str(time.time_ns())/path.relative_to(result)
+            held.parent.mkdir(parents=True,exist_ok=True)
+            path.rename(held)
+
+
 def check_inventory(baseline, candidate, selected):
     """Audit the reported before/after declaration set against compiled artifacts."""
     gone_modules = {edit.module for edit in selected if edit.whole}
@@ -633,33 +656,14 @@ def trim(args):
         def publish(result, result_gate, fallback):
             nonlocal selected, module_edits
             checkpoint("comparator")
-            transient_challenge = []
             try:
-                # The 4.34 standalone CLI reads the trusted challenge source.
-                # Supply it only during comparison, then move this generated
-                # copy back out of the published tree. The baseline stays intact.
-                if adapter.pin == PIN434 and args.tier != "kernel" and result != baseline and challenge:
-                    for mod in challenge_closure(challenge, index):
-                        if mod not in full_modules:
-                            continue
-                        original = full_modules[mod]
-                        path = result / original.relative_to(baseline)
-                        if not path.exists():
-                            path.parent.mkdir(parents=True, exist_ok=True)
-                            copy_file(original, path, runner)
-                            transient_challenge.append(path)
-                result_gate = adapter.compare(result, baseline, owners, trusted, result_gate)
+                result_gate = compare_with_trusted_challenge(adapter,result,baseline,owners,trusted,result_gate,
+                    challenge=challenge,index=index,paths=full_modules,out=out,runner=runner,tier=args.tier)
             except (BudgetExceeded, CommandFailed, ValueError, OSError) as exc:
                 fallback = f"Published the verified unpruned copy after Comparator failed. {exc}"
                 selected, module_edits = [], []
                 result = baseline
                 result_gate = {**trusted, "comparator": {"status": "failed", "reason": str(exc)}}
-            finally:
-                for path in transient_challenge:
-                    # Preserve the temporary source copy outside every candidate.
-                    held = out / "comparator-challenge-source" / path.relative_to(out)
-                    held.parent.mkdir(parents=True, exist_ok=True)
-                    path.rename(held)
             if args.cleanup_failed_candidates:
                 for scratch in (out / "candidate", out / "module-candidate"):
                     if scratch.exists() and scratch != result:
@@ -731,7 +735,8 @@ def trim(args):
                                     if module_paths[mod].is_file()]), proposed_modules, body_expected)
                     module_gate = adapter.gate(module_candidate, surviving, owners, versions,
                                                baseline=trusted, builds=builds, inventory_audit=body_inventory)
-                    module_gate = adapter.compare(module_candidate, baseline, owners, trusted, module_gate)
+                    module_gate = compare_with_trusted_challenge(adapter,module_candidate,baseline,owners,trusted,module_gate,
+                        challenge=challenge,index=index,paths=full_modules,out=out,runner=runner,tier=args.tier)
                     atomic(evidence / "module-pass-gate.json", module_gate)
                     copies["module_candidate_allocated_after_gate"] = allocated_bytes(module_candidate)
                 module_edits = proposed_modules
@@ -867,7 +872,8 @@ def trim(args):
                                 body_inventory = exact_check(scoped_index, adapter.index(candidate, candidate_modules), active, body_expected)
                                 last_gate = adapter.gate(candidate, candidate_modules, owners, versions,
                                                          baseline=trusted, builds=builds, inventory_audit=body_inventory)
-                                last_gate = adapter.compare(candidate, baseline, owners, trusted, last_gate)
+                                last_gate = compare_with_trusted_challenge(adapter,candidate,baseline,owners,trusted,last_gate,
+                                    challenge=challenge,index=index,paths=full_modules,out=out,runner=runner,tier=args.tier)
                             atomic(evidence / f"gate-{ident}.json", last_gate)
                         else:
                             atomic(evidence / f"build-{ident}.json", {"passed": True, "build": builds})
