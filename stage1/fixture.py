@@ -1030,7 +1030,7 @@ class StandaloneFixture(unittest.TestCase):
             value=json.loads(receipt.read_text())
             if not value.get('passed'):rejected.append(value)
         self.assertEqual(actual.strip(), "theorem proof : True := True.intro",
-                         json.dumps({'rejected_candidate_gates':rejected,'stdout':proc.stdout,'stderr':proc.stderr},sort_keys=True))
+                         json.dumps({'rejected_candidate_gates':rejected,'plan':json.loads((out/'plan.json').read_text()),'stdout':proc.stdout,'stderr':proc.stderr},sort_keys=True))
 
 
 @unittest.skipUnless(os.getenv("STAGE1_TEST_STREAM") == "1" and shutil.which("lake"),
