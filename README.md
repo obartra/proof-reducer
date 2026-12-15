@@ -49,18 +49,24 @@ owner, or disappear, only with kernel proposition certificates for every
 present side. Data definitions, data instances and their computational helpers
 remain exact. Pinned dependencies are outside the body-hash domain; stock
 replay, the full axiom audit and exact target statements remain mandatory.
-All eight revision-6 native component methods pass on all five pins, and fresh
+Nine revision-6 component methods now pass on every one of the five pins,
+including isolated duplicate-name environments and data-change rejection.
 Batteries validation accepts all 13 planned source-command removals.
-Original-plan SardMoreira accepts all 69 commands at the candidate gate;
-independent patch validation needs a corrected inventory-baseline pairing.
-One-worker zeta23 replay stayed within memory but exhausted its four-hour
-wall budget; it has no complete gate result. Corrected SardMoreira patch
-validation, full native suites and public CI remain pending. Earlier-policy
-passes retain their original scope.
-[Preparation and validation scope](docs/evidence/unattended-v3-R1-preparation.json).
-[Five-pin controls](docs/evidence/unattended-v3-R1-five-pin-components.json) and
-[Batteries kernel result](docs/evidence/unattended-v3-R1-Batteries-kernel-pass.json).
-V0.3.0 and fast-default promotion await the required results. See
+SardMoreira accepts all 69 original commands, including independently checked
+emitted patches. These confirm the scoped savings above under the current policy.
+Zeta23 completed stock replay in 2,836 seconds at one worker, then encountered
+an infrastructure error when the identity auditor combined independent modules.
+The corrected audit is running in a new output, with its original ten-hour
+clock preserved. No complete Zeta23 gate result is claimed.
+The five full native suites passed on the preceding frozen revision; final
+entrypoint validation and all seven public CI jobs remain pending for the
+prepared context-loader and default-path changes. Earlier-policy receipts
+retain their original scope.
+[Five-pin context controls](docs/evidence/unattended-takeover-five-pin-context-controls.json),
+[Batteries kernel result](docs/evidence/unattended-v3-R1-Batteries-kernel-pass.json), and
+[SardMoreira kernel and patch result](docs/evidence/unattended-v3-R1-SardMoreira-kernel-patch-pass.json).
+V0.3.0 awaits the required native and public CI results; the working default
+change remains under validation. See
 [the gate](docs/GATE.md).
 
 The [recall pool](docs/evidence/v03-leaner-only-recall-pool.json) preserves all
@@ -119,9 +125,9 @@ analysis-fixture and pure-test coverage; current full kernel validation remains
 blocked, so no new internal-only patch is presented as accepted.
 
 
-The working branch adds an analysis-only first look and an experimental merged
-candidate path. They are being compared with the original path before changing
-the default:
+The working branch prepares the merged candidate path as the `trim` default.
+Its entrypoint and independent-module audit validation are still pending;
+v0.3.0 has not been released. The original path remains available explicitly:
 
 ```sh
 proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast

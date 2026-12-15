@@ -3,6 +3,34 @@ import copy,json,tempfile,unittest
 from pathlib import Path
 from .dependency_audit import compare_snapshots,read_snapshot
 
+class AuditContextPlanningTests(unittest.TestCase):
+    def row(self,module,imports=(),names=()):
+        return dict(module=module,imports=list(imports),declarations=[dict(key=[n],canonical_module=module) for n in names])
+    def test_independent_duplicate_names_never_coimport_or_steal_target(self):
+        from .audit_contexts import plan_contexts
+        rows=[self.row('Data',names=['payload']),self.row('Solution',['Data'],['target']),
+              self.row('Challenge',names=['payload','target']),self.row('Other',['Data'],['spare'])]
+        groups=plan_contexts(rows,['Challenge','Solution','Data','Other'],{'target':'Solution'})
+        self.assertEqual(len(groups),2)
+        main=next(g for g in groups if g['targets'])
+        self.assertEqual(main['targets'],['target']);self.assertNotIn('Challenge',main['closure'])
+        self.assertTrue({'Data','Other','Solution'}<=set(main['closure']))
+        self.assertEqual(next(g for g in groups if 'Challenge' in g['modules'])['targets'],[])
+    def test_real_collision_inside_one_import_closure_still_fails(self):
+        from .audit_contexts import plan_contexts
+        rows=[self.row('A',names=['payload']),self.row('B',['A'],['payload','target'])]
+        with self.assertRaisesRegex(ValueError,'internally ambiguous'):
+            plan_contexts(rows,['A','B'],{'target':'B'})
+    def test_missing_context_metadata_never_drops_a_module(self):
+        from .audit_contexts import plan_contexts
+        with self.assertRaisesRegex(ValueError,'lacks compiled module'):
+            plan_contexts([self.row('A',names=['target'])],['A','Missing'],{'target':'A'})
+    def test_shared_import_has_one_canonical_owner(self):
+        from .audit_contexts import plan_contexts
+        a=self.row('A',names=['payload']);b=self.row('B',['A'],['target'])
+        b['declarations'].append(dict(key=['payload'],canonical_module='A'))
+        self.assertEqual(len(plan_contexts([a,b],['A','B'],{'target':'B'})),1)
+
 class DependencyAuditTests(unittest.TestCase):
     def baseline(self):
         return {'header':{'targets':['target']},'declarations':{('payload',):{'name':'payload','kind':'definition','protected':True,'identity_sha256':'old'}},'axioms':[]}
@@ -30,6 +58,38 @@ class DependencyAuditTests(unittest.TestCase):
     def parse(self,rows):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'snapshot.jsonl';p.write_text(''.join(json.dumps(r)+'\n' for r in rows));return read_snapshot(p)
+    def context_reference_fixture(self):
+        rows=[dict(module='Shared',imports=[],declarations=[dict(key=['gone'],canonical_module='Shared')]),
+              dict(module='A',imports=['Shared'],declarations=[dict(key=['target'],canonical_module='A')]),
+              dict(module='B',imports=['Shared'],declarations=[dict(key=['target'],canonical_module='B')])]
+        return dict(passed=True,compiled_context_modules=rows,generated_changes=[],retained_helpers=[],
+                    retained_helper_modules=[],removed_source_owners=[dict(module='Shared')],
+                    reference_modules=['Shared','A','B'])
+    def test_isolated_reference_certificates_must_cover_every_context(self):
+        from unittest.mock import patch
+        from .dependency_audit import audit_pair
+        inventory=self.context_reference_fixture()
+        def checked(*args):
+            return dict(passed=True,protected_declarations=0,axioms=[],
+                        baseline=dict(removed_owner_affected_modules=['Shared','A']))
+        with patch('stage1.dependency_audit._audit_pair_single',side_effect=checked):
+            with self.assertRaisesRegex(ValueError,'kept-reference coverage differs'):
+                audit_pair(None,'candidate','baseline',{'target':'A'},inventory)
+    def test_all_isolated_reference_checks_run_and_target_owner_stays_fixed(self):
+        from unittest.mock import patch
+        from .dependency_audit import audit_pair
+        calls=[]
+        def checked(adapter,root,baseline,owners,inventory):
+            calls.append((owners,inventory['reference_modules'],inventory['removed_source_owners']))
+            return dict(passed=True,protected_declarations=0,axioms=[],
+                        baseline=dict(removed_owner_affected_modules=inventory['reference_modules']))
+        with patch('stage1.dependency_audit._audit_pair_single',side_effect=checked):
+            result=audit_pair(None,'candidate','baseline',{'target':'A'},self.context_reference_fixture())
+        self.assertTrue(result['passed']);self.assertEqual(len(calls),2)
+        self.assertEqual([c[0] for c in calls],[{'target':'A'},{}])
+        self.assertEqual({m for c in calls for m in c[1]},{'A','B','Shared'})
+        self.assertTrue(all(c[2]==[dict(module='Shared')] for c in calls))
+
     def test_streamed_hashes_are_sha256(self):self.assertEqual(len(self.parse(self.rows())['declarations'][('target',)]['identity_sha256']),64)
     def test_incomplete_stream_rejected(self):
         with self.assertRaisesRegex(ValueError,'incomplete'):self.parse(self.rows()[:-1])
@@ -333,6 +393,49 @@ unsafe def main (args : List String) : IO Unit := do
         arg=digest(['expression-v1','nat',count-1,[]])
         expected=digest(['expression-v1','app',None,[fn,arg]])
         self.assertEqual(parsed['declarations'][('target',)]['value_sha256'],[expected])
+
+    def test_independent_modules_with_duplicate_names_keep_separate_kernel_contexts(self):
+        from .adapter import PIN,adapter_for
+        from .dependency_audit import audit_pair
+        from .runtime import Runner,atomic
+        root=Path(tempfile.mkdtemp(prefix='stage1-independent-contexts-')).resolve()
+        evidence=root/'evidence';evidence.mkdir();baseline=root/'baseline';baseline.mkdir()
+        (baseline/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
+        (baseline/'lakefile.toml').write_text('name="Contexts"\ndefaultTargets=["A","B"]\n[[lean_lib]]\nname="A"\n[[lean_lib]]\nname="B"\n')
+        def source(value,proof='True',helper='payload'):
+            return f'def payload : Nat := {value}\ndef payload.helper : Nat := {helper}\ntheorem payload.proof : {proof} := by trivial\ntheorem target : payload = payload := rfl\n'
+        (baseline/'A.lean').write_text(source(7));(baseline/'B.lean').write_text(source(8))
+        runner=Runner(evidence,1200);runner.run('build-independent-baseline',['lake','build'],baseline)
+        adapter=adapter_for(baseline,runner,None,['target'],'kernel')
+        _,modules,_,_=adapter.discover(baseline)
+        # These are deliberately independent environments. Read each actual
+        # compiled inventory separately, just as the corpus challenge reader
+        # does; co-importing them would fail before the audit under test.
+        index=[]
+        for module,path in sorted(modules.items()):
+            index.extend(adapter.index(baseline,{module:path}))
+        inventory=dict(passed=True,generated_changes=[],removed_source_owners=[],reference_modules=[],
+            actually_removed_keys=[],planned_removed_keys=[],retained_helper_modules=['A','B'],
+            retained_helpers=[dict(key=['payload','helper'],source_key=['payload']),dict(key=['payload','proof'],source_key=['payload'])],
+            compiled_context_modules=[dict(module=r['module'],imports=r['imports'],declarations=r['declarations']) for r in index])
+        import shutil
+        candidate=root/'candidate';shutil.copytree(baseline,candidate)
+        (candidate/'B.lean').write_text(source(8,'True ∧ True'))
+        runner.run('build-independent-proof-change',['lake','build'],candidate)
+        result=audit_pair(adapter,candidate,baseline,{'target':'A'},inventory)
+        self.assertTrue(result['passed']);self.assertEqual(len(result['contexts']),2)
+        self.assertEqual([c['context']['targets'] for c in result['contexts']],[['target'],[]])
+        atomic(evidence/'independent-context-positive.json',result)
+        # A target's data remains exact even though the unrelated context has
+        # the same public names. Choosing B's declaration cannot mask A's edit.
+        (candidate/'A.lean').write_text(source(9))
+        runner.run('build-independent-data-change',['lake','build'],candidate)
+        with self.assertRaisesRegex(ValueError,'target dependency identity changed'):
+            audit_pair(adapter,candidate,baseline,{'target':'A'},inventory)
+        (candidate/'A.lean').write_text(source(7));(candidate/'B.lean').write_text(source(8,helper='99'))
+        runner.run('build-independent-helper-change',['lake','build'],candidate)
+        with self.assertRaisesRegex(ValueError,'kept helper type or body identity changed'):
+            audit_pair(adapter,candidate,baseline,{'target':'A'},inventory)
 
     def test_changed_definition_under_unchanged_target_fails_real_gate(self):
         from .adapter import PIN,adapter_for

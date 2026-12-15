@@ -1125,13 +1125,15 @@ def main(argv=None):
         parser.add_argument('--keep',type=Path,help='UTF-8 file of fully qualified declaration names, one per line')
         parser.add_argument('--only',choices=['internal'],help='restrict removals to explicit private source commands; preserve other commands and whole modules')
         strategy=parser.add_mutually_exclusive_group()
-        strategy.add_argument('--merged',action='store_true',help='experimental merged candidate; final kernel gate unchanged')
+        strategy.add_argument('--merged',action='store_true',help='merged candidate (trim default); final kernel gate unchanged')
         strategy.add_argument('--slow',action='store_true',help='original sweep then reference-A pipeline')
         parser.add_argument('--baseline-from',type=Path,help='explicit warm reuse of the identical retained kernel-gated baseline')
         parser.add_argument('--stream-threshold',type=int,default=64,help='merged/fast analysis streams the cone above this root-package module count')
         if command=='report':parser.add_argument('--fast',action='store_true',help='compiled-data analysis only; no project build, cache fetch or gate; candidates not verified')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
     args=p.parse_args(argv)
+    if args.command=='trim' and not args.slow:
+        args.merged=True
     if args.aggressive and (not (args.command=='report' and args.fast) or args.only):
         p.error('--aggressive currently requires report --fast without --only; gated trim is not validated')
     if args.analysis_batch_commit and not (args.command=='report' and args.fast):

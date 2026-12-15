@@ -106,3 +106,16 @@ Replay was paused at 8,171/146,440 proof-owner modules, observed 2026-12-10T14:3
 Production copy, build and export admissions enforce 15 GB internal / 60 GB external floors, plus an 11 GB shutdown reserve and estimated writes. External jobs verify volume identity, ownership and fail closed on disconnect. Aggregate RSS is limited to 36 GiB, with earlier watchdog thresholds. Failure and restore receipts remain durable; only finished scratch may be cleaned under its applicable authorization. Hosted public fixtures use bounded disposable runners with a separately explicit 8 GB test floor.
 
 Fixtures cover unplanned source edits, mapped generated ownership changes, missing output artifacts, keep protection, report/patch behavior, failed/resumed output and artifact tampering. No fixture justifies waiving a failed corpus gate. [Reproduction and result IDs](RESULTS.md).
+
+
+Independent modules can legitimately declare the same public names, as a trusted
+challenge and its solution do. The audit proposes separate import contexts from
+authenticated compiled module records instead of co-importing those modules. Each
+context is still imported and replayed by Lean. Every requested helper and event
+must be covered; removed-owner certificates must collectively cover all required
+downstream reference modules. Targets are checked only in their actual solution
+owner contexts, with the complete target axiom walk. Data and helper comparisons
+remain exact within each context; a collision never authorizes a changed value.
+Nine component methods, including the isolated-context and data-change
+controls, pass on all five pins. Corpus, final entrypoint and public CI
+validation for the correction remain pending.

@@ -201,6 +201,18 @@ class MergedTests(unittest.TestCase):
             self.assertEqual(len(edges),1)
             self.assertEqual((edges[0]['producer'],edges[0]['consumer']),(1,None))
 
+    def test_trim_default_selects_merged_and_slow_is_explicit(self):
+        from unittest.mock import patch
+        from .v01 import main
+        for flags,expected in [([],True),(['--merged'],True),(['--slow'],False)]:
+            with self.subTest(flags=flags),patch('stage1.v01.Pipeline') as pipeline:
+                self.assertEqual(main(['trim','input','--target','t','--out','result',*flags]),0)
+                self.assertEqual(pipeline.call_args.args[0].merged,expected)
+        # Full report behaviour remains unchanged; --fast is still analysis only.
+        with patch('stage1.v01.Pipeline') as pipeline:
+            self.assertEqual(main(['report','input','--target','t','--out','result']),0)
+            self.assertFalse(pipeline.call_args.args[0].merged)
+
     def test_cli_preserves_slow_and_requires_fast_report_to_be_analysis_only(self):
         from unittest.mock import patch
         from .v01 import main

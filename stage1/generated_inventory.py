@@ -262,6 +262,9 @@ def check(baseline, candidate, selected, expected):
                 planned_removed_keys=[list(k) for k in sorted(gone | {k for m in whole for k in before.get(m, {})}, key=repr)],
                 retained_helpers=[retained_helpers[k] for k in sorted(retained_helpers, key=repr)],
                 retained_helper_modules=sorted(retained_modules),
+                compiled_context_modules=[dict(module=row['module'], imports=row.get('imports', []),
+                    declarations=[dict(key=d['key'], canonical_module=d.get('canonical_module', row['module']))
+                                  for d in row['declarations']]) for row in baseline],
                 change_counts=dict(Counter(x["kind"] for x in changes)),
                 family_counts=dict(Counter(x["family"] for x in changes)),
                 records_before=sum(map(len, before.values())), records_after=sum(map(len, after.values())))
