@@ -58,7 +58,7 @@ class PackagingTests(unittest.TestCase):
             def inventory(before,after,*a):
                 self.assertEqual(before,after)
                 return {'passed':True,'generated_changes':[]}
-            pipeline=SimpleNamespace(args=SimpleNamespace(emit_patches=destination,target=['target'],merged=True),
+            pipeline=SimpleNamespace(args=SimpleNamespace(emit_patches=destination,target=['target'],merged=True,jobs=1),
                                      runner=Runner(),out=root/'trim-output',state=root/'trim-state')
             with patch('stage1.review.validate_patch_input',return_value=(source,'','commit')), \
                  patch('stage1.__main__.clone_baseline',side_effect=clone), \

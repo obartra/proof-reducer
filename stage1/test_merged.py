@@ -321,6 +321,12 @@ class NativeMergedTests(unittest.TestCase):
         self.assertEqual(before,manifest(source))
         new=merged.with_name(merged.name+'.proof-reducer')
         c=json.loads((new/'checkpoint.json').read_text());final=Path(c['passes']['merged-candidate']['path'])
+        admissions=list(new.rglob('*kernel-replay-admission.json'))
+        self.assertTrue(admissions,'merged replay must record measured admission')
+        for admission in admissions:
+            measured=json.loads(admission.read_text())
+            self.assertEqual(measured['requested_maximum_workers'],1)
+            self.assertEqual(measured['workers'],1)
         self.assertEqual(len(json.loads((final/'source-build-trials.json').read_text())),1)
         self.assertTrue(json.loads((final/'initial-subtraction-output.json').read_text())['passed'])
         inventory=json.loads((final/'emitted-artifacts.json').read_text())

@@ -1025,7 +1025,12 @@ class StandaloneFixture(unittest.TestCase):
         self.assertEqual(gate["tier"], "full", gate)
         self.assertEqual(gate["comparator"]["status"], "pass")
         actual = (out / "result" / "Solution.lean").read_text()
-        self.assertEqual(actual.strip(), "theorem proof : True := True.intro")
+        rejected=[]
+        for receipt in sorted((out/'evidence').glob('gate-*.json')):
+            value=json.loads(receipt.read_text())
+            if not value.get('passed'):rejected.append(value)
+        self.assertEqual(actual.strip(), "theorem proof : True := True.intro",
+                         json.dumps({'rejected_candidate_gates':rejected,'stdout':proc.stdout,'stderr':proc.stderr},sort_keys=True))
 
 
 @unittest.skipUnless(os.getenv("STAGE1_TEST_STREAM") == "1" and shutil.which("lake"),

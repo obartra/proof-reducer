@@ -305,6 +305,7 @@ def execute(pipeline, baseline, analysis, out):
     candidate_paths = {m:candidate/p.relative_to(root) for m,p in paths.items()}
     adapter = adapter_for(candidate,runner,plan['config'],pipeline.args.target,'kernel')
     adapter.kernel_batch=True
+    adapter.kernel_max_workers=pipeline.args.jobs
     make_library=not getattr(pipeline.args,'emit_patches',None)
     name=None;before=list(index)
     config_edits={}
