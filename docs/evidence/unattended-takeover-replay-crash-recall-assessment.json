@@ -1,0 +1,207 @@
+{
+  "observed_at": "2026-12-15T23:51:52.305134+00:00",
+  "Sard_crash": {
+    "classification": "infrastructure: stock-checker process SIGSEGV, not a reported kernel declaration rejection",
+    "exact_failing_declaration": null,
+    "limitation": "Neither checker log nor crash report identifies a declaration. Stack is module-name lookup (findOLean), before declaration replay in the faulting task. Do not infer an exact failing lemma or a proof-validity conclusion.",
+    "crash_excerpt": "EXC_BAD_ACCESS / SIGSEGV; lean_name_eq -> l_Lean_findOLean -> l_replayFromImports",
+    "crash_reports": [
+      {
+        "path": "/Users/os/Library/Logs/DiagnosticReports/leanchecker-2026-12-15-233024.ips",
+        "sha256": "a32f899af2013fc111cbdf1ba5b352a21f5ba13b75e0302e2ea09ff7226b8b17",
+        "exception": "EXC_BAD_ACCESS",
+        "signal": "SIGSEGV",
+        "frames": [
+          "lean_name_eq",
+          "l_Lean_findOLean",
+          "l_replayFromImports",
+          "l_List_forIn_x27_loop___at___00checkOlean_spec__2___redArg___lam__0"
+        ]
+      },
+      {
+        "path": "/Users/os/Library/Logs/DiagnosticReports/leanchecker-2026-12-16-002525.ips",
+        "sha256": "2a720be2b50d2246a58e6b707708e63282dbcd6193b12aa7bb34159136dc87c1",
+        "exception": "EXC_BAD_ACCESS",
+        "signal": "SIGSEGV",
+        "frames": [
+          "lean_name_eq",
+          "l_Lean_findOLean",
+          "l_replayFromImports",
+          "l_List_forIn_x27_loop___at___00checkOlean_spec__2___redArg___lam__0"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "path": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t3-replay-SardMoreira-v3/evidence/1797373696237950000-stock-replay.json",
+        "sha256": "2e2d8844db35c215580dfdadd1cb604965998d548e76225de00984b459611262",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t3-replay-SardMoreira-v3/evidence/1797373696237950000-stock-replay.log",
+        "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+        "exit_code": 139,
+        "stopped": null,
+        "wall_seconds": 125.02831587498076,
+        "checker_emitted_declaration_error": false,
+        "checker_log_excerpt": [
+          "info: checkdecls: remote URL changed",
+          "  old: ssh://git@github.com/PatrickMassot/checkdecls",
+          "  new: https://github.com/PatrickMassot/checkdecls"
+        ]
+      },
+      {
+        "path": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t3-replay-SardMoreira-v4/evidence/1797377042723365000-stock-replay.json",
+        "sha256": "1568d8fc91d22cfbf31746339edb4691267f7ad072a40fc5fa2354b2f818590d",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t3-replay-SardMoreira-v4/evidence/1797377042723365000-stock-replay.log",
+        "log_sha256": "61dcfce0bee308babfbec8981d51f80d786e49a155ab57bd6667593a662b59b8",
+        "exit_code": 139,
+        "stopped": null,
+        "wall_seconds": 83.2742621669895,
+        "checker_emitted_declaration_error": false,
+        "checker_log_excerpt": [
+          "info: checkdecls: remote URL changed",
+          "  old: ssh://git@github.com/PatrickMassot/checkdecls",
+          "  new: https://github.com/PatrickMassot/checkdecls"
+        ]
+      }
+    ]
+  },
+  "Zeta_recall": {
+    "tool_names": 0,
+    "gate_removable_names": 47,
+    "distinct_commands": 47,
+    "scope": "same authenticated mapped56 miss protocol, not overall project recall",
+    "classification_sha256": "6c6a2f129cff93582b65309b869ea7af2c92dcd9e0fa7588cef085c48f43e886",
+    "groups": {
+      "reference_cascade_within_joint47": {
+        "count": 25,
+        "names": [
+          "Complex.differentiableAt_ofReal",
+          "Complex.hasDerivAt_ofReal",
+          "DerivUpperBnd_aux7_1",
+          "DerivUpperBnd_aux7_2",
+          "DerivUpperBnd_aux7_3",
+          "DerivUpperBnd_aux7_3'",
+          "DerivUpperBnd_aux7_nonneg",
+          "DerivUpperBnd_aux7_tendsto",
+          "Real.tendsto_pow_log_div_pow_atTop",
+          "RectSubRect'",
+          "RectangleIntegralHSplit",
+          "RectangleIntegralHSplit'",
+          "RectangleIntegralVSplit",
+          "RectangleIntegralVSplit'",
+          "Zeta23.Taper.autocorr_even'",
+          "analyticAt_riemannZeta",
+          "differentiableAt_deriv_riemannZeta",
+          "left_mem_rect",
+          "logt_gt_one",
+          "rect_subset_iff",
+          "rectangleBorder_subset_punctured_rect",
+          "rectangle_disjoint_singleton",
+          "rectangle_subset_punctured_rect",
+          "right_mem_rect",
+          "summable_complex_then_summable_real_part"
+        ]
+      },
+      "wrapper_omit": {
+        "count": 6,
+        "names": [
+          "ContinuousOn.rectangleBorderNoPIntegrable",
+          "RHLinalg.hermForm_conj",
+          "Zeta23.MV.Adm.abs_bounds_closed",
+          "Zeta23.Tail.traceNorm_def",
+          "Zeta23.ZeroSide.prop_block_ii_decomp",
+          "tendsto_funscale"
+        ]
+      },
+      "wrapper_open": {
+        "count": 7,
+        "names": [
+          "DerivUpperBnd_aux7",
+          "DerivUpperBnd_aux7_4",
+          "DerivUpperBnd_aux7_5",
+          "DerivUpperBnd_aux7_integral_eq",
+          "HasDerivAt.of_hasDerivAt_ofReal_comp",
+          "Zeta23.thmA_final_of_traces",
+          "dlog_riemannZeta_bdd_on_vertical_lines_generalized"
+        ]
+      },
+      "wrapper_set_option": {
+        "count": 6,
+        "names": [
+          "RectSubRect",
+          "RectanglePullToNhdOfPole'",
+          "Zeta23.AdmWindow.Av_even",
+          "Zeta23.AdmWindow.gv_even",
+          "Zeta_eq_int_derivZeta",
+          "deriv_fun_re"
+        ]
+      },
+      "unresolved_lexical_field_names": {
+        "count": 2,
+        "names": [
+          "W21.hf",
+          "W21.hf'"
+        ]
+      },
+      "local_instance": {
+        "count": 1,
+        "names": [
+          "instCoeForallRealForallComplex_zeta23"
+        ]
+      }
+    },
+    "seven_context_failures": [
+      {
+        "name": "CS.ext_iff",
+        "command_id": 579,
+        "error": "error: Zeta23/FromPNTPlus/Sobolev.lean:24:25: Unknown identifier `CS`",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t2-recall-zeta23-result-v2.proof-reducer/evidence/1797352341393210000-build.log",
+        "log_sha256": "532e2fad67065da53c0e447f8ea636fceb77b5bbb8678a126b250d68ffb616e1"
+      },
+      {
+        "name": "Mathlib.Tactic.LinearCombinationPrime.c_smul_pf",
+        "command_id": 655,
+        "error": "error: Zeta23/FromPNTPlus/Tactic/AdditiveCombination.lean:92:44: Unknown identifier `c_smul_pf` at quotation precheck",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t2-recall-zeta23-result-v2.proof-reducer/evidence/1797352620070478000-build.log",
+        "log_sha256": "12ad2545351d8a721961bbf4d56e55a482c3ce0db86bf73d8c5f1c8dd396d955"
+      },
+      {
+        "name": "Mathlib.Tactic.LinearCombinationPrime.pf_smul_c",
+        "command_id": 654,
+        "error": "error: Zeta23/FromPNTPlus/Tactic/AdditiveCombination.lean:91:44: Unknown identifier `pf_smul_c` at quotation precheck",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t2-recall-zeta23-result-v2.proof-reducer/evidence/1797352625857292000-build.log",
+        "log_sha256": "80b853d14d209a30f545c2a5dc16415a65643e0ed1ba339a7d4b817faba22acf"
+      },
+      {
+        "name": "Mathlib.Tactic.LinearCombinationPrime.smul_pf",
+        "command_id": 656,
+        "error": "error: Zeta23/FromPNTPlus/Tactic/AdditiveCombination.lean:92:44: Unknown identifier `smul_pf` at quotation precheck",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t2-recall-zeta23-result-v2.proof-reducer/evidence/1797352608574153000-build.log",
+        "log_sha256": "dadbe690d154b30dfd50d61d553a9080a97c4bf6ee544994d3213d59b3d86921"
+      },
+      {
+        "name": "Zeta23.PrimeSide.LocalHypsCoreW.a_pos",
+        "command_id": 1167,
+        "error": "error: Zeta23/PrimeSideA/EndsCore.lean:589:31: Invalid field `a_pos`: The environment does not contain `Zeta23.PrimeSide.LocalHypsCoreW.a_pos`, so it is not possible to project the field `a_pos` from an expression",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t2-recall-zeta23-result-v2.proof-reducer/evidence/1797352754373836000-build.log",
+        "log_sha256": "9e7f0153d4b1d6d8a20c3a53da006aa1756d0562f92c206eb191209c263cfee0"
+      },
+      {
+        "name": "Zeta23.PrimeSide.LocalHypsCoreW.b_pos",
+        "command_id": 1166,
+        "error": "error: Zeta23/PrimeSideA/Basic.lean:639:49: Invalid field `b_pos`: The environment does not contain `Zeta23.PrimeSide.LocalHypsCoreW.b_pos`, so it is not possible to project the field `b_pos` from an expression",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t2-recall-zeta23-result-v2.proof-reducer/evidence/1797352878053955000-build.log",
+        "log_sha256": "d6f709b2b9ee18e783ec3f92b44ea13123c44be0f41e3e59c1e1ee12b673a357"
+      },
+      {
+        "name": "Zeta23.ThmD.atD_tau_eq",
+        "command_id": 2362,
+        "error": "error: Zeta23/ThmD/ZeroSideD.lean:88:45: Unknown identifier `atD_tau_eq`",
+        "log": "/Volumes/ProofReducer/stage1-runs/unattended-1212/t2-recall-zeta23-result-v2.proof-reducer/evidence/1797352320489523000-build.log",
+        "log_sha256": "0925c175d6aaeb443901b752080f6368e2270fd00a2aff921254b5dbc8265e26"
+      }
+    ],
+    "common_feature": "Removing each mapped command from its recorded retained-source context leaves required source/elaboration identifiers unavailable. Three quotation-precheck lemmas, two field-notation lemmas, one direct proof-use lemma, and one co-owned structure command. This is not proof of individual constant necessity or global minimality.",
+    "csimp_names": []
+  },
+  "retry_state": "v4 retries were already admitted and both terminal before this user request was processed; no new replay job admitted while preparing this assessment"
+}

@@ -434,6 +434,11 @@ class Pipeline:
             identity['aggressive']=AGGRESSIVE_POLICY
         if getattr(args,'analysis_batch_commit',False):
             identity['analysis_batch_commit']='verified-batch-transaction-v1'
+        if getattr(args,'root_analysis',False):
+            from .root_analysis import POLICY as ROOT_ANALYSIS_POLICY, HELPER as ROOT_HELPER
+            identity['root_analysis'] = ROOT_ANALYSIS_POLICY
+            identity['root_analysis_helper_sha256'] = sha(ROOT_HELPER)
+            identity['root_analysis_planner_sha256'] = sha(Path(__file__).with_name('root_analysis.py'))
         if getattr(args,'baseline_from',None):
             identity['baseline_from']=str(args.baseline_from.resolve())
         self.checkpoint = json_read(self.state / 'checkpoint.json') if args.resume else {
@@ -1090,6 +1095,7 @@ class Pipeline:
         if getattr(self.args,'profile',False):argv+=['--profile']
         if getattr(self.args,'aggressive',False):argv+=['--aggressive']
         if getattr(self.args,'analysis_batch_commit',False):argv+=['--analysis-batch-commit']
+        if getattr(self.args,'root_analysis',False):argv+=['--root-analysis']
         if getattr(self.args,'emit_patches',None):argv+=['--emit-patches',str(self.args.emit_patches)]
         argv+=['--max-run-bytes',str(getattr(self.args,'max_run_bytes',100_000_000_000)), '--baseline-seconds',str(getattr(self.args,'baseline_seconds',21600))]
         if getattr(self.args,'cache_dir',None):argv+=['--cache-dir',str(self.args.cache_dir)]
@@ -1117,6 +1123,7 @@ def main(argv=None):
         parser.add_argument('--profile',action='store_true',help='record phase CPU and sampled aggregate memory; observations never replace proof gates')
         parser.add_argument('--aggressive',action='store_true',help='experimental report --fast public API proposals only; trim unavailable pending gate validation')
         parser.add_argument('--analysis-batch-commit',action='store_true',help='experimental report --fast ingestion: commit complete verified batches, roll back partial batches')
+        parser.add_argument('--root-analysis',action='store_true',help='experimental report --fast root-only compiled metadata; unsupported ownership overlaps fail closed')
         parser.add_argument('--jobs',type=int,default=jobs);parser.add_argument('--memory-gib',type=int,default=memory)
         parser.add_argument('--max-seconds',type=int,default=43200)
         parser.add_argument('--baseline-seconds',type=int,default=21600,help='cumulative baseline phase limit, maximum six hours')
@@ -1141,6 +1148,8 @@ def main(argv=None):
         p.error('--aggressive currently requires report --fast without --only; gated trim is not validated')
     if args.analysis_batch_commit and not (args.command=='report' and args.fast):
         p.error('--analysis-batch-commit is experimental and requires report --fast')
+    if args.root_analysis and (not (args.command=='report' and args.fast) or args.analysis_batch_commit):
+        p.error('--root-analysis requires report --fast without --analysis-batch-commit')
     if args.only:
         if args.slow:p.error('--only internal cannot use --slow')
         args.merged=True

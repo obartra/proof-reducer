@@ -149,12 +149,25 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     adapter = adapter_for(root, runner, config, targets, 'kernel')
     adapter.analysis_batch_commit = bool(getattr(pipeline.args,'analysis_batch_commit',False))
     package, paths, _, packages = adapter.discover(root)
+    root_data = None
     if index is None:
         # Analysis-only mode never fetches/builds project artifacts.
         built = {m:p for m,p in paths.items() if
                  (root/'.lake/build/lib/lean'/Path(*m.split('.')).with_suffix('.olean')).is_file()}
         if not built: raise ValueError('report --fast requires a locally compiled project; run lake build first')
-        index = adapter.index(root, built)
+        if getattr(pipeline.args, 'root_analysis', False):
+            from .root_analysis import collect
+            challenge = (config or {}).get('challenge_module')
+            ordinary = {m:p for m,p in built.items() if m != challenge}
+            root_data = collect(adapter, root, ordinary, out,
+                targets=list(dict.fromkeys([*targets, *pipeline.keep_names])))
+            index = root_data.index()
+            if challenge in built:
+                isolated = out/'challenge-root-analysis'
+                isolated.mkdir()
+                index += collect(adapter, root, {challenge:built[challenge]}, isolated, targets=[]).index()
+        else:
+            index = adapter.index(root, built)
     owners = target_owners(index, targets, (config or {}).get('challenge_module'))
     from .review import keep_owners
     protected = set(keep_owners(index, pipeline.keep_names).values())
@@ -177,7 +190,15 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     adapter.targets = list(dict.fromkeys([*targets, *pipeline.keep_names]))
     threshold=getattr(pipeline.args,'stream_threshold',64)
     mode='import' if len(live_index)<=threshold and not pipeline.keep_names else 'stream'
-    reach, receipt = adapter.cone(root, sorted(live_paths), mode)
+    if root_data is not None:
+        mode = 'root-compiled'
+        reach = root_data.cone(sorted(live_paths), adapter.targets)
+        atomic(out/'root-cone.json', reach)
+        receipt = dict(evidence=str(out/'root-cone.json'), evidence_sha256=sha(out/'root-cone.json'),
+                       root_metadata_receipt_sha256=sha(out/'root-analysis-receipt.json'),
+                       scope=reach['scope'], no_kernel_evidence=True)
+    else:
+        reach, receipt = adapter.cone(root, sorted(live_paths), mode)
     adapter.targets = original_targets
     mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner,
                        reference_definitions=True)
@@ -204,13 +225,19 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         text=live_sources[c['module']][c['start']:c['end']].decode(),
         parser_scopes=parser_scopes(live_sources[c['module']],c['start']))
         for c in mapping['commands'] if c['id'] in wanted]))
-    syntax_receipt=runner.run('parse-merged-source',['lake','env','lean','--run',str(syntax_helper),str(request),str(output)],root)
+    syntax_argv = ['lake','env','lean','--run',str(syntax_helper),str(request),str(output)]
+    syntax_receipt=runner.run('parse-merged-source',syntax_argv,root)
     syntax={r['id']:r for r in load(output)}
     if set(syntax)!=wanted:raise ValueError('merged parser command coverage differs')
     compiler_attributes = promote_decorated(mapping, live_sources, syntax, decorated_ids)
     refs=graph(mapping,live_sources,live_paths,root,runner=runner,
         imports={r['module']:r['imports'] for r in live_index},generation_guard=False,syntax=syntax)
-    if mode=='stream':
+    if root_data is not None:
+        database = root_data.root_database(out/'root-compiled.sqlite')
+        extra = compiled_edges(mapping, database)
+        local_receipt = dict(database=str(database), modules=len(root_data.roots),
+                             external_data_read=False, root_metadata_reused=True)
+    elif mode=='stream':
         database=runner.evidence/receipt['database']
         extra=compiled_edges(mapping,database)
         local_receipt=None
@@ -249,6 +276,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            fast_report=fast_report, trusted_gate_sha256=sha(baseline/'gate.json') if baseline else None,
            aggressive_proposals=aggressive_proposals,
            analysis_batch_commit=adapter.analysis_batch_commit,
+           root_analysis=bool(root_data is not None),
            source_manifest=manifest(root)))
     atomic(out/'checkpoint.json', dict(complete=True, planning_only=True))
     return out

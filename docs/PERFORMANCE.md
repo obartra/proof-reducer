@@ -1,9 +1,8 @@
 # Performance profiling
 
-Phase D is in progress. The strengthened dependency-identity gate remains
-blocked on Lean 4.34 compatibility after two attempts. Current full-gate trim
-profiles and all-three-corpus acceptance comparisons are therefore unavailable;
-no historical receipt is upgraded and no performance release is ready.
+Current Phase 3 validation passes all three corpora with unchanged accepted source spans: Batteries 46, Sard 69 including emitted patches, Zeta 502. The new root collector remains opt-in for report-only analysis. Sard's sixty-second goal is observed only warm; Zeta's five-minute goal is observed cold and warm. The parser still imports syntax dependencies. Shared replay diagnostics were dropped/shelved after Os's bounded investigation; no replay-speed or default-promotion claim follows. [v0.4.0 scope](releases/v0.4.0.md).
+
+The Phase D sections below preserve historical failures and measurements. The old Lean 4.34 compatibility block was resolved before v0.3 releases; it is not a current release block. These historical report runs executed no proof gate. Current root-collector and fresh certification evidence follows later in this document.
 
 ## Instrumentation and completed analysis runs
 
@@ -124,3 +123,28 @@ owner/Prop authority remain unchanged. No kernel-result cache is permitted.
 Small internal scratch remains unused; the observed setup residual gives no
 reason to activate it. v0.5.0 remains held. The report-only transaction experiment
 stays behind its explicit flag, with no default promotion or acceptance claim.
+
+
+## Root-only compiled analysis: preparation and corrected protocol
+
+The initial batched collector failed on shared theorem realizations stored in root and dependency modules. The corrected collector uses one bounded process and exact compiled type/owner information, traversing dependency proof bodies transiently to construct exact target reachability. Only root declaration/reference records and minimal dependency metadata are serialized. No dependency environment is imported by this collector.
+
+A compiled source-parser attempt then failed on actual corpora because an imported external declaration lacked interpreter support. The final prototype restores the unchanged interpreted `ReferenceSyntax.lean` path with authentic imported and scoped syntax. The parser still imports dependencies; it is the remaining source of the large report memory peak. No textual grammar shortcut or source-command elaborator is used.
+
+Both infrastructure failures, native controls and original corpus clocks/storage origins remain recorded. Successful ordinary cold/warm reference cells were reused by verified hashes rather than repeated. Five-pin native and all-three-corpus complete-object/candidate-span equality checks now pass. The flag remains opt-in for `report --fast`, rejecting trim, full reports and SQLite batching. Defaults and proof gates remain unchanged.
+
+## Root compiled-data report observations, 15 December 2026
+
+The report-only prototype preserves complete mapping, reference, index and root-edge objects, plus every compared candidate-plan field and source span: 69 SardMoreira candidates and 502 zeta23 candidates. These are unverified reports, not new removal acceptance. Five-pin native equivalence controls pass.
+
+| Corpus | Ordinary cold / warm (s) | Root collector cold / warm (s) | Root cold / warm peak RSS (GB) | Root cold / warm committed footprint (GB) |
+| --- | ---: | ---: | ---: | ---: |
+| Batteries control, Lean 4.35 | 18.291 / 7.167 | 7.474 / 3.456 | 1.852 / 1.882 | 0.679 / 0.707 |
+| SardMoreira, Lean 4.36 | 220.313 / 146.253 | 145.835 / 51.419 | 7.914 / 8.576 | 2.774 / 2.775 |
+| zeta23, Lean 4.33 RC2 | 487.418 / 325.325 | 158.348 / 57.389 | 8.739 / 8.756 | 3.060 / 3.066 |
+
+These are whole supervised report commands, decimal GB. The under-60-second Sard goal is met only warm; its cold report misses. The under-five-minute zeta goal is observed cold and warm. There is one observation per cell, no repeatability or speedup-multiple claim. Analysis caches start empty for cold cells; warm cells reuse their own cold cache. Inputs were already compiled and unpruned. SDKs are shared/excluded and OS page cache is uncontrolled. Successful ordinary cells were retained by artifact hashes after two infrastructure corrections; original two-hour corpus clocks and storage origins/highwaters include the failures and downtime. Cold includes helper compilation.
+
+The collector reads compiled data in one process, retains only root index/reference records and minimal dependency metadata, and traverses dependency proof bodies transiently to certify exact reachability and shared theorem ownership. It does not import an environment. The authentic interpreted source parser still imports dependencies for syntax, and dominates remaining warm time and memory. Default analysis remains unchanged. Per-command wall and peak observations, overlapping nested analysis measurements, cache limitations and hashes are in [the evidence](evidence/unattended-takeover-root-analysis-results.json). Do not add nested walls or peaks.
+
+The Batteries control independently matches all compared analysis objects and source-plan fields at 46 candidates; its fresh final gate also accepts the same 46 source commands. Its report-only observations use the same one-observation/cache and OS limitations as the table. The [Batteries evidence](evidence/unattended-takeover-Batteries-root-analysis-results.json) supplements the preserved Sard/Zeta observations. Fresh full Sard certification (including emitted patches) and Zeta certification also pass with unchanged 69/502 accepted source spans. Report equality remains separate from those gates. [Sard gate](evidence/unattended-takeover-Sard-phase3-certification.json), [Zeta gate](evidence/unattended-takeover-Zeta-phase3-certification.json).
