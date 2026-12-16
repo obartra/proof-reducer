@@ -24,6 +24,16 @@ def module(name, records=(), imports=(), *, root=True, total=None):
 
 
 class RootAnalysisTests(unittest.TestCase):
+    def test_fast_report_default_and_explicit_collector_choice(self):
+        from .v01 import main
+        for flags,expected in [([],True),(['--root-analysis'],True),(['--no-root-analysis'],False),
+                               (['--analysis-batch-commit'],False)]:
+            with self.subTest(flags=flags), patch('stage1.v01.Pipeline') as pipeline:
+                pipeline.return_value.run.return_value={}
+                with contextlib.redirect_stdout(io.StringIO()):
+                    main(['report',str(Path(__file__).parent),'--fast','--target','target',*flags])
+                self.assertEqual(pipeline.call_args.args[0].root_analysis,expected)
+
     def test_flag_rejects_gate_and_batch_contexts_before_pipeline(self):
         from .v01 import main
         for argv in [['trim'], ['report'], ['report','--fast','--analysis-batch-commit']]:
@@ -139,7 +149,7 @@ class NativeRootAnalysisTests(unittest.TestCase):
         # metadata, source references and root compiled edges, not just counts.
         import sys, gzip
         reports=[]
-        for label,flags in [('ordinary',[]),('root-only',['--root-analysis'])]:
+        for label,flags in [('ordinary',['--no-root-analysis']),('root-only',['--root-analysis'])]:
             output=home/label
             runner.run('fixture-'+label,[sys.executable,'-B','-m','stage1.v01','report',str(source),
                 '--out',str(output),'--target','target','--fast','--jobs','1',

@@ -1096,6 +1096,7 @@ class Pipeline:
         if getattr(self.args,'aggressive',False):argv+=['--aggressive']
         if getattr(self.args,'analysis_batch_commit',False):argv+=['--analysis-batch-commit']
         if getattr(self.args,'root_analysis',False):argv+=['--root-analysis']
+        elif getattr(self.args,'command',None)=='report' and getattr(self.args,'fast',False):argv+=['--no-root-analysis']
         if getattr(self.args,'emit_patches',None):argv+=['--emit-patches',str(self.args.emit_patches)]
         argv+=['--max-run-bytes',str(getattr(self.args,'max_run_bytes',100_000_000_000)), '--baseline-seconds',str(getattr(self.args,'baseline_seconds',21600))]
         if getattr(self.args,'cache_dir',None):argv+=['--cache-dir',str(self.args.cache_dir)]
@@ -1123,7 +1124,9 @@ def main(argv=None):
         parser.add_argument('--profile',action='store_true',help='record phase CPU and sampled aggregate memory; observations never replace proof gates')
         parser.add_argument('--aggressive',action='store_true',help='experimental report --fast public API proposals only; trim unavailable pending gate validation')
         parser.add_argument('--analysis-batch-commit',action='store_true',help='experimental report --fast ingestion: commit complete verified batches, roll back partial batches')
-        parser.add_argument('--root-analysis',action='store_true',help='experimental report --fast root-only compiled metadata; unsupported ownership overlaps fail closed')
+        analysis=parser.add_mutually_exclusive_group()
+        analysis.add_argument('--root-analysis',dest='root_analysis',action='store_true',default=None,help='root-only compiled metadata (default for report --fast); unsupported ownership overlaps fail closed')
+        analysis.add_argument('--no-root-analysis',dest='root_analysis',action='store_false',help='use the original collector for report --fast; preserved in resume commands')
         parser.add_argument('--jobs',type=int,default=jobs);parser.add_argument('--memory-gib',type=int,default=memory)
         parser.add_argument('--max-seconds',type=int,default=43200)
         parser.add_argument('--baseline-seconds',type=int,default=21600,help='cumulative baseline phase limit, maximum six hours')
@@ -1142,6 +1145,8 @@ def main(argv=None):
         if command=='report':parser.add_argument('--fast',action='store_true',help='compiled-data analysis only; no project build, cache fetch or gate; candidates not verified')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
     args=p.parse_args(argv)
+    if args.root_analysis is None:
+        args.root_analysis=bool(args.command=='report' and args.fast and not args.analysis_batch_commit)
     if args.command=='trim' and not args.slow:
         args.merged=True
     if args.aggressive and (not (args.command=='report' and args.fast) or args.only):
