@@ -146,9 +146,12 @@ The report-only prototype preserves complete mapping, reference, index and root-
 
 | Corpus | Ordinary cold / warm (s) | Root collector cold / warm (s) | Root cold / warm peak RSS (GB) | Root cold / warm committed footprint (GB) |
 | --- | ---: | ---: | ---: | ---: |
+| Batteries control, Lean 4.35 | 18.291 / 7.167 | 7.474 / 3.456 | 1.852 / 1.882 | 0.679 / 0.707 |
 | SardMoreira, Lean 4.36 | 220.313 / 146.253 | 145.835 / 51.419 | 7.914 / 8.576 | 2.774 / 2.775 |
 | zeta23, Lean 4.33 RC2 | 487.418 / 325.325 | 158.348 / 57.389 | 8.739 / 8.756 | 3.060 / 3.066 |
 
 These are whole supervised report commands, decimal GB. The under-60-second Sard goal is met only warm; its cold report misses. The under-five-minute zeta goal is observed cold and warm. There is one observation per cell, no repeatability or speedup-multiple claim. Analysis caches start empty for cold cells; warm cells reuse their own cold cache. Inputs were already compiled and unpruned. SDKs are shared/excluded and OS page cache is uncontrolled. Successful ordinary cells were retained by artifact hashes after two infrastructure corrections; original two-hour corpus clocks and storage origins/highwaters include the failures and downtime. Cold includes helper compilation.
 
 The collector reads compiled data in one process, retains only root index/reference records and minimal dependency metadata, and traverses dependency proof bodies transiently to certify exact reachability and shared theorem ownership. It does not import an environment. The authentic interpreted source parser still imports dependencies for syntax, and dominates remaining warm time and memory. Default analysis remains unchanged. Per-command wall and peak observations, overlapping nested analysis measurements, cache limitations and hashes are in [the evidence](evidence/unattended-takeover-root-analysis-results.json). Do not add nested walls or peaks.
+
+The Batteries control independently matches all compared analysis objects and source-plan fields at 46 candidates; its fresh final gate also accepts the same 46 source commands. Its report-only observations use the same one-observation/cache and OS limitations as the table. The [Batteries evidence](evidence/unattended-takeover-Batteries-root-analysis-results.json) supplements the preserved Sard/Zeta observations. Fresh full Sard (including emitted patches) and Zeta certification remain pending; report equality is not a substitute for those gates.
