@@ -23,24 +23,15 @@ Files, nonblank non-comment lines and LeanLean tokens count root-package source,
 | R010 SardMoreira outreach | Closure within the same patches | 19 → 19 | 3,513 → 3,128 | 40,239 → 35,374 (−12.09%) | kernel; `2786449d`, Lean 4.36.0 |
 | R011 community RH outreach | Baseline did not complete | unavailable | unavailable | unavailable | no gate; `ad8a6291`, Lean 4.37.0-rc1 |
 
-The v0.3 evaluation below is experimental and separate from those released
-results. These measurements used the earlier kernel policy; revalidation under
-the new target-dependency body-identity policy is in progress. Precision counts source commands accepted by every gate divided by
-source commands proposed by the same frozen analysis. It is not a claim that
-all dead code was found. Recall testing uses the frozen leaner-only name sets;
-its estimate will cover that disagreement pool, not the entire project.
+Current corpus validation uses the revision-6 kernel gate, separately from the earlier result-ID rows above. Precision counts source commands accepted by every gate divided by commands proposed by the same frozen analysis; it does not establish that all dead code was found. Recall below concerns the fixed leaner-only miss protocols, not entire projects.
 
-| Experimental corpus | Closure tokens saved | Precision: accepted / candidates | Leaner-only recall test |
+| Current corpus | Closure tokens saved | Accepted commands | Scoped miss-protocol recall |
 | --- | ---: | ---: | --- |
-| Batteries | 940 / 7,719 (12.18%) | 13 / 13 commands | Pending: 2 of 58 names already covered by the new gated result; 56 remain to test |
-| SardMoreira | 5,070 / 40,239 (12.60%) | 69 / 69 commands | Not in the requested recall pool |
-| zeta23 | 72,914 / 677,650 (10.76%) | 502 / 502 commands | Pending: 6 of 63 names already covered by the new gated result; 57 remain to test |
+| Batteries | 2,700 / 7,719 | 46 | 28 / 28 gate-removable names in the 56-name protocol |
+| SardMoreira | 5,070 / 40,239 | 69, including emitted patches | No requested recall pool |
+| zeta23 | 72,914 / 677,650 | 502 | 0 / 47 gate-removable names in the 56 mapped-name protocol |
 
-SardMoreira's experimental patch result also preserves all 23 root-package
-files: whole-package lines 3,823 → 3,235 and tokens 43,385 → 35,943
-(7,442 saved, 17.15%). Its 19-file closure has lines 3,513 → 3,116 and
-tokens 40,239 → 35,169 (5,070 saved, 12.60%). These counts use the earlier
-kernel policy. [Both scopes and the fixed counter](docs/evidence/unattended-sard-source-scope-metrics.json).
+SardMoreira's current patch result preserves all 23 root-package files: whole-package lines 3,823 → 3,235 and tokens 43,385 → 35,943 (7,442 saved). Its nineteen-file closure has lines 3,513 → 3,116 and tokens 40,239 → 35,169 (5,070 saved). Whole-package module cuts and closure declaration savings are separate units. [Current measurements](docs/releases/v0.3.1.md), [fixed Sard counter and scopes](docs/evidence/unattended-sard-source-scope-metrics.json).
 
 The current gate is revision 6, following Os's proof-irrelevance decision.
 Exact type/body identity covers root-package target dependencies and helpers
@@ -51,26 +42,9 @@ remain exact. Pinned dependencies are outside the body-hash domain; stock
 replay, the full axiom audit and exact target statements remain mandatory.
 Nine revision-6 component methods now pass on every one of the five pins,
 including isolated duplicate-name environments and data-change rejection.
-Batteries validation accepts all 13 planned source-command removals.
-SardMoreira accepts all 69 original commands, including independently checked
-emitted patches. These confirm the scoped savings above under the current policy.
-Zeta23 is resource-incomplete: five-worker replay hit the memory guard;
-scheduling corrections consumed the original clock and the shared growth cap
-prevented the final corrected retry. No current Zeta gate or actual one-worker
-memory failure is claimed. Earlier-policy receipts retain their original scope.
-All five public kernel jobs, pure checks and the full-tier Comparator fixture
-pass on the release code, including the default entrypoint and independent
-contexts. [Release validation and limitations](docs/releases/v0.3.0.md),
-[five-pin controls](docs/evidence/unattended-takeover-five-pin-context-controls.json),
-[Batteries kernel result](docs/evidence/unattended-v3-R1-Batteries-kernel-pass.json),
-and [Sard kernel/patch result](docs/evidence/unattended-v3-R1-SardMoreira-kernel-patch-pass.json).
+Fresh Phase 3 validation accepts the same 46 Batteries, 69 SardMoreira and 502 zeta23 source commands as v0.3.1; Sard's independently applied emitted patches pass too. Every required inventory, source build, stock replay, axiom, exact-statement and root-data identity check remains mandatory. No kernel results are cached. [Phase 3 scope and limitations](docs/releases/v0.4.0.md), [five-pin controls](docs/evidence/unattended-takeover-root-analysis-results.json), [Sard fresh certification](docs/evidence/unattended-takeover-Sard-phase3-certification.json), [Zeta fresh certification](docs/evidence/unattended-takeover-Zeta-phase3-certification.json).
 
-The [recall pool](docs/evidence/v03-leaner-only-recall-pool.json) preserves all
-121 names, including unmapped cases. Passes, gate failures and untested cases
-will be reported separately. Recall and the remaining
-[matched cold/cold and warm/warm timings](#install-and-commands) are incomplete
-Phase B measurements; v0.3.0 may ship with that limitation stated.
-No speedup multiple is claimed before those paired timings exist.
+Batteries' compiler-attribute correction fixes all 28 measured misses. Zeta's 47 explicit-probe removals remain planner misses; seven other mapped deletions fail source builds in retained contexts, and two cone owners stay protected. The original comparison pools and historical receipts remain unchanged. [Recall methods and exact causes](docs/RECALL.md), [wrapper design deferred until Phase 3 closes](docs/WRAPPER-DESIGN-v0.3.2.md).
 
 Savings varied more by project than by author in these measurements: reported declaration savings were 0–27% for AI-written projects and 9–17% for human-written projects. Each percentage uses the closure or whole-package scope shown in its result row; these small samples and different scopes are not an author-effect estimate. SardMoreira is a second, mid-size human control alongside Batteries. These descriptive ranges do not support an AI-specific saving claim. Large additional reductions in dependency-heavy proofs need proof rewriting, which this command does not do. Experimental Stage 2 folding results R008–R009 are reported separately and are not part of `trim`.
 
@@ -117,21 +91,24 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --only inte
 `--only internal` keeps public commands and whole modules, including private
 callees still referenced by kept commands. It uses the merged planner and is
 incompatible with `--slow`. Unknown wrappers stay retained. This new filter has
-analysis-fixture and pure-test coverage; current full kernel validation remains
-blocked, so no new internal-only patch is presented as accepted.
+analysis-fixture and pure-test coverage; no new internal-only corpus patch is presented as accepted.
 
 
-The merged candidate path is the `trim` default for v0.3.0. Its default entrypoint,
-independent-module audit and all five compiler pins pass public kernel fixtures.
-SardMoreira accepts the original 69-command plan and both emitted patches.
-Zeta23 remains incomplete due to resource limits; it has no current gate claim.
-See the [v0.3.0 release notes](docs/releases/v0.3.0.md). The original path remains available explicitly:
+The merged candidate path remains the `trim` default. All three current corpus gates pass with unchanged accepted command sets. The opt-in root collector accelerates report analysis; it does not change trim planning or replace any gate. The original trim path remains explicitly available:
 
 ```sh
 proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --merged
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --slow
 ```
+
+The new root collector is opt-in and requires already compiled input:
+
+```sh
+proof-reducer report ./already-built-project --target Namespace.main --out ./review-root --fast --root-analysis
+```
+
+It preserves complete compared analysis objects and candidate spans on all three corpora. It indexes root declarations and minimal dependency metadata from compiled data, with transient dependency-body traversal for exact shared-proof reachability. The authentic parser still imports syntax dependencies. The flag rejects trim, full reports and SQLite batching; defaults stay unchanged. [Measured conditions and limits](docs/PERFORMANCE.md).
 
 `report --fast` reads existing compiled data and `.ilean` references. It does not
 build the project, fetch project caches, or run a kernel gate; its output says
@@ -146,13 +123,11 @@ warm timings using this option are reported separately from fresh baseline runs.
 Patch mode preserves the input module layout and Lake configuration; its
 fully applied patch series passes a separate final gate.
 
-The current slow path is not the v0.2 release. Remaining timing comparisons of
-the current slow and merged paths are pending. They will use
-the same corpus pin, targets, patch mode, parallelism and memory limit:
+The historical slow path below is not the v0.2 release. The matched warm pair and unmatched cold attempts are separate observations; Zeta paired trim timings remain unmeasured:
 
 | Corpus | Condition | Original `--slow` | Merged path | Included work |
 | --- | --- | --- | --- | --- |
-| SardMoreira | Cold, incomplete pair | 9,785.747 s | Stopped before gate | Dedicated empty root build/cache; shared SDK/dependencies excluded; OS page cache uncontrolled |
+| SardMoreira | Cold attempts, unmatched | 9,785.747 s | 1,260.362 s, kernel passed | Sole authorized fast retry; eleven original-root files differ from slow; no matched comparison |
 | SardMoreira | Warm | 4,642.145 s | 809.034 s | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
 | zeta23 | Cold | Pending | Pending | Empty dedicated caches; dependency fetch, baseline build and every gate |
 | zeta23 | Warm | Pending | Pending | Same verified baseline and byte-identical cache seeds; baseline build/replay excluded |
@@ -161,14 +136,9 @@ The completed SardMoreira warm pair accepted the same 69 source commands and
 produced byte-identical two-patch series. Both final projects and fully applied
 patch series passed kernel tier. Source, targets, limits and initial cache seed
 match. [Paired receipts](docs/evidence/v03-SardMoreira-matched-warm-2150.json).
-Cold/cold measurements and the zeta23 pairs remain pending; no speedup multiple
-is stated.
+The sole authorized cold fast retry passed, but its output differs from slow in eleven original-root files. Those cold results are unmatched; no cold speed comparison or multiple is claimed. The earlier failed fast attempt remains recorded. Zeta paired trim timings remain unmeasured.
 
-One run is scheduled for each corpus/path/warm-or-cold trim cell. Duplicate
-full-report measurements are cancelled. Zeta23's original cold run is capped
-at 12 hours and will be reported as a stopped-time lower bound if it times out;
-a timeout is not a kernel acceptance. No repeat is planned unless a result
-shows a documented anomaly.
+The authorized cold retry is finished and will not be repeated. Root builds and dedicated analysis caches started empty, while prebuilt dependencies and SDKs were shared; OS page cache was uncontrolled. [Cold retry and output-difference evidence](docs/evidence/unattended-takeover-Sard-cold-fast-once.json).
 
 Compiler installation is shared and excluded from both conditions. OS file-cache
 state is uncontrolled. The current merged-only retained-baseline trials are
@@ -177,7 +147,7 @@ diagnostic measurements, not speedup comparisons with historical full runs.
 performs no build or gate.
 
 
-Analysis-only `report --fast` measurements are complete. Cold here means an empty
+The following earlier-policy analysis-only measurements are retained as history. Cold here means an empty
 analysis cache on an already compiled input, not a fresh project build. Both
 conditions read the same source and compiled artifacts. No source rebuild,
 baseline verification or candidate gate ran in these four commands.
@@ -192,8 +162,7 @@ is exact source-command-span overlap with independently kernel-gated deletion
 sets, not a gate performed by `--fast`. All cold/warm candidate spans match.
 A candidate absent from the published result is not thereby proved necessary.
 The historical merged result accepted those additional commands under its recorded
-policy. These finite samples do not establish current recall; the separate
-leaner-only cause tracing and Zeta gate tests remain incomplete.
+policy. These historical samples do not establish recall. Current cause tracing and gate-tested miss protocols are reported separately in [RECALL.md](docs/RECALL.md); current root-collector observations are in [PERFORMANCE.md](docs/PERFORMANCE.md).
 
 [Timing and precision receipts](docs/evidence/v03-fast-report-timings-2050.json).
 

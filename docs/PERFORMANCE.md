@@ -1,9 +1,8 @@
 # Performance profiling
 
-Phase D is in progress. The strengthened dependency-identity gate remains
-blocked on Lean 4.34 compatibility after two attempts. Current full-gate trim
-profiles and all-three-corpus acceptance comparisons are therefore unavailable;
-no historical receipt is upgraded and no performance release is ready.
+Current Phase 3 validation passes all three corpora with unchanged accepted source spans: Batteries 46, Sard 69 including emitted patches, Zeta 502. The new root collector remains opt-in for report-only analysis. Sard's sixty-second goal is observed only warm; Zeta's five-minute goal is observed cold and warm. The parser still imports syntax dependencies. Shared replay diagnostics were dropped/shelved after Os's bounded investigation; no replay-speed or default-promotion claim follows. [v0.4.0 scope](releases/v0.4.0.md).
+
+The Phase D sections below preserve historical failures and measurements. The old Lean 4.34 compatibility block was resolved before v0.3 releases; it is not a current release block. These historical report runs executed no proof gate. Current root-collector and fresh certification evidence follows later in this document.
 
 ## Instrumentation and completed analysis runs
 
@@ -126,19 +125,13 @@ reason to activate it. v0.5.0 remains held. The report-only transaction experime
 stays behind its explicit flag, with no default promotion or acceptance claim.
 
 
-## Root-only compiled analysis experiment
+## Root-only compiled analysis: preparation and corrected protocol
 
-The opt-in `report --fast --root-analysis` prototype reads complete root-package compiled declarations, but emits only needed dependency name/owner metadata. It does not traverse dependency bodies or import an environment to index declarations or construct the root cone. It still uses the byte-identical authenticated source parser, compiled to a native helper, with the complete imported syntax environment. Parsing is restricted to root source commands; imported notation and scoped syntax remain authoritative. The prototype therefore does not yet eliminate the parser's dependency-environment load.
+The initial batched collector failed on shared theorem realizations stored in root and dependency modules. The corrected collector uses one bounded process and exact compiled type/owner information, traversing dependency proof bodies transiently to construct exact target reachability. Only root declaration/reference records and minimal dependency metadata are serialized. No dependency environment is imported by this collector.
 
-The minimal cone is supported only when compiled imports contain no dependency-to-root back edge and dependency declarations do not overlap root declaration keys. Unsupported overlaps fail closed and require ordinary analysis. Shared theorem ownership within root modules uses compiled import order and the existing duplicate-theorem resolution rule. Root term edges are reused without changing reference closure. The new flag is rejected for trimming, full reports and SQLite batching. It is checkpoint-bound and leaves the default path unchanged.
+A compiled source-parser attempt then failed on actual corpora because an imported external declaration lacked interpreter support. The final prototype restores the unchanged interpreted `ReferenceSyntax.lean` path with authentic imported and scoped syntax. The parser still imports dependencies; it is the remaining source of the large report memory peak. No textual grammar shortcut or source-command elaborator is used.
 
-Pure boundary controls pass. Native controls compare authentic imported inventories, the root-key cone, full mapping/reference/index/compiled-edge objects, and final candidate source spans on all five pins. Corpus before/after measurements and candidate equality are still pending. No speed improvement or new accepted removal is claimed. Both helper compilation and actual analysis steps must be reported; cached compilation, dedicated analysis caches and uncontrolled OS page caches are separate conditions.
-
-
-The first root-only corpus profiles stopped on shared theorem realizations stored in both root and dependency modules. Successful ordinary cold/warm cells are retained as validation references. The next collector certifies canonical ownership and target reachability from compiled data in one bounded process. It traverses dependency proof bodies transiently, without importing an environment or serializing a dependency body index. The source parser still imports syntax dependencies. Optimized corpus retries retain their original clocks and storage origins; complete analysis objects and source spans must agree before any speed claim. No end-to-end benefit is established yet.
-
-The compiled-parser attempt subsequently failed on both corpora because an imported external declaration had no interpreter implementation in that executable. The next prototype restores the existing interpreted `ReferenceSyntax.lean` path, preserving imported syntax and command extents. Five-pin controls and corpus retries must pass before promotion. Original clocks, cache evidence and failures are retained.
-
+Both infrastructure failures, native controls and original corpus clocks/storage origins remain recorded. Successful ordinary cold/warm reference cells were reused by verified hashes rather than repeated. Five-pin native and all-three-corpus complete-object/candidate-span equality checks now pass. The flag remains opt-in for `report --fast`, rejecting trim, full reports and SQLite batching. Defaults and proof gates remain unchanged.
 
 ## Root compiled-data report observations, 15 December 2026
 
@@ -154,4 +147,4 @@ These are whole supervised report commands, decimal GB. The under-60-second Sard
 
 The collector reads compiled data in one process, retains only root index/reference records and minimal dependency metadata, and traverses dependency proof bodies transiently to certify exact reachability and shared theorem ownership. It does not import an environment. The authentic interpreted source parser still imports dependencies for syntax, and dominates remaining warm time and memory. Default analysis remains unchanged. Per-command wall and peak observations, overlapping nested analysis measurements, cache limitations and hashes are in [the evidence](evidence/unattended-takeover-root-analysis-results.json). Do not add nested walls or peaks.
 
-The Batteries control independently matches all compared analysis objects and source-plan fields at 46 candidates; its fresh final gate also accepts the same 46 source commands. Its report-only observations use the same one-observation/cache and OS limitations as the table. The [Batteries evidence](evidence/unattended-takeover-Batteries-root-analysis-results.json) supplements the preserved Sard/Zeta observations. Fresh full Sard (including emitted patches) and Zeta certification remain pending; report equality is not a substitute for those gates.
+The Batteries control independently matches all compared analysis objects and source-plan fields at 46 candidates; its fresh final gate also accepts the same 46 source commands. Its report-only observations use the same one-observation/cache and OS limitations as the table. The [Batteries evidence](evidence/unattended-takeover-Batteries-root-analysis-results.json) supplements the preserved Sard/Zeta observations. Fresh full Sard certification (including emitted patches) and Zeta certification also pass with unchanged 69/502 accepted source spans. Report equality remains separate from those gates. [Sard gate](evidence/unattended-takeover-Sard-phase3-certification.json), [Zeta gate](evidence/unattended-takeover-Zeta-phase3-certification.json).

@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "actual_attempts": 1,
+  "phase2_measurement_outcome": "terminal; cold retry passed but pair UNMATCHED",
+  "pair_assessment": {
+    "condition": "Root build and dedicated analysis caches cold; prebuilt dependencies/SDK shared; OS page cache uncontrolled; fast is the sole newly authorized retry, old failure retained.",
+    "fast_body_wall_seconds": 1259.9458242910332,
+    "fast_complete": true,
+    "gate_policy_equal": true,
+    "original_Lean_sources_equal": false,
+    "pair_comparable": false,
+    "slow_body_wall_seconds": 9784.068338916986,
+    "slow_complete": true,
+    "speedup_multiple_claimed": false
+  },
+  "different_original_root_Lean_files": [
+    {
+      "path": "SardMoreira/ContDiff.lean",
+      "slow_sha256": "fe99638b20e2dff19354f5599117579663a22124b00e4d65e2c9450aef1f9b67",
+      "fast_sha256": "77c0e25637e1080cd81270e777e2155d8f4836f8886c72472d392e5b538143e2"
+    },
+    {
+      "path": "SardMoreira/MeasureBallSemicontinuous.lean",
+      "slow_sha256": "afebeeb12d5f0d51ebda7c08d1a83f113a20346fdee8271056cd473eeeec9814",
+      "fast_sha256": "6627918df7a3d1f31e8217bc619841f7d5515009fcc0d330d8cbe1af5290bb48"
+    },
+    {
+      "path": "SardMoreira/LocalEstimates.lean",
+      "slow_sha256": "7a0422a2a9043d192ec13a5b053a10d36267035248903d260581eeec305a9041",
+      "fast_sha256": "b013a37b3c22be753a014140185835f13f5122cf802a54bd34b66f9d5296de3d"
+    },
+    {
+      "path": "SardMoreira/UpperLowerSemicontinuous.lean",
+      "slow_sha256": "2c3c6d1f25c636a8ea6b51f45c4c2cff4d9724af8cd7d5bcc0cb20bd745308b7",
+      "fast_sha256": "28117faf2d1ebe08544cfdb126ae1fc943a4c667121ca962f358d8ee27f7247b"
+    },
+    {
+      "path": "SardMoreira/LebesgueDensity.lean",
+      "slow_sha256": "75c4885ae646d50730a04b293348130a6546ecf4756c0929d890b0138c39c7b7",
+      "fast_sha256": "0a5ea964b29f8601db3fcd0abedbebca8febde6a349d9df025928de114f81e36"
+    },
+    {
+      "path": "SardMoreira/ContinuousMultilinearMap.lean",
+      "slow_sha256": "1049cd0be6843c14cc65f7d7ca0de97843cc06eef0196527b2c62cad34520093",
+      "fast_sha256": "0d1e5d5af3af509431e0f9e4e91d240572b90c370edba172a3b2d7e00e609e75"
+    },
+    {
+      "path": "SardMoreira/Chart.lean",
+      "slow_sha256": "fedaed5243c316c1073a7a67a5105876baa2e9b19b43eab7260b44819ec3c9f1",
+      "fast_sha256": "5be80b9d5a7a17050e5ccdd31a1392b33d1106215bf418bf89abfd33f2d87ef2"
+    },
+    {
+      "path": "SardMoreira/ImplicitFunction.lean",
+      "slow_sha256": "d28b678160f0ade0df2e9c12a9ca8b84ca42fbdfe82934880fb200c87221d3dc",
+      "fast_sha256": "14f51f50cf7f74e1f22ece9755bdf7684a492a8745a60aaf5c56823a37fe61eb"
+    },
+    {
+      "path": "SardMoreira/NormedSpace.lean",
+      "slow_sha256": "5bd6e5a806d9beecc7c2b137d9722dedd5233909016c307ed39a61aadda5fe24",
+      "fast_sha256": "fd60496ea2474a7247ee9ee26fe0cfc38607710de5a834a0294a84cf30347fdc"
+    },
+    {
+      "path": "SardMoreira/OuterMeasureDeriv.lean",
+      "slow_sha256": "08758909f9ccd63f362de141fcc70c6829cb21c2ac91d24f80bfe77c2817f98a",
+      "fast_sha256": "5dc6a9faa5ab6d1653eda5265429e6f689fa5e383e974b9913b2f0adda9ed138"
+    },
+    {
+      "path": "SardMoreira/ToMathlib/ImplicitParametric.lean",
+      "slow_sha256": "3106c95b9a32e74ed0a3ee7977fcfdb7ffbe10b0ab6bc6ac3a651423af937ec8",
+      "fast_sha256": "2f309cba2ed0cb6a5548e5d0f833bb086c7a07c733e3e8d8d79397a08cd126f8"
+    }
+  ],
+  "fast_source_command_ids": 57,
+  "fast_whole_module_cuts": 4,
+  "unit_note": "57 per-declaration command IDs plus4 whole-module cuts; do not call these61 source commands or compare them directly to patch-mode69.",
+  "slow_outer_supervised_seconds": 9785.747,
+  "fast_outer_supervised_seconds": 1260.3618841171265,
+  "fast_body_completed_seconds": 1259.8372066250304,
+  "peak_rss_bytes": 16870735872,
+  "peak_footprint_bytes": 11064125000,
+  "gate_sha256": "f387154d666527d7f506bec41c8349e18bc81a082c5dd1e6a156e8743474c2ea",
+  "checkpoint_sha256": "fe23fb9751fd68b2f65711976d73978ff6702d39b9b248f1ff2c1a1971e455f2",
+  "attempt_clock_sha256": "6a8bc07ecd1cb3131da73ffedd92346ba6621200ad9bc3db1a1d5b60115f05d2",
+  "same_immutable_runtime_as_slow": true,
+  "speedup_multiple_claimed": false,
+  "further_attempts_authorized": false,
+  "source_condition": {
+    "OS_page_cache": "uncontrolled; no flush",
+    "analysis_cache_present": false,
+    "dependencies": "shared prebuilt pinned dependency cache; excluded from cold claim",
+    "gate_policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+    "mode": "fast",
+    "root_compiled_artifacts_present": false,
+    "sdk": "shared/excluded",
+    "source_manifest_sha256": "dcb580655fd5d846fb0c388773d4a39861518c7eb2d97edafb4d1224eda836c7"
+  }
+}
