@@ -1,0 +1,1185 @@
+{
+  "schema": "current-community-RH-report-only-v1",
+  "input_commit": "8207e11145796f46ac455fa38d5c29c95eb683ea",
+  "pin": "leanprover/lean4:v4.37.0-rc1",
+  "targets": [
+    "riemannHypothesis",
+    "riemannZeta_eq_zero_re",
+    "LFunction_ne_zero_of_half_lt_re",
+    "LFunction_eq_zero_re",
+    "LFunction_eq_zero_re_of_isPrimitive"
+  ],
+  "mode": "report --fast --root-analysis",
+  "candidate_source_commands": 59,
+  "candidate_names": 59,
+  "categories": {
+    "example": 0,
+    "internal": 0,
+    "public_definition": 6,
+    "public_lemma": 53,
+    "scratch": 0,
+    "unknown": 0
+  },
+  "counts_by_file": {
+    "scripts/Cache.lean": 1,
+    "src/Lib/Adelic/Hecke/Basic.lean": 1,
+    "src/Lib/Adelic/TraceFormula/FibreIntegral.lean": 1,
+    "src/Lib/Adelic/Witt/WittTheorem.lean": 1,
+    "src/Lib/CM/Integrality/LogTheta.lean": 1,
+    "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean": 8,
+    "src/Lib/ClassField/GaloisCohomology/Cohomology.lean": 8,
+    "src/Lib/ClassField/GreenbergWiles/RelationClasses.lean": 1,
+    "src/Lib/ClassField/GreenbergWiles/SelmerClasses.lean": 2,
+    "src/Lib/ClassField/Places/AbsoluteValues.lean": 6,
+    "src/Lib/General/Algebra/FittingIdealsAndLengths.lean": 1,
+    "src/Lib/General/Algebra/MultivariatePolynomials.lean": 1,
+    "src/Lib/General/Groups/ProfiniteCharacters.lean": 1,
+    "src/Lib/General/NumberTheory/CMFields.lean": 1,
+    "src/Lib/General/NumberTheory/FrobeniusOrbits.lean": 1,
+    "src/Lib/General/NumberTheory/GaussValuation.lean": 6,
+    "src/Lib/LocalGL/Green/CuspidalFunctions.lean": 1,
+    "src/Lib/LocalGL/Green/HallAlgebra.lean": 1,
+    "src/Lib/PadicHodge/Kisin/Modules.lean": 1,
+    "src/New/Congruences/Selmer/TiedClasses.lean": 11,
+    "src/New/Reduction/Data/FieldsAndPlaces.lean": 2,
+    "src/New/Reduction/Lattices/Colength.lean": 1,
+    "src/New/UpperBound/ElementaryDivisors/TwistingData.lean": 1
+  },
+  "assurance": "UNVERIFIED proposals only; no trim, patch, kernel or Comparator result",
+  "source_edited": false,
+  "report_seconds": 378.22351583396085,
+  "report_peak_rss_bytes": 9882451968,
+  "report_peak_footprint_bytes": 4871139472,
+  "cache_seconds": 2843.7589673330076,
+  "build_seconds": 46.40379233297426,
+  "report_sha256": "b71855e4cbab713004e484dc4457f848f9aea733430fd6fdcd5a6bf77b912bf1",
+  "candidates": [
+    {
+      "category": "public_definition",
+      "category_reason": "non-private definition, instance, inductive or structure command",
+      "command_id": 25559,
+      "end": 936,
+      "file": "scripts/Cache.lean",
+      "kind": "def",
+      "line_end": 27,
+      "line_start": 3,
+      "lines": 24,
+      "module": "scripts.Cache",
+      "names": [
+        "main"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 23,
+      "status": "candidate, not verified",
+      "tokens": 213
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 723,
+      "end": 21902,
+      "file": "src/Lib/Adelic/Hecke/Basic.lean",
+      "kind": "lemma",
+      "line_end": 387,
+      "line_start": 377,
+      "lines": 7,
+      "module": "Lib.Adelic.Hecke.Basic",
+      "names": [
+        "New.heckeFun_heckeFun"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 21072,
+      "status": "candidate, not verified",
+      "tokens": 131
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 1167,
+      "end": 11603,
+      "file": "src/Lib/Adelic/TraceFormula/FibreIntegral.lean",
+      "kind": "theorem",
+      "line_end": 220,
+      "line_start": 212,
+      "lines": 5,
+      "module": "Lib.Adelic.TraceFormula.FibreIntegral",
+      "names": [
+        "New.IsSlice.exists_isImage"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 10801,
+      "status": "candidate, not verified",
+      "tokens": 83
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 1761,
+      "end": 33480,
+      "file": "src/Lib/Adelic/Witt/WittTheorem.lean",
+      "kind": "lemma",
+      "line_end": 601,
+      "line_start": 593,
+      "lines": 4,
+      "module": "Lib.Adelic.Witt.WittTheorem",
+      "names": [
+        "New.frameGram_inv_mul_mul"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 32727,
+      "status": "candidate, not verified",
+      "tokens": 60
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2203,
+      "end": 34628,
+      "file": "src/Lib/CM/Integrality/LogTheta.lean",
+      "kind": "lemma",
+      "line_end": 600,
+      "line_start": 585,
+      "lines": 9,
+      "module": "Lib.CM.Integrality.LogTheta",
+      "names": [
+        "New.CMLattice.translatedY_add_mem_multiSeriesRing"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 33380,
+      "status": "candidate, not verified",
+      "tokens": 111
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2411,
+      "end": 3207,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "theorem",
+      "line_end": 62,
+      "line_start": 56,
+      "lines": 4,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.length_eq_length_map_add_length_inf_B1"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 2677,
+      "status": "candidate, not verified",
+      "tokens": 86
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2413,
+      "end": 3788,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "lemma",
+      "line_end": 73,
+      "line_start": 70,
+      "lines": 3,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.coe_coboundaryZ1_apply"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 3542,
+      "status": "candidate, not verified",
+      "tokens": 49
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2418,
+      "end": 5646,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "theorem",
+      "line_end": 116,
+      "line_start": 109,
+      "lines": 7,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.eq_zero_of_mem_B1_of_apply_eq_zero"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 5244,
+      "status": "candidate, not verified",
+      "tokens": 80
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2419,
+      "end": 6322,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "theorem",
+      "line_end": 127,
+      "line_start": 118,
+      "lines": 8,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.exists_sub_mem_B1_apply_eq_zero"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 5648,
+      "status": "candidate, not verified",
+      "tokens": 126
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2420,
+      "end": 7287,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "theorem",
+      "line_end": 144,
+      "line_start": 132,
+      "lines": 10,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.map_inf_vanishingAt_eq_map"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 6397,
+      "status": "candidate, not verified",
+      "tokens": 142
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2421,
+      "end": 7974,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "theorem",
+      "line_end": 154,
+      "line_start": 146,
+      "lines": 6,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.map_inf_vanishingAt_eq_map_of_linear"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 7289,
+      "status": "candidate, not verified",
+      "tokens": 93
+    },
+    {
+      "category": "public_definition",
+      "category_reason": "non-private definition, instance, inductive or structure command",
+      "command_id": 2422,
+      "end": 9086,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "def",
+      "line_end": 172,
+      "line_start": 159,
+      "lines": 11,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.infVanishingAtEquivMap"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 8082,
+      "status": "candidate, not verified",
+      "tokens": 137
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2423,
+      "end": 10188,
+      "file": "src/Lib/ClassField/GaloisCohomology/ClassCounts.lean",
+      "kind": "theorem",
+      "line_end": 189,
+      "line_start": 176,
+      "lines": 11,
+      "module": "Lib.ClassField.GaloisCohomology.ClassCounts",
+      "names": [
+        "New.length_inf_vanishingAt_eq_length_map"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 9104,
+      "status": "candidate, not verified",
+      "tokens": 205
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2441,
+      "end": 4547,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "theorem",
+      "line_end": 100,
+      "line_start": 96,
+      "lines": 3,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.length_eq_length_map_\u03c0\u2081_add_length_inf_B1"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 4183,
+      "status": "candidate, not verified",
+      "tokens": 38
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2448,
+      "end": 7312,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "theorem",
+      "line_end": 163,
+      "line_start": 153,
+      "lines": 10,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.Z2_toAddSubgroup"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 6727,
+      "status": "candidate, not verified",
+      "tokens": 128
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2449,
+      "end": 7734,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "theorem",
+      "line_end": 174,
+      "line_start": 165,
+      "lines": 9,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.B2_toAddSubgroup"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 7314,
+      "status": "candidate, not verified",
+      "tokens": 66
+    },
+    {
+      "category": "public_definition",
+      "category_reason": "non-private definition, instance, inductive or structure command",
+      "command_id": 2450,
+      "end": 8131,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "def",
+      "line_end": 182,
+      "line_start": 178,
+      "lines": 3,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.classMap\u2082"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 7795,
+      "status": "candidate, not verified",
+      "tokens": 28
+    },
+    {
+      "category": "public_definition",
+      "category_reason": "non-private definition, instance, inductive or structure command",
+      "command_id": 2451,
+      "end": 8642,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "def",
+      "line_end": 192,
+      "line_start": 184,
+      "lines": 8,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.\u03c0\u2082"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 8133,
+      "status": "candidate, not verified",
+      "tokens": 62
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2452,
+      "end": 8932,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "lemma",
+      "line_end": 198,
+      "line_start": 194,
+      "lines": 5,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.\u03c0\u2082_surjective"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 8644,
+      "status": "candidate, not verified",
+      "tokens": 42
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2453,
+      "end": 9585,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "lemma",
+      "line_end": 210,
+      "line_start": 200,
+      "lines": 9,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.ker_\u03c0\u2082"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 8934,
+      "status": "candidate, not verified",
+      "tokens": 70
+    },
+    {
+      "category": "public_definition",
+      "category_reason": "non-private definition, instance, inductive or structure command",
+      "command_id": 2454,
+      "end": 10003,
+      "file": "src/Lib/ClassField/GaloisCohomology/Cohomology.lean",
+      "kind": "def",
+      "line_end": 219,
+      "line_start": 212,
+      "lines": 3,
+      "module": "Lib.ClassField.GaloisCohomology.Cohomology",
+      "names": [
+        "New.DiscreteModule.H2EquivH"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 9587,
+      "status": "candidate, not verified",
+      "tokens": 23
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2829,
+      "end": 3868,
+      "file": "src/Lib/ClassField/GreenbergWiles/RelationClasses.lean",
+      "kind": "theorem",
+      "line_end": 75,
+      "line_start": 33,
+      "lines": 34,
+      "module": "Lib.ClassField.GreenbergWiles.RelationClasses",
+      "names": [
+        "New.RelationSetting.exists_card_classes_le"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 1118,
+      "status": "candidate, not verified",
+      "tokens": 386
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2887,
+      "end": 14357,
+      "file": "src/Lib/ClassField/GreenbergWiles/SelmerClasses.lean",
+      "kind": "theorem",
+      "line_end": 257,
+      "line_start": 245,
+      "lines": 8,
+      "module": "Lib.ClassField.GreenbergWiles.SelmerClasses",
+      "names": [
+        "New.selmerH1.card_mul_pow_le"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 13218,
+      "status": "candidate, not verified",
+      "tokens": 163
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 2888,
+      "end": 16059,
+      "file": "src/Lib/ClassField/GreenbergWiles/SelmerClasses.lean",
+      "kind": "theorem",
+      "line_end": 281,
+      "line_start": 259,
+      "lines": 18,
+      "module": "Lib.ClassField.GreenbergWiles.SelmerClasses",
+      "names": [
+        "New.selmerH1.card_relations_ge"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 14359,
+      "status": "candidate, not verified",
+      "tokens": 320
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 3378,
+      "end": 2569,
+      "file": "src/Lib/ClassField/Places/AbsoluteValues.lean",
+      "kind": "theorem",
+      "line_end": 59,
+      "line_start": 57,
+      "lines": 2,
+      "module": "Lib.ClassField.Places.AbsoluteValues",
+      "names": [
+        "New.isEquiv_of_forall_le_one_iff"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 2303,
+      "status": "candidate, not verified",
+      "tokens": 34
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 3379,
+      "end": 2977,
+      "file": "src/Lib/ClassField/Places/AbsoluteValues.lean",
+      "kind": "theorem",
+      "line_end": 69,
+      "line_start": 66,
+      "lines": 3,
+      "module": "Lib.ClassField.Places.AbsoluteValues",
+      "names": [
+        "New.valuation_le_one_iff_of_forall_mem_iff"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 2711,
+      "status": "candidate, not verified",
+      "tokens": 42
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 3380,
+      "end": 3325,
+      "file": "src/Lib/ClassField/Places/AbsoluteValues.lean",
+      "kind": "theorem",
+      "line_end": 75,
+      "line_start": 71,
+      "lines": 4,
+      "module": "Lib.ClassField.Places.AbsoluteValues",
+      "names": [
+        "New.valuation_lt_one_iff_of_forall_mem_iff"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 2979,
+      "status": "candidate, not verified",
+      "tokens": 45
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 3381,
+      "end": 4282,
+      "file": "src/Lib/ClassField/Places/AbsoluteValues.lean",
+      "kind": "theorem",
+      "line_end": 91,
+      "line_start": 79,
+      "lines": 11,
+      "module": "Lib.ClassField.Places.AbsoluteValues",
+      "names": [
+        "New.isPlaceOver_iff_isEquiv_adicAbv"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 3407,
+      "status": "candidate, not verified",
+      "tokens": 114
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 3382,
+      "end": 5429,
+      "file": "src/Lib/ClassField/Places/AbsoluteValues.lean",
+      "kind": "theorem",
+      "line_end": 111,
+      "line_start": 95,
+      "lines": 14,
+      "module": "Lib.ClassField.Places.AbsoluteValues",
+      "names": [
+        "New.mem_decompGroup_iff_of_forall_mem_iff"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 4308,
+      "status": "candidate, not verified",
+      "tokens": 191
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 3383,
+      "end": 6093,
+      "file": "src/Lib/ClassField/Places/AbsoluteValues.lean",
+      "kind": "theorem",
+      "line_end": 120,
+      "line_start": 113,
+      "lines": 5,
+      "module": "Lib.ClassField.Places.AbsoluteValues",
+      "names": [
+        "New.isFrob_iff_of_forall_mem_iff"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 5431,
+      "status": "candidate, not verified",
+      "tokens": 96
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 7821,
+      "end": 24878,
+      "file": "src/Lib/General/Algebra/FittingIdealsAndLengths.lean",
+      "kind": "lemma",
+      "line_end": 439,
+      "line_start": 381,
+      "lines": 46,
+      "module": "Lib.General.Algebra.FittingIdealsAndLengths",
+      "names": [
+        "New.exists_matrix_addVal_det_le_length"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 20934,
+      "status": "candidate, not verified",
+      "tokens": 719
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 7912,
+      "end": 10915,
+      "file": "src/Lib/General/Algebra/MultivariatePolynomials.lean",
+      "kind": "lemma",
+      "line_end": 205,
+      "line_start": 160,
+      "lines": 37,
+      "module": "Lib.General.Algebra.MultivariatePolynomials",
+      "names": [
+        "New.Variety.multivariate_hensel"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 7898,
+      "status": "candidate, not verified",
+      "tokens": 495
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 8665,
+      "end": 3978,
+      "file": "src/Lib/General/Groups/ProfiniteCharacters.lean",
+      "kind": "lemma",
+      "line_end": 77,
+      "line_start": 76,
+      "lines": 1,
+      "module": "Lib.General.Groups.ProfiniteCharacters",
+      "names": [
+        "New.QZ.mk_surjective"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 3829,
+      "status": "candidate, not verified",
+      "tokens": 11
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9180,
+      "end": 3232,
+      "file": "src/Lib/General/NumberTheory/CMFields.lean",
+      "kind": "lemma",
+      "line_end": 64,
+      "line_start": 56,
+      "lines": 6,
+      "module": "Lib.General.NumberTheory.CMFields",
+      "names": [
+        "New.isCMField_of_forall_exists_conj"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 2653,
+      "status": "candidate, not verified",
+      "tokens": 82
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9252,
+      "end": 12381,
+      "file": "src/Lib/General/NumberTheory/FrobeniusOrbits.lean",
+      "kind": "lemma",
+      "line_end": 237,
+      "line_start": 228,
+      "lines": 8,
+      "module": "Lib.General.NumberTheory.FrobeniusOrbits",
+      "names": [
+        "New.aroots_pow_eq_frobenius_orbit"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 11795,
+      "status": "candidate, not verified",
+      "tokens": 79
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9265,
+      "end": 5296,
+      "file": "src/Lib/General/NumberTheory/GaussValuation.lean",
+      "kind": "lemma",
+      "line_end": 105,
+      "line_start": 101,
+      "lines": 3,
+      "module": "Lib.General.NumberTheory.GaussValuation",
+      "names": [
+        "New.Selmer.min_ellVal_le_ellVal_sub"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 4972,
+      "status": "candidate, not verified",
+      "tokens": 38
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9284,
+      "end": 16207,
+      "file": "src/Lib/General/NumberTheory/GaussValuation.lean",
+      "kind": "lemma",
+      "line_end": 281,
+      "line_start": 267,
+      "lines": 12,
+      "module": "Lib.General.NumberTheory.GaussValuation",
+      "names": [
+        "New.Selmer.gaussVal_X_sub_C"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 15164,
+      "status": "candidate, not verified",
+      "tokens": 214
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9285,
+      "end": 16969,
+      "file": "src/Lib/General/NumberTheory/GaussValuation.lean",
+      "kind": "lemma",
+      "line_end": 292,
+      "line_start": 283,
+      "lines": 6,
+      "module": "Lib.General.NumberTheory.GaussValuation",
+      "names": [
+        "New.Selmer.gaussVal_prod_X_sub_C"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 16209,
+      "status": "candidate, not verified",
+      "tokens": 79
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9286,
+      "end": 18814,
+      "file": "src/Lib/General/NumberTheory/GaussValuation.lean",
+      "kind": "lemma",
+      "line_end": 321,
+      "line_start": 294,
+      "lines": 24,
+      "module": "Lib.General.NumberTheory.GaussValuation",
+      "names": [
+        "New.Selmer.ellVal_eval_eq_of_roots_eq_zero"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 16971,
+      "status": "candidate, not verified",
+      "tokens": 352
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9287,
+      "end": 19724,
+      "file": "src/Lib/General/NumberTheory/GaussValuation.lean",
+      "kind": "lemma",
+      "line_end": 339,
+      "line_start": 327,
+      "lines": 10,
+      "module": "Lib.General.NumberTheory.GaussValuation",
+      "names": [
+        "New.Selmer.exists_eq_mul_prod_roots"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 18873,
+      "status": "candidate, not verified",
+      "tokens": 137
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9288,
+      "end": 20445,
+      "file": "src/Lib/General/NumberTheory/GaussValuation.lean",
+      "kind": "theorem",
+      "line_end": 350,
+      "line_start": 341,
+      "lines": 7,
+      "module": "Lib.General.NumberTheory.GaussValuation",
+      "names": [
+        "New.Selmer.gaussVal_eq_add_sum_roots"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 19726,
+      "status": "candidate, not verified",
+      "tokens": 86
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9447,
+      "end": 5280,
+      "file": "src/Lib/LocalGL/Green/CuspidalFunctions.lean",
+      "kind": "lemma",
+      "line_end": 102,
+      "line_start": 96,
+      "lines": 3,
+      "module": "Lib.LocalGL.Green.CuspidalFunctions",
+      "names": [
+        "New.Hall.isSemisimple_of_moebius_ne_zero"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 4870,
+      "status": "candidate, not verified",
+      "tokens": 29
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 9535,
+      "end": 27751,
+      "file": "src/Lib/LocalGL/Green/HallAlgebra.lean",
+      "kind": "lemma",
+      "line_end": 569,
+      "line_start": 543,
+      "lines": 18,
+      "module": "Lib.LocalGL.Green.HallAlgebra",
+      "names": [
+        "New.Hall.blockAverage_mul"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 26058,
+      "status": "candidate, not verified",
+      "tokens": 147
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 11155,
+      "end": 22316,
+      "file": "src/Lib/PadicHodge/Kisin/Modules.lean",
+      "kind": "lemma",
+      "line_end": 432,
+      "line_start": 430,
+      "lines": 2,
+      "module": "Lib.PadicHodge.Kisin.Modules",
+      "names": [
+        "New.Lift.KummerChart.JumpLattice.Hom.wittMap_mem_kisinModule"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 22052,
+      "status": "candidate, not verified",
+      "tokens": 21
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17611,
+      "end": 3986,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "lemma",
+      "line_end": 72,
+      "line_start": 60,
+      "lines": 12,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.mem_tiedSelmer_iff"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 3186,
+      "status": "candidate, not verified",
+      "tokens": 162
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17614,
+      "end": 4487,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "lemma",
+      "line_end": 85,
+      "line_start": 82,
+      "lines": 3,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.tiedCocycles_le_Z1"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 4240,
+      "status": "candidate, not verified",
+      "tokens": 31
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17616,
+      "end": 5160,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "lemma",
+      "line_end": 98,
+      "line_start": 92,
+      "lines": 5,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.comap_tiedSelmer_eq"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 4800,
+      "status": "candidate, not verified",
+      "tokens": 42
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17617,
+      "end": 5437,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "lemma",
+      "line_end": 103,
+      "line_start": 100,
+      "lines": 2,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.tiedSelmer_le_Z1"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 5162,
+      "status": "candidate, not verified",
+      "tokens": 28
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17618,
+      "end": 5686,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "lemma",
+      "line_end": 109,
+      "line_start": 105,
+      "lines": 4,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.reductionModule_\u03c1_\u03b3"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 5439,
+      "status": "candidate, not verified",
+      "tokens": 41
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17619,
+      "end": 6207,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "theorem",
+      "line_end": 118,
+      "line_start": 111,
+      "lines": 6,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.tiedSelmer_inf_B1_eq_bot"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 5688,
+      "status": "candidate, not verified",
+      "tokens": 59
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17621,
+      "end": 8236,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "theorem",
+      "line_end": 153,
+      "line_start": 141,
+      "lines": 10,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.length_tiedSelmer_eq_length_map_\u03c0\u2081"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 7395,
+      "status": "candidate, not verified",
+      "tokens": 115
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17622,
+      "end": 8713,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "theorem",
+      "line_end": 163,
+      "line_start": 158,
+      "lines": 4,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.length_tiedSelmer_eq_length_classes"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 8325,
+      "status": "candidate, not verified",
+      "tokens": 53
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17623,
+      "end": 9571,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "theorem",
+      "line_end": 175,
+      "line_start": 165,
+      "lines": 6,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.exists_length_tiedClasses_le"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 8715,
+      "status": "candidate, not verified",
+      "tokens": 89
+    },
+    {
+      "category": "public_definition",
+      "category_reason": "non-private definition, instance, inductive or structure command",
+      "command_id": 17624,
+      "end": 10450,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "def",
+      "line_end": 190,
+      "line_start": 177,
+      "lines": 11,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.tiedSelmerEquivClasses"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 9573,
+      "status": "candidate, not verified",
+      "tokens": 110
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 17625,
+      "end": 10828,
+      "file": "src/New/Congruences/Selmer/TiedClasses.lean",
+      "kind": "theorem",
+      "line_end": 197,
+      "line_start": 192,
+      "lines": 4,
+      "module": "New.Congruences.Selmer.TiedClasses",
+      "names": [
+        "New.Selmer.SelmerDatum.card_tiedSelmer_eq_card_classes"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 10452,
+      "status": "candidate, not verified",
+      "tokens": 39
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 20306,
+      "end": 6328,
+      "file": "src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "kind": "lemma",
+      "line_end": 128,
+      "line_start": 127,
+      "lines": 1,
+      "module": "New.Reduction.Data.FieldsAndPlaces",
+      "names": [
+        "New.Parameters.three_dvd_q\u2080"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 6214,
+      "status": "candidate, not verified",
+      "tokens": 8
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 20337,
+      "end": 17314,
+      "file": "src/New/Reduction/Data/FieldsAndPlaces.lean",
+      "kind": "lemma",
+      "line_end": 340,
+      "line_start": 332,
+      "lines": 5,
+      "module": "New.Reduction.Data.FieldsAndPlaces",
+      "names": [
+        "New.Parameters.expand_towerDeg_cyclotomic"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 16701,
+      "status": "candidate, not verified",
+      "tokens": 46
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 20506,
+      "end": 2639,
+      "file": "src/New/Reduction/Lattices/Colength.lean",
+      "kind": "lemma",
+      "line_end": 59,
+      "line_start": 58,
+      "lines": 2,
+      "module": "New.Reduction.Lattices.Colength",
+      "names": [
+        "New.ColengthDvd.of_dvd"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 2492,
+      "status": "candidate, not verified",
+      "tokens": 41
+    },
+    {
+      "category": "public_lemma",
+      "category_reason": "non-private theorem or lemma command",
+      "command_id": 24280,
+      "end": 12569,
+      "file": "src/New/UpperBound/ElementaryDivisors/TwistingData.lean",
+      "kind": "lemma",
+      "line_end": 246,
+      "line_start": 241,
+      "lines": 4,
+      "module": "New.UpperBound.ElementaryDivisors.TwistingData",
+      "names": [
+        "New.FrobeniusCycle.p_dvd_embedding_of_mem_maximalIdeal"
+      ],
+      "reason": "Outside target compiled cone; no surviving compiled-term or source-command reference after the deletion-set fixpoint.",
+      "start": 12257,
+      "status": "candidate, not verified",
+      "tokens": 38
+    }
+  ],
+  "limits": [
+    "Relative to five selected theorem targets, not all project interfaces.",
+    "scripts/Cache.lean main is a CLI entry point outside theorem cones: retain it for normal cache use.",
+    "No accepted savings; each proposed deletion requires the full gate."
+  ],
+  "infrastructure": "Initial cache failed Python>=3.11 check. General supported-Python PATH correction; original clock and volume origin/highwater retained."
+}
