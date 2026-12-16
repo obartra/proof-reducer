@@ -1,0 +1,15 @@
+# Planned v0.3.2 wrapper support
+
+Design only. Os explicitly deferred implementation until Phase 3 closes. No parser, planner, gate or default is changed by this document.
+
+The target is one general rule for contextual `open … in`, `omit … in` and `set_option … in` commands. In the fixed Zeta recall protocol, nineteen wrappers (seven open, six omit, six set_option) remain protected. They keep twenty-five supporting declarations through the reference fixed point. The target is therefore 44 names; the accepted command count and savings must be measured rather than promised. Two unresolved lexical field-name matches and one local instance are outside this change.
+
+Lean's authentic parser must certify the entire outer command, every nested wrapper and exactly one ordinary declaration. Obtain byte ranges from parsed syntax and cross-check the nested declaration against authenticated compiled source ownership and ranges. Resolve canonical/private identities from compiled data and the Lean private-name API. Preserve imported notation, scoped opens, omitted binders, options and declaration attributes. Remove the certified whole outer command; do not strip a textual prefix or reconstruct a declaration under a different context.
+
+Keep commands containing multiple declarations, namespace/section effects, unknown macros, unsupported wrappers or uncertain ownership. Preserve existing instance/registration, `csimp`, cone-owner and source/compiled reference protections. A wrapper certificate establishes an eligible deletion unit; it does not establish that the unit is removable.
+
+Feed eligible wrapped commands into the existing reference graph and compute the removal fixed point jointly. Once a wrapper declaration is removed, its edges no longer retain its supporting declarations. Keep self/alias/helper ownership handling authenticated. Do not suppress references merely because the explicit 47-name probe passed. Every accepted deletion must still pass source builds, unknown/source inventory, stock kernel replay, axiom audit, exact target statements and root-data identity. No gate result is cached.
+
+Controls must cover each wrapper, nested combinations, imported scoped notation, UTF-8 byte ranges, attributes and binder/option contexts. Negative controls must retain multi-declaration commands, namespace effects, unknown syntax, registered instances and references from kept consumers. Run native controls on all five supported Lean pins. Then rerun Batteries, SardMoreira including emitted patches, and Zeta on one frozen implementation, plus the same Zeta miss protocol.
+
+Report automatic removable names / gate-removable names in the same universe, names versus source commands, accepted removals and closure/whole-package token and line savings. Keep the seven context-build failures and two cone-owner protections visible. Require local checks and every public CI job before release. A failed data-identity or kernel check remains substantive; this design authorizes no exception.

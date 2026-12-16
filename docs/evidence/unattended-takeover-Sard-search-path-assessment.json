@@ -1,0 +1,513 @@
+{
+  "budget_seconds": 150,
+  "diagnostic_disposition": "DROP after this attempt if unresolved",
+  "explanation": "Same search paths, sysroot and all resolved root module/part hashes; path difference does not explain SIGSEGV. Underlying cause unresolved; DROP this diagnostic.",
+  "kernel_replay_executed": false,
+  "launch_search_paths_equal": true,
+  "one_bounded_attempt": true,
+  "profiles": {
+    "ordinary": {
+      "LEAN_PATH": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/checkdecls/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64/lib/lean",
+      "modules": [
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean": "3bcefc218679948486e660cec72813f1a6e7d46d7dc7300a6abbba607a1ee516",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean.private": "3e101b90f6ef347635fdf0e119c5a8a042e69a40863fb4bb9c5e10aae320202d",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean.server": "c3b2d9d540e289012204296c9f7271f15876511b97163416a42e1e287308e5db"
+          },
+          "module": "SardMoreira.ToMathlib.ContinuousLinearMap",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean": "076c236f7c5ecc7cbfec9bbecfa08911a1da6eccdecf984cb2a4600a5d66aeba",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean.private": "8e554d2b8ea03f4495d7329eb6f5a5bd0f2c7c4aab422f8f1ac308ba832b8a1b",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean.server": "9967480f110139a6c2028b58afd8c29302c2123968c4462653c492c0583f9b10"
+          },
+          "module": "SardMoreira.ContDiff",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean": "b2ede687fb4f2ddf2acfb9e20f6495566596a0f5100f4b694489dc72387c9c68",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean.private": "88e19c68fe33eca4e9389dafbc2aaea0d51619fe41542cc77821155998e1b92d",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean.server": "9d25a5c930a31f335ec5880d5e69054550f896dc266e6bd694e3d293df9da927"
+          },
+          "module": "SardMoreira.ContinuousMultilinearMap",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean": "217370d884365564a7a1649e4a01e9d2c2bb957a3a2a14f939c14747b3e59e5f",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean.private": "3c2e34e52d4eb17be62ef050a01d33384203b5c0e38c54ec9acdf9cb535575c6",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean.server": "a8fbbed12d20f808637f75928208279f76691bd80bc642bd213f6a6002e7ce40"
+          },
+          "module": "SardMoreira.ContDiffMoreiraHolder",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean": "702703024d4f371c1f05f4c978241442103e99ccf289a205b7542a11dcbfb5f9",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean.private": "77e9a412f33a570fdc65e5210a5973d71a8b8f395917e475b33dda698e4eb038",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean.server": "cd4e8631663ab1934e88d4a8858dee1785cf08a776ca49b9cfe04f04953d3d61"
+          },
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean": "82b1efba8416a67ef0ac3dd54d20d13b53d127f9164d4d99b10e98655bb807a5",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean.private": "70b095d91856809d40d3edc6f44f83c21e0fcc871131fd385dcf1d7cab0559f2",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean.server": "5b76103ec24b8bc8d331509211dc372f80a0f6af04a3a6ae9cd255ccf6073c35"
+          },
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean": "4f06f9b717d343fc72cca0740478cac290a1123bd1d285d93e51efc9e5d146f6",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean.private": "cb2a1ad92f78747c493252665989a517c56802553c76f070afdd9dc508516272",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean.server": "5a9fef46e53766d3fcf83330ba2891a9bceb4616716ff678c6d541b1c263603e"
+          },
+          "module": "SardMoreira.UpperLowerSemicontinuous",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean": "67c5ea421efd5136cf35c9c62a1bc14c447a743ab55ac76c1b9080bc3b45b1ab",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean.private": "5ca5fbe56bf581f1d098714ce68a24279157ece5c8bcedfe1b8dce5a32137f21",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean.server": "f9dfd2bfabdfe4a180fd70613dc097893a92ecb41350e0fac4836ef459c91d81"
+          },
+          "module": "SardMoreira.NormedSpace",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean": "fc19d7f882474ce75572ea8771ccc7895d3b82976617533ab0aef2e4ad655052",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean.private": "a2d57d528bd729398b213943ef0011ac8cf59b97a5995835b650bf47c8b770e0",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean.server": "9c0e082b3b598280b5edb6924153139937d07c993ce865636560ebe2deffa4fb"
+          },
+          "module": "SardMoreira.MeasureComap",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean": "9e40d84d879475f5636fcf0251126c588f87486ad1e05980a4a67e9a2a8b569f",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean.private": "a4bb6f086380e62c0be46d2bc48644686a62690a4bf5ee140ea26feb22d98fc1",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean.server": "ba2d78cd568222d0e01f910a9ac9e62fd54f215e80779dfc6458634a72c8622a"
+          },
+          "module": "SardMoreira.MeasureBallSemicontinuous",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean": "0edc6e834ee2fa8baa9cb642dc8e1a5380a5af68ee9de3515084d3635380d4d7",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean.private": "3c3f8136b196bfa2feb2652a4129358e8a05ad31319b98c1599cb5f3785c7ab3",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean.server": "c7ff605a7ec6ca43ceaf9ea9f2432ef677cbfd003afb790399a5719affc9ba01"
+          },
+          "module": "SardMoreira.LebesgueDensity",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean": "2076b22b636c43d4ad2ea1a0da54a73201a51d1f971c2829babab58cf9ab3345",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean.private": "416240b0f9d359f5bd8510d990b753d11ab6ddce7cf2f22b590dc598063243ca",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean.server": "28f9f51ec6f2d380fb55c4e762f9b60605971c60d4f91003236d92b81a500bb7"
+          },
+          "module": "SardMoreira.LocalEstimates",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean": "12a5c1fa13e1e58d2a057af6d65e419a8073831276d1647d8ad13fef2c1658e5",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean.private": "85c7de3a4cd58cd2247c4aaa751fc0e7c998d87a78adebad0ea3dfc613c940c7",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean.server": "92ec7b2fa11b8e8a0b6a54086a12042f56a2e49fadc9ab06ba56b259a9c48410"
+          },
+          "module": "SardMoreira.Chart",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean": "e5aac524374ee167fb8de16c07b2ae892dca3594d9f8cb1b562b13e5e4288ab9",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean.private": "eba10d550fc6f76117bea5f8525126c960a214454af2782ba16e2c714ebafa14",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean.server": "4cb285103da573550fa0d79cd282b6cc6c022ff60676b4ad2869d5f19aeb3de7"
+          },
+          "module": "SardMoreira.ChartEstimates",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean": "a04681c6176d61ec98d5e6a200bbac11742058cbc7d5b7bc14ab20cc53cd20fc",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean.private": "7eb7279cbbdcac1aff790ea645d0aeb6928ced58caeef73588c6fb8c6c131550",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean.server": "b1f77fe0de4b57c72a05c9d845135d3e26314293c6ff633fd1888fe732aa6c1b"
+          },
+          "module": "SardMoreira.LinearAlgebra",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean": "be35d30d8a33bb1f2cfbd88e390e5e7f136f56bf672a9772491fa1aa3b4a077b",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean.private": "f4aef477e0d0cc34694e939401ca8dd72ac8fad9dfd45661c77449dc60d8b3a7",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean.server": "73176d455ca0a69bdb4a53d9231ec3502897e19c5384e4f8edad730d8f9a1fc4"
+          },
+          "module": "SardMoreira.ConstantRank",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean": "7d9da2efc566da3dd43d143eddaec585a4cb47a34f98db95a92f25bd0aec1774",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean.private": "b8c4a66ef9078c444034d5f3349270db11303df8455a55f7431353876673cce3",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean.server": "6a1410144b21db9a17e02214b60a1d84ccb7f4476cc2b37a72e12263d312e5d2"
+          },
+          "module": "SardMoreira.WithRPowDist",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean": "ef0ed8938be78b6d250ece18b31464d769b44d9c8db078bac7eb30ee078ba207",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean.private": "1387ade92eabd70663ea96057ebf3f822a36ce21123a1d40b95d317da767b5d8",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean.server": "1d12677e753d348a38c68a9bf02924e2ffcdedecdd7339fbc320c4619b497414"
+          },
+          "module": "SardMoreira.UnifDoublingCover",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean": "49b67d6c2b1ff0510c2edd980349fd3d13ae59dbae5cf1e8a2780f3ef5a953e2",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean.private": "f445317be81cafa99bf890adbd09ea9d7069a098a37382ada2bfa6322d394a0d",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean.server": "9cfa75639041c58508a0fc7f67460f65afb46340862f0221ee5e474619fee096"
+          },
+          "module": "SardMoreira.OuterMeasureDeriv",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean": "05bcbdea49c89a30f76fbb97a88fa1eeca5728a0414e89edad2d6fc7e1330d2a",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean.private": "61ce0044345cdc85c184bd316841d47904bcf675674a4305307f594f98935e00",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean.server": "26b2d46384973c44a6cc6190a4c3dcf7099ce8fcf59f35eadb0fe40dcaf5621c"
+          },
+          "module": "SardMoreira.MainTheorem",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean": "42de5fee5104fce8005fde0ad92f4ff74fda28262af01b4d209399e821c71d38",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean.private": "c8c919ae5170589b6ebb2a1d3d445ac4c0e0c3cbde5007fe8ab4ed8a7b582c10",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean.server": "5ab564ae140cfdfd539bd805299fabd13c13cf00d9db5acb7a86cad27ea4f07e"
+          },
+          "module": "SardMoreira.MeasureNNReal",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean": "6f1dc5bba8615ce84f1b7d44e7aefbc2148ffddd72cbd797ba4ceac0915033e1",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean.private": "19e4d0c8d059f2344916f4f92c9b2921474c1d6a39095e005cac3f4be4b05070",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean.server": "645e794acdfcd2e1c5199d6e7875bd0253286effeec767f5e3dcf2c8812f0dc2"
+          },
+          "module": "SardMoreira.Unused",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean": "104b0e651cb608466425a816d34a61e63462229c07fb7a6479f5468d468efc28",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean.private": "591ccbb9a21c4e414f797181f17d2cdefe08245d9f9878407e2106e46472bbc1",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean.server": "a62f8d69ea6749b4909de8270292c46396ad016eb99d257a39c01cc5ebb250d8"
+          },
+          "module": "SardMoreira",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean"
+        }
+      ],
+      "search_path": [
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Cli/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/batteries/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Qq/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/aesop/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/proofwidgets/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/plausible/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/checkdecls/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64/lib/lean"
+      ],
+      "sysroot": "/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64"
+    },
+    "shared": {
+      "LEAN_PATH": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/checkdecls/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean:/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64/lib/lean",
+      "modules": [
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean": "3bcefc218679948486e660cec72813f1a6e7d46d7dc7300a6abbba607a1ee516",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean.private": "3e101b90f6ef347635fdf0e119c5a8a042e69a40863fb4bb9c5e10aae320202d",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean.server": "c3b2d9d540e289012204296c9f7271f15876511b97163416a42e1e287308e5db"
+          },
+          "module": "SardMoreira.ToMathlib.ContinuousLinearMap",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ContinuousLinearMap.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean": "076c236f7c5ecc7cbfec9bbecfa08911a1da6eccdecf984cb2a4600a5d66aeba",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean.private": "8e554d2b8ea03f4495d7329eb6f5a5bd0f2c7c4aab422f8f1ac308ba832b8a1b",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean.server": "9967480f110139a6c2028b58afd8c29302c2123968c4462653c492c0583f9b10"
+          },
+          "module": "SardMoreira.ContDiff",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiff.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean": "b2ede687fb4f2ddf2acfb9e20f6495566596a0f5100f4b694489dc72387c9c68",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean.private": "88e19c68fe33eca4e9389dafbc2aaea0d51619fe41542cc77821155998e1b92d",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean.server": "9d25a5c930a31f335ec5880d5e69054550f896dc266e6bd694e3d293df9da927"
+          },
+          "module": "SardMoreira.ContinuousMultilinearMap",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContinuousMultilinearMap.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean": "217370d884365564a7a1649e4a01e9d2c2bb957a3a2a14f939c14747b3e59e5f",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean.private": "3c2e34e52d4eb17be62ef050a01d33384203b5c0e38c54ec9acdf9cb535575c6",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean.server": "a8fbbed12d20f808637f75928208279f76691bd80bc642bd213f6a6002e7ce40"
+          },
+          "module": "SardMoreira.ContDiffMoreiraHolder",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ContDiffMoreiraHolder.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean": "702703024d4f371c1f05f4c978241442103e99ccf289a205b7542a11dcbfb5f9",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean.private": "77e9a412f33a570fdc65e5210a5973d71a8b8f395917e475b33dda698e4eb038",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean.server": "cd4e8631663ab1934e88d4a8858dee1785cf08a776ca49b9cfe04f04953d3d61"
+          },
+          "module": "SardMoreira.ImplicitFunction",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ImplicitFunction.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean": "82b1efba8416a67ef0ac3dd54d20d13b53d127f9164d4d99b10e98655bb807a5",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean.private": "70b095d91856809d40d3edc6f44f83c21e0fcc871131fd385dcf1d7cab0559f2",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean.server": "5b76103ec24b8bc8d331509211dc372f80a0f6af04a3a6ae9cd255ccf6073c35"
+          },
+          "module": "SardMoreira.ToMathlib.ImplicitParametric",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ToMathlib/ImplicitParametric.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean": "4f06f9b717d343fc72cca0740478cac290a1123bd1d285d93e51efc9e5d146f6",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean.private": "cb2a1ad92f78747c493252665989a517c56802553c76f070afdd9dc508516272",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean.server": "5a9fef46e53766d3fcf83330ba2891a9bceb4616716ff678c6d541b1c263603e"
+          },
+          "module": "SardMoreira.UpperLowerSemicontinuous",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UpperLowerSemicontinuous.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean": "67c5ea421efd5136cf35c9c62a1bc14c447a743ab55ac76c1b9080bc3b45b1ab",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean.private": "5ca5fbe56bf581f1d098714ce68a24279157ece5c8bcedfe1b8dce5a32137f21",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean.server": "f9dfd2bfabdfe4a180fd70613dc097893a92ecb41350e0fac4836ef459c91d81"
+          },
+          "module": "SardMoreira.NormedSpace",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/NormedSpace.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean": "fc19d7f882474ce75572ea8771ccc7895d3b82976617533ab0aef2e4ad655052",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean.private": "a2d57d528bd729398b213943ef0011ac8cf59b97a5995835b650bf47c8b770e0",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean.server": "9c0e082b3b598280b5edb6924153139937d07c993ce865636560ebe2deffa4fb"
+          },
+          "module": "SardMoreira.MeasureComap",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureComap.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean": "9e40d84d879475f5636fcf0251126c588f87486ad1e05980a4a67e9a2a8b569f",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean.private": "a4bb6f086380e62c0be46d2bc48644686a62690a4bf5ee140ea26feb22d98fc1",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean.server": "ba2d78cd568222d0e01f910a9ac9e62fd54f215e80779dfc6458634a72c8622a"
+          },
+          "module": "SardMoreira.MeasureBallSemicontinuous",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureBallSemicontinuous.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean": "0edc6e834ee2fa8baa9cb642dc8e1a5380a5af68ee9de3515084d3635380d4d7",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean.private": "3c3f8136b196bfa2feb2652a4129358e8a05ad31319b98c1599cb5f3785c7ab3",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean.server": "c7ff605a7ec6ca43ceaf9ea9f2432ef677cbfd003afb790399a5719affc9ba01"
+          },
+          "module": "SardMoreira.LebesgueDensity",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LebesgueDensity.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean": "2076b22b636c43d4ad2ea1a0da54a73201a51d1f971c2829babab58cf9ab3345",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean.private": "416240b0f9d359f5bd8510d990b753d11ab6ddce7cf2f22b590dc598063243ca",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean.server": "28f9f51ec6f2d380fb55c4e762f9b60605971c60d4f91003236d92b81a500bb7"
+          },
+          "module": "SardMoreira.LocalEstimates",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LocalEstimates.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean": "12a5c1fa13e1e58d2a057af6d65e419a8073831276d1647d8ad13fef2c1658e5",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean.private": "85c7de3a4cd58cd2247c4aaa751fc0e7c998d87a78adebad0ea3dfc613c940c7",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean.server": "92ec7b2fa11b8e8a0b6a54086a12042f56a2e49fadc9ab06ba56b259a9c48410"
+          },
+          "module": "SardMoreira.Chart",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Chart.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean": "e5aac524374ee167fb8de16c07b2ae892dca3594d9f8cb1b562b13e5e4288ab9",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean.private": "eba10d550fc6f76117bea5f8525126c960a214454af2782ba16e2c714ebafa14",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean.server": "4cb285103da573550fa0d79cd282b6cc6c022ff60676b4ad2869d5f19aeb3de7"
+          },
+          "module": "SardMoreira.ChartEstimates",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ChartEstimates.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean": "a04681c6176d61ec98d5e6a200bbac11742058cbc7d5b7bc14ab20cc53cd20fc",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean.private": "7eb7279cbbdcac1aff790ea645d0aeb6928ced58caeef73588c6fb8c6c131550",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean.server": "b1f77fe0de4b57c72a05c9d845135d3e26314293c6ff633fd1888fe732aa6c1b"
+          },
+          "module": "SardMoreira.LinearAlgebra",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/LinearAlgebra.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean": "be35d30d8a33bb1f2cfbd88e390e5e7f136f56bf672a9772491fa1aa3b4a077b",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean.private": "f4aef477e0d0cc34694e939401ca8dd72ac8fad9dfd45661c77449dc60d8b3a7",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean.server": "73176d455ca0a69bdb4a53d9231ec3502897e19c5384e4f8edad730d8f9a1fc4"
+          },
+          "module": "SardMoreira.ConstantRank",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/ConstantRank.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean": "7d9da2efc566da3dd43d143eddaec585a4cb47a34f98db95a92f25bd0aec1774",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean.private": "b8c4a66ef9078c444034d5f3349270db11303df8455a55f7431353876673cce3",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean.server": "6a1410144b21db9a17e02214b60a1d84ccb7f4476cc2b37a72e12263d312e5d2"
+          },
+          "module": "SardMoreira.WithRPowDist",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/WithRPowDist.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean": "ef0ed8938be78b6d250ece18b31464d769b44d9c8db078bac7eb30ee078ba207",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean.private": "1387ade92eabd70663ea96057ebf3f822a36ce21123a1d40b95d317da767b5d8",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean.server": "1d12677e753d348a38c68a9bf02924e2ffcdedecdd7339fbc320c4619b497414"
+          },
+          "module": "SardMoreira.UnifDoublingCover",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/UnifDoublingCover.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean": "49b67d6c2b1ff0510c2edd980349fd3d13ae59dbae5cf1e8a2780f3ef5a953e2",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean.private": "f445317be81cafa99bf890adbd09ea9d7069a098a37382ada2bfa6322d394a0d",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean.server": "9cfa75639041c58508a0fc7f67460f65afb46340862f0221ee5e474619fee096"
+          },
+          "module": "SardMoreira.OuterMeasureDeriv",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/OuterMeasureDeriv.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean": "05bcbdea49c89a30f76fbb97a88fa1eeca5728a0414e89edad2d6fc7e1330d2a",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean.private": "61ce0044345cdc85c184bd316841d47904bcf675674a4305307f594f98935e00",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean.server": "26b2d46384973c44a6cc6190a4c3dcf7099ce8fcf59f35eadb0fe40dcaf5621c"
+          },
+          "module": "SardMoreira.MainTheorem",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MainTheorem.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean": "42de5fee5104fce8005fde0ad92f4ff74fda28262af01b4d209399e821c71d38",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean.private": "c8c919ae5170589b6ebb2a1d3d445ac4c0e0c3cbde5007fe8ab4ed8a7b582c10",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean.server": "5ab564ae140cfdfd539bd805299fabd13c13cf00d9db5acb7a86cad27ea4f07e"
+          },
+          "module": "SardMoreira.MeasureNNReal",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/MeasureNNReal.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean": "6f1dc5bba8615ce84f1b7d44e7aefbc2148ffddd72cbd797ba4ceac0915033e1",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean.private": "19e4d0c8d059f2344916f4f92c9b2921474c1d6a39095e005cac3f4be4b05070",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean.server": "645e794acdfcd2e1c5199d6e7875bd0253286effeec767f5e3dcf2c8812f0dc2"
+          },
+          "module": "SardMoreira.Unused",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira/Unused.olean"
+        },
+        {
+          "compiled_parts": {
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean": "104b0e651cb608466425a816d34a61e63462229c07fb7a6479f5468d468efc28",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean.private": "591ccbb9a21c4e414f797181f17d2cdefe08245d9f9878407e2106e46472bbc1",
+            "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean.server": "a62f8d69ea6749b4909de8270292c46396ad016eb99d257a39c01cc5ebb250d8"
+          },
+          "module": "SardMoreira",
+          "path": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean",
+          "realpath": "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean/SardMoreira.olean"
+        }
+      ],
+      "search_path": [
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Cli/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/batteries/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/Qq/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/aesop/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/proofwidgets/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/importGraph/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/plausible/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/mathlib/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/packages/checkdecls/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/outreach/SardMoreira-trim-full-budget.proof-reducer/baseline-work/.lake/build/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64/lib/lean",
+        "/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64/lib/lean"
+      ],
+      "sysroot": "/Volumes/ProofReducer/stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64"
+    }
+  },
+  "resolved": false
+}
