@@ -14,6 +14,33 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_failed_batch_splits_only_failing_halves(self):
+        from .merged import recover_failed_batches
+        universe=set(range(16));calls=[]
+        def attempt(ids):
+            calls.append(set(ids));return 15 not in ids
+        accepted,stats=recover_failed_batches(
+            [[i] for i in range(16)],universe,attempt,set,lambda ids:ids,
+            lambda ids:[[i] for i in sorted(ids)])
+        self.assertEqual(accepted,universe-{15})
+        self.assertEqual(calls[0],set(range(8)))
+        self.assertNotIn(universe,calls)  # initial failed batch is not rebuilt
+        self.assertTrue(stats['avoided_identical_parent_rebuilds'])
+        # A passing half is accepted as a half, never retried at its leaves.
+        self.assertNotIn({0},calls)
+
+    def test_failed_module_refines_only_at_the_leaf(self):
+        from .merged import recover_failed_batches
+        calls=[]
+        def attempt(ids):
+            calls.append(set(ids));return 3 not in ids
+        accepted,stats=recover_failed_batches(
+            [[0,1,2,3]],set(range(4)),attempt,set,lambda ids:ids,
+            lambda ids:[[i] for i in sorted(ids)])
+        self.assertEqual(accepted,{0,1,2})
+        self.assertEqual(calls[0],{0,1})
+        self.assertEqual(stats['refined_failed_leaves'],2)
+
     def test_compiler_attributes_require_exact_lean_declaration_and_ranges(self):
         from .decorated import certify
         import copy, hashlib
