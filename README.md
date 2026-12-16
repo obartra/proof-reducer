@@ -94,7 +94,7 @@ incompatible with `--slow`. Unknown wrappers stay retained. This new filter has
 analysis-fixture and pure-test coverage; no new internal-only corpus patch is presented as accepted.
 
 
-The merged candidate path remains the `trim` default. All three current corpus gates pass with unchanged accepted command sets. The opt-in root collector accelerates report analysis; it does not change trim planning or replace any gate. The original trim path remains explicitly available:
+The merged candidate path remains the `trim` default. All three current corpus gates pass with unchanged accepted command sets. The root collector is now the default for `report --fast`. It accelerates report analysis without changing trim planning or replacing any gate. The original trim path remains explicitly available:
 
 ```sh
 proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast
@@ -102,13 +102,13 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --merged
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --slow
 ```
 
-The new root collector is opt-in and requires already compiled input:
+Fast reports require compiled input. To use the previous collector, run
 
 ```sh
-proof-reducer report ./already-built-project --target Namespace.main --out ./review-root --fast --root-analysis
+proof-reducer report ./already-built-project --target Namespace.main --out ./review-original --fast --no-root-analysis
 ```
 
-It preserves complete compared analysis objects and candidate spans on all three corpora. It indexes root declarations and minimal dependency metadata from compiled data, with transient dependency-body traversal for exact shared-proof reachability. The authentic parser still imports syntax dependencies. The flag rejects trim, full reports and SQLite batching; defaults stay unchanged. [Measured conditions and limits](docs/PERFORMANCE.md).
+The default fast collector preserves the compared analysis objects and candidate spans on all three corpora. It indexes root declarations and minimal dependency metadata from compiled data, with transient dependency-body traversal for exact shared-proof reachability. The authentic parser still imports syntax dependencies. Full reports and trim retain their existing checks. [Measured conditions and limits](docs/PERFORMANCE.md).
 
 `report --fast` reads existing compiled data and `.ilean` references. It does not
 build the project, fetch project caches, or run a kernel gate; its output says
