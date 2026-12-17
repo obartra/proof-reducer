@@ -1,9 +1,0 @@
-# Takeover checkpoint — 14 December 2026
-
-The existing implementation, documentation and evidence were committed in logical groups before new changes. Pure validation passed365tests with17native skips. The measured replay admission correction then passed366tests with17skips; workflow syntax and whitespace checks passed. Native4.34/4.33RC2/4.36/4.37RC1 suites previously passed the unchanged gate/helper;4.35revalidation and publicCI remain pending.
-
-The new request extends the absolute deadline to17December08:00UTC and gives release validation18h. It explicitly allows a fresh10h Zeta23 attempt to be reported resource-incomplete for time or memory without blocking v0.3.0; substantive gate failures remain blocking. All gates and memory limits remain unchanged. Actual one-worker replay samples with margin determine worker admission; earlier build/index memory is telemetry rather than a replay worker estimate.
-
-CurrentBatteries13 andSard69includingpatchedinput gates remain passed. A separateBatteries recall probe now passes28additionalnames jointly;8names are needed by retained project/compilationregistrations,20protected(16csimp,3compiledkepthelperreferences,1exactunknowninventory). Scoped classification/evidence lives inunattended-takeover-Batteries-recall-classification.json. Zeta56recallnames remain untested. No newrecallpatches are claimed.
-
-The alreadyrunning coldSard pair retains its frozen implementation and originalclock. Freshreleasejobs follow its completed boundary:10h Zeta23 then full4.35suite, followed by publicCI and release checks. No release/defaultpromotion yet. Originalfailures, clocks, baselines, caches and evidence are preserved; privatecheckout/history untouched; no upstream contact. The new deadline will be loaded by a verified-idle ownedcontroller handoff, preserving all livebootstrap/runtime files and never interrupting activework. Technicalidentity/hashbindings are in the private runcheckpoint.
