@@ -134,11 +134,43 @@ def sameCompiledConstant : ConstantInfo → ConstantInfo → Bool
       | _, _ => false
   | _, _ => false
 
+/-- Discover the actual root closure from compiled headers. The external state
+is loaded once. Only that state may seed kernel replay. Metadata extensions
+are finalized from a separate view extended with the root modules. -/
+unsafe def integratedImports (roots : Std.HashSet Name) (imports : Array Import) :
+    IO (Environment × Environment) := do
+  let mut todo := imports.reverse
+  let mut seen : Std.HashSet Name := {}
+  let mut external : Array Import := #[]
+  while !todo.isEmpty do
+    let i := todo.back!
+    todo := todo.pop
+    if seen.contains i.module then continue
+    seen := seen.insert i.module
+    if roots.contains i.module then
+      let file ← findOLean i.module
+      let (md, _) ← readModuleData file
+      todo := todo ++ md.imports.reverse
+    else
+      external := external.push {module := i.module}
+  withImporting do
+    let (_, deps) ← (importModulesCore external).run
+    let (_, full) ← (importModulesCore imports).run deps
+    let env ← finalizeImport full imports {} 0 false true
+    let seed ← finalizeImport deps external {} 0 false false
+    unless seed.header.moduleNames.all (fun m => !roots.contains m) do
+      throw (IO.userError "external replay seed contains a root module")
+    let loaded : Std.HashSet Name := seed.header.moduleNames.foldl (fun a n => a.insert n) {}
+    unless env.header.moduleNames.all (fun m => if roots.contains m then seen.contains m
+        else loaded.contains m) do
+      throw (IO.userError "incomplete external import closure")
+    return (env, seed)
+
 /-- Use the same most-private module parts as stock leanchecker. Private proof
 realizations can occur in module data even when ordinary lookup omits them.
 No string/name-pattern fallback fabricates a declaration. Every loaded local
 constant is replayed by the stock kernel before proposition certification. -/
-unsafe def replayPrivateParts (modules : Array String) : IO (Environment × Std.HashMap Name ConstantInfo) := do
+unsafe def replayPrivateParts (modules : Array String) (shared : Option Environment) : IO (Environment × Std.HashMap Name ConstantInfo) := do
   let names := modules.map String.toName
   let roots : Std.HashSet Name := names.foldl (fun acc n => acc.insert n) {}
   let mut constants : Std.HashMap Name ConstantInfo := {}
@@ -165,7 +197,12 @@ unsafe def replayPrivateParts (modules : Array String) : IO (Environment × Std.
             previous.name == ci.name && previous.all == ci.all) do
           throw (IO.userError s!"ambiguous compiled private declaration {n}")
       constants := constants.insert n ci
-  let seed ← importModules (imports.toArray.map fun n => {module := n}) {} (loadExts := false)
+  let seed ← match shared with
+    | none => importModules (imports.toArray.map fun n => {module := n}) {} (loadExts := false)
+    | some seed => do
+      unless imports.toArray.all (fun n => seed.header.moduleNames.contains n) do
+        throw (IO.userError "missing external replay import")
+      pure seed
   return (← seed.replay constants, constants)
 
 def kernelProposition (env : Environment) (ci : ConstantInfo) : IO Bool := do
@@ -255,9 +292,20 @@ unsafe def inspect (input output : String) : IO Unit := do
   let valueNames ← valueKeys.mapM fun key => IO.ofExcept (decodeName key)
   let required ← requiredKeys.mapM fun key => IO.ofExcept (decodeName key)
   let inspected ← inspectKeys.mapM fun key => IO.ofExcept (decodeName key)
-  let env ← importModules (modules.map fun m => {module := m.toName}) {} (loadExts := true)
+  let imports : Array Import := modules.map fun m => {module := m.toName}
+  let mode := (request.getObjValAs? String "fingerprint_mode").toOption.getD "ordinary"
+  let (env, shared) ← if mode == "ordinary" then do
+      let env ← importModules imports {} (loadExts := true)
+      pure (env, none)
+    else do
+      unless mode == "original" || mode == "candidate" do throw (IO.userError "bad fingerprint mode")
+      let (env, seed) ← integratedImports rootSet imports
+      pure (env, some seed)
   let replayModules := env.header.moduleNames.filter (fun m => rootSet.contains m)
-  let (checked, raw) ← replayPrivateParts (replayModules.map Name.toString)
+  let (checked, raw) ← replayPrivateParts (replayModules.map Name.toString) shared
+  let mut replayed := 0
+  let mut compiledOnly := 0
+  let mut inputCount := 0
   let out ← IO.FS.Stream.ofHandle <$> IO.FS.Handle.mk output .write
   let ref ← IO.mkRef ({} : State)
   out.putStrLn (Json.mkObj [("schema", toJson (1 : Nat)), ("modules", toJson modules),
@@ -307,6 +355,21 @@ unsafe def inspect (input output : String) : IO Unit := do
         throw (IO.userError s!"explicit identity request is outside root package {n}")
       external := external + 1
       continue
+    let ci ← if shared.isSome then do
+        let some source := raw[n]? | throw (IO.userError s!"missing compiled root input {n}")
+        if mode == "original" then
+          pure source
+        else if source.isUnsafe || source.isPartial then
+          pure source
+        else
+          let some verified := checked.toKernelEnv.find? n
+            | throw (IO.userError s!"stock replay omitted safe declaration {n}")
+          pure verified
+      else pure ci
+    if shared.isSome then
+      if mode == "original" then inputCount := inputCount + 1
+      else if ci.isUnsafe || ci.isPartial then compiledOnly := compiledOnly + 1
+      else replayed := replayed + 1
     let (parent, _) ← (Meta.isEqnThm? n).toIO
       {fileName := "<dependency-audit>", fileMap := default} {env := env}
     let auxRec := isAuxRecursor env n
@@ -365,6 +428,15 @@ unsafe def inspect (input output : String) : IO Unit := do
   out.putStrLn (Json.mkObj [("complete", toJson true), ("declarations", toJson total),
     ("nodes", toJson (← ref.get).next), ("external_declarations_traversed", toJson external), ("axioms", toJson axioms)]).compress
   out.flush
+  if let some seed := shared then
+    let paths ← replayModules.mapM fun m => do
+      let file ← findOLean m
+      pure file.toString
+    let marker := Json.mkObj [("paths", toJson paths), ("mode", toJson mode), ("seed_modules", toJson seed.header.moduleNames.size),
+      ("root_modules", toJson replayModules.size), ("original", toJson inputCount),
+      ("replayed", toJson replayed), ("compiled_only", toJson compiledOnly),
+      ("total", toJson total), ("single_import_state", toJson true)]
+    IO.FS.writeFile (output ++ ".execution.json") marker.compress
 end ProofReducer.DependencyAudit
 
 unsafe def main (args : List String) : IO Unit := do

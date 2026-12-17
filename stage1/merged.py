@@ -302,6 +302,43 @@ def subtraction_replay(pipeline, root, modules, selected, out, label, mapping):
     return binding
 
 
+def recover_failed_batches(groups, universe, attempt, ids_for, normalize, refine):
+    """Bisect failed build groups; passing groups are never subdivided.
+
+    `known_failed` is only the immediate parent's identical candidate selection,
+    under the same frozen source plan. It is not a stored checker result.
+    Selection remains provisional until the complete final gate passes.
+    """
+    accepted=set()
+    stats=dict(avoided_identical_parent_rebuilds=0,passing_batches=0,
+               refined_failed_leaves=0)
+    def visit(batch, refined=False, known_failed=None):
+        nonlocal accepted
+        proposed=ids_for([e for group in batch for e in group])
+        trial=normalize(accepted|proposed)
+        if trial<=accepted:return
+        if known_failed is not None and trial==known_failed:
+            stats['avoided_identical_parent_rebuilds']+=1
+        elif attempt(trial):
+            accepted=trial;stats['passing_batches']+=1
+            return
+        if len(batch)>1:
+            mid=len(batch)//2
+            visit(batch[:mid],refined,trial)
+            visit(batch[mid:],refined,trial)
+        elif not refined:
+            units=refine(proposed)
+            if len(units)>1:
+                stats['refined_failed_leaves']+=1
+                visit(units,True,trial)
+    # The caller has already tried the complete frozen selection and failed.
+    visit(groups,known_failed=set(universe))
+    # Preserve the dependency fixed point: removing later callers can release
+    # earlier callees. Do not rebuild the already failed identical full set.
+    visit(groups,known_failed=set(universe))
+    return accepted,stats
+
+
 def execute(pipeline, baseline, analysis, out):
     from .__main__ import clone_baseline, edit_state, report, target_owners
     from .adapter import adapter_for
@@ -383,6 +420,8 @@ def execute(pipeline, baseline, analysis, out):
             row['wall_seconds']=time.monotonic()-started;trials.append(row)
             atomic(out/'source-build-trials.json',trials)
     accepted=set(universe);restored={}
+    batch_stats=dict(avoided_identical_parent_rebuilds=0,passing_batches=0,
+                     refined_failed_leaves=0)
     if not attempt(accepted):
         # Restore dependency-closed module groups, then individual commands.
         # No diagnostic trial is gated or indexed: only the final source set is.
@@ -394,21 +433,10 @@ def execute(pipeline, baseline, analysis, out):
             return {c['id'] for c in mapping['commands'] if
                     any((m,c['start'],c['end']) in spans for m in c['aliases'])}
         clusters=reference_clusters(universe,edges)
-        def visit(batch, refined=False):
-            nonlocal accepted
-            proposed=ids_for([e for group in batch for e in group])
-            trial=closed_removals(accepted|proposed,universe,edges)
-            if trial<=accepted:return
-            if attempt(trial):accepted=trial
-            elif len(batch)>1:
-                mid=len(batch)//2;visit(batch[:mid],refined);visit(batch[mid:],refined)
-            elif not refined:
-                units=[edits_for(mapping,c) for c in clusters if c & proposed]
-                if len(units)>1:visit(units,True)
-        visit(groups)
-        # Restoring a caller can retain its callee. Retry omitted groups once
-        # after other callers were removed, without creating dangling subsets.
-        visit(groups)
+        accepted,batch_stats=recover_failed_batches(
+            groups,universe,attempt,ids_for,
+            lambda ids:closed_removals(ids,universe,edges),
+            lambda proposed:[edits_for(mapping,c) for c in clusters if c & proposed])
         for e in edits_for(mapping,universe-accepted):
             restored[e]='source-build failure or dependency-closed restoration; see source-build-trials.json'
         if last!=accepted and not attempt(accepted):
@@ -440,7 +468,15 @@ def execute(pipeline, baseline, analysis, out):
     gate=adapter.compare(candidate,root,owners,trusted,gate)
     if manifest(candidate)!=expected_source:
         raise ValueError('merged source changed during its final gate')
+    batch_stats.update(proposed_commands=len(universe),accepted_commands=len(accepted),
+        source_rebuilds=len(trials),initial_batch_failed=not trials[0]['passed'],
+        single_candidate_reference_builds=len(universe)+(not trials[0]['passed']),
+        rebuild_difference_vs_single_candidate_reference=len(universe)+(not trials[0]['passed'])-len(trials),
+        reference_note='Counterfactual initial failed batch plus one build per source command; not a measured timing comparison. Whole-module cuts are fixed by this declaration-batch selection.',
+        acceptance='Build recovery is provisional; only this complete fresh final gate accepts the result.')
+    atomic(out/'batch-recovery.json',batch_stats)
     gate.update(merged_strategy=dict(planning_only_subtraction=subtraction,source_rebuilds=len(trials),
+                failure_aware_batching=batch_stats,
                 generated_inventory_passed=True,source_plan_sha256=tree_sha(expected_source)),emitted_artifacts=dict(passed=True,before_gate=True,
                 modules=len(artifacts['modules']),sha256=sha(out/'emitted-artifacts.json')))
     atomic(out/'identity.json',load(baseline/'identity.json'))

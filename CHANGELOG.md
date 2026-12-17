@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+Fast reports use root-package analysis. Trim avoids duplicate failed builds and shares dependency loading within each definition audit. See the [release notes](docs/releases/v0.4.1.md).
+
 ## 0.3.1 — 2026-12-15
 
 Parser-certified compiler attributes no longer blanket-protect unused definitions. Batteries accepts 46 commands; SardMoreira 69 and zeta23 502 pass the same implementation, including Sard patches. Scoped miss-set recall is 28/28 Batteries names and 0/47 Zeta names; protections and context-dependent failures are explicit. Cold timing remains incomplete.

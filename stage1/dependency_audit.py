@@ -3,7 +3,7 @@
 This audit supplements stock replay; neither this parser nor its hashes replace
 kernel checking. The authoritative auxiliary flags come from Lean extensions.
 """
-import hashlib,json
+import hashlib,json,os
 from pathlib import Path
 
 RULE='root-target-data-identity-proof-irrelevance-v6'
@@ -17,7 +17,7 @@ def digest(value):
 def kernel_proposition(row):
     return row is not None and row.get('kernel_proposition_checked') is True and row.get('kernel_proposition') is True
 
-def read_snapshot(path):
+def read_snapshot(path, *, fingerprints=None):
     nodes=[];decls={};header=None;complete=None;removed_owners=None
     with Path(path).open() as stream:
         for line in stream:
@@ -40,7 +40,16 @@ def read_snapshot(path):
                 ids=[row['type_node'],*row['value_nodes']]
                 if any(type(n) is not int or not 0<=n<len(nodes) for n in ids):raise ValueError('dependency declaration references missing expression')
                 row['type_sha256']=nodes[row['type_node']];row['value_sha256']=[nodes[i] for i in row['value_nodes']]
-                row['identity_sha256']=digest([row['kind'],row['level_params'],row['type_sha256'],row['value_sha256'],row['extra']])
+                content=[row['kind'],row['level_params'],row['type_sha256'],row['value_sha256'],row['extra']]
+                if fingerprints is None:
+                    row['identity_sha256']=digest(content)
+                else:
+                    # Only pure expression fingerprints are reusable. The kernel,
+                    # proof classification and ownership witnesses are always fresh.
+                    cached=fingerprints.get(key)
+                    if cached is None or cached[0]!=content:
+                        fingerprints[key]=(content,digest(content))
+                    row['identity_sha256']=fingerprints[key][1]
                 decls[key]=row;continue
             if row.get('complete') is True:complete=row;continue
             raise ValueError('unknown dependency audit record')
@@ -71,7 +80,47 @@ def compare_snapshots(before,after):
     if differences:raise ValueError('target dependency identity changed: '+json.dumps(differences,sort_keys=True))
     return {'rule':RULE,'identity_scope':SCOPE,'dependency_trust_boundary':'Pinned dependency declaration bodies are not hashed; complete target axiom walk, stock replay and exact statements remain mandatory','passed':True,'protected_declarations':len(required),'before_declarations':len(before['declarations']),'after_declarations':len(after['declarations']),'axioms':sorted(set(after['axioms']))}
 
-def snapshot(adapter,root,modules,*,required=(),inspect=(),values=(),removed_owners=(),removed=(),targets=None):
+def compiled_key(root,modules):
+    from .runtime import sha
+    base=(Path(root)/'.lake/build/lib/lean').resolve()
+    paths={}
+    for module in modules:
+        file=base.joinpath(*module.split('.')).with_suffix('.olean')
+        for suffix in ('','.server','.private'):
+            part=Path(str(file)+suffix)
+            if part.exists():
+                paths[str(part.resolve())]=sha(part)
+    if not paths:raise ValueError('no compiled root inputs for fingerprints')
+    return digest([sha(HELPER),sha(Path(__file__)),sha(Path(root)/'lean-toolchain'),sorted(paths.items())]),paths
+
+def execution_marker(output,role,data,paths):
+    marker=json.loads(Path(str(output)+'.execution.json').read_bytes())
+    if marker.get('single_import_state') is not True or marker['mode']!=role:
+        raise ValueError('identity execution marker absent or wrong mode')
+    total=len(data['declarations'])
+    if marker['total']!=total or marker['root_modules']!=len(data['header']['replayed_root_modules']):
+        raise ValueError('identity coverage differs')
+    if len(marker['paths'])!=marker['root_modules'] or any(str(Path(p).resolve()) not in paths for p in marker['paths']):
+        raise ValueError('unbound compiled identity input')
+    counts=(marker['original'],marker['replayed'],marker['compiled_only'])
+    if any(type(n)!=int or n<0 for n in counts) or sum(counts)!=total:
+        raise ValueError('invalid fingerprint counts')
+    if role=='original' and counts!=(total,0,0) or role=='candidate' and counts[0]:
+        raise ValueError('wrong fingerprint source')
+    return marker
+
+def semantic_snapshot(data):
+    # Node numbers are local to a stream. Compare their recursive digests,
+    # declaration metadata, ownership, kernel certificates and traversal.
+    rows={key:{k:v for k,v in row.items() if k not in ('type_node','value_nodes')}
+          for key,row in data['declarations'].items()}
+    header=dict(data['header'])
+    header['replayed_root_modules']=sorted(header['replayed_root_modules'])
+    cert=dict(data['removed_owner_certificate'])
+    cert['affected_modules']=sorted(cert['affected_modules'])
+    return header,rows,cert,sorted(data['axioms']),data['external_declarations_traversed']
+
+def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),values=(),removed_owners=(),removed=(),targets=None):
     from .runtime import atomic,sha
     request=adapter.new_path('dependency-audit-request');output=adapter.new_path('dependency-audit','.jsonl')
     for key in [*required,*inspect,*values]:
@@ -81,12 +130,38 @@ def snapshot(adapter,root,modules,*,required=(),inspect=(),values=(),removed_own
     root_modules=sorted(root_paths)
     if not set(modules)<=set(root_modules):
         raise ValueError('dependency audit import modules are outside authenticated root package')
-    atomic(request,{'root_modules':root_modules,'modules':sorted(set(modules)),'targets':adapter.targets if targets is None else targets,'required_keys':list(required),'inspect_keys':list(inspect),'value_keys':list(values),'removed_owner_checks':list(removed_owners),'planned_removed_keys':list(removed)})
+    mode=os.environ.get('PROOF_REDUCER_IDENTITY','integrated')
+    if mode not in ('ordinary','shadow','integrated'):raise ValueError('unknown identity mode')
+    execution={}
+    payload={'root_modules':root_modules,'modules':sorted(set(modules)),'targets':adapter.targets if targets is None else targets,'required_keys':list(required),'inspect_keys':list(inspect),'value_keys':list(values),'removed_owner_checks':list(removed_owners),'planned_removed_keys':list(removed)}
+    if mode!='ordinary':
+        key,paths=compiled_key(root,root_modules)
+        payload['fingerprint_mode']=role
+    atomic(request,payload)
     receipt=adapter.run(root,'dependency-audit','env','lean','--run',str(HELPER),str(request),str(output))
-    data=read_snapshot(output)
+    cache=None
+    if mode!='ordinary' and role=='original':
+        # Adapter lifetime is one run. A changed compiled tree gets a new map.
+        if not hasattr(adapter,'_fingerprints'):adapter._fingerprints={}
+        cache=adapter._fingerprints.setdefault(key,{})
+    data=read_snapshot(output,fingerprints=cache)
+    if mode!='ordinary':
+        marker=execution_marker(output,role,data,paths)
+        execution=dict(mode=mode,compiled_sha256=key,marker=marker)
+        if mode=='shadow':
+            shadow_request=adapter.new_path('shadow-request')
+            shadow_output=adapter.new_path('shadow-audit','.jsonl')
+            atomic(shadow_request,{k:v for k,v in payload.items() if k!='fingerprint_mode'})
+            shadow=adapter.run(root,'shadow-identity','env','lean','--run',str(HELPER),str(shadow_request),str(shadow_output))
+            if semantic_snapshot(data)!=semantic_snapshot(read_snapshot(shadow_output)):
+                raise ValueError('integrated and ordinary identity snapshots disagree: '+output.name+' '+shadow_output.name)
+            execution.update(shadow_agrees=True,shadow=shadow,shadow_output=shadow_output.name,shadow_sha256=sha(shadow_output))
+        if compiled_key(root,root_modules)!=(key,paths):
+            if cache is not None:adapter._fingerprints.pop(key,None)
+            raise ValueError('compiled inputs changed during identity replay')
     if data['header'].get('root_modules')!=root_modules or data['header']['modules']!=sorted(set(modules)):
         raise ValueError('dependency audit changed its authenticated root scope')
-    return data,{'removed_owner_affected_modules':(data.get('removed_owner_certificate') or {}).get('affected_modules',[]),'identity_scope':SCOPE,'root_modules':root_modules,'request':request.name,'request_sha256':sha(request),'output':output.name,'output_sha256':sha(output),'helper_sha256':sha(HELPER),'receipt':receipt}
+    return data,{'execution':execution,'removed_owner_affected_modules':(data.get('removed_owner_certificate') or {}).get('affected_modules',[]),'identity_scope':SCOPE,'root_modules':root_modules,'request':request.name,'request_sha256':sha(request),'output':output.name,'output_sha256':sha(output),'helper_sha256':sha(HELPER),'receipt':receipt}
 
 
 def removed_owner_authority(before, after, inventory_audit):
@@ -215,7 +290,7 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     # to export that absent helper would fail before the authority check.
     # Protected target dependencies stay in `required` and still fail missing.
     absent_after={tuple(key) for key in (inventory_audit or {}).get('actually_removed_keys',[])}
-    after,other=snapshot(adapter,root,modules['after'],required=required,inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
+    after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
     result=compare_snapshots(before,after)
     if inventory_audit is None and Path(root).resolve()!=Path(baseline_root).resolve():
         raise ValueError("new kernel policy requires an explicit source/unknown inventory certificate for a candidate")

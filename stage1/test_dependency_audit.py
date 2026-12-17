@@ -58,6 +58,69 @@ class DependencyAuditTests(unittest.TestCase):
     def parse(self,rows):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'snapshot.jsonl';p.write_text(''.join(json.dumps(r)+'\n' for r in rows));return read_snapshot(p)
+    def test_original_fingerprint_invalidation_and_fresh_prop(self):
+        from .dependency_audit import compiled_key
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'lean-toolchain').write_text('pin')
+            obj=root/'.lake/build/lib/lean/M.olean'
+            obj.parent.mkdir(parents=True)
+            obj.write_bytes(b'abc')
+            initial=compiled_key(root,['M'])[0]
+            obj.write_bytes(b'abd')
+            changed=compiled_key(root,['M'])[0]
+            self.assertNotEqual(initial,changed)
+            obj.with_suffix('.olean.private').write_bytes(b'private')
+            self.assertNotEqual(changed,compiled_key(root,['M'])[0])
+            cache={}
+            def parse(value,prop):
+                rows=self.rows()
+                rows[1]['payload']=value
+                rows[2].update(kernel_proposition_checked=True,kernel_proposition=prop)
+                path=root/'snapshot'
+                path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+                return read_snapshot(path,fingerprints=cache)['declarations'][('target',)]
+            a=parse(7,False)
+            cached=cache[('target',)]
+            b=parse(7,True)
+            self.assertIs(cached,cache[('target',)])
+            self.assertTrue(b['kernel_proposition'])
+            self.assertEqual(a['identity_sha256'],b['identity_sha256'])
+            self.assertNotEqual(a['identity_sha256'],parse(8,False)['identity_sha256'])
+
+    def test_shadow_compares_ownership_and_prop_certificates(self):
+        from .dependency_audit import semantic_snapshot
+        data=self.parse(self.rows())
+        data['header']['replayed_root_modules']=['M']
+        data['removed_owner_certificate']={'affected_modules':[]}
+        for field,value in [('owner','Other'),('kernel_proposition',True),
+                            ('kernel_proposition_checked',False),('identity_sha256','changed')]:
+            changed=copy.deepcopy(data)
+            changed['declarations'][('target',)][field]=value
+            self.assertNotEqual(semantic_snapshot(changed),semantic_snapshot(data))
+
+    def test_missing_or_inconsistent_replay_markers_fail_closed(self):
+        from .dependency_audit import execution_marker
+        data=self.parse(self.rows())
+        data['header']['replayed_root_modules']=['M']
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/'out'
+            part=str((Path(tmp)/'M.olean').resolve())
+            paths={part:'digest'}
+            marker=dict(single_import_state=True,mode='candidate',total=1,
+                        paths=[part],root_modules=1,original=0,replayed=1,compiled_only=0)
+            def check():
+                return execution_marker(output,'candidate',data,paths)
+            with self.assertRaises(FileNotFoundError):check()
+            path=Path(str(output)+'.execution.json')
+            path.write_text(json.dumps(marker))
+            self.assertEqual(check(),marker)
+            for bad in [dict(single_import_state=False),dict(mode='original'),
+                        dict(total=0),dict(replayed=0),dict(compiled_only=1),
+                        dict(paths=['elsewhere'])]:
+                path.write_text(json.dumps(marker|bad))
+                with self.assertRaises(ValueError):check()
+
     def context_reference_fixture(self):
         rows=[dict(module='Shared',imports=[],declarations=[dict(key=['gone'],canonical_module='Shared')]),
               dict(module='A',imports=['Shared'],declarations=[dict(key=['target'],canonical_module='A')]),
