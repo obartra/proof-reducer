@@ -1,6 +1,6 @@
 # proof-reducer · Website proposal
 
-**Original design brief.** The [implementation review](README.md) supersedes the three-page scope and proposed build tooling below.
+**Original design brief.** The [implementation review](README.md) supersedes the original scope, copy and tooling below. See the [current homepage](screenshots/index-mobile-dark.png) for the revised wording.
 
 **Review only.** Open [index.html](mockup/index.html) from a checkout, or use the [full-page captures](screenshots). The mockup needs no build, network or server. The three working pages share a short navigation. Other destinations link directly to their repository sources.
 

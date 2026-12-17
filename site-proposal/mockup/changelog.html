@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Selected changes by version. Open the linked records for the complete scope, evidence and limitations of each release."></head>
+<title>Changelog | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="If you’re comparing report --fast timings, check which version you ran. Root-package analysis used to require a flag. It’s now the default."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
@@ -10,21 +10,21 @@
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" class="article">
 <nav class="local" aria-label="Docs"><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html" aria-current="page">Changelog</a></nav>
-<div class="hero"><div class="tag">Release history</div><h1>Changelog</h1><p class="lead">Selected changes by version. Open the linked records for the complete scope, evidence and limitations of each release.</p></div>
-<section id="v0-4-1"><span class="num">01</span>
-<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.4.1">v0.4.1</a></h2><p>Fast reports use root-package analysis.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.1.md">Read the change record ↗</a></p></div></section>
-<section id="v0-4-0"><span class="num">02</span>
-<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.4.0">v0.4.0</a></h2><p>Added opt-in root-package analysis for <code>report --fast --root-analysis</code>.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.0.md">Read the change record ↗</a></p></div></section>
-<section id="v0-3-1"><span class="num">03</span>
-<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.3.1">v0.3.1</a></h2><p>Parser-certified compiler attributes no longer blanket-protect unused definitions.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.3.1.md">Read the change record ↗</a></p></div></section>
-<section id="v0-3-0"><span class="num">04</span>
-<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.3.0">v0.3.0</a></h2><p>Make merged trimming the default, retaining <code>--slow</code>. Keep <code>report --fast</code> analysis-only.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.3.0.md">Read the change record ↗</a></p></div></section>
-<section id="v0-2-0"><span class="num">05</span>
-<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.2.0">v0.2.0</a></h2><p>Add read-only <code>report</code>, gated per-directory <code>--emit-patches</code>, and <code>--keep</code> protection.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/CHANGELOG.md">Read the change record ↗</a></p></div></section>
-<section id="v0-1-1"><span class="num">06</span>
-<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.1.1">v0.1.1</a></h2><p>Repair number/word spacing in documentation.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/CHANGELOG.md">Read the change record ↗</a></p></div></section>
-<section id="v0-1-0"><span class="num">07</span>
-<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.1.0">v0.1.0</a></h2><p>Package the existing Stage 1 passes as unattended, checkpointed <code>trim</code> with kernel gates and per-pass reports.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/CHANGELOG.md">Read the change record ↗</a></p></div></section>
+<div class="hero"><div class="tag">Release history</div><h1>Changelog</h1><p class="lead">If you’re comparing <code>report --fast</code> timings, check which version you ran. Root-package analysis used to require a flag. It’s now the default.</p></div>
+<section id="v0-4-1">
+<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.4.1">v0.4.1</a></h2><p>Fast reports use root-package analysis.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.1.md">Release notes ↗</a></p></div></section>
+<section id="v0-4-0">
+<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.4.0">v0.4.0</a></h2><p>Added opt-in root-package analysis for <code>report --fast --root-analysis</code>.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.0.md">Release notes ↗</a></p></div></section>
+<section id="v0-3-1">
+<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.3.1">v0.3.1</a></h2><p>Parser-certified compiler attributes no longer blanket-protect unused definitions.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.3.1.md">Release notes ↗</a></p></div></section>
+<section id="v0-3-0">
+<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.3.0">v0.3.0</a></h2><p>Make merged trimming the default, retaining <code>--slow</code>. Keep <code>report --fast</code> analysis-only.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.3.0.md">Release notes ↗</a></p></div></section>
+<section id="v0-2-0">
+<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.2.0">v0.2.0</a></h2><p>Add read-only <code>report</code>, gated per-directory <code>--emit-patches</code>, and <code>--keep</code> protection.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/CHANGELOG.md">Changelog ↗</a></p></div></section>
+<section id="v0-1-1">
+<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.1.1">v0.1.1</a></h2><p>Repair number/word spacing in documentation.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/CHANGELOG.md">Changelog ↗</a></p></div></section>
+<section id="v0-1-0">
+<div><h2><a href="https://github.com/obartra/proof-reducer/tree/v0.1.0">v0.1.0</a></h2><p>Package the existing Stage 1 passes as unattended, checkpointed <code>trim</code> with kernel gates and per-pass reports.</p><p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/CHANGELOG.md">Changelog ↗</a></p></div></section>
 </main>
 <footer><div><strong>proof-reducer</strong>
 <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>

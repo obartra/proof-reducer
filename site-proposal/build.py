@@ -197,8 +197,9 @@ def article(slug, tag, heading, intro, parts):
     body = f'<div class="hero"><div class="tag">{tag}</div><h1>{heading}</h1><p class="lead">{intro}</p></div>'
     for i, (title, content) in enumerate(parts, 1):
         anchor = re.sub("[^a-z0-9]+", "-", re.sub("<[^>]+>", "", title).lower()).strip("-")
+        marker = f'<span class="num">{i:02}</span>' if slug in {"how", "docs"} else ""
         body += f'''
-<section id="{anchor}"><span class="num">{i:02}</span>
+<section id="{anchor}">{marker}
 <div><h2>{title}</h2>{content}</div></section>'''
     register(slug, body)
 
@@ -209,22 +210,23 @@ register("index", template("index", counts=counts, install=escape(setup), trim=e
 register("guarantees", template("guarantees"))
 register("verify", template("verify"))
 
-article("how", "Method", "From target to project",
-        "Follow a theorem through the original project, the proposed deletions and the checks that decide which edits survive.", [
-    ("Freeze the input", f'''<p>Start with a source commit, its compiler and dependency pins, and the full name of each theorem. For example, this {cite("Batteries run")} targets <code>List.headD_eq_head?</code>. The question is which parts of the root package can disappear while that theorem still checks.</p>
-    <p>Trim works on a private copy. It builds a baseline and records the elaborated target types before it tests edits.</p>'''),
-    ("Follow imports", '''<p>A module can import a whole library to use a single declaration. Project mode first keeps the modules reachable through imports from the targets. This set is the <strong>module closure</strong>.</p>
-    <p>Patch mode preserves the package layout. A reviewer can apply the proposed changes without replacing the original Lake configuration.</p>'''),
-    ("Test source deletions", '''<p>A single definition can generate several compiler declarations. The planner maps those names back to the source command that produced them and protects references from surviving code.</p>
-    <p>Notation and namespace changes can affect elaboration even when a compiled reference is absent. If a batch fails to build, trim splits it and restores failing edits.</p>'''),
+batteries_files = match(r"^\| R005 \| Batteries package → import closure \| ([^|]+) \|", results)
+article("how", "Method", "How trim works",
+        "Suppose you want to cite <code>List.headD_eq_head?</code> from Batteries. How much of the library would you need to send a reader so they could check the proof?", [
+    ("The original theorem", f'''<p>The {cite("Batteries example")} gives <code>trim</code> a Git commit and the theorem’s full name. In the {cite("original run", "docs/RESULTS.md#pins-and-targets")}, the number of Batteries source files fell from {cite(batteries_files.replace(" → ", " to "), "docs/RESULTS.md")}.</p>
+    <p>Before deleting anything, <code>trim</code> builds a private copy with the project’s compiler and dependencies. It records the type Lean assigns to the theorem. That’s the type the reduced project has to reproduce.</p>'''),
+    ("Following imports", '''<p>Starting at the module that defines the theorem, <code>trim</code> follows each import, then the imports of those modules, and so on. The files it reaches form the <strong>import closure</strong>. In project mode it drops files outside that set.</p>
+    <p>If you ask for patches, this step leaves the directory layout and Lake configuration intact.</p>'''),
+    ("Deleting declarations", '''<p>Lean can generate several declarations from a single definition. Before deleting that definition, <code>trim</code> checks whether any code it plans to keep uses those names.</p>
+    <p>A search for references can miss a use of notation or an open namespace. That’s one reason to rebuild. If a batch of deletions breaks the build, <code>trim</code> splits the batch to find what it needs to put back.</p>'''),
     ("Check the final project", f'''<ol class="pipeline">
-    <li><b>Build</b> Match the planned source inventory.</li>
-    <li><b>Replay</b> Check declarations with Lean’s stock kernel.</li>
-    <li><b>Audit</b> Follow target dependencies to their axioms.</li>
-    <li><b>Compare</b> Require the same elaborated target types.</li>
-    <li><b>Check definitions</b> Compare root data dependencies and helpers.</li></ol>
-    <p>A failed final check blocks acceptance. For patches, the complete series must also reproduce the checked project.</p>
-    <p>{cite("Read the method ↗", "docs/METHOD.md")}</p>{action("guarantees", "Inspect the gate")}''')
+    <li><b>Build</b> Did the project build with exactly the planned edits?</li>
+    <li><b>Replay</b> Does Lean’s kernel accept the remaining declarations?</li>
+    <li><b>Audit</b> Which axioms does the proof depend on?</li>
+    <li><b>Compare</b> Does the theorem still have the same type and owning module?</li>
+    <li><b>Check definitions</b> Did any data definition the proof uses change in this package?</li></ol>
+    <p>If any check fails, <code>trim</code> rejects the result. In patch mode it also applies the full series to a clean checkout and checks that copy.</p>
+    <p>{cite("Read the method ↗", "docs/METHOD.md")}</p>{action("guarantees", "What each check establishes")}''')
 ])
 
 registry_path = "docs/evidence/results/registry.json"
@@ -240,51 +242,56 @@ for rid, step, files, lines, tokens, tier in rows(results, "| ID | Corpus / step
 charts = []
 for name, (n, saved, count) in metrics.items():
     charts.append(f'''<div class="plot"><h3>{name}</h3>
-    <p>{number(saved)} of {number(n)} tokens removed · {number(count, release)} commands accepted</p>
+    <p>{number(saved)} of {number(n)} tokens removed · {number(count, release)} source commands removed</p>
     <div class="track" aria-hidden="true"><span style="width:{100*saved/n:.4f}%"></span></div></div>''')
 article("benchmarks", "Evidence", "Benchmarks",
-        "How much source did declaration pruning remove? Compare declarations inside each target’s import closure, then inspect the underlying runs.", [
-    ("Tokens removed", f'''<p>{cite("Kernel tier", "docs/releases/v0.4.0.md")} · {cite("LeanLean tokens", "docs/METHOD.md#leanlean-token-metric-and-scopes")} in root-package source. Each bar spans the original closure. The colored portion shows the fraction removed. External dependencies and whole-module cuts are excluded.</p>
+        "If you count tokens, trim removed more code from zeta23 than from Batteries. As a fraction of the code in the import closure, it removed more from Batteries.", [
+    ("Tokens removed", f'''<p>{cite("Kernel tier", "docs/releases/v0.4.0.md")} · {cite("LeanLean tokens", "docs/METHOD.md#leanlean-token-metric-and-scopes")} in root-package source. The colored part of each bar shows the fraction removed. Counts exclude external dependencies and whole modules that were dropped.</p>
     {"".join(charts)}
-    <aside><strong>Coverage</strong> · On zeta23 a separate probe found {cite(miss + " removable names", release + "#report-accuracy")} missed by the planner. A successful run does not establish minimality.</aside>
-    {action("showcase", "Follow the SardMoreira run")}'''),
-    ("Historical results", f'''<p>These {cite("result IDs", "docs/RESULTS.md")} refer to earlier measurements. Expand a row for counts and evidence. The same ID can cover multiple stages. Do not add overlapping scopes.</p>
+    <aside>A separate test on zeta23 found {cite(miss + " removable names", release + "#report-accuracy")} that the automatic run left in place.</aside>
+    {action("showcase", "SardMoreira counts explained")}'''),
+    ("Historical results", f'''<p>Each {cite("result ID", "docs/RESULTS.md")} identifies an earlier run. Where an ID appears twice, the rows describe different parts of the same run.</p>
     <p>{cite("R006", "docs/RESULTS.md#weak-and-failed-results")} is an upper bound. {cite("R007", "docs/RESULTS.md#weak-and-failed-results")} checked rebuilt modules, but baseline replay remained incomplete. The {cite("original archive checkpoints", "README.md#results")} were retired. Experimental folding falls outside <code>trim</code>.</p>
     {"".join(history)}'''),
-    ("Check the evidence", f'''<p>The {cite("asset registry", registry_path)} records archive digests. A historical bundle contains sanitized records. Replay requires access to the pinned inputs and a fresh build. Some historical inputs may no longer be available.</p>
-    <p>{cite("Timing conditions and limitations ↗", "docs/PERFORMANCE.md")} · {cite("Miss protocols ↗", "docs/RECALL.md")}</p>{action("verify", "Verify a result")}''')
+    ("What’s in a download?", f'''<p>Each archive contains the run specification and sanitized records. Check its SHA-256 against the {cite("asset registry", registry_path)}. To replay the proof you’ll need to rebuild from the original inputs, where those are still available.</p>
+    <p>{cite("Timing conditions and limitations ↗", "docs/PERFORMANCE.md")} · {cite("Tests for missed deletions ↗", "docs/RECALL.md")}</p>{action("verify", "Verify a result")}''')
 ])
 
+scope_ref = "docs/RESULTS.md#sardmoreira-scope-reconciliation"
+outside = int(match(r"Both paths remove ([0-9,]+) tokens", results).replace(",", ""))
+extra = int(match(r"saving ([0-9,]+) closure tokens", results).replace(",", ""))
+if outside != savings["sardmoreira"][1] - savings["sardmoreira"][0]:
+    raise ValueError("Review SardMoreira counts")
 example = assets["R010"]
 article("showcase", "Showcase  /  Patch mode", "SardMoreira",
-        "What changes when a maintainer wants deletion patches and the original directory layout? Follow one theorem through two ways of counting the same edits.", [
-    ("The target", f'''<p>In <strong>urkud/SardMoreira</strong>, the target is the theorem below. Patch mode keeps the Lake configuration and every source file.</p>
+        "The SardMoreira patches changed files outside the theorem’s import closure. That’s why the same diff gives two different token counts.", [
+    ("The target", f'''<p>This run kept the following theorem from <strong>urkud/SardMoreira</strong>. The patches left every file in place and preserved the Lake configuration.</p>
     {code(target, "Lean declaration name")}
     <p>{cite("Source " + sard["pin"][:8], "docs/RESULTS.md#pins-and-targets")} · {cite("Lean " + sard["compiler"], sard_file)}</p>'''),
-    ("One edit set, two scopes", f'''<p>The package includes files the theorem never imports. The closure counts only the modules it reaches. The table shows LeanLean tokens before and after the same patch series.</p>
+    ("Why the counts differ", f'''<p>The first row counts LeanLean tokens in the whole package. The second counts only files reachable by following imports from the theorem’s module.</p>
     {scope_table}
-    <p>Whole-package savings already include the closure savings. Adding the rows would count some deletions twice.</p>
-    <p>The {cite("scope measurement", sard_file)} records an earlier policy. A {cite("separate kernel run", "docs/releases/v0.4.0.md")} confirmed the savings and the applied patches under the updated checks.</p>'''),
-    ("Check a historical archive", f'''<p>The earlier {cite("R010 result", "docs/RESULTS.md#sardmoreira-scope-reconciliation")} has different counts. Use it to inspect the historical record separately from the table above.</p>
+    <p>The patches removed {number(savings["sardmoreira"][1], scope_ref)} tokens in all. Of those, {number(savings["sardmoreira"][0], scope_ref)} came from the import closure. The remaining {number(outside, scope_ref)} came from <code>ConstantRank.lean</code>, <code>MeasureNNReal.lean</code> and <code>Unused.lean</code>.</p>
+    <p>The {cite("original count", sard_file)} predates the current definition checks. A {cite("later run", "docs/releases/v0.4.0.md")} applied the patches, passed the updated checks and reproduced the savings.</p>'''),
+    ("The earlier R010 result", f'''<p>If you download {cite("R010", scope_ref)}, you’ll find a slightly different patch. The later run also removed a lemma in <code>ContDiff.lean</code>. That accounts for the {number(extra, scope_ref)} additional tokens in the table above.</p>
     <p>{link(example["release_url"], "Download " + example["asset"] + " ↗")}</p>
     {code("shasum -a 256 " + example["asset"])}
     <p>Compare the output with the {cite("registry digest", registry_path)}. A match confirms the archive bytes only. If the digest differs, stop.</p>
     {code(example["asset_sha256"], "Expected SHA-256")}'''),
     ("Cite a result", f'''<p>Include the tool version actually used, source revision, theorem name, compiler pin and measurement scope. For historical records, also include the result ID and link the original asset.</p>
     <p>For example, cite {cite("R010", "docs/RESULTS.md")} in the {link(REPO + "/releases/tag/" + registry["release"], registry["release"] + " evidence release")} for the historical SardMoreira patch measurement. For the table above, cite the {cite("scope file", sard_file)} and {cite("gate record", "docs/evidence/unattended-takeover-Sard-phase3-certification.json")} together.</p>
-    {action("benchmarks", "Browse measured runs")}''')
+    {action("benchmarks", "All benchmarks")}''')
 ])
 
-article("limits", "Scope", "What stays in the project?",
-        "Trim deletes source. It cannot rewrite a proof to use a different argument, guarantee the smallest project or preserve every downstream use.", [
-    ("Protected declarations", '''<p>Targets, explicit keep names and their compiled dependencies stay protected. The planner conservatively retains instances, syntax, initialization, scoped commands and commands it cannot map to source.</p>
-    <p>Attributes can affect elaboration. Recognized compiler attributes on ordinary definitions can still allow removal. Unknown wrappers stay in place.</p>''' + action("configuration", "Keep additional names")),
-    ("Where identity stops", '''<p>Root-package data dependencies and their computational helpers must match exactly. Pinned dependency bodies are outside the hash comparison. Proof declarations can differ under the gate’s proposition checks. Each target still needs the original elaborated type.</p>''' + action("guarantees", "Read the exact policy")),
-    ("Compiler support", f'''<p>Supported Lean pins are {cite(pin_list)}. Unsupported pins fail before copying or building. Individual Comparator fixtures have a narrower scope.</p>''' + action("pins", "Check a pin")),
-    ("Time, memory and storage", f'''<p>The documented zeta23 run reached {cite(rss)}. Your project may use more or less memory. The process limit is {cite(cap, "README.md#status-and-limits")}. Cache misses can trigger large builds.</p>
-    <p>Production free-space floors are {cite(match(r"Production floors are ([^+]+?) plus", md), "README.md#status-and-limits")} plus shutdown reserves. Check the {cite("disk policy", "docs/METHOD.md#bounded-disk-use")} before a long run.</p>
-    <aside><strong>Short budgets</strong> · The tool reserves time for rebuilding and final checks. A run can withdraw a proposed deletion without testing it.</aside>'''),
-    ("Trust boundary", '''<p>Lake hooks and project files can execute code. Only run trim on inputs you trust. Reviewers handling an unfamiliar submission should establish a trusted statement and isolated verification environment first.</p>''' + action("verify", "Review a submission"))
+article("limits", "Scope", "Limits",
+        "If a proof uses a lemma just once, <code>trim</code> still has to keep it. A different proof might avoid the dependency, but <code>trim</code> doesn’t rewrite proofs. It can also miss valid deletions.", [
+    ("Protected declarations", '''<p><code>trim</code> keeps the theorems you name, the declarations in your keep file and their compiled dependencies. It also keeps unfamiliar syntax and commands it can’t trace to source. It treats instances, scoped commands and initialization conservatively.</p>
+    <p>An attribute alone doesn’t always protect a definition. For example, <code>trim</code> can remove an unused definition marked <code>inline</code>. It leaves unfamiliar wrappers intact.</p>''' + action("configuration", "How to write a keep file")),
+    ("Definitions in other packages", '''<p>The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. Kernel replay and the axiom audit still follow those dependencies.</p>''' + action("guarantees", "Definition and proof checks")),
+    ("Compiler support", f'''<p>The supported Lean versions are {cite(pin_list)}. If the version in <code>lean-toolchain</code> differs, the run stops before copying any source.</p>''' + action("pins", "Lean versions and Comparator support")),
+    ("Time, memory and storage", f'''<p>The zeta23 run used up to {cite(rss)}. The hard limit is {cite(cap, "README.md#status-and-limits")}. Cache misses can trigger large builds.</p>
+    <p>The tool requires at least {cite(match(r"Production floors are ([^+]+?) plus", md), "README.md#status-and-limits")} of free space, plus room to shut down safely. Check the {cite("disk policy", "docs/METHOD.md#bounded-disk-use")} before a long run.</p>
+    <aside>If time runs short, <code>trim</code> may skip a deletion to leave enough time for the final build and checks. That can leave you with an empty diff.</aside>'''),
+    ("Untrusted submissions", '''<p>Lake hooks and project files can execute code. Only run <code>trim</code> on projects you trust. For an unfamiliar submission, get the statement independently and set up an isolated environment before running anything.</p>''' + action("verify", "Review a submission"))
 ])
 
 comparison = "docs/COMPARISON.md"
@@ -292,15 +299,15 @@ overlap = []
 for corpus, tool, _, shared, *_ in rows(read(comparison), "| Corpus | Tool | Reported constant names | Overlap with v0.1 accepted constant names | Analysis seconds | Edited output builds? |"):
     if "proof-reducer" not in tool:
         overlap.append([corpus, escape(tool.strip("`")), cite(shared, comparison)])
-article("comparison", "Guide", "Which check do you need?",
-        "Finding unused declarations, testing deletions and checking a submitted proof answer different questions.", [
-    ("Find candidates", '''<p><code>#show_unused</code> inspects the current file. <code>leaner</code> can identify candidates and propose edits. A proof-reducer report starts from named targets and preserves the input.</p>
-    <p>A declaration outside a target’s dependencies can still matter to other users of the library.</p>'''),
-    ("Test deletions", f'''<p><code>trim</code> checks the final project or complete patch series. In the {cite("historical comparison", comparison)}, leaner’s deletion output failed to build on both tested inputs. The diagnostic from <code>#show_unused</code> was read-only.</p>
-    <p>The fractions count constant names that each tool also reported among {cite("v0.1", comparison)} accepted names. A source command may define several names.</p>
+article("comparison", "Guide", "Comparing Lean tools",
+        "A lemma that other files use can still be irrelevant to the theorem you want to publish. Which tools would flag it?", [
+    ("Unused declarations", '''<p><code>#show_unused</code> inspects the current file. <code>leaner</code> can identify candidates and propose edits. <code>proof-reducer report</code> starts from the theorems you name and looks for declarations you could remove while keeping those proofs.</p>
+    '''),
+    ("Batteries and zeta23", f'''<p><code>trim</code> checks the final project or complete patch series. In the {cite("historical comparison", comparison)}, leaner’s deletion output failed to build on both tested inputs. The diagnostic from <code>#show_unused</code> was read-only.</p>
+    <p>Of the names removed by proof-reducer {cite("v0.1", comparison)}, how many did each tool flag? The table counts constant names. One source command can define several.</p>
     {table("Historical overlap by constant name", ["Corpus", "Tool", "Overlap"], overlap)}
-    <aside><strong>Scope</strong> · The zeta23 targets are wrappers. A file-local check cannot see unused declarations in imported files. These examples do not establish a general ranking.</aside>'''),
-    ("Verify a submission", '''<p>Lean’s <code>leanchecker</code> replays compiled declarations. Comparator tests a solution against a trusted challenge under a configured policy. Neither step searches for source deletions.</p>''' + action("verify", "Choose the verification steps"))
+    <aside>Why did <code>#show_unused</code> find nothing in zeta23? The file it inspected contained wrappers. The unused declarations were in imported files.</aside>'''),
+    ("Verify a submission", '''<p>Lean’s <code>leanchecker</code> replays compiled declarations. Comparator tests a solution against a trusted challenge under a configured policy. Neither step searches for source deletions.</p>''' + action("verify", "Verify a result"))
 ])
 
 install_help = setup + " &&\nproof-reducer --help"
@@ -309,58 +316,58 @@ command_help = "proof-reducer report --help &&\nproof-reducer trim --help"
 keep_example = "# Replace these examples with existing names\nNamespace.publicLemma\nNamespace.publicDef"
 
 article("docs", "Documentation", "Quickstart",
-        "Start with a trusted Lean project. Review possible deletions first, then ask for a separate project that passes the gate.", [
-    ("Check the environment", f'''<p>Use macOS or Linux, {cite(python_version)}, Git, curl and tar with zstd support. Compare your project’s <code>lean-toolchain</code> with the {link("pins.html", "supported versions")}.</p>
-    <aside><strong>Before you build</strong> · Lake hooks execute project code. Only use trusted inputs. Check the {link("limits.html", "memory and disk requirements")} before starting.</aside>'''),
-    ("Install in a virtual environment", f'''<p>From a clean workspace alongside your Lean project, install {link(REPO + "/releases/tag/v" + version, "v" + version)}. Use fresh paths for the virtual environment and checkout. Stop if any command fails. Keep this shell open.</p>
+        "This example takes a theorem from a local Lean project and writes a smaller project to <code>./trimmed</code>. Your original files stay where they are.", [
+    ("What you’ll need", f'''<p>Use macOS or Linux, {cite(python_version)}, Git, curl and tar with zstd support. Compare your project’s <code>lean-toolchain</code> with the {link("pins.html", "supported versions")}.</p>
+    <aside>Only build a project you trust. Lake hooks can execute code on your machine. Check the {link("limits.html", "memory and disk requirements")} before starting.</aside>'''),
+    ("Install in a virtual environment", f'''<p>In the parent directory of your Lean project, install {link(REPO + "/releases/tag/v" + version, "v" + version)}. Choose a directory where <code>.venv</code> and <code>proof-reducer</code> don’t already exist. If installation succeeds, continue in the same shell.</p>
     {code(install_help)}'''),
-    ("Review proposed edits", f'''<p>Replace <code>./project</code> with the path to the project and <code>Namespace.main</code> with the full theorem name. Choose an unused output directory.</p>
+    ("See what could be removed", f'''<p>Replace <code>./project</code> with the path to the project and <code>Namespace.main</code> with the full theorem name. Choose an unused output directory.</p>
     {code(report)}
-    <p>Open the Markdown or JSON in <code>./review</code>. Each candidate includes a file, source range and reason. The standard report checks the baseline. It does not verify the proposed edits.</p>'''),
-    ("Produce the project", f'''<p>Use the same target and a fresh output directory. Trim runs its own checks. For the separate build below, your shell needs Lake and the matching Lean toolchain.</p>
+    <p>The Markdown and JSON files in <code>./review</code> tell you where each proposed deletion starts and ends, and why it looks safe. At this point only the original project has been checked.</p>'''),
+    ("Build the reduced project", f'''<p>Use the same theorem name as above. The second command builds the result again, so you’ll need Lake and the matching Lean toolchain in your shell.</p>
     {code(trim_build)}
-    <p>After a successful run, keep <code>./trimmed</code> and <code>./trimmed.proof-reducer</code> together. The output is a symbolic link into the state directory.</p>
-    <p>For publication, copy the actual reduced source and project configuration to a clean directory. Check that it builds there. Share the reviewed files and relevant records. A lone link will break, and the full state directory can contain private inputs and caches.</p>
+    <p>Keep <code>./trimmed.proof-reducer</code> on disk. Deleting it breaks the <code>./trimmed</code> symlink.</p>
+    <p>Before publishing, copy the reduced source and project configuration into a clean directory and build it there. Share that copy with the relevant records. The state directory can contain private inputs and caches.</p>
     {action("verify", "Recheck the result")}'''),
-    ("Try a published input", f'''<p>This {cite("README example")} pins a Batteries commit. Review the source and make sure the output path is writable before running it.</p>
+    ("Example with Batteries", f'''<p>If you’d like to try a library example, this {cite("command from the README")} uses a specific Batteries commit. Check the source before running it.</p>
     {code(batteries.replace("/work/batteries-trimmed", "./batteries-trimmed"))}
-    {action("commands", "Explore commands")}''')
+    {action("commands", "Command reference")}''')
 ])
 
 article("commands", "Documentation", "Commands",
-        "Choose an output first. A report lists candidates. Trim emits a checked project and can also produce deletion patches.", [
-    ("Review a project", f'''<p>The standard report builds and checks a private baseline. Read the Markdown for a review or use JSON to process the candidates.</p>{code(report)}'''),
-    ("Inspect compiled input", f'''<p>Use fast mode on an already built checkout. It reads compiled data without fetching project caches, rebuilding or running a kernel gate. Missing targets cause failure. You must check that compiled files are current.</p>
+        "Use <code>report</code> to see what might be removable. You can run <code>trim</code> directly if you already know which theorems you want to keep.", [
+    ("report", f'''<p>Builds and checks a copy of the original project, then writes the proposed deletions as Markdown and JSON. It leaves your files alone.</p>{code(report)}'''),
+    ("report --fast", f'''<p>Use this after you’ve built the project. It reads the compiled files as they are, skips cache downloads and runs no kernel checks. Missing targets cause an error. Stale files can give you a stale report.</p>
     {code(fast)}<p>Restrict the list to internal commands with <code>--only internal</code>.</p>{code(internal, "Shell · Internal only")}'''),
-    ("Trim a project", f'''<p>Use a fresh output path. By default, trim combines compiled and source dependencies, tests candidate batches and gates the result.</p>{code(trim)}
-    <p><code>--slow</code> selects the older sweep. With <code>--only internal</code>, trim keeps public commands and whole modules. The internal filter requires the merged path.</p>'''),
-    ("Emit deletion patches", f'''<p>Start from a clean, committed Git checkout. Prepare a {link("configuration.html", "keep file")} or omit the keep option. Patch mode keeps the Lake configuration and skips module extraction. The patch directory links into the run state. Share the actual patch files and summary together.</p>
+    ("trim", f'''<p>Tests deletions in batches and checks the resulting project. Give it a new output directory.</p>{code(trim)}
+    <p>Use <code>--only internal</code> to keep public declarations and the module layout intact. You can’t combine it with <code>--slow</code>, which uses the older algorithm.</p>'''),
+    ("trim --emit-patches", f'''<p>Start from a clean, committed Git checkout. Prepare a {link("configuration.html", "keep file")} or omit the keep option. Patch mode keeps the Lake configuration and skips module extraction. The patch directory links into the run state. Share the actual patch files and summary together.</p>
     {code(patch)}
-    <aside><strong>Apply the full series</strong> · Each patch must apply independently to the base commit. Only the complete series has passed the verification gate.</aside>
-    {action("showcase", "Examine a patch run")}'''),
-    ("Check available options", f'''{code(command_help)}
+    <aside>You can apply each patch separately to the base commit. Only the full series has passed all the checks.</aside>
+    {action("showcase", "SardMoreira patches")}'''),
+    ("Built-in help", f'''{code(command_help)}
     <p>{cite("Command reference ↗")} · {cite("Planner and protection rules ↗", "docs/METHOD.md")}</p>''')
 ])
 
-article("configuration", "Documentation", "Configure a run",
-        "Control which names survive, how much work the run can do and where to resume an interrupted project.", [
-    ("Choose targets", f'''<p>Repeat <code>--target</code> for additional names. For a monorepo use <code>--subdir</code> to locate the Lean package. A Git URL must include a hexadecimal commit.</p>
+article("configuration", "Documentation", "Configuration",
+        "Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to <code>--keep</code>.", [
+    ("Multiple theorems", f'''<p>Repeat <code>--target</code> for each theorem. If the Lean package is in a subdirectory, pass its path with <code>--subdir</code>. For a Git URL, append <code>@</code> and the commit hash in hexadecimal.</p>
     {code(trim.replace("--out", "--target Namespace.other --out"))}
     <p>Replace both example names with declarations in your project.</p>'''),
-    ("Keep additional names", f'''<p>Write one fully qualified declaration name per line. Blank lines and comments beginning with <code>#</code> are allowed. The named declarations and their compiled dependencies stay protected. Unknown names fail.</p>
+    ("The keep file", f'''<p>Write one fully qualified declaration name per line. Blank lines and comments beginning with <code>#</code> are allowed. The tool keeps each declaration and its compiled dependencies. A misspelled name stops the run.</p>
     {code(keep_example, "keep.txt")}
     {code(trim + " --keep ./keep.txt")}'''),
-    ("Set a budget", f'''<p>The default time budget is {cite(hours)}. Worker and memory defaults depend on the machine. The hard memory limit is {cite(cap, "README.md#status-and-limits")}.</p>
+    ("Time, memory and disk", f'''<p>The default time budget is {cite(hours)}. By default, the tool chooses the worker count and memory budget for your machine. The hard memory limit is {cite(cap, "README.md#status-and-limits")}.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
     <dt>--memory-gib</dt><dd>Set the memory budget in GiB.</dd>
     <dt>--max-seconds</dt><dd>Bound the run time in seconds.</dd>
     <dt>--cache-dir</dt><dd>Share a stable cache directory across runs.</dd>
     <dt>--max-run-bytes</dt><dd>Cap volume free-space loss, including other writers.</dd></dl>
     <p>{cite("Storage and shutdown rules ↗", "docs/METHOD.md#bounded-disk-use")}</p>'''),
-    ("Resume safely", f'''<p>Keep the output and sibling state directory. Repeat your original invocation with <code>--resume</code>. For the keep-file example above, use the following command.</p>
+    ("Interrupted runs", f'''<p>Run the same command again with <code>--resume</code>. You’ll need both the output and its <code>.proof-reducer</code> directory. Here’s how to resume the keep-file example.</p>
     {code(trim + " --keep ./keep.txt --resume")}
-    <p>Changed inputs, arguments or artifact hashes can invalidate checkpoints. Preserve the records and use a fresh output for a different run.</p>
-    {action("limits", "Review limits")}''')
+    <p>If you’ve changed the source, options or saved files, the checkpoint may no longer match. Start a new run in a different output directory.</p>
+    {action("limits", "Resource limits")}''')
 ])
 
 gate = read("docs/GATE.md")
@@ -368,14 +375,14 @@ fixtures = re.findall(r"4\.\d+\.\d+", match(r"Public fixtures exercise full tier
 pin_rows = [[cite(pin), "Candidate" if "-rc" in pin else "Stable",
              cite("Covered", "docs/GATE.md") if pin in fixtures else "No claim"] for pin in pins]
 article("pins", "Documentation", "Supported Lean versions",
-        "Match the complete compiler pin, including any release candidate suffix. Trim support and full-tier fixture coverage are separate.", [
-    ("Check the toolchain", f'''<p>From the original project root, inspect its compiler pin before starting a run.</p>
+        "Use the exact version listed in your project’s <code>lean-toolchain</code> file. A release candidate and the final release count as different versions.", [
+    ("Finding your version", f'''<p>Run this in the root of your Lean project.</p>
     {code("cat lean-toolchain")}
-    <p>For example, <code>leanprover/lean4:v{cite(pins[-2])}</code> selects the exact version after the <code>v</code>. An unsupported pin stops the run before copying or building.</p>'''),
-    ("Compiler pins", f'''<p>All rows support report and trim. The last column describes the repository’s public Comparator fixtures only.</p>
-    {table("Supported compiler pins", ["Lean", "Channel", "Full fixture"], pin_rows)}
+    <p>For example, <code>leanprover/lean4:v{cite(pins[-2])}</code> selects the exact version after the <code>v</code>. If your version isn’t listed below, the tool stops before copying or building the project.</p>'''),
+    ("Version table", f'''<p>Both commands support every version below. The last column shows where the repository includes a passing full-tier Comparator example.</p>
+    {table("Supported compiler pins", ["Lean", "Channel", "Comparator test"], pin_rows)}
     <p>{cite("Compiler specifications ↗", "stage1/adapter.py")} · {cite("Gate tiers ↗", "docs/GATE.md")}</p>'''),
-    ("Record the pin", '''<p>Keep the compiler identity, dependency revisions and trusted target statements with the result. A passing fixture does not grant full tier to another project. That requires a passing comparison for the configured challenge.</p>''' + action("verify", "Check the result"))
+    ("What to include with a proof", '''<p>Include the exact compiler and dependency revisions along with the original statements. To claim full tier, include the passing Comparator result for your own challenge.</p>''' + action("verify", "Check the result"))
 ])
 
 # Require a dedicated entry for each release note.
@@ -391,9 +398,9 @@ for ver in sorted(entries, key=lambda value: tuple(map(int, value.split("."))), 
     if not (ROOT / note).exists():
         note = "CHANGELOG.md"
     updates.append((link(REPO + "/tree/v" + ver, "v" + ver),
-                    f'<p>{first}.</p><p>{cite("Read the change record ↗", note)}</p>'))
+                    f'<p>{first}.</p><p>{cite("Changelog ↗" if note == "CHANGELOG.md" else "Release notes ↗", note)}</p>'))
 article("changelog", "Release history", "Changelog",
-        "Selected changes by version. Open the linked records for the complete scope, evidence and limitations of each release.", updates)
+        "If you’re comparing <code>report --fast</code> timings, check which version you ran. Root-package analysis used to require a flag. It’s now the default.", updates)
 
 
 class Audit(HTMLParser):

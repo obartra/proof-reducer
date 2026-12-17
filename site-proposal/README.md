@@ -6,7 +6,7 @@ Start with the [mobile homepage](screenshots/index-mobile-dark.png) or [desktop 
 
 ## Review paths
 
-- **Publisher** · From Home, follow the real example to SardMoreira. Check which source files the patch keeps, how the two token counts overlap and which evidence to cite.
+- **Publisher** · From Home, open the SardMoreira example. Check which source files the patch keeps, how the two token counts overlap and which evidence to cite.
 - **Reviewer** · Open Verify a result from any header. Check the trust assumptions before the commands. Compare what replay establishes with what Comparator and the root-data check add.
 - **Lean author** · Open Docs, check the compiler pin, try the report example and locate the separate output and state directory.
 - **Maintainer** · Follow Commands to patch mode and Configuration to the keep file. Confirm that the full series is the unit of verification.
@@ -78,6 +78,15 @@ python3 site-proposal/check_browser.py --axe /path/to/axe.min.js --capture site-
 **Review results.** Chromium checked all pages at 320, 390, 840, 1024 and 1440 CSS pixels across seven viewport and theme combinations. All 91 checks passed, including overflow, expanded result rows, theme switching and relevant menu or command controls. Both landing-page commands remain readable with scripting disabled. Axe-core 4.10.3 reported no violations in the selected WCAG A and AA checks on desktop light and mobile dark. These are automated checks. Manual screen-reader and physical-device review remain outside this pass.
 
 The local package install and CLI help were checked against the pinned source. The browser tests do not execute proof workloads. All eleven historical asset URLs and digests were compared with GitHub release metadata. The site does not claim to have independently replayed those archives.
+
+## Editing the copy
+
+Write for a colleague who already knows Lean. Read the heading and the first sentence together. If the sentence just repeats the heading or describes what the reader is about to learn, cut it.
+
+- **Start with the observation.** The SardMoreira patches touched files outside the theorem’s import closure. That explains why the package count differs. Give readers that fact before introducing the table.
+- **Use the names people will look for.** A reader searching for `report --fast` should find that literal heading. Reserve numbered steps for a sequence someone needs to follow.
+- **Explain what can go wrong where it happens.** A reader about to share `trimmed` needs to know it’s a symlink. A reader replaying a proof needs to know that replay alone won’t catch a changed statement.
+- **Keep technical terms when the distinction matters.** Explain the first use of a term such as import closure. Link the exact run and denominator. Avoid claims about optimality.
 
 ## Refresh procedure
 

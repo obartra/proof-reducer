@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Showcase | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="What changes when a maintainer wants deletion patches and the original directory layout? Follow one theorem through two ways of counting the same edits."></head>
+<title>Showcase | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="The SardMoreira patches changed files outside the theorem’s import closure. That’s why the same diff gives two different token counts."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
@@ -10,20 +10,20 @@
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" class="article">
 <nav class="local" aria-label="Evidence"><a href="benchmarks.html">Benchmarks</a><a href="showcase.html" aria-current="page">Showcase</a></nav>
-<div class="hero"><div class="tag">Showcase  /  Patch mode</div><h1>SardMoreira</h1><p class="lead">What changes when a maintainer wants deletion patches and the original directory layout? Follow one theorem through two ways of counting the same edits.</p></div>
-<section id="the-target"><span class="num">01</span>
-<div><h2>The target</h2><p>In <strong>urkud/SardMoreira</strong>, the target is the theorem below. Patch mode keeps the Lake configuration and every source file.</p>
+<div class="hero"><div class="tag">Showcase  /  Patch mode</div><h1>SardMoreira</h1><p class="lead">The SardMoreira patches changed files outside the theorem’s import closure. That’s why the same diff gives two different token counts.</p></div>
+<section id="the-target">
+<div><h2>The target</h2><p>This run kept the following theorem from <strong>urkud/SardMoreira</strong>. The patches left every file in place and preserved the Lake configuration.</p>
     <div class="block"><div class="bar">Lean declaration name
 <button class="copy">Copy</button></div>
 <pre>dimH_image_le_sardMoreiraBound_of_finrank_le</pre></div>
     <p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#pins-and-targets">Source 2786449d</a> · <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">Lean 4.36.0</a></p></div></section>
-<section id="one-edit-set-two-scopes"><span class="num">02</span>
-<div><h2>One edit set, two scopes</h2><p>The package includes files the theorem never imports. The closure counts only the modules it reaches. The table shows LeanLean tokens before and after the same patch series.</p>
+<section id="why-the-counts-differ">
+<div><h2>Why the counts differ</h2><p>The first row counts LeanLean tokens in the whole package. The second counts only files reachable by following imports from the theorem’s module.</p>
     <table aria-label="SardMoreira source scopes"><thead><tr><th scope="col">Scope</th><th scope="col">Files</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Package</th><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">23</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">43,385</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">35,943</a></td></tr><tr><th scope="row">Closure</th><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">19</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">40,239</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">35,169</a></td></tr></tbody></table>
-    <p>Whole-package savings already include the closure savings. Adding the rows would count some deletions twice.</p>
-    <p>The <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">scope measurement</a> records an earlier policy. A <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.0.md">separate kernel run</a> confirmed the savings and the applied patches under the updated checks.</p></div></section>
-<section id="check-a-historical-archive"><span class="num">03</span>
-<div><h2>Check a historical archive</h2><p>The earlier <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#sardmoreira-scope-reconciliation">R010 result</a> has different counts. Use it to inspect the historical record separately from the table above.</p>
+    <p>The patches removed <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#sardmoreira-scope-reconciliation">7,442</a> tokens in all. Of those, <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#sardmoreira-scope-reconciliation">5,070</a> came from the import closure. The remaining <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#sardmoreira-scope-reconciliation">2,372</a> came from <code>ConstantRank.lean</code>, <code>MeasureNNReal.lean</code> and <code>Unused.lean</code>.</p>
+    <p>The <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">original count</a> predates the current definition checks. A <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.0.md">later run</a> applied the patches, passed the updated checks and reproduced the savings.</p></div></section>
+<section id="the-earlier-r010-result">
+<div><h2>The earlier R010 result</h2><p>If you download <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#sardmoreira-scope-reconciliation">R010</a>, you’ll find a slightly different patch. The later run also removed a lemma in <code>ContDiff.lean</code>. That accounts for the <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#sardmoreira-scope-reconciliation">205</a> additional tokens in the table above.</p>
     <p><a href="https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R010-evidence.tar.gz">Download R010-evidence.tar.gz ↗</a></p>
     <div class="block"><div class="bar">Shell
 <button class="copy">Copy</button></div>
@@ -32,10 +32,10 @@
     <div class="block"><div class="bar">Expected SHA-256
 <button class="copy">Copy</button></div>
 <pre>afc6d114193109dd3e3dda632cf99fe8105dbe57c715d54f1a216264650ab40a</pre></div></div></section>
-<section id="cite-a-result"><span class="num">04</span>
+<section id="cite-a-result">
 <div><h2>Cite a result</h2><p>Include the tool version actually used, source revision, theorem name, compiler pin and measurement scope. For historical records, also include the result ID and link the original asset.</p>
     <p>For example, cite <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md">R010</a> in the <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.2.0">v0.2.0 evidence release</a> for the historical SardMoreira patch measurement. For the table above, cite the <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-sard-source-scope-metrics.json">scope file</a> and <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/evidence/unattended-takeover-Sard-phase3-certification.json">gate record</a> together.</p>
-    <div class="actions"><a href="benchmarks.html">Browse measured runs →</a></div></div></section>
+    <div class="actions"><a href="benchmarks.html">All benchmarks →</a></div></div></section>
 </main>
 <footer><div><strong>proof-reducer</strong>
 <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>

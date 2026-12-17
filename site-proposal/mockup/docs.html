@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quickstart | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Start with a trusted Lean project. Review possible deletions first, then ask for a separate project that passes the gate."></head>
+<title>Quickstart | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="This example takes a theorem from a local Lean project and writes a smaller project to ./trimmed. Your original files stay where they are."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html" aria-current="page">Docs</a></div>
@@ -10,12 +10,12 @@
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" class="article">
 <nav class="local" aria-label="Docs"><a href="docs.html" aria-current="page">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></nav>
-<div class="hero"><div class="tag">Documentation</div><h1>Quickstart</h1><p class="lead">Start with a trusted Lean project. Review possible deletions first, then ask for a separate project that passes the gate.</p></div>
-<section id="check-the-environment"><span class="num">01</span>
-<div><h2>Check the environment</h2><p>Use macOS or Linux, <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Compare your project’s <code>lean-toolchain</code> with the <a href="pins.html">supported versions</a>.</p>
-    <aside><strong>Before you build</strong> · Lake hooks execute project code. Only use trusted inputs. Check the <a href="limits.html">memory and disk requirements</a> before starting.</aside></div></section>
+<div class="hero"><div class="tag">Documentation</div><h1>Quickstart</h1><p class="lead">This example takes a theorem from a local Lean project and writes a smaller project to <code>./trimmed</code>. Your original files stay where they are.</p></div>
+<section id="what-you-ll-need"><span class="num">01</span>
+<div><h2>What you’ll need</h2><p>Use macOS or Linux, <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Compare your project’s <code>lean-toolchain</code> with the <a href="pins.html">supported versions</a>.</p>
+    <aside>Only build a project you trust. Lake hooks can execute code on your machine. Check the <a href="limits.html">memory and disk requirements</a> before starting.</aside></div></section>
 <section id="install-in-a-virtual-environment"><span class="num">02</span>
-<div><h2>Install in a virtual environment</h2><p>From a clean workspace alongside your Lean project, install <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>. Use fresh paths for the virtual environment and checkout. Stop if any command fails. Keep this shell open.</p>
+<div><h2>Install in a virtual environment</h2><p>In the parent directory of your Lean project, install <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>. Choose a directory where <code>.venv</code> and <code>proof-reducer</code> don’t already exist. If installation succeeds, continue in the same shell.</p>
     <div class="block"><div class="bar">Shell
 <button class="copy">Copy</button></div>
 <pre>python3 -m venv .venv &amp;&amp;
@@ -25,27 +25,27 @@ cd proof-reducer &amp;&amp;
 python3 -m pip install . &amp;&amp;
 cd .. &amp;&amp;
 proof-reducer --help</pre></div></div></section>
-<section id="review-proposed-edits"><span class="num">03</span>
-<div><h2>Review proposed edits</h2><p>Replace <code>./project</code> with the path to the project and <code>Namespace.main</code> with the full theorem name. Choose an unused output directory.</p>
+<section id="see-what-could-be-removed"><span class="num">03</span>
+<div><h2>See what could be removed</h2><p>Replace <code>./project</code> with the path to the project and <code>Namespace.main</code> with the full theorem name. Choose an unused output directory.</p>
     <div class="block"><div class="bar">Shell
 <button class="copy">Copy</button></div>
 <pre>proof-reducer report ./project --target Namespace.main --out ./review</pre></div>
-    <p>Open the Markdown or JSON in <code>./review</code>. Each candidate includes a file, source range and reason. The standard report checks the baseline. It does not verify the proposed edits.</p></div></section>
-<section id="produce-the-project"><span class="num">04</span>
-<div><h2>Produce the project</h2><p>Use the same target and a fresh output directory. Trim runs its own checks. For the separate build below, your shell needs Lake and the matching Lean toolchain.</p>
+    <p>The Markdown and JSON files in <code>./review</code> tell you where each proposed deletion starts and ends, and why it looks safe. At this point only the original project has been checked.</p></div></section>
+<section id="build-the-reduced-project"><span class="num">04</span>
+<div><h2>Build the reduced project</h2><p>Use the same theorem name as above. The second command builds the result again, so you’ll need Lake and the matching Lean toolchain in your shell.</p>
     <div class="block"><div class="bar">Shell
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed &amp;&amp;
 (cd ./trimmed &amp;&amp; lake build)</pre></div>
-    <p>After a successful run, keep <code>./trimmed</code> and <code>./trimmed.proof-reducer</code> together. The output is a symbolic link into the state directory.</p>
-    <p>For publication, copy the actual reduced source and project configuration to a clean directory. Check that it builds there. Share the reviewed files and relevant records. A lone link will break, and the full state directory can contain private inputs and caches.</p>
+    <p>Keep <code>./trimmed.proof-reducer</code> on disk. Deleting it breaks the <code>./trimmed</code> symlink.</p>
+    <p>Before publishing, copy the reduced source and project configuration into a clean directory and build it there. Share that copy with the relevant records. The state directory can contain private inputs and caches.</p>
     <div class="actions"><a href="verify.html">Recheck the result →</a></div></div></section>
-<section id="try-a-published-input"><span class="num">05</span>
-<div><h2>Try a published input</h2><p>This <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">README example</a> pins a Batteries commit. Review the source and make sure the output path is writable before running it.</p>
+<section id="example-with-batteries"><span class="num">05</span>
+<div><h2>Example with Batteries</h2><p>If you’d like to try a library example, this <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">command from the README</a> uses a specific Batteries commit. Check the source before running it.</p>
     <div class="block"><div class="bar">Shell
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 --target &#x27;List.headD_eq_head?&#x27; --out ./batteries-trimmed</pre></div>
-    <div class="actions"><a href="commands.html">Explore commands →</a></div></div></section>
+    <div class="actions"><a href="commands.html">Command reference →</a></div></div></section>
 </main>
 <footer><div><strong>proof-reducer</strong>
 <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>

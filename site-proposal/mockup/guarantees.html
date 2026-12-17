@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guarantees | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="A successful trim preserves the named statements and checks their proofs against the baseline’s assumptions. Other clients of the original library may break."></head>
+<title>Guarantees | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Each theorem you name must still have exactly the same type in the same module. Other code that imports the library may break if it uses a declaration you didn’t ask to keep."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html" aria-current="page">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
@@ -13,39 +13,39 @@
 <div class="hero">
 <div class="tag">Kernel tier</div>
 <h1>Guarantees</h1>
-<p class="lead">A successful trim preserves the named statements and checks their proofs against the baseline’s assumptions. Other clients of the original library may break.</p></div>
+<p class="lead">Each theorem you name must still have exactly the same type in the same module. Other code that imports the library may break if it uses a declaration you didn’t ask to keep.</p></div>
 <p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="pins.html">Supported Lean pins →</a></p>
-<section><span class="num">01</span>
+<section>
 <div>
 <h2>Fresh build</h2>
-<p>The emitted project must pass <code>lake build</code>. The baseline binds the source, toolchain, dependency pins and target types. The final inventory must match the planned edits. Unknown compiled records must match exactly.</p></div></section>
-<section><span class="num">02</span>
+<p>Before editing, <code>trim</code> records the source, compiler, dependency revisions and theorem types. It builds the reduced project with <code>lake build</code> and checks the changes against the planned edits. Compiled records it can’t classify must match exactly.</p></div></section>
+<section>
 <div>
 <h2>Kernel replay</h2>
-<p>Lean’s stock kernel rechecks the target dependencies. The replay protocol depends on the compiler pin. A successful build alone is insufficient.</p></div></section>
-<section><span class="num">03</span>
+<p>After the build, Lean’s kernel rechecks the declarations each proof relies on. Depending on the Lean version, the checker reads exported declarations or replays modules.</p></div></section>
+<section>
 <div>
 <h2>Axiom audit</h2>
-<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed. The audit follows dependencies of the targets. A dependency on <code>sorryAx</code> fails the gate.</p></div></section>
-<section><span class="num">04</span>
+<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed. Even an indirect use of <code>sorryAx</code> causes <code>trim</code> to fail.</p></div></section>
+<section>
 <div>
 <h2>Exact statements</h2>
-<p>Each target’s elaborated type and owning module must match the baseline exactly. Identical printed theorem text can conceal a change in what a name refers to. The comparison uses the type Lean elaborated.</p></div></section>
-<section><span class="num">05</span>
+<p>An identifier can resolve to a different definition even if the theorem looks identical on the page. That’s why <code>trim</code> compares the types Lean elaborated and checks that each theorem still belongs to the same module.</p></div></section>
+<section>
 <div>
 <h2>Definition identity</h2>
-<p>Root-package data dependencies and their computational helpers must keep their types and bodies. The check hashes definitions reachable from the targets. Pinned external bodies are outside this check. Proof declarations can change or disappear only with kernel evidence that each present side is a proposition. The target statement check still applies.</p></div></section>
+<p>For each target, <code>trim</code> compares hashes of the types and bodies of the data definitions it uses, including computational helpers. This comparison covers the project’s own package. It excludes the bodies of definitions in pinned dependencies.</p><p>For a proof declaration to change or disappear, the kernel must confirm that each version present proves a proposition. The target’s statement must still match exactly.</p></div></section>
 <div id="scope">
 <section>
-<div></div>
+
 <div>
-<h2>Where the guarantee ends</h2>
+<h2>Reports, patches and Comparator</h2>
 
-<p>In patch mode the complete series must reproduce the gated manifest and pass the checks when applied. A subset carries no such guarantee. A standard report checks its baseline only. Fast reports skip that check.</p>
+<p>In patch mode, <code>trim</code> applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself.</p><p><code>report</code> checks the original project only. <code>report --fast</code> skips that check too.</p>
 
-<p>Full tier adds a separate passing Comparator receipt for a configured trusted challenge. The <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> do not confer full tier on other runs.</p>
+<p>A run qualifies for the full tier only if Comparator also passes against a trusted challenge for that run. The <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
 
-<aside><strong>Scope</strong> · The gate certifies neither minimality nor compatibility with arbitrary downstream code.</aside>
+<p>These checks can’t tell you whether another deletion would have worked.</p>
 
 <div class="actions"><a href="verify.html">Verify a result →</a><a href="limits.html">Limits and memory</a></div></div></section></div>
 

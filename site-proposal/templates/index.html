@@ -2,9 +2,9 @@
 <div>
 <div class="tag">Lean 4 &nbsp; / &nbsp; Proof reduction &nbsp; <a href="changelog.html">v$version</a></div>
 
-<h1>Less source.<br><span>Same theorem.</span></h1>
+<h1>Extract a<br><span>Lean proof</span></h1>
 
-<p class="lead">Extract a smaller Lean project or deletion patches for the theorems you name. Lean’s kernel rechecks the result. You can replay it without proof-reducer.</p>
+<p class="lead">Give proof-reducer a Lean project and a theorem name. It removes unused code from a copy of the project and checks the proof again with Lean’s kernel. You can replay the proof without installing proof-reducer.</p>
 
 <div class="actions"><a class="btn" href="#quickstart">Quickstart ↓</a><a href="verify.html">Verify a result →</a></div></div>
 
@@ -39,34 +39,34 @@
 
 <circle cx="392" cy="158" r="5" fill="var(--bg)"/>
 <text x="392" y="202" fill="var(--ink)" text-anchor="middle" font-family="monospace" font-size="15">theorem</text></svg>
-<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="showcase.html">See a real example →</a></figcaption></figure></div>
+<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="showcase.html">SardMoreira example →</a></figcaption></figure></div>
 
 <section>
 <h2>How it works</h2>
 <div class="steps">
 <div>
 <div class="num">01</div>
-<h3>Name the targets</h3>
-<p>Point to a project and give each theorem’s full name. The original project stays untouched.</p></div>
+<h3>Choose the theorems</h3>
+<p>Pass the fully qualified name of each theorem you want to keep. You can give <code>--target</code> more than once.</p></div>
 <div>
 <div class="num">02</div>
-<h3>Trace dependencies</h3>
-<p><code>report</code> lists candidates. <code>trim</code> tries deletions and restores code when checks fail.</p></div>
+<h3>Try the deletions</h3>
+<p><code>report</code> lists code that looks unused. <code>trim</code> tries removing it and puts back what the build needs.</p></div>
 <div>
 <div class="num">03</div>
-<h3>Check the result</h3>
-<p>The final project must pass the gate. Keep the separate project or request a series of deletion patches.</p></div></div>
-<div class="actions"><a href="how.html">Trace a reduction →</a></div></section>
+<h3>Get a project or patches</h3>
+<p>By default you get a separate Lean project. If you’d rather review a diff, <code>--emit-patches</code> keeps your directory layout.</p></div></div>
+<div class="actions"><a href="how.html">How trim decides what to keep →</a></div></section>
 <section id="gate">
 <div class="split">
 <div>
 <h2>Guarantees</h2>
-<p>These checks apply to a successful trim. A report only proposes deletions.</p><a href="guarantees.html">Read the gate policy →</a></div>
+<p>A successful <code>trim</code> passes every check listed here. A <code>report</code> leaves the proposed deletions untested.</p><a href="guarantees.html">What the checks cover →</a></div>
 <div>
 <div class="item"><span class="check">✓</span>
 <div>
 <h3>Fresh build</h3>
-<p>The emitted project must pass <code>lake build</code>.</p></div></div>
+<p>The reduced project must pass <code>lake build</code>.</p></div></div>
 <div class="item"><span class="check">✓</span>
 <div>
 <h3>Kernel replay</h3>
@@ -86,17 +86,17 @@
 <section id="results">
 <div class="split">
 <div>
-<h2>Measured results</h2>
-<p>LeanLean tokens in the root package’s target module closure. External dependencies and whole-module cuts are excluded.</p><a href="${source}README.md#results">Source and method ↗</a>
+<h2>Code removed</h2>
+<p>These counts cover the theorem’s module and its imports. They exclude external dependencies and any modules removed in full.</p><a href="${source}README.md#results">LeanLean token counts ↗</a>
 <p><a href="benchmarks.html">All benchmarks →</a></p></div>
 <div>$counts
-<aside>On zeta23 a separate probe found <a href="${source}docs/releases/v${version}.md#report-accuracy">$miss removable names</a> the planner missed. A passing trim can still contain unused code.</aside></div></div></section>
+<aside>In zeta23, a separate test found <a href="${source}docs/releases/v${version}.md#report-accuracy">$miss removable names</a> that <code>trim</code> had kept.</aside></div></div></section>
 <section id="quickstart">
 <div class="split">
 <div>
 <h2>Quickstart</h2>
-<p>Use macOS or Linux with <a href="${source}README.md#install-and-commands">$python</a>, Git, curl and tar with zstd support. Start alongside your Lean project with fresh paths for the environment and checkout. Stop on any error.</p>
-<p>Only build trusted projects. Lake hooks can execute code.</p></div>
+<p>Use macOS or Linux with <a href="${source}README.md#install-and-commands">$python</a>, Git, curl and tar with zstd support. Run this from the parent directory of your project. Use new directories for the checkout and virtual environment. Stop if any command fails.</p>
+<p>Only build projects you trust. Lake hooks can run code on your machine.</p></div>
 <div>
 <div class="block">
 <div class="bar">Shell · Install<button class="copy">Copy</button></div><pre>$install</pre></div>
@@ -104,20 +104,20 @@
 <div class="block">
 <div class="bar">
 <div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button class="copy">Copy</button></div><pre id="trim">$trim</pre><pre id="report">$report</pre></div>
-<p>The output links into <code>&lt;out&gt;.proof-reducer</code>. Keep both locally. Share the actual files.</p><a href="docs.html">Full quickstart →</a></div></div></section>
+<p>For example, <code>trimmed</code> is a symlink into <code>trimmed.proof-reducer</code>. Keep both directories. When you share the project, send the files the link points to.</p><a href="docs.html">Full quickstart →</a></div></div></section>
 <section id="review">
 <div class="split">
 <div>
 <h2>Verify it yourself</h2></div>
 <div>
-<p>Start with the original statement and the pinned toolchain. Replay the reduced project, then compare it with a trusted challenge. Replay alone cannot tell you whether the statement changed.</p><a href="verify.html">Follow the verification steps →</a></div></div></section>
+<p>A proof can pass kernel replay even if the author changed the statement. To check a submission, start with your own copy of the theorem and compare it with the statement in the reduced project.</p><a href="verify.html">Verify with Lean and Comparator →</a></div></div></section>
 <section id="limits">
 <div class="split">
 <div>
 <h2>Limits</h2><a href="comparison.html">Compare tools →</a></div>
 <div>
-<p>Trim deletes source. It does not rewrite proofs or guarantee a global minimum. It protects explicit keep names and their compiled dependencies, and conservatively retains instances, attributes, syntax, initialization and unmapped commands.</p>
+<p><code>trim</code> leaves the proof text alone. A shorter proof might use fewer imports. Even with the same proof, some unused code can remain. The tool protects names in your keep file and their dependencies, and treats instances, attributes, syntax and initialization conservatively. It keeps commands it can’t map back to source.</p>
 
-<p>Supported Lean pins for trim are <a href="${source}README.md#install-and-commands">$pins</a>. Pins marked rc are release candidates.</p>
+<p>Supported Lean versions are <a href="${source}README.md#install-and-commands">$pins</a>. The rc suffix marks a release candidate.</p>
 
-<p>Memory depends on the project. The zeta23 run reached <a href="${source}README.md#install-and-commands">$rss</a>. The hard limit is <a href="${source}README.md#status-and-limits">$cap</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>
+<p>Peak memory for the zeta23 run was <a href="${source}README.md#install-and-commands">$rss</a>. The hard limit is <a href="${source}README.md#status-and-limits">$cap</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>

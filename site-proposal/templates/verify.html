@@ -1,24 +1,24 @@
 <div class="hero">
 <div class="tag">Reviewer guide</div>
 <h1>Verify a result</h1>
-<p class="lead">You can rebuild and replay a trusted project without installing proof-reducer. To check that it proves the intended theorem, bring an independent copy of the statement.</p></div>
-<aside><strong>Before running code</strong> · Projects and Lake hooks are executable. For an untrusted submission, start with <a href="https://github.com/leanprover/comparator#readme">Comparator’s isolation requirements</a> in a clean environment. Do not build the submission first.</aside>
+<p class="lead">You can check a proof without installing proof-reducer. You’ll need Lean to replay it and a copy of the original statement that you trust independently of the submission.</p></div>
+<aside><strong>Don’t build an untrusted submission.</strong> Lake hooks can run arbitrary code. First follow <a href="https://github.com/leanprover/comparator#readme">Comparator’s isolation requirements</a> in a clean environment.</aside>
 <section><span class="num">01</span>
 <div>
-<h2>Establish the baseline</h2>
-<p>Get the original commit from a trusted source. Record the target names, Lean toolchain and dependency pins. Compare them with the run record. If you received patches, apply the complete series to a clean copy of that commit.</p></div></section>
+<h2>Start with the original commit</h2>
+<p>Obtain the commit independently. Check that the theorem names, Lean version and dependency revisions agree with the author’s report. If you received patches, apply the entire series to a clean checkout of that commit.</p></div></section>
 <section><span class="num">02</span>
 <div>
 <h2>Build and replay</h2>
-<p>For trusted sources, open a disposable copy of the reduced source. Keep the original result untouched. Ensure your shell has Lake and the matching Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
+<p>For a project you trust, work in a disposable copy of the reduced source. Use a shell with Lake and the project’s Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
 <div class="block">
 <div class="bar">Shell · Reduced project<button class="copy">Copy</button></div><pre>lake build &amp;&amp;
 lake env leanchecker --fresh MyProject.Main</pre></div>
-<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This is a supplemental kernel check. The <a href="${source}stage1/adapter.py">gate’s replay protocol</a> depends on the pin and can use exported targets instead of whole modules.</p></div></section>
+<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This checks the module you chose. The <a href="${source}stage1/adapter.py">gate’s replay protocol</a> depends on the pin and can use exported targets instead of whole modules.</p></div></section>
 <section><span class="num">03</span>
 <div>
 <h2>Inspect the axioms</h2>
-<p>In a new <code>Audit.lean</code> file in the disposable copy, substitute the actual module and theorem. Run the file with <code>lake env lean Audit.lean</code>.</p>
+<p>Save the following as <code>Audit.lean</code> in the disposable copy, replacing the example names. Run <code>lake env lean Audit.lean</code>.</p>
 <div class="block">
 <div class="bar">Audit.lean<button class="copy">Copy</button></div><pre><b>import</b> MyProject.Main
 <b>#print axioms</b> Namespace.main</pre></div>
@@ -26,14 +26,14 @@ lake env leanchecker --fresh MyProject.Main</pre></div>
 <section><span class="num">04</span>
 <div>
 <h2>Compare the statements</h2>
-<p>Follow the <a href="https://github.com/leanprover/comparator#readme">Comparator setup and trust requirements ↗</a>. Use a trusted Challenge module and the reduced Solution. Set the exact theorem names and permitted axioms in the configuration you control. Check the toolchain is compatible before running Comparator.</p>
+<p>Follow the <a href="https://github.com/leanprover/comparator#readme">Comparator setup and trust requirements ↗</a>. Use your independent statement for <code>Challenge</code> and the reduced proof for <code>Solution</code>. Choose the theorem names and allowed axioms yourself. Check that Comparator supports the toolchain.</p>
 
-<p>A missing or failed comparison leaves the full-tier claim unverified. These manual steps do not reproduce proof-reducer’s inventory, module ownership or root-data hash checks.</p></div></section>
+<p>Without a passing comparison, you can’t confirm a full-tier result. Even a pass leaves the source inventory, module ownership and definition hashes to check separately.</p></div></section>
 <section><span class="num">05</span>
 <div>
-<h2>Review the record</h2>
-<p>Match the input and output manifests, compiler identity, gate revision and per-target checks to the published run. Request missing records before relying on them.</p>
+<h2>Match the files to the report</h2>
+<p>Compare the input and output files with the manifests for this run. Check the compiler revision and gate policy, then look for a result for every theorem you asked about. Ask the author for any missing records.</p>
 
-<aside><strong>Planned certificate workflow</strong> · Statement-only export would supply a Challenge without a proof. <code>certify</code> would package the inputs and replay instructions. Neither is available in the <a href="${source}README.md#install-and-commands">documented CLI</a>. Always authenticate the challenge independently.</aside>
+<aside>Statement-only export and <code>certify</code> are planned. The <a href="${source}README.md#install-and-commands">current CLI</a> doesn’t generate a Comparator challenge or a replay bundle.</aside>
 
 <div class="actions"><a href="guarantees.html">Read the guarantees →</a><a href="${source}docs/GATE.md">Gate source ↗</a></div></div></section>
