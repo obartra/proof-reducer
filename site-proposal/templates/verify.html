@@ -10,17 +10,17 @@
 <section><span class="num">02</span>
 <div>
 <h2>Build and replay</h2>
-<p>For trusted sources, open a clean copy of the reduced project with its pinned toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
+<p>For trusted sources, open a disposable copy of the reduced source. Keep the original result untouched. Ensure your shell has Lake and the matching Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
 <div class="block">
-<div class="bar">Shell · Reduced project<button aria-live="polite" class="copy">Copy</button></div><pre>lake build
+<div class="bar">Shell · Reduced project<button class="copy">Copy</button></div><pre>lake build &amp;&amp;
 lake env leanchecker --fresh MyProject.Main</pre></div>
-<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This checks kernel acceptance only.</p></div></section>
+<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This is a supplemental kernel check. The <a href="${source}stage1/adapter.py">gate’s replay protocol</a> depends on the pin and can use exported targets instead of whole modules.</p></div></section>
 <section><span class="num">03</span>
 <div>
 <h2>Inspect the axioms</h2>
-<p>In a separate Lean file in the trusted project, substitute the actual module and theorem. Run the file with <code>lake env lean Audit.lean</code>.</p>
+<p>In a new <code>Audit.lean</code> file in the disposable copy, substitute the actual module and theorem. Run the file with <code>lake env lean Audit.lean</code>.</p>
 <div class="block">
-<div class="bar">Audit.lean<button aria-live="polite" class="copy">Copy</button></div><pre><b>import</b> MyProject.Main
+<div class="bar">Audit.lean<button class="copy">Copy</button></div><pre><b>import</b> MyProject.Main
 <b>#print axioms</b> Namespace.main</pre></div>
 <p>Reject any axiom outside <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Check every target.</p></div></section>
 <section><span class="num">04</span>
@@ -28,7 +28,7 @@ lake env leanchecker --fresh MyProject.Main</pre></div>
 <h2>Compare the statements</h2>
 <p>Follow the <a href="https://github.com/leanprover/comparator#readme">Comparator setup and trust requirements ↗</a>. Use a trusted Challenge module and the reduced Solution. Set the exact theorem names and permitted axioms in the configuration you control. Check the toolchain is compatible before running Comparator.</p>
 
-<p>A missing or failed comparison leaves the full-tier claim unverified. These manual steps do not reproduce proof-reducer’s inventory or root-data hash checks.</p></div></section>
+<p>A missing or failed comparison leaves the full-tier claim unverified. These manual steps do not reproduce proof-reducer’s inventory, module ownership or root-data hash checks.</p></div></section>
 <section><span class="num">05</span>
 <div>
 <h2>Review the record</h2>

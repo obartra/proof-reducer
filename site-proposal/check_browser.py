@@ -37,6 +37,8 @@ with sync_playwright() as api:
                 })).violations.map(v => [v.id, v.nodes.map(n=>n.target)])""")
                 if issues:
                     errors.append((file.name, width, issues))
+            names = page.locator(".copy").evaluate_all("els=>els.map(el=>el.getAttribute('aria-label'))")
+            assert len(set(names)) == len(names) and all(names), (file, names)
             page.locator("#theme").click()
             assert page.evaluate("document.documentElement.dataset.theme") != mode
             page.locator("#theme").click()
@@ -45,11 +47,38 @@ with sync_playwright() as api:
                 assert page.locator(".menu").is_visible()
                 page.keyboard.press("Escape")
                 assert not page.locator(".menu").is_visible()
+                if file.stem == "docs":
+                    page.locator("header summary").click()
+                    page.locator(".menu a").last.focus()
+                    page.keyboard.press("Tab")
+                    assert not page.locator(".menu").is_visible()
+                    assert page.evaluate("""() => {
+                      const a=document.activeElement, r=a.getBoundingClientRect()
+                      return a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+                    }""")
             if file.stem == "index":
-                page.locator("[aria-controls=report]").click()
-                assert page.locator("#report").is_visible()
-                page.locator(".copy").last.click()
-                page.wait_for_function("document.querySelectorAll('.copy')[1].innerText!='Copy'")
+                report = page.locator("[aria-controls=report]")
+                trim = page.locator("[aria-controls=trim]")
+                copy = page.locator(".copy").last
+                page.evaluate("""Object.defineProperty(navigator, 'clipboard', {value: {
+                    writeText: async t => {window.copied=t}
+                }})""")
+                copy.click()
+                assert page.evaluate("window.copied") == page.locator("#trim").text_content()
+                assert copy.inner_text() == "Copied"
+                report.click()
+                assert copy.inner_text() == "Copy" and page.locator("#report").is_visible()
+                page.evaluate("() => {navigator.clipboard.writeText = async () => {throw Error('denied')}}")
+                copy.click()
+                assert page.evaluate("getSelection().toString()") == page.locator("#report").text_content()
+                assert copy.inner_text() == "Selected"
+                trim.click()
+                assert copy.inner_text() == "Copy"
+                page.evaluate("() => {navigator.clipboard.writeText = () => new Promise(r => window.done=r)}")
+                copy.click()
+                report.click()
+                page.evaluate("window.done()")
+                assert copy.inner_text() == "Copy"
             if file.stem == "benchmarks":
                 page.evaluate("document.querySelectorAll('.record').forEach(r=>r.open=true)")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

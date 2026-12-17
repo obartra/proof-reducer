@@ -41,7 +41,21 @@ Each link shows a full page. Desktop captures are 1440 CSS pixels wide and mobil
 | How do I start? | The README leads with evidence and installs from a checkout. | The quickstart pins the release, isolates the installation and offers separate review and trim commands. |
 | What do I lose? | GitHub shows current issues, commit dates, tags and the full technical record together. | A snapshot is easier to read but can age. Keep direct links to GitHub and check the version on each update. |
 
-**Editorial checks before publication.** [Citation metadata](../CITATION.cff) records 0.4.0 while the [release](https://github.com/obartra/proof-reducer/releases/tag/v0.4.1) and [package](../pyproject.toml) are 0.4.1. The site explains how to cite the actual run. The [changelog](../CHANGELOG.md) skips a separate 0.4.0 heading, so the website includes the [release note](../docs/releases/v0.4.0.md). Both original files are unchanged. The current CLI exposes report and trim. Statement-only export and certify remain labeled as planned.
+## Independent review and changes
+
+Two independent reviews covered technical claims and reproducibility, then navigation and accessible interactions. Both reviewers rechecked the material fixes.
+
+| Finding | Resolution |
+|---|---|
+| A failed command could leave the next command running against old output. | Setup, trim and replay chains now stop on failure. A shell test with failing stand-ins and pre-existing directories confirmed the later commands did not run. |
+| An output path alone could produce a broken handoff. | Quickstart and Commands explain the links into run state and how to share actual files without exposing unrelated local data. |
+| Manual replay could be mistaken for an exact reproduction of the gate. | Verify describes replay as supplemental, identifies shell prerequisites and uses a disposable copy. Guarantees covers owning modules. Historical rows explain the incomplete archive replay. |
+| Navigation could cover keyboard focus. | Menu closes when focus leaves, follows the visible order and remains usable without JavaScript. |
+| Copy confirmation could outlive a command change. | Each control has a distinct accessible name. Selection changes invalidate previous status and pending responses. Tests cover success, denial and late completion. |
+| Figures could drift from a pinned citation. | [Source fingerprints](sources.json) bind inputs to the release. The builder checks counts per corpus and savings per scope. |
+| The builder used syntax introduced after Python 3.11. | Multiline commands are defined separately. Python 3.11 passed the complete static check. |
+
+[Metadata](../CITATION.cff) now matches the [0.4.1 release](https://github.com/obartra/proof-reducer/releases/tag/v0.4.1) and its publication date. The [changelog](../CHANGELOG.md) includes [0.4.0](../docs/releases/v0.4.0.md) as a separate entry. Current CLI commands are report and trim. Statement-only export and certify remain labeled as planned.
 
 ## Rebuild and verify
 
@@ -67,7 +81,7 @@ The local package install and CLI help were checked against the pinned source. T
 
 ## Refresh procedure
 
-1. Update the pinned source commit in build.py at the same time as the source snapshot. Check that package version, tag, documentation and evidence describe the intended release.
+1. Set the commit in build.py and sources.json from the public release tag. Confirm its publication date against GitHub, CITATION.cff and CHANGELOG.md. Refresh the SHA-256 digests in sources.json from the tagged files using LF line endings. Check the diff before accepting new digests. The citation and changelog live in the checkout so corrections can follow a published tag.
 2. Review changed command syntax, gate boundaries and new compiler pins. The build reads the README, release notes, changelog, adapter, comparison, results, scope metrics and evidence registry. It checks expected inputs and fails on mismatches it recognizes. Editorial summaries still require review.
 3. Run both builds and the browser checks. Inspect the generated diff and refreshed screenshots, including the negative results. Confirm asset downloads and digests against the release.
 4. Keep only the contents of mockup in a future hosting payload. This branch has no publishing workflow.

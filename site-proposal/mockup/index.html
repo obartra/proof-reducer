@@ -4,8 +4,8 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
-<div class="narrow"><a href="verify.html">Verify a result</a><details><summary>Menu</summary>
-<div class="menu"><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></div></details></div>
+<div class="narrow"><details><summary>Menu</summary>
+<div class="menu"><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></div></details><a href="verify.html">Verify a result</a></div>
 <a href="https://github.com/obartra/proof-reducer">GitHub ↗</a></nav>
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" class="home">
@@ -106,21 +106,21 @@
 <div class="split">
 <div>
 <h2>Quickstart</h2>
-<p>Use macOS or Linux with <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Start in the directory containing your Lean project.</p>
+<p>Use macOS or Linux with <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Start alongside your Lean project with fresh paths for the environment and checkout. Stop on any error.</p>
 <p>Only build trusted projects. Lake hooks can execute code.</p></div>
 <div>
 <div class="block">
-<div class="bar">Shell · Install<button aria-live="polite" class="copy">Copy</button></div><pre>python3 -m venv .venv
-. .venv/bin/activate
-git clone --branch v0.4.1 https://github.com/obartra/proof-reducer.git
-cd proof-reducer
-python3 -m pip install .
+<div class="bar">Shell · Install<button class="copy">Copy</button></div><pre>python3 -m venv .venv &amp;&amp;
+. .venv/bin/activate &amp;&amp;
+git clone --branch v0.4.1 https://github.com/obartra/proof-reducer.git &amp;&amp;
+cd proof-reducer &amp;&amp;
+python3 -m pip install . &amp;&amp;
 cd ..</pre></div>
 <p>Replace <code>./project</code> and <code>Namespace.main</code> with your project path and target.</p>
 <div class="block">
 <div class="bar">
-<div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button aria-live="polite" class="copy">Copy</button></div><pre id="trim">proof-reducer trim ./project --target Namespace.main --out ./trimmed</pre><pre id="report">proof-reducer report ./project --target Namespace.main --out ./review</pre></div>
-<p>Keep the output and its sibling <code>&lt;out&gt;.proof-reducer</code> state directory together.</p><a href="docs.html">Full quickstart →</a></div></div></section>
+<div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button class="copy">Copy</button></div><pre id="trim">proof-reducer trim ./project --target Namespace.main --out ./trimmed</pre><pre id="report">proof-reducer report ./project --target Namespace.main --out ./review</pre></div>
+<p>The output links into <code>&lt;out&gt;.proof-reducer</code>. Keep both locally. Share the actual files.</p><a href="docs.html">Full quickstart →</a></div></div></section>
 <section id="review">
 <div class="split">
 <div>

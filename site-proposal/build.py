@@ -1,6 +1,7 @@
 """Build the local, self-contained review site with Python 3.11+."""
 import argparse
 import json
+import hashlib
 import re
 import tomllib
 from gzip import compress
@@ -17,8 +18,18 @@ REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
 
+snapshot = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
+if snapshot["commit"] != REV:
+    raise ValueError("Source manifest and evidence revision disagree")
+
+
 def read(path):
-    return (ROOT / path).read_text(encoding="utf-8")
+    data = (ROOT / path).read_text(encoding="utf-8")
+    # The two local metadata corrections intentionally postdate the cited release.
+    if not path.startswith("site-proposal/") and path not in {"CITATION.cff", "CHANGELOG.md"}:
+        if hashlib.sha256(data.encode()).hexdigest() != snapshot["sha256"].get(path):
+            raise ValueError(f"Review changed source against {REV}: {path}")
+    return data
 
 
 def template(name, **fields):
@@ -51,7 +62,7 @@ def number(n, path="README.md#results"):
 
 def code(command, label="Shell"):
     return f'''<div class="block"><div class="bar">{label}
-<button aria-live="polite" class="copy">Copy</button></div>
+<button class="copy">Copy</button></div>
 <pre>{escape(command)}</pre></div>'''
 
 
@@ -76,6 +87,13 @@ def rows(markdown, header):
 
 md = read("README.md")
 version = tomllib.loads(read("pyproject.toml"))["project"]["version"]
+changes = read("CHANGELOG.md")
+citation = read("CITATION.cff")
+if match(r"^version: (\S+)", citation) != version or snapshot["tag"] != "v" + version:
+    raise ValueError("Package, public tag and citation versions must agree")
+date = match(r"^date-released: (\S+)", citation)
+if changes.splitlines()[2] != f"## {version} ({date})" or date != snapshot["published"]:
+    raise ValueError("Check the release date in CITATION.cff and CHANGELOG.md")
 release = f"docs/releases/v{version}.md"
 notes = read(release)
 miss = match(r"probe found (\d+) names", notes)
@@ -96,12 +114,22 @@ if not all(k in c for k, c in zip(["trim ./project", "report ./project", "--emit
     raise ValueError("Review the examples after README changes")
 checkout = match(r"^(git clone [^\n]+\ncd proof-reducer\npython3 -m pip install .)", md)
 install = checkout.replace("git clone ", f"git clone --branch v{version} ")
-setup = "python3 -m venv .venv\n. .venv/bin/activate\n" + install + "\ncd .."
+setup = " &&\n".join(["python3 -m venv .venv", ". .venv/bin/activate",
+                       *install.splitlines(), "cd .."])
+accepted_by_corpus = {
+    name.split(",")[0]: fraction
+    for name, fraction, *_ in rows(notes, "| Corpus | Proposed declaration commands accepted | Accepted commands missing from report | Additional whole modules cut |")
+}
+savings = {
+    name.lower(): tuple(int(value.split(" → ")[-1].replace(",", "")) for value in (closure, whole))
+    for name, _, closure, _, whole, _ in rows(read("docs/releases/v0.3.1.md"),
+        "| Corpus | Earlier → current commands | Closure tokens saved | Closure lines saved | Whole-package tokens saved | Whole-package lines saved |")
+}
 metrics = {}
 for name, value, accepted, recall in rows(md, "| Current corpus | Closure tokens saved | Accepted commands | Scoped miss-protocol recall |"):
     saved, total = [int(v.replace(",", "")) for v in value.split("/")]
     count = int(accepted.split()[0].rstrip(","))
-    if not 0 <= saved <= total or f"{count}/{count}" not in notes:
+    if not 0 <= saved <= total or accepted_by_corpus[name] != f"{count}/{count}" or saved != savings[name.lower()][0]:
         raise ValueError(name)
     metrics[name] = (total, saved, count)
 if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
@@ -119,7 +147,7 @@ for key, title in [("whole_package", "Package"), ("closure", "Closure")]:
     data = sard["metrics"][key]
     before, after = data["baseline"], data["fast"]
     n, m = before["leanlean_tokens"], after["leanlean_tokens"]
-    if before["files"] != after["files"] or f"{n-m:,}" not in md:
+    if before["files"] != after["files"] or n - m != savings["sardmoreira"][key == "whole_package"]:
         raise ValueError(key)
     if key == "closure" and (n, n-m) != metrics["SardMoreira"][:2]:
         raise ValueError("Closure mismatch")
@@ -150,9 +178,10 @@ def register(slug, body):
     secondary = "".join(navlink(dest) for dest in groups.get(group, []))
     sections = "".join(f'<div><strong>{g}</strong>' + "".join(navlink(k) for k in keys)
                        + '</div>' for g, keys in groups.items())
+    mobile_sections = sections.replace(navlink("verify"), "")
     nav = f'''<nav aria-label="Main"><div class="wide">{primary}</div>
-<div class="narrow">{navlink("verify")}<details><summary>Menu</summary>
-<div class="menu">{sections}</div></details></div>
+<div class="narrow"><details><summary>Menu</summary>
+<div class="menu">{mobile_sections}</div></details>{navlink("verify")}</div>
 {link(REPO, "GitHub ↗")}</nav>'''
     if group:
         body = body.replace('<div class="hero">', f'<nav class="local" aria-label="{group}">{secondary}</nav>\n<div class="hero">', 1)
@@ -220,9 +249,9 @@ article("benchmarks", "Evidence", "Benchmarks",
     <aside><strong>Coverage</strong> · On zeta23 a separate probe found {cite(miss + " removable names", release + "#report-accuracy")} missed by the planner. A successful run does not establish minimality.</aside>
     {action("showcase", "Follow the SardMoreira run")}'''),
     ("Historical results", f'''<p>These {cite("result IDs", "docs/RESULTS.md")} refer to earlier measurements. Expand a row for counts and evidence. The same ID can cover multiple stages. Do not add overlapping scopes.</p>
-    <p>Measurement-only rows have no removal guarantee. Rebuilt-kernel covers rebuilt modules only. Stage 2 is experimental and outside <code>trim</code>.</p>
+    <p>{cite("R006", "docs/RESULTS.md#weak-and-failed-results")} is an upper bound. {cite("R007", "docs/RESULTS.md#weak-and-failed-results")} checked rebuilt modules, but baseline replay remained incomplete. The {cite("original archive checkpoints", "README.md#results")} were retired. Experimental folding falls outside <code>trim</code>.</p>
     {"".join(history)}'''),
-    ("Check the evidence", f'''<p>The {cite("asset registry", registry_path)} records archive digests. A historical bundle contains sanitized records. To replay a result, rebuild the artifacts from the recorded inputs.</p>
+    ("Check the evidence", f'''<p>The {cite("asset registry", registry_path)} records archive digests. A historical bundle contains sanitized records. Replay requires access to the pinned inputs and a fresh build. Some historical inputs may no longer be available.</p>
     <p>{cite("Timing conditions and limitations ↗", "docs/PERFORMANCE.md")} · {cite("Miss protocols ↗", "docs/RECALL.md")}</p>{action("verify", "Verify a result")}''')
 ])
 
@@ -274,18 +303,24 @@ article("comparison", "Guide", "Which check do you need?",
     ("Verify a submission", '''<p>Lean’s <code>leanchecker</code> replays compiled declarations. Comparator tests a solution against a trusted challenge under a configured policy. Neither step searches for source deletions.</p>''' + action("verify", "Choose the verification steps"))
 ])
 
+install_help = setup + " &&\nproof-reducer --help"
+trim_build = trim + " &&\n(cd ./trimmed && lake build)"
+command_help = "proof-reducer report --help &&\nproof-reducer trim --help"
+keep_example = "# Replace these examples with existing names\nNamespace.publicLemma\nNamespace.publicDef"
+
 article("docs", "Documentation", "Quickstart",
         "Start with a trusted Lean project. Review possible deletions first, then ask for a separate project that passes the gate.", [
     ("Check the environment", f'''<p>Use macOS or Linux, {cite(python_version)}, Git, curl and tar with zstd support. Compare your project’s <code>lean-toolchain</code> with the {link("pins.html", "supported versions")}.</p>
     <aside><strong>Before you build</strong> · Lake hooks execute project code. Only use trusted inputs. Check the {link("limits.html", "memory and disk requirements")} before starting.</aside>'''),
-    ("Install in a virtual environment", f'''<p>From the directory containing your Lean project, install {link(REPO + "/releases/tag/v" + version, "v" + version)}. Keep this shell open for the remaining steps.</p>
-    {code(setup + "\nproof-reducer --help")}'''),
+    ("Install in a virtual environment", f'''<p>From a clean workspace alongside your Lean project, install {link(REPO + "/releases/tag/v" + version, "v" + version)}. Use fresh paths for the virtual environment and checkout. Stop if any command fails. Keep this shell open.</p>
+    {code(install_help)}'''),
     ("Review proposed edits", f'''<p>Replace <code>./project</code> with the path to the project and <code>Namespace.main</code> with the full theorem name. Choose an unused output directory.</p>
     {code(report)}
     <p>Open the Markdown or JSON in <code>./review</code>. Each candidate includes a file, source range and reason. The standard report checks the baseline. It does not verify the proposed edits.</p>'''),
-    ("Produce the project", f'''<p>Use the same target and a fresh output directory. Trim runs its own checks. It does not consume the previous report.</p>
-    {code(trim + "\n(cd ./trimmed && lake build)")}
-    <p>After a successful run, keep <code>./trimmed</code> and <code>./trimmed.proof-reducer</code> together. The state directory holds the records needed to inspect the run.</p>
+    ("Produce the project", f'''<p>Use the same target and a fresh output directory. Trim runs its own checks. For the separate build below, your shell needs Lake and the matching Lean toolchain.</p>
+    {code(trim_build)}
+    <p>After a successful run, keep <code>./trimmed</code> and <code>./trimmed.proof-reducer</code> together. The output is a symbolic link into the state directory.</p>
+    <p>For publication, copy the actual reduced source and project configuration to a clean directory. Check that it builds there. Share the reviewed files and relevant records. A lone link will break, and the full state directory can contain private inputs and caches.</p>
     {action("verify", "Recheck the result")}'''),
     ("Try a published input", f'''<p>This {cite("README example")} pins a Batteries commit. Review the source and make sure the output path is writable before running it.</p>
     {code(batteries.replace("/work/batteries-trimmed", "./batteries-trimmed"))}
@@ -296,14 +331,14 @@ article("commands", "Documentation", "Commands",
         "Choose an output first. A report lists candidates. Trim emits a checked project and can also produce deletion patches.", [
     ("Review a project", f'''<p>The standard report builds and checks a private baseline. Read the Markdown for a review or use JSON to process the candidates.</p>{code(report)}'''),
     ("Inspect compiled input", f'''<p>Use fast mode on an already built checkout. It reads compiled data without fetching project caches, rebuilding or running a kernel gate. Missing targets cause failure. You must check that compiled files are current.</p>
-    {code(fast)}<p>Restrict the list to internal commands with <code>--only internal</code>.</p>{code(internal)}'''),
+    {code(fast)}<p>Restrict the list to internal commands with <code>--only internal</code>.</p>{code(internal, "Shell · Internal only")}'''),
     ("Trim a project", f'''<p>Use a fresh output path. By default, trim combines compiled and source dependencies, tests candidate batches and gates the result.</p>{code(trim)}
     <p><code>--slow</code> selects the older sweep. With <code>--only internal</code>, trim keeps public commands and whole modules. The internal filter requires the merged path.</p>'''),
-    ("Emit deletion patches", f'''<p>Start from a clean, committed Git checkout. Prepare a {link("configuration.html", "keep file")} or omit the keep option. Patch mode keeps the Lake configuration and skips module extraction.</p>
+    ("Emit deletion patches", f'''<p>Start from a clean, committed Git checkout. Prepare a {link("configuration.html", "keep file")} or omit the keep option. Patch mode keeps the Lake configuration and skips module extraction. The patch directory links into the run state. Share the actual patch files and summary together.</p>
     {code(patch)}
     <aside><strong>Apply the full series</strong> · Each patch must apply independently to the base commit. Only the complete series has passed the verification gate.</aside>
     {action("showcase", "Examine a patch run")}'''),
-    ("Check available options", f'''{code("proof-reducer report --help\nproof-reducer trim --help")}
+    ("Check available options", f'''{code(command_help)}
     <p>{cite("Command reference ↗")} · {cite("Planner and protection rules ↗", "docs/METHOD.md")}</p>''')
 ])
 
@@ -313,7 +348,7 @@ article("configuration", "Documentation", "Configure a run",
     {code(trim.replace("--out", "--target Namespace.other --out"))}
     <p>Replace both example names with declarations in your project.</p>'''),
     ("Keep additional names", f'''<p>Write one fully qualified declaration name per line. Blank lines and comments beginning with <code>#</code> are allowed. The named declarations and their compiled dependencies stay protected. Unknown names fail.</p>
-    {code("# Replace these examples with existing names\nNamespace.publicLemma\nNamespace.publicDef", "keep.txt")}
+    {code(keep_example, "keep.txt")}
     {code(trim + " --keep ./keep.txt")}'''),
     ("Set a budget", f'''<p>The default time budget is {cite(hours)}. Worker and memory defaults depend on the machine. The hard memory limit is {cite(cap, "README.md#status-and-limits")}.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
@@ -343,11 +378,11 @@ article("pins", "Documentation", "Supported Lean versions",
     ("Record the pin", '''<p>Keep the compiler identity, dependency revisions and trusted target statements with the result. A passing fixture does not grant full tier to another project. That requires a passing comparison for the configured challenge.</p>''' + action("verify", "Check the result"))
 ])
 
-# Use a short lead drawn from each changelog entry. Some releases only have notes.
-changes = read("CHANGELOG.md")
+# Require a dedicated entry for each release note.
 entries = dict(re.findall(r"^## (\d+\.\d+\.\d+)[^\n]*\n\n([^\n]+)", changes, re.M))
 for path in (ROOT / "docs/releases").glob("v*.md"):
-    entries.setdefault(path.stem[1:], path.read_text().splitlines()[2].rstrip(":") + ".")
+    if path.stem[1:] not in entries:
+        raise ValueError(f"Missing changelog entry for {path.stem}")
 updates = []
 for ver in sorted(entries, key=lambda value: tuple(map(int, value.split("."))), reverse=True):
     note = f"docs/releases/v{ver}.md"
