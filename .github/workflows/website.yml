@@ -32,18 +32,39 @@ jobs:
           python3 site-proposal/build.py --releases "$RUNNER_TEMP/releases.json"
           mkdir public
           cp site-proposal/mockup/*.{html,css,js,ttf,txt} public/
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
+          name: website
           path: public
+          retention-days: 1
   deploy:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
-        id: publish
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: gh-pages
+          path: published
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: website
+          path: public
+      - name: Update the Pages source and request a build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s public/index.html
+          cd published
+          git rm -q -- '*.html' '*.js' '*.css' '*.ttf' '*-license.txt'
+          cp ../public/*.{html,css,js,ttf,txt} .
+          touch .nojekyll
+          git add -- .nojekyll *.html *.js *.css *.ttf *-license.txt
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish website from run $GITHUB_RUN_ID"
+            git push origin HEAD:gh-pages
+          fi
+          # A push using GITHUB_TOKEN does not itself start a Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

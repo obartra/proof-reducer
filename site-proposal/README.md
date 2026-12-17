@@ -99,7 +99,7 @@ Write for a colleague who already knows Lean. Read the heading and the first sen
 
 ## Publication
 
-[Publish website](../.github/workflows/website.yml) runs when GitHub publishes a release and when website code changes on main. Run it manually from Actions to refresh a corrected release. The workflow builds from main with full Git history and uploads only the public pages and assets. The deployment job alone has Pages write access.
+[Publish website](../.github/workflows/website.yml) runs when GitHub publishes a release and when website code changes on main. Run it manually from Actions to refresh a corrected release. The workflow builds from main with full Git history and uploads only the public pages and assets. Only the deployment job can update gh-pages and request a Pages build. It preserves branch history and the repository’s Pages settings.
 
 The highest stable vX.Y.Z release supplies the install commands and version links. Previews and backports appear in the changelog. New entries link directly to GitHub release notes. Until the next evidence review, pages identify the version covered by examples, compiler support and results.
 
