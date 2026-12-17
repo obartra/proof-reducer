@@ -29,9 +29,9 @@ Current corpus validation uses the revision-6 kernel gate, separately from the e
 | --- | ---: | ---: | --- |
 | Batteries | 2,700 / 7,719 | 46 | 28 / 28 gate-removable names in the 56-name protocol |
 | SardMoreira | 5,070 / 40,239 | 69, including emitted patches | No requested recall pool |
-| zeta23 | 72,914 / 677,650 | 502 | 0 / 47 gate-removable names in the 56 mapped-name protocol |
+| zeta23 | 79,122 / 677,650 | 549 | 44 / 47 gate-removable names in the 56 mapped-name protocol |
 
-SardMoreira's current patch result preserves all 23 root-package files: whole-package lines 3,823 → 3,235 and tokens 43,385 → 35,943 (7,442 saved). Its nineteen-file closure has lines 3,513 → 3,116 and tokens 40,239 → 35,169 (5,070 saved). Whole-package module cuts and closure declaration savings are separate units. [Current measurements](docs/releases/v0.3.1.md), [fixed Sard counter and scopes](docs/evidence/unattended-sard-source-scope-metrics.json).
+SardMoreira's current patch result preserves all 23 root-package files: whole-package lines 3,823 → 3,235 and tokens 43,385 → 35,943 (7,442 saved). Its nineteen-file closure has lines 3,513 → 3,116 and tokens 40,239 → 35,169 (5,070 saved). Whole-package module cuts and closure declaration savings are separate units. [Current measurements](docs/releases/v0.5.0.md), [fixed Sard counter and scopes](docs/evidence/unattended-sard-source-scope-metrics.json).
 
 The current gate is revision 6, following Os's proof-irrelevance decision.
 Exact type/body identity covers root-package target dependencies and helpers
@@ -44,7 +44,7 @@ Nine revision-6 component methods now pass on every one of the five pins,
 including isolated duplicate-name environments and data-change rejection.
 Fresh Phase 3 validation accepts the same 46 Batteries, 69 SardMoreira and 502 zeta23 source commands as v0.3.1; Sard's independently applied emitted patches pass too. Every required inventory, source build, stock replay, axiom, exact-statement and root-data identity check remains mandatory. No kernel results are cached. [Phase 3 scope and limitations](docs/releases/v0.4.0.md), [five-pin controls](docs/evidence/unattended-takeover-root-analysis-results.json), [Sard fresh certification](docs/evidence/unattended-takeover-Sard-phase3-certification.json), [Zeta fresh certification](docs/evidence/unattended-takeover-Zeta-phase3-certification.json).
 
-Batteries' compiler-attribute correction fixes all 28 measured misses. Zeta's 47 explicit-probe removals remain planner misses; seven other mapped deletions fail source builds in retained contexts, and two cone owners stay protected. The original comparison pools and historical receipts remain unchanged. [Recall methods and exact causes](docs/RECALL.md), [wrapper design deferred until Phase 3 closes](docs/WRAPPER-DESIGN-v0.3.2.md).
+Batteries' compiler-attribute correction fixes all 28 measured misses. The planner now finds 44 of the 47 zeta23 names in the fixed probe; seven other mapped deletions fail source builds in retained contexts, and two cone owners stay protected. The original comparison pools and historical receipts remain unchanged. [Recall methods and exact causes](docs/RECALL.md), [wrapper results](docs/releases/v0.5.0.md).
 
 Savings varied more by project than by author in these measurements: reported declaration savings were 0–27% for AI-written projects and 9–17% for human-written projects. Each percentage uses the closure or whole-package scope shown in its result row; these small samples and different scopes are not an author-effect estimate. SardMoreira is a second, mid-size human control alongside Batteries. These descriptive ranges do not support an AI-specific saving claim. Large additional reductions in dependency-heavy proofs need proof rewriting, which this command does not do. Experimental Stage 2 folding results R008–R009 are reported separately and are not part of `trim`.
 
