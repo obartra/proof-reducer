@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "mockup"
-REV = "88d3c7a81e6b93e80cdca2033f3746f60676e6c4"
+REV = "6cbf69c25ad8a6162039bc4feacbabb77cf4a44d"
 REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
@@ -36,7 +36,7 @@ def read(path):
     if path.startswith("site-proposal/"):
         return (ROOT / path).read_text(encoding="utf-8")
     # Citation and changelog corrections landed after the evidence tag.
-    rev = "dbe79147f7a3beb53d95a2420564481e4996d702" if path in {"CITATION.cff", "CHANGELOG.md"} else REV
+    rev = REV
     data = subprocess.check_output(["git", "show", f"{rev}:{path}"], cwd=ROOT)
     if rev == REV and hashlib.sha256(data).hexdigest() != snapshot["sha256"].get(path):
         raise ValueError(f"Review changed source against {REV}: {path}")
