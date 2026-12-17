@@ -1,6 +1,6 @@
 # Performance profiling
 
-In [v0.4.1](releases/v0.4.1.md), `report --fast` uses the root collector by default. Use `--no-root-analysis` for the previous collector. No trim speedup has been established.
+In [v0.4.1](releases/v0.4.1.md), `report --fast` uses the root collector by default. Use `--no-root-analysis` for the previous collector. The warm trim measurements below include the fresh kernel checks.
 
 The v0.4.0 validation passes all three corpora with unchanged accepted source spans: Batteries 46, Sard 69 including emitted patches, Zeta 502. The root collector was opt-in in v0.4.0. Sard's sixty-second goal is observed only warm; Zeta's five-minute goal is observed cold and warm. The parser still imports syntax dependencies. Shared replay diagnostics were dropped/shelved after Os's bounded investigation; no replay-speed or default-promotion claim follows. [v0.4.0 scope](releases/v0.4.0.md).
 
@@ -150,3 +150,19 @@ These are whole supervised report commands, decimal GB. The under-60-second Sard
 The collector reads compiled data in one process, retains only root index/reference records and minimal dependency metadata, and traverses dependency proof bodies transiently to certify exact reachability and shared theorem ownership. It does not import an environment. The authentic interpreted source parser still imports dependencies for syntax, and dominates remaining warm time and memory. These measurements predate the v0.4.1 fast report default. Per-command wall and peak observations, overlapping nested analysis measurements, cache limitations and hashes are in [the evidence](evidence/unattended-takeover-root-analysis-results.json). Do not add nested walls or peaks.
 
 The Batteries control independently matches all compared analysis objects and source-plan fields at 46 candidates; its fresh final gate also accepts the same 46 source commands. Its report-only observations use the same one-observation/cache and OS limitations as the table. The [Batteries evidence](evidence/unattended-takeover-Batteries-root-analysis-results.json) supplements the preserved Sard/Zeta observations. Fresh full Sard certification (including emitted patches) and Zeta certification also pass with unchanged 69/502 accepted source spans. Report equality remains separate from those gates. [Sard gate](evidence/unattended-takeover-Sard-phase3-certification.json), [Zeta gate](evidence/unattended-takeover-Zeta-phase3-certification.json).
+
+## Warm trim with integrated identity checks
+
+Identity verification loads the external import state once per compiled context, then derives separate views for extension metadata and stock root replay. The replay seed excludes all root modules. Partial and unsafe declarations skipped by stock replay still require compiled-input identity. The original fingerprint map lasts one run and is keyed by compiled content. Every gate performs fresh kernel checks.
+
+| Corpus | Earlier trim (s) | Integrated trims (s) | Earlier identity commands (s) | Integrated identity commands (s) |
+|---|---:|---:|---:|---:|
+| Batteries | — | 25.9, 27.1 | — | 5.3, 5.5 |
+| SardMoreira, including applied patches | 1,289.9 | 960.5, 966.0 | 471.9 | 263.0, 260.9 |
+| zeta23 | 3,857.3 | 3,594.5, 3,550.6 | 508.8 | 257.8, 245.3 |
+
+Each earlier time is one observation. Each integrated time is a separate warm run with one worker, compiled inputs, compiler caches, an identical verified baseline and a fresh output. The OS page cache was uncontrolled. Total times include Python hashing and validation between commands. Identity command times exclude that work. Build and replay times also varied. These observations do not establish a general speedup factor.
+
+Before timing, the ordinary and integrated audits agreed on all three corpora, including both applied SardMoreira patches. Both timed rounds reproduced the accepted edits and savings. Use `PROOF_REDUCER_IDENTITY=ordinary` to run the independent import path or `PROOF_REDUCER_IDENTITY=shadow` to require both paths to agree.
+
+The historical 809.0-second SardMoreira run predates the additional identity audit. Its two patches were checked. The later 1,289.9-second baseline includes 471.9 seconds of identity commands, accounting for most of the difference. The two policies were measured separately.
