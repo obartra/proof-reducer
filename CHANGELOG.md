@@ -1,12 +1,18 @@
 # Changelog
 
-## 0.5.0
+## 0.5.0 (2026-12-17)
 
 Support parser-checked contextual declarations. See the [three corpus results](docs/releases/v0.5.0.md).
 
-## 0.4.1
+## 0.4.1 (2026-12-17)
 
 Fast reports use root-package analysis. Trim avoids duplicate failed builds and shares dependency loading within each definition audit. See the [release notes](docs/releases/v0.4.1.md).
+
+## 0.4.0 (2026-12-16)
+
+Added opt-in root-package analysis for `report --fast --root-analysis`. It reads existing compiled inputs. The default planner and verification requirements stayed unchanged. Fresh kernel checks reproduced the accepted edits on Batteries, SardMoreira and zeta23, including the complete SardMoreira patch series.
+
+See the [release notes](docs/releases/v0.4.0.md) for timing conditions and limits.
 
 ## 0.3.1 — 2026-12-15
 
