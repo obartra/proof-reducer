@@ -94,7 +94,8 @@ def module_ranges(data, ilean):
             groups[-1]["end"] = max(end, groups[-1]["end"])
             groups[-1]["anchors"].append(name)
         else:
-            groups.append(dict(start=start, end=end, anchors=[name]))
+            groups.append(dict(start=start, end=end, anchors=[name],
+                               declaration_start=start, selection_start=sel))
     # DeclarationRanges omit command wrappers such as `open X in` and
     # `set_option ... in`. Include those prefixes and conservatively retain the
     # resulting wrapper, rather than leaving a dangling `in` after deletion.

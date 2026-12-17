@@ -421,6 +421,8 @@ class Pipeline:
                             emit_patches=str(getattr(args,'emit_patches',None)))
         if getattr(args,'merged',False) or getattr(args,'fast',False):
             from .decorated import POLICY as DECORATED_POLICY
+            from .wrappers import POLICY as WRAPPER_POLICY
+            identity['wrapper_policy'] = WRAPPER_POLICY
             identity['compiler_attribute_policy'] = DECORATED_POLICY
             identity.update(strategy='merged',analysis_only=getattr(args,'fast',False),
                             stream_threshold=getattr(args,'stream_threshold',64))

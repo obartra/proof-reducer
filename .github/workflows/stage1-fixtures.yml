@@ -52,7 +52,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests stage1.test_wrappers.NativeWrappers
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -81,7 +81,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests stage1.test_wrappers.NativeWrappers
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -110,7 +110,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests stage1.test_wrappers.NativeWrappers
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -135,7 +135,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests stage1.test_wrappers.NativeWrappers
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"
@@ -160,7 +160,7 @@ jobs:
       - name: v0.1 unattended command and resume
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests
+        run: python3 -m unittest -v stage1.test_v01 stage1.test_merged.NativeMergedTests stage1.test_dependency_audit.NativeDependencyIdentityTests stage1.test_categories.NativeCategoryReportTests stage1.test_aggressive.NativeAggressiveReportTests stage1.test_root_analysis.NativeRootAnalysisTests stage1.test_wrappers.NativeWrappers
       - name: Compare streamed and imported cones
         env:
           STAGE1_TEST_STREAM: "1"

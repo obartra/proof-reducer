@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (2026-12-17)
+
+Support parser-checked contextual declarations. See the [three corpus results](docs/releases/v0.5.0.md).
+
 ## 0.4.1 (2026-12-17)
 
 Fast reports use root-package analysis. Trim avoids duplicate failed builds and shares dependency loading within each definition audit. See the [release notes](docs/releases/v0.4.1.md).
