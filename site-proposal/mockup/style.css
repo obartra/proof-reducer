@@ -2,7 +2,7 @@
 @font-face{font-family:Index;src:url(Index.ttf);font-display:swap}
 @font-face{font-family:Index;src:url(IndexBold.ttf);font-weight:700;font-display:swap}
 :root{--bg:#faf9f4;--ink:#182d30;--muted:#485c5e;--line:#ced6ce;--accent:#006554;--tint:#e7efe8;--warn:#8b471d;--grid:#d8ded5;--ghost:#848e89;color-scheme:light}
-:root[data-theme=dark]{--bg:#112022;--ink:#f2f1e7;--muted:#b1c4c2;--line:#3a5050;--accent:#87e1c3;--tint:#1d3534;--warn:#ffbf88;--grid:#2e4646;--ghost:#839692;color-scheme:dark}
+:root[data-theme=dark]{--bg:#191b1e;--ink:#f2f1e7;--muted:#bec2c7;--line:#40444a;--accent:#87e1c3;--tint:#25282d;--warn:#ffbf88;--grid:#373b40;--ghost:#92989f;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);margin:0;font:17px/1.56 Index,sans-serif;overflow-wrap:anywhere}
 main,header,footer{width:min(1100px,89%);margin:auto}

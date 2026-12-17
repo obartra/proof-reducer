@@ -194,11 +194,11 @@ Treat the site as a short technical paper with runnable margins. The title ident
 
 | Role | Light | Dark |
 |---|---|---|
-| Paper | #FAF9F4 | #112022 |
+| Paper | #FAF9F4 | #191b1e |
 | Ink | #182D30 | #F2F1E7 |
-| Secondary text | #485C5E | #B1C4C2 |
+| Secondary text | #485C5E | #BEC2C7 |
 | Action and retained path | #006554 | #87E1C3 |
-| Code surface | #E7EFE8 | #1D3534 |
+| Code surface | #E7EFE8 | #25282D |
 | Warning and focus | #8B471D | #FFBF88 |
 
 Warm backgrounds and quiet rules separate long sections without enclosing every paragraph in a card. Underlines, shape, weight and explicit status words carry meaning even without color.
