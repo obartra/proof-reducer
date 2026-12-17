@@ -44,7 +44,7 @@ the candidate proof no longer reaches it. Missing compiled values, unavailable h
 and unclassified inventory records fail closed. Requests, outputs and resume
 identities bind the policy and root module scope; older receipts are not upgraded.
 
-Os decided the proof-irrelevance refinement on 14 December: exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For every present declaration, stock replay followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. Stock replay still checks every kept declaration, the complete axiom audit remains mandatory and target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. This policy and its validation receipts are new; historical failures and earlier-policy passes are preserved without upgrade.
+the maintainer decided the proof-irrelevance refinement on 14 December: exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For every present declaration, stock replay followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. Stock replay still checks every kept declaration, the complete axiom audit remains mandatory and target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. This policy and its validation receipts are new; historical failures and earlier-policy passes are preserved without upgrade.
 
 A helper may disappear with its accepted removed source command only when the
 source range/hash, compiled owner and canonical module agree and no kept compiled
@@ -94,8 +94,8 @@ and has no current corpus acceptance. See the [release validation record](eviden
 Historical revision 4 failed to compile on Lean 4.34 because record equality was
 unavailable ([first failure](evidence/unattended-A6-policy-v4-native-434-compatibility-failure.json),
 [second failure](evidence/unattended-A6-policy-v4-native-434-blocked-final.json)).
-The revised unattended request classifies this as infrastructure and explicitly
-unblocks general corrections/retries within the phase budget. Those old failures
+This was classified as an infrastructure failure, which permits general
+corrections and retries within the phase budget. Those old failures
 remain recorded; their attempt count does not prohibit the new validation. Prior
 component passes and prior-policy corpus outcomes retain their original scope.
 

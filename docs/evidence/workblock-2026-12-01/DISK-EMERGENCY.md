@@ -1,6 +1,6 @@
 # Disk emergency inventory — 2026-12-01
 
-**Current rule:** no allocated-size cap. Keep internal volume free space above 15 GB. The allocated-size cap below is a historical snapshot, superseded by Os’s later instruction. Retained setup JSON files are preserved. The approved failed GRH root build erase is separately recorded in `grh-live-cleanup.json`.
+**Current rule:** no allocated-size cap. Keep internal volume free space above 15 GB. The allocated-size cap below is a historical snapshot, superseded by the maintainer's later instruction. Retained setup JSON files are preserved. The approved failed GRH root build erase is separately recorded in `grh-live-cleanup.json`.
 
 All paths below are under `${HOME}/stage1-runs/overnight-1201`. The complete tree was moved out of Documents by a same-volume rename; every entry was verified by inode and metadata fingerprint. No second workspace copy was created. Allocated directory sizes count shared APFS clone extents in each directory; physical space recovered is reported separately.
 

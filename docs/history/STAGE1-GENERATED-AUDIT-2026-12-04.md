@@ -80,11 +80,11 @@ not a kernel certificate. A5 subsequently passed the full proof gate.
 A1 copy required 29560505344 B, but only 28297789440 B was free:
 strict-admission shortfall 1262715905 B. A3's post-inventory bisection was refused:
 36728356864B free against 42110669919 B required; shortfall 5382313056 B.
-A2 was stopped by this agent to revise its step budget; the sender receipt is
+A2 was stopped by the operator to revise its step budget; the sender receipt is
 preserved. That scheduling estimate was conservative; later full builds completed.
 A4's full build completed, but raw setup byte hashes changed. The setup-reuse
 write premise was invalid, so the guard refused before inventory. Two automatic
-subsets refused before compiling. This agent then stopped the controller; its
+subsets refused before compiling. The operator then stopped the controller; its
 sender receipt is preserved. These are policy/resource findings, not proof failures.
 
 A5 used the standard retained APFS built clone with setup bytes included:

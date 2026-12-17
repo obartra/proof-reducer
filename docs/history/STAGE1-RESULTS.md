@@ -132,7 +132,7 @@ standalone full fixture on 4.34.1; pure checks: 98 at the final runtime pin. PR 
 minutes with 28 configured maximum minutes across four runs. Native v2 dependency
 helper and same-path publication fixtures also passed on both Lean pins.
 
-Earlier measurements: [module/pilot](WORKBLOCK-2026-12-01-REPORT.md),
+Earlier measurements: module/pilot,
 [bucket probes](STAGE1-FOLLOWUP-2026-12-02.md), [sweep](STAGE1-SWEEP-2026-12-02.md),
 [reference A](STAGE1-REFERENCE-2026-12-03.md),
 [continuation A](STAGE1-FINISH-A-2026-12-03.md).

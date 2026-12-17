@@ -1,7 +1,7 @@
 {
   "axiom_audit": {
     "argv": [
-      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+      "${HOME}/proof-reducer/work/lean-4.34.1-darwin_aarch64/bin/lean",
       "--run",
       "${HOME}/stage2-runs/fold-s2-1205/runtime-nonvanishing-pilot-0009/stage1/Native.lean",
       "analyze",
@@ -55,7 +55,7 @@
       "module": "OAI.NumberTheory.DirichletL.Nonvanishing",
       "replay": {
         "argv": [
-          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/leanchecker",
+          "${HOME}/proof-reducer/work/lean-4.34.1-darwin_aarch64/bin/leanchecker",
           "--fresh",
           "OAI.NumberTheory.DirichletL.Nonvanishing"
         ],

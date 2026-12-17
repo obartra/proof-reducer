@@ -35,7 +35,7 @@ Current corpus validation uses the revision-6 kernel gate, separately from the e
 
 SardMoreira's current patch result preserves all 23 root-package files: whole-package lines 3,823 → 3,235 and tokens 43,385 → 35,943 (7,442 saved). Its nineteen-file closure has lines 3,513 → 3,116 and tokens 40,239 → 35,169 (5,070 saved). Whole-package module cuts and closure declaration savings are separate units. [Current measurements](docs/releases/v0.3.1.md), [fixed Sard counter and scopes](docs/evidence/unattended-sard-source-scope-metrics.json).
 
-The current gate is revision 6, following Os's proof-irrelevance decision.
+The current gate is revision 6, following the maintainer's proof-irrelevance decision.
 Exact type/body identity covers root-package target dependencies and helpers
 whose types are not propositions. Proof declarations may change type, body or
 owner, or disappear, only with kernel proposition certificates for every
@@ -52,7 +52,7 @@ Savings varied more by project than by author in these measurements: reported de
 
 The RH 8.35% is a source-constant module-token upper bound, not accepted dead-code removal: namespace and elaboration dependencies can reduce it. A005 passed every rebuilt-module gate, but unchanged-module baseline replay is pending (8,171/146,440 modules when paused). No archive result is at kernel tier. [All results, including failed outreach](docs/RESULTS.md).
 
-The original archive work is retired permanently; its raw checkpoints were erased after approval. Published evidence remains. The [community RH rerun](docs/outreach/riemann-hypothesis-rerun-2026-12-11.md) built its sources and passed the axiom audit, then stopped during kernel replay after the external-volume identity query timed out. It produced no verified removals or patches.
+The original archive work is retired permanently; its raw checkpoints were erased after approval. Published evidence remains. The community RH rerun built its sources and passed the axiom audit, then stopped during kernel replay after the external-volume identity query timed out. It produced no verified removals or patches.
 
 ## Install and commands
 
@@ -185,7 +185,7 @@ The baseline has a cumulative six-hour limit. Finished scratch is retained unles
 payload. Sources, setup state, caches and records remain protected. See
 [disk policy](docs/METHOD.md#bounded-disk-use).
 
-Expect minutes for fixtures, tens of minutes for small corpora, and hours for larger closures: the Batteries validation took 28 minutes including maintenance, zeta23 9.1 hours and up to 18 GiB RSS. The tool reserves rebuild and final-gate time; short budgets can withdraw every proposal without testing it. That is not evidence that no declaration is removable. Cache misses can require a large source build. Projects and Lake hooks are trusted executable inputs.
+Expect minutes for fixtures, tens of minutes for small corpora, and hours for larger closures: the Batteries validation took 28 minutes including maintenance, zeta23 about one hour warm with v0.4.1 ([warm trim timings](docs/PERFORMANCE.md#warm-trim-with-integrated-identity-checks)) and up to 26 GiB RSS, mostly in its main Lake build. The tool reserves rebuild and final-gate time; short budgets can withdraw every proposal without testing it. That is not evidence that no declaration is removable. Cache misses can require a large source build. Projects and Lake hooks are trusted executable inputs.
 
 Supported compiler pins: **4.33.0-rc2 (release candidate)**, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and **4.37.0-rc1 (release candidate)**. Unsupported versions fail before copying/building. Official SDK downloads are SHA-256 checked and compiler commits are pinned. Newer-pin support is for Stage 1, not the experimental Stage 2 tools. A new pin adds official commit/download hashes to the shared `CompilerSpec` interface, certifies the native/stock replay and `.ilean` codec, and adds a separate kernel CI job. ABI changes belong in protocol implementations, not corpus-specific adapters.
 
@@ -204,7 +204,7 @@ Supported compiler pins: **4.33.0-rc2 (release candidate)**, 4.33.0, 4.33.1, 4.3
 
 Conservative instances, attributes, syntax, initialization and unmapped commands remain protected. `.ilean` constant references do not capture all namespace opens or elaboration effects; the build gate may restore statically eligible deletions. The method does not claim library API preservation for arbitrary non-target clients. [Comparison](docs/COMPARISON.md) and [technical report](docs/REPORT.md) include failures and scope limits.
 
-Production floors are 15 GB internal / 60 GB external plus shutdown reserves, with a 36 GiB RSS hard limit. Long external runs bind their volume identity and fail closed on disconnect. Estimated writes must fit before copy, build and export. APFS allocated folder sizes double-count shared clone blocks and do not measure reclaimable space. [History and approved disk cleanup](docs/history/README.md).
+Production floors are 15 GB internal / 60 GB external plus shutdown reserves, with a 36 GiB RSS hard limit. Long external runs bind their volume identity and fail closed on disconnect. Estimated writes must fit before copy, build and export. APFS allocated folder sizes double-count shared clone blocks and do not measure reclaimable space.
 
 On macOS, the memory guard also bounds the owned processes' committed physical
 footprint, including paged memory, using the same `--memory-gib` budget. External
@@ -214,12 +214,16 @@ temporary files do not redirect macOS swap. Reports record both memory measures.
 
 Cite the version and result ID used. Machine-readable metadata is in [CITATION.cff](CITATION.cff); per-result evidence is attached to [v0.2.0](https://github.com/obartra/proof-reducer/releases/tag/v0.2.0). Sanitized evidence keeps original and rendered hashes; compiler artifacts are regenerated from pins rather than bundled.
 
+## Author
+
+Created and maintained by [Oscar Bartra](https://github.com/obartra).
+
 ## License
 
 [Apache License 2.0](LICENSE), with [NOTICE](NOTICE) for attributions. Corpus projects and dependencies retain their own licenses; this repository does not relicense them.
 
 ## Acknowledgments
 
-This project is independent of Anthropic, OpenAI and the Lean FRO. An AI coding agent wrote most of the code under the author's review. The work uses Lean, Mathlib, Batteries, stock kernel replay and independent Comparator tooling, and draws on source-mapping and unused-declaration work including leaner and `#show_unused`. Corpus maintainers supplied the projects measured here; measurement is not their endorsement.
+proof-reducer is independent of Anthropic, OpenAI and the Lean FRO. It uses Lean, Mathlib, Batteries, stock kernel replay and independent Comparator tooling, and draws on source-mapping and unused-declaration work including leaner and `#show_unused`. Corpus maintainers supplied the projects measured here; measurement is not their endorsement.
 
 Experimental report-only public API proposals are described in [effectiveness modes](docs/EFFECTIVENESS.md). Proposals are separate from gated removals; aggressive trimming is not enabled.

@@ -12,7 +12,7 @@ lock = (F / 'heavy.lock').open('a')
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 policy = json.loads((F / 'block-policy.json').read_text())
 deadline = policy['deadline'] - 300
-branch = 'codex/stage1-generated-relaxation'
+branch = 'dev/stage1-generated-relaxation'
 source_tree = subprocess.check_output(['git', 'rev-parse', head + ':stage1'], cwd=R, text=True).strip()
 started = time.time()
 cancelled = False

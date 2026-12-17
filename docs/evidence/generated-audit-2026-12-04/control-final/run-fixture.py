@@ -19,7 +19,7 @@ env = dict(os.environ)
 for k in ('ELAN_TOOLCHAIN', 'LEAN_PATH', 'LEAN_SYSROOT', 'STAGE1_DISPOSABLE_FIXTURE'):
     env.pop(k, None)
 (F / 'native-temp').mkdir(exist_ok=True)
-env.update(PATH=str(__import__('pathlib').Path.home()) + '/Documents/Codex/2026-11-30/new-chat/work/lean-' + pin + '-darwin_aarch64/bin:/opt/homebrew/bin:/usr/bin:/bin', STAGE1_FIXTURE_PIN='leanprover/lean4:v' + pin, STAGE1_FIXTURE_TIER='kernel', STAGE1_MIN_FREE_BYTES='15000000000', LEAN_NUM_THREADS='2', TMPDIR=str(F / 'native-temp'))
+env.update(PATH=str(__import__('pathlib').Path.home()) + '/proof-reducer/work/lean-' + pin + '-darwin_aarch64/bin:/opt/homebrew/bin:/usr/bin:/bin', STAGE1_FIXTURE_PIN='leanprover/lean4:v' + pin, STAGE1_FIXTURE_TIER='kernel', STAGE1_MIN_FREE_BYTES='15000000000', LEAN_NUM_THREADS='2', TMPDIR=str(F / 'native-temp'))
 started = time.time()
 row = {'name': name, 'started': started, 'free_before': free(), 'minimum_free': free(), 'peak_rss': 0, 'floor': 15000000000, 'stop': 27000000000, 'argv': ['/opt/homebrew/bin/python3.13', '-B', '-m', 'unittest', '-v', *test]}
 with (F / (name + '.log')).open('wb') as log:

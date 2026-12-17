@@ -1,6 +1,6 @@
 # RH archive gate and publication tiers
 
-Policy `archive-proof-owner-plus-rebuilt-v1`, authorized by Os for the block
+Policy `archive-proof-owner-plus-rebuilt-v1`, authorized by the maintainer for the block
 reported in `STAGE1-RH-ARCHIVE-2026-12-09.md`. This policy is specific to the
 pinned Lean 4.33.1 RH archive. Other project gates retain their existing rules.
 

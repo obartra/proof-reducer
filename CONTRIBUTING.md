@@ -16,4 +16,4 @@ The public workflow covers five compiler jobs and independent full-tier fixtures
 
 For a new corpus result provide repository/commit, toolchain, dependency pins, exact targets/command, scope before/after, gate tier, report, receipt hashes, time/RSS and every manual intervention. Distinguish candidates, withdrawals, failed runs and accepted removals. Do not commit compiled artifacts, caches, secrets, personal paths or large corpus archives. Corpus projects and their hooks are trusted executable inputs; run unfamiliar inputs in an appropriate isolated environment.
 
-User docs live in `docs/RESULTS.md`, `METHOD.md`, `GATE.md`, `COMPARISON.md`, `REPORT.md` and `outreach/`. Historical working records live in `docs/history/`; existing result IDs and receipt hashes are stable. Changes are licensed under Apache 2.0; third-party attributions belong in NOTICE where applicable.
+User docs live in `docs/RESULTS.md`, `METHOD.md`, `GATE.md`, `COMPARISON.md`, and `REPORT.md`. Historical technical reports live in `docs/history/`; existing result IDs and receipt hashes are stable. Changes are licensed under Apache 2.0; third-party attributions belong in NOTICE where applicable.

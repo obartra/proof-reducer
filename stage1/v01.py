@@ -517,7 +517,7 @@ class Pipeline:
         return result
 
     def clean_failed_scratch(self, out):
-        # Internal erases require Os's explicit erase; this block's automatic
+        # Internal erases require the maintainer's explicit erase; this block's automatic
         # cleanup is limited to our failed generated scratch on the drive.
         if os.getenv('PROOF_REDUCER_NO_ERASE')=='1' or not self.runner.external or not out.exists():
             return

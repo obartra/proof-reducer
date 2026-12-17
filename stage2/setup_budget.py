@@ -43,7 +43,7 @@ if __name__ == '__main__':
     data = load(M / project / 'input.json')
     root = pathlib.Path(data['root'])
     version = '4.35.0' if project == 'grh' else '4.34.1'
-    tool = pathlib.Path(str(__import__('pathlib').Path.home()) + '/Documents/Codex/2026-11-30/new-chat/work') / ('lean-' + version + '-darwin_aarch64')
+    tool = pathlib.Path(__import__('os').environ.get('PROOF_REDUCER_TOOLCHAINS', str(__import__('pathlib').Path.home()) + '/proof-reducer/work')) / ('lean-' + version + '-darwin_aarch64')
     rows = {}
     started = time.time()
     for i, module in enumerate(data['modules']):

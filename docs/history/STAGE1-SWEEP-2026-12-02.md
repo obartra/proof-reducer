@@ -2,7 +2,7 @@
 
 Status: completed bounded attempts; see per-project outcome below.
 
-Branch `codex/stage1-full-sweep` started at unmerged PR #6 head `c376b396`. No merges. Retained verified builds and frozen cones were reused; no project baseline rebuild. Cost $0; required internal free floor 15 GB, owned RSS cap 36 GiB, one local heavy job. The post-stop disk-floor breach is documented below. Only failed-candidate scratch cleanup is authorized.
+Branch `dev/stage1-full-sweep` started at unmerged PR #6 head `c376b396`. No merges. Retained verified builds and frozen cones were reused; no project baseline rebuild. Cost $0; required internal free floor 15 GB, owned RSS cap 36 GiB, one local heavy job. The post-stop disk-floor breach is documented below. Only failed-candidate scratch cleanup is authorized.
 
 ## Classification without source elaboration
 

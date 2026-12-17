@@ -2,7 +2,7 @@
 
 In [v0.4.1](releases/v0.4.1.md), `report --fast` uses the root collector by default. Use `--no-root-analysis` for the previous collector. The warm trim measurements below include the fresh kernel checks.
 
-The v0.4.0 validation passes all three corpora with unchanged accepted source spans: Batteries 46, Sard 69 including emitted patches, Zeta 502. The root collector was opt-in in v0.4.0. Sard's sixty-second goal is observed only warm; Zeta's five-minute goal is observed cold and warm. The parser still imports syntax dependencies. Shared replay diagnostics were dropped/shelved after Os's bounded investigation; no replay-speed or default-promotion claim follows. [v0.4.0 scope](releases/v0.4.0.md).
+The v0.4.0 validation passes all three corpora with unchanged accepted source spans: Batteries 46, Sard 69 including emitted patches, Zeta 502. The root collector was opt-in in v0.4.0. Sard's sixty-second goal is observed only warm; Zeta's five-minute goal is observed cold and warm. The parser still imports syntax dependencies. Shared replay diagnostics were dropped/shelved after the maintainer's bounded investigation; no replay-speed or default-promotion claim follows. [v0.4.0 scope](releases/v0.4.0.md).
 
 The Phase D sections below preserve historical failures and measurements. The old Lean 4.34 compatibility block was resolved before v0.3 releases; it is not a current release block. These historical report runs executed no proof gate. Current root-collector and fresh certification evidence follows later in this document.
 
@@ -164,5 +164,7 @@ Identity verification loads the external import state once per compiled context,
 Each earlier time is one observation. Each integrated time is a separate warm run with one worker, compiled inputs, compiler caches, an identical verified baseline and a fresh output. The OS page cache was uncontrolled. Total times include Python hashing and validation between commands. Identity command times exclude that work. Build and replay times also varied. These observations do not establish a general speedup factor.
 
 Before timing, the ordinary and integrated audits agreed on all three corpora, including both applied SardMoreira patches. Both timed rounds reproduced the accepted edits and savings. Use `PROOF_REDUCER_IDENTITY=ordinary` to run the independent import path or `PROOF_REDUCER_IDENTITY=shadow` to require both paths to agree.
+
+Peak memory in the zeta23 warm profile was 25.71 GiB supervised RSS, set by the main Lake build (25.61 GiB). Definition identity peaked at 15.27 GiB and stock kernel replay at 6.23 GiB. Each is one observation.
 
 The historical 809.0-second SardMoreira run predates the additional identity audit. Its two patches were checked. The later 1,289.9-second baseline includes 471.9 seconds of identity commands, accounting for most of the difference. The two policies were measured separately.

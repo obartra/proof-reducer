@@ -23,7 +23,7 @@ Keep the general reference rule: a different joint deletion context passing does
 
 ## Same-version v0.3.1 validation
 
-Os requires all three corpora on the fixed implementation before v0.3.1. Batteries has passed on that implementation. Fresh SardMoreira (including emitted patches) and Zeta23 runs have both passed on exactly the same frozen implementation as Batteries. No result from the earlier version is upgraded.
+The maintainer requires all three corpora on the fixed implementation before v0.3.1. Batteries has passed on that implementation. Fresh SardMoreira (including emitted patches) and Zeta23 runs have both passed on exactly the same frozen implementation as Batteries. No result from the earlier version is upgraded.
 
 | Corpus | Earlier accepted source commands | Fixed-version accepted commands | Earlier closure token savings | Fixed-version closure token savings | Earlier whole-package token savings | Fixed-version whole-package token savings |
 |---|---:|---:|---:|---:|---:|---:|

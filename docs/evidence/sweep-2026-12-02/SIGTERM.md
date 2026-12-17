@@ -21,10 +21,10 @@ Checked read-only:
 - Unified macOS logs13:24–13:26:30 CET: no matching Pueue, launchd restart,
   Python/resource-kill or Task 48 event. The only exact SIGTERM text is an
   unrelated XProtect service installing its own handler; not evidence of sending.
-- Tool calls in all recently active local Codex rollouts12:15–12:30 UTC: no
+- Tool calls in all recently active local tool sessions12:15–12:30 UTC: no
   signal/kill invocation against this job. Nearby calls are unrelated edits,
   with no sending action found. No claim that these jobs caused the signal.
-- Codex log database12:24–12:27 UTC: no actual signal/kill/termination log match.
+- Local session log database12:24–12:27 UTC: no actual signal/kill/termination log match.
   Shell history in the nearby interval: no signal/Pueue stop command.
 - launchd's goal-sync job started nearby. Its timeout implementation sends
   SIGKILL only to its own child created with `start_new_session=True`; neither
@@ -32,7 +32,7 @@ Checked read-only:
 
 Raw investigation files are preserved under `${HOME}/stage1-runs/sweep-1202`:
 `signal-tool-calls.json`, `system-signal.log`, `system-signal-exact.log`,
-`codex-signal-log-matches.json`, `shell-signal-history.json`, `pueue-source/`.
+`session-signal-log-matches.json`, `shell-signal-history.json`, `pueue-source/`.
 These are diagnostic snapshots, not proof evidence. No other job or daemon was
 stopped/restarted. The old probe remains stopped. PR B's expressly requested
 full sweep is a separate new run with its own source hashes, guard, checkpoint,

@@ -4,7 +4,7 @@
 
 Coverage at the latest candidate check: 1,741 unchanged receipts reused + 2 fresh rebuilt-module receipts / 175,182 retained root modules; 173,439 missing, 0 mismatches. Original baseline replay is checkpointed at 1,741/175,187 and stopped at the scheduled 07:09 UTC deadline. The final completed five-module prefix is committed; no owned Lean worker remains.
 
-Block: 2026-12-07 23:14–2026-12-08 07:14 UTC (00:14–08:14 CET), heavy stop 07:09 UTC. Branch `codex/stage1-rh-module-pass`, [draft PR #16](https://github.com/obartra/proof-reducer-dev/pull/16), stacked on #15 head `8ed7776fc7f1a356f855058ac9bc6b0fb46f3e8f`. No merge, hosted Actions run, paid service, internal erase or unrelated-branch change.
+Block: 2026-12-07 23:14–2026-12-08 07:14 UTC (00:14–08:14 CET), heavy stop 07:09 UTC. Branch `dev/stage1-rh-module-pass`, [draft PR #16](https://github.com/obartra/proof-reducer-dev/pull/16), stacked on #15 head `8ed7776fc7f1a356f855058ac9bc6b0fb46f3e8f`. No merge, hosted Actions run, paid service, internal erase or unrelated-branch change.
 
 ## Measured classification; projected cuts
 
@@ -116,7 +116,7 @@ Groups cover 808 B modules; 7,534 remain ungrouped, with the full ranking retain
 
 ## Local checks and hosted-CI guard
 
-The one workflow `.github/workflows/stage1-fixtures.yml` has only `workflow_dispatch`, no push/PR triggers. It is also repository-wide `disabled_manually` (disable API HTTP 204), protecting older branches until the source change lands. Read-only API reconfirmation found one disabled workflow. No hosted dispatch/re-run occurred; re-enabling or triggering requires Os’s explicit OK.
+The one workflow `.github/workflows/stage1-fixtures.yml` has only `workflow_dispatch`, no push/PR triggers. It is also repository-wide `disabled_manually` (disable API HTTP 204), protecting older branches until the source change lands. Read-only API reconfirmation found one disabled workflow. No hosted dispatch/re-run occurred; re-enabling or triggering requires the maintainer's explicit OK.
 
 | Local checks | Passed | Wall s | Peak RSS bytes |
 |---|---:|---:|---:|

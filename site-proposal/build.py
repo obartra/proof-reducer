@@ -224,7 +224,7 @@ def register(slug, body):
         body = body.replace('<div class="hero">', '<div class="hero">' + notice, 1)
     footer = f'''<footer><div><strong>proof-reducer</strong>
 {link(REPO + "/releases/tag/v" + version, "v" + version)}
-{cite("Apache 2.0", "LICENSE")}{link("showcase.html#cite-a-result", "Cite a result")}</div>{sections}</footer>'''
+{cite("Apache 2.0", "LICENSE")}{link("showcase.html#cite-a-result", "Cite a result")}<span>By {link("https://github.com/obartra", "Oscar Bartra")}</span></div>{sections}</footer>'''
     pages[slug] = template("layout", title=("proof-reducer | Lean 4 proof dependency extraction" if slug == "index" else escape(titles[slug]) + " | proof-reducer"), nav=nav,
                            description=escape(re.sub("<.*?>", "", desc)), footer=footer,
                            content=body, kind="article" if group else "home")

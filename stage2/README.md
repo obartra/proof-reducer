@@ -252,3 +252,5 @@ Nonvanishing publication were reviewed separately; their copied arguments are
 proofs of unchanged propositions, with no conflicting binding found. Their
 published payload is retained. The capture screen and review live in the drive
 continuation evidence; the screen is not a general equivalence proof.
+
+Stage 2 tools look for Lean toolchains under `$PROOF_REDUCER_TOOLCHAINS` (default `~/proof-reducer/work`), in `lean-<version>-darwin_aarch64` folders.

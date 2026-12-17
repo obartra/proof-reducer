@@ -254,7 +254,7 @@ def load(project):
             u = usages[0]
             user = ds[u['user_id']]
             singles.append(dict(id=d['id'], name=d['name'], module=d['module'], line=d['line'], user_id=user['id'], user_name=user['name'], use_module=u['module'], use_line=None, position=u['position'], rebuild_fanout=fanout[u['module']], proof_tokens=d['proof_tokens'], command_tokens=d['command_tokens'], fold_header_token_upper_bound=max(0, d['command_tokens'] - d['proof_tokens']), decorated=d['decorated']))
-    search = [pathlib.Path(data['root']) / '.lake/build/lib/lean'] + sorted((pathlib.Path(data['root']) / '.lake/packages').glob('*/.lake/build/lib/lean')) + [pathlib.Path(str(__import__('pathlib').Path.home()) + '/Documents/Codex/2026-11-30/new-chat/work') / ('lean-' + ('4.35.0' if project == 'grh' else '4.34.1') + '-darwin_aarch64/lib/lean')]
+    search = [pathlib.Path(data['root']) / '.lake/build/lib/lean'] + sorted((pathlib.Path(data['root']) / '.lake/packages').glob('*/.lake/build/lib/lean')) + [pathlib.Path(__import__('os').environ.get('PROOF_REDUCER_TOOLCHAINS', str(__import__('pathlib').Path.home()) + '/proof-reducer/work')) / ('lean-' + ('4.35.0' if project == 'grh' else '4.34.1') + '-darwin_aarch64/lib/lean')]
     requests = []
     missing = []
     for module, targets in sorted(external.items()):

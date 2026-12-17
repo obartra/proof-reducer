@@ -6,7 +6,7 @@ build: disk admission refused it. The old Nonvanishing A retry stopped at its
 free-space guard. This report does not count either refusal as a proof failure
 or a successful trim.
 
-Branch: `codex/stage1-generated-relaxation`, stacked on PR #9
+Branch: `dev/stage1-generated-relaxation`, stacked on PR #9
 `ac9e202220c90fd72e2118f090ecb2b9cea60085`. Implementation pin:
 `b8efcb9fe1de0888029aa1f9817efcd6a42d52ac`; first diagnostic pin:
 `6c5fe42a15071df003888435c9c301b6aff7ce45`. Cost: $0. Merges: 0. Project
@@ -246,7 +246,7 @@ and 34563833856→35485659136 (+921825280) bytes. Terminal scratch cleanup
 receipts retain their own before/after values and preserve embedded setup,
 trace, cache, log, receipt, provenance and evidence children.
 
-Os separately approved the exact 1800-file setup manifest
+The maintainer separately approved the exact 1800-file setup manifest
 `52e3def3b60e489b9689a8582e6b9784e82f59c6c8efa5a5e88c1c2061a7ed69`.
 After hash/inode/mtime and retained-input checks, those failed private files were
 erased. Logical bytes: 6560891532. Host free: 40626585600→47191715840,
