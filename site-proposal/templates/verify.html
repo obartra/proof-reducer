@@ -1,20 +1,20 @@
 <div class="hero">
 <div class="tag">Reviewer guide</div>
 <h1>Verify a result</h1>
-<p class="lead">You can check a proof without installing proof-reducer. You’ll need Lean to replay it and a copy of the original statement that you trust independently of the submission.</p></div>
+<p class="lead">You don’t need proof-reducer to replay a proof. You do need a trusted copy of the original statement to check that the submission proves the right theorem.</p></div>
 <aside><strong>Don’t build an untrusted submission.</strong> Lake hooks can run arbitrary code. First follow <a href="https://github.com/leanprover/comparator#readme">Comparator’s isolation requirements</a> in a clean environment.</aside>
 <section><span class="num">01</span>
 <div>
 <h2>Start with the original commit</h2>
-<p>Obtain the commit independently. Check that the theorem names, Lean version and dependency revisions agree with the author’s report. If you received patches, apply the entire series to a clean checkout of that commit.</p></div></section>
+<p>Check out the original project from a source you trust. Compare its theorem names, Lean version and dependency revisions with the author’s report. If you received patches, apply the entire series to a clean checkout of that commit.</p></div></section>
 <section><span class="num">02</span>
 <div>
 <h2>Build and replay</h2>
-<p>For a project you trust, work in a disposable copy of the reduced source. Use a shell with Lake and the project’s Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
+<p>For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
 <div class="block">
 <div class="bar">Shell · Reduced project<button class="copy">Copy</button></div><pre>lake build &amp;&amp;
 lake env leanchecker --fresh MyProject.Main</pre></div>
-<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This checks the module you chose. The <a href="${source}stage1/adapter.py">gate’s replay protocol</a> depends on the pin and can use exported targets instead of whole modules.</p></div></section>
+<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This checks the module you chose. The <a href="${source}stage1/adapter.py">replay performed by trim</a> depends on the compiler version. Some versions replay just the exported targets and their dependencies.</p></div></section>
 <section><span class="num">03</span>
 <div>
 <h2>Inspect the axioms</h2>
@@ -31,9 +31,9 @@ lake env leanchecker --fresh MyProject.Main</pre></div>
 <p>Without a passing comparison, you can’t confirm a full-tier result. Even a pass leaves the source inventory, module ownership and definition hashes to check separately.</p></div></section>
 <section><span class="num">05</span>
 <div>
-<h2>Match the files to the report</h2>
-<p>Compare the input and output files with the manifests for this run. Check the compiler revision and gate policy, then look for a result for every theorem you asked about. Ask the author for any missing records.</p>
+<h2>Run records</h2>
+<p>Check the input and output files against the manifests. The report should identify the compiler revision and the version of the gate policy, and give a result for each target.</p>
 
-<aside>Statement-only export and <code>certify</code> are planned. The <a href="${source}README.md#install-and-commands">current CLI</a> doesn’t generate a Comparator challenge or a replay bundle.</aside>
+<aside>The <a href="${source}README.md#install-and-commands">current release</a> has no <code>certify</code> command or statement-only export. Supply your own trusted Comparator challenge.</aside>
 
 <div class="actions"><a href="guarantees.html">Read the guarantees →</a><a href="${source}docs/GATE.md">Gate source ↗</a></div></div></section>

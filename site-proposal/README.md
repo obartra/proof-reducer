@@ -57,6 +57,15 @@ Two independent reviews covered technical claims and reproducibility, then navig
 
 [Metadata](../CITATION.cff) now matches the [0.4.1 release](https://github.com/obartra/proof-reducer/releases/tag/v0.4.1) and its publication date. The [changelog](../CHANGELOG.md) includes [0.4.0](../docs/releases/v0.4.0.md) as a separate entry. Current CLI commands are report and trim. Statement-only export and certify remain labeled as planned.
 
+## Copy review
+
+A separate pass reviewed all pages from two perspectives. The mathematical review asked what a reader could infer about the theorem and what to cite. The Lean review checked the commands against the CLI, including the behavior of partial runs. Both reviewers reread the revisions.
+
+- The homepage now names the output as a trimmed project. Kernel replay and comparison with the intended statement have separate explanations.
+- The Batteries example gives the source-file denominator. The SardMoreira citation distinguishes the later patch series from R010 and states which output contains fewer tokens.
+- The command examples use distinct destinations. Resume instructions identify the checkpoint required even if the output symlink has yet to appear.
+- Changelog summaries describe user-visible changes. Adding a version requires a matching summary in the generator.
+
 ## Rebuild and verify
 
 From the repository root with Python 3.11 or newer, run

@@ -172,3 +172,4 @@ figcaption a{flex-basis:100%;text-align:center;font:15px Index,sans-serif}
 }
 .article section:not(:has(>.num)){display:block}
 .article section:not(:has(>.num))>div{max-width:74ch}
+blockquote{margin:24px 0;border-left:2px solid var(--accent);padding:0 20px;max-width:65ch}

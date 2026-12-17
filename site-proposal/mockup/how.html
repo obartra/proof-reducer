@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How it works | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Suppose you want to cite List.headD_eq_head? from Batteries. How much of the library would you need to send a reader so they could check the proof?"></head>
+<title>How it works | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="For List.headD_eq_head?, the R005 run kept 1 of the 270 source files in Batteries. This count excludes dependencies and the generated root module."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main"><div class="wide"><a href="how.html" aria-current="page">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
@@ -10,25 +10,23 @@
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" class="article">
 <nav class="local" aria-label="Guide"><a href="how.html" aria-current="page">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></nav>
-<div class="hero"><div class="tag">Method</div><h1>How trim works</h1><p class="lead">Suppose you want to cite <code>List.headD_eq_head?</code> from Batteries. How much of the library would you need to send a reader so they could check the proof?</p></div>
-<section id="the-original-theorem"><span class="num">01</span>
-<div><h2>The original theorem</h2><p>The <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Batteries example</a> gives <code>trim</code> a Git commit and the theorem’s full name. In the <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#pins-and-targets">original run</a>, the number of Batteries source files fell from <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md">270 to 1</a>.</p>
-    <p>Before deleting anything, <code>trim</code> builds a private copy with the project’s compiler and dependencies. It records the type Lean assigns to the theorem. That’s the type the reduced project has to reproduce.</p></div></section>
+<div class="hero"><div class="tag">Method</div><h1>How trim works</h1><p class="lead">For <code>List.headD_eq_head?</code>, the <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#pins-and-targets">R005 run</a> kept <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md">1 of the 270</a> source files in Batteries. This count excludes dependencies and the generated root module.</p></div>
+<section id="the-original-project"><span class="num">01</span>
+<div><h2>The original project</h2><p>Start with the <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/RESULTS.md#pins-and-targets">Batteries commit</a> and the fully qualified theorem name. Before deleting anything, <code>trim</code> builds a private copy of the library and records the theorem’s elaborated type and defining module.</p>
+    <p>Review the pinned source before running this command. Lake hooks can execute code.</p>
+    <div class="block"><div class="bar">Shell
+<button class="copy">Copy</button></div>
+<pre>proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 --target &#x27;List.headD_eq_head?&#x27; --out ./batteries-trimmed</pre></div></div></section>
 <section id="following-imports"><span class="num">02</span>
-<div><h2>Following imports</h2><p>Starting at the module that defines the theorem, <code>trim</code> follows each import, then the imports of those modules, and so on. The files it reaches form the <strong>import closure</strong>. In project mode it drops files outside that set.</p>
-    <p>If you ask for patches, this step leaves the directory layout and Lake configuration intact.</p></div></section>
+<div><h2>Following imports</h2><p>Starting from the module that defines the theorem, <code>trim</code> follows imports recursively. The modules it reaches, including the starting module, form the <strong>import closure</strong>.</p>
+    <p>By default, <code>trim</code> drops the package’s source files outside that closure. Patch mode keeps the original file layout.</p></div></section>
 <section id="deleting-declarations"><span class="num">03</span>
-<div><h2>Deleting declarations</h2><p>Lean can generate several declarations from a single definition. Before deleting that definition, <code>trim</code> checks whether any code it plans to keep uses those names.</p>
-    <p>A search for references can miss a use of notation or an open namespace. That’s one reason to rebuild. If a batch of deletions breaks the build, <code>trim</code> splits the batch to find what it needs to put back.</p></div></section>
-<section id="check-the-final-project"><span class="num">04</span>
-<div><h2>Check the final project</h2><ol class="pipeline">
-    <li><b>Build</b> Did the project build with exactly the planned edits?</li>
-    <li><b>Replay</b> Does Lean’s kernel accept the remaining declarations?</li>
-    <li><b>Audit</b> Which axioms does the proof depend on?</li>
-    <li><b>Compare</b> Does the theorem still have the same type and owning module?</li>
-    <li><b>Check definitions</b> Did any data definition the proof uses change in this package?</li></ol>
-    <p>If any check fails, <code>trim</code> rejects the result. In patch mode it also applies the full series to a clean checkout and checks that copy.</p>
-    <p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/METHOD.md">Read the method ↗</a></p><div class="actions"><a href="guarantees.html">What each check establishes →</a></div></div></section>
+<div><h2>Deleting declarations</h2><p>A single Lean definition can generate several declarations. Before deleting the definition, <code>trim</code> checks for references to those declarations in the code it intends to keep.</p>
+    <p>Those references don’t capture every use of notation or an open namespace. If a batch of deletions breaks the build, <code>trim</code> splits the batch and retries smaller groups.</p></div></section>
+<section id="checking-the-result"><span class="num">04</span>
+<div><h2>Checking the result</h2><p>The reduced project must build with exactly the planned edits. Lean’s kernel replays the target dependencies. The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on.</p>
+    <p>In patch mode, <code>trim</code> also applies the full series to a clean checkout and checks that copy.</p>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/METHOD.md">Method ↗</a></p><div class="actions"><a href="guarantees.html">Checks and exceptions →</a></div></div></section>
 </main>
 <footer><div><strong>proof-reducer</strong>
 <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>
