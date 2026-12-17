@@ -1,5 +1,7 @@
 # proof-reducer
 
+[Website](https://obartra.github.io/proof-reducer/) · [Quickstart](https://obartra.github.io/proof-reducer/docs.html) · [Verify a result](https://obartra.github.io/proof-reducer/verify.html)
+
 `proof-reducer` extracts the verified minimum a target theorem depends on, under conservative pruning rules, into a separate Lean 4 project or a reviewable patch series.
 It does not rewrite proofs or establish global minimality, and supports the compiler pins below rather than every Lean 4 release.
 

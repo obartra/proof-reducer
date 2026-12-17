@@ -4,6 +4,8 @@ import json
 import hashlib
 import re
 import tomllib
+import subprocess
+from functools import cache
 from gzip import compress
 from html import escape
 from pathlib import Path
@@ -23,13 +25,22 @@ if snapshot["commit"] != REV:
     raise ValueError("Source manifest and evidence revision disagree")
 
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--check", action="store_true", help="Check tracked output without writing")
+parser.add_argument("--releases", type=Path, help="Published GitHub releases as JSON")
+args = parser.parse_args()
+
+
+@cache
 def read(path):
-    data = (ROOT / path).read_text(encoding="utf-8")
-    # The two local metadata corrections intentionally postdate the cited release.
-    if not path.startswith("site-proposal/") and path not in {"CITATION.cff", "CHANGELOG.md"}:
-        if hashlib.sha256(data.encode()).hexdigest() != snapshot["sha256"].get(path):
-            raise ValueError(f"Review changed source against {REV}: {path}")
-    return data
+    if path.startswith("site-proposal/"):
+        return (ROOT / path).read_text(encoding="utf-8")
+    # Citation and changelog corrections landed after the evidence tag.
+    rev = "dbe79147f7a3beb53d95a2420564481e4996d702" if path in {"CITATION.cff", "CHANGELOG.md"} else REV
+    data = subprocess.check_output(["git", "show", f"{rev}:{path}"], cwd=ROOT)
+    if rev == REV and hashlib.sha256(data).hexdigest() != snapshot["sha256"].get(path):
+        raise ValueError(f"Review changed source against {REV}: {path}")
+    return data.decode("utf-8")
 
 
 def template(name, **fields):
@@ -51,8 +62,7 @@ def link(url, label, current=False):
 
 
 def cite(label, path="README.md#install-and-commands"):
-    if not (ROOT / path.split("#")[0]).is_file():
-        raise ValueError(path)
+    read(path.split("#")[0])
     return link(SOURCE + path, label)
 
 
@@ -96,6 +106,28 @@ if changes.splitlines()[2] != f"## {version} ({date})" or date != snapshot["publ
     raise ValueError("Check the release date in CITATION.cff and CHANGELOG.md")
 release = f"docs/releases/v{version}.md"
 notes = read(release)
+reviewed = version
+published = []
+if args.releases:
+    for item in json.loads(args.releases.read_text()):
+        if item["draft"] or not item["published_at"]:
+            continue
+        tag = item["tag_name"]
+        if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?", tag):
+            continue
+        published.append((item["published_at"], tag, item["prerelease"]))
+    published.sort(reverse=True)
+    # A backported fix or preview belongs in history without rolling back installs.
+    def semver(v):
+        return tuple(map(int, v.split(".")))
+
+    stable = [tag[1:] for _, tag, preview in published
+              if not preview and re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag)]
+    if not stable:
+        raise ValueError("No stable GitHub releases found")
+    version = max(stable, key=semver)
+    if semver(version) < semver(reviewed):
+        raise ValueError("Release feed predates the reviewed version")
 miss = match(r"probe found (\d+) names", notes)
 pin_text = match(r"^Supported compiler pins: (.*?)\. Unsupported", md)
 pins = re.findall(r"4\.\d+\.\d+(?:-rc\d+)?", pin_text)
@@ -185,6 +217,11 @@ def register(slug, body):
 {link(REPO, "GitHub ↗")}</nav>'''
     if group:
         body = body.replace('<div class="hero">', f'<nav class="local" aria-label="{group}">{secondary}</nav>\n<div class="hero">', 1)
+    if version != reviewed:
+        notice = (f'<aside>Examples, compiler support and results refer to '
+                  f'{link(REPO + "/tree/v" + reviewed, "v" + reviewed)}. '
+                  f'See {link(REPO + "/releases/tag/v" + version, "v" + version + " release notes")} for changes.</aside>')
+        body = body.replace('<div class="hero">', '<div class="hero">' + notice, 1)
     footer = f'''<footer><div><strong>proof-reducer</strong>
 {link(REPO + "/releases/tag/v" + version, "v" + version)}
 {cite("Apache 2.0", "LICENSE")}{link("showcase.html#cite-a-result", "Cite a result")}</div>{sections}</footer>'''
@@ -206,7 +243,7 @@ def article(slug, tag, heading, intro, parts):
 
 register("index", template("index", counts=counts, install=escape(setup), trim=escape(trim),
                            report=escape(report), pins=pin_list, miss=miss, rss=rss, cap=cap,
-                           python=python_version, version=version))
+                           python=python_version, version=version, reviewed=reviewed))
 register("guarantees", template("guarantees"))
 register("verify", template("verify"))
 
@@ -394,20 +431,25 @@ summaries = {
     "0.1.1": "Corrected spacing in the documentation and split the test suite into separate jobs.",
     "0.1.0": "Introduced <code>trim</code> with checkpoints for interrupted runs.",
 }
-for path in (ROOT / "docs/releases").glob("v*.md"):
-    if path.stem[1:] not in entries:
-        raise ValueError(f"Missing changelog entry for {path.stem}")
 if set(entries) != summaries.keys():
     raise ValueError("Check the release summaries against CHANGELOG.md")
 updates = []
+for stamp, tag, preview in published:
+    if tag[1:] in entries:
+        continue
+    label = "Preview" if preview else "Release notes"
+    updates.append((link(REPO + "/tree/" + tag, tag),
+                    f'<p>{escape(stamp[:10])} · {link(REPO + "/releases/tag/" + tag, label + " ↗")}</p>'))
 for ver in entries:
     note = f"docs/releases/v{ver}.md"
-    if not (ROOT / note).exists():
+    if note not in snapshot["sha256"]:
         note = "CHANGELOG.md"
     updates.append((link(REPO + "/tree/v" + ver, "v" + ver),
                     f'<p>{summaries[ver]}</p><p>{cite("Changelog ↗" if note == "CHANGELOG.md" else "Release notes ↗", note)}</p>'))
+full_log = (cite("Full changelog ↗", "CHANGELOG.md") if version == reviewed
+            else link(REPO + "/releases", "All releases ↗"))
 article("changelog", "Release history", "Changelog",
-        f'Current release · {link(REPO + "/releases/tag/v" + version, "v" + version)} · {cite("Full changelog ↗", "CHANGELOG.md")}', updates)
+        f'Current release · {link(REPO + "/releases/tag/v" + version, "v" + version)} · {full_log}', updates)
 
 
 class Audit(HTMLParser):
@@ -433,9 +475,6 @@ class Audit(HTMLParser):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="Check tracked output without writing")
-    args = parser.parse_args()
     audits = {key + ".html": Audit(body) for key, body in pages.items()}
     if pages.keys() != titles.keys():
         raise ValueError("Navigation and pages differ")

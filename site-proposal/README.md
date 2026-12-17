@@ -97,9 +97,21 @@ Write for a colleague who already knows Lean. Read the heading and the first sen
 - **Explain what can go wrong where it happens.** A reader about to share `trimmed` needs to know it’s a symlink. A reader replaying a proof needs to know that replay alone won’t catch a changed statement.
 - **Keep technical terms when the distinction matters.** Explain the first use of a term such as import closure. Link the exact run and denominator. Avoid claims about optimality.
 
-## Refresh procedure
+## Publication
 
-1. Set the commit in build.py and sources.json from the public release tag. Confirm its publication date against GitHub, CITATION.cff and CHANGELOG.md. Refresh the SHA-256 digests in sources.json from the tagged files using LF line endings. Check the diff before accepting new digests. The citation and changelog live in the checkout so corrections can follow a published tag.
-2. Review changed command syntax, gate boundaries and new compiler pins. The build reads the README, release notes, changelog, adapter, comparison, results, scope metrics and evidence registry. It checks expected inputs and fails on mismatches it recognizes. Editorial summaries still require review.
-3. Run both builds and the browser checks. Inspect the generated diff and refreshed screenshots, including the negative results. Confirm asset downloads and digests against the release.
-4. Keep only the contents of mockup in a future hosting payload. This branch has no publishing workflow.
+[Publish website](../.github/workflows/website.yml) runs when GitHub publishes a release and when website code changes on main. Run it manually from Actions to refresh a corrected release. The workflow builds from main with full Git history and uploads only the public pages and assets. The deployment job alone has Pages write access.
+
+The highest stable vX.Y.Z release supplies the install commands and version links. Previews and backports appear in the changelog. New entries link directly to GitHub release notes. Until the next evidence review, pages identify the version covered by examples, compiler support and results.
+
+To reproduce the public build in a full clone, run these commands from the repository root. The last command restores the reviewed preview.
+
+```sh
+python3 site-proposal/build.py --check
+gh api --paginate repos/obartra/proof-reducer/releases --jq '.[]' | jq -s . > /tmp/proof-reducer-releases.json
+python3 site-proposal/build.py --releases /tmp/proof-reducer-releases.json
+python3 site-proposal/build.py
+```
+
+## Reviewing new evidence
+
+Update the evidence commit and hashes in sources.json and build.py. The corrected metadata revision in read() can move to the same commit once the tagged citation and changelog agree. Review compiler pins, command syntax, summaries, gate boundaries and source links. Regenerate the preview and run the browser checks before committing the diff.
