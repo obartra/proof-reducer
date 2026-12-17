@@ -1,0 +1,38 @@
+<div class="hero">
+<div class="tag">Kernel tier</div>
+<h1>Guarantees</h1>
+<p class="lead">A successful <code>trim</code> preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.</p></div>
+<p><a class="badge" href="${source}docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="pins.html">Supported Lean pins →</a></p>
+<section>
+<div>
+<h2>Fresh build</h2>
+<p>Before editing, <code>trim</code> records the source, compiler, dependency revisions and theorem types. It builds the reduced project with <code>lake build</code> and checks the changes against the planned edits. Compiled records it can’t classify must match exactly.</p></div></section>
+<section>
+<div>
+<h2>Kernel replay</h2>
+<p>After the build, Lean’s kernel rechecks the declarations each proof relies on. Depending on the Lean version, the checker reads exported declarations or replays modules.</p></div></section>
+<section>
+<div>
+<h2>Axiom audit</h2>
+<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed. Even an indirect use of <code>sorryAx</code> causes <code>trim</code> to fail.</p></div></section>
+<section>
+<div>
+<h2>Exact statements</h2>
+<p>The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. <code>trim</code> compares the types after elaboration.</p></div></section>
+<section>
+<div>
+<h2>Definition identity</h2>
+<p>For each target, <code>trim</code> compares hashes of the types and bodies of the data definitions it uses, including computational helpers. This comparison covers the project’s own package. It excludes the bodies of definitions in pinned dependencies.</p><p>An auxiliary proof may change or disappear. Lean’s kernel must establish that its type is a proposition in each project where it occurs. The target statements must still agree exactly.</p></div></section>
+<div id="scope">
+<section>
+
+<div>
+<h2>Reports, patches and Comparator</h2>
+
+<p>In patch mode, <code>trim</code> applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself.</p><p><code>report</code> checks the original project only. <code>report --fast</code> skips that check too.</p>
+
+<p>The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The <a href="${source}docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
+
+<p>A successful run gives no guarantee of minimality.</p>
+
+<div class="actions"><a href="verify.html">Verify a result →</a><a href="limits.html">Limits and memory</a></div></div></section></div>

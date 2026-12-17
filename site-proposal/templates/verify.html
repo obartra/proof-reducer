@@ -1,0 +1,39 @@
+<div class="hero">
+<div class="tag">Reviewer guide</div>
+<h1>Verify a result</h1>
+<p class="lead">You don’t need proof-reducer to replay a proof. You do need a trusted copy of the original statement to check that the submission proves the right theorem.</p></div>
+<aside><strong>Don’t build an untrusted submission.</strong> Lake hooks can run arbitrary code. First follow <a href="https://github.com/leanprover/comparator#readme">Comparator’s isolation requirements</a> in a clean environment.</aside>
+<section><span class="num">01</span>
+<div>
+<h2>Start with the original commit</h2>
+<p>Check out the original project from a source you trust. Compare its theorem names, Lean version and dependency revisions with the author’s report. If you received patches, apply the entire series to a clean checkout of that commit.</p></div></section>
+<section><span class="num">02</span>
+<div>
+<h2>Build and replay</h2>
+<p>For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
+<div class="block">
+<div class="bar">Shell · Reduced project<button class="copy">Copy</button></div><pre>lake build &amp;&amp;
+lake env leanchecker --fresh MyProject.Main</pre></div>
+<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This checks the module you chose. The <a href="${source}stage1/adapter.py">replay performed by trim</a> depends on the compiler version. Some versions replay just the exported targets and their dependencies.</p></div></section>
+<section><span class="num">03</span>
+<div>
+<h2>Inspect the axioms</h2>
+<p>Save the following as <code>Audit.lean</code> in the disposable copy, replacing the example names. Run <code>lake env lean Audit.lean</code>.</p>
+<div class="block">
+<div class="bar">Audit.lean<button class="copy">Copy</button></div><pre><b>import</b> MyProject.Main
+<b>#print axioms</b> Namespace.main</pre></div>
+<p>Reject any axiom outside <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Check every target.</p></div></section>
+<section><span class="num">04</span>
+<div>
+<h2>Compare the statements</h2>
+<p>Follow the <a href="https://github.com/leanprover/comparator#readme">Comparator setup and trust requirements ↗</a>. Use your independent statement for <code>Challenge</code> and the reduced proof for <code>Solution</code>. Choose the theorem names and allowed axioms yourself. Check that Comparator supports the toolchain.</p>
+
+<p>Without a passing comparison, you can’t confirm a full-tier result. Even a pass leaves the source inventory, module ownership and definition hashes to check separately.</p></div></section>
+<section><span class="num">05</span>
+<div>
+<h2>Run records</h2>
+<p>Check the input and output files against the manifests. The report should identify the compiler revision and the version of the gate policy, and give a result for each target.</p>
+
+<aside>The <a href="${source}README.md#install-and-commands">current release</a> has no <code>certify</code> command or statement-only export. Supply your own trusted Comparator challenge.</aside>
+
+<div class="actions"><a href="guarantees.html">Read the guarantees →</a><a href="${source}docs/GATE.md">Gate source ↗</a></div></div></section>

@@ -1,0 +1,123 @@
+<div class="hero">
+<div>
+<div class="tag">Lean 4 &nbsp; <a href="changelog.html">v$version</a></div>
+
+<h1>Trim a<br><span>Lean project</span></h1>
+
+<p class="lead">Name the theorems you want to keep. proof-reducer trims a copy of your project, checks that the statements are unchanged and runs Lean’s kernel on the result. You can replay the proofs without installing proof-reducer.</p>
+
+<div class="actions"><a class="btn" href="#quickstart">Quickstart ↓</a><a href="verify.html">Verify a result →</a></div></div>
+
+<figure>
+<svg viewBox="0 0 480 318" role="img" aria-label="Illustrative dependency graph. Solid paths lead to the target theorem. Dashed branches are removed.">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+<circle cx="3" cy="3" r="1.1" fill="var(--grid)"/></pattern></defs>
+<rect width="480" height="318" fill="url(#dots)"/>
+<g fill="none" stroke="var(--ghost)" stroke-dasharray="5 5" stroke-width="1.6">
+
+<path d="M37 48H155L270 112M37 103L155 48M155 48L270 27H375M37 268H155L270 290H375M155 208L270 290M37 158L155 268"/>
+</g>
+<g stroke="var(--accent)" stroke-width="2.7" fill="none">
+
+<path d="M37 103H155L270 112L392 158M37 158L155 103M37 158L155 208L270 112M37 213L155 208L270 208L392 158"/>
+</g>
+<circle cx="37" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="155" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="270" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="375" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="37" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="155" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="270" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="375" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="37" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="37" cy="158" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="37" cy="213" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="155" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="155" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="270" cy="112" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="270" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><rect x="379" y="145" width="26" height="26" rx="3" transform="rotate(45 392 158)" fill="var(--accent)"/>
+
+<circle cx="392" cy="158" r="5" fill="var(--bg)"/>
+<text x="392" y="202" fill="var(--ink)" text-anchor="middle" font-family="monospace" font-size="15">theorem</text></svg>
+<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="showcase.html">SardMoreira example →</a></figcaption></figure></div>
+
+<section>
+<h2>How it works</h2>
+<div class="steps">
+<div>
+<div class="num">01</div>
+<h3>Theorem names</h3>
+<p>Use <code>--target</code> with the theorem’s fully qualified name. Repeat the flag for each additional theorem.</p></div>
+<div>
+<div class="num">02</div>
+<h3>Proposed deletions</h3>
+<p><code>report</code> lists declarations that may be removable. <code>trim</code> tests the deletions. You can run it directly.</p></div>
+<div>
+<div class="num">03</div>
+<h3>Project or patches</h3>
+<p>By default, <code>trim</code> writes a separate Lean project. Add <code>--emit-patches</code> to keep the original file layout and get a patch series.</p></div></div>
+<div class="actions"><a href="how.html">How trim decides what to keep →</a></div></section>
+<section id="gate">
+<div class="split">
+<div>
+<h2>Guarantees</h2>
+<p>These checks apply to the reduced project and, in patch mode, to the original project with all patches applied.</p><a href="guarantees.html">What the checks cover →</a></div>
+<div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Fresh build</h3>
+<p>The reduced project must pass <code>lake build</code>.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Kernel replay</h3>
+<p>Lean’s kernel rechecks the declarations the proofs depend on.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Axiom audit</h3>
+<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Exact statements</h3>
+<p>Each target keeps its original elaborated type and defining module.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Definition identity</h3>
+<p>Data definitions in your package that the targets depend on must retain their types and bodies. This includes computational helpers.</p></div></div></div></div></section>
+<section id="results">
+<div class="split">
+<div>
+<h2>Code removed</h2>
+<p>The table counts tokens removed from the target modules and their imports within the package. It excludes entire modules dropped during extraction.</p><a href="${source}README.md#results">LeanLean token counts ↗</a>
+<p><a href="benchmarks.html">All benchmarks →</a></p></div>
+<div>$counts
+<aside>In zeta23, a separate test found <a href="${source}docs/releases/v${version}.md#report-accuracy">$miss removable names</a> that <code>trim</code> had kept.</aside></div></div></section>
+<section id="quickstart">
+<div class="split">
+<div>
+<h2>Quickstart</h2>
+<p>Use macOS or Linux with <a href="${source}README.md#install-and-commands">$python</a>, Git, curl and tar with zstd support. Run this from the parent directory of your project. Use new directories for the checkout and virtual environment. Stop if any command fails.</p>
+<p>Only build projects you trust. Lake hooks can run code on your machine.</p></div>
+<div>
+<div class="block">
+<div class="bar">Shell · Install<button class="copy">Copy</button></div><pre>$install</pre></div>
+<p>Replace <code>./project</code> and <code>Namespace.main</code> with your project path and target.</p>
+<div class="block">
+<div class="bar">
+<div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button class="copy">Copy</button></div><pre id="trim">$trim</pre><pre id="report">$report</pre></div>
+<p>The <code>trim</code> example creates a symlink from <code>trimmed</code> into <code>trimmed.proof-reducer</code>. Keep both paths. When you share the project, send the files the link points to.</p><a href="docs.html">Full quickstart →</a></div></div></section>
+<section id="review">
+<div class="split">
+<div>
+<h2>Verify it yourself</h2></div>
+<div>
+<p>Kernel replay checks the statement in the submitted project. To establish that it’s the theorem you asked for, compare it with an independent copy of the original statement.</p><a href="verify.html">Verify with Lean and Comparator →</a></div></div></section>
+<section id="limits">
+<div class="split">
+<div>
+<h2>Limits</h2><a href="comparison.html">Compare tools →</a></div>
+<div>
+<p><code>trim</code> only deletes source. It never rewrites a proof and can leave unused declarations behind. It protects names in your keep file and their dependencies. It also keeps commands it can’t trace to source and treats instances, attributes, syntax and initialization conservatively.</p>
+
+<p>Supported Lean versions are <a href="${source}README.md#install-and-commands">$pins</a>. The rc suffix marks a release candidate.</p>
+
+<p>Peak memory for the zeta23 run was <a href="${source}README.md#install-and-commands">$rss</a>. The hard limit is <a href="${source}README.md#status-and-limits">$cap</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>
