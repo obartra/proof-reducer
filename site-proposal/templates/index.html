@@ -1,0 +1,123 @@
+<div class="hero">
+<div>
+<div class="tag">Lean 4 &nbsp; / &nbsp; Proof reduction &nbsp; <a href="changelog.html">v$version</a></div>
+
+<h1>Less source.<br><span>Same theorem.</span></h1>
+
+<p class="lead">Extract a smaller Lean project or deletion patches for the theorems you name. Lean’s kernel rechecks the result. You can replay it without proof-reducer.</p>
+
+<div class="actions"><a class="btn" href="#quickstart">Quickstart ↓</a><a href="verify.html">Verify a result →</a></div></div>
+
+<figure>
+<svg viewBox="0 0 480 318" role="img" aria-label="Illustrative dependency graph. Solid paths lead to the target theorem. Dashed branches are removed.">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+<circle cx="3" cy="3" r="1.1" fill="var(--grid)"/></pattern></defs>
+<rect width="480" height="318" fill="url(#dots)"/>
+<g fill="none" stroke="var(--ghost)" stroke-dasharray="5 5" stroke-width="1.6">
+
+<path d="M37 48H155L270 112M37 103L155 48M155 48L270 27H375M37 268H155L270 290H375M155 208L270 290M37 158L155 268"/>
+</g>
+<g stroke="var(--accent)" stroke-width="2.7" fill="none">
+
+<path d="M37 103H155L270 112L392 158M37 158L155 103M37 158L155 208L270 112M37 213L155 208L270 208L392 158"/>
+</g>
+<circle cx="37" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="155" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="270" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="375" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="37" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="155" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="270" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="375" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="37" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="37" cy="158" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="37" cy="213" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="155" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="155" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="270" cy="112" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="270" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><rect x="379" y="145" width="26" height="26" rx="3" transform="rotate(45 392 158)" fill="var(--accent)"/>
+
+<circle cx="392" cy="158" r="5" fill="var(--bg)"/>
+<text x="392" y="202" fill="var(--ink)" text-anchor="middle" font-family="monospace" font-size="15">theorem</text></svg>
+<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="showcase.html">See a real example →</a></figcaption></figure></div>
+
+<section>
+<h2>How it works</h2>
+<div class="steps">
+<div>
+<div class="num">01</div>
+<h3>Name the targets</h3>
+<p>Point to a project and give each theorem’s full name. The original project stays untouched.</p></div>
+<div>
+<div class="num">02</div>
+<h3>Trace dependencies</h3>
+<p><code>report</code> lists candidates. <code>trim</code> tries deletions and restores code when checks fail.</p></div>
+<div>
+<div class="num">03</div>
+<h3>Check the result</h3>
+<p>The final project must pass the gate. Keep the separate project or request a series of deletion patches.</p></div></div>
+<div class="actions"><a href="how.html">Trace a reduction →</a></div></section>
+<section id="gate">
+<div class="split">
+<div>
+<h2>Guarantees</h2>
+<p>These checks apply to a successful trim. A report only proposes deletions.</p><a href="guarantees.html">Read the gate policy →</a></div>
+<div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Fresh build</h3>
+<p>The emitted project must pass <code>lake build</code>.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Kernel replay</h3>
+<p>Lean’s stock kernel rechecks the target dependencies.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Axiom audit</h3>
+<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Exact statements</h3>
+<p>Each target’s elaborated type must match the baseline exactly.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Definition identity</h3>
+<p>Root-package data dependencies and their computational helpers must keep their types and bodies.</p></div></div></div></div></section>
+<section id="results">
+<div class="split">
+<div>
+<h2>Measured results</h2>
+<p>LeanLean tokens in the root package’s target module closure. External dependencies and whole-module cuts are excluded.</p><a href="${source}README.md#results">Source and method ↗</a>
+<p><a href="benchmarks.html">All benchmarks →</a></p></div>
+<div>$counts
+<aside>On zeta23 a separate probe found <a href="${source}docs/releases/v${version}.md#report-accuracy">$miss removable names</a> the planner missed. A passing trim can still contain unused code.</aside></div></div></section>
+<section id="quickstart">
+<div class="split">
+<div>
+<h2>Quickstart</h2>
+<p>Use macOS or Linux with <a href="${source}README.md#install-and-commands">$python</a>, Git, curl and tar with zstd support. Start in the directory containing your Lean project.</p>
+<p>Only build trusted projects. Lake hooks can execute code.</p></div>
+<div>
+<div class="block">
+<div class="bar">Shell · Install<button aria-live="polite" class="copy">Copy</button></div><pre>$install</pre></div>
+<p>Replace <code>./project</code> and <code>Namespace.main</code> with your project path and target.</p>
+<div class="block">
+<div class="bar">
+<div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button aria-live="polite" class="copy">Copy</button></div><pre id="trim">$trim</pre><pre id="report">$report</pre></div>
+<p>Keep the output and its sibling <code>&lt;out&gt;.proof-reducer</code> state directory together.</p><a href="docs.html">Full quickstart →</a></div></div></section>
+<section id="review">
+<div class="split">
+<div>
+<h2>Verify it yourself</h2></div>
+<div>
+<p>Start with the original statement and the pinned toolchain. Replay the reduced project, then compare it with a trusted challenge. Replay alone cannot tell you whether the statement changed.</p><a href="verify.html">Follow the verification steps →</a></div></div></section>
+<section id="limits">
+<div class="split">
+<div>
+<h2>Limits</h2><a href="comparison.html">Compare tools →</a></div>
+<div>
+<p>Trim deletes source. It does not rewrite proofs or guarantee a global minimum. It protects explicit keep names and their compiled dependencies, and conservatively retains instances, attributes, syntax, initialization and unmapped commands.</p>
+
+<p>Supported Lean pins for trim are <a href="${source}README.md#install-and-commands">$pins</a>. Pins marked rc are release candidates.</p>
+
+<p>Memory depends on the project. The zeta23 run reached <a href="${source}README.md#install-and-commands">$rss</a>. The hard limit is <a href="${source}README.md#status-and-limits">$cap</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>

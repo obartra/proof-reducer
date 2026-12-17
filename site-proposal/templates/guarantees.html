@@ -1,0 +1,38 @@
+<div class="hero">
+<div class="tag">Kernel tier</div>
+<h1>Guarantees</h1>
+<p class="lead">A successful trim preserves the named statements and checks their proofs against the baseline’s assumptions. Other clients of the original library may break.</p></div>
+<p><a class="badge" href="${source}docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="pins.html">Supported Lean pins →</a></p>
+<section><span class="num">01</span>
+<div>
+<h2>Fresh build</h2>
+<p>The emitted project must pass <code>lake build</code>. The baseline binds the source, toolchain, dependency pins and target types. The final inventory must match the planned edits. Unknown compiled records must match exactly.</p></div></section>
+<section><span class="num">02</span>
+<div>
+<h2>Kernel replay</h2>
+<p>Lean’s stock kernel rechecks the target dependencies. The replay protocol depends on the compiler pin. A successful build alone is insufficient.</p></div></section>
+<section><span class="num">03</span>
+<div>
+<h2>Axiom audit</h2>
+<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed. The audit follows dependencies of the targets. A dependency on <code>sorryAx</code> fails the gate.</p></div></section>
+<section><span class="num">04</span>
+<div>
+<h2>Exact statements</h2>
+<p>Each target’s elaborated type must match the baseline exactly. Identical printed theorem text can conceal a change in what a name refers to. The comparison uses the type Lean elaborated.</p></div></section>
+<section><span class="num">05</span>
+<div>
+<h2>Definition identity</h2>
+<p>Root-package data dependencies and their computational helpers must keep their types and bodies. The check hashes definitions reachable from the targets. Pinned external bodies are outside this check. Proof declarations can change or disappear only with kernel evidence that each present side is a proposition. The target statement check still applies.</p></div></section>
+<div id="scope">
+<section>
+<div></div>
+<div>
+<h2>Where the guarantee ends</h2>
+
+<p>In patch mode the complete series must reproduce the gated manifest and pass the checks when applied. A subset carries no such guarantee. A standard report checks its baseline only. Fast reports skip that check.</p>
+
+<p>Full tier adds a separate passing Comparator receipt for a configured trusted challenge. The <a href="${source}docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> do not confer full tier on other runs.</p>
+
+<aside><strong>Scope</strong> · The gate certifies neither minimality nor compatibility with arbitrary downstream code.</aside>
+
+<div class="actions"><a href="verify.html">Verify a result →</a><a href="limits.html">Limits and memory</a></div></div></section></div>

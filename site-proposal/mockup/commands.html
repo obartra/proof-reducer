@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Choose an output first. A report lists candidates. Trim emits a checked project and can also produce deletion patches."></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
+<nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
+<div class="narrow"><a href="verify.html">Verify a result</a><details><summary>Menu</summary>
+<div class="menu"><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html" aria-current="page">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></div></details></div>
+<a href="https://github.com/obartra/proof-reducer">GitHub ↗</a></nav>
+<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
+<main id="main" class="article">
+<nav class="local" aria-label="Docs"><a href="docs.html">Quickstart</a><a href="commands.html" aria-current="page">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></nav>
+<div class="hero"><div class="tag">Documentation</div><h1>Commands</h1><p class="lead">Choose an output first. A report lists candidates. Trim emits a checked project and can also produce deletion patches.</p></div>
+<section id="review-a-project"><span class="num">01</span>
+<div><h2>Review a project</h2><p>The standard report builds and checks a private baseline. Read the Markdown for a review or use JSON to process the candidates.</p><div class="block"><div class="bar">Shell
+<button aria-live="polite" class="copy">Copy</button></div>
+<pre>proof-reducer report ./project --target Namespace.main --out ./review</pre></div></div></section>
+<section id="inspect-compiled-input"><span class="num">02</span>
+<div><h2>Inspect compiled input</h2><p>Use fast mode on an already built checkout. It reads compiled data without fetching project caches, rebuilding or running a kernel gate. Missing targets cause failure. You must check that compiled files are current.</p>
+    <div class="block"><div class="bar">Shell
+<button aria-live="polite" class="copy">Copy</button></div>
+<pre>proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast</pre></div><p>Restrict the list to internal commands with <code>--only internal</code>.</p><div class="block"><div class="bar">Shell
+<button aria-live="polite" class="copy">Copy</button></div>
+<pre>proof-reducer report ./already-built-project --target Namespace.main --out ./internal-review --fast --only internal</pre></div></div></section>
+<section id="trim-a-project"><span class="num">03</span>
+<div><h2>Trim a project</h2><p>Use a fresh output path. By default, trim combines compiled and source dependencies, tests candidate batches and gates the result.</p><div class="block"><div class="bar">Shell
+<button aria-live="polite" class="copy">Copy</button></div>
+<pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed</pre></div>
+    <p><code>--slow</code> selects the older sweep. With <code>--only internal</code>, trim keeps public commands and whole modules. The internal filter requires the merged path.</p></div></section>
+<section id="emit-deletion-patches"><span class="num">04</span>
+<div><h2>Emit deletion patches</h2><p>Start from a clean, committed Git checkout. Prepare a <a href="configuration.html">keep file</a> or omit the keep option. Patch mode keeps the Lake configuration and skips module extraction.</p>
+    <div class="block"><div class="bar">Shell
+<button aria-live="polite" class="copy">Copy</button></div>
+<pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt --emit-patches ./patches</pre></div>
+    <aside><strong>Apply the full series</strong> · Each patch must apply independently to the base commit. Only the complete series has passed the verification gate.</aside>
+    <div class="actions"><a href="showcase.html">Examine a patch run →</a></div></div></section>
+<section id="check-available-options"><span class="num">05</span>
+<div><h2>Check available options</h2><div class="block"><div class="bar">Shell
+<button aria-live="polite" class="copy">Copy</button></div>
+<pre>proof-reducer report --help
+proof-reducer trim --help</pre></div>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Command reference ↗</a> · <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/METHOD.md">Planner and protection rules ↗</a></p></div></section>
+</main>
+<footer><div><strong>proof-reducer</strong>
+<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>
+<a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html" aria-current="page">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+</body>
+</html>

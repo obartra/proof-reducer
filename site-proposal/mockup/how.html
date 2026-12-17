@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Follow a theorem through the original project, the proposed deletions and the checks that decide which edits survive."></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
+<nav aria-label="Main"><div class="wide"><a href="how.html" aria-current="page">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
+<div class="narrow"><a href="verify.html">Verify a result</a><details><summary>Menu</summary>
+<div class="menu"><div><strong>Guide</strong><a href="how.html" aria-current="page">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></div></details></div>
+<a href="https://github.com/obartra/proof-reducer">GitHub ↗</a></nav>
+<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
+<main id="main" class="article">
+<nav class="local" aria-label="Guide"><a href="how.html" aria-current="page">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></nav>
+<div class="hero"><div class="tag">Method</div><h1>From target to project</h1><p class="lead">Follow a theorem through the original project, the proposed deletions and the checks that decide which edits survive.</p></div>
+<section id="freeze-the-input"><span class="num">01</span>
+<div><h2>Freeze the input</h2><p>Start with a source commit, its compiler and dependency pins, and the full name of each theorem. For example, this <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Batteries run</a> targets <code>List.headD_eq_head?</code>. The question is which parts of the root package can disappear while that theorem still checks.</p>
+    <p>Trim works on a private copy. It builds a baseline and records the elaborated target types before it tests edits.</p></div></section>
+<section id="follow-imports"><span class="num">02</span>
+<div><h2>Follow imports</h2><p>A module can import a whole library to use a single declaration. Project mode first keeps the modules reachable through imports from the targets. This set is the <strong>module closure</strong>.</p>
+    <p>Patch mode preserves the package layout. A reviewer can apply the proposed changes without replacing the original Lake configuration.</p></div></section>
+<section id="test-source-deletions"><span class="num">03</span>
+<div><h2>Test source deletions</h2><p>A single definition can generate several compiler declarations. The planner maps those names back to the source command that produced them and protects references from surviving code.</p>
+    <p>Notation and namespace changes can affect elaboration even when a compiled reference is absent. If a batch fails to build, trim splits it and restores failing edits.</p></div></section>
+<section id="check-the-final-project"><span class="num">04</span>
+<div><h2>Check the final project</h2><ol class="pipeline">
+    <li><b>Build</b> Match the planned source inventory.</li>
+    <li><b>Replay</b> Check declarations with Lean’s stock kernel.</li>
+    <li><b>Audit</b> Follow target dependencies to their axioms.</li>
+    <li><b>Compare</b> Require the same elaborated target types.</li>
+    <li><b>Check definitions</b> Compare root data dependencies and helpers.</li></ol>
+    <p>A failed final check blocks acceptance. For patches, the complete series must also reproduce the checked project.</p>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/METHOD.md">Read the method ↗</a></p><div class="actions"><a href="guarantees.html">Inspect the gate →</a></div></div></section>
+</main>
+<footer><div><strong>proof-reducer</strong>
+<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>
+<a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html" aria-current="page">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+# proof-reducer website review
+
+The complete static site is in [mockup](mockup). Open **mockup/index.html** from a checkout. No build, server, sign-in or network is needed to read the pages. External references and GitHub downloads need a connection.
+
+Start with the [mobile homepage](screenshots/index-mobile-dark.png) or [desktop homepage](screenshots/index-desktop-light.png). The [original proposal](PROPOSAL.md) records the design research. This implementation uses a Python standard-library generator and flat HTML files so relative links work both locally and under a project subpath.
+
+## Review paths
+
+- **Publisher** · From Home, follow the real example to SardMoreira. Check which source files the patch keeps, how the two token counts overlap and which evidence to cite.
+- **Reviewer** · Open Verify a result from any header. Check the trust assumptions before the commands. Compare what replay establishes with what Comparator and the root-data check add.
+- **Lean author** · Open Docs, check the compiler pin, try the report example and locate the separate output and state directory.
+- **Maintainer** · Follow Commands to patch mode and Configuration to the keep file. Confirm that the full series is the unit of verification.
+
+## Screenshots
+
+Each link shows a full page. Desktop captures are 1440 CSS pixels wide and mobile captures are 390. The older dark palette comparison remains a design record.
+
+| Page | Desktop | Mobile |
+|---|---|---|
+| Home | [Light](screenshots/index-desktop-light.png) · [Dark](screenshots/index-desktop-dark.png) | [Light](screenshots/index-mobile-light.png) · [Dark](screenshots/index-mobile-dark.png) |
+| How it works | [Light](screenshots/how-desktop-light.png) · [Dark](screenshots/how-desktop-dark.png) | [Light](screenshots/how-mobile-light.png) · [Dark](screenshots/how-mobile-dark.png) |
+| Guarantees | [Light](screenshots/guarantees-desktop-light.png) · [Dark](screenshots/guarantees-desktop-dark.png) | [Light](screenshots/guarantees-mobile-light.png) · [Dark](screenshots/guarantees-mobile-dark.png) |
+| Verify a result | [Light](screenshots/verify-desktop-light.png) · [Dark](screenshots/verify-desktop-dark.png) | [Light](screenshots/verify-mobile-light.png) · [Dark](screenshots/verify-mobile-dark.png) |
+| Benchmarks | [Light](screenshots/benchmarks-desktop-light.png) · [Dark](screenshots/benchmarks-desktop-dark.png) | [Light](screenshots/benchmarks-mobile-light.png) · [Dark](screenshots/benchmarks-mobile-dark.png) |
+| Showcase | [Light](screenshots/showcase-desktop-light.png) · [Dark](screenshots/showcase-desktop-dark.png) | [Light](screenshots/showcase-mobile-light.png) · [Dark](screenshots/showcase-mobile-dark.png) |
+| Limits | [Light](screenshots/limits-desktop-light.png) · [Dark](screenshots/limits-desktop-dark.png) | [Light](screenshots/limits-mobile-light.png) · [Dark](screenshots/limits-mobile-dark.png) |
+| Comparison | [Light](screenshots/comparison-desktop-light.png) · [Dark](screenshots/comparison-desktop-dark.png) | [Light](screenshots/comparison-mobile-light.png) · [Dark](screenshots/comparison-mobile-dark.png) |
+| Quickstart | [Light](screenshots/docs-desktop-light.png) · [Dark](screenshots/docs-desktop-dark.png) | [Light](screenshots/docs-mobile-light.png) · [Dark](screenshots/docs-mobile-dark.png) |
+| Commands | [Light](screenshots/commands-desktop-light.png) · [Dark](screenshots/commands-desktop-dark.png) | [Light](screenshots/commands-mobile-light.png) · [Dark](screenshots/commands-mobile-dark.png) |
+| Configuration | [Light](screenshots/configuration-desktop-light.png) · [Dark](screenshots/configuration-desktop-dark.png) | [Light](screenshots/configuration-mobile-light.png) · [Dark](screenshots/configuration-mobile-dark.png) |
+| Lean versions | [Light](screenshots/pins-desktop-light.png) · [Dark](screenshots/pins-desktop-dark.png) | [Light](screenshots/pins-mobile-light.png) · [Dark](screenshots/pins-mobile-dark.png) |
+| Changelog | [Light](screenshots/changelog-desktop-light.png) · [Dark](screenshots/changelog-desktop-dark.png) | [Light](screenshots/changelog-mobile-light.png) · [Dark](screenshots/changelog-mobile-dark.png) |
+
+## How it differs from the public repository
+
+| Question | [Public README](../README.md) and [releases](https://github.com/obartra/proof-reducer/releases) | Website |
+|---|---|---|
+| What does it produce? | The opening paragraph specifies project and patch outputs and disclaims global minimality. | The first screen shows the target, both outputs and the route to independent replay. The limits section and a documented planner miss qualify reduction. |
+| Which figures belong together? | Historical runs, module extraction and declaration savings appear in one large table before current results. | Comparable closure results lead. Historical measurements have expandable rows with exact scopes, weak outcomes and bundle links. |
+| Can a reviewer check it? | Policies, manifests, CLI usage and release attachments are separate sources. | The reviewer guide starts with the trusted baseline. The showcase gives one archive digest check. Neither substitutes for the source policy. |
+| How do I start? | The README leads with evidence and installs from a checkout. | The quickstart pins the release, isolates the installation and offers separate review and trim commands. |
+| What do I lose? | GitHub shows current issues, commit dates, tags and the full technical record together. | A snapshot is easier to read but can age. Keep direct links to GitHub and check the version on each update. |
+
+**Editorial checks before publication.** [Citation metadata](../CITATION.cff) records 0.4.0 while the [release](https://github.com/obartra/proof-reducer/releases/tag/v0.4.1) and [package](../pyproject.toml) are 0.4.1. The site explains how to cite the actual run. The [changelog](../CHANGELOG.md) skips a separate 0.4.0 heading, so the website includes the [release note](../docs/releases/v0.4.0.md). Both original files are unchanged. The current CLI exposes report and trim. Statement-only export and certify remain labeled as planned.
+
+## Rebuild and verify
+
+From the repository root with Python 3.11 or newer, run
+
+```sh
+python3 site-proposal/build.py
+python3 site-proposal/build.py --check
+```
+
+The generator writes HTML only. Edit the shared shell and original three page bodies in [templates](templates), additional page content and data bindings in [build.py](build.py), and the local CSS or JavaScript in [mockup](mockup). The font subsets and OFL notices travel with the output. The design contains no tracking or remote runtime dependencies.
+
+For browser checks, install Python Playwright and its Chromium browser in a separate development environment. The optional axe argument accepts a local axe-core script. Neither dependency ships with the site.
+
+```sh
+python3 site-proposal/check_browser.py
+python3 site-proposal/check_browser.py --axe /path/to/axe.min.js --capture site-proposal/screenshots
+```
+
+**Review results.** Chromium checked all pages at 320, 390, 840, 1024 and 1440 CSS pixels across seven viewport and theme combinations. All 91 checks passed, including overflow, expanded result rows, theme switching and relevant menu or command controls. Both landing-page commands remain readable with scripting disabled. Axe-core 4.10.3 reported no violations in the selected WCAG A and AA checks on desktop light and mobile dark. These are automated checks. Manual screen-reader and physical-device review remain outside this pass.
+
+The local package install and CLI help were checked against the pinned source. The browser tests do not execute proof workloads. All eleven historical asset URLs and digests were compared with GitHub release metadata. The site does not claim to have independently replayed those archives.
+
+## Refresh procedure
+
+1. Update the pinned source commit in build.py at the same time as the source snapshot. Check that package version, tag, documentation and evidence describe the intended release.
+2. Review changed command syntax, gate boundaries and new compiler pins. The build reads the README, release notes, changelog, adapter, comparison, results, scope metrics and evidence registry. It checks expected inputs and fails on mismatches it recognizes. Editorial summaries still require review.
+3. Run both builds and the browser checks. Inspect the generated diff and refreshed screenshots, including the negative results. Confirm asset downloads and digests against the release.
+4. Keep only the contents of mockup in a future hosting payload. This branch has no publishing workflow.

@@ -1,29 +1,146 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script></head>
+<title>proof-reducer | Lean 4 proof dependency extraction</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Extract a smaller Lean project or deletion patches for the theorems you name. Lean’s kernel rechecks the result. You can replay it without proof-reducer."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
-<nav><a href="index.html" aria-current="page">Home</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="https://github.com/obartra/proof-reducer">GitHub ↗</a></nav>
+<nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
+<div class="narrow"><a href="verify.html">Verify a result</a><details><summary>Menu</summary>
+<div class="menu"><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></div></details></div>
+<a href="https://github.com/obartra/proof-reducer">GitHub ↗</a></nav>
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
-<main id="main" class="home"><div class="hero"><div><div class="tag">Lean 4 &nbsp; / &nbsp; Proof reduction</div>
+<main id="main" class="home">
+<div class="hero">
+<div>
+<div class="tag">Lean 4 &nbsp; / &nbsp; Proof reduction &nbsp; <a href="changelog.html">v0.4.1</a></div>
+
 <h1>Less source.<br><span>Same theorem.</span></h1>
-<p class="lead">Trim a Lean project around the theorems you name. Lean’s kernel rechecks the result, and you can replay it independently of the tool.</p>
+
+<p class="lead">Extract a smaller Lean project or deletion patches for the theorems you name. Lean’s kernel rechecks the result. You can replay it without proof-reducer.</p>
+
 <div class="actions"><a class="btn" href="#quickstart">Quickstart ↓</a><a href="verify.html">Verify a result →</a></div></div>
-<figure><svg viewBox="0 0 480 318" role="img" aria-label="Illustrative dependency graph. Solid paths lead to the target theorem. Dashed branches are removed.">
-<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="var(--grid)"/></pattern></defs>
+
+<figure>
+<svg viewBox="0 0 480 318" role="img" aria-label="Illustrative dependency graph. Solid paths lead to the target theorem. Dashed branches are removed.">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+<circle cx="3" cy="3" r="1.1" fill="var(--grid)"/></pattern></defs>
 <rect width="480" height="318" fill="url(#dots)"/>
 <g fill="none" stroke="var(--ghost)" stroke-dasharray="5 5" stroke-width="1.6">
+
 <path d="M37 48H155L270 112M37 103L155 48M155 48L270 27H375M37 268H155L270 290H375M155 208L270 290M37 158L155 268"/>
 </g>
 <g stroke="var(--accent)" stroke-width="2.7" fill="none">
+
 <path d="M37 103H155L270 112L392 158M37 158L155 103M37 158L155 208L270 112M37 213L155 208L270 208L392 158"/>
-</g><circle cx="37" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="155" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="270" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="375" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="37" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="155" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="270" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="375" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="37" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><circle cx="37" cy="158" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><circle cx="37" cy="213" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><circle cx="155" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><circle cx="155" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><circle cx="270" cy="112" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><circle cx="270" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><rect x="379" y="145" width="26" height="26" rx="3" transform="rotate(45 392 158)" fill="var(--accent)"/>
+</g>
+<circle cx="37" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="155" cy="48" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="270" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="375" cy="27" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="37" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="155" cy="268" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="270" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="375" cy="290" r="7" fill="var(--bg)" stroke="var(--ghost)" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="37" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="37" cy="158" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="37" cy="213" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="155" cy="103" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="155" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="270" cy="112" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+<circle cx="270" cy="208" r="8" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><rect x="379" y="145" width="26" height="26" rx="3" transform="rotate(45 392 158)" fill="var(--accent)"/>
+
 <circle cx="392" cy="158" r="5" fill="var(--bg)"/>
 <text x="392" y="202" fill="var(--ink)" text-anchor="middle" font-family="monospace" font-size="15">theorem</text></svg>
-<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b></figcaption></figure></div>
-<section><h2>How it works</h2><div class="steps"><div><div class="num">01</div><h3>Name the targets</h3><p>Point to a project and give each theorem’s full name. The original project stays untouched.</p></div><div><div class="num">02</div><h3>Trace dependencies</h3><p><code>report</code> lists candidates. <code>trim</code> tries deletions and restores code when checks fail.</p></div><div><div class="num">03</div><h3>Check the result</h3><p>The final project must pass the gate. Keep the separate project or request a series of deletion patches.</p></div></div></section><section id="gate"><div class="split"><div><h2>Guarantees</h2><p>These checks apply to a successful trim. A report only proposes deletions.</p><a href="guarantees.html">Read the gate policy →</a></div><div><div class="item"><span class="check">✓</span><div><h3>Fresh build</h3><p>The emitted project must pass <code>lake build</code>.</p></div></div><div class="item"><span class="check">✓</span><div><h3>Kernel replay</h3><p>Lean’s stock kernel rechecks the target dependencies.</p></div></div><div class="item"><span class="check">✓</span><div><h3>Axiom audit</h3><p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed.</p></div></div><div class="item"><span class="check">✓</span><div><h3>Exact statements</h3><p>Each target’s elaborated type must match the baseline exactly.</p></div></div><div class="item"><span class="check">✓</span><div><h3>Definition identity</h3><p>Root-package data dependencies and their computational helpers must keep their types and bodies.</p></div></div></div></div></section><section id="results"><div class="split"><div><h2>Measured results</h2><p>LeanLean tokens in the root package’s target module closure. External dependencies and whole-module cuts are excluded.</p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">Source and method ↗</a></div><div><table aria-label="Root-package closure tokens"><thead><tr><th>Corpus</th><th>Starting tokens</th><th>Tokens saved</th></tr></thead><tbody><tr><td>Batteries</td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">7,719</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">2,700</a></td></tr><tr><td>SardMoreira</td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">40,239</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">5,070</a></td></tr><tr><td>zeta23</td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">677,650</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">72,914</a></td></tr></tbody></table><aside>On zeta23 a separate probe found <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.1.md#report-accuracy">47 removable names</a> the planner missed. A passing trim can still contain unused code.</aside></div></div></section><section id="quickstart"><div class="split"><div><h2>Quickstart</h2><p>Use macOS or Linux with <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Install in a virtual environment.</p><p>Only build trusted projects. Lake hooks can execute code.</p></div><div><div class="block"><div class="bar">Shell · Install<button aria-live="polite" class="copy">Copy</button></div><pre>git clone https://github.com/obartra/proof-reducer.git
+<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="showcase.html">See a real example →</a></figcaption></figure></div>
+
+<section>
+<h2>How it works</h2>
+<div class="steps">
+<div>
+<div class="num">01</div>
+<h3>Name the targets</h3>
+<p>Point to a project and give each theorem’s full name. The original project stays untouched.</p></div>
+<div>
+<div class="num">02</div>
+<h3>Trace dependencies</h3>
+<p><code>report</code> lists candidates. <code>trim</code> tries deletions and restores code when checks fail.</p></div>
+<div>
+<div class="num">03</div>
+<h3>Check the result</h3>
+<p>The final project must pass the gate. Keep the separate project or request a series of deletion patches.</p></div></div>
+<div class="actions"><a href="how.html">Trace a reduction →</a></div></section>
+<section id="gate">
+<div class="split">
+<div>
+<h2>Guarantees</h2>
+<p>These checks apply to a successful trim. A report only proposes deletions.</p><a href="guarantees.html">Read the gate policy →</a></div>
+<div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Fresh build</h3>
+<p>The emitted project must pass <code>lake build</code>.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Kernel replay</h3>
+<p>Lean’s stock kernel rechecks the target dependencies.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Axiom audit</h3>
+<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Exact statements</h3>
+<p>Each target’s elaborated type must match the baseline exactly.</p></div></div>
+<div class="item"><span class="check">✓</span>
+<div>
+<h3>Definition identity</h3>
+<p>Root-package data dependencies and their computational helpers must keep their types and bodies.</p></div></div></div></div></section>
+<section id="results">
+<div class="split">
+<div>
+<h2>Measured results</h2>
+<p>LeanLean tokens in the root package’s target module closure. External dependencies and whole-module cuts are excluded.</p><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">Source and method ↗</a>
+<p><a href="benchmarks.html">All benchmarks →</a></p></div>
+<div><table aria-label="Root-package closure tokens"><thead><tr><th scope="col">Corpus</th><th scope="col">Starting tokens</th><th scope="col">Tokens saved</th></tr></thead><tbody><tr><th scope="row">Batteries</th><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">7,719</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">2,700</a></td></tr><tr><th scope="row">SardMoreira</th><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">40,239</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">5,070</a></td></tr><tr><th scope="row">zeta23</th><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">677,650</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#results">72,914</a></td></tr></tbody></table>
+<aside>On zeta23 a separate probe found <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/releases/v0.4.1.md#report-accuracy">47 removable names</a> the planner missed. A passing trim can still contain unused code.</aside></div></div></section>
+<section id="quickstart">
+<div class="split">
+<div>
+<h2>Quickstart</h2>
+<p>Use macOS or Linux with <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Start in the directory containing your Lean project.</p>
+<p>Only build trusted projects. Lake hooks can execute code.</p></div>
+<div>
+<div class="block">
+<div class="bar">Shell · Install<button aria-live="polite" class="copy">Copy</button></div><pre>python3 -m venv .venv
+. .venv/bin/activate
+git clone --branch v0.4.1 https://github.com/obartra/proof-reducer.git
 cd proof-reducer
-python3 -m pip install .</pre></div><p>Replace <code>./project</code> and <code>Namespace.main</code> with your project path and target. Run from the directory containing the project.</p><div class="block"><div class="bar"><div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button aria-live="polite" class="copy">Copy</button></div><pre id="trim"><b>proof-reducer</b> trim ./project --target Namespace.main --out ./trimmed</pre><pre id="report" hidden><b>proof-reducer</b> report ./project --target Namespace.main --out ./review</pre></div><p>Keep the output and its sibling <code>.proof-reducer</code> state directory together.</p></div></div></section><section id="review"><div class="split"><div><h2>Verify it yourself</h2></div><div><p>Start with the original statement and the pinned toolchain. Replay the reduced project, then compare it with a trusted challenge. Replay alone cannot tell you whether the statement changed.</p><a href="verify.html">Follow the verification steps →</a></div></div></section><section id="limits"><div class="split"><div><h2>Limits</h2><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/docs/COMPARISON.md">Compare tools ↗</a></div><div><p>Trim deletes source. It does not rewrite proofs or guarantee a global minimum. It protects explicit keep names and their compiled dependencies, and conservatively retains instances, attributes, syntax, initialization and unmapped commands.</p>
-<p>Supported Lean pins for trim are <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1</a>. Both rc pins are release candidates.</p>
-<p>Memory depends on the project. The zeta23 run reached <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">18 GiB RSS</a>. The hard limit is <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#status-and-limits">36 GiB RSS</a>.</p><a href="guarantees.html#scope">What the gate excludes →</a></div></div></section></main>
-<footer><strong>proof-reducer</strong><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/LICENSE">Apache 2.0</a><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/CHANGELOG.md">Changelog ↗</a><a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md">Documentation ↗</a></footer></body></html>
+python3 -m pip install .
+cd ..</pre></div>
+<p>Replace <code>./project</code> and <code>Namespace.main</code> with your project path and target.</p>
+<div class="block">
+<div class="bar">
+<div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button aria-live="polite" class="copy">Copy</button></div><pre id="trim">proof-reducer trim ./project --target Namespace.main --out ./trimmed</pre><pre id="report">proof-reducer report ./project --target Namespace.main --out ./review</pre></div>
+<p>Keep the output and its sibling <code>&lt;out&gt;.proof-reducer</code> state directory together.</p><a href="docs.html">Full quickstart →</a></div></div></section>
+<section id="review">
+<div class="split">
+<div>
+<h2>Verify it yourself</h2></div>
+<div>
+<p>Start with the original statement and the pinned toolchain. Replay the reduced project, then compare it with a trusted challenge. Replay alone cannot tell you whether the statement changed.</p><a href="verify.html">Follow the verification steps →</a></div></div></section>
+<section id="limits">
+<div class="split">
+<div>
+<h2>Limits</h2><a href="comparison.html">Compare tools →</a></div>
+<div>
+<p>Trim deletes source. It does not rewrite proofs or guarantee a global minimum. It protects explicit keep names and their compiled dependencies, and conservatively retains instances, attributes, syntax, initialization and unmapped commands.</p>
+
+<p>Supported Lean pins for trim are <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1</a>. Pins marked rc are release candidates.</p>
+
+<p>Memory depends on the project. The zeta23 run reached <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#install-and-commands">18 GiB RSS</a>. The hard limit is <a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/README.md#status-and-limits">36 GiB RSS</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>
+
+</main>
+<footer><div><strong>proof-reducer</strong>
+<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>
+<a href="https://github.com/obartra/proof-reducer/blob/88d3c7a81e6b93e80cdca2033f3746f60676e6c4/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+</body>
+</html>
