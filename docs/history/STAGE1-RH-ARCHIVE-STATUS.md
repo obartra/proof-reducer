@@ -34,7 +34,7 @@ S="$HOME/Library/Application Support/ProofReducer/rh-archive-1210-v10/rh-service
 "$S" status profile
 ```
 
-Resume baseline only, after Os resumes RH work and resource admission passes:
+Resume baseline only, after RH work resumes and resource admission passes:
 
 ```sh
 launchctl enable gui/$(id -u)/org.proofreducer.rharchive

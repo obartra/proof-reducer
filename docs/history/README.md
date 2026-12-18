@@ -4,7 +4,7 @@ These dated reports preserve implementation history, failures, interventions, pl
 
 Historical PR numbers and source hashes refer to the private development stack before the public fresh-history release; their numbers may overlap unrelated PR numbers in this public repository. Human-readable historical PR/Actions links use the renamed development repository, which may require private access. Receipt hashes retain their original meaning. Moving a Markdown report does not rewrite embedded evidence, invalidate a recorded historical hash or turn an old projection into an accepted result. EXPORT-MANIFEST.json at the repository root describes the original v0.1 export, not the current tree.
 
-The original [inventory and proposal](DISK-INVENTORY-2026-12-10.md) and [expanded accounting](DISK-ACCOUNTING-2026-12-11.md) are dated snapshots. Os subsequently approved the [2026-12-11 erases](ERASE-2026-12-11.md); that report gives actual before/after free space for every set. APFS allocated sizes overcount shared clones.
+The original [inventory and proposal](DISK-INVENTORY-2026-12-10.md) and [expanded accounting](DISK-ACCOUNTING-2026-12-11.md) are dated snapshots. The maintainer subsequently approved the [2026-12-11 erases](ERASE-2026-12-11.md); that report gives actual before/after free space for every set. APFS allocated sizes overcount shared clones.
 
 ## Index
 
