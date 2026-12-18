@@ -1,0 +1,74 @@
+{
+  "Batteries": {
+    "receipt": {
+      "explicit_after": 0,
+      "explicit_before": 0,
+      "ordered_imports_verified": true,
+      "plan_sha256": "b83a46a27f38fb93e327a0bd0f56b8a1f46c1e9c72a11f7904687558a69b2582",
+      "policy": "earlier-exported-path-v1"
+    },
+    "old_source_build_seconds": [
+      1.491943540999273
+    ],
+    "new_source_build_seconds": [
+      1.5317869589998736
+    ],
+    "same_command_and_module_spans": true,
+    "gate_sha256": "e778180b2385ad8d8ec8345a1d290b8e42cf3c1d5104ac20d94cba977b1e1b7c",
+    "accepted_plan_sha256": "083e144c0af46024a60dd16d673bd736c7df567dd54f566f6fec94e79499ed38",
+    "report_plan_sha256": "be45c8be001afadfb2e2eb1de03610596fae1f2d78095cf8e1c8bca6e94f7e5b",
+    "report_candidates": 46,
+    "gate_accepted_report_candidates": 46,
+    "missed_accepted_declaration_commands": 0,
+    "additional_unreported_module_cuts": 269
+  },
+  "SardMoreira": {
+    "receipt": {
+      "explicit_after": 80,
+      "explicit_before": 96,
+      "ordered_imports_verified": true,
+      "plan_sha256": "bea925a0a192a737ddc0ad880b017b4cfe67476ae285b4e7cbfb35a2fc81c91a",
+      "policy": "earlier-exported-path-v1"
+    },
+    "old_source_build_seconds": [
+      81.31505145899973
+    ],
+    "new_source_build_seconds": [
+      81.29758320800465,
+      15.6806418749984
+    ],
+    "same_command_and_module_spans": true,
+    "gate_sha256": "f36a32a95afeb27e0adcb048919fec3cecf9ead24857feb70c619996572a30f7",
+    "accepted_plan_sha256": "ae2510a1b280d6411fafe628f7d0b1a8292bb9f68c89540e42c8e62a5a5066fb",
+    "report_plan_sha256": "e44539c34d324de9e67158950dadb96b8731096bed7a82354201bfaa51f5fe95",
+    "report_candidates": 69,
+    "gate_accepted_report_candidates": 69,
+    "missed_accepted_declaration_commands": 0,
+    "additional_unreported_module_cuts": 0,
+    "patch_gate_sha256": "047cd8490da836ce1771529f37b3cae0163cdde515ad2359f7ee8a915a29d6a2"
+  },
+  "zeta23": {
+    "receipt": {
+      "explicit_after": 638,
+      "explicit_before": 667,
+      "ordered_imports_verified": true,
+      "plan_sha256": "88da92ff8e419ee22a5c1f70d45201e3636851895ca35f70c1e6cc72692b4d7f",
+      "policy": "earlier-exported-path-v1"
+    },
+    "old_source_build_seconds": [
+      1701.6712613750005
+    ],
+    "new_source_build_seconds": [
+      511.1310634580004,
+      220.65161808300036
+    ],
+    "same_command_and_module_spans": true,
+    "gate_sha256": "e8ef02c8e007f55e087379d9c11b6b13ecf26bdba5c8f81aeb917c823db6de42",
+    "accepted_plan_sha256": "2a750c6d73a72b77bb27b18801f8ce1f60c8dbecb20edf25ba1ae1d847210004",
+    "report_plan_sha256": "68cb359c0619cb8aa4fd4afb41a5716829a7374715bd2ec2d27382c402083404",
+    "report_candidates": 549,
+    "gate_accepted_report_candidates": 549,
+    "missed_accepted_declaration_commands": 0,
+    "additional_unreported_module_cuts": 132
+  }
+}
