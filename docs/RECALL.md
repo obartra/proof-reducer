@@ -8,6 +8,10 @@ The general correction proposes a definition only when Lean's parser certifies e
 
 The correction passes pure controls, a native Lean 4.35 control and a fresh complete Batteries gate. All 28 misses are now accepted. Total accepted source commands increase from 13 to 46, including five additional commands outside this miss set. The one-file target closure goes from 7,719 to 5,019 tokens, saving 2,700 tokens rather than the previous 940. The 28 misses are 28 distinct source commands. Within the gate-removable subset of the fixed 56-name protocol, recall improves from **0 / 28 names** to **28 / 28 names**. The twenty named-rule protections and eight context-needed names are excluded from this denominator, rather than assumed removable. This is a scoped miss-set measurement, not whole-package recall. Names and commands are separate units even though these names each map to one command.
 
+In v0.5.0 the planner removed 44 of the 47 names below. See the [per-name evidence](evidence/v050-wrapper-results.json) and [scope](releases/v0.5.0.md).
+
+### Historical probe before wrapper support
+
 Zeta23's fixed-version base corpus passes 502 source-command removals. Its corrected recall probe passes a joint set of **47 additional names, mapping to 47 distinct source commands**, through the complete current gate. The automatic planner still retains all 47, so recall is **0 / 47 names** in the gate-removable subset of the mapped 56-name miss protocol. This is not whole-package recall and the explicit probe does not raise the automatic trim count to 549. Seven other mapped deletions fail source compilation in their recorded retained-project contexts; two commands retain named cone-owner protection. No compilation simplification names occur in this mapped Zeta set. The original 63-name comparison pool remains intact: six earlier historical entries are not upgraded, and one unresolved syntax entry remains outside the mapped protocol.
 
 | Original Zeta retention cause | Names | Jointly gate-removable | Source-required in tested context | Protected |

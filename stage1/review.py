@@ -240,6 +240,9 @@ def emit_patches(pipeline,source,baseline,final,out):
                      gate_tier='kernel',gate_path=str(out/'gate.json'),gate_sha256=sha(out/'gate.json'),
                      input_edited=False,scope='Declaration passes on the original project; module extraction is disabled for reviewable patches.',
                      source_manifest=right,source_plan_sha256=sha(final/'plan.json'))
+        if 'import_trimming' in trusted:
+            summary['import_trimming']=trusted['import_trimming']
+            summary['scope']='Declaration and redundant import deletions on the original project. Module extraction is disabled.'
         atomic(staging/'summary.json',summary);atomic(out/'patch-summary.json',summary)
         (staging/'series').write_text(''.join(r['file']+'\n' for r in series))
         (staging/'summary.md').write_text(f'# Verified patch series\n\nInput: `{commit}`. {len(series)} patches, one per directory. Each applies independently to the input commit; the complete series passed the kernel tier.\n\n'+summary['scope']+'\n')

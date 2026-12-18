@@ -421,6 +421,11 @@ class Pipeline:
                             emit_patches=str(getattr(args,'emit_patches',None)))
         if getattr(args,'merged',False) or getattr(args,'fast',False):
             from .decorated import POLICY as DECORATED_POLICY
+            from .wrappers import POLICY as WRAPPER_POLICY
+            if getattr(args,'trim_imports',False):
+                from .import_trim import POLICY as IMPORT_POLICY
+                identity['trim_imports']=IMPORT_POLICY
+            identity['wrapper_policy'] = WRAPPER_POLICY
             identity['compiler_attribute_policy'] = DECORATED_POLICY
             identity.update(strategy='merged',analysis_only=getattr(args,'fast',False),
                             stream_threshold=getattr(args,'stream_threshold',64))
@@ -497,7 +502,7 @@ class Pipeline:
         if profile: atomic(profile_path, dict(phase=name, **profile.result))
         artifacts = {str(p): sha(p) for p in result.iterdir() if p.name in {
             'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json', 'category-summary.json',
-            'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
+            'import-plan.json', 'import-headers.json', 'import-request.json', 'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
         artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
         if profile: artifacts[str(profile_path)] = sha(profile_path)
         for artifact_name in ('mapping.json.gz','references.json.gz','index.json.gz','compiled-edges.json.gz',
@@ -1072,6 +1077,10 @@ class Pipeline:
         if merged_record:
             summary=Path(merged_record['path'])/'category-summary.json'
             if summary.is_file():value['removal_categories']=json_read(summary)
+            if getattr(self.args,'trim_imports',False):
+                gate_path=summary.with_name('gate.json')
+                if gate_path.is_file():
+                    value['import_trimming']=json_read(gate_path)['import_trimming']
         atomic(self.state/'report.json',value)
         text=['# proof-reducer trim report','',f'Status: {value["status"]}; gate tier: {value["gate_tier"] or "pending"}.','',
               '| Pass | Files before → after | Lines before → after | Tokens before → after | Wall seconds | Tier |',
@@ -1104,6 +1113,7 @@ class Pipeline:
         if self.args.subdir:argv+=['--subdir',self.args.subdir]
         if self.args.toolchain_dir:argv+=['--toolchain-dir',str(self.args.toolchain_dir)]
         if getattr(self.args,'merged',False):argv+=['--merged']
+        if getattr(self.args,'trim_imports',False):argv+=['--trim-imports']
         if getattr(self.args,'slow',False):argv+=['--slow']
         if getattr(self.args,'fast',False):argv+=['--fast']
         if getattr(self.args,'baseline_from',None):argv+=['--baseline-from',str(self.args.baseline_from)]
@@ -1143,10 +1153,14 @@ def main(argv=None):
         parser.add_argument('--baseline-from',type=Path,help='explicit warm reuse of the identical retained kernel-gated baseline')
         parser.add_argument('--stream-threshold',type=int,default=64,help='merged/fast analysis streams the cone above this root-package module count')
         if command=='report':parser.add_argument('--fast',action='store_true',help='compiled-data analysis only; no project build, cache fetch or gate; candidates not verified')
+        if command=='trim':parser.add_argument('--trim-imports',action='store_true',
+            help='remove redundant direct imports after declaration selection under the full gate')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
     args=p.parse_args(argv)
     if args.root_analysis is None:
         args.root_analysis=bool(args.command=='report' and args.fast and not args.analysis_batch_commit)
+    if getattr(args,'trim_imports',False) and (args.slow or args.only):
+        p.error('--trim-imports cannot use --slow or --only')
     if args.command=='trim' and not args.slow:
         args.merged=True
     if args.aggressive and (not (args.command=='report' and args.fast) or args.only):

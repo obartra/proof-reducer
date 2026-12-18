@@ -1,0 +1,593 @@
+{
+  "corpora": {
+    "Batteries": {
+      "accepted": 46,
+      "savings": {
+        "closure": {
+          "leanlean_tokens": 2700,
+          "lines": 166
+        },
+        "whole_package": {
+          "leanlean_tokens": 224681,
+          "lines": 20218
+        }
+      },
+      "precision": 1.0,
+      "report_candidates": 46,
+      "missed_accepted_declaration_commands": 0,
+      "gate_sha256": "25f4bbdc52bcb375e70c69fa88a958b1be9a579ffcf5ecaadd1e5867cb7dee58",
+      "accepted_plan_sha256": "12059e0615a637927aea0941e9d2b1b54f02ad34133ba4591bd47e025edb44d8",
+      "report_plan_sha256": "83c6aaff40e50b4d052ee85bb2e24441a9fccde357c57f6813fcb17d338cdda9"
+    },
+    "SardMoreira": {
+      "accepted": 69,
+      "savings": {
+        "closure": {
+          "leanlean_tokens": 5070,
+          "lines": 397
+        },
+        "whole_package": {
+          "leanlean_tokens": 7442,
+          "lines": 588
+        }
+      },
+      "precision": 1.0,
+      "report_candidates": 69,
+      "missed_accepted_declaration_commands": 0,
+      "gate_sha256": "f78429f9d5bdf898f965ccd20b9b226f0ef74889d8770ac1fde6f6bbd249ecff",
+      "accepted_plan_sha256": "df0450304e6f50ba4fec6090ca0d4f270ff9ccd16efe011bbe75e1a08f45793e",
+      "report_plan_sha256": "21a4889553a805025d5d588855e98dc119b1593e8589ac7bfe72d5d51c5b02e1"
+    },
+    "zeta23": {
+      "accepted": 549,
+      "savings": {
+        "closure": {
+          "leanlean_tokens": 79122,
+          "lines": 5673
+        },
+        "whole_package": {
+          "leanlean_tokens": 551340,
+          "lines": 37547
+        }
+      },
+      "precision": 1.0,
+      "report_candidates": 549,
+      "missed_accepted_declaration_commands": 0,
+      "gate_sha256": "6a655f3d545ab5b9d1ce12c128106f942c37c45f9e168a80b979a3fba6bfb705",
+      "accepted_plan_sha256": "307f7b8b27c24afca31da3316209d62b1b5fd03bd5b66bbc497db24b6f22657f",
+      "report_plan_sha256": "75e27170c7fd9728aa55e1a6cf3993d58f7765916efa7839b3797987896ea51b"
+    }
+  },
+  "zeta23_mapped_recall": {
+    "scope": "Accepted names in the fixed 47-name miss set. The 47 names correspond to 47 distinct source commands.",
+    "plan_sha256": "75e27170c7fd9728aa55e1a6cf3993d58f7765916efa7839b3797987896ea51b",
+    "pool_sha256": "6c6a2f129cff93582b65309b869ea7af2c92dcd9e0fa7588cef085c48f43e886",
+    "counts": {
+      "reference_cascade_within_joint47": 25,
+      "wrapper_omit": 6,
+      "wrapper_open": 7,
+      "wrapper_set_option": 6,
+      "unresolved_lexical_field_names": 0,
+      "local_instance": 0
+    },
+    "rows": [
+      {
+        "name": "Complex.differentiableAt_ofReal",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Auxiliary",
+          1297,
+          1412
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Complex.hasDerivAt_ofReal",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Auxiliary",
+          1107,
+          1211
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_1",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          80815,
+          81368
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_2",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          81370,
+          81670
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_3",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          81672,
+          82423
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_3'",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          82425,
+          82721
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_nonneg",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          82723,
+          82878
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_tendsto",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          82880,
+          83554
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Real.tendsto_pow_log_div_pow_atTop",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          828,
+          1256
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RectSubRect'",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          5652,
+          6172
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RectangleIntegralHSplit",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+          9340,
+          11748
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RectangleIntegralHSplit'",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+          11750,
+          12528
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RectangleIntegralVSplit",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+          12530,
+          13546
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RectangleIntegralVSplit'",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+          13548,
+          14338
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta23.Taper.autocorr_even'",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.Taper.Decay",
+          1312,
+          1574
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "analyticAt_riemannZeta",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          7400,
+          7658
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "differentiableAt_deriv_riemannZeta",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          7660,
+          7837
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "left_mem_rect",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          4153,
+          4244
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "logt_gt_one",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          63011,
+          63155
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "rect_subset_iff",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          4342,
+          5101
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "rectangleBorder_subset_punctured_rect",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          8003,
+          8545
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "rectangle_disjoint_singleton",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          6504,
+          7053
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "rectangle_subset_punctured_rect",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          7451,
+          8001
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "right_mem_rect",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          4246,
+          4340
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "summable_complex_then_summable_real_part",
+        "group": "reference_cascade_within_joint47",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          138440,
+          138627
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "ContinuousOn.rectangleBorderNoPIntegrable",
+        "group": "wrapper_omit",
+        "span": [
+          "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+          8506,
+          8897
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RHLinalg.hermForm_conj",
+        "group": "wrapper_omit",
+        "span": [
+          "Zeta23.LinAlg.Sylvester",
+          2013,
+          2349
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta23.MV.Adm.abs_bounds_closed",
+        "group": "wrapper_omit",
+        "span": [
+          "Zeta23.MV.Spacing",
+          5578,
+          6643
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta23.Tail.traceNorm_def",
+        "group": "wrapper_omit",
+        "span": [
+          "Zeta23.Tail.RankOne",
+          2192,
+          2347
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta23.ZeroSide.prop_block_ii_decomp",
+        "group": "wrapper_omit",
+        "span": [
+          "Zeta23.ZeroSide.Final",
+          3597,
+          3854
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "tendsto_funscale",
+        "group": "wrapper_omit",
+        "span": [
+          "Zeta23.FromPNTPlus.Sobolev",
+          1877,
+          2109
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7",
+        "group": "wrapper_open",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          84850,
+          87475
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_4",
+        "group": "wrapper_open",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          83556,
+          83924
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_5",
+        "group": "wrapper_open",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          83926,
+          84428
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "DerivUpperBnd_aux7_integral_eq",
+        "group": "wrapper_open",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          84430,
+          84848
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "HasDerivAt.of_hasDerivAt_ofReal_comp",
+        "group": "wrapper_open",
+        "span": [
+          "Zeta23.FromPNTPlus.Auxiliary",
+          2353,
+          2974
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta23.thmA_final_of_traces",
+        "group": "wrapper_open",
+        "span": [
+          "Zeta23.Main",
+          14220,
+          14819
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "dlog_riemannZeta_bdd_on_vertical_lines_generalized",
+        "group": "wrapper_open",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          138785,
+          141039
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RectSubRect",
+        "group": "wrapper_set_option",
+        "span": [
+          "Zeta23.FromPNTPlus.Rectangle",
+          5103,
+          5650
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "RectanglePullToNhdOfPole'",
+        "group": "wrapper_set_option",
+        "span": [
+          "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+          14340,
+          17654
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta23.AdmWindow.Av_even",
+        "group": "wrapper_set_option",
+        "span": [
+          "Zeta23.ThmD.WindowCore",
+          16127,
+          16318
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta23.AdmWindow.gv_even",
+        "group": "wrapper_set_option",
+        "span": [
+          "Zeta23.ThmD.WindowCore",
+          16319,
+          16510
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "Zeta_eq_int_derivZeta",
+        "group": "wrapper_set_option",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          112646,
+          113943
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "deriv_fun_re",
+        "group": "wrapper_set_option",
+        "span": [
+          "Zeta23.FromPNTPlus.ZetaBounds",
+          112120,
+          112644
+        ],
+        "proposed": true,
+        "accepted": true
+      },
+      {
+        "name": "W21.hf",
+        "group": "unresolved_lexical_field_names",
+        "span": [
+          "Zeta23.FromPNTPlus.Sobolev",
+          8675,
+          8736
+        ],
+        "proposed": false,
+        "accepted": false
+      },
+      {
+        "name": "W21.hf'",
+        "group": "unresolved_lexical_field_names",
+        "span": [
+          "Zeta23.FromPNTPlus.Sobolev",
+          8738,
+          8845
+        ],
+        "proposed": false,
+        "accepted": false
+      },
+      {
+        "name": "instCoeForallRealForallComplex_zeta23",
+        "group": "local_instance",
+        "span": [
+          "Zeta23.FromPNTPlus.Fourier",
+          1142,
+          1222
+        ],
+        "proposed": false,
+        "accepted": false
+      }
+    ]
+  }
+}

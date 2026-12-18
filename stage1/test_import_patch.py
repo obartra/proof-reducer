@@ -1,0 +1,45 @@
+"""Full native import trimming through the patch gate."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from .adapter import PIN
+
+
+@unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'requires pinned Lean')
+class NativeImportPatch(unittest.TestCase):
+    def test_redundant_and_required_edges(self):
+        root = Path(tempfile.mkdtemp(prefix='import-patch-'))
+        source = root/'source'
+        (source/'Fixture').mkdir(parents=True)
+        (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN', PIN)+'\n')
+        (source/'lakefile.toml').write_text(
+            'name="Fixture"\ndefaultTargets=["Fixture"]\n[[lean_lib]]\nname="Fixture"\nglobs=["Fixture.*"]\n')
+        (source/'Fixture/A.lean').write_text('def leftValue : Nat := 1\n')
+        (source/'Fixture/B.lean').write_text('import Fixture.A\ndef rightValue := leftValue + 1\n')
+        (source/'Fixture/C.lean').write_text('def total : Nat := 3\n')
+        original = ('import Fixture.B\nimport Fixture.A\nimport Fixture.C\n'
+                    'theorem target : leftValue + rightValue = total := rfl\n'
+                    'theorem unusedLemma : True := .intro\n')
+        (source/'Fixture.lean').write_text(original)
+        for args in [('init','-q'), ('add','.'), ('-c','user.name=Fixture','-c',
+                     'user.email=fixture@example.invalid','commit','-qm','Fixture')]:
+            subprocess.run(['git',*args], cwd=source, check=True)
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+            '--target','target','--jobs','1','--memory-gib','8','--max-seconds','900',
+            '--trim-imports','--out',str(root/'out'),'--emit-patches',str(root/'series')],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        patch = json.loads((root/'series/summary.json').read_text())
+        receipt = patch['import_trimming']
+        self.assertTrue(receipt['ordered_imports_verified'])
+        self.assertEqual((receipt['explicit_before'],receipt['explicit_after']), (4,3))
+        self.assertTrue(json.loads(Path(patch['gate_path']).read_text())['passed'])
+        self.assertEqual((source/'Fixture.lean').read_text(), original)
+        expected = original.replace('import Fixture.A','').split('theorem unusedLemma')[0]
+        self.assertEqual((root/'out/Fixture.lean').read_text().strip(), expected.strip())
+        self.assertEqual(json.loads((root/'out/report.json').read_text())['import_trimming'], receipt)
