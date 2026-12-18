@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "mockup"
-REV = "88d3c7a81e6b93e80cdca2033f3746f60676e6c4"
+REV = "1f4d42f99b363cf3e0f8c2b10eda415530e649f0"
 REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
@@ -35,10 +35,8 @@ args = parser.parse_args()
 def read(path):
     if path.startswith("site-proposal/"):
         return (ROOT / path).read_text(encoding="utf-8")
-    # Citation and changelog corrections landed after the evidence tag.
-    rev = "dbe79147f7a3beb53d95a2420564481e4996d702" if path in {"CITATION.cff", "CHANGELOG.md"} else REV
-    data = subprocess.check_output(["git", "show", f"{rev}:{path}"], cwd=ROOT)
-    if rev == REV and hashlib.sha256(data).hexdigest() != snapshot["sha256"].get(path):
+    data = subprocess.check_output(["git", "show", f"{REV}:{path}"], cwd=ROOT)
+    if hashlib.sha256(data).hexdigest() != snapshot["sha256"].get(path):
         raise ValueError(f"Review changed source against {REV}: {path}")
     return data.decode("utf-8")
 
@@ -99,11 +97,12 @@ md = read("README.md")
 version = tomllib.loads(read("pyproject.toml"))["project"]["version"]
 changes = read("CHANGELOG.md")
 citation = read("CITATION.cff")
-if match(r"^version: (\S+)", citation) != version or snapshot["tag"] != "v" + version:
-    raise ValueError("Package, public tag and citation versions must agree")
-date = match(r"^date-released: (\S+)", citation)
-if changes.splitlines()[2] != f"## {version} ({date})" or date != snapshot["published"]:
-    raise ValueError("Check the release date in CITATION.cff and CHANGELOG.md")
+if snapshot["tag"] != "v" + version:
+    raise ValueError("Package and reviewed release must agree")
+# The pinned changelog covers releases through the preceding minor version.
+prior = match(r"^version: (\S+)", citation)
+if changes.splitlines()[2] != f"## {prior} ({match(r'^date-released: (.*)', citation)})":
+    raise ValueError("Citation and changelog disagree")
 release = f"docs/releases/v{version}.md"
 notes = read(release)
 reviewed = version
@@ -116,6 +115,9 @@ if args.releases:
         if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?", tag):
             continue
         published.append((item["published_at"], tag, item["prerelease"]))
+    if not any(tag == snapshot["tag"] and stamp[:10] == snapshot["published"] and not preview
+               for stamp, tag, preview in published):
+        raise ValueError("Reviewed release date or tag differs from published releases")
     published.sort(reverse=True)
     # A backported fix or preview belongs in history without rolling back installs.
     def semver(v):
@@ -128,7 +130,10 @@ if args.releases:
     version = max(stable, key=semver)
     if semver(version) < semver(reviewed):
         raise ValueError("Release feed predates the reviewed version")
-miss = match(r"probe found (\d+) names", notes)
+closure_evidence = read("docs/releases/v0.5.0.md")
+verified = json.loads(read("docs/evidence/v051-import-results.json"))
+recovered, possible = map(int, re.search(r"(\d+) of (\d+) previously missed names", closure_evidence).groups())
+miss = str(possible - recovered)
 pin_text = match(r"^Supported compiler pins: (.*?)\. Unsupported", md)
 pins = re.findall(r"4\.\d+\.\d+(?:-rc\d+)?", pin_text)
 if set(pins) != set(re.findall(r'leanprover/lean4:v([^"]+)"', read("stage1/adapter.py"))):
@@ -149,13 +154,13 @@ install = checkout.replace("git clone ", f"git clone --branch v{version} ")
 setup = " &&\n".join(["python3 -m venv .venv", ". .venv/bin/activate",
                        *install.splitlines(), "cd .."])
 accepted_by_corpus = {
-    name.split(",")[0]: fraction
-    for name, fraction, *_ in rows(notes, "| Corpus | Proposed declaration commands accepted | Accepted commands missing from report | Additional whole modules cut |")
+    name.split(",")[0]: fraction.replace(" ", "")
+    for name, fraction, *_ in rows(notes, "| Corpus | Accepted / proposed declaration commands | Explicit imports before → after | Previous source builds (s) | With import trimming (s) |")
 }
 savings = {
-    name.lower(): tuple(int(value.split(" → ")[-1].replace(",", "")) for value in (closure, whole))
-    for name, _, closure, _, whole, _ in rows(read("docs/releases/v0.3.1.md"),
-        "| Corpus | Earlier → current commands | Closure tokens saved | Closure lines saved | Whole-package tokens saved | Whole-package lines saved |")
+    name.split(",")[0].lower(): tuple(int(value.split("/")[0].replace(",", "")) for value in (closure, whole))
+    for name, _, closure, whole in rows(closure_evidence,
+        "| Corpus | Accepted / proposed commands | Closure tokens / lines saved | Whole package tokens / lines saved |")
 }
 metrics = {}
 for name, value, accepted, recall in rows(md, "| Current corpus | Closure tokens saved | Accepted commands | Scoped miss-protocol recall |"):
@@ -163,6 +168,9 @@ for name, value, accepted, recall in rows(md, "| Current corpus | Closure tokens
     count = int(accepted.split()[0].rstrip(","))
     if not 0 <= saved <= total or accepted_by_corpus[name] != f"{count}/{count}" or saved != savings[name.lower()][0]:
         raise ValueError(name)
+    record = verified[name]
+    if not record["same_command_and_module_spans"] or record["gate_accepted_report_candidates"] != count:
+        raise ValueError("Changed declaration coverage")
     metrics[name] = (total, saved, count)
 if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
     raise ValueError("Review the current corpus set")
@@ -175,7 +183,7 @@ target = match(r"R010 pins .*?targeting `([^`]+)`", results)
 if sard["pin"] not in results or sard["compiler"] not in pins:
     raise ValueError("Review Sard reproduction details")
 scope_rows = []
-for key, title in [("whole_package", "Package"), ("closure", "Closure")]:
+for key, title in [("closure", "Closure"), ("whole_package", "Package")]:
     data = sard["metrics"][key]
     before, after = data["baseline"], data["fast"]
     n, m = before["leanlean_tokens"], after["leanlean_tokens"]
@@ -282,7 +290,7 @@ article("benchmarks", "Evidence", "Benchmarks",
         "Each bar represents the source in the target modules and their imports within the package. The colored segment shows the fraction removed by deleting declarations.", [
     ("Tokens removed", f'''<p>{cite("Kernel tier", "docs/releases/v0.4.0.md")} · {cite("LeanLean tokens", "docs/METHOD.md#leanlean-token-metric-and-scopes")} in root-package source. The counter skips comments, docstrings and import commands. The figures exclude external packages and modules removed in full.</p>
     {"".join(charts)}
-    <aside>A separate test on zeta23 found {cite(miss + " removable names", release + "#report-accuracy")} that the automatic run left in place.</aside>
+    <aside>A separate test on zeta23 found {cite(miss + " removable names", "docs/releases/v0.5.0.md")} that the automatic run left in place.</aside>
     {action("showcase", "How the SardMoreira counts differ")}'''),
     ("Historical results", f'''<p>Each {cite("result ID", "docs/RESULTS.md")} identifies an earlier run. Where an ID appears twice, the rows describe different parts of the same run.</p>
     <p>{cite("R006", "docs/RESULTS.md#weak-and-failed-results")} is an upper bound. {cite("R007", "docs/RESULTS.md#weak-and-failed-results")} checked rebuilt modules, but baseline replay remained incomplete. The {cite("original archive checkpoints", "README.md#results")} were retired. Experimental folding falls outside <code>trim</code>.</p>
@@ -302,17 +310,17 @@ article("showcase", "Showcase  /  Patch mode", "SardMoreira",
     ("The target", f'''<p>This run kept the following theorem from <strong>urkud/SardMoreira</strong>. The patches left every file in place and preserved the Lake configuration.</p>
     {code(target, "Lean declaration name")}
     <p>{cite("Source " + sard["pin"][:8], "docs/RESULTS.md#pins-and-targets")} · {cite("Lean " + sard["compiler"], sard_file)}</p>'''),
-    ("Why the counts differ", f'''<p>The first row counts LeanLean tokens in the whole package. The second counts only files reachable by following imports from the theorem’s module.</p>
+    ("Why the counts differ", f'''<p>The first row covers files reachable from the theorem’s module. The second covers the entire package.</p>
     {scope_table}
-    <p>The patches removed {number(savings["sardmoreira"][1], scope_ref)} tokens in all. Of those, {number(savings["sardmoreira"][0], scope_ref)} came from the import closure. The remaining {number(outside, scope_ref)} came from <code>ConstantRank.lean</code>, <code>MeasureNNReal.lean</code> and <code>Unused.lean</code>.</p>
+    <p>The patches removed {number(savings["sardmoreira"][0], scope_ref)} tokens from the import closure and {number(savings["sardmoreira"][1], scope_ref)} across the package. The remaining {number(outside, scope_ref)} came from <code>ConstantRank.lean</code>, <code>MeasureNNReal.lean</code> and <code>Unused.lean</code>.</p>
     <p>The {cite("original count", sard_file)} predates the current definition checks. A {cite("later run", "docs/releases/v0.4.0.md")} applied the patches, passed the updated checks and reproduced the savings.</p>'''),
     ("The earlier R010 result", f'''<p>The later run removed one more lemma from <code>ContDiff.lean</code> than {cite("R010", scope_ref)} did. Its output therefore contains {number(extra, scope_ref)} fewer tokens than the earlier result.</p>
     <p>{link(example["release_url"], "Download " + example["asset"] + " ↗")}</p>
     {code("shasum -a 256 " + example["asset"])}
     <p>Compare the output with the {cite("registry digest", registry_path)}. A match confirms the archive bytes only. If the digest differs, stop.</p>
     {code(example["asset_sha256"], "Expected SHA-256")}'''),
-    ("Cite a result", f'''<p>For the figures in the table, cite the {cite("token counts", sard_file)} and the {cite("verification record", "docs/evidence/unattended-takeover-Sard-phase3-certification.json")} together.</p>
-    <blockquote>In <em>urkud/SardMoreira</em> at {cite(sard["pin"][:8], scope_ref)} (Lean {cite(sard["compiler"], sard_file)}), the patched package contained {number(sard["metrics"]["whole_package"]["fast"]["leanlean_tokens"], sard_file)} LeanLean tokens. The import closure of <code>{target}</code> accounted for {number(sard["metrics"]["closure"]["fast"]["leanlean_tokens"], sard_file)} of them.</blockquote>
+    ("Cite a result", f'''<p>For the figures in the table, cite the {cite("token counts", sard_file)} and the {cite("verification record", "docs/evidence/v051-import-results.json")} together.</p>
+    <blockquote>In <em>urkud/SardMoreira</em> at {cite(sard["pin"][:8], scope_ref)} (Lean {cite(sard["compiler"], sard_file)}), the target <code>{target}</code> retained {number(sard["metrics"]["closure"]["fast"]["leanlean_tokens"], sard_file)} tokens in its closure. The entire package retained {number(sard["metrics"]["whole_package"]["fast"]["leanlean_tokens"], sard_file)} tokens.</blockquote>
     <p>For the earlier patch series, cite {cite("R010", scope_ref)} in the {link(REPO + "/releases/tag/" + registry["release"], registry["release"] + " evidence release")}.</p>
     {action("benchmarks", "All benchmarks")}''')
 ])
@@ -386,6 +394,7 @@ article("commands", "Documentation", "Commands",
 
 article("configuration", "Documentation", "Configuration",
         "Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to <code>--keep</code>.", [
+    ("Redundant imports", "<p>Add <code>--trim-imports</code> to the default trim command to check redundant direct imports. The full project is checked after deletion. This can require an extra rebuild.</p>"),
     ("Multiple theorems", f'''<p>Repeat <code>--target</code> for each theorem. If the Lean package is in a subdirectory, pass its path with <code>--subdir</code>. For a Git URL, append <code>@</code> and the commit hash in hexadecimal.</p>
     {code(trim.replace("--out ./trimmed", "--target Namespace.other --out ./both"))}
     <p>Replace both example names with declarations in your project.</p>'''),
@@ -422,7 +431,11 @@ article("pins", "Documentation", "Supported Lean versions",
 
 # Version headings come from the changelog. Write a user-facing summary for each.
 entries = re.findall(r"^## (\d+\.\d+\.\d+)\b", changes, re.M)
+if reviewed not in entries:
+    entries.insert(0, reviewed)
 summaries = {
+    "0.5.1": "Use <code>trim --trim-imports</code> to remove redundant direct imports after declaration selection. The full result must pass the kernel gate.",
+    "0.5.0": "Check declarations inside nested <code>open</code>, <code>omit</code> and <code>set_option</code> commands.",
     "0.4.1": "Made root-package analysis the default for <code>report --fast</code>. Use <code>--no-root-analysis</code> to select the previous implementation.",
     "0.4.0": "Added <code>--root-analysis</code> as an option for fast reports.",
     "0.3.1": "Allowed <code>trim</code> to remove unused definitions marked <code>@[inline]</code>, <code>@[expose]</code> or <code>@[specialize]</code> when the other checks pass.",
@@ -446,7 +459,7 @@ for ver in entries:
         note = "CHANGELOG.md"
     updates.append((link(REPO + "/tree/v" + ver, "v" + ver),
                     f'<p>{summaries[ver]}</p><p>{cite("Changelog ↗" if note == "CHANGELOG.md" else "Release notes ↗", note)}</p>'))
-full_log = (cite("Full changelog ↗", "CHANGELOG.md") if version == reviewed
+full_log = (cite("Full changelog ↗", "CHANGELOG.md") if version == prior
             else link(REPO + "/releases", "All releases ↗"))
 article("changelog", "Release history", "Changelog",
         f'Current release · {link(REPO + "/releases/tag/v" + version, "v" + version)} · {full_log}', updates)
