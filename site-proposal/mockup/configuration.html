@@ -11,6 +11,8 @@
 <main id="main" class="article">
 <nav class="local" aria-label="Docs"><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></nav>
 <div class="hero"><div class="tag">Documentation</div><h1>Configuration</h1><p class="lead">Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to <code>--keep</code>.</p></div>
+<section id="redundant-imports">
+<div><h2>Redundant imports</h2><p>Add <code>--trim-imports</code> to the default trim command to check redundant direct imports. The full project is checked after deletion. This can require an extra rebuild.</p></div></section>
 <section id="multiple-theorems">
 <div><h2>Multiple theorems</h2><p>Repeat <code>--target</code> for each theorem. If the Lean package is in a subdirectory, pass its path with <code>--subdir</code>. For a Git URL, append <code>@</code> and the commit hash in hexadecimal.</p>
     <div class="block"><div class="bar">Shell
@@ -28,13 +30,13 @@ Namespace.publicDef</pre></div>
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt</pre></div></div></section>
 <section id="time-memory-and-disk">
-<div><h2>Time, memory and disk</h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/6cbf69c25ad8a6162039bc4feacbabb77cf4a44d/README.md#install-and-commands">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/6cbf69c25ad8a6162039bc4feacbabb77cf4a44d/README.md#status-and-limits">36 GiB RSS</a>.</p>
+<div><h2>Time, memory and disk</h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#status-and-limits">36 GiB RSS</a>.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
     <dt>--memory-gib</dt><dd>Set the memory budget in GiB.</dd>
     <dt>--max-seconds</dt><dd>Bound the run time in seconds.</dd>
     <dt>--cache-dir</dt><dd>Share a stable cache directory across runs.</dd>
     <dt>--max-run-bytes</dt><dd>Limit the drop in free disk space, including writes by other processes.</dd></dl>
-    <p><a href="https://github.com/obartra/proof-reducer/blob/6cbf69c25ad8a6162039bc4feacbabb77cf4a44d/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
 <section id="interrupted-runs">
 <div><h2>Interrupted runs</h2><p>Keep the entire <code>&lt;out&gt;.proof-reducer</code> directory, including <code>checkpoint.json</code>. Repeat the original command with <code>--resume</code> and the same <code>--out</code> path, even if the output symlink doesn’t exist yet. For the keep-file example, run</p>
     <div class="block"><div class="bar">Shell
@@ -44,7 +46,7 @@ Namespace.publicDef</pre></div>
     <div class="actions"><a href="limits.html">Resource limits →</a></div></div></section>
 </main>
 <footer><div><strong>proof-reducer</strong>
-<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.4.1">v0.4.1</a>
-<a href="https://github.com/obartra/proof-reducer/blob/6cbf69c25ad8a6162039bc4feacbabb77cf4a44d/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a><span>By <a href="https://github.com/obartra">Oscar Bartra</a></span></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.5.1">v0.5.1</a>
+<a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
 </body>
 </html>
