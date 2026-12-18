@@ -397,6 +397,7 @@ def execute(pipeline, baseline, analysis, out):
     # Leave enough wall budget for the complete final stock gate and reporting.
     reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
                           for r in trusted.get('kernel_replay',[]))*1.5 + 120)
+    import_edits=[]; import_batch=None
     def attempt(ids):
         nonlocal builds,last,inventory_expected
         ids = closed_removals(ids,universe,edges)
@@ -408,7 +409,7 @@ def execute(pipeline, baseline, analysis, out):
         atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
         atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
                command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
-        edit_state(candidate,candidate_paths,sources,es,out/'held')
+        edit_state(candidate,candidate_paths,sources,[*es,*import_edits],out/'held')
         _,current,_,_=adapter.discover(candidate)
         started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids))
         try:
@@ -447,9 +448,34 @@ def execute(pipeline, baseline, analysis, out):
             raise ValueError('merged final source selection failed its build')
     selected=edits_for(mapping,accepted);all_edits=[*cuts,*selected]
     validate_selection(mapping, accepted, only, cuts)
+    if getattr(pipeline.args,'trim_imports',False):
+        from .import_trim import plan_batch, verify_batch
+        files={m:str(candidate_paths[m]) for m in sorted(modules)}
+        request=out/'import-request.json'; output=out/'import-headers.json'
+        atomic(request,list(files.values()))
+        inputs={m:candidate_paths[m].read_bytes() for m in files}
+        runner.run('parse-import-headers',['lake','env','lean','--run',
+            str(Path(__file__).with_name('ImportHeaders.lean')),str(request),str(output)],candidate)
+        rows=load(output)
+        if [r['file'] for r in rows]!=list(files.values()):
+            raise ValueError('import parser file coverage differs')
+        headers=dict(zip(files,rows,strict=True))
+        by_module=defaultdict(list)
+        for edit in selected:by_module[edit.module].append(edit)
+        for m,h in headers.items():
+            end=max((e['end'] for e in h['imports']),default=0)
+            if (inputs[m]!=overlay(sources[m],by_module[m]) or
+                    inputs[m]!=candidate_paths[m].read_bytes() or
+                    any(e.start<end for e in by_module[m])):
+                raise ValueError('import header input differs from frozen source plan')
+        import_batch=plan_batch(headers,index,inputs)
+        atomic(out/'import-plan.json',import_batch)
+        import_edits=[Edit(c['module'],c['start'],c['end'],()) for c in import_batch['cuts']]
+        if import_edits and not attempt(accepted):
+            raise ValueError('import batch failed its source build')
     expected_source=dict(plan['source_manifest'])
     grouped=defaultdict(list)
-    for edit in all_edits:grouped[edit.module].append(edit)
+    for edit in [*all_edits,*import_edits]:grouped[edit.module].append(edit)
     for module,es in grouped.items():
         relative=plan['paths'][module]
         if any(e.whole for e in es):expected_source.pop(relative,None)
@@ -466,6 +492,7 @@ def execute(pipeline, baseline, analysis, out):
     _,current,_,_=adapter.discover(candidate)
     artifacts=emitted_artifacts(candidate,current,out/'emitted-artifacts.json')
     actual=adapter.index(candidate,current)
+    if import_batch is not None:verify_batch(import_batch,actual)
     audit=check(before,actual,all_edits,expected)
     owners=target_owners(actual,pipeline.args.target,(plan['config'] or {}).get('challenge_module'))
     gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
@@ -478,6 +505,10 @@ def execute(pipeline, baseline, analysis, out):
         rebuild_difference_vs_single_candidate_reference=len(universe)+(not trials[0]['passed'])-len(trials),
         reference_note='Counterfactual initial failed batch plus one build per source command; not a measured timing comparison. Whole-module cuts are fixed by this declaration-batch selection.',
         acceptance='Build recovery is provisional; only this complete fresh final gate accepts the result.')
+    if import_batch is not None:
+        gate['import_trimming']=dict(policy=import_batch['policy'],ordered_imports_verified=True,
+            explicit_before=import_batch['explicit_before'],explicit_after=import_batch['explicit_after'],
+            plan_sha256=sha(out/'import-plan.json'))
     atomic(out/'batch-recovery.json',batch_stats)
     gate.update(merged_strategy=dict(planning_only_subtraction=subtraction,source_rebuilds=len(trials),
                 failure_aware_batching=batch_stats,
@@ -515,6 +546,7 @@ def execute(pipeline, baseline, analysis, out):
            scope='source commands; generated co-removals remain in the full inventory audit'))
     atomic(out/'plan.json',dict(edits=[asdict(e) for e in all_edits],strategy='merged',
            only=only,category_policy=CATEGORY_POLICY,
+           import_edits=[asdict(e) for e in import_edits],
            source_command_ids=sorted(accepted),analysis_sha256=sha(analysis/'plan.json')))
     files=manifest(candidate)
     for reserved in ('report.md','report.json'):files.pop(reserved,None)
