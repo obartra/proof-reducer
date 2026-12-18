@@ -2,7 +2,7 @@
 
 Status: bounded project pruning complete; both new results passed the unchanged kernel gate. Consolidation follows the independent result audits and explicit report of steps 1–4.
 
-Branch `codex/stage1-reference-pruning` is stacked on PR #7 at `5864bb4`.
+Branch `dev/stage1-reference-pruning` is stacked on PR #7 at `5864bb4`.
 Initial implementation `32957b6`, recovery `59a022c`, generated-family correction `5fbabc7`, and resource recovery `7016bd8`
 reuse both retained built closure baselines and frozen cones. No project baseline build, merge, paid resource, system swap change or
 other user's job termination is authorized or performed. One local proof job

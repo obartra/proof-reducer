@@ -1,6 +1,6 @@
 # RH archive: permanently retired
 
-On 2026-12-11, Os authorized erasing the archive checkpoints, receipts and
+On 2026-12-11, the maintainer authorized erasing the archive checkpoints, receipts and
 workspaces. This work will not resume. The published R008 evidence bundle is
 retained locally and on the GitHub release; its rebuilt-kernel claim is
 unchanged. No completed full-baseline replay is claimed. A supported-pin
@@ -14,7 +14,7 @@ report records completed sets and actual free-space changes.
 
 # RH archive paused
 
-Paused 2026-12-10 00:15–00:20 UTC at Os's direction for v0.1 packaging.
+Paused 2026-12-10 00:15–00:20 UTC at the maintainer's direction for v0.1 packaging.
 All replay/component/class-B/profile controls are false. The launchd agent is
 unloaded and disabled; its bootstrap and all owned Lean/checker/caffeinate
 processes have exited. Checkpoints, receipts, immutable runtimes and results
@@ -34,7 +34,7 @@ S="$HOME/Library/Application Support/ProofReducer/rh-archive-1210-v10/rh-service
 "$S" status profile
 ```
 
-Resume baseline only, after Os resumes RH work and resource admission passes:
+Resume baseline only, after RH work resumes and resource admission passes:
 
 ```sh
 launchctl enable gui/$(id -u)/org.proofreducer.rharchive

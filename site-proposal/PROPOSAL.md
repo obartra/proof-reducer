@@ -222,7 +222,7 @@ Warm backgrounds and quiet rules separate long sections without enclosing every 
 
 **Accessibility and responsive review.** Target WCAG 2.2 AA with contrast of at least 4.5 to 1 for ordinary text and 3 to 1 for essential graphical controls. Use semantic headings, native links and buttons, visible focus, a skip link, text alternatives, scoped table headers and no motion. Follow the system theme until overridden. At narrow widths stack the diagram, method, labels and article steps. Test keyboard order, screen reader output, text spacing, high contrast, zoom and copy failure before production. The mockup was rendered from local files at 1440 and 390 CSS pixels in each mode, with additional overflow checks at 320. This is a layout review, not an accessibility certification.
 
-## Decisions for Os
+## Open decisions
 
 1. **Should the headline promise minimality?** Keep “Less source. Same theorem.” with the measured miss beside results. A global minimum exceeds the published claim.
 2. **When should certificate export get a primary action?** Keep manual verification prominent now. Promote export only when the documented CLI and a reproducible public bundle agree.

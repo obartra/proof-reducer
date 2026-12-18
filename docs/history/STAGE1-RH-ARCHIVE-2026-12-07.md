@@ -85,7 +85,7 @@ The migration receipts record 48,440,651,776 bytes free at 2026-12-06
 swap-ins and swap-outs since the boot preceding this interval. `.elan` is absent,
 and the Data volume has no local APFS snapshots. Current directory sizes and file-time
 evidence are retained under the run's `evidence` directory. They do not establish
-historical growth without a before inventory. An 8.34 GB Codex session file was
+historical growth without a before inventory. An 8.34 GB local session file was
 modified in that window, but timestamp-only scanning finds just 2,423,385 bytes
 of records dated within the window; its full size must not be attributed to it.
 No files were erased in this block. Internal free space at block start was
@@ -209,7 +209,7 @@ search path, rather than evaluating Lake configuration per reader batch.
 The derived reader preserves the dependency/record loop; its scheduled mode
 disables automatic import traversal because the complete module list is frozen.
 
-The first invocation was deliberately stopped by this agent after 85,718 modules
+The first invocation was deliberately stopped by the operator after 85,718 modules
 and 733,213 records. No checkpoint data was erased. A 4.33.1 generated-copy
 fixture then matched the streamed names and owners exactly against Lean's
 imported environment, including `demo.congr_simp` (53.121 seconds, sampled peak

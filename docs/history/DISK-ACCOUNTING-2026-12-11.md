@@ -132,8 +132,8 @@ These Mathlib figures are included in the workspace groups above, not additional
 | `stage1-runs/v02-1210/toolchains/lean-4.37.0-rc1-darwin_aarch64` | 3.497 | Current compiler fixture / published corpus pin |
 | `stage1-runs/v02-1210/toolchains/lean-4.36.0-darwin_aarch64` | 3.245 | Current compiler fixture / published corpus pin |
 | `stage1-runs/v01-validation-1213/lean-4.33.0-rc2-darwin_aarch64` | 2.867 | Current compiler fixture / published corpus pin |
-| `${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64` | 2.904 | Current fixtures and Nonvanishing |
-| `${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64` | 2.956 | Current fixtures, GRH and Batteries |
+| `${HOME}/proof-reducer/work/lean-4.34.1-darwin_aarch64` | 2.904 | Current fixtures and Nonvanishing |
+| `${HOME}/proof-reducer/work/lean-4.35.0-darwin_aarch64` | 2.956 | Current fixtures, GRH and Batteries |
 
 No installed SDK pin is wholly unneeded once published-result reproduction and shelved A005 are included. SDK installers are duplicates: official archives can be downloaded and SHA-256 verified again, usually within 1–10 minutes (network-dependent estimate). The leaner source’s 4.30.0-rc2 declaration does not imply that another SDK was installed.
 
@@ -156,7 +156,7 @@ At the previous late-module rate of 67 modules/hour, remaining replay alone woul
 
 ## Erase proposal — no execution
 
-All sets require Os’s explicit `erase`. They preserve source, current results, verified baselines, caches/records unless a named exception below says otherwise. Kept setup state and symlinks were audited; referenced older workspaces are held back. The v2 allowlist additionally excludes every preserved-workspace-record subtree.
+All sets require the maintainer's explicit `erase`. They preserve source, current results, verified baselines, caches/records unless a named exception below says otherwise. Kept setup state and symlinks were audited; referenced older workspaces are held back. The v2 allowlist additionally excludes every preserved-workspace-record subtree.
 
 | Tier / set | Paths | Unique inode allocation upper GB | Scope / regeneration cost |
 |---|---:|---:|---|
@@ -205,7 +205,7 @@ No approved erase has occurred, so the measured erase gain for this block is **0
 
 ## Subsequent approved cleanup
 
-Os later authorized the proposed tiers and permanent retirement of the raw
+The maintainer later authorized the proposed tiers and permanent retirement of the raw
 archive work. The [completed erase report](ERASE-2026-12-11.md) supersedes
 the proposal-only status above and records real free space per set. This
 original morning inventory remains an unchanged measurement snapshot.

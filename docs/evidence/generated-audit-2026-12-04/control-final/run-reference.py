@@ -27,7 +27,7 @@ if spec.get('class_a_reserve_seconds'):
 env = dict(os.environ)
 for k in ('ELAN_TOOLCHAIN', 'LEAN_PATH', 'LEAN_SYSROOT', 'VIRTUAL_ENV', 'STAGE1_DISPOSABLE_FIXTURE'):
     env.pop(k, None)
-env.update(PATH=str(__import__('pathlib').Path.home()) + '/Documents/Codex/2026-11-30/new-chat/work/lean-' + spec['version'] + '-darwin_aarch64/bin:/opt/homebrew/bin:/usr/bin:/bin', LEAN_NUM_THREADS=str(spec.get('lean_threads', 2)), STAGE1_MIN_FREE_BYTES='15000000000', GIT_CONFIG_GLOBAL='/dev/null', STAGE1_STREAM_CACHE=str(__import__('pathlib').Path.home()) + '/stage1-runs/overnight-1201/native-helper-cache')
+env.update(PATH=str(__import__('pathlib').Path.home()) + '/proof-reducer/work/lean-' + spec['version'] + '-darwin_aarch64/bin:/opt/homebrew/bin:/usr/bin:/bin', LEAN_NUM_THREADS=str(spec.get('lean_threads', 2)), STAGE1_MIN_FREE_BYTES='15000000000', GIT_CONFIG_GLOBAL='/dev/null', STAGE1_STREAM_CACHE=str(__import__('pathlib').Path.home()) + '/stage1-runs/overnight-1201/native-helper-cache')
 
 def free():
     v = os.statvfs(F)

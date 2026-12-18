@@ -1,6 +1,6 @@
 # Planned v0.3.2 wrapper support
 
-Design only. Os explicitly deferred implementation until Phase 3 closes. No parser, planner, gate or default is changed by this document.
+Design only. The maintainer explicitly deferred implementation until Phase 3 closes. No parser, planner, gate or default is changed by this document.
 
 The target is one general rule for contextual `open … in`, `omit … in` and `set_option … in` commands. In the fixed Zeta recall protocol, nineteen wrappers (seven open, six omit, six set_option) remain protected. They keep twenty-five supporting declarations through the reference fixed point. The target is therefore 44 names; the accepted command count and savings must be measured rather than promised. Two unresolved lexical field-name matches and one local instance are outside this change.
 

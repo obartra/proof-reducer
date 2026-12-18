@@ -1,7 +1,7 @@
 {
   "axiom_audit": {
     "argv": [
-      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/lean",
+      "${HOME}/proof-reducer/work/lean-4.34.1-darwin_aarch64/bin/lean",
       "--run",
       "${HOME}/repos/proof-reducer-stage2-folding/stage1/Native.lean",
       "analyze",
@@ -31,7 +31,7 @@
       "module": "F",
       "replay": {
         "argv": [
-          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.34.1-darwin_aarch64/bin/leanchecker",
+          "${HOME}/proof-reducer/work/lean-4.34.1-darwin_aarch64/bin/leanchecker",
           "--fresh",
           "F"
         ],

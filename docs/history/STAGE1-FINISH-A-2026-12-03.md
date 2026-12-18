@@ -1,6 +1,6 @@
 # Stage 1 PR D — finish class A, explain class C
 
-**2,102 additional Nonvanishing class A commands removed; 87 retained, with individual necessity unresolved.** The complete unchanged kernel-tier gate and independent source/inventory checks passed. `nonvanishing-current` points to `${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/result`. Readable GRH is unchanged. Branch `codex/stage1-finish-a` stacks on open PR #8 (`d17ead3`); no merge, project baseline rebuild, new cone computation or paid resource.
+**2,102 additional Nonvanishing class A commands removed; 87 retained, with individual necessity unresolved.** The complete unchanged kernel-tier gate and independent source/inventory checks passed. `nonvanishing-current` points to `${HOME}/stage1-runs/finish-a-1203/nonvanishing-recovered-a/result`. Readable GRH is unchanged. Branch `dev/stage1-finish-a` stacks on open PR #8 (`d17ead3`); no merge, project baseline rebuild, new cone computation or paid resource.
 
 ## Closure results
 

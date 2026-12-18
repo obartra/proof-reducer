@@ -87,18 +87,18 @@ planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:55.3673308Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:55.3697946Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:55.3698505Z ##[group]Fetching the repository
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:55.3703975Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +621a58d410ba30b9f71a355c21cfffd9148e5a93:refs/remotes/origin/codex/stage1-generated-audit
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:55.3703975Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +621a58d410ba30b9f71a355c21cfffd9148e5a93:refs/remotes/origin/dev/stage1-generated-audit
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.4298259Z From https://github.com/obartra/proof-reducer
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.4303481Z  * [new ref]         621a58d410ba30b9f71a355c21cfffd9148e5a93 -> origin/codex/stage1-generated-audit
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.4303481Z  * [new ref]         621a58d410ba30b9f71a355c21cfffd9148e5a93 -> origin/dev/stage1-generated-audit
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.4313508Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.4314080Z ##[group]Determining the checkout info
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.4314664Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.4315066Z [command]/usr/bin/git sparse-checkout disable
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.5225250Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.5632660Z ##[group]Checking out the ref
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.5633505Z [command]/usr/bin/git checkout --progress --force -B codex/stage1-generated-audit refs/remotes/origin/codex/stage1-generated-audit
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.9621497Z Switched to a new branch 'codex/stage1-generated-audit'
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.9647150Z branch 'codex/stage1-generated-audit' set up to track 'origin/codex/stage1-generated-audit'.
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.5633505Z [command]/usr/bin/git checkout --progress --force -B dev/stage1-generated-audit refs/remotes/origin/dev/stage1-generated-audit
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.9621497Z Switched to a new branch 'dev/stage1-generated-audit'
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.9647150Z branch 'dev/stage1-generated-audit' set up to track 'origin/dev/stage1-generated-audit'.
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.9677093Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.9718055Z [command]/usr/bin/git log -1 --format=%H
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-04T17:23:59.9738943Z 621a58d410ba30b9f71a355c21cfffd9148e5a93

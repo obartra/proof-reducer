@@ -167,8 +167,8 @@ projection. Rebind its paths and resource assumptions before reuse. The
 December 1 work block has explicit user authorization for both retained-project
 kernel trims at $0, with a 15 GB free-space floor, 36 GiB aggregate job RSS and
 no allocated-size cap. Current approvals, retained paths and measured results
-are in [the work log](../docs/history/WORKLOG-2026-12-01.md) and
-[handoff](../docs/history/HANDOFF_STAGE1.md). Large-project GRH Comparator runs remain
+are in the work log and
+handoff. Large-project GRH Comparator runs remain
 excluded because upstream calls for about 64 GB and Linux; the small full-tier
 CI fixtures are separate. See the [upstream instructions](https://github.com/lsernau/grh-lean/blob/72fead1/grh/README.md).
 

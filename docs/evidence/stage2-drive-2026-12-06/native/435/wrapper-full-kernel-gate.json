@@ -1,7 +1,7 @@
 {
   "axiom_audit": {
     "argv": [
-      "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+      "${HOME}/proof-reducer/work/lean-4.35.0-darwin_aarch64/bin/lean",
       "--run",
       "${HOME}/repos/proof-reducer-stage2-folding/stage1/Native.lean",
       "analyze",
@@ -22,7 +22,7 @@
   "build": [
     {
       "argv": [
-        "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/lean",
+        "${HOME}/proof-reducer/work/lean-4.35.0-darwin_aarch64/bin/lean",
         "--root=${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-435/stage2-native-lln3zwvk/wrapper-after",
         "-o",
         "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-435/stage2-native-lln3zwvk/wrapper-after/.lake/build/lib/lean/F.olean",
@@ -59,7 +59,7 @@
       },
       "export_receipt": {
         "argv": [
-          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/leanexport",
+          "${HOME}/proof-reducer/work/lean-4.35.0-darwin_aarch64/bin/leanexport",
           "F",
           "--",
           "AliasFixture.goal",
@@ -119,7 +119,7 @@
       "module": "F",
       "replay": {
         "argv": [
-          "${HOME}/Documents/Codex/2026-11-30/new-chat/work/lean-4.35.0-darwin_aarch64/bin/leanchecker",
+          "${HOME}/proof-reducer/work/lean-4.35.0-darwin_aarch64/bin/leanchecker",
           "--silent",
           "--from-export",
           "${RUN_VOLUME}/proof-reducer/stage1-migration-20261206/native-controls-435/stage2-native-lln3zwvk/evidence/000005-solution-export.jsonl"

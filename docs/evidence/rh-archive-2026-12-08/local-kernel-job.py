@@ -12,7 +12,7 @@ r = ArchiveRunner(e, 2400)
 r.rss_limit_kib = 32 * 1024 * 1024
 results = []
 for pin in ['4.35.0', '4.34.1', '4.33.1']:
-    t = Path(str(__import__('os').environ.get('STAGE1_EXTERNAL_VOLUME', '/__RUN_VOLUME__')) + '/cold-2026-11-30/lean-4.33.1-darwin_aarch64') if pin == '4.33.1' else Path(str(__import__('pathlib').Path.home()) + '/Documents/Codex/2026-11-30/new-chat/work/lean-' + pin + '-darwin_aarch64')
+    t = Path(str(__import__('os').environ.get('STAGE1_EXTERNAL_VOLUME', '/__RUN_VOLUME__')) + '/cold-2026-11-30/lean-4.33.1-darwin_aarch64') if pin == '4.33.1' else Path(str(__import__('pathlib').Path.home()) + '/proof-reducer/work/lean-' + pin + '-darwin_aarch64')
     os.environ.update(PATH=str(t / 'bin') + ':/opt/homebrew/bin:/usr/bin:/bin', LEAN_SYSROOT=str(t), LEAN_NUM_THREADS='1', STAGE1_FIXTURE_PIN='leanprover/lean4:v' + pin, STAGE1_FIXTURE_TIER='kernel', STAGE1_STREAM_CACHE=str(__import__('os').environ.get('STAGE1_EXTERNAL_VOLUME', '/__RUN_VOLUME__')) + '/stage1-runs/overnight-1201/native-helper-cache')
     os.environ.pop('ELAN_TOOLCHAIN', None)
     os.environ.pop('LEAN_PATH', None)

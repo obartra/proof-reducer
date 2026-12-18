@@ -21,7 +21,7 @@ launchctl bootout "gui/$(id -u)/org.proofreducer.rharchive"
 Block in progress. Requested filename is 2026-12-11; actual block starts
 2026-12-09 08:02:11 UTC (09:02 Madrid), with an eight-hour deadline 16:02:11 UTC.
 Draft [PR #19](https://github.com/obartra/proof-reducer-dev/pull/19), source branch
-`codex/stage1-rh-throughput`, stacks on #18 head
+`dev/stage1-rh-throughput`, stacks on #18 head
 `87d8288b`. Runtime-v8 is active after a completed transaction boundary;
 A005 and baseline replay continue. B's corrected canary is aborted and disabled.
 No compiler unit was interrupted for the upgrade. No release publication, merge,
@@ -380,7 +380,7 @@ matches its launch-bound compiled hash. This is a resource failure, not a kernel
 rejection or a missing/deleted candidate artifact. Original failures and stdout
 remain preserved in the records; no failed receipt was converted into a pass.
 
-Os raised `kern.maxvnodes` to 524,288; the value was independently checked.
+The maintainer raised `kern.maxvnodes` to 524,288; the value was independently checked.
 Runtime-v7 (source 547c12a) adds vnode admission based on available reusable plus
 unallocated capacity, a 30,000-entry margin and per-candidate import-context
 reserve. The independent watchdog stops candidate work below 20,000 available
@@ -643,7 +643,7 @@ before the 16:02:11 block deadline; persistent services will remain running.
 
 ## Closeout at next-block handoff
 
-Os started the next block at 15:35:42 UTC; its start checkpoint was 15:36:24 UTC.
+The maintainer started the next block at 15:35:42 UTC; its start checkpoint was 15:36:24 UTC.
 This closes the previous model block before the planned 15:45 check without
 stopping the persistent services. Baseline replay is 7,244/146,440
 (+712 from the 08:02 checkpoint); A005 is 89/93 rebuilt receipts, 93/93 source

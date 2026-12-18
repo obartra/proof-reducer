@@ -45,7 +45,7 @@ def execute(cmd, env, label, out=None, timeout=600):
     return row
 
 def environment(version):
-    t = pathlib.Path(str(__import__('pathlib').Path.home()) + '/Documents/Codex/2026-11-30/new-chat/work') / ('lean-' + version + '-darwin_aarch64')
+    t = pathlib.Path(__import__('os').environ.get('PROOF_REDUCER_TOOLCHAINS', str(__import__('pathlib').Path.home()) + '/proof-reducer/work')) / ('lean-' + version + '-darwin_aarch64')
     c = G / ('cache-' + version)
     c.mkdir(exist_ok=True)
     env = dict(os.environ)

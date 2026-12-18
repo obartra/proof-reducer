@@ -31,7 +31,7 @@ The experimental SardMoreira patches save 7,442 / 43,385 whole-package tokens
 are 3,823 → 3,235 across 23 files; closure lines are 3,513 → 3,116 across
 19 files. [Same-counter source metrics](evidence/unattended-sard-source-scope-metrics.json).
 
-The current gate is revision 6, following Os's proof-irrelevance decision.
+The current gate is revision 6, following the maintainer's proof-irrelevance decision.
 Exact type/body identity covers root-package target dependencies and helpers
 whose types are not propositions. Proof declarations may change type, body or
 owner, or disappear, only with kernel proposition certificates for every
@@ -116,7 +116,7 @@ The original RH archive's source-constant module analysis found an 8.35% token u
 
 [COMPARISON](COMPARISON.md) measures leaner and `#show_unused` on the same retained unpruned target closures. Leaner reported 522 zeta23 and 63 Batteries findings; its unmodified deletion outputs failed to build on both inputs. `#show_unused` found 162 Batteries warnings, including all 13 names accepted by this tool, and zero in the zeta23 root wrapper file. Its file-local warning analysis is not a whole-library minimizer. This comparison covers two inputs and does not establish a general tool ranking.
 
-Current-main outreach is reported separately: [SardMoreira](outreach/sardmoreira.md) and [riemann-hypothesis](outreach/riemann-hypothesis.md). Diagnostic candidates, time-admission withdrawals and failed baselines are not counted as accepted removals. A short-budget SardMoreira run accepted no deletions because no deletion rebuild was admitted. Its corrective default-budget run (R010) completed unattended: 68 commands, 576 lines and 7,237 tokens removed (16.68% of original-package tokens), exported as two directory patches with both final project and fully patched input at kernel tier. Fifty rebuilds were used; 39 of the sweep's 46 withdrawn proposals were later accepted by the reference fixpoint. The RH cache hook could not find the supported Python interpreter despite the CLI using Python 3.13; automatic source fallback exhausted the selected budget. A generic launcher fix and child-process regression address interpreter propagation; they do not retroactively pass the corpus.
+Current-main reruns on SardMoreira and riemann-hypothesis are summarized in [results](RESULTS.md). Diagnostic candidates, time-admission withdrawals and failed baselines are not counted as accepted removals. A short-budget SardMoreira run accepted no deletions because no deletion rebuild was admitted. Its corrective default-budget run (R010) completed unattended: 68 commands, 576 lines and 7,237 tokens removed (16.68% of original-package tokens), exported as two directory patches with both final project and fully patched input at kernel tier. Fifty rebuilds were used; 39 of the sweep's 46 withdrawn proposals were later accepted by the reference fixpoint. The RH cache hook could not find the supported Python interpreter despite the CLI using Python 3.13; automatic source fallback exhausted the selected budget. A generic launcher fix and child-process regression address interpreter propagation; they do not retroactively pass the corpus.
 
 ## Limits
 

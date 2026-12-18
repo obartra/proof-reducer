@@ -87,18 +87,18 @@ planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:47.0941551Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:47.0967323Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:47.0969785Z ##[group]Fetching the repository
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:47.0981173Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +39bbb3b26c50beb0eb365500b14e084fd878b98b:refs/remotes/origin/codex/stage2-folding
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:47.0981173Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +39bbb3b26c50beb0eb365500b14e084fd878b98b:refs/remotes/origin/dev/stage2-folding
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9815932Z From https://github.com/obartra/proof-reducer
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9818678Z  * [new ref]         39bbb3b26c50beb0eb365500b14e084fd878b98b -> origin/codex/stage2-folding
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9818678Z  * [new ref]         39bbb3b26c50beb0eb365500b14e084fd878b98b -> origin/dev/stage2-folding
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9826752Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9829103Z ##[group]Determining the checkout info
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9832263Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9835588Z [command]/usr/bin/git sparse-checkout disable
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9891958Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9932560Z ##[group]Checking out the ref
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9935393Z [command]/usr/bin/git checkout --progress --force -B codex/stage2-folding refs/remotes/origin/codex/stage2-folding
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:51.6176524Z Switched to a new branch 'codex/stage2-folding'
-planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:51.6200238Z branch 'codex/stage2-folding' set up to track 'origin/codex/stage2-folding'.
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:50.9935393Z [command]/usr/bin/git checkout --progress --force -B dev/stage2-folding refs/remotes/origin/dev/stage2-folding
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:51.6176524Z Switched to a new branch 'dev/stage2-folding'
+planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:51.6200238Z branch 'dev/stage2-folding' set up to track 'origin/dev/stage2-folding'.
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:51.6245619Z ##[endgroup]
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:51.6321158Z [command]/usr/bin/git log -1 --format=%H
 planner	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-05T19:32:51.6354032Z 39bbb3b26c50beb0eb365500b14e084fd878b98b

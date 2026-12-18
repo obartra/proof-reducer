@@ -245,7 +245,6 @@ package/release publication or paid service occurred. PR 21 is a draft on PR 20.
 
 ## Local checks
 
-The [local CI skill](${HOME}/.codex/skills/ci/SKILL.md) was applied.
 249pure tests: 242 passed, 7 native opt-in skips (2.373 s). Frozen runtime-v03
 ce54eb8 native end-to-end: 11 tests per pin passed—4.33.0-rc2 Lean config 69.890 s;
 4.35.0 Lean config 72.374 s;4.34.1 TOML 56.744 s. Fixtures cover unrelated modules,

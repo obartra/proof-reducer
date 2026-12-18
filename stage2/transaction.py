@@ -26,7 +26,7 @@ class WrapperBindingError(ValueError):
     """The rewritten callee did not bind at its exact inserted source span."""
 
 def environment(root, version):
-    tool = pathlib.Path(str(__import__('pathlib').Path.home()) + '/Documents/Codex/2026-11-30/new-chat/work') / ('lean-' + version + '-darwin_aarch64')
+    tool = pathlib.Path(__import__('os').environ.get('PROOF_REDUCER_TOOLCHAINS', str(__import__('pathlib').Path.home()) + '/proof-reducer/work')) / ('lean-' + version + '-darwin_aarch64')
     os.environ.update(PATH=str(tool / 'bin') + ':/opt/homebrew/bin:/usr/bin:/bin', LEAN_SYSROOT=str(tool), LEAN_NUM_THREADS='2', GIT_CONFIG_GLOBAL='/dev/null')
     os.environ.pop('ELAN_TOOLCHAIN', None)
     os.environ['LEAN_PATH'] = ':'.join([str(root / '.lake/build/lib/lean'), *[str(p) for p in sorted((root / '.lake/packages').glob('*/.lake/build/lib/lean'))], str(tool / 'lib/lean')])

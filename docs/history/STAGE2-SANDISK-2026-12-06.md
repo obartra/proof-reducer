@@ -2,7 +2,7 @@
 
 The verified drive copy is active. `~/stage1-runs` points to `${RUN_VOLUME}/stage1-runs`; the original tree is `${HOME}/stage1-runs.internal-20261206`. The original `${HOME}/stage2-runs` remains intact. Active Stage 2 launches select `${RUN_VOLUME}/stage2-runs` and require this mounted UUID: `D0DCBEDE-E931-47B9-8A61-95E5E535EC06`. No internal payload was erased.
 
-Owners are enabled. Existing own folders (216,652 entries) and all copied entries (6,287,656) are `os:staff`; no chown was needed. The 19 cable-log events were reviewed: five iPhone events and fourteen MagSafe power events; none involved this drive. Os's acceptance rule treats the stopped one-hour validation as PASS. The original validation receipt is unchanged.
+Owners are enabled. Existing own folders (216,652 entries) and all copied entries (6,287,656) are `os:staff`; no chown was needed. The 19 cable-log events were reviewed: five iPhone events and fourteen MagSafe power events; none involved this drive. the maintainer's acceptance rule treats the stopped one-hour validation as PASS. The original validation receipt is unchanged.
 
 | Copied tree | Regular files | Logical bytes |
 | --- | ---: | ---: |
@@ -27,7 +27,7 @@ The external hard floor is 60 GB, internal hard floor 15 GB, with the existing 1
 
 ## Internal duplicate erase proposal — not executed
 
-Every row below is inside `${HOME}/stage1-runs.internal-20261206` and has its verified copy at the same relative path under `${RUN_VOLUME}/stage1-runs`. The whole renamed tree is duplicated; it includes the old copies of baselines, published results, caches, receipts and evidence. Keep the active drive copies. Real reclaim is unmeasured because APFS blocks can be shared elsewhere. No row will be erased without Os's explicit erase instruction. Symlink rows mean the link node itself, never its target.
+Every row below is inside `${HOME}/stage1-runs.internal-20261206` and has its verified copy at the same relative path under `${RUN_VOLUME}/stage1-runs`. The whole renamed tree is duplicated; it includes the old copies of baselines, published results, caches, receipts and evidence. Keep the active drive copies. Real reclaim is unmeasured because APFS blocks can be shared elsewhere. No row will be erased without the maintainer's explicit erase instruction. Symlink rows mean the link node itself, never its target.
 
 | Relative path in internal backup | Regular files | Logical bytes |
 | --- | ---: | ---: |

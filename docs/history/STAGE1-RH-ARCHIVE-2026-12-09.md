@@ -1,6 +1,6 @@
 # RH archive: scoped replay and rebuilt-kernel publication
 
-Report filename follows Os's requested date. Actual block: **2026-12-08
+Report filename follows the requested date. Actual block: **2026-12-08
 07:46:18–15:46:18 UTC**; heavy work stops at 15:41:18 UTC. Heavy work is stopped and checkpointed. [Stacked PR #17](https://github.com/obartra/proof-reducer-dev/pull/17)
 is based on #16 head `e4cb11b2b741eb9fb3e230417e8a131d3aba4421`.
 No merge, paid service, hosted CI or internal erase.
