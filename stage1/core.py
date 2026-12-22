@@ -129,15 +129,58 @@ def plan(index, commands, cone, source, roots, editable):
     ], reasons
 
 
-def overlay(original, edits):
-    tail = len(original)
-    data = original
-    for edit in sorted(edits, key=lambda e: e.start, reverse=True):
-        if not 0 <= edit.start < edit.end <= tail:
+def deletion_ranges(source, edits):
+    """Coalesce deleted command lines and compact only their adjoining gaps."""
+    spans = []
+    tail = 0
+    for edit in sorted(edits, key=lambda e: e.start):
+        start, end = edit.start, edit.end
+        if not tail <= start < end <= len(source):
             raise ValueError("overlapping or invalid native command spans")
-        data = data[:edit.start] + data[edit.end:]
-        tail = edit.start
-    return data
+        tail = end
+        # Never consume an adjacent comment or a surviving same-line token.
+        left = source.rfind(b"\n", 0, start) + 1
+        right = source.find(b"\n", end - 1)
+        right = len(source) if right < 0 else right + 1
+        if source[left:start].strip(b" \t") or source[end:right].strip(b" \t\r\n"):
+            spans.append((start, end, False))
+            continue
+        if spans and spans[-1][2] and not source[spans[-1][1]:left].strip(b" \t\r\n"):
+            left = spans.pop()[0]
+        spans.append((left, right, True))
+
+    for start, end, full in spans:
+        if full:
+            line_start, line_end = start, end
+            while start:
+                prev = source.rfind(b"\n", 0, start - 1) + 1
+                if source[prev:start].strip(b" \t\r\n"):
+                    break
+                start = prev
+            # Keep one original blank line between surviving commands, never
+            # introduce one, and leave all unrelated whitespace untouched.
+            while end < len(source):
+                stop = source.find(b"\n", end)
+                stop = len(source) if stop < 0 else stop + 1
+                if source[end:stop].strip(b" \t\r\n"):
+                    break
+                end = stop
+            if start and end < len(source):
+                if start < line_start:
+                    start = source.index(b"\n", start) + 1
+                elif end > line_end:
+                    end = source.rfind(b"\n", line_end - 1, end - 1) + 1
+        yield start, end
+
+
+def overlay(original, edits):
+    pieces = []
+    cursor = 0
+    for start, end in deletion_ranges(original, edits):
+        pieces.append(original[cursor:start])
+        cursor = end
+    pieces.append(original[cursor:])
+    return b"".join(pieces)
 
 
 def recover(edits, attempt, checkpoint):

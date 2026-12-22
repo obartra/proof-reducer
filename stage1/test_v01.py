@@ -12,6 +12,68 @@ from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_cand
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
 
 class PackagingTests(unittest.TestCase):
+    def test_profile_defaults_and_flags(self):
+        from .v01 import main
+        for command, flags, expected in [
+            ('report', [], 'extract'), ('trim', [], 'extract'),
+            ('trim', ['--emit-patches','series'], 'cleanup'),
+            ('report', ['--profile','cleanup','--include','A'], 'cleanup'),
+            ('trim', ['--emit-patches','series','--profile','extract'], 'extract'),
+        ]:
+            with patch('stage1.v01.Pipeline') as pipeline:
+                main([command,'project','--out','out','--target','Demo','--profile',*flags])
+                args=pipeline.call_args.args[0]
+                self.assertEqual(args.selection,expected)
+                self.assertTrue(args.profile)
+
+    def test_keep_file_union(self):
+        from .profiles import project_keep
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'.proof-reducer-keep').write_text('# preserved\n_root_.A.x\nB.y\n')
+            self.assertEqual(project_keep(root,['B.y','C.z']),['A.x','B.y','C.z'])
+
+    def test_cleanup_decisions(self):
+        from .profiles import select
+        commands=[dict(id=i,anchors=[f'N{i}.f{i+11}'],module='A',path='A.lean',start=i,end=i+1)
+                  for i in range(20)]
+        commands.append(dict(id=20,anchors=['B.extra'],module='B',path='B.lean',start=0,end=1))
+        mapping=dict(commands=commands)
+        ids={0,1,20}
+        edges=[dict(consumer=20,producer=0)]
+        self.assertEqual(select(mapping,ids,edges,'extract')[0],ids)
+        self.assertEqual(select(mapping,ids,edges,'cleanup')[0],{1})
+        for item in ('B.extra','B'):
+            self.assertEqual(select(mapping,ids,edges,'cleanup',[item])[0],ids)
+        # Includes never override the filtered eligibility set.
+        self.assertEqual(select(mapping,{1},edges,'cleanup',['B'])[0],{1})
+        with self.assertRaises(ValueError):
+            select(mapping,ids,edges,'cleanup',['Missing'])
+        commands.pop(19)
+        self.assertFalse(select(mapping,ids,edges,'cleanup')[0])
+
+    def test_cleanup_does_not_opt_in_siblings(self):
+        from .profiles import select
+        mapping=dict(commands=[dict(id=1, anchors=['A.x','A.y'], module='A',
+                                    path='A.lean', start=0, end=2)])
+        self.assertEqual(select(mapping,{1},[],'cleanup',['A.x'])[0],set())
+        self.assertEqual(select(mapping,{1},[],'cleanup',['A.x','A.y'])[0],{1})
+
+    def test_mentions_only_label_candidates(self):
+        from .profiles import mentions
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'docs').mkdir()
+            (root/'README.md').write_text('Use A.x.\n')
+            (root/'docs/guide.md').write_text('see Demo.Part\n')
+            (root/'A.lean').write_text('def s := "/-! hidden -/"\n/-! See y here. -/\n')
+            rows=[dict(names=['A.x','A.y','hidden'],module='Demo.Part',selected=True)]
+            mentions(root,['README.md','docs/guide.md','A.lean'],rows)
+            self.assertEqual({m['match'] for m in rows[0]['mentions']},{'A.x','y','Demo.Part'})
+            self.assertEqual(rows[0]['mentions'][0]['quote'],'see Demo.Part')
+            self.assertTrue(rows[0]['selected'])
+
+
     def test_patch_revalidation_uses_the_inventory_certificates_baseline(self):
         """Generated helpers may differ between original and verified sources."""
         import shutil
@@ -547,6 +609,11 @@ class NativePipelineTests(unittest.TestCase):
         (source/'Fixture/A.lean').write_text('def needed : Nat := 0\ntheorem spare : True := .intro\n')
         (source/'Fixture/Extra.lean').write_text('def keepDependency : Nat := 7\ndef maintainerKept : Nat := keepDependency\ntheorem spareExtra : True := .intro\n')
         (source/'Fixture.lean').write_text('import Fixture.A\ntheorem used : needed = 0 := rfl\ntheorem spareRoot : True := .intro\n')
+        with (source/'Fixture.lean').open('a') as f:
+            for i in range(20):
+                f.write(f'theorem repeatProof{i} : True := .intro\n')
+        (source/'.proof-reducer-keep').write_text('repeatProof19\n')
+        (source/'README.md').write_text('Consider repeatProof0.\n')
         # Keep a separately compiled challenge with the same theorem name.
         with (source/'lakefile.toml').open('a') as cfg:cfg.write('[[lean_lib]]\nname = "Challenge"\n')
         (source/'Challenge.lean').write_text('import Fixture.A\naxiom used : needed = 0\n')
@@ -568,24 +635,30 @@ class NativePipelineTests(unittest.TestCase):
         self.assertFalse(review['input_edited']);self.assertIsNone(review['proposal_gate_tier'])
         self.assertEqual(before,manifest(source))
         out=root/'trimmed';patches=root/'patches'
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--emit-patches',str(patches)],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches)],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         if sys.platform=='darwin':
             warm=out.with_name(out.name+'.proof-reducer')/'passes/baseline-01/evidence/warm-baseline.json'
             self.assertTrue(warm.is_file(),'second command must COW-clone the shared exact baseline')
             self.assertTrue(json.loads(warm.read_text())['all_baseline_gates_rerun'])
         summary=json.loads((patches/'summary.json').read_text())
+        self.assertEqual(summary['profile'],'cleanup')
+        cleaned=(out/'Fixture.lean').read_text()
+        self.assertIn('spareRoot',cleaned)
+        self.assertNotIn('repeatProof0 ',cleaned)
+        self.assertIn('repeatProof19 ',cleaned)
+        self.assertIn("Maintainer's choice",(out/'report.md').read_text())
         self.assertEqual(summary['gate_tier'],'kernel');self.assertGreaterEqual(summary['patch_count'],2)
         for row in summary['patches']:
             subprocess.run(['git','apply','--check',str(patches/row['file'])],cwd=source,check=True)
         self.assertIn('maintainerKept',(out/'Fixture/Extra.lean').read_text())
         self.assertIn('keepDependency',(out/'Fixture/Extra.lean').read_text())
         self.assertEqual(before,manifest(source))
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         row=summary['patches'][0];patch_file=patches/row['file'];saved=patch_file.read_bytes()
         patch_file.write_bytes(saved+b'\n# tampered\n')
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
         self.assertNotEqual(run.returncode,0);self.assertIn('patch bytes changed',run.stderr)
         patch_file.write_bytes(saved)
         ordinary=root/'ordinary'

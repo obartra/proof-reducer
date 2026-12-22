@@ -14,6 +14,71 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_deletion_compacts_only_adjacent_gaps(self):
+        from .core import Edit, overlay
+        from .references import replay_hint_plan
+        for nl in (b"\n", b"\r\n"):
+            left = b"def a := 1" + nl
+            right = b"def b := 2" + nl
+            gone = [b"def x := 3", b"def y := 4"]
+            data = nl.join([left, b"  ", b"  " + gone[0], b"", gone[1], b"", b"", right])
+            edits = [Edit("M", data.index(x), data.index(x)+len(x), ()) for x in gone]
+            result = overlay(data, reversed(edits))
+            self.assertEqual(result, left + nl + right)
+            self.assertEqual(replay_hint_plan(data, "M", edits, []), result)
+            self.assertNotIn(nl*3, result)
+            original = iter(data.splitlines(keepends=True))
+            for line in result.splitlines(keepends=True):
+                self.assertIn(line, original)
+            self.assertEqual(overlay(data, []), data)
+            self.assertEqual(overlay(data, [Edit("M", 0, len(left), ()), *edits]), right)
+            self.assertEqual(overlay(data, [*edits, Edit("M", data.index(right), len(data), ())]), left)
+
+    def check_untouched_blank_lines(self, kept):
+        from .core import Edit, overlay
+        gone = b"def gone := 1"
+        source = kept + b"\n\n\n" + gone + b"\n\n\ndef last := 2\n"
+        start = source.index(gone)
+        edit = Edit("M", start, start + len(gone), ())
+        self.assertEqual(overlay(source, [edit]), kept + b"\n\ndef last := 2\n")
+
+    def test_blank_gap_between_survivors(self):
+        self.check_untouched_blank_lines(b"def a := 0\n\n \t\n\n\ndef b := 3")
+
+    def test_blank_lines_in_surviving_comment(self):
+        self.check_untouched_blank_lines(b"def a := 0\n/- one\n\n \t\n\n two -/")
+
+    def test_blank_lines_in_surviving_string(self):
+        self.check_untouched_blank_lines(b'def a := "one\n\n \t\n\n two"')
+
+    def test_repeated_proofs_emit_deletion_only_patch(self):
+        from .core import Edit, overlay
+        from .review import PATCH_DIFF
+        blocks = [f"theorem t{i} : True := by\n  trivial\n".encode() for i in range(64)]
+        source = b"\n\n".join(blocks)
+        edits = [Edit("M", source.index(b), source.index(b)+len(b)-1, ())
+                 for b in blocks[1::2]]
+        result = overlay(source, edits)
+        self.assertEqual(result, b"\n".join(blocks[::2]))
+        with tempfile.TemporaryDirectory() as directory:
+            for name, data in (("before", source), ("after", result)):
+                (Path(directory)/name).write_bytes(data)
+            diff = subprocess.run(["git", "diff", "--no-index", *PATCH_DIFF, "before", "after"],
+                                  cwd=directory, capture_output=True)
+            self.assertEqual(diff.returncode, 1, diff.stderr)
+            self.assertIn(b"@@ ", diff.stdout)
+            self.assertFalse(any(line.startswith(b"+") for line in
+                                 diff.stdout.split(b"@@ ", 1)[1].splitlines()))
+
+    def test_deletion_preserves_comments_and_unrelated_whitespace(self):
+        from .core import Edit, overlay
+        data = b'/- keep\n\n\nthis -/\n\ndef gone := 0\n\n\n-- keep\n'
+        start = data.index(b'def')
+        self.assertEqual(overlay(data, [Edit("M", start, data.index(b"\n", start), ())]),
+                         b'/- keep\n\n\nthis -/\n\n-- keep\n')
+        inline = b'def gone := 0 -- keep\n'
+        self.assertEqual(overlay(inline, [Edit("M", 0, 13, ())]), b' -- keep\n')
+
     def test_failed_batch_splits_only_failing_halves(self):
         from .merged import recover_failed_batches
         universe=set(range(16));calls=[]

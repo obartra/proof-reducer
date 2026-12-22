@@ -50,6 +50,21 @@ proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patc
 
 Each command runs independently. A report is optional.
 
+### Choosing what to remove
+
+Project output and reports default to `--profile extract`. Patch output defaults to `--profile cleanup`. Preview a patch selection with the same profile and options.
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review --profile cleanup
+proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patches ./patches --include Namespace.helper
+```
+
+- **Extract** considers all eligible unused declarations. Patch output still preserves the module layout.
+- **Cleanup** selects only eligible members of numbered families. At least 20 distinct mapped source names in the project must have the same fully qualified name after replacing each run of digits with a placeholder. Used members count toward 20. The generated label describes this pattern, without implying how the code was written.
+- **Maintainer’s choice** lists the remaining unused declarations. Repeat `--include` with exact declaration or module names to opt them into cleanup. References from retained code and all ordinary protections still apply. Use `--profile extract` with the legacy slow path or explicit import trimming.
+- Both reports group candidates as generated or other. A quoted line from a README, docs or Lean module documentation marks a textual mention of the name or module. This label never changes selection. Report candidates are unverified until the complete trim passes.
+- Commit `.proof-reducer-keep` at the project root to preserve names on every run. Its entries are combined with `--keep` and take priority over includes. Use `--timings` to record phase measurements. The original bare `--profile` switch still records timings.
+
 - **Protect additional declarations** with `--keep ./keep.txt`. List one fully qualified name per line. The tool also keeps their dependencies.
 - **Limit changes to private commands** with `--only internal`. This preserves whole modules and public declarations.
 - **Check redundant imports** with `trim --trim-imports`. This adds rebuild work and cannot be combined with `--only internal` or `--slow`.
@@ -65,7 +80,7 @@ If you're reviewing someone else's result, start with a trusted copy of the orig
 
 ## Results
 
-On Batteries, module extraction kept one of 270 project modules. Within that file, declaration removal saved 2,700 of 7,719 tokens. Those are separate steps. Other targets may need every declaration in the files they use.
+In the Batteries `extract` run, declaration removal saved 2,700 of 7,719 tokens within the target’s import closure. Module extraction kept one of 270 project modules. Those are separate steps. Other targets may need every declaration in the files they use.
 
 [Reproduction pins and results](docs/RESULTS.md) · [Declaration counts](docs/releases/v0.5.0.md) · [Import counts](docs/releases/v0.5.1.md) · [Timings](docs/PERFORMANCE.md) · [Missed candidates](docs/RECALL.md)
 

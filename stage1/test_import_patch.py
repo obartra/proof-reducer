@@ -31,7 +31,7 @@ class NativeImportPatch(unittest.TestCase):
             subprocess.run(['git',*args], cwd=source, check=True)
         run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
             '--target','target','--jobs','1','--memory-gib','8','--max-seconds','900',
-            '--trim-imports','--out',str(root/'out'),'--emit-patches',str(root/'series')],
+            '--profile','extract','--trim-imports','--out',str(root/'out'),'--emit-patches',str(root/'series')],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         patch = json.loads((root/'series/summary.json').read_text())
@@ -40,6 +40,6 @@ class NativeImportPatch(unittest.TestCase):
         self.assertEqual((receipt['explicit_before'],receipt['explicit_after']), (4,3))
         self.assertTrue(json.loads(Path(patch['gate_path']).read_text())['passed'])
         self.assertEqual((source/'Fixture.lean').read_text(), original)
-        expected = original.replace('import Fixture.A','').split('theorem unusedLemma')[0]
+        expected = original.replace('import Fixture.A\n','').split('theorem unusedLemma')[0]
         self.assertEqual((root/'out/Fixture.lean').read_text().strip(), expected.strip())
         self.assertEqual(json.loads((root/'out/report.json').read_text())['import_trimming'], receipt)

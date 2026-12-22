@@ -410,10 +410,11 @@ class Pipeline:
         from .review import read_keep
         self.keep_names = read_keep(getattr(args, 'keep', None))
         keep_path=self.state/'keep.json'
-        self.review_scope=(getattr(args,'command','trim')=='report' or
+        self.review_scope=(getattr(args,'selection','extract')=='cleanup' or getattr(args,'command','trim')=='report' or
                            bool(getattr(args,'emit_patches',None)) or bool(getattr(args,'only',None)))
         from .dependency_audit import POLICY
-        identity = {'input': args.project, 'targets': args.target, 'subdir': args.subdir,
+        identity = {'selection':getattr(args,'selection','extract'),'include':getattr(args,'include',[]),
+                    'input': args.project, 'targets': args.target, 'subdir': args.subdir,
                     'jobs': args.jobs, 'memory_gib': args.memory_gib,
                     'gate_policy':'analysis-only-no-gate' if getattr(args,'fast',False) else POLICY}
         if self.keep_names or self.review_scope:
@@ -501,7 +502,7 @@ class Pipeline:
             raise
         if profile: atomic(profile_path, dict(phase=name, **profile.result))
         artifacts = {str(p): sha(p) for p in result.iterdir() if p.name in {
-            'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json', 'category-summary.json',
+            'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json', 'selection.json', 'category-summary.json',
             'import-plan.json', 'import-headers.json', 'import-request.json', 'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
         artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
         if profile: artifacts[str(profile_path)] = sha(profile_path)
@@ -791,6 +792,9 @@ class Pipeline:
 
     def run(self):
         source=self.source()
+        from .profiles import project_keep
+        self.keep_names=project_keep(source,self.keep_names)
+        atomic(self.state/'keep.json',self.keep_names)
         if getattr(self.args,'fast',False):compiled_input_ready(source)
         if getattr(self.args,'emit_patches',None):
             from .review import validate_patch_input
@@ -1073,6 +1077,12 @@ class Pipeline:
         if patch_record:
             value['patches']=json_read(Path(patch_record['path'])/'patch-summary.json')
         value['only']=getattr(self.args,'only',None)
+        value['profile']=getattr(self.args,'selection','extract')
+        value['keep']=getattr(self,'keep_names',[])
+        compiled=self.checkpoint['passes'].get('compiled-plan')
+        if compiled:
+            policy=Path(compiled['path'])/'selection.json'
+            if policy.exists():value.update(json_read(policy))
         merged_record=self.checkpoint['passes'].get('merged-candidate')
         if merged_record:
             summary=Path(merged_record['path'])/'category-summary.json'
@@ -1091,6 +1101,10 @@ class Pipeline:
         text += ['',f'Peak RSS: {peak} bytes. Restored commands: {len(restores)}.',
                  f'Provenance: {value["provenance_map_path"]}',f'Error: {value["error"] or "none"}','',
                  '```sh',value['resume_command'],'```','']
+        text.insert(1, f"Profile `{value['profile']}`")
+        if value.get('selection_rows'):
+            from .profiles import markdown
+            text.extend(markdown(value['selection_rows'],value['profile']))
         (self.state/'report.md').write_text('\n'.join(text))
 
     def resume_command(self):
@@ -1101,7 +1115,9 @@ class Pipeline:
                '--max-seconds',str(self.args.max_seconds),'--build-growth-bytes',str(self.args.build_growth_bytes)]
         if getattr(self.args,'keep',None):argv+=['--keep',str(self.args.keep)]
         if getattr(self.args,'only',None):argv+=['--only',self.args.only]
-        if getattr(self.args,'profile',False):argv+=['--profile']
+        argv+=['--profile',getattr(self.args,'selection','extract')]
+        for item in getattr(self.args,'include',[]):argv+=['--include',item]
+        if getattr(self.args,'profile',False):argv+=['--timings']
         if getattr(self.args,'aggressive',False):argv+=['--aggressive']
         if getattr(self.args,'analysis_batch_commit',False):argv+=['--analysis-batch-commit']
         if getattr(self.args,'root_analysis',False):argv+=['--root-analysis']
@@ -1131,7 +1147,11 @@ def main(argv=None):
         parser.add_argument('project');parser.add_argument('--target',action='append',required=True)
         parser.add_argument('--out',type=Path,required=command=='trim')
         parser.add_argument('--resume',action='store_true')
-        parser.add_argument('--profile',action='store_true',help='record phase CPU and sampled aggregate memory; observations never replace proof gates')
+        parser.add_argument('--profile', dest='selection', choices=['extract','cleanup'],
+                            help='select unused declarations (default cleanup for patches, extract otherwise)')
+        parser.add_argument('--include',action='append',default=[],metavar='NAME_OR_MODULE',
+                            help='opt an exact declaration or module into cleanup, subject to protections')
+        parser.add_argument('--timings',dest='profile',action='store_true',help='record phase CPU and sampled aggregate memory; observations never replace proof gates')
         parser.add_argument('--aggressive',action='store_true',help='experimental report --fast public API proposals only; trim unavailable pending gate validation')
         parser.add_argument('--analysis-batch-commit',action='store_true',help='experimental report --fast ingestion: commit complete verified batches, roll back partial batches')
         analysis=parser.add_mutually_exclusive_group()
@@ -1156,7 +1176,19 @@ def main(argv=None):
         if command=='trim':parser.add_argument('--trim-imports',action='store_true',
             help='remove redundant direct imports after declaration selection under the full gate')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
-    args=p.parse_args(argv)
+    # Preserve the original bare --profile timing switch, even before PROJECT.
+    raw = list(sys.argv[1:] if argv is None else argv)
+    args = p.parse_args(['--timings' if flag == '--profile' and
+                         raw[i+1:i+2] not in (['cleanup'], ['extract']) else flag
+                         for i,flag in enumerate(raw)])
+    args.selection = args.selection or ('cleanup' if getattr(args,'emit_patches',None) else 'extract')
+    args.include = sorted({v.removeprefix('_root_.') for v in args.include})
+    if args.selection == 'cleanup':
+        if args.slow or args.aggressive or getattr(args,'trim_imports',False):
+            p.error('cleanup selects declarations only and needs merged analysis. Use --profile extract for --slow, --aggressive or --trim-imports')
+        args.merged = True
+    elif args.include:
+        p.error('--include requires cleanup. Extract already selects all eligible declarations')
     if args.root_analysis is None:
         args.root_analysis=bool(args.command=='report' and args.fast and not args.analysis_batch_commit)
     if getattr(args,'trim_imports',False) and (args.slow or args.only):
