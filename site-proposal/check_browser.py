@@ -92,6 +92,9 @@ with sync_playwright() as api:
                 page.evaluate("window.done()")
                 assert copy.inner_text() == "Copy"
             if file.stem == "benchmarks":
+                results = page.locator(".results").bounding_box()
+                assert results["y"] + results["height"] < (760 if width <= 480 else 590)
+                assert page.locator(".result .track").count() == 3
                 page.evaluate("document.querySelectorAll('.record').forEach(r=>r.open=true)")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("Checked", width, mode, flush=True)
