@@ -1,0 +1,44 @@
+name: Verify polylog-integrals
+on:
+  push:
+    branches: [dev/project-certificates]
+    paths: ['certificates/polylog-integrals/**']
+permissions:
+  contents: read
+jobs:
+  certificate:
+    if: github.repository == 'obartra/proof-reducer' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup-lean
+        with:
+          version: 4.36.0
+          sha256: 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+      - name: Prepare Bubblewrap on the disposable runner
+        shell: bash
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends bubblewrap
+          probe() {
+            bwrap --unshare-all --ro-bind / / --proc /proc --dev /dev -- /bin/true
+          }
+          if ! probe; then
+            if [[ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null || true)" != 1 ]]; then
+              echo '::error::Bubblewrap namespace probe failed without the Ubuntu AppArmor restriction'
+              exit 1
+            fi
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            touch "$RUNNER_TEMP/stage1-apparmor-changed"
+            probe
+          fi
+      - name: Verify the pinned project and measure resources
+        run: python3 certificates/measure.py certificates/polylog-integrals
+      - name: Restore AppArmor setting if changed
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/stage1-apparmor-changed" ]]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
+          fi
