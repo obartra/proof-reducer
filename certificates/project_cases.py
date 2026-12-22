@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent / "project-demo"
 CASES = {
     "structure": ("Types", "Types", "value : Nat", "value : Int", "Example.Box.mk"),
     "inductive": ("Results", "Types", "| right", "| right\n  | middle", "Example.Mode"),
-    "recursive": ("Results", "Results", "| 0 => 0", "| 0 => 3", "Example.steps"),
+    # Lean 4.36 compiles the recursive equations into this worker.
+    "recursive": ("Results", "Results", "| 0 => 0", "| 0 => 3", "Example.steps._f"),
     "instance": ("Results", "Types", "⟨⟨1⟩⟩", "⟨⟨2⟩⟩", "Example.boxDefault"),
     "statement": ("Types", "Types", "b = b := rfl", "True := True.intro",
                   "Challenge and solution theorem statement do not match: 'Example.box_refl'"),
