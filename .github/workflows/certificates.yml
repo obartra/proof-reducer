@@ -42,7 +42,7 @@ jobs:
           fi
       - name: Check the gate record and both proofs
         run: ./certificates/lean436/verify.sh
-      - name: Require two acceptances and seven specific rejections
+      - name: Require two acceptances and ten specific rejections
         run: python3 -m certificates.cases
       - name: Restore AppArmor setting if changed
         if: always()

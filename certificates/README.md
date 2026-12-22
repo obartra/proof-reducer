@@ -6,6 +6,13 @@ The reduced module drops only `Demo.unused`. The statement depends on the first
 two definitions. The standalone [Challenge](lean436/Challenge.lean) has a
 placeholder proof. Neither submitted proof may contain a placeholder.
 
+Comparator treats entries in `definition_names` as holes whose values can vary.
+The generator writes `"definition_names": []` and the verifier requires that exact
+empty list, even if the configuration has been rehashed. No definition is left
+open. Every definition the statement uses must match the original, both directly
+(`Demo.val`) and through another definition (`Demo.base`). Both remain in the
+export and the fingerprint record.
+
 Use Python 3.11+, Git and the official Lean 4.36.0 toolchain with Lake on PATH.
 Run the commands below from the repository root. Use Linux with working
 Bubblewrap user namespaces for the full check. Lake projects can run code.
@@ -29,10 +36,10 @@ checked-in files. It cannot authenticate a replacement of the whole directory.
 
 The second command generates independent cases in fresh temporary directories.
 It prints the command, exit code and diagnostic. Both proofs must be accepted.
-Comparator must reject a changed theorem type, a changed definition used in that
-type, an extra axiom used by the proof, and a proof containing `sorry`.
-The shell verifier must reject a changed file, a patch adding text and a missing
-hash entry. Each case must build. An unrelated error fails the suite.
+Comparator must reject a changed theorem type, separate changes to `Demo.base`
+and `Demo.val`, an extra axiom used by the proof, and a proof containing `sorry`.
+The shell verifier must reject a changed file, a patch adding text, a missing
+hash entry, an altered hash and a rehashed configuration opening `Demo.base`. Each case must build. An unrelated error fails the suite.
 
 To retain the altered bundles, or to run just the build, replay and file
 integrity checks without claiming Comparator success, use a fresh directory.

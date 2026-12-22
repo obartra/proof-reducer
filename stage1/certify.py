@@ -76,7 +76,7 @@ def generate(run, out, revision, source, repo):
             f.write('\n[[lean_lib]]\nname = "Challenge"\n')
         names = sorted(definitions["baseline"])
         save(issued / "comparator.json", dict(challenge_module="Challenge", solution_module="Original",
-             theorem_names=[target], definition_names=names, permitted_axioms=sorted(AXIOMS)))
+             theorem_names=[target], definition_names=[], permitted_axioms=sorted(AXIOMS)))
         (issued / "deletions.patch").write_text(patch((original / "Original.lean").read_text(),
                                                     (reduced / "Original.lean").read_text()))
         shutil.copyfile(HERE / "verify_bundle.py", issued / "verify.py")

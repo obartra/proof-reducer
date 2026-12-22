@@ -1,4 +1,4 @@
-"""Create seven independent modifications and require a specific verdict for each."""
+"""Create ten independent modifications and require a specific verdict for each."""
 import argparse
 import json
 from pathlib import Path
@@ -7,12 +7,13 @@ import shutil
 import subprocess
 import tempfile
 
-from stage1.verify_bundle import check, compare, export, patch, prepare, require, run
+from stage1.verify_bundle import check, compare, digest, export, patch, prepare, require, run
 
 ROOT = Path(__file__).resolve().parent / "lean436"
 COMPARATOR = {
     "statement": "Challenge and solution theorem statement do not match: 'Demo.t'",
     "definition": "Const does not match between challenge and target 'Demo.base'",
+    "direct-definition": "Const does not match between challenge and target 'Demo.val'",
     "axiom": "Illegal axiom detected: 'Demo.extra'",
     "sorry": "Illegal axiom detected: 'sorryAx'",
 }
@@ -20,6 +21,8 @@ INTEGRITY = {
     "file": "hash mismatch: reduced/Original.lean",
     "patch": "patch adds text",
     "hash": "missing or unexpected hash",
+    "altered-hash": "hash mismatch: Challenge.lean",
+    "definition-hole": "configuration mismatch",
 }
 
 
@@ -34,6 +37,8 @@ def generate(out):
             proof.write_text(text.replace("Demo.val = Demo.val := rfl", "True := True.intro"))
         elif case == "definition":
             proof.write_text(text.replace("Nat := 1", "Nat := 3"))
+        elif case == "direct-definition":
+            proof.write_text(text.replace("Demo.val : Nat := Demo.base", "Demo.val : Nat := 3"))
         elif case == "axiom":
             proof.write_text(text.replace("theorem Demo.t", "axiom Demo.extra : Demo.val = Demo.val\ntheorem Demo.t")
                             .replace(":= rfl", ":= Demo.extra"))
@@ -49,6 +54,22 @@ def generate(out):
             hashes = json.loads(path.read_text())
             del hashes["Challenge.lean"]
             path.write_text(json.dumps(hashes, indent=2) + "\n")
+        elif case in ("altered-hash", "definition-hole"):
+            path = folder / "sha256.json"
+            hashes = json.loads(path.read_text())
+            if case == "altered-hash":
+                old = hashes["Challenge.lean"]
+                hashes["Challenge.lean"] = ("1" if old[0] == "0" else "0") + old[1:]
+            else:
+                config = folder / "comparator.json"
+                spec = json.loads(config.read_text())
+                require(spec["definition_names"] == [], "expected a closed challenge")
+                spec["definition_names"] = ["Demo.base"]
+                config.write_text(json.dumps(spec, indent=2) + "\n")
+                hashes["comparator.json"] = digest(config)
+                require(all(digest(folder / name) == value for name, value in hashes.items()),
+                        "rehashed fixture has a stale digest")
+            path.write_text(json.dumps(hashes, indent=2) + "\n")
         if case in COMPARATOR:
             require(proof.read_text() != text, "mutation did not apply")
 
@@ -63,6 +84,7 @@ def verdict(case, result, code, message):
 
 
 def exercise(local):
+    require(len(COMPARATOR) == len(INTEGRITY) == 5, "incomplete rejection suite")
     claim = check(ROOT)
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp).resolve()
@@ -92,7 +114,7 @@ def exercise(local):
             if not local:
                 verdict(case, compare(dest, challenge, solution), int(case in COMPARATOR),
                         COMPARATOR.get(case, "Your solution is okay!"))
-    print("Local build and integrity checks only" if local else "PASS: two acceptances and seven rejections")
+    print("Local build and integrity checks only" if local else "PASS: two acceptances and ten rejections")
 
 
 if __name__ == "__main__":

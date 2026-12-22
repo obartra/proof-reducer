@@ -45,7 +45,7 @@ def check(root):
     require(claim["original_definitions"] == claim["reduced_definitions"], "definition mismatch")
     config = json.loads((root / "comparator.json").read_text())
     require(config == dict(challenge_module="Challenge", solution_module="Original",
-                           theorem_names=[claim["target"]], definition_names=sorted(claim["original_definitions"]),
+                           theorem_names=[claim["target"]], definition_names=[],
                            permitted_axioms=["Classical.choice", "Quot.sound", "propext"]), "configuration mismatch")
     return claim
 
