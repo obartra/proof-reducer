@@ -117,7 +117,11 @@
       e.preventDefault()
       open()
     } else if (modal.open) {
-      if (e.key==='Enter' && e.target===input) {
+      if (e.key==='Escape') {
+        // Chromium otherwise consumes the first Escape to clear a search input.
+        e.preventDefault()
+        modal.close()
+      } else if (e.key==='Enter' && e.target===input) {
         e.preventDefault()
         list.firstElementChild?.click()
       } else if (['ArrowUp','ArrowDown'].includes(e.key)) {

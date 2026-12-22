@@ -80,6 +80,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
             query.fill(q)
             page.wait_for_function("s=>document.querySelector('#matches a')?.href.endsWith(s)",arg=suffix)
         page.keyboard.press('Escape')
+        page.locator('#search').wait_for(state='hidden',timeout=2000)
         assert not page.locator('#search').is_visible()
         page.keyboard.press('Control+k')
         query.fill('--trim-imports')
