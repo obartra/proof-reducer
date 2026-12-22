@@ -78,3 +78,33 @@ document.addEventListener('DOMContentLoaded', () => {
   })
   root.classList.add('js')
 })
+
+// Keep the outline in sync without changing the URL or moving keyboard focus.
+document.addEventListener('DOMContentLoaded', () => {
+  const items = [...document.querySelectorAll('.outline a')]
+  if (!items.length) return
+  const sections = items.map(item => document.getElementById(item.hash.slice(1)))
+  let active, queued
+  function update() {
+    queued = false
+    const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2
+    const threshold = Math.min(160, window.innerHeight * .25)
+    let index = sections.length - 1
+    while (!atEnd && index >= 0 && sections[index].getBoundingClientRect().top > threshold) index--
+    const next = items[index]
+    if (active === next) return
+    active?.removeAttribute('aria-current')
+    next?.setAttribute('aria-current', 'location')
+    active = next
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(update)
+    queued = true
+  }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  window.addEventListener('pageshow', schedule)
+  document.addEventListener('toggle', schedule, true)
+  document.fonts.ready.then(schedule)
+  update()
+})
