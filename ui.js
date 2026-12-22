@@ -14,15 +14,19 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTheme()
     try { localStorage.setItem('proof-reducer-theme', saved) } catch {}
   }
-  const menu = document.querySelector('header details')
+  const menus = document.querySelectorAll('header details')
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
+    if (event.key !== 'Escape') return
+    for (const menu of menus) {
+      if (!menu.open) continue
       menu.open = false
       menu.querySelector('summary').focus()
     }
   })
   function closeOutside(event) {
-    if (!menu.contains(event.target)) menu.open = false
+    for (const menu of menus) {
+      if (!menu.contains(event.target)) menu.open = false
+    }
   }
   document.addEventListener('click', closeOutside)
   document.addEventListener('focusin', closeOutside)
