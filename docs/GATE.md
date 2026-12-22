@@ -10,11 +10,30 @@ A successful `trim` or fully patched input must build, replay in the stock kerne
 
 The baseline binds source commit and source hashes, compiler identity, dependency pins, target names and statement types. The adapter checks the official compiler commit. Source inventories require the planned authored-command changes exactly; unknown compiled records must also match exactly. Compiler-generated non-source families are mapped to source owners, and every appearance, disappearance or owner change is recorded in provenance. A source declaration named like a generated helper is not exempt.
 
-Stock replay checks the exported target dependency environment, or the pin's module replay protocol where required. The target axiom audit allows `propext`, `Classical.choice` and `Quot.sound`, and rejects `sorryAx` or any other unapproved axiom. The final exact statement comparison is against the trusted baseline's elaborated types, not a textual approximation. `.olean`/`.ilean` artifacts for every emitted registered module, including the synthetic default root, must exist before gating. The emitted bare `lake build` must pass.
+The target axiom audit allows `propext`, `Classical.choice` and `Quot.sound`, and rejects `sorryAx` or any other unapproved axiom. The final exact statement comparison is against the trusted baseline's elaborated types, not a textual approximation. `.olean`/`.ilean` artifacts for every emitted registered module, including the synthetic default root, must exist before gating. The emitted bare `lake build` must pass.
 
 Patch mode adds checks that each patch applies independently to the original input commit, that the complete series reproduces the gated source manifest exactly, and that the fully patched original project passes the same mandatory gates. It preserves the input Lake configuration. Subsets of the series have no gate claim. Report mode gates its baseline only; listed removals are proposals.
 
 Full tier additionally uses the independent Comparator with a configured trusted challenge and compatible pin. Public fixtures exercise full tier on 4.35.0 and 4.34.1. The CLI and corpus table do not claim full tier merely because those fixtures pass.
+
+## Stock replay scope by Lean version
+
+The default kernel gate in v0.5.1 uses the following protocols. The [compiler adapter](../stage1/adapter.py) selects one from the exact toolchain pin.
+
+| Lean pin | What the stock checker replays |
+| --- | --- |
+| 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1 | Root-package modules selected by the gate, including the target owners. Lean loads their imports as context. Imported dependencies do not receive a separate full replay. |
+| 4.35.0, 4.36.0, 4.37.0-rc1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
+
+Neither default establishes replay of every declaration in every transitive import. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.
+
+For an additional check of the entire compiled import closure, run the following in the built project for **each distinct module defining a target**. Replace `MyProject.Main` with its actual name.
+
+```sh
+lake env leanchecker -v --fresh MyProject.Main
+```
+
+Check for `replaying MyProject.Main with --fresh` and exit status zero. Lean starts with an empty kernel environment and replays the module and its transitive imports together. Stock Lean skips unsafe and partial declarations. A successful export or root-module check alone cannot serve as a receipt for this command.
 
 ## Root-package target dependency identities (revision 6)
 
@@ -29,9 +48,7 @@ establish this trust boundary.
 Pinned dependency declarations—including Mathlib, core and Batteries when it is
 a dependency—are outside our edit domain. Their declaration types and bodies are
 **not serialized into this identity hash**. References to their names/universes
-inside a root expression remain part of that root expression's identity. This
-is a trust boundary, not a result cache: the pinned dependency context still
-participates in stock kernel replay. The full target type/proof dependency walk
+inside a root expression remain part of that root expression's identity. The replay scope for pinned dependencies depends on the compiler version. The full target type/proof dependency walk
 continues through dependencies for the allowed-axiom audit. Exact elaborated
 target statements are still compared to the baseline. Neither the stock replay
 nor those other checks has been weakened or replaced.
@@ -44,7 +61,7 @@ the candidate proof no longer reaches it. Missing compiled values, unavailable h
 and unclassified inventory records fail closed. Requests, outputs and resume
 identities bind the policy and root module scope; older receipts are not upgraded.
 
-the maintainer decided the proof-irrelevance refinement on 14 December: exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For every present declaration, stock replay followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. Stock replay still checks every kept declaration, the complete axiom audit remains mandatory and target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. This policy and its validation receipts are new; historical failures and earlier-policy passes are preserved without upgrade.
+the maintainer decided the proof-irrelevance refinement on 14 December: exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For each declaration examined by the root identity check, local replay followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. The version-specific replay and complete target axiom audit remain mandatory. Target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. This policy and its validation receipts are new; historical failures and earlier-policy passes are preserved without upgrade.
 
 A helper may disappear with its accepted removed source command only when the
 source range/hash, compiled owner and canonical module agree and no kept compiled
@@ -77,7 +94,7 @@ active-use or idle cap is sampled again immediately before admission. The child
 checker receives an explicit thread limit, bounded by the CLI worker request as
 well as the fresh idle cap and measured projection. Candidate and patched-input
 gates receive the same maximum.
-The full replay must report coverage of every required module. Sampling cannot
+The module replay must cover every required root module. Sampling cannot
 predict every later module, so the existing 30 GiB requested RSS and committed
 footprint guards and 36 GiB hard limit remain in force. This adds no kernel
 result cache and raises no resource limit.

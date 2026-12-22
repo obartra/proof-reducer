@@ -1,5 +1,7 @@
 # Recall measurements
 
+**Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
+
 The Batteries leaner-only comparison has 56 names. Of these, 28 additional names jointly passed the current gate, eight were needed by retained project code or compilation registrations, and twenty remain protected. Sixteen protected names are compilation simplification (`csimp`) lemmas; those stay protected because they affect compiled behavior. The existing classification evidence lists every name.
 
 All 28 gate-removable misses were retained by one analysis cause: the blanket `attribute_or_wrapper` branch in `fastmap.classify`. They map to 28 distinct commands. Each witness in [the cause evidence](evidence/unattended-takeover-Batteries-recall-causes.json) records the original rule, source range, command identity and source hash. None was in the target cone. Surviving references may provide additional retention after a correction.

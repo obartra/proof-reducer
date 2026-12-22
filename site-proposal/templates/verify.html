@@ -12,8 +12,8 @@
 <p>For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
 <div class="block">
 <div class="bar">Shell · Reduced project<button class="copy">Copy</button></div><pre>lake build &amp;&amp;
-lake env leanchecker --fresh MyProject.Main</pre></div>
-<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. This checks the module you chose. The <a href="${source}stage1/adapter.py">replay performed by trim</a> depends on the compiler version. Some versions replay just the exported targets and their dependencies.</p></div></section>
+lake env leanchecker -v --fresh MyProject.Main</pre></div>
+<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. Look for <code>replaying MyProject.Main with --fresh</code> and a zero exit status. This additional check covers the module and its transitive imports. Stock Lean skips unsafe and partial declarations. The <a href="${source}stage1/adapter.py">replay performed by trim</a> depends on the compiler version. See <a href="pins.html">which versions check root modules and which check target exports</a>.</p></div></section>
 <section><span class="num">03</span>
 <div>
 <h2>Inspect the axioms</h2>

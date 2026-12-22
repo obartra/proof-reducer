@@ -94,7 +94,7 @@ def make(spec,samples,base,version):
     figure=re.search('<figure>.*?</figure>',out['index'],re.S)[0]
     hero=f'''<div class="hero"><div><div class="tag">Lean 4 &nbsp; {a('changelog',version)}</div>
     <h1>Trim a<br><span>Lean project</span></h1>
-    <p class="lead">Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.</p>
+    <p class="lead">Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the {a('pins','compiler version')}.</p>
     <div class="actions"><a class="btn" href="docs.html">Quickstart →</a>{a('reference','CLI reference')}</div></div>{figure}</div>'''
     jobs=[('Extract one or more theorems','trim','extract'),('Review candidate deletions','report','review'),
           ('Inspect an existing build','report --fast','review'),('Prepare a patch series','trim --emit-patches','patches'),
@@ -107,7 +107,7 @@ def make(spec,samples,base,version):
     <section id="workflows" class="split"><div><h2>Choose a workflow</h2>
     {b.code(b.trim)}<p>Use a fresh output path. Your checkout stays unchanged.</p></div><div class="tasks">{tasks}</div></section>
     <section id="results" class="split"><div><h2>What changed?</h2>
-    <p><code>List.headD_eq_head?</code> in Batteries</p>{a("how","Reproduce this example →")}</div>
+    <p><code>List.headD_eq_head?</code> in Batteries (<code>extract</code>)</p>{a("how","Reproduce this example →")}</div>
     <div>{table}<p>Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.</p>
     {a('benchmarks','Compare projects →')}</div></section>
     <section id="checks" class="split"><div><h2>What gets checked?</h2>{a('verify','Verify a result →')}</div>
