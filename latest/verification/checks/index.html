@@ -17,7 +17,7 @@
 <select id="edition" aria-label="Documentation version"><option value="v0.5.1" selected>v0.5.1</option><option value="dev">dev</option></select>
 <a href="/proof-reducer/latest/verification/checks/index.md">Markdown</a><button id="copy-md">Copy Markdown</button><button id="copy-url">Copy link</button>
 <a href="https://github.com/obartra/proof-reducer/blob/v0.5.1/stage1/v01.py">CLI source ↗</a></div></div><div class="rail" data-pagefind-ignore><nav class="siblings" aria-label="Verification"><a href="/proof-reducer/latest/verification/">Verify a result</a><a href="/proof-reducer/latest/verification/checks/" aria-current="page">Kernel checks</a><a href="/proof-reducer/latest/verification/limits/">Limits and trust</a></nav><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#fresh-build">Fresh build</a><a href="#kernel-replay">Kernel replay</a><a href="#axiom-audit">Axiom audit</a><a href="#exact-statements">Exact statements</a><a href="#definition-identity">Definition identity</a><a href="#reports-patches-and-comparator">Reports, patches and Comparator</a></nav></div><div class="reading">
-<p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="/proof-reducer/latest/reference/compatibility/">Supported Lean pins →</a></p>
+<p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="/proof-reducer/latest/reference/compatibility/">Supported Lean pins →</a></p>
 <section id="fresh-build">
 <div>
 <h2>Fresh build<a class="permalink" href="#fresh-build" aria-label="Link to Fresh build">#</a></h2>
@@ -25,7 +25,7 @@
 <section id="kernel-replay">
 <div>
 <h2>Kernel replay<a class="permalink" href="#kernel-replay" aria-label="Link to Kernel replay">#</a></h2>
-<p>After the build, Lean’s kernel rechecks the declarations each proof relies on. Depending on the Lean version, the checker reads exported declarations or replays modules.</p></div></section>
+<p>In v0.5.1, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the <a href="/proof-reducer/latest/reference/compatibility/">exact pins and replay scope</a>. To check all transitive imports, <a href="/proof-reducer/latest/verification/">run a fresh replay</a> for each target module.</p></div></section>
 <section id="axiom-audit">
 <div>
 <h2>Axiom audit<a class="permalink" href="#axiom-audit" aria-label="Link to Axiom audit">#</a></h2>
@@ -46,7 +46,7 @@
 
 <p>In patch mode, <code>trim</code> applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself.</p><p><code>report</code> checks the original project only. <code>report --fast</code> skips that check too.</p>
 
-<p>The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
+<p>The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
 
 <p>A successful run gives no guarantee of minimality.</p>
 

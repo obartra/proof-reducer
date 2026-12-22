@@ -8,16 +8,16 @@ A lemma can be useful elsewhere in a library and still be unnecessary for a part
 
 ## Batteries and zeta23
 
-`trim` checks the final project or complete patch series. In the [historical comparison](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/COMPARISON.md), leaner’s deletion output failed to build on both tested inputs. The diagnostic from `#show_unused` was read-only.
+`trim` checks the final project or complete patch series. In the [historical comparison](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/COMPARISON.md), leaner’s deletion output failed to build on both tested inputs. The diagnostic from `#show_unused` was read-only.
 
-The fractions show how many of the constant names removed by proof-reducer [v0.1](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/COMPARISON.md) each tool also flagged. One source command can define several constants.
+For `extract`, the fractions show how many of the constant names removed by proof-reducer [v0.1](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/COMPARISON.md) each tool also flagged. One source command can define several constants.
 
 | Corpus | Tool | Overlap |
 | --- | --- | --- |
-| Batteries | leaner | [5 / 13](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/COMPARISON.md) |
-| Batteries | #show_unused | [13 / 13](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/COMPARISON.md) |
-| zeta23 | leaner | [459 / 495](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/COMPARISON.md) |
-| zeta23 | #show_unused | [0 / 495](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/COMPARISON.md) |
+| Batteries | leaner | [5 / 13](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/COMPARISON.md) |
+| Batteries | #show_unused | [13 / 13](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/COMPARISON.md) |
+| zeta23 | leaner | [459 / 495](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/COMPARISON.md) |
+| zeta23 | #show_unused | [0 / 495](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/COMPARISON.md) |
 
 In zeta23, `#show_unused` examined only `Solution`, which contained the wrappers. The unused declarations were in imported modules.
 

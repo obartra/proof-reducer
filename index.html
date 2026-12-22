@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-base="/proof-reducer/" data-route="" data-version="v0.5.1"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>proof-reducer | proof-reducer</title><meta name="description" content="Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.">
+<title>proof-reducer | proof-reducer</title><meta name="description" content="Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the compiler version.">
 <link rel="canonical" href="https://obartra.github.io/proof-reducer/"><link rel="alternate" type="text/markdown" href="/proof-reducer/index.md">
 <link rel="stylesheet" href="/proof-reducer/style.css?v=f31d0e70c268">
 <link rel="stylesheet" href="/proof-reducer/portal.css?v=f53503431259">
@@ -13,7 +13,7 @@
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" tabindex="-1" data-pagefind-body class="home"><div class="hero"><div><div class="tag">Lean 4 &nbsp; <a href="/proof-reducer/project/changelog/">v0.5.1</a></div>
     <h1>Trim a<br><span>Lean project</span></h1>
-    <p class="lead">Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.</p>
+    <p class="lead">Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the <a href="/proof-reducer/reference/compatibility/">compiler version</a>.</p>
     <div class="actions"><a class="btn" href="/proof-reducer/docs/">Quickstart →</a><a href="/proof-reducer/reference/">CLI reference</a></div></div><figure>
 <svg viewBox="0 0 480 318" role="img" aria-label="Illustrative dependency graph. Solid paths lead to the target theorem. Dashed branches are removed.">
 <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -51,7 +51,7 @@
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed</pre></div><p>Use a fresh output path. Your checkout stays unchanged.</p></div><div class="tasks"><a href="/proof-reducer/docs/extract/"><span>Extract one or more theorems</span><code>trim</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/review/"><span>Review candidate deletions</span><code>report</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/review/"><span>Inspect an existing build</span><code>report --fast</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/patches/"><span>Prepare a patch series</span><code>trim --emit-patches</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/imports/"><span>Remove redundant imports</span><code>trim --trim-imports</code><span aria-hidden="true">→</span></a></div></section>
     <section id="results" class="split"><div><h2>What changed?</h2>
-    <p><code>List.headD_eq_head?</code> in Batteries</p><a href="/proof-reducer/docs/method/">Reproduce this example →</a></div>
+    <p><code>List.headD_eq_head?</code> in Batteries (<code>extract</code>)</p><a href="/proof-reducer/docs/method/">Reproduce this example →</a></div>
     <div><table aria-label="Batteries example"><thead><tr><th scope="col">Batteries</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Package modules</th><td>270</td><td>1</td></tr><tr><th scope="row">Tokens in retained files</th><td>7,719</td><td>5,019</td></tr></tbody></table><p>Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.</p>
     <a href="/proof-reducer/benchmarks/">Compare projects →</a></div></section>
     <section id="checks" class="split"><div><h2>What gets checked?</h2><a href="/proof-reducer/verification/">Verify a result →</a></div>

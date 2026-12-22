@@ -10,7 +10,7 @@
 
 ## Overview
 
-- [proof-reducer](https://obartra.github.io/proof-reducer/index.md): Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.
+- [proof-reducer](https://obartra.github.io/proof-reducer/index.md): Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the compiler version.
 
 ## Documentation
 
@@ -38,8 +38,8 @@
 
 ## Benchmarks
 
-- [Results](https://obartra.github.io/proof-reducer/benchmarks/index.md): Removing unused declarations saved 11.7% to 35.0% of the tokens in the retained files.
-- [SardMoreira](https://obartra.github.io/proof-reducer/benchmarks/sardmoreira/index.md): Some of the SardMoreira patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.
+- [Results](https://obartra.github.io/proof-reducer/benchmarks/index.md): The extract profile saved 11.7% to 35.0% of the tokens in the retained files.
+- [SardMoreira](https://obartra.github.io/proof-reducer/benchmarks/sardmoreira/index.md): Some of the extract patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.
 - [Tool comparison](https://obartra.github.io/proof-reducer/benchmarks/comparison/index.md): A lemma can be useful elsewhere in a library and still be unnecessary for a particular theorem. The tools below differ in which uses they count.
 - [Performance](https://obartra.github.io/proof-reducer/benchmarks/performance/index.md): Plan for the build and final checks, even when the candidate list is short.
 

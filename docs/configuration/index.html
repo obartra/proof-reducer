@@ -34,13 +34,13 @@ Namespace.publicDef</pre></div>
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt</pre></div></div></section>
 <section id="time-memory-and-disk">
-<div><h2>Time, memory and disk<a class="permalink" href="#time-memory-and-disk" aria-label="Link to Time, memory and disk">#</a></h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#status-and-limits">36 GiB RSS</a>.</p>
+<div><h2>Time, memory and disk<a class="permalink" href="#time-memory-and-disk" aria-label="Link to Time, memory and disk">#</a></h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits">36 GiB RSS</a>.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
     <dt>--memory-gib</dt><dd>Set the memory budget in GiB.</dd>
     <dt>--max-seconds</dt><dd>Bound the run time in seconds.</dd>
     <dt>--cache-dir</dt><dd>Share a stable cache directory across runs.</dd>
     <dt>--max-run-bytes</dt><dd>Limit the drop in free disk space, including writes by other processes.</dd></dl>
-    <p><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
 <section id="interrupted-runs">
 <div><h2>Interrupted runs<a class="permalink" href="#interrupted-runs" aria-label="Link to Interrupted runs">#</a></h2><p>Keep the entire <code>&lt;out&gt;.proof-reducer</code> directory, including <code>checkpoint.json</code>. Repeat the original command with <code>--resume</code> and the same <code>--out</code> path, even if the output symlink doesn’t exist yet. For the keep-file example, run</p>
     <div class="block"><div class="bar">Shell

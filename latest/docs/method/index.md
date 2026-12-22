@@ -4,7 +4,7 @@ Start with the target’s transitive imports. Remove declarations in batches, re
 
 ## The original project
 
-Start with the [Batteries commit](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/RESULTS.md#pins-and-targets) and the fully qualified theorem name. Before deleting anything, `trim` builds a private copy of the library and records the theorem’s elaborated type and defining module.
+Start with the [Batteries commit](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/RESULTS.md#pins-and-targets) and the fully qualified theorem name. Before deleting anything, `trim` builds a private copy of the library and records the theorem’s elaborated type and defining module.
 
 Review the pinned source before running this command. Lake hooks can execute code.
 
@@ -26,10 +26,10 @@ Those references don’t capture every use of notation or an open namespace. If 
 
 ## Checking the result
 
-The reduced project must build with exactly the planned edits. Lean’s kernel replays the target dependencies. The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on.
+The reduced project must build with exactly the planned edits. Lean’s kernel checks the [replay scope for the selected compiler](https://obartra.github.io/proof-reducer/latest/reference/compatibility/). The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on.
 
 In patch mode, `trim` also applies the full series to a clean checkout and checks that copy.
 
-[Method ↗](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/METHOD.md)
+[Method ↗](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md)
 
 [Checks and exceptions →](https://obartra.github.io/proof-reducer/latest/verification/checks/)

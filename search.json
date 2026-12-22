@@ -1,7 +1,7 @@
 [
   {
     "title": "proof-reducer",
-    "text": "Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.",
+    "text": "Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the compiler version.",
     "url": "/proof-reducer/",
     "group": "Home"
   },
@@ -13,7 +13,7 @@
   },
   {
     "title": "What changed?",
-    "text": "List.headD_eq_head? in Batteries Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.",
+    "text": "List.headD_eq_head? in Batteries (extract) Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.",
     "url": "/proof-reducer/#results",
     "group": "proof-reducer"
   },
@@ -319,7 +319,7 @@
   },
   {
     "title": "Checking the result",
-    "text": "The reduced project must build with exactly the planned edits. Lean’s kernel replays the target dependencies. The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on. In patch mode, trim also applies the full series to a clean checkout and checks that copy. Method ↗",
+    "text": "The reduced project must build with exactly the planned edits. Lean’s kernel checks the replay scope for the selected compiler. The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on. In patch mode, trim also applies the full series to a clean checkout and checks that copy. Method ↗",
     "url": "/proof-reducer/docs/method/#checking-the-result",
     "group": "How trim works"
   },
@@ -955,7 +955,7 @@
   },
   {
     "title": "Version table",
-    "text": "report and trim support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository. Compiler specifications ↗ · Gate tiers ↗",
+    "text": "report and trim support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository. Root modules. Lean checks declarations in the selected project modules. It loads dependencies as context without replaying every import. Target export. Lean checks the exported target declarations and the dependencies included in that export. Other de",
     "url": "/proof-reducer/reference/compatibility/#version-table",
     "group": "Lean compatibility"
   },
@@ -991,7 +991,7 @@
   },
   {
     "title": "Results",
-    "text": "Removing unused declarations saved 11.7% to 35.0% of the tokens in the retained files.",
+    "text": "The extract profile saved 11.7% to 35.0% of the tokens in the retained files.",
     "url": "/proof-reducer/benchmarks/",
     "group": "Benchmarks"
   },
@@ -1003,7 +1003,7 @@
   },
   {
     "title": "Historical results",
-    "text": "Each result ID identifies an earlier run. Where an ID appears twice, the rows describe different parts of the same run. R006 is an upper bound. R007 checked rebuilt modules, but baseline replay remained incomplete. The original archive checkpoints were retired. Experimental folding falls outside trim. kernel Download evidence ↗ · Source pins ↗ kernel Download evidence ↗ · Source pins ↗ kernel Down",
+    "text": "These historical extract runs predate the profile flag. Each result ID identifies an earlier run. Where an ID appears twice, the rows describe different parts of the same run. R006 is an upper bound. R007 checked rebuilt modules, but baseline replay remained incomplete. The original archive checkpoints were retired. Experimental folding falls outside trim. kernel Download evidence ↗ · Source pins ",
     "url": "/proof-reducer/benchmarks/#historical-results",
     "group": "Results"
   },
@@ -1015,7 +1015,7 @@
   },
   {
     "title": "SardMoreira",
-    "text": "Some of the SardMoreira patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.",
+    "text": "Some of the extract patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.",
     "url": "/proof-reducer/benchmarks/sardmoreira/",
     "group": "Benchmarks"
   },
@@ -1057,7 +1057,7 @@
   },
   {
     "title": "Batteries and zeta23",
-    "text": "trim checks the final project or complete patch series. In the historical comparison, leaner’s deletion output failed to build on both tested inputs. The diagnostic from #show_unused was read-only. The fractions show how many of the constant names removed by proof-reducer v0.1 each tool also flagged. One source command can define several constants.",
+    "text": "trim checks the final project or complete patch series. In the historical comparison, leaner’s deletion output failed to build on both tested inputs. The diagnostic from #show_unused was read-only. For extract, the fractions show how many of the constant names removed by proof-reducer v0.1 each tool also flagged. One source command can define several constants.",
     "url": "/proof-reducer/benchmarks/comparison/#batteries-and-zeta23",
     "group": "Tool comparison"
   },
@@ -1105,7 +1105,7 @@
   },
   {
     "title": "Build and replay",
-    "text": "For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace MyProject.Main with the module containing your target. Repeat for each target module. Stop if either command fails. The bundled leanchecker replays declarations and imports in a fresh environment. This checks the module you chose. The replay ",
+    "text": "For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace MyProject.Main with the module containing your target. Repeat for each target module. Stop if either command fails. The bundled leanchecker replays declarations and imports in a fresh environment. Look for replaying MyProject.Main with --fres",
     "url": "/proof-reducer/verification/#build-and-replay",
     "group": "Verify a result"
   },
@@ -1141,7 +1141,7 @@
   },
   {
     "title": "Kernel replay",
-    "text": "After the build, Lean’s kernel rechecks the declarations each proof relies on. Depending on the Lean version, the checker reads exported declarations or replays modules.",
+    "text": "In v0.5.1, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the exact pins and replay scope. To check all transitive imports, run a fresh replay for each target module.",
     "url": "/proof-reducer/verification/checks/#kernel-replay",
     "group": "Kernel checks"
   },
@@ -1183,7 +1183,7 @@
   },
   {
     "title": "Definitions in other packages",
-    "text": "The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. Kernel replay and the axiom audit still follow those dependencies.",
+    "text": "The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. The axiom audit follows references into other packages. Replay coverage depends on the Lean version.",
     "url": "/proof-reducer/verification/limits/#definitions-in-other-packages",
     "group": "Limits and trust"
   },

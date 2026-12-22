@@ -1,6 +1,6 @@
 # Trim a Lean project
 
-Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.
+Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the [compiler version](https://obartra.github.io/proof-reducer/dev/reference/compatibility/).
 
 [Quickstart →](https://obartra.github.io/proof-reducer/dev/docs/)
 
@@ -24,7 +24,7 @@ Use a fresh output path. Your checkout stays unchanged.
 
 ## What changed?
 
-`List.headD_eq_head?` in Batteries
+`List.headD_eq_head?` in Batteries (`extract`)
 
 [Reproduce this example →](https://obartra.github.io/proof-reducer/dev/docs/method/)
 

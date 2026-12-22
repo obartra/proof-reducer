@@ -12,21 +12,21 @@ An attribute alone doesn’t always protect a definition. For example, `trim` ca
 
 ## Definitions in other packages
 
-The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. Kernel replay and the axiom audit still follow those dependencies.
+The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. The axiom audit follows references into other packages. [Replay coverage](https://obartra.github.io/proof-reducer/reference/compatibility/) depends on the Lean version.
 
 [Definition and proof checks →](https://obartra.github.io/proof-reducer/verification/checks/)
 
 ## Compiler support
 
-The supported Lean versions are [4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
+The supported Lean versions are [4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
 
 [Lean versions and Comparator support →](https://obartra.github.io/proof-reducer/reference/compatibility/)
 
 ## Time, memory and storage
 
-The zeta23 run used up to [26 GiB RSS](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands). The hard limit is [36 GiB RSS](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#status-and-limits). Cache misses can trigger large builds.
+The zeta23 run used up to [26 GiB RSS](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands). The hard limit is [36 GiB RSS](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits). Cache misses can trigger large builds.
 
-The tool requires at least [15 GB internal / 60 GB external](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#status-and-limits) of free space, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/METHOD.md#bounded-disk-use) before a long run.
+The tool requires at least [15 GB internal / 60 GB external](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits) of free space, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md#bounded-disk-use) before a long run.
 
 If time runs short, `trim` may skip a deletion to leave enough time for the final build and checks. That can leave you with an empty diff.
 
