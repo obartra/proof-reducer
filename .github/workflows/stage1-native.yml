@@ -1,0 +1,121 @@
+name: Native Lean fixture shards
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      sha256:
+        type: string
+        required: true
+      stage2:
+        type: boolean
+        default: false
+    outputs:
+      integration:
+        value: ${{ jobs.fixtures.outputs.integration }}
+      stream:
+        value: ${{ jobs.fixtures.outputs.stream }}
+      imports:
+        value: ${{ jobs.fixtures.outputs.imports }}
+      pipeline:
+        value: ${{ jobs.pipeline.outputs.passed }}
+      interfaces:
+        value: ${{ inputs.stage2 && jobs.interfaces.outputs.passed || !inputs.stage2 && jobs.pipeline.outputs.interfaces }}
+      stage2:
+        value: ${{ jobs.interfaces.outputs.stage2 }}
+
+permissions:
+  contents: read
+
+# Apply the disposable fixture profile in the reusable workflow.
+env:
+  STAGE1_DISPOSABLE_FIXTURE: "1"
+  STAGE1_FIXTURE_PIN: leanprover/lean4:v${{ inputs.version }}
+  STAGE1_FIXTURE_TIER: kernel
+
+jobs:
+  fixtures:
+    name: Kernel, stream and import controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      integration: ${{ steps.integration.outputs.passed }}
+      stream: ${{ steps.stream.outputs.passed }}
+      imports: ${{ steps.imports.outputs.passed }}
+    steps:
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - &setup-lean
+        uses: ./.github/actions/setup-lean
+        with:
+          version: ${{ inputs.version }}
+          sha256: ${{ inputs.sha256 }}
+      - name: Kernel fixtures
+        id: integration
+        run: python3 .github/ci/run_tests.py --required stage1.fixture.IntegrationFixtures
+      - name: Compare streamed and imported cones
+        id: stream
+        env:
+          STAGE1_TEST_STREAM: "1"
+        run: python3 .github/ci/run_tests.py --required stage1.fixture.StreamFixture
+      - name: Wrappers and imports
+        id: imports
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: >-
+          python3 .github/ci/run_tests.py --required stage1.test_wrappers.NativeWrappers
+          stage1.test_import_headers stage1.test_import_patch
+
+  pipeline:
+    name: Unattended pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      passed: ${{ steps.pipeline.outputs.passed }}
+      interfaces: ${{ steps.interfaces.outputs.passed }}
+    steps:
+      - *checkout
+      - *setup-lean
+      - name: Unattended command, resume and analysis reports
+        id: pipeline
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: >-
+          python3 .github/ci/run_tests.py --required stage1.test_v01
+          stage1.test_merged.NativeMergedTests
+          stage1.test_categories.NativeCategoryReportTests
+          stage1.test_aggressive.NativeAggressiveReportTests
+          stage1.test_root_analysis.NativeRootAnalysisTests
+      # The interfaces suite shares this runner on pins without Stage 2.
+      - name: Native dependency reports
+        id: interfaces
+        if: ${{ !inputs.stage2 }}
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: &interfaces >-
+          python3 .github/ci/run_tests.py --required
+          stage1.test_dependency_audit.NativeDependencyIdentityTests
+
+  interfaces:
+    name: Native dependency and interface controls
+    if: ${{ inputs.stage2 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      passed: ${{ steps.interfaces.outputs.passed }}
+      stage2: ${{ steps.stage2.outputs.passed }}
+    steps:
+      - *checkout
+      - *setup-lean
+      - name: Native dependency reports
+        id: interfaces
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: *interfaces
+      - name: Stage 2 native folding and interface controls
+        id: stage2
+        env:
+          STAGE2_TEST_NATIVE: "1"
+        run: python3 .github/ci/run_tests.py --required stage2.test_native
