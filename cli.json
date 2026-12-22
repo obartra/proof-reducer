@@ -1,0 +1,610 @@
+{
+  "version": "v0.5.1",
+  "program": "proof-reducer",
+  "commands": {
+    "trim": {
+      "project": {
+        "description": "Local Lake checkout or Git URL with @ and a hexadecimal revision.",
+        "required": true,
+        "repeatable": false,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
+      },
+      "--target": {
+        "description": "Fully qualified declaration to preserve. Repeat for multiple targets.",
+        "required": true,
+        "repeatable": true,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
+      },
+      "--out": {
+        "description": "Fresh destination. For report the default is a sibling named <project>-report, or ./proof-reducer-report for Git inputs.",
+        "required": true,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
+      },
+      "--resume": {
+        "description": "Continue the same run with the same inputs, options and checkpoint.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --resume"
+      },
+      "--profile": {
+        "description": "Record CPU and sampled memory use by phase.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --profile"
+      },
+      "--no-root-analysis": {
+        "description": "Disable the root collector for fast reports.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --no-root-analysis"
+      },
+      "--jobs": {
+        "description": "Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": "machine",
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --jobs 2"
+      },
+      "--memory-gib": {
+        "description": "Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": "machine",
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "maximum": 36,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --memory-gib 2"
+      },
+      "--max-seconds": {
+        "description": "Total wall time budget in seconds. Short runs can withdraw untested proposals.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 43200,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --max-seconds 43200"
+      },
+      "--baseline-seconds": {
+        "description": "Cumulative baseline budget in seconds, up to six hours.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 21600,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "maximum": 21600,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --baseline-seconds 21600"
+      },
+      "--build-growth-bytes": {
+        "description": "Estimated additional space for the build, in bytes.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 4000000000,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000"
+      },
+      "--max-run-bytes": {
+        "description": "Limit the observed loss of free space on the volume, including concurrent writers.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 100000000000,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --max-run-bytes 100000000000"
+      },
+      "--cache-dir": {
+        "description": "Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --cache-dir ./cache"
+      },
+      "--erase-finished-scratch": {
+        "description": "Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --erase-finished-scratch"
+      },
+      "--subdir": {
+        "description": "Path to the Lean package within the repository.",
+        "required": false,
+        "repeatable": false,
+        "type": "string",
+        "default": "",
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --subdir lean"
+      },
+      "--toolchain-dir": {
+        "description": "Directory for compiler installations.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains"
+      },
+      "--keep": {
+        "description": "UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.2.0",
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --keep ./keep.txt"
+      },
+      "--only": {
+        "description": "Restrict removal to private commands. Preserve the module layout and public declarations.",
+        "required": false,
+        "repeatable": false,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [
+          "--slow",
+          "--trim-imports"
+        ],
+        "choices": [
+          "internal"
+        ],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --only internal"
+      },
+      "--merged": {
+        "description": "Combine compiled and source references in one plan. The default for trim.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": true,
+        "requires": [],
+        "conflicts": [
+          "--slow"
+        ],
+        "since": "0.3.0",
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --merged"
+      },
+      "--slow": {
+        "description": "Use the earlier sweep and source-reference passes.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--merged",
+          "--only",
+          "--trim-imports"
+        ],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --slow"
+      },
+      "--baseline-from": {
+        "description": "Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01"
+      },
+      "--stream-threshold": {
+        "description": "Root-package module count above which analysis streams the dependency cone.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 64,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 0,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --stream-threshold 64"
+      },
+      "--trim-imports": {
+        "description": "Remove redundant ordinary imports after declaration selection. Recheck import order and run the kernel checks.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--only",
+          "--slow"
+        ],
+        "since": "0.5.1",
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --trim-imports"
+      },
+      "--emit-patches": {
+        "description": "Write patches for a clean Git checkout. The complete applied series is checked. Individual subsets carry no such guarantee.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "input": "clean committed Git checkout",
+        "since": "0.2.0",
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --emit-patches ./patches"
+      }
+    },
+    "report": {
+      "project": {
+        "description": "Local Lake checkout or Git URL with @ and a hexadecimal revision.",
+        "required": true,
+        "repeatable": false,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result"
+      },
+      "--target": {
+        "description": "Fully qualified declaration to preserve. Repeat for multiple targets.",
+        "required": true,
+        "repeatable": true,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result"
+      },
+      "--out": {
+        "description": "Fresh destination. For report the default is a sibling named <project>-report, or ./proof-reducer-report for Git inputs.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result"
+      },
+      "--resume": {
+        "description": "Continue the same run with the same inputs, options and checkpoint.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --resume"
+      },
+      "--profile": {
+        "description": "Record CPU and sampled memory use by phase.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --profile"
+      },
+      "--aggressive": {
+        "description": "Experimental public API proposals for fast reports only.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [
+          "--fast"
+        ],
+        "conflicts": [
+          "--only"
+        ],
+        "experimental": true,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --fast --aggressive"
+      },
+      "--analysis-batch-commit": {
+        "description": "Experimental ingestion in complete batches during fast analysis.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [
+          "--fast"
+        ],
+        "conflicts": [
+          "--root-analysis"
+        ],
+        "experimental": true,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --fast --analysis-batch-commit"
+      },
+      "--root-analysis": {
+        "description": "Analyze root-package metadata. Enabled for fast reports unless batch commit is selected.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": "automatic",
+        "requires": [
+          "--fast"
+        ],
+        "conflicts": [
+          "--no-root-analysis",
+          "--analysis-batch-commit"
+        ],
+        "since": "0.4.0",
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --fast --root-analysis"
+      },
+      "--no-root-analysis": {
+        "description": "Disable the root collector for fast reports.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--root-analysis"
+        ],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --no-root-analysis"
+      },
+      "--jobs": {
+        "description": "Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": "machine",
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --jobs 2"
+      },
+      "--memory-gib": {
+        "description": "Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": "machine",
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "maximum": 36,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --memory-gib 2"
+      },
+      "--max-seconds": {
+        "description": "Total wall time budget in seconds. Short runs can withdraw untested proposals.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 43200,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --max-seconds 43200"
+      },
+      "--baseline-seconds": {
+        "description": "Cumulative baseline budget in seconds, up to six hours.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 21600,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "maximum": 21600,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --baseline-seconds 21600"
+      },
+      "--build-growth-bytes": {
+        "description": "Estimated additional space for the build, in bytes.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 4000000000,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000"
+      },
+      "--max-run-bytes": {
+        "description": "Limit the observed loss of free space on the volume, including concurrent writers.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 100000000000,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 1,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --max-run-bytes 100000000000"
+      },
+      "--cache-dir": {
+        "description": "Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --cache-dir ./cache"
+      },
+      "--erase-finished-scratch": {
+        "description": "Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --erase-finished-scratch"
+      },
+      "--subdir": {
+        "description": "Path to the Lean package within the repository.",
+        "required": false,
+        "repeatable": false,
+        "type": "string",
+        "default": "",
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --subdir lean"
+      },
+      "--toolchain-dir": {
+        "description": "Directory for compiler installations.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains"
+      },
+      "--keep": {
+        "description": "UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.2.0",
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --keep ./keep.txt"
+      },
+      "--only": {
+        "description": "Restrict removal to private commands. Preserve the module layout and public declarations.",
+        "required": false,
+        "repeatable": false,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [
+          "--slow",
+          "--aggressive"
+        ],
+        "choices": [
+          "internal"
+        ],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --only internal"
+      },
+      "--merged": {
+        "description": "Combine compiled and source references in one plan. The default for trim.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--slow"
+        ],
+        "since": "0.3.0",
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --merged"
+      },
+      "--slow": {
+        "description": "Use the earlier sweep and source-reference passes.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--merged",
+          "--only",
+          "--fast"
+        ],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --slow"
+      },
+      "--baseline-from": {
+        "description": "Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [
+          "--fast"
+        ],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01"
+      },
+      "--stream-threshold": {
+        "description": "Root-package module count above which analysis streams the dependency cone.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 64,
+        "requires": [],
+        "conflicts": [],
+        "minimum": 0,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --stream-threshold 64"
+      },
+      "--fast": {
+        "description": "Analyze an already compiled local checkout. Skips source build, freshness checks and kernel replay.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--slow",
+          "--baseline-from"
+        ],
+        "input": "local compiled checkout",
+        "since": "0.3.0",
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --fast"
+      }
+    }
+  },
+  "exit_codes": {
+    "0": "Completed the requested mode",
+    "1": "Handled run failure",
+    "2": "CLI usage error"
+  },
+  "base_url": "https://obartra.github.io/proof-reducer/",
+  "lean_versions": [
+    "4.33.0-rc2",
+    "4.33.0",
+    "4.33.1",
+    "4.34.1",
+    "4.35.0",
+    "4.36.0",
+    "4.37.0-rc1"
+  ],
+  "help": [
+    "proof-reducer --help",
+    "proof-reducer report --help",
+    "proof-reducer trim --help"
+  ],
+  "artifact_version": 1,
+  "evidence_revision": "e4abe8842a49a882e24815fd6b4f8afd964d5ca3",
+  "source": "https://github.com/obartra/proof-reducer/blob/v0.5.1/stage1/v01.py"
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://obartra.github.io/proof-reducer/latest/schemas/trim.json",
+  "title": "trim receipt (core fields)",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "description": "Format revision. Reject unknown revisions before consuming fields.",
+      "const": 1
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "Completion of the requested mode. A completed report still contains proposals.",
+      "const": true
+    },
+    "status": {
+      "type": "string",
+      "description": "Last recorded phase. A finished run records done. A handled pipeline failure records stopped.",
+      "const": "done"
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Failure detail if available. A failure before pipeline creation may leave no receipt."
+    },
+    "target": {
+      "type": "array",
+      "description": "Requested declaration names. Match these to the intended input.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "toolchain": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Compiler pin, if resolved."
+    },
+    "gate_tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Final output tier. A successful trim records kernel. Reports have no final tier.",
+      "const": "kernel"
+    },
+    "gate_policy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Identity policy recorded for the result, when available."
+    },
+    "baseline_gate_tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Checks on the starting project only. Null on fast reports."
+    },
+    "proposal_gate_tier": {
+      "type": "null",
+      "description": "Proposals are unverified, even after a successful baseline."
+    },
+    "mode": {
+      "type": "string",
+      "description": "Report variant. A trim receipt need not carry this field."
+    },
+    "removable_commands": {
+      "type": "integer",
+      "description": "Count of proposed source commands."
+    },
+    "declaration_count": {
+      "type": "integer",
+      "description": "Names associated with proposed commands. A command may introduce several names."
+    },
+    "removable_declarations": {
+      "type": "array",
+      "description": "Candidate rows with file, module, line_start, line_end, names, kind, reason and status.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "line_start": {
+            "type": "integer"
+          },
+          "line_end": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "passes": {
+      "type": "array",
+      "description": "Per-pass measurements and checks. A successful pass alone does not certify the final output."
+    },
+    "wall_seconds": {
+      "type": "number",
+      "description": "Elapsed seconds since this run started."
+    },
+    "peak_rss_bytes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Peak resident memory, in bytes."
+    },
+    "peak_memory_footprint_bytes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Footprint measurement when available on macOS."
+    },
+    "memory_footprint_metric": {
+      "type": "string",
+      "description": "Platform-specific measurement used for committed memory."
+    },
+    "baseline_mode": {
+      "type": "string",
+      "description": "How the initial project was prepared or why it was skipped."
+    },
+    "resume_command": {
+      "type": "string",
+      "description": "Suggested invocation. Inspect it as data and reconstruct arguments from trusted inputs."
+    },
+    "provenance_map_path": {
+      "type": "string",
+      "description": "Local provenance record. Paths can contain private information."
+    },
+    "storage": {
+      "type": "object",
+      "description": "Volume budget, shared cache and scratch cleanup information."
+    },
+    "patches": {
+      "type": "object",
+      "description": "Applied patch summary when patch output exists."
+    },
+    "import_trimming": {
+      "type": "object",
+      "description": "Import counts in retained files when import trimming ran."
+    },
+    "only": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The selected command restriction, if any."
+    },
+    "category_counts": {
+      "type": "object",
+      "description": "Proposed commands grouped by source category."
+    },
+    "removal_categories": {
+      "type": "object",
+      "description": "Category summary from the merged candidate, when emitted."
+    },
+    "input_edited": {
+      "type": "boolean",
+      "description": "Report mode leaves the source checkout unchanged."
+    },
+    "metadata_freshness": {
+      "type": "string",
+      "description": "Compiled-input freshness limitation for merged reports."
+    },
+    "no_project_build_or_gate": {
+      "type": "boolean",
+      "description": "True for a fast report."
+    },
+    "limitation": {
+      "type": "string",
+      "description": "Interpretation limits recorded alongside the candidate list."
+    }
+  },
+  "required": [
+    "schema",
+    "complete",
+    "status",
+    "target",
+    "gate_tier"
+  ],
+  "additionalProperties": true
+}

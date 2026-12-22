@@ -1,0 +1,55 @@
+# proof-reducer v0.5.1
+
+> Lean 4 project reduction. Report candidates are unverified. Only a successful trim checks the reduced project.
+
+## Integration
+
+- [CLI metadata](https://obartra.github.io/proof-reducer/latest/cli.json)
+- [Examples](https://obartra.github.io/proof-reducer/latest/examples.json)
+- [Versions](https://obartra.github.io/proof-reducer/versions.json)
+
+## Overview
+
+- [proof-reducer](https://obartra.github.io/proof-reducer/latest/index.md): Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.
+
+## Documentation
+
+- [Quickstart](https://obartra.github.io/proof-reducer/latest/docs/index.md): Run trim on a local Lean project and build the result in ./trimmed. The original checkout stays unchanged.
+- [Extract a proof](https://obartra.github.io/proof-reducer/latest/docs/extract/index.md): Pass one or more fully qualified theorem names. Each target adds its dependencies to the result.
+- [Find unused declarations](https://obartra.github.io/proof-reducer/latest/docs/review/index.md): Start with a report if you want to inspect candidates before changing any files.
+- [Prepare patches](https://obartra.github.io/proof-reducer/latest/docs/patches/index.md): Keep the original Lake configuration and package layout.
+- [Protect public names](https://obartra.github.io/proof-reducer/latest/docs/protect/index.md): Use a keep file for named entry points, or limit changes to private commands.
+- [Trim imports](https://obartra.github.io/proof-reducer/latest/docs/imports/index.md): Check direct imports after selecting declarations.
+- [Resources and caching](https://obartra.github.io/proof-reducer/latest/docs/configuration/index.md): Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to --keep.
+- [Troubleshooting](https://obartra.github.io/proof-reducer/latest/docs/troubleshooting/index.md): Check stderr first. A failure before initialization may leave no report.
+- [CI and agents](https://obartra.github.io/proof-reducer/latest/docs/automation/index.md): Pin the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.
+- [How trim works](https://obartra.github.io/proof-reducer/latest/docs/method/index.md): Start with the target’s transitive imports. Remove declarations in batches, restore failed edits and check the resulting project.
+
+## Reference
+
+- [Overview](https://obartra.github.io/proof-reducer/latest/reference/index.md): The supported integration surface is the command line and its output files. Python implementation modules are internal.
+- [trim](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/index.md): Build a reduced project or a checked patch series. The source checkout stays unchanged.
+- [report](https://obartra.github.io/proof-reducer/latest/reference/cli/report/index.md): List candidate deletions. A successful report does not establish that a deletion is safe.
+- [Files and directories](https://obartra.github.io/proof-reducer/latest/reference/outputs/index.md): Choose a new output path. Preserve its sibling state directory when moving or resuming a run.
+- [report.json](https://obartra.github.io/proof-reducer/latest/reference/outputs/report-json/index.md): Schema 1 · Use the receipt for the requested mode. The examples below show selected fields from synthetic runs.
+- [Exit codes](https://obartra.github.io/proof-reducer/latest/reference/exit-codes/index.md): Interpret the process result together with the requested command and its receipt.
+- [Lean compatibility](https://obartra.github.io/proof-reducer/latest/reference/compatibility/index.md): Use the exact version listed in your project’s lean-toolchain file. A release candidate and the final release count as different versions.
+- [Machine-readable docs](https://obartra.github.io/proof-reducer/latest/reference/machine/index.md): Fetch a versioned manifest for reproducible integrations. Each page also has a Markdown sibling at index.md.
+
+## Benchmarks
+
+- [Results](https://obartra.github.io/proof-reducer/latest/benchmarks/index.md): Removing unused declarations saved 11.7% to 35.0% of the tokens in the retained files.
+- [SardMoreira](https://obartra.github.io/proof-reducer/latest/benchmarks/sardmoreira/index.md): Some of the SardMoreira patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.
+- [Tool comparison](https://obartra.github.io/proof-reducer/latest/benchmarks/comparison/index.md): A lemma can be useful elsewhere in a library and still be unnecessary for a particular theorem. The tools below differ in which uses they count.
+- [Performance](https://obartra.github.io/proof-reducer/latest/benchmarks/performance/index.md): Plan for the build and final checks, even when the candidate list is short.
+
+## Verification
+
+- [Verify a result](https://obartra.github.io/proof-reducer/latest/verification/index.md): You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves.
+- [Kernel checks](https://obartra.github.io/proof-reducer/latest/verification/checks/index.md): At kernel tier, trim preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.
+- [Limits and trust](https://obartra.github.io/proof-reducer/latest/verification/limits/index.md): A proof by simp can depend on a lemma whose name never appears in the source. trim follows the elaborated proof term. It won’t rewrite the proof to avoid a dependency, and it can leave unused declarations behind.
+
+## Project
+
+- [About and citation](https://obartra.github.io/proof-reducer/latest/project/index.md): proof-reducer is an open-source Lean 4 tool by Oscar Bartra.
+- [Changelog](https://obartra.github.io/proof-reducer/latest/project/changelog/index.md): Current release · v0.5.1 · All releases ↗

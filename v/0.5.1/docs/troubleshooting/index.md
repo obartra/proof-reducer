@@ -1,0 +1,31 @@
+# Troubleshooting
+
+Check stderr first. A failure before initialization may leave no report.
+
+## Resume an interrupted run
+
+Keep the sibling state directory and checkpoint.json. Use the original command and version with the same arguments and output path, even if the symlink is missing.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --resume
+```
+
+## Output already exists
+
+If you are starting a different run, choose a new --out and a fresh patch path. Do not overwrite the original evidence.
+
+## Missing compiled targets
+
+Run lake build on a trusted local checkout before report --fast. For Git URLs, use a full report.
+
+## Disk or memory limit
+
+Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. [Review budgets.](https://obartra.github.io/proof-reducer/v/0.5.1/docs/configuration/)
+
+## Unsupported Lean version
+
+Compare lean-toolchain with the [supported pins](https://obartra.github.io/proof-reducer/v/0.5.1/reference/compatibility/). Changing the pin changes the input you are checking.
+
+## No removals
+
+Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.

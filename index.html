@@ -1,22 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>proof-reducer | Lean 4 proof dependency extraction</title><link rel="stylesheet" href="style.css?v=f31d0e70c268"><script src="ui.js?v=4ae957cd7aa3"></script><meta name="description" content="Choose the theorems you want to keep. proof-reducer removes unused modules and declarations from a copy of your project, checks the theorem statements and replays the proofs in Lean’s kernel."></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
-<nav aria-label="Main" class="primary"><a href="how.html">Guide</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a><a href="verify.html">Verify a result</a></nav><a class="repo" href="https://github.com/obartra/proof-reducer">GitHub ↗</a>
+<html lang="en" data-base="/proof-reducer/" data-route="" data-version="v0.5.1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>proof-reducer | proof-reducer</title><meta name="description" content="Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.">
+<link rel="canonical" href="https://obartra.github.io/proof-reducer/"><link rel="alternate" type="text/markdown" href="/proof-reducer/index.md">
+<link rel="stylesheet" href="/proof-reducer/style.css?v=f31d0e70c268">
+<link rel="stylesheet" href="/proof-reducer/portal.css?v=f53503431259">
+<script src="/proof-reducer/ui.js?v=4ae957cd7aa3"></script><script defer src="/proof-reducer/portal.js?v=e031a42b3b10"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/proof-reducer/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
+<nav class="primary" aria-label="Main"><a href="/proof-reducer/docs/">Docs</a><a href="/proof-reducer/reference/">Reference</a><a href="/proof-reducer/benchmarks/">Benchmarks</a><a href="/proof-reducer/verification/">Verification</a></nav>
+<a href="https://github.com/obartra/proof-reducer" class="repo">GitHub ↗</a>
+<button id="open-search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span><kbd>/</kbd></button>
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
-<main id="main" tabindex="-1" class="home">
-<div class="hero">
-<div>
-<div class="tag">Lean 4 &nbsp; <a href="changelog.html">v0.5.1</a></div>
-
-<h1>Trim a<br><span>Lean project</span></h1>
-
-<p class="lead">Choose the theorems you want to keep. proof-reducer removes unused modules and declarations from a copy of your project, checks the theorem statements and replays the proofs in Lean’s kernel.</p>
-
-<div class="actions"><a class="btn" href="#quickstart">Quickstart ↓</a><a href="how.html">How it works →</a></div></div>
-
-<figure>
+<main id="main" tabindex="-1" data-pagefind-body class="home"><div class="hero"><div><div class="tag">Lean 4 &nbsp; <a href="/proof-reducer/project/changelog/">v0.5.1</a></div>
+    <h1>Trim a<br><span>Lean project</span></h1>
+    <p class="lead">Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.</p>
+    <div class="actions"><a class="btn" href="/proof-reducer/docs/">Quickstart →</a><a href="/proof-reducer/reference/">CLI reference</a></div></div><figure>
 <svg viewBox="0 0 480 318" role="img" aria-label="Illustrative dependency graph. Solid paths lead to the target theorem. Dashed branches are removed.">
 <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
 <circle cx="3" cy="3" r="1.1" fill="var(--grid)"/></pattern></defs>
@@ -47,97 +45,22 @@
 
 <circle cx="392" cy="158" r="5" fill="var(--bg)"/>
 <text x="392" y="202" fill="var(--ink)" text-anchor="middle" font-family="monospace" font-size="15">theorem</text></svg>
-<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="showcase.html">SardMoreira example →</a></figcaption></figure></div>
-
-<section id="method">
-<h2>How it works</h2>
-<div class="steps">
-<div>
-<div class="num">01</div>
-<h3>Theorem names</h3>
-<p>Use <code>--target</code> with the theorem’s fully qualified name. Repeat the flag for each additional theorem.</p></div>
-<div>
-<div class="num">02</div>
-<h3>Proposed deletions</h3>
-<p><code>report</code> lists declarations that may be removable. <code>trim</code> tests the deletions. You can run it directly.</p></div>
-<div>
-<div class="num">03</div>
-<h3>Project or patches</h3>
-<p>By default, <code>trim</code> writes a separate Lean project. Add <code>--emit-patches</code> to keep the original file layout and get a patch series.</p></div></div>
-<div class="actions"><a href="how.html">How trim decides what to keep →</a></div></section>
-<section id="gate">
-<div class="split">
-<div>
-<h2>Guarantees</h2>
-<p>These checks apply to the reduced project and, in patch mode, to the original project with all patches applied.</p><a href="guarantees.html">What the checks cover →</a></div>
-<div>
-<div class="item"><span class="check">✓</span>
-<div>
-<h3>Fresh build</h3>
-<p>The reduced project must pass <code>lake build</code>.</p></div></div>
-<div class="item"><span class="check">✓</span>
-<div>
-<h3>Kernel replay</h3>
-<p>Lean’s kernel rechecks the declarations the proofs depend on.</p></div></div>
-<div class="item"><span class="check">✓</span>
-<div>
-<h3>Axiom audit</h3>
-<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed.</p></div></div>
-<div class="item"><span class="check">✓</span>
-<div>
-<h3>Exact statements</h3>
-<p>Each target keeps its original elaborated type and defining module.</p></div></div>
-<div class="item"><span class="check">✓</span>
-<div>
-<h3>Definition identity</h3>
-<p>Data definitions in your package that the targets depend on must retain their types and bodies. This includes computational helpers.</p></div></div></div></div></section>
-<section id="results">
-<div class="split">
-<div>
-<h2>Code removed</h2>
-<p>The table counts tokens removed from the target modules and their imports within the package. It excludes entire modules dropped during extraction.</p><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/METHOD.md#leanlean-token-metric-and-scopes">How tokens are counted ↗</a>
-<p><a href="benchmarks.html">All benchmarks →</a></p></div>
-<div><table aria-label="Root-package closure tokens"><thead><tr><th scope="col">Corpus</th><th scope="col">Starting tokens</th><th scope="col">Tokens saved</th></tr></thead><tbody><tr><th scope="row">Batteries</th><td><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#results">7,719</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#results">2,700</a></td></tr><tr><th scope="row">SardMoreira</th><td><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#results">40,239</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#results">5,070</a></td></tr><tr><th scope="row">zeta23</th><td><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#results">677,650</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#results">79,122</a></td></tr></tbody></table>
-<aside>In zeta23, a separate test found <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/releases/v0.5.0.md">3 removable names</a> that <code>trim</code> had kept.</aside></div></div></section>
-<section id="quickstart">
-<div class="split">
-<div>
-<h2>Quickstart</h2>
-<p>Use macOS or Linux with <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Run this from the parent directory of your project. Use new directories for the checkout and virtual environment. Stop if any command fails.</p>
-<p>Only build projects you trust. Lake hooks can run code on your machine.</p></div>
-<div>
-<div class="block">
-<div class="bar">Shell · Install<button class="copy">Copy</button></div><pre>python3 -m venv .venv &amp;&amp;
-. .venv/bin/activate &amp;&amp;
-git clone --branch v0.5.1 https://github.com/obartra/proof-reducer.git &amp;&amp;
-cd proof-reducer &amp;&amp;
-python3 -m pip install . &amp;&amp;
-cd ..</pre></div>
-<p>Replace <code>./project</code> and <code>Namespace.main</code> with your project path and target.</p>
-<div class="block">
-<div class="bar">
-<div><button class="tab" aria-pressed="true" aria-controls="trim">trim</button> <button class="tab" aria-pressed="false" aria-controls="report">report</button></div><button class="copy">Copy</button></div><pre id="trim">proof-reducer trim ./project --target Namespace.main --out ./trimmed</pre><pre id="report">proof-reducer report ./project --target Namespace.main --out ./review</pre></div>
-<p>The <code>trim</code> example creates a symlink from <code>trimmed</code> into <code>trimmed.proof-reducer</code>. Keep both paths. When you share the project, send the files the link points to.</p><a href="docs.html">Full quickstart →</a></div></div></section>
-<section id="review">
-<div class="split">
-<div>
-<h2>Verify it yourself</h2></div>
-<div>
-<p>Kernel replay checks the statement in the submitted project. To establish that it’s the theorem you asked for, compare it with an independent copy of the original statement.</p><a href="verify.html">Verify with Lean and Comparator →</a></div></div></section>
-<section id="limits">
-<div class="split">
-<div>
-<h2>Limits</h2><a href="comparison.html">Compare tools →</a></div>
-<div>
-<p><code>trim</code> only deletes source. It never rewrites a proof and can leave unused declarations behind. It protects names in your keep file and their dependencies. It also keeps commands it can’t trace to source and treats instances, attributes, syntax and initialization conservatively.</p>
-
-<p>Supported Lean versions are <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands">4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1</a>. The rc suffix marks a release candidate.</p>
-
-<p>Peak memory for the zeta23 run was <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands">26 GiB RSS</a>. The hard limit is <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#status-and-limits">36 GiB RSS</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>
-
-</main>
-<footer><div><strong>proof-reducer</strong>
-<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.5.1">v0.5.1</a>
-<a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
-</body>
-</html>
+<figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="/proof-reducer/benchmarks/sardmoreira/">SardMoreira example →</a></figcaption></figure></div>
+    <section id="workflows" class="split"><div><h2>Choose a workflow</h2>
+    <div class="block"><div class="bar">Shell
+<button class="copy">Copy</button></div>
+<pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed</pre></div><p>Use a fresh output path. Your checkout stays unchanged.</p></div><div class="tasks"><a href="/proof-reducer/docs/extract/"><span>Extract one or more theorems</span><code>trim</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/review/"><span>Review candidate deletions</span><code>report</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/review/"><span>Inspect an existing build</span><code>report --fast</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/patches/"><span>Prepare a patch series</span><code>trim --emit-patches</code><span aria-hidden="true">→</span></a><a href="/proof-reducer/docs/imports/"><span>Remove redundant imports</span><code>trim --trim-imports</code><span aria-hidden="true">→</span></a></div></section>
+    <section id="results" class="split"><div><h2>What changed?</h2>
+    <p><code>List.headD_eq_head?</code> in Batteries</p><a href="/proof-reducer/docs/method/">Reproduce this example →</a></div>
+    <div><table aria-label="Batteries example"><thead><tr><th scope="col">Batteries</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Package modules</th><td>270</td><td>1</td></tr><tr><th scope="row">Tokens in retained files</th><td>7,719</td><td>5,019</td></tr></tbody></table><p>Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.</p>
+    <a href="/proof-reducer/benchmarks/">Compare projects →</a></div></section>
+    <section id="checks" class="split"><div><h2>What gets checked?</h2><a href="/proof-reducer/verification/">Verify a result →</a></div>
+    <div><p>A successful <code>trim</code> builds the output, replays proofs, audits axioms and checks target statements and computational definitions.</p>
+    <p>Proofs are not rewritten. Unused declarations can remain. Downstream clients may need names outside your targets.</p>
+    <a href="/proof-reducer/verification/checks/">Exact checks</a> · <a href="/proof-reducer/verification/limits/">Limits and trust</a></div></section>
+    <section id="requirements" class="split"><div><h2>Before you run</h2><a href="/proof-reducer/docs/">Install proof-reducer →</a></div>
+    <div><p>macOS or Linux, Python 3.11+, Git, curl and tar with zstd. <a href="/proof-reducer/reference/compatibility/">Check your Lean version</a>.</p>
+    <p>Allow tens of minutes to hours. Free-space floors start at 15 GB internally or 60 GB externally, plus reserves. Memory is capped at 36 GiB. Lake hooks can execute code. Only build trusted inputs.</p>
+    <a href="/proof-reducer/docs/configuration/">Resource settings</a> · <a href="/proof-reducer/benchmarks/performance/">Measured runtimes</a></div></section></main>
+<footer><div><strong>proof-reducer</strong><a href="/proof-reducer/project/changelog/">v0.5.1</a><a href="https://github.com/obartra/proof-reducer">GitHub ↗</a><a href="https://github.com/obartra/proof-reducer/blob/main/LICENSE">Apache 2.0</a></div><div><strong>Start</strong><a href="/proof-reducer/docs/">Quickstart</a><a href="/proof-reducer/reference/">Overview</a><a href="/proof-reducer/docs/troubleshooting/">Troubleshooting</a><a href="/proof-reducer/docs/automation/">CI and agents</a></div><div><strong>Research</strong><a href="/proof-reducer/benchmarks/">Results</a><a href="/proof-reducer/verification/checks/">Kernel checks</a><a href="/proof-reducer/verification/">Verify a result</a><a href="/proof-reducer/verification/limits/">Limits and trust</a></div><div><strong>Project</strong><a href="/proof-reducer/project/">About and citation</a><a href="/proof-reducer/project/changelog/">Changelog</a><a href="/proof-reducer/reference/machine/">Machine-readable docs</a><a href="/proof-reducer/reference/compatibility/">Lean compatibility</a></div></footer><dialog id="search" aria-label="Search documentation"><form method="dialog"><input type="search" aria-label="Search" autocomplete="off" placeholder="Find a task, option or field" autofocus><button value="close" aria-label="Close search">Esc</button></form>
+<div role="status" id="result-count"></div><div id="matches"></div></dialog><div id="feedback" role="status"></div></body></html>

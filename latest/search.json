@@ -1,0 +1,1292 @@
+[
+  {
+    "title": "proof-reducer",
+    "text": "Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.",
+    "url": "/proof-reducer/latest/",
+    "group": "Home"
+  },
+  {
+    "title": "Choose a workflow",
+    "text": "Use a fresh output path. Your checkout stays unchanged.",
+    "url": "/proof-reducer/latest/#workflows",
+    "group": "proof-reducer"
+  },
+  {
+    "title": "What changed?",
+    "text": "List.headD_eq_head? in Batteries Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.",
+    "url": "/proof-reducer/latest/#results",
+    "group": "proof-reducer"
+  },
+  {
+    "title": "What gets checked?",
+    "text": "A successful trim builds the output, replays proofs, audits axioms and checks target statements and computational definitions. Proofs are not rewritten. Unused declarations can remain. Downstream clients may need names outside your targets.",
+    "url": "/proof-reducer/latest/#checks",
+    "group": "proof-reducer"
+  },
+  {
+    "title": "Before you run",
+    "text": "macOS or Linux, Python 3.11+, Git, curl and tar with zstd. Check your Lean version. Allow tens of minutes to hours. Free-space floors start at 15 GB internally or 60 GB externally, plus reserves. Memory is capped at 36 GiB. Lake hooks can execute code. Only build trusted inputs.",
+    "url": "/proof-reducer/latest/#requirements",
+    "group": "proof-reducer"
+  },
+  {
+    "title": "Quickstart",
+    "text": "Run trim on a local Lean project and build the result in ./trimmed. The original checkout stays unchanged.",
+    "url": "/proof-reducer/latest/docs/",
+    "group": "Documentation"
+  },
+  {
+    "title": "What you’ll need",
+    "text": "Use macOS or Linux, Python 3.11+, Git, curl and tar with zstd support. Compare your project’s lean-toolchain with the supported versions.",
+    "url": "/proof-reducer/latest/docs/#what-you-ll-need",
+    "group": "Quickstart"
+  },
+  {
+    "title": "Install in a virtual environment",
+    "text": "In the parent directory of your Lean project, install v0.5.1. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
+    "url": "/proof-reducer/latest/docs/#install-in-a-virtual-environment",
+    "group": "Quickstart"
+  },
+  {
+    "title": "Optional review",
+    "text": "Replace ./project with the path to the project and Namespace.main with the full theorem name. Choose an unused output directory. Open ./review/report.md for the file, line range and reason for each proposed deletion. The same data is in ./review/report.json. Only the original project has been checked.",
+    "url": "/proof-reducer/latest/docs/#see-what-could-be-removed",
+    "group": "Quickstart"
+  },
+  {
+    "title": "Build the reduced project",
+    "text": "You can run trim directly. Replace the path and target with your own. The second command builds the result again, so you’ll need Lake and the matching Lean toolchain in your shell. Keep ./trimmed.proof-reducer on disk. Deleting it breaks the ./trimmed symlink. Before publishing, copy the reduced source and project configuration into a clean directory and build it there. Share that copy with the re",
+    "url": "/proof-reducer/latest/docs/#build-the-reduced-project",
+    "group": "Quickstart"
+  },
+  {
+    "title": "Example with Batteries",
+    "text": "This example from the README uses a fixed revision of Batteries and the theorem List.headD_eq_head?. Check the source before running it.",
+    "url": "/proof-reducer/latest/docs/#example-with-batteries",
+    "group": "Quickstart"
+  },
+  {
+    "title": "Extract a proof",
+    "text": "Pass one or more fully qualified theorem names. Each target adds its dependencies to the result.",
+    "url": "/proof-reducer/latest/docs/extract/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Run",
+    "text": "Replace the path and names. Omit the second target for a single theorem. For a monorepo, add --subdir lean if the package is under lean/.",
+    "url": "/proof-reducer/latest/docs/extract/#run",
+    "group": "Extract a proof"
+  },
+  {
+    "title": "Check the result",
+    "text": "Look for kernel tier passed. Inspect ./trimmed.proof-reducer/report.json. Keep the state directory and the output symlink together.",
+    "url": "/proof-reducer/latest/docs/extract/#check",
+    "group": "Extract a proof"
+  },
+  {
+    "title": "Next step",
+    "text": "To share the project, copy the files behind the symlink to a clean directory and build there. Check a submission.",
+    "url": "/proof-reducer/latest/docs/extract/#next",
+    "group": "Extract a proof"
+  },
+  {
+    "title": "Find unused declarations",
+    "text": "Start with a report if you want to inspect candidates before changing any files.",
+    "url": "/proof-reducer/latest/docs/review/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Run",
+    "text": "A full report builds the baseline. Add --fast only after building the local checkout. Fast mode trusts existing compiled data.",
+    "url": "/proof-reducer/latest/docs/review/#run",
+    "group": "Find unused declarations"
+  },
+  {
+    "title": "Check the result",
+    "text": "Open review/report.md for names and source spans. Use review/report.json for automation. A candidate may still be needed by elaboration.",
+    "url": "/proof-reducer/latest/docs/review/#check",
+    "group": "Find unused declarations"
+  },
+  {
+    "title": "Next step",
+    "text": "Test deletions in patch mode or restrict the search to private commands.",
+    "url": "/proof-reducer/latest/docs/review/#next",
+    "group": "Find unused declarations"
+  },
+  {
+    "title": "Prepare patches",
+    "text": "Keep the original Lake configuration and package layout.",
+    "url": "/proof-reducer/latest/docs/patches/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Run",
+    "text": "Start from a clean, committed checkout. Add a keep file if clients depend on other public declarations.",
+    "url": "/proof-reducer/latest/docs/patches/#run",
+    "group": "Prepare patches"
+  },
+  {
+    "title": "Check the result",
+    "text": "The complete series is applied to a private checkout and checked. A subset requires a fresh check. Review the diff and test downstream consumers before merging.",
+    "url": "/proof-reducer/latest/docs/patches/#check",
+    "group": "Prepare patches"
+  },
+  {
+    "title": "Next step",
+    "text": "Share the actual patch files behind the link. See the SardMoreira example.",
+    "url": "/proof-reducer/latest/docs/patches/#next",
+    "group": "Prepare patches"
+  },
+  {
+    "title": "Protect public names",
+    "text": "Use a keep file for named entry points, or limit changes to private commands.",
+    "url": "/proof-reducer/latest/docs/protect/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Run",
+    "text": "Put one fully qualified name per line in keep.txt. Blank lines and # comments are allowed. Unknown names stop the run.",
+    "url": "/proof-reducer/latest/docs/protect/#run",
+    "group": "Protect public names"
+  },
+  {
+    "title": "Check the result",
+    "text": "The listed names and their compiled dependencies are protected. For a wider restriction, replace the keep option with --only internal. This preserves public commands and the module layout.",
+    "url": "/proof-reducer/latest/docs/protect/#check",
+    "group": "Protect public names"
+  },
+  {
+    "title": "Next step",
+    "text": "Review what the checks cover and build dependent packages separately.",
+    "url": "/proof-reducer/latest/docs/protect/#next",
+    "group": "Protect public names"
+  },
+  {
+    "title": "Trim imports",
+    "text": "Check direct imports after selecting declarations.",
+    "url": "/proof-reducer/latest/docs/imports/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Run",
+    "text": "Use the default planner. This option conflicts with --slow and --only internal.",
+    "url": "/proof-reducer/latest/docs/imports/#run",
+    "group": "Trim imports"
+  },
+  {
+    "title": "Check the result",
+    "text": "Inspect import_trimming in the run report. The extra rebuild checks import order. The counts cover retained project files and exclude generated entry points.",
+    "url": "/proof-reducer/latest/docs/imports/#check",
+    "group": "Trim imports"
+  },
+  {
+    "title": "Next step",
+    "text": "Option details · Combine with patch mode",
+    "url": "/proof-reducer/latest/docs/imports/#next",
+    "group": "Trim imports"
+  },
+  {
+    "title": "Resources and caching",
+    "text": "Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to --keep.",
+    "url": "/proof-reducer/latest/docs/configuration/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Redundant imports",
+    "text": "Add --trim-imports to the default trim command to check redundant direct imports. The full project is checked after deletion. See the command and restrictions.",
+    "url": "/proof-reducer/latest/docs/configuration/#redundant-imports",
+    "group": "Resources and caching"
+  },
+  {
+    "title": "Multiple theorems",
+    "text": "Repeat --target for each theorem. If the Lean package is in a subdirectory, pass its path with --subdir. For a Git URL, append @ and the commit hash in hexadecimal. Replace both example names with declarations in your project.",
+    "url": "/proof-reducer/latest/docs/configuration/#multiple-theorems",
+    "group": "Resources and caching"
+  },
+  {
+    "title": "The keep file",
+    "text": "Write one fully qualified declaration name per line. Blank lines and comments beginning with # are allowed. The tool keeps each declaration and its compiled dependencies. An unknown name stops the run.",
+    "url": "/proof-reducer/latest/docs/configuration/#the-keep-file",
+    "group": "Resources and caching"
+  },
+  {
+    "title": "Time, memory and disk",
+    "text": "The default time limit is 12 hours. The worker count and memory budget depend on your machine. The hard memory limit is 36 GiB RSS. Storage and shutdown rules ↗",
+    "url": "/proof-reducer/latest/docs/configuration/#time-memory-and-disk",
+    "group": "Resources and caching"
+  },
+  {
+    "title": "Interrupted runs",
+    "text": "Keep the entire <out>.proof-reducer directory, including checkpoint.json. Repeat the original command with --resume and the same --out path, even if the output symlink doesn’t exist yet. For the keep-file example, run If you’ve changed the source, options or saved files, the checkpoint may no longer match. Start a new run in a different output directory.",
+    "url": "/proof-reducer/latest/docs/configuration/#interrupted-runs",
+    "group": "Resources and caching"
+  },
+  {
+    "title": "Troubleshooting",
+    "text": "Check stderr first. A failure before initialization may leave no report.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Resume an interrupted run",
+    "text": "Keep the sibling state directory and checkpoint.json. Use the original command and version with the same arguments and output path, even if the symlink is missing.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#resume",
+    "group": "Troubleshooting"
+  },
+  {
+    "title": "Output already exists",
+    "text": "If you are starting a different run, choose a new --out and a fresh patch path. Do not overwrite the original evidence.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#out",
+    "group": "Troubleshooting"
+  },
+  {
+    "title": "Missing compiled targets",
+    "text": "Run lake build on a trusted local checkout before report --fast. For Git URLs, use a full report.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#compiled",
+    "group": "Troubleshooting"
+  },
+  {
+    "title": "Disk or memory limit",
+    "text": "Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. Review budgets.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#disk",
+    "group": "Troubleshooting"
+  },
+  {
+    "title": "Unsupported Lean version",
+    "text": "Compare lean-toolchain with the supported pins. Changing the pin changes the input you are checking.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#pin",
+    "group": "Troubleshooting"
+  },
+  {
+    "title": "No removals",
+    "text": "Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#empty",
+    "group": "Troubleshooting"
+  },
+  {
+    "title": "CI and agents",
+    "text": "Pin the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.",
+    "url": "/proof-reducer/latest/docs/automation/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Choose a mode",
+    "text": "Use cli.json for the argument contract. A fast report needs fresh compiled input. Use trim when acceptance matters. Reserve disk space and choose a new destination for each job.",
+    "url": "/proof-reducer/latest/docs/automation/#plan",
+    "group": "CI and agents"
+  },
+  {
+    "title": "Check a trim receipt",
+    "text": "Example for a fresh checkout. Replace the path and target in both commands. Require a zero exit and a matching receipt. This checks local job status only.",
+    "url": "/proof-reducer/latest/docs/automation/#check",
+    "group": "CI and agents"
+  },
+  {
+    "title": "Handle partial output",
+    "text": "Fail closed on missing files, unknown schema revisions and incomplete runs. Preserve stderr and the checkpoint. Never execute commands drawn from untrusted reports. Exit codes · Resume safely",
+    "url": "/proof-reducer/latest/docs/automation/#handling",
+    "group": "CI and agents"
+  },
+  {
+    "title": "Review external work",
+    "text": "A JSON receipt is a claim by its producer. Verify submissions independently.",
+    "url": "/proof-reducer/latest/docs/automation/#trust",
+    "group": "CI and agents"
+  },
+  {
+    "title": "How trim works",
+    "text": "Start with the target’s transitive imports. Remove declarations in batches, restore failed edits and check the resulting project.",
+    "url": "/proof-reducer/latest/docs/method/",
+    "group": "Documentation"
+  },
+  {
+    "title": "The original project",
+    "text": "Start with the Batteries commit and the fully qualified theorem name. Before deleting anything, trim builds a private copy of the library and records the theorem’s elaborated type and defining module. Review the pinned source before running this command. Lake hooks can execute code.",
+    "url": "/proof-reducer/latest/docs/method/#the-original-project",
+    "group": "How trim works"
+  },
+  {
+    "title": "Following imports",
+    "text": "Starting from the module that defines the theorem, trim follows imports recursively. The modules it reaches, including the starting module, form the import closure. By default, trim drops the package’s source files outside that closure. The Batteries example kept 1 of 270 package modules. Patch mode keeps the original file layout.",
+    "url": "/proof-reducer/latest/docs/method/#following-imports",
+    "group": "How trim works"
+  },
+  {
+    "title": "Deleting declarations",
+    "text": "A single Lean definition can generate several declarations. Before deleting the definition, trim checks for references to those declarations in the code it intends to keep. Those references don’t capture every use of notation or an open namespace. If a batch of deletions breaks the build, trim splits the batch and retries smaller groups.",
+    "url": "/proof-reducer/latest/docs/method/#deleting-declarations",
+    "group": "How trim works"
+  },
+  {
+    "title": "Checking the result",
+    "text": "The reduced project must build with exactly the planned edits. Lean’s kernel replays the target dependencies. The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on. In patch mode, trim also applies the full series to a clean checkout and checks that copy. Method ↗",
+    "url": "/proof-reducer/latest/docs/method/#checking-the-result",
+    "group": "How trim works"
+  },
+  {
+    "title": "Overview",
+    "text": "The supported integration surface is the command line and its output files. Python implementation modules are internal.",
+    "url": "/proof-reducer/latest/reference/",
+    "group": "Reference"
+  },
+  {
+    "title": "Commands",
+    "text": "trim builds and checks a reduced project or a full patch series. report proposes deletions for inspection. No proposal has passed a deletion check.",
+    "url": "/proof-reducer/latest/reference/#commands",
+    "group": "Overview"
+  },
+  {
+    "title": "Common options",
+    "text": "--target · --keep · --only · --resume · --jobs · --memory-gib · --emit-patches · --trim-imports · --fast",
+    "url": "/proof-reducer/latest/reference/#common",
+    "group": "Overview"
+  },
+  {
+    "title": "Automation",
+    "text": "Files and directories · report.json · Exit codes · Machine-readable docs · CI and agents",
+    "url": "/proof-reducer/latest/reference/#integration",
+    "group": "Overview"
+  },
+  {
+    "title": "trim",
+    "text": "Build a reduced project or a checked patch series. The source checkout stays unchanged.",
+    "url": "/proof-reducer/latest/reference/cli/trim/",
+    "group": "Reference"
+  },
+  {
+    "title": "Usage",
+    "text": "Use a fresh output path. Locate the output · Interpret exit codes · Supported toolchains",
+    "url": "/proof-reducer/latest/reference/cli/trim/#usage",
+    "group": "trim"
+  },
+  {
+    "title": "project",
+    "text": "Local Lake checkout or Git URL with @ and a hexadecimal revision.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#project",
+    "group": "trim"
+  },
+  {
+    "title": "--target",
+    "text": "Fully qualified declaration to preserve. Repeat for multiple targets.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#target",
+    "group": "trim"
+  },
+  {
+    "title": "--out",
+    "text": "Fresh destination. For report the default is a sibling named -report, or ./proof-reducer-report for Git inputs.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#out",
+    "group": "trim"
+  },
+  {
+    "title": "--resume",
+    "text": "Continue the same run with the same inputs, options and checkpoint.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#resume",
+    "group": "trim"
+  },
+  {
+    "title": "--profile",
+    "text": "Record CPU and sampled memory use by phase.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#profile",
+    "group": "trim"
+  },
+  {
+    "title": "--no-root-analysis",
+    "text": "Disable the root collector for fast reports.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#no-root-analysis",
+    "group": "trim"
+  },
+  {
+    "title": "--jobs",
+    "text": "Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#jobs",
+    "group": "trim"
+  },
+  {
+    "title": "--memory-gib",
+    "text": "Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#memory-gib",
+    "group": "trim"
+  },
+  {
+    "title": "--max-seconds",
+    "text": "Total wall time budget in seconds. Short runs can withdraw untested proposals.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#max-seconds",
+    "group": "trim"
+  },
+  {
+    "title": "--baseline-seconds",
+    "text": "Cumulative baseline budget in seconds, up to six hours.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#baseline-seconds",
+    "group": "trim"
+  },
+  {
+    "title": "--build-growth-bytes",
+    "text": "Estimated additional space for the build, in bytes.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#build-growth-bytes",
+    "group": "trim"
+  },
+  {
+    "title": "--max-run-bytes",
+    "text": "Limit the observed loss of free space on the volume, including concurrent writers.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#max-run-bytes",
+    "group": "trim"
+  },
+  {
+    "title": "--cache-dir",
+    "text": "Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#cache-dir",
+    "group": "trim"
+  },
+  {
+    "title": "--erase-finished-scratch",
+    "text": "Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#erase-finished-scratch",
+    "group": "trim"
+  },
+  {
+    "title": "--subdir",
+    "text": "Path to the Lean package within the repository.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#subdir",
+    "group": "trim"
+  },
+  {
+    "title": "--toolchain-dir",
+    "text": "Directory for compiler installations.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#toolchain-dir",
+    "group": "trim"
+  },
+  {
+    "title": "--keep",
+    "text": "UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#keep",
+    "group": "trim"
+  },
+  {
+    "title": "--only",
+    "text": "Restrict removal to private commands. Preserve the module layout and public declarations.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#only",
+    "group": "trim"
+  },
+  {
+    "title": "--merged",
+    "text": "Combine compiled and source references in one plan. The default for trim.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#merged",
+    "group": "trim"
+  },
+  {
+    "title": "--slow",
+    "text": "Use the earlier sweep and source-reference passes.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#slow",
+    "group": "trim"
+  },
+  {
+    "title": "--baseline-from",
+    "text": "Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#baseline-from",
+    "group": "trim"
+  },
+  {
+    "title": "--stream-threshold",
+    "text": "Root-package module count above which analysis streams the dependency cone.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#stream-threshold",
+    "group": "trim"
+  },
+  {
+    "title": "--trim-imports",
+    "text": "Remove redundant ordinary imports after declaration selection. Recheck import order and run the kernel checks.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#trim-imports",
+    "group": "trim"
+  },
+  {
+    "title": "--emit-patches",
+    "text": "Write patches for a clean Git checkout. The complete applied series is checked. Individual subsets carry no such guarantee.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#emit-patches",
+    "group": "trim"
+  },
+  {
+    "title": "report",
+    "text": "List candidate deletions. A successful report does not establish that a deletion is safe.",
+    "url": "/proof-reducer/latest/reference/cli/report/",
+    "group": "Reference"
+  },
+  {
+    "title": "Usage",
+    "text": "Use a fresh output path. Locate the output · Interpret exit codes · Supported toolchains",
+    "url": "/proof-reducer/latest/reference/cli/report/#usage",
+    "group": "report"
+  },
+  {
+    "title": "Analysis modes",
+    "text": "The default report builds and checks the baseline. Use --fast on a local build to skip those checks. Neither mode verifies proposed deletions.",
+    "url": "/proof-reducer/latest/reference/cli/report/#modes",
+    "group": "report"
+  },
+  {
+    "title": "project",
+    "text": "Local Lake checkout or Git URL with @ and a hexadecimal revision.",
+    "url": "/proof-reducer/latest/reference/cli/report/#project",
+    "group": "report"
+  },
+  {
+    "title": "--target",
+    "text": "Fully qualified declaration to preserve. Repeat for multiple targets.",
+    "url": "/proof-reducer/latest/reference/cli/report/#target",
+    "group": "report"
+  },
+  {
+    "title": "--out",
+    "text": "Fresh destination. For report the default is a sibling named -report, or ./proof-reducer-report for Git inputs.",
+    "url": "/proof-reducer/latest/reference/cli/report/#out",
+    "group": "report"
+  },
+  {
+    "title": "--resume",
+    "text": "Continue the same run with the same inputs, options and checkpoint.",
+    "url": "/proof-reducer/latest/reference/cli/report/#resume",
+    "group": "report"
+  },
+  {
+    "title": "--profile",
+    "text": "Record CPU and sampled memory use by phase.",
+    "url": "/proof-reducer/latest/reference/cli/report/#profile",
+    "group": "report"
+  },
+  {
+    "title": "--aggressive",
+    "text": "Experimental public API proposals for fast reports only.",
+    "url": "/proof-reducer/latest/reference/cli/report/#aggressive",
+    "group": "report"
+  },
+  {
+    "title": "--analysis-batch-commit",
+    "text": "Experimental ingestion in complete batches during fast analysis.",
+    "url": "/proof-reducer/latest/reference/cli/report/#analysis-batch-commit",
+    "group": "report"
+  },
+  {
+    "title": "--root-analysis",
+    "text": "Analyze root-package metadata. Enabled for fast reports unless batch commit is selected.",
+    "url": "/proof-reducer/latest/reference/cli/report/#root-analysis",
+    "group": "report"
+  },
+  {
+    "title": "--no-root-analysis",
+    "text": "Disable the root collector for fast reports.",
+    "url": "/proof-reducer/latest/reference/cli/report/#no-root-analysis",
+    "group": "report"
+  },
+  {
+    "title": "--jobs",
+    "text": "Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.",
+    "url": "/proof-reducer/latest/reference/cli/report/#jobs",
+    "group": "report"
+  },
+  {
+    "title": "--memory-gib",
+    "text": "Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.",
+    "url": "/proof-reducer/latest/reference/cli/report/#memory-gib",
+    "group": "report"
+  },
+  {
+    "title": "--max-seconds",
+    "text": "Total wall time budget in seconds. Short runs can withdraw untested proposals.",
+    "url": "/proof-reducer/latest/reference/cli/report/#max-seconds",
+    "group": "report"
+  },
+  {
+    "title": "--baseline-seconds",
+    "text": "Cumulative baseline budget in seconds, up to six hours.",
+    "url": "/proof-reducer/latest/reference/cli/report/#baseline-seconds",
+    "group": "report"
+  },
+  {
+    "title": "--build-growth-bytes",
+    "text": "Estimated additional space for the build, in bytes.",
+    "url": "/proof-reducer/latest/reference/cli/report/#build-growth-bytes",
+    "group": "report"
+  },
+  {
+    "title": "--max-run-bytes",
+    "text": "Limit the observed loss of free space on the volume, including concurrent writers.",
+    "url": "/proof-reducer/latest/reference/cli/report/#max-run-bytes",
+    "group": "report"
+  },
+  {
+    "title": "--cache-dir",
+    "text": "Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.",
+    "url": "/proof-reducer/latest/reference/cli/report/#cache-dir",
+    "group": "report"
+  },
+  {
+    "title": "--erase-finished-scratch",
+    "text": "Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.",
+    "url": "/proof-reducer/latest/reference/cli/report/#erase-finished-scratch",
+    "group": "report"
+  },
+  {
+    "title": "--subdir",
+    "text": "Path to the Lean package within the repository.",
+    "url": "/proof-reducer/latest/reference/cli/report/#subdir",
+    "group": "report"
+  },
+  {
+    "title": "--toolchain-dir",
+    "text": "Directory for compiler installations.",
+    "url": "/proof-reducer/latest/reference/cli/report/#toolchain-dir",
+    "group": "report"
+  },
+  {
+    "title": "--keep",
+    "text": "UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.",
+    "url": "/proof-reducer/latest/reference/cli/report/#keep",
+    "group": "report"
+  },
+  {
+    "title": "--only",
+    "text": "Restrict removal to private commands. Preserve the module layout and public declarations.",
+    "url": "/proof-reducer/latest/reference/cli/report/#only",
+    "group": "report"
+  },
+  {
+    "title": "--merged",
+    "text": "Combine compiled and source references in one plan. The default for trim.",
+    "url": "/proof-reducer/latest/reference/cli/report/#merged",
+    "group": "report"
+  },
+  {
+    "title": "--slow",
+    "text": "Use the earlier sweep and source-reference passes.",
+    "url": "/proof-reducer/latest/reference/cli/report/#slow",
+    "group": "report"
+  },
+  {
+    "title": "--baseline-from",
+    "text": "Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.",
+    "url": "/proof-reducer/latest/reference/cli/report/#baseline-from",
+    "group": "report"
+  },
+  {
+    "title": "--stream-threshold",
+    "text": "Root-package module count above which analysis streams the dependency cone.",
+    "url": "/proof-reducer/latest/reference/cli/report/#stream-threshold",
+    "group": "report"
+  },
+  {
+    "title": "--fast",
+    "text": "Analyze an already compiled local checkout. Skips source build, freshness checks and kernel replay.",
+    "url": "/proof-reducer/latest/reference/cli/report/#fast",
+    "group": "report"
+  },
+  {
+    "title": "Files and directories",
+    "text": "Choose a new output path. Preserve its sibling state directory when moving or resuming a run.",
+    "url": "/proof-reducer/latest/reference/outputs/",
+    "group": "Reference"
+  },
+  {
+    "title": "trim --out ./trimmed",
+    "text": "./trimmed points into ./trimmed.proof-reducer/. The sibling directory holds checkpoint.json, report.md, report.json and provenance-map.json. It can contain private inputs, caches and absolute paths.",
+    "url": "/proof-reducer/latest/reference/outputs/#trim",
+    "group": "Files and directories"
+  },
+  {
+    "title": "report --out ./review",
+    "text": "Read ./review/report.json for candidate details or ./review/report.md for the human-readable list. The internal state receipt may lack these review fields.",
+    "url": "/proof-reducer/latest/reference/outputs/#report",
+    "group": "Files and directories"
+  },
+  {
+    "title": "--emit-patches ./patches",
+    "text": "The patch path links into run state. Distribute the patch files and summary together. Check the complete series against the original commit.",
+    "url": "/proof-reducer/latest/reference/outputs/#patches",
+    "group": "Files and directories"
+  },
+  {
+    "title": "Publishing",
+    "text": "Copy the reduced project behind its link and rebuild it in isolation. Inspect records before sharing. Report field reference · Resume a run",
+    "url": "/proof-reducer/latest/reference/outputs/#share",
+    "group": "Files and directories"
+  },
+  {
+    "title": "report.json",
+    "text": "Schema 1 · Use the receipt for the requested mode. The examples below show selected fields from synthetic runs.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/",
+    "group": "Reference"
+  },
+  {
+    "title": "Example receipts",
+    "text": "trim schema report schema fast schema stopped schema",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#examples",
+    "group": "report.json"
+  },
+  {
+    "title": "schema",
+    "text": "Format revision. Reject unknown revisions before consuming fields.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#schema",
+    "group": "report.json"
+  },
+  {
+    "title": "complete",
+    "text": "Completion of the requested mode. A completed report still contains proposals.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#complete",
+    "group": "report.json"
+  },
+  {
+    "title": "status",
+    "text": "Last recorded phase. A finished run records done. A handled pipeline failure records stopped.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#status",
+    "group": "report.json"
+  },
+  {
+    "title": "error",
+    "text": "Failure detail if available. A failure before pipeline creation may leave no receipt.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#error",
+    "group": "report.json"
+  },
+  {
+    "title": "target",
+    "text": "Requested declaration names. Match these to the intended input.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#target",
+    "group": "report.json"
+  },
+  {
+    "title": "toolchain",
+    "text": "Compiler pin, if resolved.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#toolchain",
+    "group": "report.json"
+  },
+  {
+    "title": "gate_tier",
+    "text": "Final output tier. A successful trim records kernel. Reports have no final tier.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#gate_tier",
+    "group": "report.json"
+  },
+  {
+    "title": "gate_policy",
+    "text": "Identity policy recorded for the result, when available.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#gate_policy",
+    "group": "report.json"
+  },
+  {
+    "title": "baseline_gate_tier",
+    "text": "Checks on the starting project only. Null on fast reports.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#baseline_gate_tier",
+    "group": "report.json"
+  },
+  {
+    "title": "proposal_gate_tier",
+    "text": "Proposals are unverified, even after a successful baseline.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#proposal_gate_tier",
+    "group": "report.json"
+  },
+  {
+    "title": "mode",
+    "text": "Report variant. A trim receipt need not carry this field.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#mode",
+    "group": "report.json"
+  },
+  {
+    "title": "removable_commands",
+    "text": "Count of proposed source commands.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#removable_commands",
+    "group": "report.json"
+  },
+  {
+    "title": "declaration_count",
+    "text": "Names associated with proposed commands. A command may introduce several names.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#declaration_count",
+    "group": "report.json"
+  },
+  {
+    "title": "removable_declarations",
+    "text": "Candidate rows with file, module, line_start, line_end, names, kind, reason and status.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#removable_declarations",
+    "group": "report.json"
+  },
+  {
+    "title": "passes",
+    "text": "Per-pass measurements and checks. A successful pass alone does not certify the final output.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#passes",
+    "group": "report.json"
+  },
+  {
+    "title": "wall_seconds",
+    "text": "Elapsed seconds since this run started.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#wall_seconds",
+    "group": "report.json"
+  },
+  {
+    "title": "peak_rss_bytes",
+    "text": "Peak resident memory, in bytes.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#peak_rss_bytes",
+    "group": "report.json"
+  },
+  {
+    "title": "peak_memory_footprint_bytes",
+    "text": "Footprint measurement when available on macOS.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#peak_memory_footprint_bytes",
+    "group": "report.json"
+  },
+  {
+    "title": "memory_footprint_metric",
+    "text": "Platform-specific measurement used for committed memory.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#memory_footprint_metric",
+    "group": "report.json"
+  },
+  {
+    "title": "baseline_mode",
+    "text": "How the initial project was prepared or why it was skipped.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#baseline_mode",
+    "group": "report.json"
+  },
+  {
+    "title": "resume_command",
+    "text": "Suggested invocation. Inspect it as data and reconstruct arguments from trusted inputs.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#resume_command",
+    "group": "report.json"
+  },
+  {
+    "title": "provenance_map_path",
+    "text": "Local provenance record. Paths can contain private information.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#provenance_map_path",
+    "group": "report.json"
+  },
+  {
+    "title": "storage",
+    "text": "Volume budget, shared cache and scratch cleanup information.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#storage",
+    "group": "report.json"
+  },
+  {
+    "title": "patches",
+    "text": "Applied patch summary when patch output exists.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#patches",
+    "group": "report.json"
+  },
+  {
+    "title": "import_trimming",
+    "text": "Import counts in retained files when import trimming ran.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#import_trimming",
+    "group": "report.json"
+  },
+  {
+    "title": "only",
+    "text": "The selected command restriction, if any.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#only",
+    "group": "report.json"
+  },
+  {
+    "title": "category_counts",
+    "text": "Proposed commands grouped by source category.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#category_counts",
+    "group": "report.json"
+  },
+  {
+    "title": "removal_categories",
+    "text": "Category summary from the merged candidate, when emitted.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#removal_categories",
+    "group": "report.json"
+  },
+  {
+    "title": "input_edited",
+    "text": "Report mode leaves the source checkout unchanged.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#input_edited",
+    "group": "report.json"
+  },
+  {
+    "title": "metadata_freshness",
+    "text": "Compiled-input freshness limitation for merged reports.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#metadata_freshness",
+    "group": "report.json"
+  },
+  {
+    "title": "no_project_build_or_gate",
+    "text": "True for a fast report.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#no_project_build_or_gate",
+    "group": "report.json"
+  },
+  {
+    "title": "limitation",
+    "text": "Interpretation limits recorded alongside the candidate list.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#limitation",
+    "group": "report.json"
+  },
+  {
+    "title": "Exit codes",
+    "text": "Interpret the process result together with the requested command and its receipt.",
+    "url": "/proof-reducer/latest/reference/exit-codes/",
+    "group": "Reference"
+  },
+  {
+    "title": "0 · Completed",
+    "text": "For trim, check the target list, status, completion and gate tier in the fresh receipt. For report, success means the candidate list was written.",
+    "url": "/proof-reducer/latest/reference/exit-codes/#success",
+    "group": "Exit codes"
+  },
+  {
+    "title": "1 · Run failure",
+    "text": "Handled build, resource and validation failures print details on stderr. If the pipeline initialized, inspect the stopped receipt.",
+    "url": "/proof-reducer/latest/reference/exit-codes/#failure",
+    "group": "Exit codes"
+  },
+  {
+    "title": "2 · Invalid invocation",
+    "text": "Check required arguments, numeric ranges and conflicting flags. Review command syntax.",
+    "url": "/proof-reducer/latest/reference/exit-codes/#usage",
+    "group": "Exit codes"
+  },
+  {
+    "title": "Other termination",
+    "text": "Treat any other exit, signal, missing receipt or malformed JSON as unknown. Never reuse an earlier success.",
+    "url": "/proof-reducer/latest/reference/exit-codes/#unknown",
+    "group": "Exit codes"
+  },
+  {
+    "title": "Lean compatibility",
+    "text": "Use the exact version listed in your project’s lean-toolchain file. A release candidate and the final release count as different versions.",
+    "url": "/proof-reducer/latest/reference/compatibility/",
+    "group": "Reference"
+  },
+  {
+    "title": "Finding your version",
+    "text": "Run this in the root of your Lean project. For example, leanprover/lean4:v4.36.0 selects the exact version after the v. If your version isn’t listed below, the tool stops before copying or building the project.",
+    "url": "/proof-reducer/latest/reference/compatibility/#finding-your-version",
+    "group": "Lean compatibility"
+  },
+  {
+    "title": "Version table",
+    "text": "report and trim support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository. Compiler specifications ↗ · Gate tiers ↗",
+    "url": "/proof-reducer/latest/reference/compatibility/#version-table",
+    "group": "Lean compatibility"
+  },
+  {
+    "title": "What to include with a proof",
+    "text": "Include the exact compiler and dependency revisions along with the original statements. To claim full tier, include the passing Comparator result for your own challenge.",
+    "url": "/proof-reducer/latest/reference/compatibility/#what-to-include-with-a-proof",
+    "group": "Lean compatibility"
+  },
+  {
+    "title": "Machine-readable docs",
+    "text": "Fetch a versioned manifest for reproducible integrations. Each page also has a Markdown sibling at index.md.",
+    "url": "/proof-reducer/latest/reference/machine/",
+    "group": "Reference"
+  },
+  {
+    "title": "Discovery",
+    "text": "llms.txt · llms-full.txt · versions.json · sitemap.xml",
+    "url": "/proof-reducer/latest/reference/machine/#discovery",
+    "group": "Machine-readable docs"
+  },
+  {
+    "title": "CLI metadata",
+    "text": "cli.json lists supported options by command, effective defaults, types, requirements, conflicts and examples. examples.json contains invocations checked by the parser.",
+    "url": "/proof-reducer/latest/reference/machine/#interface",
+    "group": "Machine-readable docs"
+  },
+  {
+    "title": "JSON Schema",
+    "text": "trim · report · fast · stopped These schemas validate the core fields of schema 1. Additional fields are allowed. Passing validation alone proves nothing about the input or the proof. Field definitions.",
+    "url": "/proof-reducer/latest/reference/machine/#schemas",
+    "group": "Machine-readable docs"
+  },
+  {
+    "title": "Results",
+    "text": "Removing unused declarations saved 11.7% to 35.0% of the tokens in the retained files.",
+    "url": "/proof-reducer/latest/benchmarks/",
+    "group": "Benchmarks"
+  },
+  {
+    "title": "Tokens removed",
+    "text": "Token counts · Source commands removed · Kernel checks Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The token counter skips comments, docstrings and imports. A separate test found 3 more names that could be removed from zeta23.",
+    "url": "/proof-reducer/latest/benchmarks/#tokens-removed",
+    "group": "Results"
+  },
+  {
+    "title": "Historical results",
+    "text": "Each result ID identifies an earlier run. Where an ID appears twice, the rows describe different parts of the same run. R006 is an upper bound. R007 checked rebuilt modules, but baseline replay remained incomplete. The original archive checkpoints were retired. Experimental folding falls outside trim. kernel Download evidence ↗ · Source pins ↗ kernel Download evidence ↗ · Source pins ↗ kernel Down",
+    "url": "/proof-reducer/latest/benchmarks/#historical-results",
+    "group": "Results"
+  },
+  {
+    "title": "Evidence archives",
+    "text": "Each archive contains the run specification and sanitized records. Check its SHA-256 against the asset registry. To replay the proof you’ll need to rebuild from the original inputs, where those are still available. Timing conditions and limitations ↗ · Tests for missed deletions ↗",
+    "url": "/proof-reducer/latest/benchmarks/#evidence-archives",
+    "group": "Results"
+  },
+  {
+    "title": "SardMoreira",
+    "text": "Some of the SardMoreira patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.",
+    "url": "/proof-reducer/latest/benchmarks/sardmoreira/",
+    "group": "Benchmarks"
+  },
+  {
+    "title": "The target",
+    "text": "This run kept the following theorem from urkud/SardMoreira. The patches left every file in place and preserved the Lake configuration. Source 2786449d · Lean 4.36.0",
+    "url": "/proof-reducer/latest/benchmarks/sardmoreira/#the-target",
+    "group": "SardMoreira"
+  },
+  {
+    "title": "Why the counts differ",
+    "text": "The first row covers files reachable from the theorem’s module. The second covers the entire package. The patches removed 5,070 tokens from the import closure and 7,442 across the package. The remaining 2,372 came from ConstantRank.lean, MeasureNNReal.lean and Unused.lean. The original count predates the current definition checks. A later run applied the patches, passed the updated checks and repr",
+    "url": "/proof-reducer/latest/benchmarks/sardmoreira/#why-the-counts-differ",
+    "group": "SardMoreira"
+  },
+  {
+    "title": "The earlier R010 result",
+    "text": "The later run removed one more lemma from ContDiff.lean than R010 did. Its output therefore contains 205 fewer tokens than the earlier result. Download R010-evidence.tar.gz ↗ Compare the output with the registry digest. A match confirms the archive bytes only. If the digest differs, stop.",
+    "url": "/proof-reducer/latest/benchmarks/sardmoreira/#the-earlier-r010-result",
+    "group": "SardMoreira"
+  },
+  {
+    "title": "Cite a result",
+    "text": "For the figures in the table, cite the token counts and the verification record together. For the earlier patch series, cite R010 in the v0.2.0 evidence release.",
+    "url": "/proof-reducer/latest/benchmarks/sardmoreira/#cite-a-result",
+    "group": "SardMoreira"
+  },
+  {
+    "title": "Tool comparison",
+    "text": "A lemma can be useful elsewhere in a library and still be unnecessary for a particular theorem. The tools below differ in which uses they count.",
+    "url": "/proof-reducer/latest/benchmarks/comparison/",
+    "group": "Benchmarks"
+  },
+  {
+    "title": "Unused declarations",
+    "text": "#show_unused inspects the current file. leaner can identify candidates and propose edits. proof-reducer report starts from the theorems you name and looks for declarations you could remove while keeping those proofs.",
+    "url": "/proof-reducer/latest/benchmarks/comparison/#unused-declarations",
+    "group": "Tool comparison"
+  },
+  {
+    "title": "Batteries and zeta23",
+    "text": "trim checks the final project or complete patch series. In the historical comparison, leaner’s deletion output failed to build on both tested inputs. The diagnostic from #show_unused was read-only. The fractions show how many of the constant names removed by proof-reducer v0.1 each tool also flagged. One source command can define several constants.",
+    "url": "/proof-reducer/latest/benchmarks/comparison/#batteries-and-zeta23",
+    "group": "Tool comparison"
+  },
+  {
+    "title": "Verify a submission",
+    "text": "Lean’s leanchecker replays compiled declarations. Comparator tests a solution against a trusted challenge under a configured policy. Neither step searches for source deletions.",
+    "url": "/proof-reducer/latest/benchmarks/comparison/#verify-a-submission",
+    "group": "Tool comparison"
+  },
+  {
+    "title": "Performance",
+    "text": "Plan for the build and final checks, even when the candidate list is short.",
+    "url": "/proof-reducer/latest/benchmarks/performance/",
+    "group": "Benchmarks"
+  },
+  {
+    "title": "Measured runs",
+    "text": "Batteries took about 28 minutes including maintenance. A warm zeta23 trim took about an hour on v0.4.1. These runs used different conditions. Timings and methodology",
+    "url": "/proof-reducer/latest/benchmarks/performance/#timing",
+    "group": "Performance"
+  },
+  {
+    "title": "Before a large run",
+    "text": "The zeta23 build reached 26 GiB RSS. Cache misses can trigger substantial source builds. Set resource limits.",
+    "url": "/proof-reducer/latest/benchmarks/performance/#cost",
+    "group": "Performance"
+  },
+  {
+    "title": "Analysis only",
+    "text": "For a compiled checkout, report --fast skips the build and gate. Its runtime is not comparable to a verified trim.",
+    "url": "/proof-reducer/latest/benchmarks/performance/#fast",
+    "group": "Performance"
+  },
+  {
+    "title": "Verify a result",
+    "text": "You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves.",
+    "url": "/proof-reducer/latest/verification/",
+    "group": "Verification"
+  },
+  {
+    "title": "Start with the original commit",
+    "text": "Check out the original project from a source you trust. Compare its theorem names, Lean version and dependency revisions with the supplied report. If you received patches, apply the entire series to a clean checkout of that commit.",
+    "url": "/proof-reducer/latest/verification/#start-with-the-original-commit",
+    "group": "Verify a result"
+  },
+  {
+    "title": "Build and replay",
+    "text": "For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace MyProject.Main with the module containing your target. Repeat for each target module. Stop if either command fails. The bundled leanchecker replays declarations and imports in a fresh environment. This checks the module you chose. The replay ",
+    "url": "/proof-reducer/latest/verification/#build-and-replay",
+    "group": "Verify a result"
+  },
+  {
+    "title": "Inspect the axioms",
+    "text": "Save the following as Audit.lean in the disposable copy, replacing the example names. Run lake env lean Audit.lean. Reject any axiom outside propext, Classical.choice and Quot.sound. Check every target.",
+    "url": "/proof-reducer/latest/verification/#inspect-the-axioms",
+    "group": "Verify a result"
+  },
+  {
+    "title": "Compare the statements",
+    "text": "Follow the Comparator setup and trust requirements ↗. Use your independent statement for Challenge and the reduced proof for Solution. Choose the theorem names and allowed axioms yourself. Check that Comparator supports the toolchain. Without a passing comparison, you can’t confirm a full-tier result. Even a pass leaves the source inventory, module ownership and definition hashes to check separate",
+    "url": "/proof-reducer/latest/verification/#compare-the-statements",
+    "group": "Verify a result"
+  },
+  {
+    "title": "Run records",
+    "text": "Check the input and output files against the manifests. The report should identify the compiler revision and the version of the gate policy, and give a result for each target.",
+    "url": "/proof-reducer/latest/verification/#run-records",
+    "group": "Verify a result"
+  },
+  {
+    "title": "Kernel checks",
+    "text": "At kernel tier, trim preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.",
+    "url": "/proof-reducer/latest/verification/checks/",
+    "group": "Verification"
+  },
+  {
+    "title": "Fresh build",
+    "text": "Before editing, trim records the source, compiler, dependency revisions and theorem types. It builds the reduced project with lake build and checks the changes against the planned edits. Compiled records it can’t classify must match exactly.",
+    "url": "/proof-reducer/latest/verification/checks/#fresh-build",
+    "group": "Kernel checks"
+  },
+  {
+    "title": "Kernel replay",
+    "text": "After the build, Lean’s kernel rechecks the declarations each proof relies on. Depending on the Lean version, the checker reads exported declarations or replays modules.",
+    "url": "/proof-reducer/latest/verification/checks/#kernel-replay",
+    "group": "Kernel checks"
+  },
+  {
+    "title": "Axiom audit",
+    "text": "Only propext, Classical.choice and Quot.sound are allowed. Even an indirect use of sorryAx causes trim to fail.",
+    "url": "/proof-reducer/latest/verification/checks/#axiom-audit",
+    "group": "Kernel checks"
+  },
+  {
+    "title": "Exact statements",
+    "text": "The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. trim compares the types after elaboration.",
+    "url": "/proof-reducer/latest/verification/checks/#exact-statements",
+    "group": "Kernel checks"
+  },
+  {
+    "title": "Definition identity",
+    "text": "For each target, trim compares hashes of the types and bodies of the data definitions it uses, including computational helpers. This comparison covers the project’s own package. It excludes the bodies of definitions in pinned dependencies. An auxiliary proof may change or disappear. Lean’s kernel must establish that its type is a proposition in each project where it occurs. The target statements m",
+    "url": "/proof-reducer/latest/verification/checks/#definition-identity",
+    "group": "Kernel checks"
+  },
+  {
+    "title": "Reports, patches and Comparator",
+    "text": "In patch mode, trim applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself. report checks the original project only. report --fast skips that check too. The full tier requires a separate check with Comparator against a trusted challenge for the ",
+    "url": "/proof-reducer/latest/verification/checks/#reports-patches-and-comparator",
+    "group": "Kernel checks"
+  },
+  {
+    "title": "Limits and trust",
+    "text": "A proof by simp can depend on a lemma whose name never appears in the source. trim follows the elaborated proof term. It won’t rewrite the proof to avoid a dependency, and it can leave unused declarations behind.",
+    "url": "/proof-reducer/latest/verification/limits/",
+    "group": "Verification"
+  },
+  {
+    "title": "Protected declarations",
+    "text": "trim keeps the theorems you name, the declarations in your keep file and their compiled dependencies. It also keeps unfamiliar syntax and commands it can’t trace to source. It treats instances, scoped commands and initialization conservatively. An attribute alone doesn’t always protect a definition. For example, trim can remove an unused definition marked inline. It leaves unfamiliar wrappers inta",
+    "url": "/proof-reducer/latest/verification/limits/#protected-declarations",
+    "group": "Limits and trust"
+  },
+  {
+    "title": "Definitions in other packages",
+    "text": "The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. Kernel replay and the axiom audit still follow those dependencies.",
+    "url": "/proof-reducer/latest/verification/limits/#definitions-in-other-packages",
+    "group": "Limits and trust"
+  },
+  {
+    "title": "Compiler support",
+    "text": "The supported Lean versions are 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1. If the version in lean-toolchain differs, the run stops before copying any source.",
+    "url": "/proof-reducer/latest/verification/limits/#compiler-support",
+    "group": "Limits and trust"
+  },
+  {
+    "title": "Time, memory and storage",
+    "text": "The zeta23 run used up to 26 GiB RSS. The hard limit is 36 GiB RSS. Cache misses can trigger large builds. The tool requires at least 15 GB internal / 60 GB external of free space, plus room to shut down safely. Check the disk policy before a long run.",
+    "url": "/proof-reducer/latest/verification/limits/#time-memory-and-storage",
+    "group": "Limits and trust"
+  },
+  {
+    "title": "Untrusted submissions",
+    "text": "Lake hooks and project files can execute code. Only run trim on projects you trust. For an unfamiliar submission, get the statement independently and set up an isolated environment before running anything.",
+    "url": "/proof-reducer/latest/verification/limits/#untrusted-submissions",
+    "group": "Limits and trust"
+  },
+  {
+    "title": "About and citation",
+    "text": "proof-reducer is an open-source Lean 4 tool by Oscar Bartra.",
+    "url": "/proof-reducer/latest/project/",
+    "group": "Project"
+  },
+  {
+    "title": "Citation",
+    "text": "Include the release and the result ID when citing a measurement. Citation metadata · Example citation",
+    "url": "/proof-reducer/latest/project/#cite",
+    "group": "About and citation"
+  },
+  {
+    "title": "Contributing",
+    "text": "Include the tool version, compiler pin, target, minimal reproducer and relevant error. Redact local paths and private inputs. Open an issue · Pull requests",
+    "url": "/proof-reducer/latest/project/#contribute",
+    "group": "About and citation"
+  },
+  {
+    "title": "License",
+    "text": "Apache 2.0 · Attributions · Technical report",
+    "url": "/proof-reducer/latest/project/#license",
+    "group": "About and citation"
+  },
+  {
+    "title": "Changelog",
+    "text": "Current release · v0.5.1 · All releases ↗",
+    "url": "/proof-reducer/latest/project/changelog/",
+    "group": "Project"
+  },
+  {
+    "title": "v0.5.1",
+    "text": "Use trim --trim-imports to remove redundant direct imports after declaration selection. The full result must pass the kernel gate. Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-5-1",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.5.0",
+    "text": "Check declarations inside nested open, omit and set_option commands. Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-5-0",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.4.1",
+    "text": "Made root-package analysis the default for report --fast. Use --no-root-analysis to select the previous implementation. Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-4-1",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.4.0",
+    "text": "Added --root-analysis as an option for fast reports. Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-4-0",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.3.1",
+    "text": "Allowed trim to remove unused definitions marked @[inline], @[expose] or @[specialize] when the other checks pass. Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-3-1",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.3.0",
+    "text": "Combined compiled and source references in the default deletion plan. The --slow flag retains the previous algorithm. Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-3-0",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.2.0",
+    "text": "Added report, keep files and the option to write deletion patches. Changelog ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-2-0",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.1.1",
+    "text": "Corrected spacing in the documentation and split the test suite into separate jobs. Changelog ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-1-1",
+    "group": "Changelog"
+  },
+  {
+    "title": "v0.1.0",
+    "text": "Introduced trim with checkpoints for interrupted runs. Changelog ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-1-0",
+    "group": "Changelog"
+  }
+]
