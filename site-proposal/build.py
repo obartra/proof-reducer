@@ -174,8 +174,34 @@ for name, value, accepted, recall in rows(md, "| Current corpus | Closure tokens
     metrics[name] = (total, saved, count)
 if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
     raise ValueError("Review the current corpus set")
-counts = table("Root-package closure tokens", ["Corpus", "Starting tokens", "Tokens saved"],
-               [(name, number(n), number(s)) for name, (n, s, _) in metrics.items()])
+zeta_targets = (
+    "two_thirds_on_critical_line",
+    "two_thirds_on_critical_line_cumulative",
+    "two_thirds_simple_on_critical_line",
+    "two_thirds_simple_on_critical_line_cumulative",
+    "five_sixths_distinct",
+    "five_sixths_distinct_cumulative",
+    "montgomery_taylor_on_critical_line",
+    "montgomery_taylor_simple_on_critical_line_mult",
+    "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+    "montgomery_taylor_distinct_mult",
+    "montgomery_taylor_distinct_mult_cumulative",
+    "dirichlet_two_thirds_on_critical_line",
+    "dirichlet_two_thirds_simple_on_critical_line",
+    "dirichlet_five_sixths_distinct",
+    "dirichlet_montgomery_taylor_on_critical_line",
+    "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+    "dirichlet_montgomery_taylor_distinct_mult",
+)
+target_labels = {
+    "Batteries": "<code>List.headD_eq_head?</code> · for this theorem only",
+    "SardMoreira": "<code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only",
+    "zeta23": "<details><summary>17 Solution targets</summary><ul>"
+              + "".join(f"<li><code>{escape(t)}</code></li>" for t in zeta_targets)
+              + "</ul>From comparator.json. Excludes the separate ξ′ and bandwidth-one results.</details>",
+}
+counts = table("Root-package closure tokens", ["Project and targets", "Starting tokens", "Tokens saved"],
+               [(name + "<br>" + target_labels[name], number(n), number(s)) for name, (n, s, _) in metrics.items()])
 sard_file = "docs/evidence/unattended-sard-source-scope-metrics.json"
 sard = json.loads(read(sard_file))
 results = read("docs/RESULTS.md")
@@ -311,15 +337,14 @@ for name, (n, saved, count) in metrics.items():
     <div class="track" aria-hidden="true"><span style="width:{100*saved/n:.4f}%"></span></div>
     <strong>{saved/n:.1%}</strong>
     <span class="quantity">{saved:,} of {n:,}<span> tokens</span></span>
-    <span class="commands">{count}<span> commands</span></span></div>''')
-shares = [saved / n for n, saved, _ in metrics.values()]
+    <span class="commands">{count}<span> commands</span></span>
+    <div style="grid-column:1/-1;text-align:left;overflow-wrap:anywhere">{target_labels[name]}</div></div>''')
 article("benchmarks", "Benchmarks",
-        f"The <code>extract</code> profile saved {min(shares):.1%} to {max(shares):.1%} of the tokens in the retained files.", [
+        "How many tokens did <code>extract</code> remove from each target’s files and their local imports?", [
     ("Tokens removed", f'''<div class="results">
     <div class="columns" aria-hidden="true"><span>Project</span><span>Share removed</span><span>Tokens removed</span><span>Commands</span></div>
     {"".join(charts)}</div>
     <p class="sources">{cite("Token counts", "README.md#results")} · {cite("Source commands removed", release)} · {cite("Kernel checks", "docs/releases/v0.4.0.md")}</p>
-    <p>Batteries and SardMoreira each measure one target. Read each figure as <strong>for this theorem only</strong>. The zeta23 figures cover the selected theorem set only, excluding the separate ξ′ and bandwidth-one results.</p>
     <p>Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The {cite("token counter", "docs/METHOD.md#leanlean-token-metric-and-scopes")} skips comments, docstrings and imports.</p>
     <p>A separate test found {cite(miss + " more names", "docs/releases/v0.5.0.md")} that could be removed from zeta23.</p>
     {action("showcase", "How the SardMoreira counts differ")}'''),

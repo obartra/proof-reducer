@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benchmarks | proof-reducer</title><link rel="stylesheet" href="style.css?v=f31d0e70c268"><script src="ui.js?v=4ae957cd7aa3"></script><meta name="description" content="The extract profile saved 11.7% to 35.0% of the tokens in the retained files."></head>
+<title>Benchmarks | proof-reducer</title><link rel="stylesheet" href="style.css?v=f31d0e70c268"><script src="ui.js?v=4ae957cd7aa3"></script><meta name="description" content="How many tokens did extract remove from each target’s files and their local imports?"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main" class="primary"><a href="how.html">Guide</a><a href="benchmarks.html" aria-current="location">Evidence</a><a href="docs.html">Docs</a><a href="verify.html">Verify a result</a></nav><a class="repo" href="https://github.com/obartra/proof-reducer">GitHub ↗</a>
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" tabindex="-1" class="article">
-<div class="hero"><h1>Benchmarks</h1><p class="lead">The <code>extract</code> profile saved 11.7% to 35.0% of the tokens in the retained files.</p></div><div class="rail"><nav class="siblings" aria-label="Evidence"><a href="benchmarks.html" aria-current="page">Benchmarks</a><a href="showcase.html">Showcase</a></nav><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#tokens-removed">Tokens removed</a><a href="#historical-results">Historical results</a><a href="#evidence-archives">Evidence archives</a></nav></div><div class="reading">
+<div class="hero"><h1>Benchmarks</h1><p class="lead">How many tokens did <code>extract</code> remove from each target’s files and their local imports?</p></div><div class="rail"><nav class="siblings" aria-label="Evidence"><a href="benchmarks.html" aria-current="page">Benchmarks</a><a href="showcase.html">Showcase</a></nav><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#tokens-removed">Tokens removed</a><a href="#historical-results">Historical results</a><a href="#evidence-archives">Evidence archives</a></nav></div><div class="reading">
 <section id="tokens-removed">
 <div><h2>Tokens removed</h2><div class="results">
     <div class="columns" aria-hidden="true"><span>Project</span><span>Share removed</span><span>Tokens removed</span><span>Commands</span></div>
@@ -15,19 +15,21 @@
     <div class="track" aria-hidden="true"><span style="width:34.9786%"></span></div>
     <strong>35.0%</strong>
     <span class="quantity">2,700 of 7,719<span> tokens</span></span>
-    <span class="commands">46<span> commands</span></span></div><div class="result">
+    <span class="commands">46<span> commands</span></span>
+    <div style="grid-column:1/-1;text-align:left;overflow-wrap:anywhere"><code>List.headD_eq_head?</code> · for this theorem only</div></div><div class="result">
     <h3>SardMoreira</h3>
     <div class="track" aria-hidden="true"><span style="width:12.5997%"></span></div>
     <strong>12.6%</strong>
     <span class="quantity">5,070 of 40,239<span> tokens</span></span>
-    <span class="commands">69<span> commands</span></span></div><div class="result">
+    <span class="commands">69<span> commands</span></span>
+    <div style="grid-column:1/-1;text-align:left;overflow-wrap:anywhere"><code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only</div></div><div class="result">
     <h3>zeta23</h3>
     <div class="track" aria-hidden="true"><span style="width:11.6759%"></span></div>
     <strong>11.7%</strong>
     <span class="quantity">79,122 of 677,650<span> tokens</span></span>
-    <span class="commands">549<span> commands</span></span></div></div>
+    <span class="commands">549<span> commands</span></span>
+    <div style="grid-column:1/-1;text-align:left;overflow-wrap:anywhere"><details><summary>17 Solution targets</summary><ul><li><code>two_thirds_on_critical_line</code></li><li><code>two_thirds_on_critical_line_cumulative</code></li><li><code>two_thirds_simple_on_critical_line</code></li><li><code>two_thirds_simple_on_critical_line_cumulative</code></li><li><code>five_sixths_distinct</code></li><li><code>five_sixths_distinct_cumulative</code></li><li><code>montgomery_taylor_on_critical_line</code></li><li><code>montgomery_taylor_simple_on_critical_line_mult</code></li><li><code>montgomery_taylor_simple_on_critical_line_mult_cumulative</code></li><li><code>montgomery_taylor_distinct_mult</code></li><li><code>montgomery_taylor_distinct_mult_cumulative</code></li><li><code>dirichlet_two_thirds_on_critical_line</code></li><li><code>dirichlet_two_thirds_simple_on_critical_line</code></li><li><code>dirichlet_five_sixths_distinct</code></li><li><code>dirichlet_montgomery_taylor_on_critical_line</code></li><li><code>dirichlet_montgomery_taylor_simple_on_critical_line_mult</code></li><li><code>dirichlet_montgomery_taylor_distinct_mult</code></li></ul>From comparator.json. Excludes the separate ξ′ and bandwidth-one results.</details></div></div></div>
     <p class="sources"><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results">Token counts</a> · <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/releases/v0.5.1.md">Source commands removed</a> · <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/releases/v0.4.0.md">Kernel checks</a></p>
-    <p>Batteries and SardMoreira each measure one target. Read each figure as <strong>for this theorem only</strong>. The zeta23 figures cover the selected theorem set only, excluding the separate ξ′ and bandwidth-one results.</p>
     <p>Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md#leanlean-token-metric-and-scopes">token counter</a> skips comments, docstrings and imports.</p>
     <p>A separate test found <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/releases/v0.5.0.md">3 more names</a> that could be removed from zeta23.</p>
     <div class="actions"><a href="showcase.html">How the SardMoreira counts differ →</a></div></div></section>

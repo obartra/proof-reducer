@@ -1,8 +1,10 @@
 # Results and reproduction
 
-Batteries (`List.headD_eq_head?`) figures are **for this theorem only**. SardMoreira (`dimH_image_le_sardMoreiraBound_of_finrank_le`) figures are **for this theorem only**. The zeta23 figures cover the selected theorem set only. They exclude the separate ξ′ and bandwidth-one results.
+These measurements show how much source each run removed while keeping its selected results.
 
 **Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
+
+Batteries (`List.headD_eq_head?`) figures are **for this theorem only**. SardMoreira (`dimH_image_le_sardMoreiraBound_of_finrank_le`) figures are **for this theorem only**. The zeta23 figures cover the 17 Solution targets in `comparator.json`. They exclude the separate ξ′ and bandwidth-one results.
 
 IDs identify a corpus, target set and measured step; they are not a ranking of whole projects. Files, nonblank non-comment lines and LeanLean tokens count root-package source only. A command may generate multiple compiled records. Dependencies and the emitted import-only wrapper are excluded from source savings. Kernel and archive rebuilt-kernel assurance must not be conflated.
 
