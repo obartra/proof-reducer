@@ -14,7 +14,7 @@
 <div class="tag">Kernel tier</div>
 <h1>Guarantees</h1>
 <p class="lead">A successful <code>trim</code> preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.</p></div>
-<p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="pins.html">Supported Lean pins →</a></p>
+<p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="pins.html">Supported Lean pins →</a></p>
 <section>
 <div>
 <h2>Fresh build</h2>
@@ -22,7 +22,7 @@
 <section>
 <div>
 <h2>Kernel replay</h2>
-<p>After the build, Lean’s kernel rechecks the declarations each proof relies on. Depending on the Lean version, the checker reads exported declarations or replays modules.</p></div></section>
+<p>In v0.5.1, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the <a href="pins.html">exact pins and replay scope</a>. To check all transitive imports, <a href="verify.html">run a fresh replay</a> for each target module.</p></div></section>
 <section>
 <div>
 <h2>Axiom audit</h2>
@@ -43,7 +43,7 @@
 
 <p>In patch mode, <code>trim</code> applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself.</p><p><code>report</code> checks the original project only. <code>report --fast</code> skips that check too.</p>
 
-<p>The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
+<p>The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
 
 <p>A successful run gives no guarantee of minimality.</p>
 
@@ -52,6 +52,6 @@
 </main>
 <footer><div><strong>proof-reducer</strong>
 <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.5.1">v0.5.1</a>
-<a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html" aria-current="page">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+<a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html" aria-current="page">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
 </body>
 </html>

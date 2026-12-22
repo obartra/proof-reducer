@@ -30,13 +30,13 @@ Namespace.publicDef</pre></div>
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt</pre></div></div></section>
 <section id="time-memory-and-disk">
-<div><h2>Time, memory and disk</h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#install-and-commands">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/README.md#status-and-limits">36 GiB RSS</a>.</p>
+<div><h2>Time, memory and disk</h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits">36 GiB RSS</a>.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
     <dt>--memory-gib</dt><dd>Set the memory budget in GiB.</dd>
     <dt>--max-seconds</dt><dd>Bound the run time in seconds.</dd>
     <dt>--cache-dir</dt><dd>Share a stable cache directory across runs.</dd>
     <dt>--max-run-bytes</dt><dd>Limit the drop in free disk space, including writes by other processes.</dd></dl>
-    <p><a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
 <section id="interrupted-runs">
 <div><h2>Interrupted runs</h2><p>Keep the entire <code>&lt;out&gt;.proof-reducer</code> directory, including <code>checkpoint.json</code>. Repeat the original command with <code>--resume</code> and the same <code>--out</code> path, even if the output symlink doesn’t exist yet. For the keep-file example, run</p>
     <div class="block"><div class="bar">Shell
@@ -47,6 +47,6 @@ Namespace.publicDef</pre></div>
 </main>
 <footer><div><strong>proof-reducer</strong>
 <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.5.1">v0.5.1</a>
-<a href="https://github.com/obartra/proof-reducer/blob/e4abe8842a49a882e24815fd6b4f8afd964d5ca3/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+<a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
 </body>
 </html>

@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "mockup"
-REV = "e4abe8842a49a882e24815fd6b4f8afd964d5ca3"
+REV = "e405ccf80cd9a91a33854318e5fde1083c1a2776"
 REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
@@ -266,7 +266,7 @@ article("how", "Method", "How trim works",
     <p>By default, <code>trim</code> drops the package’s source files outside that closure. Patch mode keeps the original file layout.</p>'''),
     ("Deleting declarations", '''<p>A single Lean definition can generate several declarations. Before deleting the definition, <code>trim</code> checks for references to those declarations in the code it intends to keep.</p>
     <p>Those references don’t capture every use of notation or an open namespace. If a batch of deletions breaks the build, <code>trim</code> splits the batch and retries smaller groups.</p>'''),
-    ("Checking the result", f'''<p>The reduced project must build with exactly the planned edits. Lean’s kernel replays the target dependencies. The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on.</p>
+    ("Checking the result", f'''<p>The reduced project must build with exactly the planned edits. Lean’s kernel checks the <a href="pins.html">replay scope for the selected compiler</a>. The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on.</p>
     <p>In patch mode, <code>trim</code> also applies the full series to a clean checkout and checks that copy.</p>
     <p>{cite("Method ↗", "docs/METHOD.md")}</p>{action("guarantees", "Checks and exceptions")}''')
 ])
@@ -329,7 +329,7 @@ article("limits", "Scope", "Limits",
         "A proof by <code>simp</code> can depend on a lemma whose name never appears in the source. <code>trim</code> follows the elaborated proof term. It won’t rewrite the proof to avoid a dependency, and it can leave unused declarations behind.", [
     ("Protected declarations", '''<p><code>trim</code> keeps the theorems you name, the declarations in your keep file and their compiled dependencies. It also keeps unfamiliar syntax and commands it can’t trace to source. It treats instances, scoped commands and initialization conservatively.</p>
     <p>An attribute alone doesn’t always protect a definition. For example, <code>trim</code> can remove an unused definition marked <code>inline</code>. It leaves unfamiliar wrappers intact.</p>''' + action("configuration", "How to write a keep file")),
-    ("Definitions in other packages", '''<p>The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. Kernel replay and the axiom audit still follow those dependencies.</p>''' + action("guarantees", "Definition and proof checks")),
+    ("Definitions in other packages", '''<p>The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. The axiom audit follows references into other packages. <a href="pins.html">Replay coverage</a> depends on the Lean version.</p>''' + action("guarantees", "Definition and proof checks")),
     ("Compiler support", f'''<p>The supported Lean versions are {cite(pin_list)}. If the version in <code>lean-toolchain</code> differs, the run stops before copying any source.</p>''' + action("pins", "Lean versions and Comparator support")),
     ("Time, memory and storage", f'''<p>The zeta23 run used up to {cite(rss)}. The hard limit is {cite(cap, "README.md#status-and-limits")}. Cache misses can trigger large builds.</p>
     <p>The tool requires at least {cite(match(r"Production floors are ([^+]+?) plus", md), "README.md#status-and-limits")} of free space, plus room to shut down safely. Check the {cite("disk policy", "docs/METHOD.md#bounded-disk-use")} before a long run.</p>
@@ -417,6 +417,7 @@ article("configuration", "Documentation", "Configuration",
 gate = read("docs/GATE.md")
 fixtures = re.findall(r"4\.\d+\.\d+", match(r"Public fixtures exercise full tier on (.*)", gate))
 pin_rows = [[cite(pin), "Candidate" if "-rc" in pin else "Stable",
+             "Root modules" if pin.startswith(("4.33.", "4.34.")) else "Target export",
              cite("Passes", "docs/GATE.md") if pin in fixtures else "None listed"] for pin in pins]
 article("pins", "Documentation", "Supported Lean versions",
         "Use the exact version listed in your project’s <code>lean-toolchain</code> file. A release candidate and the final release count as different versions.", [
@@ -424,7 +425,10 @@ article("pins", "Documentation", "Supported Lean versions",
     {code("cat lean-toolchain")}
     <p>For example, <code>leanprover/lean4:v{cite(pins[-2])}</code> selects the exact version after the <code>v</code>. If your version isn’t listed below, the tool stops before copying or building the project.</p>'''),
     ("Version table", f'''<p><code>report</code> and <code>trim</code> support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository.</p>
-    {table("Supported compiler pins", ["Lean", "Channel", "Comparator test"], pin_rows)}
+    {table("Supported compiler pins", ["Lean", "Channel", "Stock replay", "Comparator test"], pin_rows)}
+    <p><strong>Root modules.</strong> Lean checks declarations in the selected project modules. It loads dependencies as context without replaying every import.</p>
+    <p><strong>Target export.</strong> Lean checks the exported target declarations and the dependencies included in that export. Other declarations in those modules may be absent.</p>
+    <p>For the full import closure, <a href="verify.html">run a separate fresh replay</a> for each target module.</p>
     <p>{cite("Compiler specifications ↗", "stage1/adapter.py")} · {cite("Gate tiers ↗", "docs/GATE.md")}</p>'''),
     ("What to include with a proof", '''<p>Include the exact compiler and dependency revisions along with the original statements. To claim full tier, include the passing Comparator result for your own challenge.</p>''' + action("verify", "Check the result"))
 ])
