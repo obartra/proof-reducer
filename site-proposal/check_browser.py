@@ -52,6 +52,12 @@ with sync_playwright() as api:
             }""")
             footer_links = page.locator("footer a").evaluate_all("els => els.map(a => a.getAttribute('href'))")
             assert {p.name for p in file.parent.glob("*.html") if p.stem != "index"} <= set(footer_links)
+            if file.stem == "verify" and width >= 1024:
+                assert page.locator("#build-and-replay h2").bounding_box()["y"] < 640
+                docs = primary.get_by_text("Docs", exact=True)
+                docs.hover()
+                assert docs.evaluate("""el => getComputedStyle(el, '::after').transform
+                    !== getComputedStyle(el.parentElement.querySelector('[aria-current]'), '::after').transform""")
             if file.stem != "index":
                 assert page.locator(".outline a").count() == page.locator("section[id]").count()
                 assert page.locator(".outline").is_visible() == (width > 980)
@@ -86,6 +92,9 @@ with sync_playwright() as api:
                 page.evaluate("window.done()")
                 assert copy.inner_text() == "Copy"
             if file.stem == "benchmarks":
+                results = page.locator(".results").bounding_box()
+                assert results["y"] + results["height"] < (760 if width <= 480 else 590)
+                assert page.locator(".result .track").count() == 3
                 page.evaluate("document.querySelectorAll('.record').forEach(r=>r.open=true)")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("Checked", width, mode, flush=True)

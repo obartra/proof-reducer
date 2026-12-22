@@ -65,7 +65,7 @@ If you're reviewing someone else's result, start with a trusted copy of the orig
 
 ## Results
 
-On Batteries, module extraction kept one of 270 project modules. Within that file, declaration removal saved 2,700 of 7,719 tokens. Those are separate steps. Other targets may need every declaration in the files they use.
+In the Batteries `extract` run, declaration removal saved 2,700 of 7,719 tokens within the target’s import closure. Module extraction kept one of 270 project modules. Those are separate steps. Other targets may need every declaration in the files they use.
 
 [Reproduction pins and results](docs/RESULTS.md) · [Declaration counts](docs/releases/v0.5.0.md) · [Import counts](docs/releases/v0.5.1.md) · [Timings](docs/PERFORMANCE.md) · [Missed candidates](docs/RECALL.md)
 

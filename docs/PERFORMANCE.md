@@ -1,5 +1,7 @@
 # Performance profiling
 
+**Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
+
 In [v0.4.1](releases/v0.4.1.md), `report --fast` uses the root collector by default. Use `--no-root-analysis` for the previous collector. The warm trim measurements below include the fresh kernel checks.
 
 The v0.4.0 validation passes all three corpora with unchanged accepted source spans: Batteries 46, Sard 69 including emitted patches, Zeta 502. The root collector was opt-in in v0.4.0. Sard's sixty-second goal is observed only warm; Zeta's five-minute goal is observed cold and warm. The parser still imports syntax dependencies. Shared replay diagnostics were dropped/shelved after the maintainer's bounded investigation; no replay-speed or default-promotion claim follows. [v0.4.0 scope](releases/v0.4.0.md).
