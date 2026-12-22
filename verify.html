@@ -1,15 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify a result | proof-reducer</title><link rel="stylesheet" href="style.css?v=b6254251031c"><script src="ui.js?v=4ae957cd7aa3"></script><meta name="description" content="You don’t need proof-reducer to replay a proof. You do need a trusted copy of the original statement to check that the submission proves the right theorem."></head>
+<title>Verify a result | proof-reducer</title><link rel="stylesheet" href="style.css?v=f31d0e70c268"><script src="ui.js?v=4ae957cd7aa3"></script><meta name="description" content="You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
 <nav aria-label="Main" class="primary"><a href="how.html">Guide</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a><a href="verify.html" aria-current="page">Verify a result</a></nav><a class="repo" href="https://github.com/obartra/proof-reducer">GitHub ↗</a>
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" tabindex="-1" class="article">
 <div class="hero">
-<div class="tag">Reviewer guide</div>
 <h1>Verify a result</h1>
-<p class="lead">You don’t need proof-reducer to replay a proof. You do need a trusted copy of the original statement to check that the submission proves the right theorem.</p></div><div class="rail"><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#start-with-the-original-commit">Start with the original commit</a><a href="#build-and-replay">Build and replay</a><a href="#inspect-the-axioms">Inspect the axioms</a><a href="#compare-the-statements">Compare the statements</a><a href="#run-records">Run records</a></nav></div><div class="reading">
+<p class="lead">You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves.</p></div><div class="rail"><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#start-with-the-original-commit">Start with the original commit</a><a href="#build-and-replay">Build and replay</a><a href="#inspect-the-axioms">Inspect the axioms</a><a href="#compare-the-statements">Compare the statements</a><a href="#run-records">Run records</a></nav></div><div class="reading">
 <aside><strong>Don’t build an untrusted submission.</strong> Lake hooks can run arbitrary code. First follow <a href="https://github.com/leanprover/comparator#readme">Comparator’s isolation requirements</a> in a clean environment.</aside>
 <section id="start-with-the-original-commit"><span class="num">01</span>
 <div>
