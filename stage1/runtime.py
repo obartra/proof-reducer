@@ -321,7 +321,11 @@ class Runner:
                         rss_limit=getattr(self,'rss_limit_kib',RSS_KIB)
                         if peak > rss_limit:
                             raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded")
-                        time.sleep(0.2)
+                        # Wake when the child exits or the next resource check is due.
+                        try:
+                            process.wait(timeout=0.2)
+                        except subprocess.TimeoutExpired:
+                            pass
                 except BaseException as exc:
                     command_footprint=max(command_footprint,getattr(self,'current_footprint_bytes',0))
                     reason = str(exc)
