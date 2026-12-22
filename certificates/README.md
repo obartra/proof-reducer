@@ -104,6 +104,11 @@ cache command. Pinned dependencies and their build hooks are trusted inputs.
 Use a disposable Linux environment and review the repository and the
 certificate before running it.
 
+The [PolylogIntegrals certificate](polylog-integrals/) is **an extract for one of sixteen identities**.
+It verifies `LeanPolyLog.Proofs.A016` only. The patch can remove other identities.
+Use this example to test verification, not to measure savings for the collection.
+Run `./certificates/polylog-integrals/verify.sh` on Linux to check it.
+
 From a checkout of this branch, the two-module fixture can be checked with
 
 ```sh
