@@ -10,6 +10,11 @@ import subprocess
 from .runtime import atomic, manifest, sha
 
 
+# Repeated lines can make heuristic diffs invent additions for pure deletions.
+PATCH_DIFF = ("--no-ext-diff", "--no-textconv", "--diff-algorithm=minimal",
+              "--no-indent-heuristic", "--binary")
+
+
 def destination_parent(path):
     """Admission must work before an output directory exists on every platform."""
     parent=Path(path).parent
@@ -106,6 +111,14 @@ def write_review(pipeline,baseline,classification,refs):
     value.update(category_counts=counts(mapping,[r['command_id']for r in rows]),
                  mapped_category_counts=counts(mapping),
                  category_scope='authenticated mapped source commands; unmapped examples and diagnostics are not inventoried')
+    from .profiles import select, group_counts, mentions, markdown
+    _, review=select(mapping,{r['command_id'] for r in rows},[],'extract')
+    mentions(root,manifest(root),review,paths)
+    by_id={r['command_id']:r for r in review}
+    for row in rows:
+        info=by_id[row['command_id']]
+        row.update(group=info['group'],mentions=info.get('mentions',[]))
+    value.update(profile='extract',selection_rows=review,groups=group_counts(review),maintainers_choice=[])
     atomic(pipeline.out/'report.json',value)
     text=['# Declaration review','',f'Input commit: `{value["input_commit"] or "uncommitted input"}`.',
           f'{len(rows)} removable-command candidates. Input edited: no. Baseline: kernel tier.',
@@ -115,6 +128,7 @@ def write_review(pipeline,baseline,classification,refs):
     for r in rows:
         text.append('| '+', '.join('`'+n.replace('|','\\|')+'`' for n in r['names'])+
                     f' | {r["file"]} | {r["line_start"]}–{r["line_end"]} | {r["kind"]} | {r["category"]} | {r["reason"]} |')
+    text[1:1]=markdown(review,'extract')
     (pipeline.out/'report.md').write_text('\n'.join(text)+'\n')
     print(f'Declaration review: {pipeline.out / "report.md"} (candidates; input unchanged)')
 
@@ -195,7 +209,7 @@ def emit_patches(pipeline,source,baseline,final,out):
         for number,(directory,names) in enumerate(sorted(groups.items()),1):
             filename=f'{number:04d}-'+('root' if directory=='.' else directory.replace('/','-'))+'.patch'
             path=staging/filename
-            git('patch-diff','-c','diff.external=','diff','--no-ext-diff','--binary',
+            git('patch-diff','-c','diff.external=','diff',*PATCH_DIFF,
                 '--src-prefix=a/'+prefix,'--dst-prefix=b/'+prefix,'--',*names,output=path)
             git('patch-check-input','apply','--check',str(path),cwd=top)
             series.append(dict(file=filename,directory=directory,paths=[prefix+n for n in names],sha256=sha(path)))
@@ -236,7 +250,7 @@ def emit_patches(pipeline,source,baseline,final,out):
         gate=adapter.compare(candidate,after,owners,trusted,gate)
         if not gate.get('passed') or gate.get('tier')!='kernel':raise ValueError('Patched input failed the mandatory kernel gate')
         atomic(out/'gate.json',gate)
-        summary=dict(schema=1,input_commit=commit,patches=series,patch_count=len(series),
+        summary=dict(schema=1,profile=getattr(pipeline.args,'selection','extract'),input_commit=commit,patches=series,patch_count=len(series),
                      gate_tier='kernel',gate_path=str(out/'gate.json'),gate_sha256=sha(out/'gate.json'),
                      input_edited=False,scope='Declaration passes on the original project; module extraction is disabled for reviewable patches.',
                      source_manifest=right,source_plan_sha256=sha(final/'plan.json'))
@@ -245,7 +259,7 @@ def emit_patches(pipeline,source,baseline,final,out):
             summary['scope']='Declaration and redundant import deletions on the original project. Module extraction is disabled.'
         atomic(staging/'summary.json',summary);atomic(out/'patch-summary.json',summary)
         (staging/'series').write_text(''.join(r['file']+'\n' for r in series))
-        (staging/'summary.md').write_text(f'# Verified patch series\n\nInput: `{commit}`. {len(series)} patches, one per directory. Each applies independently to the input commit; the complete series passed the kernel tier.\n\n'+summary['scope']+'\n')
+        (staging/'summary.md').write_text(f'# Verified patch series ({summary["profile"]})\n\nInput: `{commit}`. {len(series)} patches, one per directory. Each applies independently to the input commit; the complete series passed the kernel tier.\n\n'+summary['scope']+'\n')
         (out/'result').symlink_to('candidate',target_is_directory=True)
     finally:
         for key,value in env_names.items():

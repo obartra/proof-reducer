@@ -46,7 +46,7 @@ pairs = [('merged','slow'),('slow','only'),('fast','slow'),('fast','baseline-fro
 bounds = {'jobs':(1,None),'memory-gib':(1,36),'max-seconds':(1,None),'baseline-seconds':(1,21600),
           'build-growth-bytes':(1,None),'max-run-bytes':(1,None),'stream-threshold':(0,None)}
 DATES = {'--trim-imports':'0.5.1','--emit-patches':'0.2.0','--keep':'0.2.0','--fast':'0.3.0','--merged':'0.3.0','--root-analysis':'0.4.0'}
-EXAMPLES = {'--only':'internal','--target':'Namespace.extra','--out':'./result','--subdir':'lean',
+EXAMPLES = {'--profile':'cleanup','--include':'Namespace.extra','--only':'internal','--target':'Namespace.extra','--out':'./result','--subdir':'lean',
             '--keep':'./keep.txt','--cache-dir':'./cache','--emit-patches':'./patches',
             '--toolchain-dir':'./toolchains','--baseline-from':'./previous.proof-reducer/passes/baseline-01'}
 
@@ -56,6 +56,9 @@ def parser_from(source):
     body = next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='main').body
     parse = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('args = p.parse_args('))
     stop = next(i for i,n in enumerate(body) if ast.unparse(n)=='pipeline = None')
+    # Profile-aware versions normalize argv immediately before parsing.
+    if isinstance(body[parse-1],ast.Assign) and ast.unparse(body[parse-1]).startswith('raw ='):
+        parse -= 1
     env = dict(defaults=lambda:(2,8),Path=Path,argparse=argparse)
     exec(compile(ast.Module(body[:parse],[]),'cli-parser','exec'),env)
     check = compile(ast.Module(body[parse:stop],[]),'cli-preflight','exec')
@@ -72,6 +75,12 @@ def parser_from(source):
 
 def specification(source,version):
     parsers,validate=parser_from(source)
+    help_text = HELP.copy()
+    profiles = '--include' in parsers['trim']._option_string_actions
+    if profiles:
+        help_text['--timings'] = help_text['--profile']
+        help_text['--profile'] = 'Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.'
+        help_text['--include'] = 'Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.'
     commands={}
     seen=set()
     for cmd,parser in parsers.items():
@@ -85,9 +94,11 @@ def specification(source,version):
             if key=='--merged' and cmd=='trim': default=True
             if key=='--root-analysis': default='automatic'
             if key=='--no-root-analysis': default=False
-            item=dict(description=HELP[key],required=a.required,repeatable=isinstance(a,argparse._AppendAction),
+            item=dict(description=help_text[key],required=a.required,repeatable=isinstance(a,argparse._AppendAction),
                       type='boolean' if a.nargs==0 else 'integer' if a.type is int else 'path' if a.type is Path else 'string',
                       default=default,requires=requires.get(key,[]),conflicts=[])
+            if key=='--include': item['requires']=['--profile']
+            if key=='--profile' and profiles: item['default']='extract' if cmd=='report' else 'cleanup for patches, extract otherwise'
             if key=='--fast': item['input']='local compiled checkout'
             if key=='--emit-patches': item['input']='clean committed Git checkout'
             if a.choices: item['choices']=list(a.choices)
@@ -104,12 +115,12 @@ def specification(source,version):
                 opts[x]['conflicts'].append(y)
                 opts[y]['conflicts'].append(x)
         commands[cmd]=opts
-    assert set(HELP)==seen and set(commands)=={'trim','report'}
+    assert set(help_text)==seen and set(commands)=={'trim','report'}
     for cmd,opts in commands.items():
         for key,item in opts.items():
             argv=[cmd,'./project','--target','Namespace.main','--out','./result']
             if key not in ('project','--out','--target'):
-                argv.extend(item['requires']+[key])
+                argv.extend(item['requires']+(['cleanup'] if key=='--include' else [])+[key])
                 if item['type']!='boolean': argv.append(EXAMPLES.get(key,str(item['default']) if item['default']!='machine' else '2'))
             validate(argv)
             item['example']='proof-reducer '+' '.join(argv)

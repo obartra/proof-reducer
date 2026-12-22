@@ -71,7 +71,7 @@ def command_page(cmd,options):
         attrs=[]
         default=item['default']
         if not item['required']:
-            default={True:'on',False:'off',None:'unset','':'package root','machine':'machine-dependent'}.get(default,default) if type(default)!=int else f'{default:,}'
+            default='none' if default==[] else {True:'on',False:'off',None:'unset','':'package root','machine':'machine-dependent'}.get(default,default) if type(default)!=int else f'{default:,}'
             attrs.append(('Default',str(default)))
         for label,field in [('Requires','requires'),('Conflicts','conflicts')]:
             if item[field]:attrs.append((label,related(item[field])))
@@ -131,6 +131,14 @@ def make(spec,samples,base,version):
         'Start from a clean, committed checkout. Add a keep file if clients depend on other public declarations.',
         'The complete series is applied to a private checkout and checked. A subset requires a fresh check. Review the diff and test downstream consumers before merging.',
         'Share the actual patch files behind the link. '+a('showcase','See the SardMoreira example.'))
+    if '--include' in spec['commands']['trim']:
+        out['patches'] += b.code(b.report+' --profile cleanup') + b.code(b.trim+' --emit-patches ./patches --include Namespace.helper')
+        out['patches'] += p('Patch output defaults to <code>cleanup</code>. Preview it with <code>report --profile cleanup</code>. '
+            'Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. '
+            'Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
+            'Use <code>--trim-imports</code> to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.')
+        out['review'] += p('Reports default to <code>extract</code>. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Documentation labels never affect selection.')
+        out['review'] += p('Commit <code>.proof-reducer-keep</code> at the project root to protect names across runs. These entries combine with <code>--keep</code> and override includes.')
     out['protect']=workflow('Protect public names','Use a keep file for named entry points, or limit changes to private commands.',
         b.trim+' --keep ./keep.txt','Put one fully qualified name per line in <code>keep.txt</code>. Blank lines and # comments are allowed. Unknown names stop the run.',
         'The listed names and their compiled dependencies are protected. For a wider restriction, replace the keep option with <code>--only internal</code>. This preserves public commands and the module layout.',

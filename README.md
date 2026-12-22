@@ -55,6 +55,10 @@ Each command runs independently. A report is optional.
 
 See [configuration](https://obartra.github.io/proof-reducer/docs/configuration/) for resource limits, caching and monorepos.
 
+### Choosing what to remove
+
+The [development guide](https://obartra.github.io/proof-reducer/dev/docs/patches/) covers selection profiles on main. Project output defaults to `extract` and patches default to `cleanup`. The current release predates these options.
+
 ## Automation
 
 Pin the [v0.5.1 CLI metadata](https://obartra.github.io/proof-reducer/v/0.5.1/cli.json) alongside the executable. Read the [CI guide](https://obartra.github.io/proof-reducer/docs/automation/) before relying on a receipt. A completed report can still contain unverified proposals.

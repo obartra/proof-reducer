@@ -837,7 +837,8 @@ def transform(data, module, deletions, selected_ids, graph_data):
         )
         if "parser_node" in h:
             provenance[-1]["parser_node"] = h["parser_node"]
-    replacements += [(e.start, e.end, b"") for e in gone]
+    from .core import deletion_ranges
+    replacements += [(a, b, b"") for a, b in deletion_ranges(data, gone)]
     tail = len(data)
     for start, end, new in sorted(replacements, reverse=True):
         if not 0 <= start < end <= tail:
@@ -892,7 +893,8 @@ def replay_hint_plan(data, module, deletions, hints):
         if expected != h["after"]:
             raise ValueError("retained edit changes more than hint entries")
         replacements.append((h["start"], h["end"], expected.encode()))
-    replacements += [(e.start, e.end, b"") for e in deletions if e.module == module]
+    from .core import deletion_ranges
+    replacements += [(a, b, b"") for a, b in deletion_ranges(data, (e for e in deletions if e.module == module))]
     tail = len(data)
     for start, end, new in sorted(replacements, reverse=True):
         if not 0 <= start < end <= tail:
