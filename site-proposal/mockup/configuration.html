@@ -1,18 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configuration | proof-reducer</title><link rel="stylesheet" href="style.css"><script src="ui.js"></script><meta name="description" content="Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to --keep."></head>
+<title>Configuration | proof-reducer</title><link rel="stylesheet" href="style.css?v=a902cb790d79"><script src="ui.js?v=4ae957cd7aa3"></script><meta name="description" content="Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to --keep."></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
-<nav aria-label="Main"><div class="wide"><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="benchmarks.html">Evidence</a><a href="docs.html">Docs</a></div>
-<div class="narrow"><details><summary>Menu</summary>
-<div class="menu"><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></div></details><a href="verify.html">Verify a result</a></div>
-<a href="https://github.com/obartra/proof-reducer">GitHub ↗</a></nav>
+<nav aria-label="Main" class="primary"><a href="how.html">Guide</a><a href="benchmarks.html">Evidence</a><a href="docs.html" aria-current="location">Docs</a><a href="verify.html">Verify a result</a></nav><a class="repo" href="https://github.com/obartra/proof-reducer">GitHub ↗</a>
 <button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
-<main id="main" class="article">
-<nav class="local" aria-label="Docs"><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></nav>
-<div class="hero"><div class="tag">Documentation</div><h1>Configuration</h1><p class="lead">Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to <code>--keep</code>.</p></div>
+<main id="main" tabindex="-1" class="article">
+<div class="hero"><div class="tag">Documentation</div><h1>Configuration</h1><p class="lead">Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to <code>--keep</code>.</p></div><div class="rail"><nav class="siblings" aria-label="Docs"><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></nav><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#redundant-imports">Redundant imports</a><a href="#multiple-theorems">Multiple theorems</a><a href="#the-keep-file">The keep file</a><a href="#time-memory-and-disk">Time, memory and disk</a><a href="#interrupted-runs">Interrupted runs</a></nav></div><div class="reading">
 <section id="redundant-imports">
-<div><h2>Redundant imports</h2><p>Add <code>--trim-imports</code> to the default trim command to check redundant direct imports. The full project is checked after deletion. This can require an extra rebuild.</p></div></section>
+<div><h2>Redundant imports</h2><p>Add <code>--trim-imports</code> to the default trim command to check redundant direct imports. The full project is checked after deletion. See the <a href='commands.html#trim-trim-imports'>command and restrictions</a>.</p></div></section>
 <section id="multiple-theorems">
 <div><h2>Multiple theorems</h2><p>Repeat <code>--target</code> for each theorem. If the Lean package is in a subdirectory, pass its path with <code>--subdir</code>. For a Git URL, append <code>@</code> and the commit hash in hexadecimal.</p>
     <div class="block"><div class="bar">Shell
@@ -43,7 +39,7 @@ Namespace.publicDef</pre></div>
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt --resume</pre></div>
     <p>If you’ve changed the source, options or saved files, the checkpoint may no longer match. Start a new run in a different output directory.</p>
-    <div class="actions"><a href="limits.html">Resource limits →</a></div></div></section>
+    <div class="actions"><a href="limits.html">Resource limits →</a></div></div></section></div>
 </main>
 <footer><div><strong>proof-reducer</strong>
 <a href="https://github.com/obartra/proof-reducer/releases/tag/v0.5.1">v0.5.1</a>
