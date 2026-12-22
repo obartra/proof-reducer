@@ -1,0 +1,8 @@
+name = "demo"
+defaultTargets = ["Original"]
+
+[[lean_lib]]
+name = "Original"
+
+[[lean_lib]]
+name = "Challenge"

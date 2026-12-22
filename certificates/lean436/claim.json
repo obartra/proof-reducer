@@ -1,0 +1,82 @@
+{
+  "axioms": [],
+  "commit": "b7011fe7012bee0315b9914a88b7ca0f13e63a96",
+  "comparator": "requires independent verification",
+  "exports": [
+    "Demo.t",
+    "Demo.base",
+    "Demo.val",
+    "Classical.choice",
+    "Quot.sound",
+    "propext",
+    "Nat.add",
+    "Nat.sub",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.gcd",
+    "Nat.div",
+    "Nat.mod",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.land",
+    "Nat.lor",
+    "Nat.xor",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "String.ofList",
+    "Char.ofNat",
+    "List",
+    "eagerReduce",
+    "Nat",
+    "String",
+    "String.mk",
+    "Char",
+    "optParam",
+    "autoParam",
+    "semiOutParam",
+    "outParam",
+    "Quot",
+    "Quot.mk",
+    "Quot.lift",
+    "Quot.ind"
+  ],
+  "gate": {
+    "axiom_audit": "pass",
+    "build": "pass",
+    "definition_identity": "pass",
+    "inventory": "pass",
+    "statement": "pass",
+    "stock_replay": "pass"
+  },
+  "log_sha256": {
+    "axioms_and_statement": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline_identity": "013eafb507608b823f9237ac186eb8f1631526c74f89ebc46b2212642d91a97b",
+    "build": [
+      "aee3d70d3b2c9bacc17719f0f81462902128b1735583320360093bc2f7ae9f37",
+      "31da234bfb532d5d412798fc13e5b1d95ac91fa58156c6feb697b60d6a371c19"
+    ],
+    "candidate_identity": "013eafb507608b823f9237ac186eb8f1631526c74f89ebc46b2212642d91a97b",
+    "export": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel_replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_definitions": {
+    "Demo.base": "b0c662d3fbbd1be5a034539ee7ff8113480681c55dc48ec0f208e524fb42dfea",
+    "Demo.val": "c757cb2aa1409c9a802e96b77b1cc007d36562a25f1c21a9d5f459942b110652"
+  },
+  "output_sha256": "78a083ca137aa4d2042521e7715e5414ad46cda8df3c960d92a73c0716637421",
+  "patch_sha256": "f1b4474765c7c3534c4fd0fa0ce6c5f587a791783983f80d898a30a3550b4d79",
+  "policy": "kernel-plus-root-data-identity-proof-irrelevance-v6",
+  "profile": "extract",
+  "reduced_definitions": {
+    "Demo.base": "b0c662d3fbbd1be5a034539ee7ff8113480681c55dc48ec0f208e524fb42dfea",
+    "Demo.val": "c757cb2aa1409c9a802e96b77b1cc007d36562a25f1c21a9d5f459942b110652"
+  },
+  "removed": [
+    "Demo.unused"
+  ],
+  "repo": "https://github.com/obartra/proof-reducer",
+  "source": "certificates/fixture",
+  "target": "Demo.t",
+  "target_type": "@Eq.{1} Nat Demo.val Demo.val",
+  "tool_revision": "255491886508d7d9668492f0126a90c3da8a2886"
+}
