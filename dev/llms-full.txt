@@ -169,6 +169,10 @@ Open `review/report.md` for names and source spans. Use `review/report.json` for
 
 [Test deletions in patch mode](https://obartra.github.io/proof-reducer/dev/docs/patches/) or [restrict the search to private commands.](https://obartra.github.io/proof-reducer/dev/docs/protect/)
 
+Reports default to `extract`. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Documentation labels never affect selection.
+
+Commit `.proof-reducer-keep` at the project root to protect names across runs. These entries combine with `--keep` and override includes.
+
 
 Source: https://obartra.github.io/proof-reducer/dev/docs/patches/index.md
 
@@ -191,6 +195,16 @@ The complete series is applied to a private checkout and checked. A subset requi
 ## Next step
 
 Share the actual patch files behind the link. [See the SardMoreira example.](https://obartra.github.io/proof-reducer/dev/benchmarks/sardmoreira/)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review --profile cleanup
+```
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --emit-patches ./patches --include Namespace.helper
+```
+
+Patch output defaults to `cleanup`. Preview it with `report --profile cleanup`. Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. Use `--include` with an exact name or module for other choices, or `--profile extract` for all eligible declarations. Use `--trim-imports` to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.
 
 
 Source: https://obartra.github.io/proof-reducer/dev/docs/protect/index.md
@@ -511,6 +525,38 @@ proof-reducer trim ./project --target Namespace.main --out ./result --resume
 
 ## --profile
 
+Optional · extract | cleanup
+
+Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+
+Default
+
+cleanup for patches, extract otherwise
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup
+```
+
+## --include
+
+Optional · string · repeatable
+
+Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+
+Default
+
+none
+
+Requires
+
+[--profile](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#profile)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+```
+
+## --timings
+
 Optional · boolean
 
 Record CPU and sampled memory use by phase.
@@ -520,7 +566,7 @@ Default
 off
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --profile
+proof-reducer trim ./project --target Namespace.main --out ./result --timings
 ```
 
 ## --no-root-analysis
@@ -906,6 +952,38 @@ proof-reducer report ./project --target Namespace.main --out ./result --resume
 
 ## --profile
 
+Optional · extract | cleanup
+
+Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+
+Default
+
+extract
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup
+```
+
+## --include
+
+Optional · string · repeatable
+
+Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+
+Default
+
+none
+
+Requires
+
+[--profile](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#profile)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+```
+
+## --timings
+
 Optional · boolean
 
 Record CPU and sampled memory use by phase.
@@ -915,7 +993,7 @@ Default
 off
 
 ```sh
-proof-reducer report ./project --target Namespace.main --out ./result --profile
+proof-reducer report ./project --target Namespace.main --out ./result --timings
 ```
 
 ## --aggressive

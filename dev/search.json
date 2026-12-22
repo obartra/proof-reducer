@@ -385,8 +385,20 @@
   },
   {
     "title": "--profile",
-    "text": "Record CPU and sampled memory use by phase.",
+    "text": "Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.",
     "url": "/proof-reducer/dev/reference/cli/trim/#profile",
+    "group": "trim"
+  },
+  {
+    "title": "--include",
+    "text": "Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.",
+    "url": "/proof-reducer/dev/reference/cli/trim/#include",
+    "group": "trim"
+  },
+  {
+    "title": "--timings",
+    "text": "Record CPU and sampled memory use by phase.",
+    "url": "/proof-reducer/dev/reference/cli/trim/#timings",
     "group": "trim"
   },
   {
@@ -547,8 +559,20 @@
   },
   {
     "title": "--profile",
-    "text": "Record CPU and sampled memory use by phase.",
+    "text": "Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.",
     "url": "/proof-reducer/dev/reference/cli/report/#profile",
+    "group": "report"
+  },
+  {
+    "title": "--include",
+    "text": "Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.",
+    "url": "/proof-reducer/dev/reference/cli/report/#include",
+    "group": "report"
+  },
+  {
+    "title": "--timings",
+    "text": "Record CPU and sampled memory use by phase.",
+    "url": "/proof-reducer/dev/reference/cli/report/#timings",
     "group": "report"
   },
   {

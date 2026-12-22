@@ -68,6 +68,38 @@ proof-reducer report ./project --target Namespace.main --out ./result --resume
 
 ## --profile
 
+Optional · extract | cleanup
+
+Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+
+Default
+
+extract
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup
+```
+
+## --include
+
+Optional · string · repeatable
+
+Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+
+Default
+
+none
+
+Requires
+
+[--profile](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#profile)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+```
+
+## --timings
+
 Optional · boolean
 
 Record CPU and sampled memory use by phase.
@@ -77,7 +109,7 @@ Default
 off
 
 ```sh
-proof-reducer report ./project --target Namespace.main --out ./result --profile
+proof-reducer report ./project --target Namespace.main --out ./result --timings
 ```
 
 ## --aggressive

@@ -145,6 +145,38 @@
       ]
     },
     {
+      "page": "https://obartra.github.io/proof-reducer/dev/docs/patches/",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./review --profile cleanup",
+      "argv": [
+        "proof-reducer",
+        "report",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./review",
+        "--profile",
+        "cleanup"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/docs/patches/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed --emit-patches ./patches --include Namespace.helper",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./trimmed",
+        "--emit-patches",
+        "./patches",
+        "--include",
+        "Namespace.helper"
+      ]
+    },
+    {
       "page": "https://obartra.github.io/proof-reducer/dev/docs/protect/",
       "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt",
       "argv": [
@@ -353,7 +385,7 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --profile",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup",
       "argv": [
         "proof-reducer",
         "trim",
@@ -362,7 +394,39 @@
         "Namespace.main",
         "--out",
         "./result",
-        "--profile"
+        "--profile",
+        "cleanup"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./result",
+        "--profile",
+        "cleanup",
+        "--include",
+        "Namespace.extra"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --timings",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./result",
+        "--timings"
       ]
     },
     {
@@ -727,7 +791,7 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --profile",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup",
       "argv": [
         "proof-reducer",
         "report",
@@ -736,7 +800,39 @@
         "Namespace.main",
         "--out",
         "./result",
-        "--profile"
+        "--profile",
+        "cleanup"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra",
+      "argv": [
+        "proof-reducer",
+        "report",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./result",
+        "--profile",
+        "cleanup",
+        "--include",
+        "Namespace.extra"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./result --timings",
+      "argv": [
+        "proof-reducer",
+        "report",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./result",
+        "--timings"
       ]
     },
     {
