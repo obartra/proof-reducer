@@ -212,19 +212,19 @@ def register(slug, body):
     def navlink(dest, label=None):
         return link(dest + ".html", label or titles[dest], dest == slug)
 
-    primary = "".join(navlink(dest, label) for dest, label in [
-        ("how", None), ("guarantees", None), ("verify", None),
-        ("benchmarks", "Evidence"), ("docs", "Docs")])
-    secondary = "".join(navlink(dest) for dest in groups.get(group, []))
+    def dropdown(section, items):
+        links = "".join(navlink(k) for k in items if k != "verify")
+        return (f'<details name="sections"><summary>{section}</summary>'
+                f'<div class="submenu">{links}</div></details>')
+
+    primary = "".join(dropdown(g, keys) for g, keys in groups.items())
     sections = "".join(f'<div><strong>{g}</strong>' + "".join(navlink(k) for k in keys)
                        + '</div>' for g, keys in groups.items())
     mobile_sections = sections.replace(navlink("verify"), "")
     nav = f'''<nav aria-label="Main"><div class="wide">{primary}</div>
 <div class="narrow"><details><summary>Menu</summary>
-<div class="menu">{mobile_sections}</div></details>{navlink("verify")}</div>
-{link(REPO, "GitHub ↗")}</nav>'''
-    if group:
-        body = body.replace('<div class="hero">', f'<nav class="local" aria-label="{group}">{secondary}</nav>\n<div class="hero">', 1)
+<div class="menu">{mobile_sections}</div></details></div>
+{navlink("verify")}{link(REPO, "GitHub ↗")}</nav>'''
     if version != reviewed:
         notice = (f'<aside>Examples, compiler support and results refer to '
                   f'{link(REPO + "/tree/v" + reviewed, "v" + reviewed)}. '

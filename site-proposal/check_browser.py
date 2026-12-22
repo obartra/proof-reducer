@@ -42,13 +42,25 @@ with sync_playwright() as api:
             page.locator("#theme").click()
             assert page.evaluate("document.documentElement.dataset.theme") != mode
             page.locator("#theme").click()
+            visible_nav = ".narrow" if width <= 980 else ".wide"
+            links = page.locator(f"header {visible_nav} a, header nav > a").evaluate_all(
+                "els => els.map(el => el.getAttribute('href'))")
+            assert len(links) == len(set(links))
+            assert set(links) >= {p.name for p in file.parent.glob("*.html") if p.name != "index.html"}
+            if width > 980:
+                for summary in page.locator(".wide summary").all():
+                    summary.click()
+                    assert page.locator(".submenu:visible").count() == 1
+                    page.keyboard.press("Escape")
+                    assert not page.locator(".submenu:visible").count()
+                    assert summary.evaluate("el => el === document.activeElement")
             if width <= 980:
-                page.locator("header summary").click()
+                page.locator(".narrow summary").click()
                 assert page.locator(".menu").is_visible()
                 page.keyboard.press("Escape")
                 assert not page.locator(".menu").is_visible()
                 if file.stem == "docs":
-                    page.locator("header summary").click()
+                    page.locator(".narrow summary").click()
                     page.locator(".menu a").last.focus()
                     page.keyboard.press("Tab")
                     assert not page.locator(".menu").is_visible()
