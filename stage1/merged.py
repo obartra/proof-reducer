@@ -253,11 +253,10 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         ids=closed_removals(ids-unparsed,ids,edges)
     only = getattr(pipeline.args, 'only', None)
     ids = limit_ids(mapping, ids, edges, only)
-    from .profiles import select, group_counts, mentions
+    from .profiles import select, group_counts
     profile = getattr(pipeline.args,'selection','extract')
-    ids, review = select(mapping, ids, edges, profile, getattr(pipeline.args,'include',()))
-    if getattr(pipeline.args,'command',None)=='report' or profile=='cleanup':
-        mentions(root, manifest(root), review, paths)
+    docs = (root, manifest(root), paths) if profile=='cleanup' or getattr(pipeline.args,'command',None)=='report' else None
+    ids, review = select(mapping, ids, edges, profile, getattr(pipeline.args,'include',()), documentation=docs)
     atomic(out/'selection.json',dict(profile=profile,selection_rows=review,
            groups=group_counts(review),maintainers_choice=[r for r in review if r['reason']=="maintainer's choice"]))
     validate_selection(mapping, ids, only, module_edits)
