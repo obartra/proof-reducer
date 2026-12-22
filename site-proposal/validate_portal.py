@@ -1,0 +1,102 @@
+"""Exercise the published tree at its real subpath, including non-JS access."""
+import json
+import re
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+from jsonschema import Draft202012Validator
+from playwright.sync_api import sync_playwright
+from lxml import html
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+root=Path('public').resolve()
+versions=read(root/'versions.json')
+for prefix in ['', 'latest/', *versions['editions'].values()]:
+    folder=root/prefix
+    samples=read(folder/'examples.json')['receipts']
+    for name,sample in samples.items():
+        schema=read(folder/'schemas'/f'{name}.json')
+        Draft202012Validator.check_schema(schema)
+        validator=Draft202012Validator(schema)
+        validator.validate(sample)
+        for other,row in samples.items():
+            if other!=name: assert not validator.is_valid(row),(name,other)
+    for cmd,options in read(folder/'cli.json')['commands'].items():
+        text=(folder/'reference/cli'/cmd/'index.md').read_text()
+        for key,item in options.items():
+            assert ('## '+key+'\n') in text and item['example'] in text
+    assert (folder/'pagefind/pagefind.js').is_file()
+
+for path in re.findall(r'https://obartra.github.io/proof-reducer/([^)]*)',Path('README.md').read_text()):
+    dest,_,frag=path.partition('#')
+    target=root/dest
+    if target.is_dir(): target=target/'index.html'
+    assert target.is_file(),path
+    if frag:assert f'id="{frag}"' in target.read_text()
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+
+
+with TemporaryDirectory() as tmp,sync_playwright() as api:
+    Path(tmp,'proof-reducer').symlink_to(root,target_is_directory=True)
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    site=f'http://127.0.0.1:{server.server_port}/proof-reducer/'
+    browser=api.chromium.launch()
+    errors=[]
+    routes=sorted({urlsplit(r['url']).path.removeprefix('/proof-reducer/') for r in read(root/'search.json')})
+    for width,theme in [(320,'light'),(390,'dark'),(981,'light'),(1280,'dark')]:
+        page=browser.new_page(viewport={'width':width,'height':800},color_scheme=theme,reduced_motion='reduce')
+        page.on('pageerror',lambda exc:errors.append(str(exc)))
+        for route in routes:
+            page.goto(site+route)
+            page.evaluate('document.fonts.ready')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(route,width)
+            assert page.locator('h1').count()==1
+            assert page.locator('header nav a').count()==4
+            assert page.locator('header nav [aria-current]').count()==int(bool(route) and not route.startswith('project/'))
+            if route=='benchmarks/':
+                assert page.locator('.result').count()==3
+                page.locator('.record summary').first.click()
+                assert page.locator('.record[open]').count()==1
+            if route=='verification/' and width>980:
+                assert page.locator('#build-and-replay h2').bounding_box()['y']<650
+            md=(root/route/'index.md').read_text()
+            for cmd in page.locator('main pre').all_text_contents():
+                assert cmd.strip() in md,(route,cmd)
+        page.goto(site+'docs/')
+        page.keyboard.press('/')
+        query=page.get_by_role('searchbox')
+        for q,suffix in [('--trim-imports','/trim/#trim-imports'),('gate_tier','/report-json/#gate_tier'),
+                         ('disk space','/troubleshooting/#disk'),('resume','/troubleshooting/#resume')]:
+            query.fill(q)
+            page.wait_for_function("s=>document.querySelector('#matches a')?.href.endsWith(s)",arg=suffix)
+        page.keyboard.press('Escape')
+        page.locator('#search').wait_for(state='hidden',timeout=2000)
+        assert not page.locator('#search').is_visible()
+        page.keyboard.press('Control+k')
+        query.fill('--trim-imports')
+        page.wait_for_selector('#matches a[href$="/trim/#trim-imports"]')
+        page.keyboard.press('Enter')
+        page.wait_for_url('**/trim/#trim-imports')
+        page.select_option('#edition','dev')
+        page.wait_for_url('**/dev/reference/cli/trim/#trim-imports')
+        page.locator('#theme').click()
+        assert page.locator('html').get_attribute('data-theme')!=theme
+        page.close()
+    page=browser.new_page(java_script_enabled=False)
+    page.goto(site+'reference/cli/trim/')
+    assert page.locator('#trim-imports').is_visible()
+    assert page.locator('.siblings').is_visible()
+    browser.close()
+    server.shutdown()
+    assert not errors,errors
+    print('Passed',len(routes)*4,'layouts and integration checks')
