@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -33,7 +33,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/docs-env"
           source "$RUNNER_TEMP/docs-env/bin/activate"
           pip install lxml==6.0.2 jsonschema==4.25.1 playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps --only-shell chromium
           python site-proposal/build.py --check
           python site-proposal/portal.py --releases "$RUNNER_TEMP/releases.json"
           bash site-proposal/build_search.sh
@@ -45,7 +45,7 @@ jobs:
           retention-days: 1
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pages: write
