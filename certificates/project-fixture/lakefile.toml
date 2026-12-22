@@ -1,0 +1,8 @@
+name = "demo"
+defaultTargets = ["Types", "Results"]
+
+[[lean_lib]]
+name = "Types"
+
+[[lean_lib]]
+name = "Results"
