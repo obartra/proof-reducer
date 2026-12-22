@@ -1,0 +1,26 @@
+{
+  "commit": "53618a72d793aea09c6b3228f1ebe3af1c54ee5b",
+  "definition_names": [],
+  "output_tree": "81bc30bf006759bc460b3bbdb4e98ee409f77126",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pins": {
+    "lake-manifest.json": "b0c6eb59008cec80875bcb2cfd46e94e660efeed96c2deff15da5149b52b8ae3",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "repo": "https://github.com/obartra/proof-reducer.git",
+  "source_tree": "ccab76f967fbfa3ef6369a10b03cbe3a3f6a8597",
+  "subdir": "certificates/project-fixture",
+  "targets": {
+    "Results": [
+      "Example.result"
+    ],
+    "Types": [
+      "Example.box_refl"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.36.0"
+}

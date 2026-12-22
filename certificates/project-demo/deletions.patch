@@ -1,0 +1,14 @@
+--- a/certificates/project-fixture/Results.lean
++++ b/certificates/project-fixture/Results.lean
+@@ -8,4 +8,2 @@
+
+-theorem spareProof : True := True.intro
+-
+ theorem result (m : Mode) (n : Nat) :
+--- a/certificates/project-fixture/Types.lean
++++ b/certificates/project-fixture/Types.lean
+@@ -11,4 +11,2 @@
+
+-def spareValue : Nat := 17
+-
+ theorem box_refl (b : Box) : b = b := rfl
