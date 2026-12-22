@@ -635,7 +635,7 @@ class NativePipelineTests(unittest.TestCase):
             for i in range(20):
                 f.write(f'theorem repeatProof{i} : True := .intro\n')
         (source/'.proof-reducer-keep').write_text('repeatProof19\n')
-        (source/'README.md').write_text('Consider repeatProof0.\n')
+        (source/'README.md').write_text('Keep `spareRoot` for other users.\n')
         # Keep a separately compiled challenge with the same theorem name.
         with (source/'lakefile.toml').open('a') as cfg:cfg.write('[[lean_lib]]\nname = "Challenge"\n')
         (source/'Challenge.lean').write_text('import Fixture.A\naxiom used : needed = 0\n')
@@ -669,7 +669,12 @@ class NativePipelineTests(unittest.TestCase):
         self.assertIn('spareRoot',cleaned)
         self.assertNotIn('repeatProof0 ',cleaned)
         self.assertIn('repeatProof19 ',cleaned)
-        self.assertIn("Maintainer's choice",(out/'report.md').read_text())
+        choice=(out/'report.md').read_text().split("Maintainer's choice",1)[1]
+        self.assertIn("<code>spareRoot</code> in <code>Fixture.lean</code>\n"
+                      "  - README.md line 1 — <code>Keep \x60spareRoot\x60 for other users.</code>",choice)
+        rows=json.loads((out/'report.json').read_text())['maintainers_choice']
+        item=next(r for r in rows if 'spareRoot' in r['names'])
+        self.assertEqual(item['mentions'][0]['quote'],'Keep \x60spareRoot\x60 for other users.')
         self.assertEqual(summary['gate_tier'],'kernel');self.assertGreaterEqual(summary['patch_count'],2)
         for row in summary['patches']:
             subprocess.run(['git','apply','--check',str(patches/row['file'])],cwd=source,check=True)

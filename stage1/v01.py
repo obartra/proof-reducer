@@ -503,7 +503,7 @@ class Pipeline:
         if profile: atomic(profile_path, dict(phase=name, **profile.result))
         artifacts = {str(p): sha(p) for p in result.iterdir() if p.name in {
             'gate.json', 'identity.json', 'size.json', 'provenance.json', 'plan.json', 'selection.json', 'category-summary.json',
-            'import-plan.json', 'import-headers.json', 'import-request.json', 'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
+            'empty-cleanup.json', 'import-plan.json', 'import-headers.json', 'import-request.json', 'checkpoint.json', 'classification.json.gz', 'references.json.gz', 'sample-validation.json', 'patch-summary.json'}}
         artifacts.update({str(p):sha(p) for p in result.glob('emission-*') if p.is_file()})
         if profile: artifacts[str(profile_path)] = sha(profile_path)
         for artifact_name in ('mapping.json.gz','references.json.gz','index.json.gz','compiled-edges.json.gz',
@@ -824,9 +824,14 @@ class Pipeline:
             analysis=self.phase('compiled-plan',lambda out:analyze(self,baseline,out))
             if getattr(self.args,'command','trim')=='report':
                 return write_review(self,analysis,baseline_verified=True)
-            if getattr(self.args,'selection',None)=='cleanup' and not json_read(analysis/'plan.json')['command_ids']:
+            cleanup=getattr(self.args,'selection',None)=='cleanup'
+            imports=getattr(self.args,'trim_imports',False)
+            if cleanup and not imports and not json_read(analysis/'plan.json')['command_ids']:
                 return write_review(self,analysis,baseline_verified=True,empty_cleanup=True)
             emitted=self.phase('merged-candidate',lambda out:execute(self,baseline,analysis,out))
+            if cleanup and imports and (emitted/'empty-cleanup.json').is_file():
+                return write_review(self,analysis,baseline_verified=True,empty_cleanup=True,
+                                    empty_imports=json_read(emitted/'empty-cleanup.json'))
             if getattr(self.args,'emit_patches',None):
                 from .review import emit_patches,destination_parent
                 patches=self.phase('patches',lambda out:emit_patches(self,source,baseline,emitted,out))

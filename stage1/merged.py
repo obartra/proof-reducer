@@ -256,7 +256,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     from .profiles import select, group_counts, mentions
     profile = getattr(pipeline.args,'selection','extract')
     ids, review = select(mapping, ids, edges, profile, getattr(pipeline.args,'include',()))
-    if getattr(pipeline.args,'command',None)=='report' or (profile=='cleanup' and not ids):
+    if getattr(pipeline.args,'command',None)=='report' or profile=='cleanup':
         mentions(root, manifest(root), review, paths)
     atomic(out/'selection.json',dict(profile=profile,selection_rows=review,
            groups=group_counts(review),maintainers_choice=[r for r in review if r['reason']=="maintainer's choice"]))
@@ -481,6 +481,11 @@ def execute(pipeline, baseline, analysis, out):
         import_batch=plan_batch(headers,index,inputs)
         atomic(out/'import-plan.json',import_batch)
         import_edits=[Edit(c['module'],c['start'],c['end'],()) for c in import_batch['cuts']]
+        if plan.get('profile')=='cleanup' and not universe and not all_edits and not import_edits:
+            # No output will be emitted. Keep the planning evidence separate from a gate receipt.
+            atomic(out/'empty-cleanup.json',dict(imports_checked=True,
+                   explicit_before=import_batch['explicit_before'],explicit_after=import_batch['explicit_after']))
+            return out
         if import_edits and not attempt(accepted):
             raise ValueError('import batch failed its source build')
     expected_source=dict(plan['source_manifest'])
@@ -567,7 +572,7 @@ def execute(pipeline, baseline, analysis, out):
     return out
 
 
-def write_review(pipeline, analysis, *, baseline_verified, empty_cleanup=False):
+def write_review(pipeline, analysis, *, baseline_verified, empty_cleanup=False, empty_imports=None):
     """No source edit/rebuild/subtraction replay/stock gate in --fast mode."""
     mapping=load(analysis/'mapping.json.gz'); plan=load(analysis/'plan.json')
     root=Path(plan['root']); ids=set(plan['command_ids']);rows=[]
@@ -621,6 +626,13 @@ def write_review(pipeline, analysis, *, baseline_verified, empty_cleanup=False):
         row.update(group=info['group'],mentions=info.get('mentions',[]))
     if empty_cleanup:
         value.update(mode='trim', empty_cleanup=True, patches=None)
+        count=sum(len(r['names']) for r in selection['maintainers_choice'])
+        message="No generated leftovers found."
+        if empty_imports is not None:
+            value['import_review']=empty_imports
+            message="No generated leftovers or removable imports found."
+        message+=f" {count} other unused declarations are listed for you to choose from. Use `--include` or `--profile extract`."
+        value['message']=message
     atomic(pipeline.out/'report.json',value)
     text=['# Declaration candidates, not verified','',
           f'{len(rows)} command candidates. Input edited: no. Baseline kernel gate: {baseline_verified}.',
@@ -637,11 +649,11 @@ def write_review(pipeline, analysis, *, baseline_verified, empty_cleanup=False):
         for row in extra_rows:
             names=', '.join('`'+n.replace('|','\\|')+'`' for n in row['names'])
             text.append(f"| {names} | {row['file']} | {row['kind']} | public_api_removal |")
+    if empty_cleanup:
+        text[0]='# Cleanup review\n\n'+message
     text[1:1]=markdown(selection['selection_rows'],selection['profile'])
     (pipeline.out/'report.md').write_text('\n'.join(text)+'\n')
     if empty_cleanup:
-        count=sum(len(r['names']) for r in selection['maintainers_choice'])
-        print(f"No generated leftovers found. {count} other unused declarations are listed for you "
-              "to choose from. Use \x60--include\x60 or \x60--profile extract\x60.")
+        print(message)
         return
     print(f'Candidates, not verified: {pipeline.out / "report.md"}')
