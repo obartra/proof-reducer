@@ -169,7 +169,7 @@ Open `review/report.md` for names and source spans. Use `review/report.json` for
 
 [Test deletions in patch mode](https://obartra.github.io/proof-reducer/dev/docs/patches/) or [restrict the search to private commands.](https://obartra.github.io/proof-reducer/dev/docs/protect/)
 
-Reports default to `extract`. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Documentation labels never affect selection.
+Reports default to `extract`. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Cleanup leaves documented declarations and modules for review. Extract uses mentions as labels only.
 
 Commit `.proof-reducer-keep` at the project root to protect names across runs. These entries combine with `--keep` and override includes.
 
@@ -204,7 +204,7 @@ proof-reducer report ./project --target Namespace.main --out ./review --profile 
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --emit-patches ./patches --include Namespace.helper
 ```
 
-Patch output defaults to `cleanup`. Preview it with `report --profile cleanup`. Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. Use `--include` with an exact name or module for other choices, or `--profile extract` for all eligible declarations. Use `--trim-imports` to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.
+Patch output defaults to `cleanup`. Preview it with `report --profile cleanup`. Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. After ignoring digits and underscores in the last name component, cleanup sets aside statement names, their proof helpers and names with at most two letters. Use `--include` with an exact name or module for other choices, or `--profile extract` for all eligible declarations. Use `--trim-imports` to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.
 
 
 Source: https://obartra.github.io/proof-reducer/dev/docs/protect/index.md
