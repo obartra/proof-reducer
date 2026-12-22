@@ -42,32 +42,26 @@ with sync_playwright() as api:
             page.locator("#theme").click()
             assert page.evaluate("document.documentElement.dataset.theme") != mode
             page.locator("#theme").click()
-            visible_nav = ".narrow" if width <= 980 else ".wide"
-            links = page.locator(f"header {visible_nav} a, header nav > a").evaluate_all(
-                "els => els.map(el => el.getAttribute('href'))")
-            assert len(links) == len(set(links))
-            assert set(links) >= {p.name for p in file.parent.glob("*.html") if p.name != "index.html"}
-            if width > 980:
-                for summary in page.locator(".wide summary").all():
-                    summary.click()
-                    assert page.locator(".submenu:visible").count() == 1
-                    page.keyboard.press("Escape")
-                    assert not page.locator(".submenu:visible").count()
-                    assert summary.evaluate("el => el === document.activeElement")
-            if width <= 980:
-                page.locator(".narrow summary").click()
-                assert page.locator(".menu").is_visible()
-                page.keyboard.press("Escape")
-                assert not page.locator(".menu").is_visible()
-                if file.stem == "docs":
-                    page.locator(".narrow summary").click()
-                    page.locator(".menu a").last.focus()
-                    page.keyboard.press("Tab")
-                    assert not page.locator(".menu").is_visible()
-                    assert page.evaluate("""() => {
-                      const a=document.activeElement, r=a.getBoundingClientRect()
-                      return a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
-                    }""")
+            primary = page.locator("header nav")
+            assert primary.count() == 1 and not page.locator("header details, .local").count()
+            assert primary.locator("a").all_text_contents() == ["Guide", "Evidence", "Docs", "Verify a result"]
+            assert primary.locator("[aria-current]").count() == int(file.stem != "index")
+            assert primary.evaluate("""nav => {
+                const links = [...nav.children].map(el => el.getBoundingClientRect())
+                return links.every((r, i) => r.height >= 40 && (!i || r.left >= links[i - 1].right))
+            }""")
+            footer_links = page.locator("footer a").evaluate_all("els => els.map(a => a.getAttribute('href'))")
+            assert {p.name for p in file.parent.glob("*.html") if p.stem != "index"} <= set(footer_links)
+            if file.stem != "index":
+                assert page.locator(".outline a").count() == page.locator("section[id]").count()
+                assert page.locator(".outline").is_visible() == (width > 980)
+                if file.stem != "verify":
+                    assert page.locator(".siblings [aria-current=page]").count() == 1
+                if width > 980:
+                    first = page.locator(".outline a").first
+                    first.click()
+                    assert page.url.endswith(first.get_attribute("href"))
+                    page.wait_for_function("document.querySelector('.outline a[aria-current]')")
             if file.stem == "index":
                 report = page.locator("[aria-controls=report]")
                 trim = page.locator("[aria-controls=trim]")
@@ -96,10 +90,17 @@ with sync_playwright() as api:
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("Checked", width, mode, flush=True)
         page.close()
+    page = browser.new_page(reduced_motion="reduce")
+    page.goto((here / "mockup/index.html").as_uri())
+    assert page.evaluate("document.getAnimations().length === 0")
+    page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto((here / "mockup/index.html").as_uri())
     assert all(page.locator("#" + key).is_visible() for key in ("trim", "report"))
     assert not page.locator("#theme").is_visible()
+    page.goto((here / "mockup/docs.html").as_uri())
+    assert page.locator(".siblings a").last.is_visible()
+    assert page.locator(".primary a").first.is_visible()
     browser.close()
 print(tests, "layouts tested")
 if errors:

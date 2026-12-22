@@ -4,9 +4,9 @@
 
 <h1>Trim a<br><span>Lean project</span></h1>
 
-<p class="lead">Name the theorems you want to keep. proof-reducer trims a copy of your project, checks that the statements are unchanged and runs Lean’s kernel on the result. You can replay the proofs without installing proof-reducer.</p>
+<p class="lead">Choose the theorems you want to keep. proof-reducer removes unused modules and declarations from a copy of your project, checks the theorem statements and replays the proofs in Lean’s kernel.</p>
 
-<div class="actions"><a class="btn" href="#quickstart">Quickstart ↓</a><a href="verify.html">Verify a result →</a></div></div>
+<div class="actions"><a class="btn" href="#quickstart">Quickstart ↓</a><a href="how.html">How it works →</a></div></div>
 
 <figure>
 <svg viewBox="0 0 480 318" role="img" aria-label="Illustrative dependency graph. Solid paths lead to the target theorem. Dashed branches are removed.">
@@ -41,7 +41,7 @@
 <text x="392" y="202" fill="var(--ink)" text-anchor="middle" font-family="monospace" font-size="15">theorem</text></svg>
 <figcaption><b>● Retained</b><span>◌ Removed</span><b>◆ Target</b><a href="showcase.html">SardMoreira example →</a></figcaption></figure></div>
 
-<section>
+<section id="method">
 <h2>How it works</h2>
 <div class="steps">
 <div>
@@ -87,7 +87,7 @@
 <div class="split">
 <div>
 <h2>Code removed</h2>
-<p>The table counts tokens removed from the target modules and their imports within the package. It excludes entire modules dropped during extraction.</p><a href="${source}README.md#results">LeanLean token counts ↗</a>
+<p>The table counts tokens removed from the target modules and their imports within the package. It excludes entire modules dropped during extraction.</p><a href="${source}docs/METHOD.md#leanlean-token-metric-and-scopes">How tokens are counted ↗</a>
 <p><a href="benchmarks.html">All benchmarks →</a></p></div>
 <div>$counts
 <aside>In zeta23, a separate test found <a href="${source}docs/releases/v0.5.0.md">$miss removable names</a> that <code>trim</code> had kept.</aside></div></div></section>

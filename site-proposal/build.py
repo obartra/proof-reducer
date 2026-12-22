@@ -205,6 +205,12 @@ titles = dict(index="Home", how="How it works", guarantees="Guarantees", verify=
               pins="Lean versions", changelog="Changelog")
 
 
+@cache
+def versioned_asset(name):
+    digest = hashlib.sha256((OUT / name).read_bytes()).hexdigest()[:12]
+    return f"{name}?v={digest}"
+
+
 def register(slug, body):
     desc = match(r'<p class="lead">(.+?)</p>', body)
     group = next((key for key, items in groups.items() if slug in items), None)
@@ -212,19 +218,34 @@ def register(slug, body):
     def navlink(dest, label=None):
         return link(dest + ".html", label or titles[dest], dest == slug)
 
-    def dropdown(section, items):
-        links = "".join(navlink(k) for k in items if k != "verify")
-        return (f'<details name="sections"><summary>{section}</summary>'
-                f'<div class="submenu">{links}</div></details>')
-
-    primary = "".join(dropdown(g, keys) for g, keys in groups.items())
     sections = "".join(f'<div><strong>{g}</strong>' + "".join(navlink(k) for k in keys)
                        + '</div>' for g, keys in groups.items())
-    mobile_sections = sections.replace(navlink("verify"), "")
-    nav = f'''<nav aria-label="Main"><div class="wide">{primary}</div>
-<div class="narrow"><details><summary>Menu</summary>
-<div class="menu">{mobile_sections}</div></details></div>
-{navlink("verify")}{link(REPO, "GitHub ↗")}</nav>'''
+    primary = []
+    for name, keys in groups.items():
+        current = ' aria-current="location"' if slug in keys and slug != "verify" else ""
+        primary.append(f'<a href="{keys[0]}.html"{current}>{name}</a>')
+    nav = ('<nav aria-label="Main" class="primary">' + "".join(primary)
+           + navlink("verify") + '</nav><a class="repo" href="' + REPO + '">GitHub ↗</a>')
+    if group:
+        # Keep published fragment URLs, including those used by citations.
+        anchors = []
+        def index_heading(m):
+            title = re.sub("<[^>]+>", "", m[3])
+            anchor = m[1] or re.sub("[^a-z0-9]+", "-", title.lower()).strip("-")
+            anchors.append(link("#" + anchor, title))
+            return f'<section id="{anchor}">{m[2]}<h2>{m[3]}</h2>'
+
+        body = re.sub(r'<section(?: id="([^"]+)")?>(.*?)<h2>(.*?)</h2>',
+                      index_heading, body, flags=re.S)
+        related = ""
+        if slug != "verify":
+            siblings = "".join(navlink(k) for k in groups[group] if k != "verify")
+            related = f'<nav class="siblings" aria-label="{group}">{siblings}</nav>'
+        outline = ('<nav class="outline" aria-label="On this page">'
+                   '<strong>On this page</strong>' + "".join(anchors) + '</nav>')
+        hero, rest = body.split("</p></div>", 1)
+        body = (hero + '</p></div><div class="rail">' + related + outline
+                + '</div><div class="reading">' + rest + '</div>')
     if version != reviewed:
         notice = (f'<aside>Examples, compiler support and results refer to '
                   f'{link(REPO + "/tree/v" + reviewed, "v" + reviewed)}. '
@@ -233,7 +254,7 @@ def register(slug, body):
     footer = f'''<footer><div><strong>proof-reducer</strong>
 {link(REPO + "/releases/tag/v" + version, "v" + version)}
 {cite("Apache 2.0", "LICENSE")}{link("showcase.html#cite-a-result", "Cite a result")}</div>{sections}</footer>'''
-    pages[slug] = template("layout", title=("proof-reducer | Lean 4 proof dependency extraction" if slug == "index" else escape(titles[slug]) + " | proof-reducer"), nav=nav,
+    pages[slug] = template("layout", css=versioned_asset("style.css"), js=versioned_asset("ui.js"), title=("proof-reducer | Lean 4 proof dependency extraction" if slug == "index" else escape(titles[slug]) + " | proof-reducer"), nav=nav,
                            description=escape(re.sub("<.*?>", "", desc)), footer=footer,
                            content=body, kind="article" if group else "home")
 
@@ -284,7 +305,7 @@ for rid, step, files, lines, tokens, tier in rows(results, "| ID | Corpus / step
 charts = []
 for name, (n, saved, count) in metrics.items():
     charts.append(f'''<div class="plot"><h3>{name}</h3>
-    <p>{number(saved)} of {number(n)} tokens removed · {number(count, release)} source commands removed</p>
+    <p>{number(saved)} of {number(n)} tokens removed ({saved/n:.1%}) · {number(count, release)} source commands removed</p>
     <div class="track" aria-hidden="true"><span style="width:{100*saved/n:.4f}%"></span></div></div>''')
 article("benchmarks", "Evidence", "Benchmarks",
         "Each bar represents the source in the target modules and their imports within the package. The colored segment shows the fraction removed by deleting declarations.", [
@@ -384,6 +405,9 @@ article("commands", "Documentation", "Commands",
     {code(fast.replace("./review", "./fast-review"))}<p>Restrict the list to internal commands with <code>--only internal</code>.</p>{code(internal, "Shell · Internal only")}'''),
     ("trim", f'''<p>Tests deletions in batches and checks the resulting project. Give it a new output directory.</p>{code(trim)}
     <p>Use <code>--only internal</code> to keep public declarations and the module layout intact. You can’t combine it with <code>--slow</code>, which uses the older algorithm.</p>'''),
+    ("trim --trim-imports", f'''<p>After selecting declarations, check for imports already supplied by earlier imports. This adds a rebuild and checks the resulting import order. It cannot run with <code>--slow</code> or <code>--only internal</code>.</p>
+    {code(trim.replace("./trimmed", "./fewer-imports") + " --trim-imports")}
+    <p>See <code>import_trimming</code> in <code>report.json</code> for the before and after counts.</p>'''),
     ("trim --emit-patches", f'''<p>Start from a clean, committed Git checkout. Prepare a {link("configuration.html", "keep file")} or omit the keep option. Patch mode keeps the Lake configuration and skips module extraction. The patch directory links into the run state. Share the actual patch files and summary together.</p>
     {code(patch.replace("./trimmed", "./patched-project"))}
     <aside>Each patch applies separately to the base commit. The verification result covers the complete series.</aside>
@@ -394,7 +418,7 @@ article("commands", "Documentation", "Commands",
 
 article("configuration", "Documentation", "Configuration",
         "Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to <code>--keep</code>.", [
-    ("Redundant imports", "<p>Add <code>--trim-imports</code> to the default trim command to check redundant direct imports. The full project is checked after deletion. This can require an extra rebuild.</p>"),
+    ("Redundant imports", "<p>Add <code>--trim-imports</code> to the default trim command to check redundant direct imports. The full project is checked after deletion. See the <a href='commands.html#trim-trim-imports'>command and restrictions</a>.</p>"),
     ("Multiple theorems", f'''<p>Repeat <code>--target</code> for each theorem. If the Lean package is in a subdirectory, pass its path with <code>--subdir</code>. For a Git URL, append <code>@</code> and the commit hash in hexadecimal.</p>
     {code(trim.replace("--out ./trimmed", "--target Namespace.other --out ./both"))}
     <p>Replace both example names with declarations in your project.</p>'''),
@@ -505,7 +529,7 @@ def main():
             if ref.startswith("https://"):
                 continue
             path, _, fragment = ref.partition("#")
-            path = path or name
+            path = path.partition("?")[0] or name
             if path not in audits and not (OUT / path).is_file():
                 raise ValueError(f"{name}: {ref}")
             if fragment and fragment not in audits[path].ids:
