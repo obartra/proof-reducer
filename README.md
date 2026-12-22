@@ -1,14 +1,12 @@
 # proof-reducer
 
-Given a Lean 4 project and one or more theorems, `proof-reducer` builds a smaller project that still proves them. It leaves your checkout untouched. You can also ask for a list of possible deletions or a patch series for the original repository.
+Extract a Lean 4 project for selected theorems or generate patches against the original checkout. `trim` checks the result with Lean’s kernel. `report` lists possible deletions. Both leave your checkout unchanged.
 
-Use it to share a proof with fewer files or review which declarations a project needs. It can remove public declarations that other projects use. It keeps the targets you name and makes no claim that the result is the smallest possible proof.
-
-[Website](https://obartra.github.io/proof-reducer/) · [Commands](https://obartra.github.io/proof-reducer/commands.html) · [Verify a result](https://obartra.github.io/proof-reducer/verify.html) · [Changelog](CHANGELOG.md)
+[Quickstart](https://obartra.github.io/proof-reducer/docs/) · [CLI reference](https://obartra.github.io/proof-reducer/reference/) · [Benchmarks](https://obartra.github.io/proof-reducer/benchmarks/) · [Verification](https://obartra.github.io/proof-reducer/verification/) · [Changelog](CHANGELOG.md)
 
 ## Install and commands
 
-On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check your project's `lean-toolchain` against the [supported Lean versions](https://obartra.github.io/proof-reducer/pins.html). The tool downloads the matching compiler and checks its hash.
+On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check your project's `lean-toolchain` against the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash.
 
 ```sh
 python3 -m venv .venv &&
@@ -50,33 +48,28 @@ proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patc
 
 Each command runs independently. A report is optional.
 
-### Choosing what to remove
-
-Project output and reports default to `--profile extract`. Patch output defaults to `--profile cleanup`. Preview a patch selection with the same profile and options.
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./review --profile cleanup
-proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patches ./patches --include Namespace.helper
-```
-
-- **Extract** considers all eligible unused declarations. Patch output still preserves the module layout.
-- **Cleanup** selects only eligible members of numbered families. At least 20 distinct mapped source names in the project must have the same fully qualified name after replacing each run of digits with a placeholder. Used members count toward 20. The generated label describes this pattern, without implying how the code was written.
-- **Maintainer’s choice** lists the remaining unused declarations. Repeat `--include` with exact declaration or module names to opt them into cleanup. References from retained code and all ordinary protections still apply. Use `--profile extract` with the legacy slow path or explicit import trimming.
-- Both reports group candidates as generated or other. A quoted line from a README, docs or Lean module documentation marks a textual mention of the name or module. This label never changes selection. Report candidates are unverified until the complete trim passes.
-- Commit `.proof-reducer-keep` at the project root to preserve names on every run. Its entries are combined with `--keep` and take priority over includes. Use `--timings` to record phase measurements. The original bare `--profile` switch still records timings.
-
 - **Protect additional declarations** with `--keep ./keep.txt`. List one fully qualified name per line. The tool also keeps their dependencies.
 - **Limit changes to private commands** with `--only internal`. This preserves whole modules and public declarations.
 - **Check redundant imports** with `trim --trim-imports`. This adds rebuild work and cannot be combined with `--only internal` or `--slow`.
 - **Resume an interrupted run** by repeating the same command with `--resume`. Keep the original `--out` path and its sibling state directory, even if the output hasn't appeared yet.
 
-See [configuration](https://obartra.github.io/proof-reducer/configuration.html) for resource limits, caching and monorepos.
+See [configuration](https://obartra.github.io/proof-reducer/docs/configuration/) for resource limits, caching and monorepos.
+
+### Choosing what to remove
+
+The [development guide](https://obartra.github.io/proof-reducer/dev/docs/patches/) covers selection profiles on main. Project output defaults to `extract` and patches default to `cleanup`. The current release predates these options.
+
+## Automation
+
+Pin the [v0.5.1 CLI metadata](https://obartra.github.io/proof-reducer/v/0.5.1/cli.json) alongside the executable. Read the [CI guide](https://obartra.github.io/proof-reducer/docs/automation/) before relying on a receipt. A completed report can still contain unverified proposals.
+
+[JSON schemas](https://obartra.github.io/proof-reducer/reference/machine/) · [Output fields](https://obartra.github.io/proof-reducer/reference/outputs/report-json/) · [Exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Agent index](https://obartra.github.io/proof-reducer/llms.txt)
 
 ## Gate checks
 
 A successful `trim` builds the result, replays it with Lean's stock kernel, audits axioms and compares the target statements exactly. It also checks that the root project's computational definitions and helpers used by the targets retain their types and bodies. Proof terms can differ under the [proof-irrelevance policy](docs/GATE.md). The body comparison excludes pinned dependencies.
 
-If you're reviewing someone else's result, start with a trusted copy of the original statement. The [verification guide](https://obartra.github.io/proof-reducer/verify.html) explains how to check it and what the independent Comparator adds.
+If you're reviewing someone else's result, start with a trusted copy of the original statement. The [verification guide](https://obartra.github.io/proof-reducer/verification/) explains how to check it and what the independent Comparator adds.
 
 ## Results
 
@@ -86,13 +79,15 @@ In the Batteries `extract` run, declaration removal saved 2,700 of 7,719 tokens 
 
 ## Status and limits
 
+A reduced package may omit public declarations used by downstream clients. Test those clients separately. The result need not be minimal.
+
 Lean syntax, attributes, instances and initialization can make apparently unused code necessary. The tool keeps uncertain cases and restores changes that fail checks. A short time budget can also leave candidates untested. Zero removals alone tells you little about whether the code is necessary.
 
 [Method](docs/METHOD.md) · [Comparison with other tools](docs/COMPARISON.md) · [Technical report](docs/REPORT.md) · [Experimental modes](docs/EFFECTIVENESS.md)
 
 ## Cite
 
-Cite the version and result ID you used. See [CITATION.cff](CITATION.cff) and the [evidence guide](https://obartra.github.io/proof-reducer/showcase.html#cite-a-result).
+Cite the version and result ID you used. See [CITATION.cff](CITATION.cff) and the [evidence guide](https://obartra.github.io/proof-reducer/benchmarks/sardmoreira/#cite-a-result).
 
 ## Author
 

@@ -29,9 +29,19 @@ class NativeImportPatch(unittest.TestCase):
         for args in [('init','-q'), ('add','.'), ('-c','user.name=Fixture','-c',
                      'user.email=fixture@example.invalid','commit','-qm','Fixture')]:
             subprocess.run(['git',*args], cwd=source, check=True)
+        empty = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+            '--target','target','--jobs','1','--memory-gib','8','--max-seconds','900',
+            '--out',str(root/'empty'),'--emit-patches',str(root/'none')],
+            capture_output=True, text=True)
+        self.assertEqual(empty.returncode,0,empty.stdout+empty.stderr)
+        self.assertIn("No generated leftovers found. 1 other unused declarations are listed for you "
+                      "to choose from. Use \x60--include\x60 or \x60--profile extract\x60.",empty.stdout)
+        self.assertFalse((root/'none').exists())
+        self.assertTrue(json.loads((root/'empty/report.json').read_text())['empty_cleanup'])
+        self.assertNotIn('merged-candidate',json.loads((root/'empty.proof-reducer/checkpoint.json').read_text())['passes'])
         run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
             '--target','target','--jobs','1','--memory-gib','8','--max-seconds','900',
-            '--profile','extract','--trim-imports','--out',str(root/'out'),'--emit-patches',str(root/'series')],
+            '--profile','cleanup','--include','unusedLemma','--trim-imports','--out',str(root/'out'),'--emit-patches',str(root/'series')],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         patch = json.loads((root/'series/summary.json').read_text())

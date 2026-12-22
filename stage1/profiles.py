@@ -113,17 +113,28 @@ def module_comments(text):
             yield number, line[start:]
 
 
-def mentions(root, files, rows):
-    """Keep the first exact textual witness per spelling, without changing IDs."""
-    wanted = {r["module"] for r in rows}
-    for row in rows:
-        for n in row["names"]:
-            wanted.update((n, n.rsplit(".", 1)[-1]))
-    hits = {}
-    if not wanted:
-        for row in rows:
-            row["mentions"] = []
+def mentions(root, files, rows, project_modules=()):
+    """Resolve labels against the entire project, including retained modules."""
+    if not rows:
         return
+    suffixes = defaultdict(set)
+    for module in set(project_modules) | {r["module"] for r in rows}:
+        parts = module.split(".")
+        for i in range(len(parts)):
+            suffixes[".".join(parts[i:])].add(module)
+    bare = defaultdict(set)
+    quoted = defaultdict(set)
+    for suffix, owners in suffixes.items():
+        if len(owners) == 1:
+            quoted[suffix].add(("module", next(iter(owners))))
+    for row in rows:
+        module = row["module"]
+        bare[module].add(("module", module))
+        for name in row["names"]:
+            if "." in name:
+                bare[name].add(("name", name))
+            quoted[name.rsplit(".", 1)[-1]].add(("name", name))
+    hits = {}
     docs, modules = [], []
     for rel in sorted(files):
         path = Path(rel)
@@ -147,13 +158,16 @@ def mentions(root, files, rows):
             continue
         lines = (enumerate(data.splitlines(), 1) if rel in doc_paths else module_comments(data))
         for number, text in lines:
-            for word in token.findall(text):
-                if word in wanted and word not in hits:
-                    hits[word] = dict(match=word, file=rel, line=number, quote=text.strip())
+            for match in token.finditer(text):
+                word = match.group()
+                keys = bare.get(word, set())
+                if match.start() and text[match.start()-1] == "\x60" and text[match.end():match.end()+1] == "\x60":
+                    keys = keys.union(quoted.get(word, ()))
+                for key in keys:
+                    if key not in hits:
+                        hits[key] = dict(match=word, file=rel, line=number, quote=text.strip())
     for row in rows:
-        keys = [row["module"]]
-        for n in row["names"]:
-            keys.append(n if n in hits else n.rsplit(".", 1)[-1])
+        keys = [("module", row["module"])] + [("name", n) for n in row["names"]]
         row["mentions"] = [hits[k] for k in dict.fromkeys(keys) if k in hits]
 
 

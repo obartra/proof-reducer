@@ -824,6 +824,8 @@ class Pipeline:
             analysis=self.phase('compiled-plan',lambda out:analyze(self,baseline,out))
             if getattr(self.args,'command','trim')=='report':
                 return write_review(self,analysis,baseline_verified=True)
+            if getattr(self.args,'selection',None)=='cleanup' and not json_read(analysis/'plan.json')['command_ids']:
+                return write_review(self,analysis,baseline_verified=True,empty_cleanup=True)
             emitted=self.phase('merged-candidate',lambda out:execute(self,baseline,analysis,out))
             if getattr(self.args,'emit_patches',None):
                 from .review import emit_patches,destination_parent
@@ -1184,8 +1186,8 @@ def main(argv=None):
     args.selection = args.selection or ('cleanup' if getattr(args,'emit_patches',None) else 'extract')
     args.include = sorted({v.removeprefix('_root_.') for v in args.include})
     if args.selection == 'cleanup':
-        if args.slow or args.aggressive or getattr(args,'trim_imports',False):
-            p.error('cleanup selects declarations only and needs merged analysis. Use --profile extract for --slow, --aggressive or --trim-imports')
+        if args.slow or args.aggressive:
+            p.error('cleanup needs merged analysis. Use --profile extract for --slow or --aggressive')
         args.merged = True
     elif args.include:
         p.error('--include requires cleanup. Extract already selects all eligible declarations')

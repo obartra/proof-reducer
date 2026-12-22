@@ -59,6 +59,28 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(select(mapping,{1},[],'cleanup',['A.x'])[0],set())
         self.assertEqual(select(mapping,{1},[],'cleanup',['A.x','A.y'])[0],{1})
 
+    def test_reusable_infrastructure(self):
+        from .profiles import mentions
+        paragraph = """Four general proof layers have no external declaration callers in the current
+endpoint. They are retained as reusable infrastructure: `NFStandard.StratificationNormalize`
+normalizes arbitrary finite integer type assignments, `NFCompactLeafGate` establishes
+compact axiom validity in arbitrary models of the literal finite theory, and
+`PartialTotalizationBridgeDev002` proves compatibility of partial and total lowering.
+`FocusedFVPaths` supplies generic free-variable embeddings through binding and complement.
+The partial/total lowering layer is exposed as `NFChoice.DirectNominalPrf.Nominal.Totalization`.
+The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocusedFV`.
+"""
+        modules=['LeanPool.NFStandard.StratificationNormalize','LeanPool.NFCompactLeafGate',
+                 'LeanPool.FocusedFVPaths','A.Shared','Demo.Unrelated']
+        rows=[dict(names=['Demo.iff','Demo.lower'],module=m) for m in modules]
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'A.lean').write_text('/-! '+paragraph+' iff lower `Shared` -/')
+            mentions(root,['A.lean'],rows,modules+['B.Shared'])
+            self.assertEqual([[m['match'] for m in row['mentions']] for row in rows],
+                             [['NFStandard.StratificationNormalize'],['NFCompactLeafGate'],
+                              ['FocusedFVPaths'],[],[]])
+
     def test_mentions_only_label_candidates(self):
         from .profiles import mentions
         with tempfile.TemporaryDirectory() as directory:
@@ -66,7 +88,7 @@ class PackagingTests(unittest.TestCase):
             (root/'docs').mkdir()
             (root/'README.md').write_text('Use A.x.\n')
             (root/'docs/guide.md').write_text('see Demo.Part\n')
-            (root/'A.lean').write_text('def s := "/-! hidden -/"\n/-! See y here. -/\n')
+            (root/'A.lean').write_text('def s := "/-! hidden -/"\n/-! See `y` here. -/\n')
             rows=[dict(names=['A.x','A.y','hidden'],module='Demo.Part',selected=True)]
             mentions(root,['README.md','docs/guide.md','A.lean'],rows)
             self.assertEqual({m['match'] for m in rows[0]['mentions']},{'A.x','y','Demo.Part'})

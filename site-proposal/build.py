@@ -194,6 +194,7 @@ for key, title in [("closure", "Closure"), ("whole_package", "Package")]:
     scope_rows.append([title] + [number(v, sard_file) for v in (before["files"], n, m)])
 scope_table = table("SardMoreira source scopes", ["Scope", "Files", "Before", "After"], scope_rows)
 pages = {}
+bodies = {}
 groups = {
     "Guide": ["how", "guarantees", "verify", "limits", "comparison"],
     "Evidence": ["benchmarks", "showcase"],
@@ -212,6 +213,7 @@ def versioned_asset(name):
 
 
 def register(slug, body):
+    bodies[slug] = body
     desc = match(r'<p class="lead">(.+?)</p>', body)
     group = next((key for key, items in groups.items() if slug in items), None)
 

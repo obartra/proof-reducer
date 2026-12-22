@@ -113,7 +113,7 @@ def write_review(pipeline,baseline,classification,refs):
                  category_scope='authenticated mapped source commands; unmapped examples and diagnostics are not inventoried')
     from .profiles import select, group_counts, mentions, markdown
     _, review=select(mapping,{r['command_id'] for r in rows},[],'extract')
-    mentions(root,manifest(root),review)
+    mentions(root,manifest(root),review,paths)
     by_id={r['command_id']:r for r in review}
     for row in rows:
         info=by_id[row['command_id']]

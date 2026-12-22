@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/website.yml', 'site-proposal/build.py', 'site-proposal/templates/**', 'site-proposal/mockup/**', 'site-proposal/sources.json']
+    paths: ['.github/workflows/website.yml', 'site-proposal/**', 'stage1/**', 'pyproject.toml', 'README.md']
 
 permissions: {}
 concurrency:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -23,15 +23,21 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Check reviewed snapshot and build from published releases
+      - name: Fetch published release metadata
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 site-proposal/build.py --check
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | {tag_name, published_at, draft, prerelease}' | jq -s . > "$RUNNER_TEMP/releases.json"
-          python3 site-proposal/build.py --releases "$RUNNER_TEMP/releases.json"
-          mkdir public
-          cp site-proposal/mockup/*.{html,css,js,ttf,txt} public/
+      - name: Build and test documentation
+        run: |
+          python3 -m venv "$RUNNER_TEMP/docs-env"
+          source "$RUNNER_TEMP/docs-env/bin/activate"
+          pip install lxml==6.0.2 jsonschema==4.25.1 playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+          python site-proposal/build.py --check
+          python site-proposal/portal.py --releases "$RUNNER_TEMP/releases.json"
+          bash site-proposal/build_search.sh
+          python site-proposal/validate_portal.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: website
@@ -39,7 +45,7 @@ jobs:
           retention-days: 1
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pages: write
@@ -58,10 +64,30 @@ jobs:
         run: |
           test -s public/index.html
           cd published
-          git rm -q -- '*.html' '*.js' '*.css' '*.ttf' '*-license.txt'
-          cp ../public/*.{html,css,js,ttf,txt} .
+          set -euo pipefail
+          test -s ../public/index.html
+          test -s ../public/versions.json
+          # Remove only artifacts produced by this project. Never remove the v/ archive.
+          git rm -rq --ignore-unmatch -- docs reference benchmarks verification project latest dev pagefind schemas
+          git rm -q --ignore-unmatch -- ':(top,glob)*.html' ':(top,glob)*.js' ':(top,glob)*.css' ':(top,glob)*.ttf' ':(top,glob)*-license.txt'
+          for edition in ../public/v/*; do
+            if [[ -d v/$(basename "$edition") ]]; then
+              rm -r -- "$edition"
+            fi
+          done
+          cp -R ../public/. .
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          path=Path('versions.json')
+          manifest=json.loads(path.read_text())
+          for folder in sorted(Path('v').iterdir()):
+              if re.fullmatch(r'\d+\.\d+\.\d+',folder.name) and (folder/'index.html').is_file():
+                  manifest['editions']['v'+folder.name]=folder.as_posix()+'/'
+          path.write_text(json.dumps(manifest,indent=2)+'\n')
+          PY
           touch .nojekyll
-          git add -- .nojekyll *.html *.js *.css *.ttf *-license.txt
+          git add -- .nojekyll index.html index.md *.js *.css *.ttf *.txt *.xml *.json docs reference benchmarks verification project latest dev pagefind schemas v
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish website from run $GITHUB_RUN_ID"
             git push origin HEAD:gh-pages

@@ -1,0 +1,207 @@
+"""Pages shared by the HTML site and the Markdown export."""
+from html import escape as e
+import json
+import re
+import build as b
+from contract import FIELDS
+
+# Slug, relative directory, link label. Directory order defines the reading path.
+groups = {
+    "Documentation":[("docs","docs","Quickstart"),("extract","docs/extract","Extract a proof"),
+      ("review","docs/review","Find unused declarations"),("patches","docs/patches","Prepare patches"),
+      ("protect","docs/protect","Protect public names"),("imports","docs/imports","Trim imports"),
+      ("configuration","docs/configuration","Resources and caching"),("trouble","docs/troubleshooting","Troubleshooting"),
+      ("ci","docs/automation","CI and agents"),("how","docs/method","How trim works")],
+    "Reference":[("reference","reference","Overview"),("trim","reference/cli/trim","trim"),
+      ("report","reference/cli/report","report"),("outputs","reference/outputs","Files and directories"),
+      ("fields","reference/outputs/report-json","report.json"),("exit","reference/exit-codes","Exit codes"),
+      ("pins","reference/compatibility","Lean compatibility"),("machine","reference/machine","Machine-readable docs")],
+    "Benchmarks":[("benchmarks","benchmarks","Results"),("showcase","benchmarks/sardmoreira","SardMoreira"),
+      ("comparison","benchmarks/comparison","Tool comparison"),("performance","benchmarks/performance","Performance")],
+    "Verification":[("verify","verification","Verify a result"),("guarantees","verification/checks","Kernel checks"),
+      ("limits","verification/limits","Limits and trust")],
+    "Project":[("project","project","About and citation"),("changelog","project/changelog","Changelog")]
+}
+routes={"index":""}
+labels={"index":"proof-reducer"}
+for group,items in groups.items():
+    for key,path,label in items:
+        routes[key]=path+"/"
+        labels[key]=label
+
+
+def a(key,text,fragment=""):
+    return b.link(key+".html"+fragment,text)
+
+
+def page(title,intro,parts):
+    out=f'<div class="hero"><h1>{title}</h1><p class="lead">{intro}</p></div>'
+    for name,heading,body in parts:
+        out+=f'<section id="{name}"><div><h2>{heading}</h2>{body}</div></section>'
+    return out
+
+
+def p(text):
+    return '<p>'+text+'</p>'
+
+
+def workflow(title,intro,cmd,reason,check,next_step):
+    return page(title,intro,[('run','Run',p(reason)+b.code(cmd)),('check','Check the result',p(check)),
+                            ('next','Next step',p(next_step))])
+
+
+def command_page(cmd,options):
+    intro=('Build a reduced project or a checked patch series. The source checkout stays unchanged.' if cmd=='trim'
+           else 'List candidate deletions. A successful report does not establish that a deletion is safe.')
+    parts=[('usage','Usage',b.code(b.trim if cmd=='trim' else b.report)+p(
+        'Use a fresh output path. '+a('outputs','Locate the output')+' · '+a('exit','Interpret exit codes')+
+        ' · '+a('pins','Supported toolchains')))]
+    if cmd=='report':
+        parts.append(('modes','Analysis modes',p('The default report builds and checks the baseline. Use <code>--fast</code> on a local build to skip those checks. Neither mode verifies proposed deletions.')+b.code(b.fast)))
+    def related(flags):
+        return ', '.join(b.link('#'+x[2:],x) for x in flags)
+    for key,item in options.items():
+        value=item['type']
+        if item.get('choices'): value=' | '.join(item['choices'])
+        info=['Required' if item['required'] else 'Optional',value]
+        if item['repeatable']:info.append('repeatable')
+        if item.get('since'):info.append('since v'+item['since'])
+        if item.get('experimental'):info.append('experimental')
+        desc=p(item['description'])
+        attrs=[]
+        default=item['default']
+        if not item['required']:
+            default='none' if default==[] else {True:'on',False:'off',None:'unset','':'package root','machine':'machine-dependent'}.get(default,default) if type(default)!=int else f'{default:,}'
+            attrs.append(('Default',str(default)))
+        for label,field in [('Requires','requires'),('Conflicts','conflicts')]:
+            if item[field]:attrs.append((label,related(item[field])))
+        if 'minimum' in item:attrs.append(('Range',str(item['minimum'])+' to '+str(item.get('maximum','unbounded'))))
+        if attrs:desc+='<dl>'+''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k,v in attrs)+'</dl>'
+        desc+=b.code(item['example'])
+        parts.append((key.lstrip('-'),key,'<div class="meta">'+' · '.join(info)+'</div>'+desc))
+    return page(cmd,intro,parts)
+
+
+def make(spec,samples,base,version):
+    out={key:body for key,body in b.bodies.items() if key in routes}
+    out['how']=re.sub(r'<p class="lead">.*?</p>', '<p class="lead">Start with the target’s transitive imports. Remove declarations in batches, restore failed edits and check the resulting project.</p>',out['how'],count=1)
+    out['how']=out['how'].replace('Patch mode keeps the original file layout.',
+        f'The Batteries example kept {b.kept_files} of {b.original_files} package modules. Patch mode keeps the original file layout.')
+    out['configuration']=out['configuration'].replace('commands.html#trim-trim-imports','trim.html#trim-imports')
+    out['docs']=out['docs'].replace('See what could be removed','Optional review').replace('Build the reduced project','Build the reduced project').replace('Use the same theorem name as above.', 'You can run trim directly. Replace the path and target with your own.')
+    for key in list(out):
+        out[key]=out[key].replace('commands.html','reference.html')
+    figure=re.search('<figure>.*?</figure>',out['index'],re.S)[0]
+    hero=f'''<div class="hero"><div><div class="tag">Lean 4 &nbsp; {a('changelog',version)}</div>
+    <h1>Trim a<br><span>Lean project</span></h1>
+    <p class="lead">Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean’s kernel rechecks the result.</p>
+    <div class="actions"><a class="btn" href="docs.html">Quickstart →</a>{a('reference','CLI reference')}</div></div>{figure}</div>'''
+    jobs=[('Extract one or more theorems','trim','extract'),('Review candidate deletions','report','review'),
+          ('Inspect an existing build','report --fast','review'),('Prepare a patch series','trim --emit-patches','patches'),
+          ('Remove redundant imports','trim --trim-imports','imports')]
+    tasks=''.join(f'<a href="{key}.html"><span>{title}</span><code>{cmd}</code><span aria-hidden="true">→</span></a>' for title,cmd,key in jobs)
+    total,saved,_=b.metrics['Batteries']
+    table=b.table('Batteries example',['Batteries','Before','After'],[
+        ('Package modules',b.original_files,b.kept_files),('Tokens in retained files',f'{total:,}',f'{total-saved:,}')])
+    out['index']=hero+f'''
+    <section id="workflows" class="split"><div><h2>Choose a workflow</h2>
+    {b.code(b.trim)}<p>Use a fresh output path. Your checkout stays unchanged.</p></div><div class="tasks">{tasks}</div></section>
+    <section id="results" class="split"><div><h2>What changed?</h2>
+    <p><code>List.headD_eq_head?</code> in Batteries</p>{a("how","Reproduce this example →")}</div>
+    <div>{table}<p>Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.</p>
+    {a('benchmarks','Compare projects →')}</div></section>
+    <section id="checks" class="split"><div><h2>What gets checked?</h2>{a('verify','Verify a result →')}</div>
+    <div><p>A successful <code>trim</code> builds the output, replays proofs, audits axioms and checks target statements and computational definitions.</p>
+    <p>Proofs are not rewritten. Unused declarations can remain. Downstream clients may need names outside your targets.</p>
+    {a('guarantees','Exact checks')} · {a('limits','Limits and trust')}</div></section>
+    <section id="requirements" class="split"><div><h2>Before you run</h2>{a('docs','Install proof-reducer →')}</div>
+    <div><p>macOS or Linux, Python 3.11+, Git, curl and tar with zstd. {a('pins','Check your Lean version')}.</p>
+    <p>Allow tens of minutes to hours. Free-space floors start at 15 GB internally or 60 GB externally, plus reserves. Memory is capped at 36 GiB. Lake hooks can execute code. Only build trusted inputs.</p>
+    {a('configuration','Resource settings')} · {a('performance','Measured runtimes')}</div></section>'''
+    out['extract']=workflow('Extract a proof','Pass one or more fully qualified theorem names. Each target adds its dependencies to the result.',
+        b.trim.replace(' --out',' --target Namespace.other --out'),
+        'Replace the path and names. Omit the second target for a single theorem. For a monorepo, add <code>--subdir lean</code> if the package is under <code>lean/</code>.',
+        'Look for <code>kernel tier passed</code>. Inspect <code>./trimmed.proof-reducer/report.json</code>. Keep the state directory and the output symlink together.',
+        'To share the project, copy the files behind the symlink to a clean directory and build there. '+a('verify','Check a submission.'))
+    out['review']=workflow('Find unused declarations','Start with a report if you want to inspect candidates before changing any files.',b.report,
+        'A full report builds the baseline. Add <code>--fast</code> only after building the local checkout. Fast mode trusts existing compiled data.',
+        'Open <code>review/report.md</code> for names and source spans. Use <code>review/report.json</code> for automation. A candidate may still be needed by elaboration.',
+        a('patches','Test deletions in patch mode')+' or '+a('protect','restrict the search to private commands.'))
+    out['patches']=workflow('Prepare patches','Keep the original Lake configuration and package layout.',b.trim+' --emit-patches ./patches',
+        'Start from a clean, committed checkout. Add a keep file if clients depend on other public declarations.',
+        'The complete series is applied to a private checkout and checked. A subset requires a fresh check. Review the diff and test downstream consumers before merging.',
+        'Share the actual patch files behind the link. '+a('showcase','See the SardMoreira example.'))
+    if '--include' in spec['commands']['trim']:
+        out['patches'] += b.code(b.report+' --profile cleanup') + b.code(b.trim+' --emit-patches ./patches --include Namespace.helper')
+        out['patches'] += p('Patch output defaults to <code>cleanup</code>. Preview it with <code>report --profile cleanup</code>. '
+            'Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. '
+            'Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
+            'An empty selection writes only a report. Both profiles support <code>--trim-imports</code> under the full gate.')
+        out['review'] += p('Reports default to <code>extract</code>. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Documentation labels never affect selection.')
+        out['review'] += p('Commit <code>.proof-reducer-keep</code> at the project root to protect names across runs. These entries combine with <code>--keep</code> and override includes.')
+    out['protect']=workflow('Protect public names','Use a keep file for named entry points, or limit changes to private commands.',
+        b.trim+' --keep ./keep.txt','Put one fully qualified name per line in <code>keep.txt</code>. Blank lines and # comments are allowed. Unknown names stop the run.',
+        'The listed names and their compiled dependencies are protected. For a wider restriction, replace the keep option with <code>--only internal</code>. This preserves public commands and the module layout.',
+        a('limits','Review what the checks cover')+' and build dependent packages separately.')
+    out['imports']=workflow('Trim imports','Check direct imports after selecting declarations.',b.trim+' --trim-imports',
+        'Use the default planner. This option conflicts with <code>--slow</code> and <code>--only internal</code>.',
+        'Inspect <code>import_trimming</code> in the run report. The extra rebuild checks import order. The counts cover retained project files and exclude generated entry points.',
+        a('trim','Option details','#trim-imports')+' · '+a('patches','Combine with patch mode'))
+    out['trouble']=page('Troubleshooting','Check stderr first. A failure before initialization may leave no report.',[
+        ('resume','Resume an interrupted run',p('Keep the sibling state directory and checkpoint.json. Use the original command and version with the same arguments and output path, even if the symlink is missing.')+b.code(b.trim+' --resume')),
+        ('out','Output already exists',p('If you are starting a different run, choose a new --out and a fresh patch path. Do not overwrite the original evidence.')),
+        ('compiled','Missing compiled targets',p('Run lake build on a trusted local checkout before report --fast. For Git URLs, use a full report.')),
+        ('disk','Disk or memory limit',p('Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. ' +a('configuration','Review budgets.'))),
+        ('pin','Unsupported Lean version',p('Compare lean-toolchain with the '+a('pins','supported pins')+'. Changing the pin changes the input you are checking.')),
+        ('empty','No removals',p('Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.'))])
+    out['performance']=page('Performance','Plan for the build and final checks, even when the candidate list is short.',[
+        ('timing','Measured runs',p('Batteries took about 28 minutes including maintenance. A warm zeta23 trim took about an hour on v0.4.1. These runs used different conditions. '+b.cite('Timings and methodology','docs/PERFORMANCE.md'))),
+        ('cost','Before a large run',p('The zeta23 build reached 26 GiB RSS. Cache misses can trigger substantial source builds. '+a('configuration','Set resource limits.'))),
+        ('fast','Analysis only',p('For a compiled checkout, '+a('report','report --fast','#fast')+' skips the build and gate. Its runtime is not comparable to a verified trim.'))])
+    out['project']=page('Project','proof-reducer is an open-source Lean 4 tool by Oscar Bartra.',[
+        ('cite','Citation',p('Include the release and the result ID when citing a measurement. '+b.cite('Citation metadata','CITATION.cff')+' · '+a('showcase','Example citation','#cite-a-result'))),
+        ('contribute','Contributing',p('Include the tool version, compiler pin, target, minimal reproducer and relevant error. Redact local paths and private inputs. '+b.link(b.REPO+'/issues','Open an issue')+' · '+b.link(b.REPO+'/pulls','Pull requests'))),
+        ('license','License',p(b.cite('Apache 2.0','LICENSE')+' · '+b.link(b.REPO+'/blob/main/NOTICE','Attributions')+' · '+b.link(b.REPO+'/blob/main/docs/REPORT.md','Technical report')))])
+    out.update(reference_pages(spec,samples,base))
+    assert set(out)==set(routes)
+    return out
+
+
+def reference_pages(spec,samples,base):
+    out={cmd:command_page(cmd,opts) for cmd,opts in spec['commands'].items()}
+    out['reference']=page('CLI reference','The supported integration surface is the command line and its output files. Python implementation modules are internal.',[
+        ('commands','Commands',p(a('trim','trim')+' builds and checks a reduced project or a full patch series.')+b.code(b.trim)+p(a('report','report')+' proposes deletions for inspection. No proposal has passed a deletion check.')+b.code(b.report)),
+        ('common','Common options',p(' · '.join(a('trim','--'+k,'#'+k) for k in ['target','keep','only','resume','jobs','memory-gib','emit-patches','trim-imports'])+' · '+a('report','--fast','#fast'))),
+        ('integration','Automation',p(' · '.join(a(k,labels[k]) for k in ['outputs','fields','exit','machine','ci'])))])
+    out['outputs']=page('Files and directories','Choose a new output path. Preserve its sibling state directory when moving or resuming a run.',[
+        ('trim','trim --out ./trimmed',p('<code>./trimmed</code> points into <code>./trimmed.proof-reducer/</code>. The sibling directory holds checkpoint.json, report.md, report.json and provenance-map.json. It can contain private inputs, caches and absolute paths.')),
+        ('report','report --out ./review',p('Read <code>./review/report.json</code> for candidate details or <code>./review/report.md</code> for the human-readable list. The internal state receipt may lack these review fields.')),
+        ('patches','--emit-patches ./patches',p('The patch path links into run state. Distribute the patch files and summary together. Check the complete series against the original commit.')),
+        ('share','Publishing',p('Copy the reduced project behind its link and rebuild it in isolation. Inspect records before sharing. '+a('fields','Report field reference')+' · '+a('trouble','Resume a run','#resume')))])
+    out['exit']=page('Exit codes','Interpret the process result together with the requested command and its receipt.',[
+        ('success','0 · Completed',p('For trim, check the target list, status, completion and gate tier in the fresh receipt. For report, success means the candidate list was written.')),
+        ('failure','1 · Run failure',p('Handled build, resource and validation failures print details on stderr. If the pipeline initialized, inspect the stopped receipt.')),
+        ('usage','2 · Invalid invocation',p('Check required arguments, numeric ranges and conflicting flags. '+a('reference','Review command syntax.'))),
+        ('unknown','Other termination',p('Treat any other exit, signal, missing receipt or malformed JSON as unknown. Never reuse an earlier success.'))])
+    out['fields']=page('report.json','Schema 1 · Use the receipt for the requested mode. The examples below show selected fields from synthetic runs.',[
+        ('examples','Example receipts', ''.join(p(b.link(base+'schemas/'+k+'.json',k+' schema'))+b.code(json.dumps(row,indent=2),'JSON · '+k) for k,row in samples.items()))]+[
+        (k,k,'<div class="meta">'+t.replace(' ',' or ')+'</div>'+p(desc)) for k,(t,desc) in FIELDS.items()])
+    out['machine']=page('Machine-readable docs','Fetch a versioned manifest for reproducible integrations. Each page also has a Markdown sibling at index.md.',[
+        ('discovery','Discovery',p(' · '.join(b.link(base+x,x) for x in ['llms.txt','llms-full.txt','versions.json','sitemap.xml']))),
+        ('interface','CLI metadata',p(b.link(base+'cli.json','cli.json')+' lists supported options by command, effective defaults, types, requirements, conflicts and examples. '+b.link(base+'examples.json','examples.json')+' contains invocations checked by the parser.')),
+        ('schemas','JSON Schema',p(' · '.join(b.link(base+'schemas/'+k+'.json',k) for k in samples))+p('These schemas validate the core fields of schema 1. Additional fields are allowed. Passing validation alone proves nothing about the input or the proof. '+a('fields','Field definitions.')))])
+    out['ci']=page('CI and agents','Pin the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.',[
+        ('plan','Choose a mode',p('Use '+a('machine','cli.json','#interface')+' for the argument contract. A fast report needs fresh compiled input. Use trim when acceptance matters. Reserve disk space and choose a new destination for each job.')),
+        ('check','Check a trim receipt',p('Example for a fresh checkout. Replace the path and target in both commands. Require a zero exit and a matching receipt. This checks local job status only.')+b.code(b.trim+""" &&
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+r = json.loads(Path("trimmed.proof-reducer/report.json").read_text())
+ok = (r.get("schema") == 1 and r.get("complete") is True
+      and r.get("target") == ["Namespace.main"]
+      and r.get("status") == "done" and r.get("gate_tier") == "kernel")
+raise SystemExit(0 if ok else 1)
+PYTHON""")),
+        ('handling','Handle partial output',p('Fail closed on missing files, unknown schema revisions and incomplete runs. Preserve stderr and the checkpoint. Never execute commands drawn from untrusted reports. '+a('exit','Exit codes')+' · '+a('trouble','Resume safely'))),
+        ('trust','Review external work',p('A JSON receipt is a claim by its producer. '+a('verify','Verify submissions independently.')))])
+    return out
