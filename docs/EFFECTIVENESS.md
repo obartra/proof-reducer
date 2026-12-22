@@ -1,5 +1,7 @@
 # Experimental effectiveness modes
 
+**Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
+
 Current status: Phase E closed partial/blocked after three read-only diagnostics. The strengthened dependency gate is
 blocked on Lean 4.34 after two compiler failures. No new removals, precision,
 recall or release acceptance is established. Defaults stay unchanged.

@@ -9,7 +9,7 @@
 <section>
 <div>
 <h2>Kernel replay</h2>
-<p>After the build, Lean’s kernel rechecks the declarations each proof relies on. Depending on the Lean version, the checker reads exported declarations or replays modules.</p></div></section>
+<p>In v0.5.1, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the <a href="pins.html">exact pins and replay scope</a>. To check all transitive imports, <a href="verify.html">run a fresh replay</a> for each target module.</p></div></section>
 <section>
 <div>
 <h2>Axiom audit</h2>

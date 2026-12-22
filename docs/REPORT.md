@@ -1,5 +1,7 @@
 # Proof-reducer: target-directed Lean project reduction
 
+**Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
+
 ## Abstract
 
 Proof-reducer copies a pinned Lean project, identifies source outside selected targets' compiled and source-reference dependencies, proposes deletions, and accepts only candidates that pass build, stock kernel replay, axiom audit and exact target-statement comparison. It emits a project or patches. It does not rewrite proofs or establish a globally minimal program. Results are target-specific, not whole-library API-preservation claims.
