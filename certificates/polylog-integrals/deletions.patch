@@ -1,0 +1,2955 @@
+diff --git a/LeanPool/PolylogIntegrals/Defs.lean b/LeanPool/PolylogIntegrals/Defs.lean
+index 67e92ef..950e09f 100644
+--- a/LeanPool/PolylogIntegrals/Defs.lean
++++ b/LeanPool/PolylogIntegrals/Defs.lean
+@@ -35,10 +35,6 @@ and `s ≥ 2`. -/
+ @[expose] public noncomputable def Lir (s : ℕ) (x : ℝ) : ℝ :=
+   ∑' n : ℕ, x ^ (n + 1) / ((n + 1 : ℝ) ^ s)
+
+-/-- Catalan's constant `G = ∑_{n=0}^∞ (-1)^n / (2n+1)^2 ≈ 0.9159655941772190`. -/
+-@[expose] public noncomputable def G : ℝ :=
+-  ∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1 : ℝ) ^ 2
+-
+ /-- Apéry's constant `ζ(3) = ∑_{n=1}^∞ 1/n^3 ≈ 1.2020569031595943`. -/
+ @[expose] public noncomputable def zeta3 : ℝ :=
+   ∑' n : ℕ, 1 / ((n + 1 : ℝ) ^ 3)
+diff --git a/LeanPool/PolylogIntegrals/Statements.lean b/LeanPool/PolylogIntegrals/Statements.lean
+index b654513..ec03835 100644
+--- a/LeanPool/PolylogIntegrals/Statements.lean
++++ b/LeanPool/PolylogIntegrals/Statements.lean
+@@ -44,90 +44,4 @@ open Real
+
+ namespace LeanPolyLog
+
+-/-- A001: `Li₂(i) = -π²/48 + iG`. -/
+-public theorem A001 : Li 2 Complex.I = ((-π ^ 2 / 48 : ℝ) : ℂ) + (G : ℂ) * Complex.I :=
+-  Proofs.A001
+-
+-/-- A002: `Li₂(1/(1+i)) = 5π²/96 - log²2/8 + i(π log 2 / 8 - G)`. -/
+-public theorem A002 : Li 2 (1 / (1 + Complex.I)) =
+-    ((5 * π ^ 2 / 96 - Real.log 2 ^ 2 / 8 : ℝ) : ℂ)
+-      + ((π / 8 * Real.log 2 - G : ℝ) : ℂ) * Complex.I :=
+-  Proofs.A002
+-
+-/-- A003: `Li₂((√5-1)/2) = π²/10 - log²((1+√5)/2)`. -/
+-public theorem A003 :
+-    Lir 2 ((Real.sqrt 5 - 1) / 2) = π ^ 2 / 10 - Real.log ((1 + Real.sqrt 5) / 2) ^ 2 :=
+-  Proofs.A003
+-
+-/-- A004 (corrected): `∫₀¹ log(1+x²)/x dx = π²/24`. -/
+-public theorem A004 : ∫ x in (0 : ℝ)..1, Real.log (1 + x ^ 2) / x = π ^ 2 / 24 :=
+-  Proofs.A004
+-
+-/-- A005: `∫₀¹ log²(1+x²)/x³ dx = π²/12 - log²2`. -/
+-public theorem A005 :
+-    ∫ x in (0 : ℝ)..1, Real.log (1 + x ^ 2) ^ 2 / x ^ 3 = π ^ 2 / 12 - Real.log 2 ^ 2 :=
+-  Proofs.A005
+-
+-/-- A006 (first half): `∫₀^{π/4} log cos x dx = G/2 - (π/4) log 2`. -/
+-public theorem A006_cos :
+-    ∫ x in (0 : ℝ)..(π / 4), Real.log (Real.cos x) = G / 2 - π / 4 * Real.log 2 :=
+-  Proofs.A006_cos
+-
+-/-- A006 (second half): `∫₀^{π/4} log sin x dx = -G/2 - (π/4) log 2`. -/
+-public theorem A006_sin :
+-    ∫ x in (0 : ℝ)..(π / 4), Real.log (Real.sin x) = -G / 2 - π / 4 * Real.log 2 :=
+-  Proofs.A006_sin
+-
+-/-- A007: `∫₀^{π/4} x log cos x dx = πG/8 - (π²/32) log 2 - (21/128) ζ(3)`. -/
+-public theorem A007 : ∫ x in (0 : ℝ)..(π / 4), x * Real.log (Real.cos x) =
+-    π * G / 8 - π ^ 2 / 32 * Real.log 2 - 21 / 128 * zeta3 :=
+-  Proofs.A007
+-
+-/-- A008: `∫₀^{π/4} x log(1 + tan x) dx = (π²/64) log 2 - πG/8 + 21ζ(3)/64`. -/
+-public theorem A008 : ∫ x in (0 : ℝ)..(π / 4), x * Real.log (1 + Real.tan x) =
+-    π ^ 2 / 64 * Real.log 2 - π * G / 8 + 21 * zeta3 / 64 :=
+-  Proofs.A008
+-
+-/-- A009: `∫₀^{π/2} x² cot x dx = (π²/4) log 2 - (7/8) ζ(3)`. -/
+-public theorem A009 :
+-    ∫ x in (0 : ℝ)..(π / 2), x ^ 2 * Real.cot x = π ^ 2 / 4 * Real.log 2 - 7 / 8 * zeta3 :=
+-  Proofs.A009
+-
+-/-- A010: `∫₀^{π/4} x² tan² x dx = -G + π²/16 - π³/192 + (π/4) log 2`. -/
+-public theorem A010 : ∫ x in (0 : ℝ)..(π / 4), x ^ 2 * Real.tan x ^ 2 =
+-    -G + π ^ 2 / 16 - π ^ 3 / 192 + π / 4 * Real.log 2 :=
+-  Proofs.A010
+-
+-/-- A011: `∫₀¹ Li₂(x) / (x √(1-x²)) dx = (3/8) π² log 2 - (7/16) ζ(3)`. -/
+-public theorem A011 : ∫ x in (0 : ℝ)..1, Lir 2 x / (x * Real.sqrt (1 - x ^ 2)) =
+-    3 / 8 * π ^ 2 * Real.log 2 - 7 / 16 * zeta3 :=
+-  Proofs.A011
+-
+-/-- A012: `∫₀¹ arctan x / (x+1) · log x dx = -π³/64 + (G/2) log 2`. -/
+-public theorem A012 :
+-    ∫ x in (0 : ℝ)..1, Real.arctan x / (x + 1) * Real.log x = -π ^ 3 / 64 + G / 2 * Real.log 2 :=
+-  Proofs.A012
+-
+-/-- A013: `∫₀¹ arctan x / (x+1) · log² x dx = -(π²/24) G - (π³/32) log 2 + (21π/64) ζ(3)`. -/
+-public theorem A013 : ∫ x in (0 : ℝ)..1, Real.arctan x / (x + 1) * Real.log x ^ 2 =
+-    -π ^ 2 / 24 * G - π ^ 3 / 32 * Real.log 2 + 21 * π / 64 * zeta3 :=
+-  Proofs.A013
+-
+-/-- A014 (simplified form):
+-`∫₀¹ log x · log(1+x) / (1+x²) dx = 11π³/128 + (3π/32) log²2 - 2G log 2 - 3 Im Li₃((1+i)/2)`. -/
+-public theorem A014 : ∫ x in (0 : ℝ)..1, Real.log x * Real.log (x + 1) / (x ^ 2 + 1) =
+-    11 * π ^ 3 / 128 + 3 * π / 32 * Real.log 2 ^ 2 - 2 * G * Real.log 2
+-      - 3 * (Li 3 ((1 + Complex.I) / 2)).im :=
+-  Proofs.A014
+-
+-/-- A015: `∫₀^{π/2} x log² sin x dx = Li₄(1/2) - 19π⁴/2880 + log⁴2/24 + π² log²2/12`. -/
+-public theorem A015 : ∫ x in (0 : ℝ)..(π / 2), x * Real.log (Real.sin x) ^ 2 =
+-    Lir 4 (1 / 2) - 19 * π ^ 4 / 2880 + Real.log 2 ^ 4 / 24 + π ^ 2 * Real.log 2 ^ 2 / 12 :=
+-  Proofs.A015
+-
+-/-- A016: `∫₀¹ Li₃(x) / (x √(1-x²)) dx = Li₄(1/2)/2 + 41π⁴/5760 + log⁴2/48 + π² log²2/6`. -/
+-public theorem A016 : ∫ x in (0 : ℝ)..1, Lir 3 x / (x * Real.sqrt (1 - x ^ 2)) =
+-    Lir 4 (1 / 2) / 2 + 41 * π ^ 4 / 5760 + Real.log 2 ^ 4 / 48 + π ^ 2 * Real.log 2 ^ 2 / 6 :=
+-  Proofs.A016
+-
+ end LeanPolyLog
+diff --git a/LeanPool/PolylogIntegrals/Submission.lean b/LeanPool/PolylogIntegrals/Submission.lean
+index 48179f1..1f94517 100644
+--- a/LeanPool/PolylogIntegrals/Submission.lean
++++ b/LeanPool/PolylogIntegrals/Submission.lean
+@@ -11,9 +11,3 @@ meta import LeanPoolLinters.Challenge
+ /-! # Main theorem statements -/
+
+ challenge_pair
+-
+-public theorem problem_A016 :
+-    ∫ (x : ℝ) in 0..1, LeanPolyLog.Lir 3 x / (x * √(1 - x ^ 2)) =
+-      LeanPolyLog.Lir 4 (1 / 2) / 2 + 41 * Real.pi ^ 4 / 5760 + Real.log 2 ^ 4 / 48 +
+-        Real.pi ^ 2 * Real.log 2 ^ 2 / 6 :=
+-  _root_.LeanPolyLog.Proofs.A016
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/Arctan.lean b/LeanPool/PolylogIntegrals/Lemmas/Arctan.lean
+index e1e0144..f57a8d0 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/Arctan.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/Arctan.lean
+@@ -69,48 +69,6 @@ public theorem hasSum_integral_div_one_sub {φ q : ℝ → ℝ} (hq : ∀ y ∈
+   refine setIntegral_congr_fun measurableSet_Ioo fun y hy ↦ ?_
+   rw [tsum_mul_right, tsum_geometric_of_abs_lt_one (hq y hy), div_eq_inv_mul]
+
+-/-- For `0 ≤ x ≤ 1`: `∫₀¹ x ψ(y)/(1 + xy) dy = ∑ (-x)ⁿ x ∫₀¹ yⁿ ψ(y) dy`, provided the moments
+-`∫₀¹ ‖yⁿ ψ(y)‖ dy` are summable. -/
+-public theorem hasSum_integral_mul_div_one_add_mul {ψ : ℝ → ℝ} {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1)
+-    (hint : ∀ n : ℕ, IntervalIntegrable (fun y ↦ y ^ n * ψ y) volume 0 1)
+-    (hsum : Summable fun n : ℕ ↦ ∫ y in (0 : ℝ)..1, ‖y ^ n * ψ y‖) :
+-    HasSum (fun n : ℕ ↦ (-x) ^ n * x * ∫ y in (0 : ℝ)..1, y ^ n * ψ y)
+-      (∫ y in (0 : ℝ)..1, x * ψ y / (1 + x * y)) := by
+-  have hnorm : ∀ n : ℕ, ∫ y in (0 : ℝ)..1, ‖(-x * y) ^ n * (x * ψ y)‖ =
+-      x ^ (n + 1) * ∫ y in (0 : ℝ)..1, ‖y ^ n * ψ y‖ := by
+-    intro n
+-    rw [← intervalIntegral.integral_const_mul]
+-    congr 1
+-    ext y
+-    rw [norm_mul, norm_mul, norm_mul, norm_pow, norm_pow, norm_mul, norm_neg,
+-      Real.norm_of_nonneg hx0]
+-    ring
+-  have h := hasSum_integral_div_one_sub (φ := fun y ↦ x * ψ y) (q := fun y ↦ -x * y)
+-    (fun y hy ↦ by
+-      rw [abs_lt]
+-      constructor <;> nlinarith [hy.1, hy.2])
+-    (fun n ↦ by
+-      convert (hint n).const_mul ((-x) ^ n * x) using 1
+-      ext y
+-      ring)
+-    (by
+-      simp only [hnorm]
+-      refine Summable.of_nonneg_of_le (fun n ↦ ?_) (fun n ↦ ?_) hsum
+-      · exact mul_nonneg (pow_nonneg hx0 _)
+-          (intervalIntegral.integral_nonneg zero_le_one fun y _ ↦ norm_nonneg _)
+-      · exact mul_le_of_le_one_left
+-          (intervalIntegral.integral_nonneg zero_le_one fun y _ ↦ norm_nonneg _)
+-          (pow_le_one₀ hx0 hx1))
+-  convert h using 1
+-  · ext n
+-    rw [← intervalIntegral.integral_const_mul]
+-    congr 1
+-    ext y
+-    ring
+-  · congr 1
+-    ext y
+-    ring_nf
+-
+ /-- `∫₀¹ ψ(y)/(1 + y²) dy = ∑ (-1)ⁿ ∫₀¹ y²ⁿ ψ(y) dy`, provided the moments `∫₀¹ ‖y²ⁿ ψ(y)‖ dy`
+ are summable. -/
+ public theorem hasSum_integral_div_one_add_sq {ψ : ℝ → ℝ}
+@@ -150,136 +108,12 @@ public theorem integral_pow_mul_log (m : ℕ) :
+   simp only [mul_neg, intervalIntegral.integral_neg] at h
+   linarith
+
+-/-- `∫₀¹ ‖tᵐ log t‖ dt = 1/(m+1)²`. -/
+-public theorem integral_norm_pow_mul_log (m : ℕ) :
+-    ∫ t in (0 : ℝ)..1, ‖t ^ m * log t‖ = 1 / ((m : ℝ) + 1) ^ 2 := by
+-  rw [← LogTrig.integral_pow_mul_neg_log m]
+-  refine intervalIntegral.integral_congr fun t ht ↦ ?_
+-  rw [uIcc_of_le zero_le_one] at ht
+-  rw [norm_mul, Real.norm_of_nonneg (pow_nonneg ht.1 m),
+-    Real.norm_of_nonpos (log_nonpos ht.1 ht.2)]
+-
+ /-! ### The dilogarithm as an integral -/
+
+-/-- For `0 ≤ x ≤ 1`: `∫₀¹ x log y/(1 + xy) dy = Li₂(-x)`. -/
+-public theorem integral_mul_log_div_one_add_mul {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+-    ∫ y in (0 : ℝ)..1, x * log y / (1 + x * y) = Lir 2 (-x) := by
+-  have h := hasSum_integral_mul_div_one_add_mul hx0 hx1 intervalIntegrable_pow_mul_log
+-    (by simpa only [integral_norm_pow_mul_log] using Dilog.summable_one_div_succ_pow le_rfl)
+-  simp only [integral_pow_mul_log] at h
+-  refine h.unique ?_
+-  convert Dilog.hasSum_Lir le_rfl (x := -x) (by rw [abs_neg, abs_of_nonneg hx0]; exact hx1)
+-    using 1
+-  ext n
+-  rw [pow_succ]
+-  field_simp
+-  ring
+-
+ /-! ### The kernel `∫₀¹ x/((1+x²)(1+xy)) dx` and the Fubini swap -/
+
+-/-- `x ↦ (1 + x²)⁻¹` is continuous. -/
+-public theorem continuous_inv_one_add_sq : Continuous fun x : ℝ ↦ (1 + x ^ 2)⁻¹ :=
+-  (by fun_prop : Continuous fun x : ℝ ↦ 1 + x ^ 2).inv₀ fun x ↦ by positivity
+-
+-/-- For `y ≥ 0`: `∫₀¹ x/((1+x²)(1+xy)) dx = (log 2/2 + πy/4 - log(1+y))/(1+y²)`. -/
+-public theorem integral_kernel {y : ℝ} (hy : 0 ≤ y) :
+-    ∫ x in (0 : ℝ)..1, x / ((1 + x ^ 2) * (1 + x * y)) =
+-      (log 2 / 2 + π / 4 * y - log (1 + y)) / (1 + y ^ 2) := by
+-  have hderiv : ∀ x ∈ uIcc (0 : ℝ) 1, HasDerivAt
+-      (fun x ↦ (log (1 + x ^ 2) / 2 + y * arctan x - log (1 + x * y)) / (1 + y ^ 2))
+-      (x / ((1 + x ^ 2) * (1 + x * y))) x := by
+-    intro x hx
+-    rw [uIcc_of_le zero_le_one] at hx
+-    have h1 : 0 < 1 + x ^ 2 := by positivity
+-    have h2 : 0 < 1 + x * y := by nlinarith [hx.1]
+-    have hA := ((hasDerivAt_pow 2 x).const_add 1).log h1.ne'
+-    have hC := (((hasDerivAt_id' x).mul_const y).const_add 1).log h2.ne'
+-    refine ((((hA.div_const 2).add ((hasDerivAt_arctan x).const_mul y)).sub hC).div_const
+-      (1 + y ^ 2)).congr_deriv ?_
+-    field_simp
+-    ring
+-  have hcont : ContinuousOn (fun x : ℝ ↦ x / ((1 + x ^ 2) * (1 + x * y))) (uIcc 0 1) := by
+-    refine continuousOn_id.div (by fun_prop) fun x hx ↦ ?_
+-    rw [uIcc_of_le zero_le_one] at hx
+-    have h2 : 0 < 1 + x * y := by nlinarith [hx.1]
+-    positivity
+-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable]
+-  simp only [arctan_one, arctan_zero, one_pow, one_mul, zero_mul, add_zero, log_one,
+-    ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_div, mul_zero, sub_zero]
+-  norm_num
+-  ring
+-
+-/-- Fubini for the kernel: for `φ` integrable on `[0, 1]`,
+-`∫₀¹ (1+x²)⁻¹ ∫₀¹ x φ(y)/(1+xy) dy dx = ∫₀¹ φ(y) ∫₀¹ x/((1+x²)(1+xy)) dx dy`. -/
+-public theorem integral_integral_swap_kernel {φ : ℝ → ℝ} (hφ : IntervalIntegrable φ volume 0 1) :
+-    ∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * ∫ y in (0 : ℝ)..1, x * φ y / (1 + x * y) =
+-      ∫ y in (0 : ℝ)..1, φ y * ∫ x in (0 : ℝ)..1, x / ((1 + x ^ 2) * (1 + x * y)) := by
+-  set F : ℝ → ℝ → ℝ := fun x y ↦ x / ((1 + x ^ 2) * (1 + x * y)) * φ y with hF
+-  have hL : ∀ x : ℝ, (1 + x ^ 2)⁻¹ * ∫ y in (0 : ℝ)..1, x * φ y / (1 + x * y) =
+-      ∫ y in (0 : ℝ)..1, F x y := by
+-    intro x
+-    rw [← intervalIntegral.integral_const_mul]
+-    congr 1
+-    ext y
+-    simp only [hF, div_eq_mul_inv, mul_inv]
+-    ring
+-  have hR : ∀ y : ℝ, φ y * ∫ x in (0 : ℝ)..1, x / ((1 + x ^ 2) * (1 + x * y)) =
+-      ∫ x in (0 : ℝ)..1, F x y := by
+-    intro y
+-    rw [← intervalIntegral.integral_const_mul]
+-    congr 1
+-    ext x
+-    simp only [hF]
+-    ring
+-  simp only [hL, hR]
+-  apply intervalIntegral_intervalIntegral_swap
+-  rw [uIoc_of_le zero_le_one]
+-  have hφ' : Integrable φ (volume.restrict (Ioc 0 1)) := hφ.1
+-  have hg : Integrable (fun z : ℝ × ℝ ↦ ‖φ z.2‖)
+-      ((volume.restrict (Ioc (0 : ℝ) 1)).prod (volume.restrict (Ioc 0 1))) :=
+-    hφ'.norm.comp_snd _
+-  rw [IntegrableOn, Measure.volume_eq_prod, ← Measure.prod_restrict]
+-  refine hg.mono' ?_ ?_
+-  · exact (by fun_prop : Measurable fun z : ℝ × ℝ ↦
+-      z.1 / ((1 + z.1 ^ 2) * (1 + z.1 * z.2))).aestronglyMeasurable.mul
+-      hφ'.aestronglyMeasurable.comp_snd
+-  · rw [Measure.prod_restrict]
+-    filter_upwards [ae_restrict_mem (measurableSet_Ioc.prod measurableSet_Ioc)] with z hz
+-    obtain ⟨⟨hx0, hx1⟩, ⟨hy0, hy1⟩⟩ := hz
+-    change ‖F z.1 z.2‖ ≤ ‖φ z.2‖
+-    simp only [hF, norm_mul]
+-    refine mul_le_of_le_one_left (norm_nonneg _) ?_
+-    rw [Real.norm_of_nonneg (by positivity), div_le_one (by positivity)]
+-    have hxy := mul_pos hx0 hy0
+-    nlinarith [sq_nonneg z.1, mul_nonneg (sq_nonneg z.1) hxy.le]
+-
+ /-! ### Two integrals against `1/(1+y²)` -/
+
+-/-- `∫₀¹ log y/(1+y²) dy = -G`. -/
+-public theorem integral_log_div_one_add_sq : ∫ y in (0 : ℝ)..1, log y / (1 + y ^ 2) = -G := by
+-  rw [← LogTrig.integral_neg_log_div_one_add_sq, ← intervalIntegral.integral_neg]
+-  simp only [neg_div, neg_neg]
+-
+-/-- `∫₀¹ y log y/(1+y²) dy = -η(2)/4 = -π²/48`. -/
+-public theorem integral_mul_log_div_one_add_sq :
+-    ∫ y in (0 : ℝ)..1, y * log y / (1 + y ^ 2) = -(π ^ 2 / 48) := by
+-  have hpow : ∀ (n : ℕ) (y : ℝ), y ^ (2 * n) * (y * log y) = y ^ (2 * n + 1) * log y :=
+-    fun n y ↦ by ring
+-  have h := hasSum_integral_div_one_add_sq (ψ := fun y ↦ y * log y)
+-    (fun n ↦ by simpa only [hpow] using intervalIntegrable_pow_mul_log (2 * n + 1))
+-    (by
+-      simp only [hpow, integral_norm_pow_mul_log]
+-      exact (Dilog.summable_one_div_succ_pow le_rfl).comp_injective
+-        fun a b hab ↦ by simpa using hab)
+-  simp only [hpow, integral_pow_mul_log] at h
+-  refine h.unique ?_
+-  convert Series.hasSum_eta_two.mul_left (-1 / 4) using 1
+-  · ext n
+-    push_cast
+-    field_simp
+-    ring
+-  · ring
+-
+ /-! ### An antiderivative of `log x/(1+x)` -/
+
+ /-- `x ↦ log x · log(1+x)` is continuous on `ℝ` (with Lean's `log 0 = 0`). -/
+@@ -287,22 +121,4 @@ public theorem continuous_log_mul_log_one_add : Continuous fun x : ℝ ↦ log x
+   (Dilog.continuous_log_mul_log_one_sub.comp continuous_neg).congr fun x ↦ by
+     simp only [Function.comp, log_neg_eq_log, sub_neg_eq_add]
+
+-/-- For `s ≥ 2`, `x ↦ Li_s(-x)` is continuous on `[0, 1]`. -/
+-public theorem continuousOn_Lir_neg {s : ℕ} (hs : 2 ≤ s) :
+-    ContinuousOn (fun x ↦ Lir s (-x)) (Icc 0 1) :=
+-  (Dilog.continuousOn_Lir hs).comp continuousOn_neg fun x hx ↦
+-    ⟨by linarith [hx.2], by linarith [hx.1]⟩
+-
+-/-- On `(0, 1)`, `d/dx [Li₂(-x) + log x · log(1+x)] = log x/(1+x)`. -/
+-public theorem hasDerivAt_Lir_two_neg_add {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+-    HasDerivAt (fun x ↦ Lir 2 (-x) + log x * log (1 + x)) (log x / (1 + x)) x := by
+-  have h1 := (Dilog.hasDerivAt_Lir_two (x := -x) (by rw [abs_neg, abs_of_pos hx0]; exact hx1)
+-    (by linarith)).comp x (hasDerivAt_neg x)
+-  have h2 := (hasDerivAt_log hx0.ne').mul (((hasDerivAt_id' x).const_add 1).log (by linarith))
+-  refine (h1.add h2).congr_deriv ?_
+-  rw [sub_neg_eq_add]
+-  have : 1 + x ≠ 0 := by linarith
+-  field_simp
+-  ring
+-
+ end LeanPolyLog.Arctan
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/ArctanTrilog.lean b/LeanPool/PolylogIntegrals/Lemmas/ArctanTrilog.lean
+index 2d1d65e..80539b6 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/ArctanTrilog.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/ArctanTrilog.lean
+@@ -126,45 +126,12 @@ public theorem integral_norm_pow_mul_log_sq (m : ℕ) :
+
+ /-! ### The trilogarithm as an integral -/
+
+-/-- For `0 ≤ x ≤ 1`: `∫₀¹ x log² y/(1 + xy) dy = -2 Li₃(-x)`. -/
+-public theorem integral_mul_log_sq_div_one_add_mul {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+-    ∫ y in (0 : ℝ)..1, x * log y ^ 2 / (1 + x * y) = -2 * Lir 3 (-x) := by
+-  have hs : Summable fun n : ℕ ↦ 2 / ((n : ℝ) + 1) ^ 3 :=
+-    ((Dilog.summable_one_div_succ_pow (by norm_num : 2 ≤ 3)).mul_left 2).congr fun n ↦ by ring
+-  have h := hasSum_integral_mul_div_one_add_mul hx0 hx1 intervalIntegrable_pow_mul_log_sq
+-    (by simpa only [integral_norm_pow_mul_log_sq] using hs)
+-  simp only [integral_pow_mul_log_sq] at h
+-  refine h.unique ?_
+-  convert (Dilog.hasSum_Lir (by norm_num : 2 ≤ 3) (x := -x)
+-    (by rw [abs_neg, abs_of_nonneg hx0]; exact hx1)).mul_left (-2) using 1
+-  ext n
+-  rw [pow_succ]
+-  field_simp
+-  ring
+-
+ /-! ### `ζ(3)`-type values -/
+
+ /-- `Li₃(1) = ζ(3)`. -/
+ public theorem Lir_three_one : Lir 3 1 = zeta3 := by
+   simp [Lir, zeta3]
+
+-/-- `Li₃(-1) = -η(3) = -(3/4) ζ(3)`, from the duplication formula at `x = 1`. -/
+-public theorem Lir_three_neg_one : Lir 3 (-1) = -(3 / 4 * zeta3) := by
+-  have h := Dilog.Lir_sq (s := 3) (by norm_num) (x := 1) (by norm_num)
+-  rw [one_pow, Lir_three_one] at h
+-  norm_num at h
+-  linarith
+-
+-/-- The Dirichlet eta function at `3`: `η(3) = ∑_{n ≥ 0} (-1)ⁿ/(n+1)³ = (3/4) ζ(3)`. -/
+-public theorem hasSum_eta_three :
+-    HasSum (fun n : ℕ ↦ (-1 : ℝ) ^ n / ((n : ℝ) + 1) ^ 3) (3 / 4 * zeta3) := by
+-  have h := (Dilog.hasSum_Lir (by norm_num : 2 ≤ 3) (x := -1) (by norm_num)).neg
+-  rw [Lir_three_neg_one, neg_neg] at h
+-  convert h using 1
+-  ext n
+-  rw [pow_succ]
+-  ring
+-
+ /-- The Dirichlet beta function at `3`: `β(3) = ∑_{k ≥ 0} (-1)ᵏ/(2k+1)³ = π³/32`. -/
+ public theorem hasSum_beta_three :
+     HasSum (fun k : ℕ ↦ (-1 : ℝ) ^ k / (2 * (k : ℝ) + 1) ^ 3) (π ^ 3 / 32) := by
+@@ -206,172 +173,10 @@ public theorem integral_log_sq_div_one_add_sq :
+     ring
+   · ring
+
+-/-- `∫₀¹ y log² y/(1+y²) dy = η(3)/4 = (3/16) ζ(3)`. -/
+-public theorem integral_mul_log_sq_div_one_add_sq :
+-    ∫ y in (0 : ℝ)..1, y * log y ^ 2 / (1 + y ^ 2) = 3 / 16 * zeta3 := by
+-  have hpow : ∀ (n : ℕ) (y : ℝ), y ^ (2 * n) * (y * log y ^ 2) = y ^ (2 * n + 1) * log y ^ 2 :=
+-    fun n y ↦ by ring
+-  have h := hasSum_integral_div_one_add_sq (ψ := fun y ↦ y * log y ^ 2)
+-    (fun n ↦ by simpa only [hpow] using intervalIntegrable_pow_mul_log_sq (2 * n + 1))
+-    (by
+-      simp only [hpow, integral_norm_pow_mul_log_sq]
+-      have hi : Function.Injective fun n : ℕ ↦ 2 * n + 1 := fun a b hab ↦ by simpa using hab
+-      exact ((Dilog.summable_one_div_succ_pow (by norm_num : 2 ≤ 3)).mul_left 2).comp_injective hi
+-        |>.congr fun n ↦ by simp only [Function.comp_apply]; ring)
+-  simp only [hpow, integral_pow_mul_log_sq] at h
+-  refine h.unique ?_
+-  convert hasSum_eta_three.mul_left (1 / 4) using 1
+-  · ext n
+-    push_cast
+-    field_simp
+-    ring
+-  · ring
+-
+ /-! ### The symmetric double integral -/
+
+-/-- `∫₀¹ log x · Li₂(-x)/(1+x²) dx = π² G/48`.
+-
+-With `Li₂(-x) = ∫₀¹ x log y/(1+xy) dy` this is the integral of
+-`f(x, y) = x log x log y/((1+x²)(1+xy))` over the square, which equals that of `f(y, x)`; and
+-`f(x, y) + f(y, x) = (x log x/(1+x²)) (log y/(1+y²)) + (log x/(1+x²)) (y log y/(1+y²))`. -/
+-public theorem integral_log_mul_Lir_two_neg_div_one_add_sq :
+-    ∫ x in (0 : ℝ)..1, log x * Lir 2 (-x) / (1 + x ^ 2) = π ^ 2 * G / 48 := by
+-  set μ : Measure (ℝ × ℝ) := (volume : Measure ℝ).prod volume with hμ
+-  set S : Set (ℝ × ℝ) := Ioc 0 1 ×ˢ Ioc 0 1 with hS
+-  set f : ℝ × ℝ → ℝ := fun z ↦ z.1 / ((1 + z.1 ^ 2) * (1 + z.1 * z.2)) * (log z.1 * log z.2)
+-    with hf
+-  set a : ℝ → ℝ := fun t ↦ t * log t / (1 + t ^ 2) with ha
+-  set b : ℝ → ℝ := fun t ↦ log t / (1 + t ^ 2) with hb
+-  have hlog : Integrable (fun t : ℝ ↦ log t) (volume.restrict (Ioc 0 1)) :=
+-    intervalIntegral.intervalIntegrable_log'.1
+-  have ia : Integrable a (volume.restrict (Ioc 0 1)) :=
+-    (continuous_mul_log.div (by fun_prop) fun t ↦ by positivity).integrableOn_Ioc
+-  have ib : Integrable b (volume.restrict (Ioc 0 1)) := by
+-    have h := intervalIntegral.intervalIntegrable_log'.mul_continuousOn
+-      (g := fun y : ℝ ↦ (1 + y ^ 2)⁻¹) (a := 0) (b := 1) continuous_inv_one_add_sq.continuousOn
+-    have h' : IntegrableOn (fun t : ℝ ↦ log t / (1 + t ^ 2)) (Ioc 0 1) := by
+-      simpa only [div_eq_mul_inv] using h.1
+-    exact h'
+-  -- `f` is integrable on the square, dominated by `|log x| |log y|`
+-  have hfi : IntegrableOn f S μ := by
+-    rw [IntegrableOn, hμ, hS, ← Measure.prod_restrict]
+-    refine (hlog.norm.mul_prod hlog.norm).mono' ?_ ?_
+-    · exact (by fun_prop : Measurable f).aestronglyMeasurable
+-    · rw [Measure.prod_restrict]
+-      filter_upwards [ae_restrict_mem (measurableSet_Ioc.prod measurableSet_Ioc)] with z hz
+-      obtain ⟨⟨hx0, hx1⟩, ⟨hy0, hy1⟩⟩ := hz
+-      simp only [hf, norm_mul]
+-      refine mul_le_of_le_one_left (by positivity) ?_
+-      rw [Real.norm_of_nonneg (by positivity), div_le_one (by positivity)]
+-      have hxy := mul_pos hx0 hy0
+-      nlinarith [sq_nonneg z.1, mul_nonneg (sq_nonneg z.1) hxy.le]
+-  have h1 : ∫ x in (0 : ℝ)..1, log x * Lir 2 (-x) / (1 + x ^ 2) = ∫ z in S, f z ∂μ := by
+-    rw [setIntegral_prod f hfi, intervalIntegral.integral_of_le zero_le_one]
+-    refine setIntegral_congr_fun measurableSet_Ioc fun x hx ↦ ?_
+-    rw [← integral_mul_log_div_one_add_mul hx.1.le hx.2,
+-      intervalIntegral.integral_of_le zero_le_one, mul_div_right_comm, ← integral_const_mul]
+-    congr 1
+-    ext y
+-    simp only [hf, div_eq_mul_inv, mul_inv]
+-    ring
+-  have h2 : ∫ z in S, f z.swap ∂μ = ∫ z in S, f z ∂μ := setIntegral_prod_swap _ _ f
+-  have h3 : ∫ z in S, (f z + f z.swap) ∂μ = ∫ z in S, (a z.1 * b z.2 + b z.1 * a z.2) ∂μ := by
+-    refine setIntegral_congr_fun (measurableSet_Ioc.prod measurableSet_Ioc) fun z hz ↦ ?_
+-    obtain ⟨⟨hx0, hx1⟩, ⟨hy0, hy1⟩⟩ := hz
+-    simp only [hf, ha, hb, Prod.fst_swap, Prod.snd_swap]
+-    have h1x : 0 < 1 + z.1 * z.2 := by positivity
+-    have h1y : 0 < 1 + z.2 * z.1 := by positivity
+-    field_simp
+-    ring
+-  have h4 : ∫ z in S, (a z.1 * b z.2 + b z.1 * a z.2) ∂μ =
+-      2 * ((∫ t in Ioc (0 : ℝ) 1, a t) * ∫ t in Ioc (0 : ℝ) 1, b t) := by
+-    have iab : IntegrableOn (fun z : ℝ × ℝ ↦ a z.1 * b z.2) S μ := by
+-      rw [IntegrableOn, hμ, hS, ← Measure.prod_restrict]
+-      exact ia.mul_prod ib
+-    have iba : IntegrableOn (fun z : ℝ × ℝ ↦ b z.1 * a z.2) S μ := by
+-      rw [IntegrableOn, hμ, hS, ← Measure.prod_restrict]
+-      exact ib.mul_prod ia
+-    rw [integral_add iab iba, hμ, hS, setIntegral_prod_mul, setIntegral_prod_mul]
+-    ring
+-  have hA : ∫ t in Ioc (0 : ℝ) 1, a t = -(π ^ 2 / 48) := by
+-    rw [← intervalIntegral.integral_of_le zero_le_one]
+-    exact integral_mul_log_div_one_add_sq
+-  have hB : ∫ t in Ioc (0 : ℝ) 1, b t = -G := by
+-    rw [← intervalIntegral.integral_of_le zero_le_one]
+-    exact integral_log_div_one_add_sq
+-  have hsum := integral_add hfi hfi.swap
+-  simp only [Function.comp_def] at hsum
+-  rw [h3, h4, hA, hB, h2] at hsum
+-  rw [h1]
+-  linarith
+-
+ /-! ### Continuity of the pieces of the antiderivative at `0` -/
+
+-/-- `x ↦ ∑ (-x)ⁿ/(n+1)²` is continuous on `[0, 1]` (Weierstrass M-test). -/
+-public theorem continuousOn_tsum_neg_pow_div_sq :
+-    ContinuousOn (fun x : ℝ ↦ ∑' n : ℕ, (-x) ^ n / ((n : ℝ) + 1) ^ 2) (Icc 0 1) := by
+-  refine continuousOn_tsum (fun n ↦ by fun_prop) (Dilog.summable_one_div_succ_pow le_rfl)
+-    fun n x hx ↦ ?_
+-  rw [norm_div, norm_pow, norm_neg, Real.norm_of_nonneg hx.1, Real.norm_of_nonneg (by positivity)]
+-  exact div_le_div_of_nonneg_right (pow_le_one₀ hx.1 hx.2) (by positivity)
+-
+-/-- `Li₂(-x) = -x ∑ (-x)ⁿ/(n+1)²`. -/
+-public theorem Lir_two_neg_eq (x :
+-    ℝ) : Lir 2 (-x) = -x * ∑' n : ℕ, (-x) ^ n / ((n : ℝ) + 1) ^ 2 := by
+-  rcases eq_or_ne x 0 with rfl | hx
+-  · simp
+-  · rw [Dilog.tsum_pow_div_pow_eq_div 2 (neg_ne_zero.2 hx)]
+-    unfold Lir
+-    field_simp
+-
+-/-- `x ↦ log x · Li₂(-x)` is continuous on `[0, 1]`: it equals `-(x log x) ∑ (-x)ⁿ/(n+1)²`. -/
+-public theorem continuousOn_log_mul_Lir_two_neg :
+-    ContinuousOn (fun x ↦ log x * Lir 2 (-x)) (Icc 0 1) := by
+-  refine ((continuous_mul_log.continuousOn.mul continuousOn_tsum_neg_pow_div_sq).neg).congr
+-    fun x _ ↦ ?_
+-  simp only [Pi.neg_apply, Pi.mul_apply]
+-  rw [Lir_two_neg_eq]
+-  ring
+-
+-/-- `x ↦ log(1+x) log² x` is continuous on `[0, 1]`: at `0` it is squeezed between `0` and
+-`x log² x`. -/
+-public theorem continuousOn_log_one_add_mul_log_sq :
+-    ContinuousOn (fun x : ℝ ↦ log (1 + x) * log x ^ 2) (Icc 0 1) := by
+-  intro x hx
+-  rcases eq_or_lt_of_le hx.1 with rfl | hx0
+-  · have hg : Tendsto (fun t : ℝ ↦ t * log t ^ 2) (𝓝[Icc 0 1] 0) (𝓝 0) := by
+-      have h := ((continuousOn_mul_log_sq 0 self_mem_Ici).mono
+-        (Icc_subset_Ici_self : Icc (0 : ℝ) 1 ⊆ Ici 0)).tendsto
+-      simpa using h
+-    rw [ContinuousWithinAt]
+-    simp only [add_zero, log_one, zero_mul]
+-    refine squeeze_zero' ?_ ?_ hg
+-    · filter_upwards [self_mem_nhdsWithin] with t ht
+-      exact mul_nonneg (log_nonneg (by linarith [ht.1])) (sq_nonneg _)
+-    · filter_upwards [self_mem_nhdsWithin] with t ht
+-      refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+-      linarith [log_le_sub_one_of_pos (by linarith [ht.1] : 0 < 1 + t)]
+-  · exact (((continuousAt_const.add continuousAt_id).log (by linarith : (0 : ℝ) < 1 + x).ne').mul
+-      ((continuousAt_log hx0.ne').pow 2)).continuousWithinAt
+-
+ /-! ### An antiderivative of `log² x/(1+x)` -/
+
+-/-- On `(0, 1)`, `d/dx [-2 Li₃(-x) + 2 log x · Li₂(-x) + log(1+x) log² x] = log² x/(1+x)`. -/
+-public theorem hasDerivAt_trilog_primitive {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+-    HasDerivAt (fun x ↦ -2 * Lir 3 (-x) + 2 * (log x * Lir 2 (-x)) + log (1 + x) * log x ^ 2)
+-      (log x ^ 2 / (1 + x)) x := by
+-  have hx : |-x| < 1 := by rw [abs_neg, abs_of_pos hx0]; exact hx1
+-  have hnx : -x ≠ 0 := neg_ne_zero.2 hx0.ne'
+-  have h3 := (Dilog.hasDerivAt_Lir_succ 2 hx hnx).comp x (hasDerivAt_neg x)
+-  have h2 := (Dilog.hasDerivAt_Lir_two hx hnx).comp x (hasDerivAt_neg x)
+-  have hl := hasDerivAt_log hx0.ne'
+-  have hl1 := ((hasDerivAt_id' x).const_add 1).log (by linarith)
+-  refine (((h3.const_mul (-2)).add ((hl.mul h2).const_mul 2)).add
+-    (hl1.mul (hl.pow 2))).congr_deriv ?_
+-  simp only [Pi.pow_apply, Function.comp_apply]
+-  rw [sub_neg_eq_add]
+-  have : 1 + x ≠ 0 := by linarith
+-  field_simp
+-  ring
+-
+ end LeanPolyLog.Arctan
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/Dilog.lean b/LeanPool/PolylogIntegrals/Lemmas/Dilog.lean
+index 4a36c3e..356ddad 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/Dilog.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/Dilog.lean
+@@ -84,11 +84,6 @@ public theorem norm_pow_div_pow_le {s : ℕ} {z : 𝕜} (hz : ‖z‖ ≤ 1) (n
+   gcongr
+   exact pow_le_one₀ (norm_nonneg z) hz
+
+-/-- For `s ≥ 2` the polylog series converges (absolutely) on the closed unit disk. -/
+-public theorem summable_pow_div_pow {s : ℕ} (hs : 2 ≤ s) {z : 𝕜} (hz : ‖z‖ ≤ 1) :
+-    Summable fun n : ℕ => z ^ (n + 1) / ((n + 1 : 𝕜) ^ s) :=
+-  (summable_one_div_succ_pow hs).of_norm_bounded (norm_pow_div_pow_le hz)
+-
+ /-- For `s ≥ 2` the polylog series is continuous on the closed unit disk (Weierstrass M-test). -/
+ public theorem continuousOn_tsum_pow_div_pow {s : ℕ} (hs : 2 ≤ s) :
+     ContinuousOn (fun z : 𝕜 => ∑' n : ℕ, z ^ (n + 1) / ((n + 1 : 𝕜) ^ s))
+@@ -131,55 +126,10 @@ public theorem tsum_pow_div_pow_eq_div (s : ℕ) {z : 𝕜} (hz : z ≠ 0) :
+   funext n
+   ring
+
+-/-- The duplication formula for the polylog series:
+-`∑ (z²)^(n+1)/(n+1)^s = 2^(s-1) (∑ z^(n+1)/(n+1)^s + ∑ (-z)^(n+1)/(n+1)^s)`.
+-Only even powers survive in the sum on the right. -/
+-public theorem tsum_pow_div_pow_sq {s : ℕ} (hs : 2 ≤ s) {z : 𝕜} (hz : ‖z‖ ≤ 1) :
+-    ∑' n : ℕ, (z ^ 2) ^ (n + 1) / ((n + 1 : 𝕜) ^ s) = 2 ^ (s - 1) *
+-      (∑' n : ℕ, z ^ (n + 1) / ((n + 1 : 𝕜) ^ s)
+-        + ∑' n : ℕ, (-z) ^ (n + 1) / ((n + 1 : 𝕜) ^ s)) := by
+-  set a : ℕ → 𝕜 := fun n => z ^ (n + 1) / ((n + 1 : 𝕜) ^ s) + (-z) ^ (n + 1) / ((n + 1 : 𝕜) ^ s)
+-  have hz' : ‖-z‖ ≤ 1 := by rwa [norm_neg]
+-  have hz2 : ‖z ^ 2‖ ≤ 1 := by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg z) hz
+-  have ha : HasSum a (∑' n : ℕ, z ^ (n + 1) / ((n + 1 : 𝕜) ^ s)
+-      + ∑' n : ℕ, (-z) ^ (n + 1) / ((n + 1 : 𝕜) ^ s)) :=
+-    (summable_pow_div_pow hs hz).hasSum.add (summable_pow_div_pow hs hz').hasSum
+-  have he : HasSum (fun k => a (2 * k)) 0 := by
+-    convert hasSum_zero with k
+-    simp only [a]
+-    rw [Odd.neg_pow ⟨k, rfl⟩ z]
+-    ring
+-  have ho : HasSum (fun k => a (2 * k + 1))
+-      (2 / 2 ^ s * ∑' n : ℕ, (z ^ 2) ^ (n + 1) / ((n + 1 : 𝕜) ^ s)) := by
+-    convert (summable_pow_div_pow hs hz2).hasSum.mul_left (2 / 2 ^ s) using 1
+-    funext k
+-    simp only [a]
+-    rw [Even.neg_pow ⟨k + 1, by ring⟩ z, ← pow_mul]
+-    push_cast
+-    have hk : (2 * (k : 𝕜) + 1 + 1) = 2 * ((k : 𝕜) + 1) := by ring
+-    have hk0 : (k : 𝕜) + 1 ≠ 0 := by exact_mod_cast k.succ_ne_zero
+-    rw [hk, mul_pow]
+-    field_simp
+-    ring
+-  have h := ha.unique (he.even_add_odd ho)
+-  obtain ⟨t, rfl⟩ : ∃ t, s = t + 1 := ⟨s - 1, by omega⟩
+-  rw [h, Nat.add_sub_cancel, pow_succ]
+-  field_simp
+-  ring
+-
+ end RCLike
+
+ /-! ### Constancy from a vanishing derivative -/
+
+-/-- A real function that is continuous on `[a, b]` and has derivative `0` on `(a, b)` takes the
+-same value at `a` and `b`. -/
+-public theorem eq_of_hasDerivAt_eq_zero {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+-    (hc : ContinuousOn f (Icc a b)) (hd : ∀ x ∈ Ioo a b, HasDerivAt f 0 x) : f a = f b := by
+-  rcases hab.eq_or_lt with rfl | hlt
+-  · rfl
+-  obtain ⟨c, -, hc'⟩ := exists_hasDerivAt_eq_slope f (fun _ => 0) hlt hc hd
+-  rcases div_eq_zero_iff.1 hc'.symm with h | h <;> linarith
+-
+ /-! ### The real polylogarithm `Lir` -/
+
+ /-- `Li_s(0) = 0`. -/
+@@ -187,11 +137,6 @@ public theorem eq_of_hasDerivAt_eq_zero {f : ℝ → ℝ} {a b : ℝ} (hab : a 
+ public theorem Lir_zero (s : ℕ) : Lir s 0 = 0 := by
+   simp [Lir]
+
+-/-- For `s ≥ 2` the series of `Li_s(x)` converges for `|x| ≤ 1`. -/
+-public theorem hasSum_Lir {s : ℕ} (hs : 2 ≤ s) {x : ℝ} (hx : |x| ≤ 1) :
+-    HasSum (fun n : ℕ => x ^ (n + 1) / ((n + 1 : ℝ) ^ s)) (Lir s x) :=
+-  (summable_pow_div_pow hs (by rwa [Real.norm_eq_abs])).hasSum
+-
+ /-- For `s ≥ 2`, `Li_s` is continuous on `[-1, 1]`. -/
+ public theorem continuousOn_Lir {s : ℕ} (hs : 2 ≤ s) : ContinuousOn (Lir s) (Icc (-1) 1) := by
+   have h := continuousOn_tsum_pow_div_pow (𝕜 := ℝ) hs
+@@ -225,21 +170,6 @@ public theorem hasDerivAt_Lir_two {x : ℝ} (hx : |x| < 1) (hx0 : x ≠ 0) :
+   have h := hasDerivAt_Lir_succ 1 hx hx0
+   rwa [Lir_one hx] at h
+
+-/-- The duplication formula `Li_s(x²) = 2^(s-1) (Li_s(x) + Li_s(-x))` for `|x| ≤ 1`, `s ≥ 2`. -/
+-public theorem Lir_sq {s : ℕ} (hs : 2 ≤ s) {x : ℝ} (hx : |x| ≤ 1) :
+-    Lir s (x ^ 2) = 2 ^ (s - 1) * (Lir s x + Lir s (-x)) :=
+-  tsum_pow_div_pow_sq hs (by rwa [Real.norm_eq_abs])
+-
+-/-- The duplication formula `Li_2(x²) = 2 (Li_2(x) + Li_2(-x))` for `|x| ≤ 1`. -/
+-public theorem Lir_two_sq {x : ℝ} (hx : |x| ≤ 1) : Lir 2 (x ^ 2) = 2 * (Lir 2 x + Lir 2 (-x)) := by
+-  simpa using Lir_sq le_rfl hx
+-
+-/-- `Li_2(-1) = -η(2) = -π²/12`, from the duplication formula at `x = 1`. -/
+-public theorem Lir_two_neg_one : Lir 2 (-1) = -(π ^ 2 / 12) := by
+-  have h := Lir_two_sq (x := 1) (by norm_num)
+-  rw [one_pow, Lir_two_one] at h
+-  linarith
+-
+ /-! ### Euler's reflection formula -/
+
+ /-- `log t · log(1 - t)` is continuous at `0` (Lean's `log 0 = 0`): near `0` it is bounded by
+@@ -277,98 +207,6 @@ public theorem continuous_log_mul_log_one_sub : Continuous fun t : ℝ => log t
+   exact (continuousAt_log h0).mul
+     ((continuous_sub_left 1).continuousAt.log (sub_ne_zero.2 h1.symm))
+
+-/-- Euler's reflection formula: `Li_2(x) + Li_2(1 - x) = π²/6 - log x · log(1 - x)` for
+-`0 < x < 1`. -/
+-public theorem Lir_two_add_Lir_two_one_sub {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+-    Lir 2 x + Lir 2 (1 - x) = π ^ 2 / 6 - log x * log (1 - x) := by
+-  have hderiv : ∀ t ∈ Ioo 0 x,
+-      HasDerivAt (fun t => Lir 2 t + Lir 2 (1 - t) + log t * log (1 - t)) 0 t := by
+-    rintro t ⟨ht0, htx⟩
+-    have ht1 : t < 1 := htx.trans hx1
+-    have h1 : HasDerivAt (Lir 2) (-log (1 - t) / t) t :=
+-      hasDerivAt_Lir_two (abs_lt.2 ⟨by linarith, ht1⟩) ht0.ne'
+-    have h2 : HasDerivAt (fun t => Lir 2 (1 - t)) (-log (1 - (1 - t)) / (1 - t) * (-1)) t :=
+-      (hasDerivAt_Lir_two (abs_lt.2 ⟨by linarith, by linarith⟩) (by linarith)).comp t
+-        ((hasDerivAt_id' t).const_sub 1)
+-    have h3 : HasDerivAt (fun t => log t * log (1 - t))
+-        (t⁻¹ * log (1 - t) + log t * (-1 / (1 - t))) t :=
+-      (Real.hasDerivAt_log ht0.ne').mul
+-        (((hasDerivAt_id' t).const_sub 1).log (by linarith))
+-    refine ((h1.add h2).add h3).congr_deriv ?_
+-    rw [sub_sub_cancel]
+-    have : 1 - t ≠ 0 := by linarith
+-    field_simp
+-    ring
+-  have hcont : ContinuousOn (fun t => Lir 2 t + Lir 2 (1 - t) + log t * log (1 - t))
+-      (Icc 0 x) := by
+-    refine (((continuousOn_Lir le_rfl).mono (Icc_subset_Icc (by norm_num) hx1.le)).add
+-      ((continuousOn_Lir le_rfl).comp (continuous_sub_left 1).continuousOn ?_)).add
+-      continuous_log_mul_log_one_sub.continuousOn
+-    rintro t ⟨ht0, htx⟩
+-    exact ⟨by linarith, by linarith⟩
+-  have h := eq_of_hasDerivAt_eq_zero hx0.le hcont hderiv
+-  simp only [Lir_zero, sub_zero, Lir_two_one, log_zero, zero_mul, add_zero, zero_add] at h
+-  linarith
+-
+-/-- `Li_2(1/2) = π²/12 - log²2/2`, from the reflection formula at `x = 1/2`. -/
+-public theorem Lir_two_one_half : Lir 2 (1 / 2) = π ^ 2 / 12 - log 2 ^ 2 / 2 := by
+-  have h := Lir_two_add_Lir_two_one_sub (x := 1 / 2) (by norm_num) (by norm_num)
+-  rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, one_div, Real.log_inv] at h
+-  rw [one_div]
+-  linear_combination h / 2
+-
+ /-! ### Landen's identity -/
+
+-/-- Landen's identity on `[0, 1]`: `Li_2(-y) + Li_2(y/(1+y)) = -½ log²(1+y)`. -/
+-public theorem Lir_two_neg_add_Lir_two_div {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1) :
+-    Lir 2 (-y) + Lir 2 (y / (1 + y)) = -(log (1 + y) ^ 2 / 2) := by
+-  have hderiv : ∀ t ∈ Ioo 0 y,
+-      HasDerivAt (fun t => Lir 2 (-t) + Lir 2 (t / (1 + t)) + log (1 + t) ^ 2 / 2) 0 t := by
+-    rintro t ⟨ht0, hty⟩
+-    have ht1 : t < 1 := hty.trans_le hy1
+-    have hpos : 0 < 1 + t := by linarith
+-    have h1 : HasDerivAt (fun t => Lir 2 (-t)) (-log (1 - -t) / -t * (-1)) t :=
+-      (hasDerivAt_Lir_two (x := -t) (by rw [abs_neg, abs_of_pos ht0]; exact ht1)
+-        (by linarith)).comp t (hasDerivAt_neg t)
+-    have hu : HasDerivAt (fun t => t / (1 + t)) ((1 * (1 + t) - t * 1) / (1 + t) ^ 2) t :=
+-      (hasDerivAt_id' t).div ((hasDerivAt_id' t).const_add 1) hpos.ne'
+-    have hu0 : t / (1 + t) ≠ 0 := div_ne_zero ht0.ne' hpos.ne'
+-    have hu1 : |t / (1 + t)| < 1 := by
+-      rw [abs_of_pos (div_pos ht0 hpos), div_lt_one hpos]
+-      linarith
+-    have h2 := (hasDerivAt_Lir_two hu1 hu0).comp t hu
+-    have h3 : HasDerivAt (fun t => log (1 + t) ^ 2 / 2)
+-        (↑2 * log (1 + t) ^ (2 - 1) * (1 / (1 + t)) / 2) t :=
+-      ((((hasDerivAt_id' t).const_add 1).log hpos.ne').pow 2).div_const 2
+-    refine ((h1.add h2).add h3).congr_deriv ?_
+-    have hlog : log (1 - t / (1 + t)) = -log (1 + t) := by
+-      rw [show 1 - t / (1 + t) = (1 + t)⁻¹ by field_simp; ring, Real.log_inv]
+-    rw [hlog, sub_neg_eq_add]
+-    field_simp
+-    ring
+-  have hcont : ContinuousOn (fun t => Lir 2 (-t) + Lir 2 (t / (1 + t)) + log (1 + t) ^ 2 / 2)
+-      (Icc 0 y) := by
+-    have hne : ∀ t ∈ Icc (0 : ℝ) y, 1 + t ≠ 0 := fun t ht => by linarith [ht.1]
+-    have hmaps1 : MapsTo (fun t : ℝ => -t) (Icc 0 y) (Icc (-1) 1) := by
+-      rintro t ⟨ht0, hty⟩
+-      exact ⟨by linarith, by linarith⟩
+-    have hmaps2 : MapsTo (fun t : ℝ => t / (1 + t)) (Icc 0 y) (Icc (-1) 1) := by
+-      rintro t ⟨ht0, hty⟩
+-      have hpos : 0 < 1 + t := by linarith
+-      refine ⟨by linarith [div_nonneg ht0 hpos.le], ?_⟩
+-      rw [div_le_one hpos]
+-      linarith
+-    have hc1 : ContinuousOn (fun t : ℝ => Lir 2 (-t)) (Icc 0 y) :=
+-      (continuousOn_Lir le_rfl).comp continuousOn_neg hmaps1
+-    have hc2 : ContinuousOn (fun t : ℝ => Lir 2 (t / (1 + t))) (Icc 0 y) :=
+-      (continuousOn_Lir le_rfl).comp
+-        ((continuousOn_id' _).div (continuousOn_const.add (continuousOn_id' _)) hne) hmaps2
+-    have hc3 : ContinuousOn (fun t : ℝ => log (1 + t) ^ 2 / 2) (Icc 0 y) :=
+-      (((continuousOn_const.add (continuousOn_id' _)).log hne).pow 2).div_const 2
+-    exact (hc1.add hc2).add hc3
+-  have h := eq_of_hasDerivAt_eq_zero hy0 hcont hderiv
+-  simp only [neg_zero, Lir_zero, zero_div, add_zero, log_one, ne_eq, OfNat.ofNat_ne_zero,
+-    not_false_eq_true, zero_pow] at h
+-  linarith
+-
+ end LeanPolyLog.Dilog
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/DilogComplex.lean b/LeanPool/PolylogIntegrals/Lemmas/DilogComplex.lean
+index 680975a..edae6bd 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/DilogComplex.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/DilogComplex.lean
+@@ -50,187 +50,10 @@ namespace LeanPolyLog.Dilog
+ public theorem Li_zero (s : ℕ) : Li s 0 = 0 := by
+   simp [Li]
+
+-/-- For `s ≥ 2` the series of `Li_s(z)` converges for `‖z‖ ≤ 1`. -/
+-public theorem hasSum_Li {s : ℕ} (hs : 2 ≤ s) {z : ℂ} (hz : ‖z‖ ≤ 1) :
+-    HasSum (fun n : ℕ => z ^ (n + 1) / ((n + 1 : ℂ) ^ s)) (Li s z) :=
+-  (summable_pow_div_pow hs hz).hasSum
+-
+-/-- For `s ≥ 2`, `Li_s` is continuous on the closed unit disk. -/
+-public theorem continuousOn_Li {s : ℕ} (hs : 2 ≤ s) : ContinuousOn (Li s) (Metric.closedBall 0 1) :=
+-  continuousOn_tsum_pow_div_pow hs
+-
+-/-- `Li_1(z) = -log(1 - z)` on the open unit disk. -/
+-public theorem Li_one {z : ℂ} (hz : ‖z‖ < 1) : Li 1 z = -Complex.log (1 - z) := by
+-  unfold Li
+-  simp only [pow_one]
+-  exact (Complex.hasSum_taylorSeries_neg_log' hz).tsum_eq
+-
+-/-- `d/dz Li_(s+1)(z) = Li_s(z)/z` for `0 < ‖z‖ < 1`. -/
+-public theorem hasDerivAt_Li_succ (s : ℕ) {z : ℂ} (hz : ‖z‖ < 1) (hz0 : z ≠ 0) :
+-    HasDerivAt (Li (s + 1)) (Li s z / z) z := by
+-  have h := hasDerivAt_tsum_pow_div_pow (𝕜 := ℂ) s hz
+-  rw [tsum_pow_div_pow_eq_div s hz0] at h
+-  exact h
+-
+-/-- `d/dz Li_2(z) = -log(1 - z)/z` for `0 < ‖z‖ < 1`. -/
+-public theorem hasDerivAt_Li_two {z : ℂ} (hz : ‖z‖ < 1) (hz0 : z ≠ 0) :
+-    HasDerivAt (Li 2) (-Complex.log (1 - z) / z) z := by
+-  have h := hasDerivAt_Li_succ 1 hz hz0
+-  rwa [Li_one hz] at h
+-
+-/-- On real arguments `Li_s` agrees with the real series `Lir s`. -/
+-public theorem ofReal_Lir (s : ℕ) (x : ℝ) : (Lir s x : ℂ) = Li s x := by
+-  unfold Lir Li
+-  rw [Complex.ofReal_tsum]
+-  push_cast
+-  rfl
+-
+-/-- The duplication formula `Li_s(z²) = 2^(s-1) (Li_s(z) + Li_s(-z))` for `‖z‖ ≤ 1`, `s ≥ 2`. -/
+-public theorem Li_sq {s : ℕ} (hs : 2 ≤ s) {z : ℂ} (hz : ‖z‖ ≤ 1) :
+-    Li s (z ^ 2) = 2 ^ (s - 1) * (Li s z + Li s (-z)) :=
+-  tsum_pow_div_pow_sq hs hz
+-
+ /-! ### Constancy from a vanishing derivative -/
+
+-/-- A complex function of a real variable that is continuous on `[a, b]` and has derivative `0`
+-on `(a, b)` takes the same value at `a` and `b`. -/
+-public theorem eq_of_hasDerivAt_eq_zero_complex {f : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
+-    (hc : ContinuousOn f (Icc a b)) (hd : ∀ x ∈ Ioo a b, HasDerivAt f 0 x) : f a = f b := by
+-  apply Complex.ext
+-  · refine eq_of_hasDerivAt_eq_zero (f := fun x => (f x).re) hab
+-      (Complex.continuous_re.comp_continuousOn hc) fun x hx => ?_
+-    have C : HasFDerivAt Complex.re Complex.reCLM (f x) := Complex.reCLM.hasFDerivAt
+-    simpa using! C.comp_hasDerivAt x (hd x hx)
+-  · refine eq_of_hasDerivAt_eq_zero (f := fun x => (f x).im) hab
+-      (Complex.continuous_im.comp_continuousOn hc) fun x hx => ?_
+-    have C : HasFDerivAt Complex.im Complex.imCLM (f x) := Complex.imCLM.hasFDerivAt
+-    simpa using! C.comp_hasDerivAt x (hd x hx)
+-
+ /-! ### Landen's identity -/
+
+-/-- If `2 Re a ≤ 1`, then `a` is at least as close to `0` as to `1`. -/
+-public theorem norm_le_norm_sub_one {a : ℂ} (h : 2 * a.re ≤ 1) : ‖a‖ ≤ ‖a - 1‖ := by
+-  rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _), Complex.sq_norm, Complex.sq_norm,
+-    Complex.normSq_apply, Complex.normSq_apply]
+-  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, sub_zero]
+-  nlinarith
+-
+-/-- If `2 Re a < 1`, then `a` is closer to `0` than to `1`. -/
+-public theorem norm_lt_norm_sub_one {a : ℂ} (h : 2 * a.re < 1) : ‖a‖ < ‖a - 1‖ := by
+-  rw [← sq_lt_sq₀ (norm_nonneg _) (norm_nonneg _), Complex.sq_norm, Complex.sq_norm,
+-    Complex.normSq_apply, Complex.normSq_apply]
+-  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, sub_zero]
+-  nlinarith
+-
+-/-- Landen's identity `Li_2(z) + Li_2(z/(z-1)) = -½ log²(1 - z)`, for `‖z‖ ≤ 1` and
+-`Re z ≤ 1/2` (so that also `‖z/(z-1)‖ ≤ 1`).
+-
+-Proof: along the segment `t ↦ t z`, `t ∈ [0, 1]`, the function
+-`Li_2(tz) + Li_2(tz/(tz-1)) + ½ log²(1 - tz)` has derivative `0` and vanishes at `t = 0`. -/
+-public theorem Li_two_add_Li_two_div_sub_one {z : ℂ} (hz : ‖z‖ ≤ 1) (hre : z.re ≤ 1 / 2) :
+-    Li 2 z + Li 2 (z / (z - 1)) = -(Complex.log (1 - z) ^ 2 / 2) := by
+-  rcases eq_or_ne z 0 with rfl | hz0
+-  · simp
+-  -- facts about `t z` for `t ∈ [0, 1]`
+-  have hre_t : ∀ t ∈ Icc (0 : ℝ) 1, 2 * ((t : ℂ) * z).re ≤ 1 := by
+-    rintro t ⟨ht0, ht1⟩
+-    rw [Complex.re_ofReal_mul]
+-    nlinarith
+-  have hnorm_t : ∀ t ∈ Icc (0 : ℝ) 1, ‖(t : ℂ) * z‖ ≤ 1 := by
+-    rintro t ⟨ht0, ht1⟩
+-    rw [norm_mul, Complex.norm_of_nonneg ht0]
+-    nlinarith [norm_nonneg z]
+-  have hsub_ne : ∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * z - 1 ≠ 0 := by
+-    intro t ht h
+-    have h2 := hre_t t ht
+-    have h3 := congrArg Complex.re h
+-    rw [Complex.sub_re, Complex.one_re, Complex.zero_re] at h3
+-    linarith
+-  have hslit_t : ∀ t ∈ Icc (0 : ℝ) 1, 1 - (t : ℂ) * z ∈ Complex.slitPlane := fun t ht =>
+-    Complex.mem_slitPlane_iff.2 (Or.inl (by
+-      rw [Complex.sub_re, Complex.one_re]
+-      linarith [hre_t t ht]))
+-  have hlin : ∀ t : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ) * z) z t := fun t => by
+-    simpa using (hasDerivAt_id' t).ofReal_comp.mul_const z
+-  -- the derivative vanishes on `(0, 1)`
+-  have hderiv : ∀ t ∈ Ioo (0 : ℝ) 1, HasDerivAt (fun t : ℝ => Li 2 ((t : ℂ) * z)
+-      + Li 2 ((t : ℂ) * z / ((t : ℂ) * z - 1)) + Complex.log (1 - (t : ℂ) * z) ^ 2 / 2) 0 t := by
+-    rintro t ⟨ht0, ht1⟩
+-    have htI : t ∈ Icc (0 : ℝ) 1 := ⟨ht0.le, ht1.le⟩
+-    have ht0' : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 ht0.ne'
+-    have ha0 : (t : ℂ) * z ≠ 0 := mul_ne_zero ht0' hz0
+-    have ha1 : (t : ℂ) * z - 1 ≠ 0 := hsub_ne t htI
+-    have ha1' : 1 - (t : ℂ) * z ≠ 0 := Complex.slitPlane_ne_zero (hslit_t t htI)
+-    have hare : 2 * ((t : ℂ) * z).re < 1 := by
+-      rw [Complex.re_ofReal_mul]
+-      nlinarith
+-    have hanorm : ‖(t : ℂ) * z‖ < 1 := by
+-      rw [norm_mul, Complex.norm_of_nonneg ht0.le]
+-      nlinarith [norm_nonneg z]
+-    have hw0 : (t : ℂ) * z / ((t : ℂ) * z - 1) ≠ 0 := div_ne_zero ha0 ha1
+-    have hwnorm : ‖(t : ℂ) * z / ((t : ℂ) * z - 1)‖ < 1 := by
+-      rw [norm_div, div_lt_one (norm_pos_iff.2 ha1)]
+-      exact norm_lt_norm_sub_one hare
+-    have h1 := (hasDerivAt_Li_two hanorm ha0).comp t (hlin t)
+-    have h2 := (hasDerivAt_Li_two hwnorm hw0).comp t ((hlin t).div ((hlin t).sub_const 1) ha1)
+-    have h3 := ((((hlin t).const_sub 1).clog_real (hslit_t t htI)).pow 2).div_const 2
+-    refine ((h1.add h2).add h3).congr_deriv ?_
+-    have hlog : Complex.log (1 - (t : ℂ) * z / ((t : ℂ) * z - 1))
+-        = -Complex.log (1 - (t : ℂ) * z) := by
+-      rw [show 1 - (t : ℂ) * z / ((t : ℂ) * z - 1) = (1 - (t : ℂ) * z)⁻¹ by
+-        field_simp
+-        ring, Complex.log_inv]
+-      exact (Complex.mem_slitPlane_iff_arg.1 (hslit_t t htI)).1
+-    rw [hlog]
+-    field_simp
+-    ring
+-  -- continuity on `[0, 1]`
+-  have hcont : ContinuousOn (fun t : ℝ => Li 2 ((t : ℂ) * z)
+-      + Li 2 ((t : ℂ) * z / ((t : ℂ) * z - 1)) + Complex.log (1 - (t : ℂ) * z) ^ 2 / 2)
+-      (Icc 0 1) := by
+-    have hlinc : Continuous fun t : ℝ => (t : ℂ) * z := by fun_prop
+-    have hc1 : ContinuousOn (fun t : ℝ => Li 2 ((t : ℂ) * z)) (Icc 0 1) :=
+-      (continuousOn_Li le_rfl).comp hlinc.continuousOn fun t ht =>
+-        mem_closedBall_zero_iff.2 (hnorm_t t ht)
+-    have hc2 : ContinuousOn (fun t : ℝ => Li 2 ((t : ℂ) * z / ((t : ℂ) * z - 1))) (Icc 0 1) :=
+-      (continuousOn_Li le_rfl).comp
+-        (hlinc.continuousOn.div (hlinc.sub continuous_const).continuousOn hsub_ne) fun t ht =>
+-        mem_closedBall_zero_iff.2 (by
+-          rw [norm_div, div_le_one (norm_pos_iff.2 (hsub_ne t ht))]
+-          exact norm_le_norm_sub_one (hre_t t ht))
+-    have hc3 : ContinuousOn (fun t : ℝ => Complex.log (1 - (t : ℂ) * z) ^ 2 / 2) (Icc 0 1) :=
+-      (((continuous_const.sub hlinc).continuousOn.clog hslit_t).pow 2).div_const 2
+-    exact (hc1.add hc2).add hc3
+-  have h := eq_of_hasDerivAt_eq_zero_complex zero_le_one hcont hderiv
+-  simp only [Complex.ofReal_zero, zero_mul, zero_sub, zero_div, Li_zero, sub_zero,
+-    Complex.log_one, add_zero, Complex.ofReal_one, one_mul, ne_eq, OfNat.ofNat_ne_zero,
+-    not_false_eq_true, zero_pow] at h
+-  linear_combination -h
+-
+ /-! ### Values at `1 - i` -/
+
+-/-- `arg(1 - i) = -π/4`. -/
+-public theorem arg_one_sub_I : Complex.arg (1 - Complex.I) = -(π / 4) := by
+-  have h : (1 - Complex.I) = (Real.sqrt 2 : ℂ) *
+-      (Complex.cos ↑(-(π / 4)) + Complex.sin ↑(-(π / 4)) * Complex.I) := by
+-    rw [← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_neg, Real.sin_neg,
+-      Real.cos_pi_div_four, Real.sin_pi_div_four]
+-    have h2 : ((Real.sqrt 2 : ℝ) : ℂ) ^ 2 = 2 := by
+-      rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]
+-      norm_num
+-    push_cast
+-    linear_combination (-(1 : ℂ) / 2 + Complex.I / 2) * h2
+-  rw [h, Complex.arg_mul_cos_add_sin_mul_I (by positivity)
+-    ⟨by linarith [pi_pos], by linarith [pi_pos]⟩]
+-
+-/-- `log(1 - i) = ½ log 2 - (π/4) i`. -/
+-public theorem log_one_sub_I :
+-    Complex.log (1 - Complex.I) = ((Real.log 2 / 2 : ℝ) : ℂ) - ((π / 4 : ℝ) : ℂ) * Complex.I := by
+-  have hn : ‖1 - Complex.I‖ = Real.sqrt 2 := by
+-    rw [Complex.norm_def, Complex.normSq_apply]
+-    norm_num
+-  rw [Complex.log, arg_one_sub_I, hn, Real.log_sqrt (by norm_num)]
+-  push_cast
+-  ring
+-
+ end LeanPolyLog.Dilog
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/Fourier.lean b/LeanPool/PolylogIntegrals/Lemmas/Fourier.lean
+index be1a65d..97836ae 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/Fourier.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/Fourier.lean
+@@ -46,159 +46,12 @@ open Real MeasureTheory Set Filter Topology
+
+ namespace LeanPolyLog.Fourier
+
+-/-- `‖1 + r e^{iθ}‖² = 1 + 2 r cos θ + r²`. -/
+-public theorem sq_norm_one_add_mul_exp (r θ : ℝ) :
+-    ‖1 + (r : ℂ) * Complex.exp (θ * Complex.I)‖ ^ 2 = 1 + 2 * r * cos θ + r ^ 2 := by
+-  rw [Complex.sq_norm, Complex.normSq_apply]
+-  simp only [Complex.add_re, Complex.one_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re,
+-    Complex.add_im, Complex.one_im, Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im, zero_add]
+-  linear_combination r ^ 2 * sin_sq_add_cos_sq θ
+-
+-/-- The real part of `(-r e^{iθ})ⁿ` is `(-r)ⁿ cos (nθ)`. -/
+-public theorem re_neg_mul_exp_pow (r θ : ℝ) (n : ℕ) :
+-    ((-(r : ℂ) * Complex.exp (θ * Complex.I)) ^ n).re = (-r) ^ n * cos (n * θ) := by
+-  rw [mul_pow, ← Complex.exp_nat_mul, ← Complex.ofReal_neg, ← Complex.ofReal_pow,
+-    show (n : ℂ) * (θ * Complex.I) = ((n * θ : ℝ) : ℂ) * Complex.I by push_cast; ring,
+-    Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
+-
+-/-- For `0 ≤ r < 1`: `∑_{n ≥ 1} (-r)ⁿ cos (nθ) / n = -log (1 + 2 r cos θ + r²) / 2`. The `n = 0`
+-term is `0` because Lean divides by `0`. This is the real part of `∑ zⁿ/n = -log (1 - z)` at
+-`z = -r e^{iθ}`. -/
+-public theorem hasSum_neg_pow_mul_cos_div {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (θ : ℝ) :
+-    HasSum (fun n : ℕ ↦ (-r) ^ n * cos (n * θ) / n)
+-      (-(log (1 + 2 * r * cos θ + r ^ 2) / 2)) := by
+-  have hz : ‖-(r : ℂ) * Complex.exp (θ * Complex.I)‖ < 1 := by
+-    rwa [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, norm_neg, Complex.norm_real,
+-      Real.norm_of_nonneg hr0]
+-  have h := Complex.hasSum_re (Complex.hasSum_taylorSeries_neg_log hz)
+-  simp only [Complex.div_natCast_re, re_neg_mul_exp_pow, Complex.neg_re, Complex.log_re] at h
+-  convert h using 2
+-  rw [show (1 : ℂ) - -(r : ℂ) * Complex.exp (θ * Complex.I) =
+-      1 + (r : ℂ) * Complex.exp (θ * Complex.I) by ring, ← sq_norm_one_add_mul_exp, Real.log_pow]
+-  push_cast
+-  ring
+-
+ /-! ### The integrals `∫₀^{π/4} x cos (2nx) dx` -/
+
+-/-- `∫₀^{π/4} x cos (2nx) dx = (π/8) sin (nπ/2) / n + (cos (nπ/2) - 1) / (4n²)` for `n ≠ 0`. -/
+-public theorem integral_mul_cos_two_mul {n : ℕ} (hn : n ≠ 0) :
+-    ∫ x in (0 : ℝ)..(π / 4), x * cos (2 * n * x) =
+-      π / 8 * sin (n * π / 2) / n + (cos (n * π / 2) - 1) / (4 * n ^ 2) := by
+-  have hn' : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn
+-  have hderiv : ∀ x ∈ uIcc (0 : ℝ) (π / 4), HasDerivAt
+-      (fun x ↦ x * sin (2 * n * x) / (2 * n) + cos (2 * n * x) / (4 * n ^ 2))
+-      (x * cos (2 * n * x)) x := by
+-    intro x _
+-    have hl : HasDerivAt (fun x : ℝ ↦ 2 * n * x) (2 * n) x := by
+-      simpa using (hasDerivAt_id x).const_mul (2 * (n : ℝ))
+-    have h1 := ((hasDerivAt_id x).mul hl.sin).div_const (2 * n)
+-    have h2 := hl.cos.div_const (4 * n ^ 2)
+-    convert h1.add h2 using 1
+-    · rfl
+-    simp only [id]
+-    field_simp
+-    ring
+-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv
+-    (by apply Continuous.intervalIntegrable; fun_prop),
+-    show 2 * (n : ℝ) * (π / 4) = n * π / 2 by ring]
+-  simp only [mul_zero, sin_zero, zero_div, cos_zero, one_div, mul_inv_rev, zero_add]
+-  field_simp
+-  ring
+-
+ /-! ### Termwise integration for `r < 1` -/
+
+-/-- The coefficients of `∫₀^{π/4} x log (1 + 2r cos 2x + r²) dx` as a power series in `r`. -/
+-@[expose] public noncomputable def coeff (n : ℕ) : ℝ :=
+-  -2 * (-1) ^ n / n * ∫ x in (0 : ℝ)..(π / 4), x * cos (2 * n * x)
+-
+-/-- For `0 ≤ r < 1`: `x log (1 + 2r cos 2x + r²) = ∑ₙ (-2 (-r)ⁿ / n) x cos (2nx)`. -/
+-public theorem hasSum_mul_log {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
+-    HasSum (fun n : ℕ ↦ -2 * (-r) ^ n / n * (x * cos (2 * n * x)))
+-      (x * log (1 + 2 * r * cos (2 * x) + r ^ 2)) := by
+-  convert (hasSum_neg_pow_mul_cos_div hr0 hr1 (2 * x)).mul_left (-2 * x) using 1
+-  · ext n
+-    rw [show (n : ℝ) * (2 * x) = 2 * n * x by ring]
+-    ring
+-  · ring
+-
+-/-- The terms of the series in `hasSum_mul_log` are bounded by `2 rⁿ (π/4)` on `(0, π/4]`. -/
+-public theorem norm_term_le {r : ℝ} (hr0 : 0 ≤ r) (n : ℕ) {x : ℝ} (hx : x ∈ Ioc (0 : ℝ) (π / 4)) :
+-    ‖-2 * (-r) ^ n / n * (x * cos (2 * n * x))‖ ≤ 2 * r ^ n * (π / 4) := by
+-  rw [norm_mul]
+-  have h1 : ‖-2 * (-r) ^ n / (n : ℝ)‖ ≤ 2 * r ^ n := by
+-    rcases Nat.eq_zero_or_pos n with rfl | hn
+-    · simp
+-    · rw [norm_div, norm_mul, norm_neg, norm_pow, norm_neg, Real.norm_of_nonneg hr0,
+-        Real.norm_natCast]
+-      norm_num
+-      exact div_le_self (by positivity) (by exact_mod_cast hn)
+-  have h2 : ‖x * cos (2 * n * x)‖ ≤ π / 4 := by
+-    rw [norm_mul, Real.norm_of_nonneg hx.1.le]
+-    calc x * ‖cos (2 * n * x)‖ ≤ x * 1 :=
+-          mul_le_mul_of_nonneg_left (abs_cos_le_one _) hx.1.le
+-      _ ≤ π / 4 := by linarith [hx.2]
+-  exact mul_le_mul h1 h2 (norm_nonneg _) (by positivity)
+-
+-/-- For `0 ≤ r < 1`: `∫₀^{π/4} x log (1 + 2r cos 2x + r²) dx = ∑ₙ coeff n * rⁿ`. -/
+-public theorem hasSum_integral_mul_log {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+-    HasSum (fun n : ℕ ↦ coeff n * r ^ n)
+-      (∫ x in (0 : ℝ)..(π / 4), x * log (1 + 2 * r * cos (2 * x) + r ^ 2)) := by
+-  have hπ : (0 : ℝ) ≤ π / 4 := by positivity
+-  have h := intervalIntegral.hasSum_integral_of_dominated_convergence (μ := volume)
+-    (F := fun (n : ℕ) (x : ℝ) ↦ -2 * (-r) ^ n / n * (x * cos (2 * n * x)))
+-    (fun n _ ↦ 2 * r ^ n * (π / 4))
+-    (fun n ↦ (by fun_prop : Continuous _).aestronglyMeasurable)
+-    (fun n ↦ ae_of_all _ fun x hx ↦ norm_term_le hr0 n (by rwa [uIoc_of_le hπ] at hx))
+-    (ae_of_all _ fun x _ ↦ ((summable_geometric_of_lt_one hr0 hr1).mul_left 2).mul_right _)
+-    intervalIntegrable_const
+-    (ae_of_all _ fun x _ ↦ hasSum_mul_log hr0 hr1 x)
+-  convert h using 1
+-  ext n
+-  rw [intervalIntegral.integral_const_mul, coeff, neg_pow]
+-  ring
+-
+ /-! ### Continuity at `r = 1` and Abel's limit -/
+
+-/-- For `0 < r < 2` and `x ∈ (0, π/4]`: `1 ≤ 1 + 2r cos 2x + r² ≤ 9`. -/
+-public theorem one_le_and_le_nine {r x :
+-    ℝ} (hr : r ∈ Ioo (0 : ℝ) 2) (hx : x ∈ Ioc (0 : ℝ) (π / 4)) :
+-    1 ≤ 1 + 2 * r * cos (2 * x) + r ^ 2 ∧ 1 + 2 * r * cos (2 * x) + r ^ 2 ≤ 9 := by
+-  have hc : 0 ≤ cos (2 * x) :=
+-    cos_nonneg_of_mem_Icc ⟨by linarith [hx.1, pi_pos], by linarith [hx.2]⟩
+-  have hc1 := cos_le_one (2 * x)
+-  constructor <;> nlinarith [hr.1, hr.2]
+-
+-/-- `r ↦ ∫₀^{π/4} x log (1 + 2r cos 2x + r²) dx` is continuous at `r = 1`, by dominated
+-convergence: for `r` near `1` the integrand is bounded by `(π/4) log 9`. -/
+-public theorem continuousAt_integral_mul_log :
+-    ContinuousAt (fun r : ℝ ↦ ∫ x in (0 : ℝ)..(π / 4), x * log (1 + 2 * r * cos (2 * x) + r ^ 2))
+-      1 := by
+-  have hπ : (0 : ℝ) ≤ π / 4 := by positivity
+-  apply intervalIntegral.continuousAt_of_dominated_interval (bound := fun _ ↦ π / 4 * log 9)
+-  · exact Eventually.of_forall fun r ↦ (by fun_prop : Measurable _).aestronglyMeasurable
+-  · filter_upwards [Ioo_mem_nhds zero_lt_one one_lt_two] with r hr
+-    refine ae_of_all _ fun x hx ↦ ?_
+-    rw [uIoc_of_le hπ] at hx
+-    obtain ⟨h1, h9⟩ := one_le_and_le_nine hr hx
+-    rw [norm_mul, Real.norm_of_nonneg hx.1.le, Real.norm_of_nonneg (log_nonneg h1)]
+-    exact mul_le_mul hx.2 (log_le_log (by linarith) h9) (log_nonneg h1) (by positivity)
+-  · exact intervalIntegrable_const
+-  · refine ae_of_all _ fun x hx ↦ ?_
+-    rw [uIoc_of_le hπ] at hx
+-    have hne : 1 + 2 * 1 * cos (2 * x) + (1 : ℝ) ^ 2 ≠ 0 :=
+-      (zero_lt_one.trans_le (one_le_and_le_nine ⟨zero_lt_one, one_lt_two⟩ hx).1).ne'
+-    exact continuousAt_const.mul ((by fun_prop : Continuous fun r : ℝ ↦
+-      1 + 2 * r * cos (2 * x) + r ^ 2).continuousAt.log hne)
+-
+-/-- Abel's limit: if `∑ coeff n = S`, then `∫₀^{π/4} x log (2 + 2 cos 2x) dx = S`. -/
+-public theorem integral_mul_log_eq_of_hasSum {S : ℝ} (hS : HasSum coeff S) :
+-    ∫ x in (0 : ℝ)..(π / 4), x * log (1 + 2 * 1 * cos (2 * x) + 1 ^ 2) = S := by
+-  have hAbel := Real.tendsto_tsum_powerSeries_nhdsWithin_lt hS.tendsto_sum_nat
+-  have hL := continuousAt_integral_mul_log.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio 1))
+-  refine tendsto_nhds_unique (hL.congr' ?_) hAbel
+-  filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with r hr
+-  exact (hasSum_integral_mul_log hr.1.le hr.2).tsum_eq.symm
+-
+ /-! ### The sum of the coefficients -/
+
+ /-- The series defining `ζ(3)` converges to `zeta3`. -/
+@@ -208,80 +61,4 @@ public theorem hasSum_zeta3 : HasSum (fun n : ℕ ↦ 1 / ((n : ℝ) + 1) ^ 3) z
+       (Real.summable_one_div_nat_pow.mpr (by norm_num : 1 < 3))
+   exact hs.hasSum
+
+-/-- `∑_{n ≥ 0} 1/n³ = ζ(3)`, where the `n = 0` term is `1/0 = 0`. -/
+-public theorem hasSum_one_div_natCast_cube : HasSum (fun n : ℕ ↦ 1 / (n : ℝ) ^ 3) zeta3 := by
+-  rw [← hasSum_nat_add_iff' 1]
+-  simpa using hasSum_zeta3
+-
+-/-- `∑_{k ≥ 0} 1/(2k+1)³ = (7/8) ζ(3)`. -/
+-public theorem hasSum_one_div_odd_cube :
+-    HasSum (fun k : ℕ ↦ 1 / (2 * (k : ℝ) + 1) ^ 3) (7 / 8 * zeta3) := by
+-  have he : HasSum (fun k : ℕ ↦ 1 / ((2 * k : ℕ) : ℝ) ^ 3) (zeta3 / 8) := by
+-    convert hasSum_one_div_natCast_cube.mul_left (1 / 8) using 1
+-    · ext k
+-      push_cast
+-      ring
+-    · ring
+-  have ho : Summable (fun k : ℕ ↦ 1 / ((2 * k + 1 : ℕ) : ℝ) ^ 3) :=
+-    hasSum_one_div_natCast_cube.summable.comp_injective fun a b h ↦ by simpa using h
+-  have h := (HasSum.even_add_odd (f := fun n : ℕ ↦ 1 / (n : ℝ) ^ 3) he ho.hasSum).unique
+-    hasSum_one_div_natCast_cube
+-  convert ho.hasSum using 1
+-  · ext k
+-    push_cast
+-    ring
+-  · linarith
+-
+-/-- The odd coefficients: `coeff (2k+1) = (π/4) (-1)ᵏ/(2k+1)² - 1/(2 (2k+1)³)`. -/
+-public theorem coeff_odd (k : ℕ) :
+-    coeff (2 * k + 1) = π / 4 * ((-1) ^ k / (2 * k + 1) ^ 2) - 1 / 2 * (1 / (2 * k + 1) ^ 3) := by
+-  have h : ((2 * k + 1 : ℕ) : ℝ) * π / 2 = k * π + π / 2 := by
+-    push_cast
+-    ring
+-  rw [coeff, integral_mul_cos_two_mul (by omega), h, sin_add_pi_div_two, cos_add_pi_div_two,
+-    cos_nat_mul_pi, sin_nat_mul_pi, pow_succ, pow_mul]
+-  have : (2 * (k : ℝ) + 1) ≠ 0 := by positivity
+-  push_cast
+-  field_simp
+-  ring
+-
+-/-- The even coefficients: `coeff (2k) = (1 - (-1)ᵏ) / (16 k³)`. -/
+-public theorem coeff_even (k : ℕ) : coeff (2 * k) = (1 - (-1) ^ k) / (16 * k ^ 3) := by
+-  rcases Nat.eq_zero_or_pos k with rfl | hk
+-  · simp [coeff]
+-  have h : ((2 * k : ℕ) : ℝ) * π / 2 = k * π := by
+-    push_cast
+-    ring
+-  rw [coeff, integral_mul_cos_two_mul (by omega), h, sin_nat_mul_pi, cos_nat_mul_pi, pow_mul]
+-  have : (k : ℝ) ≠ 0 := by positivity
+-  push_cast
+-  field_simp
+-  ring
+-
+-/-- `∑ₙ coeff n = (π/4) G - (21/64) ζ(3)`. -/
+-public theorem hasSum_coeff : HasSum coeff (π / 4 * G - 21 / 64 * zeta3) := by
+-  have ho : HasSum (fun k ↦ coeff (2 * k + 1)) (π / 4 * G - 1 / 2 * (7 / 8 * zeta3)) := by
+-    simp only [coeff_odd]
+-    exact (Series.hasSum_catalan.mul_left _).sub (hasSum_one_div_odd_cube.mul_left _)
+-  have hee : HasSum (fun j ↦ coeff (2 * (2 * j))) 0 := by
+-    simp [coeff_even, pow_mul]
+-  have heo : HasSum (fun j ↦ coeff (2 * (2 * j + 1))) (1 / 8 * (7 / 8 * zeta3)) := by
+-    convert hasSum_one_div_odd_cube.mul_left (1 / 8) using 1
+-    ext j
+-    rw [coeff_even, pow_succ, pow_mul]
+-    push_cast
+-    have : (2 * (j : ℝ) + 1) ≠ 0 := by positivity
+-    field_simp
+-    ring
+-  have he : HasSum (fun k ↦ coeff (2 * k)) (0 + 1 / 8 * (7 / 8 * zeta3)) :=
+-    HasSum.even_add_odd (f := fun k ↦ coeff (2 * k)) hee heo
+-  convert he.even_add_odd ho using 1
+-  ring
+-
+-/-- `∫₀^{π/4} x log (2 + 2 cos 2x) dx = (π/4) G - (21/64) ζ(3)`. -/
+-public theorem integral_mul_log_two_add_two_cos :
+-    ∫ x in (0 : ℝ)..(π / 4), x * log (1 + 2 * 1 * cos (2 * x) + 1 ^ 2) =
+-      π / 4 * G - 21 / 64 * zeta3 :=
+-  integral_mul_log_eq_of_hasSum hasSum_coeff
+-
+ end LeanPolyLog.Fourier
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/LogSinSq.lean b/LeanPool/PolylogIntegrals/Lemmas/LogSinSq.lean
+index eebb5a0..3c9f692 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/LogSinSq.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/LogSinSq.lean
+@@ -255,9 +255,4 @@ public theorem integral_log_sin_sq :
+     ∫ x in (0 : ℝ)..(π / 2), log (sin x) ^ 2 = π ^ 3 / 24 + π / 2 * log 2 ^ 2 :=
+   integral_log_sin_sq_and.1
+
+-/-- `∫₀^{π/2} log sin x · log cos x dx = (π/2) log² 2 - π³/48`. -/
+-public theorem integral_log_sin_mul_log_cos :
+-    ∫ x in (0 : ℝ)..(π / 2), log (sin x) * log (cos x) = π / 2 * log 2 ^ 2 - π ^ 3 / 48 :=
+-  integral_log_sin_sq_and.2
+-
+ end LeanPolyLog.LogSinSq
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/LogTrig.lean b/LeanPool/PolylogIntegrals/Lemmas/LogTrig.lean
+index 362a010..08e31e5 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/LogTrig.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/LogTrig.lean
+@@ -98,107 +98,6 @@ public theorem integral_pow_mul_neg_log (m : ℕ) :
+
+ /-! ### The Catalan integral `∫₀¹ -log t / (1 + t²) dt = G` -/
+
+-/-- On `(0, 1]`, `-log t / (1 + t²) = ∑ (-1)ⁿ t²ⁿ (-log t)`. At `t = 1` both sides vanish. -/
+-public theorem hasSum_neg_one_pow_mul_pow_mul_neg_log {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) :
+-    HasSum (fun n : ℕ ↦ (-1 : ℝ) ^ n * (t ^ (2 * n) * -log t)) (-log t / (1 + t ^ 2)) := by
+-  rcases eq_or_lt_of_le ht.2 with h | h
+-  · subst h
+-    simp
+-  · have habs : |-t ^ 2| < 1 := by
+-      rw [abs_neg, abs_of_nonneg (by positivity)]
+-      nlinarith [ht.1]
+-    have := (hasSum_geometric_of_abs_lt_one habs).mul_right (-log t)
+-    convert this using 1
+-    · ext n
+-      rw [neg_pow (t ^ 2), ← pow_mul]
+-      ring
+-    · rw [sub_neg_eq_add, div_eq_mul_inv]
+-      ring
+-
+-/-- `∑ 1/(2n+1)²` converges. -/
+-public theorem summable_one_div_two_mul_add_one_sq :
+-    Summable fun n : ℕ ↦ 1 / (2 * (n : ℝ) + 1) ^ 2 := by
+-  have h : Summable fun n : ℕ ↦ 1 / ((n : ℝ) + 1) ^ 2 := by
+-    simpa using (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr one_lt_two)
+-  refine Summable.of_nonneg_of_le (fun n ↦ by positivity) (fun n ↦ ?_) h
+-  gcongr
+-  linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
+-
+-/-- `∫₀¹ -log t / (1 + t²) dt = G`, by termwise integration of `∑ (-1)ⁿ t²ⁿ (-log t)`. -/
+-public theorem integral_neg_log_div_one_add_sq :
+-    ∫ t in (0 : ℝ)..1, -log t / (1 + t ^ 2) = G := by
+-  have hint : ∀ n : ℕ,
+-      IntegrableOn (fun t : ℝ ↦ (-1 : ℝ) ^ n * (t ^ (2 * n) * -log t)) (Ioc 0 1) :=
+-    fun n ↦ (integrableOn_pow_mul_neg_log (2 * n)).const_mul _
+-  have hval : ∀ n : ℕ,
+-      ∫ t in Ioc (0 : ℝ) 1, t ^ (2 * n) * -log t = 1 / (2 * (n : ℝ) + 1) ^ 2 := by
+-    intro n
+-    rw [← intervalIntegral.integral_of_le zero_le_one, integral_pow_mul_neg_log]
+-    push_cast
+-    ring
+-  have hnorm : ∀ n : ℕ,
+-      ∫ t in Ioc (0 : ℝ) 1, ‖(-1 : ℝ) ^ n * (t ^ (2 * n) * -log t)‖ =
+-        1 / (2 * (n : ℝ) + 1) ^ 2 := by
+-    intro n
+-    rw [← hval n]
+-    refine setIntegral_congr_fun measurableSet_Ioc fun t ht ↦ ?_
+-    have : 0 ≤ t ^ (2 * n) * -log t :=
+-      mul_nonneg (pow_nonneg ht.1.le _) (neg_nonneg.mpr (log_nonpos ht.1.le ht.2))
+-    rw [norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, Real.norm_of_nonneg this]
+-  rw [intervalIntegral.integral_of_le zero_le_one,
+-    setIntegral_congr_fun measurableSet_Ioc
+-      fun t ht ↦ (hasSum_neg_one_pow_mul_pow_mul_neg_log ht).tsum_eq.symm,
+-    ← integral_tsum_of_summable_integral_norm hint
+-      (by simpa only [hnorm] using summable_one_div_two_mul_add_one_sq)]
+-  unfold G
+-  congr 1
+-  ext n
+-  rw [MeasureTheory.integral_const_mul, hval]
+-  ring
+-
+ /-! ### The integrals of `log cos` and `log sin` on `[0, π/4]` -/
+
+-/-- `∫₀^{π/4} (log cos x - log sin x) dx = G`, via the substitution `x = arctan t`. -/
+-public theorem integral_log_cos_sub_log_sin :
+-    ∫ x in (0 : ℝ)..(π / 4), (log (cos x) - log (sin x)) = G := by
+-  have h := intervalIntegral.integral_comp_mul_deriv_of_deriv_nonneg (a := 0) (b := 1)
+-    (f := arctan) (f' := fun t ↦ 1 / (1 + t ^ 2)) (g := fun x ↦ log (cos x) - log (sin x))
+-    continuous_arctan.continuousOn (fun x _ ↦ hasDerivAt_arctan x) (fun x _ ↦ by positivity)
+-  rw [arctan_zero, arctan_one] at h
+-  rw [← h, ← integral_neg_log_div_one_add_sq]
+-  congr 1
+-  ext t
+-  simp only [Function.comp, cos_arctan, sin_arctan]
+-  rcases eq_or_ne t 0 with rfl | ht
+-  · simp
+-  · have hs : √(1 + t ^ 2) ≠ 0 := by positivity
+-    rw [log_div ht hs, one_div, log_inv]
+-    ring
+-
+-/-- `∫₀^{π/4} log cos x dx = ∫_{π/4}^{π/2} log sin x dx`, since `cos x = sin (π/2 - x)`. -/
+-public theorem integral_log_cos_eq_integral_log_sin :
+-    ∫ x in (0 : ℝ)..(π / 4), log (cos x) = ∫ x in (π / 4)..(π / 2), log (sin x) := by
+-  simp_rw [← sin_pi_div_two_sub]
+-  rw [intervalIntegral.integral_comp_sub_left (fun x ↦ log (sin x))]
+-  congr 1 <;> ring
+-
+-/-- `∫₀^{π/4} log sin x dx + ∫₀^{π/4} log cos x dx = -(π/2) log 2`. -/
+-public theorem integral_log_sin_add_integral_log_cos :
+-    (∫ x in (0 : ℝ)..(π / 4), log (sin x)) + ∫ x in (0 : ℝ)..(π / 4), log (cos x) =
+-      -(π / 2 * log 2) := by
+-  have hs : ∀ a b : ℝ, IntervalIntegrable (fun x ↦ log (sin x)) volume a b :=
+-    fun _ _ ↦ intervalIntegrable_log_sin
+-  rw [integral_log_cos_eq_integral_log_sin,
+-    intervalIntegral.integral_add_adjacent_intervals (hs _ _) (hs _ _),
+-    integral_log_sin_zero_pi_div_two]
+-  ring
+-
+-/-- `∫₀^{π/4} log cos x dx - ∫₀^{π/4} log sin x dx = G`. -/
+-public theorem integral_log_cos_sub_integral_log_sin :
+-    (∫ x in (0 : ℝ)..(π / 4), log (cos x)) - ∫ x in (0 : ℝ)..(π / 4), log (sin x) = G := by
+-  have hc : IntervalIntegrable (fun x ↦ log (cos x)) volume 0 (π / 4) := intervalIntegrable_log_cos
+-  have hs : IntervalIntegrable (fun x ↦ log (sin x)) volume 0 (π / 4) := intervalIntegrable_log_sin
+-  rw [← intervalIntegral.integral_sub hc hs]
+-  exact integral_log_cos_sub_log_sin
+-
+ end LeanPolyLog.LogTrig
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/Series.lean b/LeanPool/PolylogIntegrals/Lemmas/Series.lean
+index 27b3286..6bd630e 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/Series.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/Series.lean
+@@ -35,121 +35,6 @@ namespace LeanPolyLog.Series
+
+ /-! ### Values of `ζ(2)`-type series -/
+
+-/-- The even terms of `ζ(2)`, indexed as `n = 2k` (the `k = 0` term is `1/0 = 0`). -/
+-public theorem hasSum_one_div_even_sq :
+-    HasSum (fun k : ℕ => (1 : ℝ) / ((2 * k : ℕ) : ℝ) ^ 2) (π ^ 2 / 24) := by
+-  convert hasSum_zeta_two.mul_left (1 / 4) using 1
+-  · funext k
+-    push_cast
+-    ring
+-  · ring
+-
+-/-- The odd terms of `ζ(2)`, indexed as `n = 2k + 1`, are summable. -/
+-public theorem summable_one_div_odd_sq :
+-    Summable (fun k : ℕ => (1 : ℝ) / ((2 * k + 1 : ℕ) : ℝ) ^ 2) := by
+-  have hi : Function.Injective (fun k : ℕ => 2 * k + 1) := fun a b h => by simpa using h
+-  exact hasSum_zeta_two.summable.comp_injective hi
+-
+-/-- `∑_{k ≥ 0} 1/(2k+1)² = π²/8`, with the index cast from `ℕ` as in `f (2 * k + 1)`. -/
+-public theorem hasSum_one_div_odd_sq_natCast :
+-    HasSum (fun k : ℕ => (1 : ℝ) / ((2 * k + 1 : ℕ) : ℝ) ^ 2) (π ^ 2 / 8) := by
+-  have h := tsum_even_add_odd (f := fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ 2)
+-    hasSum_one_div_even_sq.summable summable_one_div_odd_sq
+-  rw [hasSum_zeta_two.tsum_eq, hasSum_one_div_even_sq.tsum_eq] at h
+-  have h8 : ∑' k : ℕ, (1 : ℝ) / ((2 * k + 1 : ℕ) : ℝ) ^ 2 = π ^ 2 / 8 := by linarith
+-  rw [← h8]
+-  exact summable_one_div_odd_sq.hasSum
+-
+-/-- `∑_{k ≥ 0} 1/(2k+1)² = π²/8`. -/
+-public theorem hasSum_one_div_odd_sq :
+-    HasSum (fun k : ℕ => (1 : ℝ) / (2 * (k : ℝ) + 1) ^ 2) (π ^ 2 / 8) :=
+-  hasSum_one_div_odd_sq_natCast.congr_fun fun k => by push_cast; ring
+-
+-/-- The Dirichlet eta function at `2`: `η(2) = ∑_{n ≥ 0} (-1)ⁿ/(n+1)² = π²/12`. -/
+-public theorem hasSum_eta_two :
+-    HasSum (fun n : ℕ => (-1 : ℝ) ^ n / ((n : ℝ) + 1) ^ 2) (π ^ 2 / 12) := by
+-  -- `g m = (-1)^(m+1)/m²`, whose `m = 0` term is `1/0 = 0`
+-  set g : ℕ → ℝ := fun m => (-1 : ℝ) ^ (m + 1) / (m : ℝ) ^ 2
+-  have he : HasSum (fun k : ℕ => g (2 * k)) (-(π ^ 2 / 24)) :=
+-    hasSum_one_div_even_sq.neg.congr_fun fun k => by simp [g, pow_succ, pow_mul]; ring
+-  have ho : HasSum (fun k : ℕ => g (2 * k + 1)) (π ^ 2 / 8) :=
+-    hasSum_one_div_odd_sq_natCast.congr_fun fun k => by simp [g, pow_succ, pow_mul]
+-  have hg : HasSum g (π ^ 2 / 12) := by
+-    convert he.even_add_odd ho using 1
+-    ring
+-  rw [← hasSum_nat_add_iff' 1] at hg
+-  simpa [g, pow_succ] using hg
+-
+-/-- The series defining Catalan's constant converges (absolutely), with sum `G`. -/
+-public theorem hasSum_catalan : HasSum (fun k : ℕ => (-1 : ℝ) ^ k / (2 * k + 1 : ℝ) ^ 2) G := by
+-  have hs : Summable (fun k : ℕ => (-1 : ℝ) ^ k / (2 * k + 1 : ℝ) ^ 2) :=
+-    summable_one_div_odd_sq.alternating.congr fun k => by push_cast; ring
+-  exact hs.hasSum
+-
+ /-! ### The function `log(1 + x²)` -/
+
+-/-- `log(1+x²) ≥ 0`. -/
+-public theorem log_one_add_sq_nonneg (x : ℝ) : 0 ≤ Real.log (1 + x ^ 2) :=
+-  Real.log_nonneg (le_add_of_nonneg_right (sq_nonneg x))
+-
+-/-- `log(1+x²) ≤ x²`, from `log y ≤ y - 1`. -/
+-public theorem log_one_add_sq_le_sq (x : ℝ) : Real.log (1 + x ^ 2) ≤ x ^ 2 := by
+-  have h := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 1 + x ^ 2)
+-  linarith
+-
+-/-- The power series of `log(1+x²)/x` on `(0, 1)`: `∑_{n ≥ 0} (-1)ⁿ x^(2n+1)/(n+1)`. -/
+-public theorem hasSum_log_one_add_sq_div {x : ℝ} (hx : x ∈ Set.Ioo (0 : ℝ) 1) :
+-    HasSum (fun n : ℕ => (-1 : ℝ) ^ n / ((n : ℝ) + 1) * x ^ (2 * n + 1))
+-      (Real.log (1 + x ^ 2) / x) := by
+-  have habs : |-x ^ 2| < 1 := by
+-    rw [abs_neg, abs_of_nonneg (sq_nonneg x)]
+-    nlinarith [hx.1, hx.2]
+-  have h := ((Real.hasSum_pow_div_log_of_abs_lt_one habs).neg).div_const x
+-  rw [sub_neg_eq_add, neg_neg] at h
+-  refine h.congr_fun fun n => ?_
+-  have hx0 : x ≠ 0 := hx.1.ne'
+-  field_simp
+-  ring
+-
+-/-- A function `f : ℝ → ℝ` that is continuous away from `0`, vanishes at `0` and is dominated by a
+-function tending to `0` at `0` is continuous. -/
+-public theorem continuous_of_norm_le_of_tendsto_zero {f g : ℝ → ℝ} (hf : ∀ x ≠ 0, ContinuousAt f x)
+-    (hf0 : f 0 = 0) (hle : ∀ x, ‖f x‖ ≤ g x) (hg : Tendsto g (𝓝 0) (𝓝 0)) : Continuous f := by
+-  refine continuous_iff_continuousAt.2 fun x => ?_
+-  rcases eq_or_ne x 0 with rfl | hx
+-  · rw [ContinuousAt, hf0]
+-    exact squeeze_zero_norm hle hg
+-  · exact hf x hx
+-
+-/-- `x ↦ log(1+x²)/x` is continuous on `ℝ` (its value at `0` is `0`). -/
+-public theorem continuous_log_one_add_sq_div :
+-    Continuous fun x : ℝ => Real.log (1 + x ^ 2) / x := by
+-  refine continuous_of_norm_le_of_tendsto_zero (g := fun x => |x|) (fun x hx => ?_) (by simp)
+-    (fun x => ?_) ?_
+-  · have h1 : (1 : ℝ) + x ^ 2 ≠ 0 := by positivity
+-    fun_prop (disch := assumption)
+-  · rcases eq_or_ne x 0 with rfl | hx
+-    · simp
+-    rw [Real.norm_eq_abs, abs_div, abs_of_nonneg (log_one_add_sq_nonneg x),
+-      div_le_iff₀ (abs_pos.2 hx)]
+-    nlinarith [log_one_add_sq_le_sq x, sq_abs x, abs_nonneg x]
+-  · exact continuous_abs.tendsto' 0 0 abs_zero
+-
+-/-- `x ↦ log²(1+x²)/x³` is continuous on `ℝ` (its value at `0` is `0`). -/
+-public theorem continuous_log_one_add_sq_sq_div_cube :
+-    Continuous fun x : ℝ => Real.log (1 + x ^ 2) ^ 2 / x ^ 3 := by
+-  refine continuous_of_norm_le_of_tendsto_zero (g := fun x => |x|) (fun x hx => ?_) (by simp)
+-    (fun x => ?_) ?_
+-  · have h1 : (1 : ℝ) + x ^ 2 ≠ 0 := by positivity
+-    have h2 : x ^ 3 ≠ 0 := pow_ne_zero 3 hx
+-    fun_prop (disch := assumption)
+-  · rcases eq_or_ne x 0 with rfl | hx
+-    · simp
+-    have hL0 := log_one_add_sq_nonneg x
+-    have hx3 : 0 < |x| ^ 3 := by positivity
+-    rw [Real.norm_eq_abs, abs_div, abs_pow, abs_pow, abs_of_nonneg hL0, div_le_iff₀ hx3]
+-    calc Real.log (1 + x ^ 2) ^ 2 ≤ (x ^ 2) ^ 2 := pow_le_pow_left₀ hL0 (log_one_add_sq_le_sq x) 2
+-      _ = |x| * |x| ^ 3 := by rw [← sq_abs x]; ring
+-  · exact continuous_abs.tendsto' 0 0 abs_zero
+-
+ end LeanPolyLog.Series
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/TrilogLogOneAddSq.lean b/LeanPool/PolylogIntegrals/Lemmas/TrilogLogOneAddSq.lean
+index f6589ba..59e0cde 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/TrilogLogOneAddSq.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/TrilogLogOneAddSq.lean
+@@ -49,261 +49,10 @@ namespace LeanPolyLog.Trilog
+
+ /-! ### The points `ψ(x)` and `φ(x)` -/
+
+-/-- `ψ(x) = ((1 - x) + (1 + x) i)/2`. -/
+-@[expose] public noncomputable def psi (x : ℝ) : ℂ :=
+-  (1 + Complex.I) / 2 + x * ((Complex.I - 1) / 2)
+-
+-/-- `φ(x) = (x - i)/(x + 1)`, which equals `ψ(x)/(ψ(x) - 1)`. -/
+-@[expose] public noncomputable def phi (x : ℝ) : ℂ := (x - Complex.I) / (x + 1)
+-
+-public theorem psi_re (x : ℝ) : (psi x).re = (1 - x) / 2 := by
+-  simp [psi]
+-  ring
+-
+-public theorem psi_im (x : ℝ) : (psi x).im = (1 + x) / 2 := by
+-  simp [psi]
+-  ring
+-
+-/-- `|ψ(x)|² = (1 + x²)/2`. -/
+-public theorem normSq_psi (x : ℝ) : Complex.normSq (psi x) = (1 + x ^ 2) / 2 := by
+-  rw [Complex.normSq_apply, psi_re, psi_im]
+-  ring
+-
+-public theorem norm_psi_le_one {x : ℝ} (hx : |x| ≤ 1) : ‖psi x‖ ≤ 1 := by
+-  rw [← sq_le_one_iff₀ (norm_nonneg _), Complex.sq_norm, normSq_psi]
+-  nlinarith [sq_abs x, abs_nonneg x]
+-
+-public theorem norm_psi_lt_one {x : ℝ} (hx : |x| < 1) : ‖psi x‖ < 1 := by
+-  rw [← sq_lt_one_iff₀ (norm_nonneg _), Complex.sq_norm, normSq_psi]
+-  nlinarith [sq_abs x, abs_nonneg x]
+-
+-/-- For `x > -1`, `Im ψ(x) > 0`, so `ψ(x)` is in the slit plane. -/
+-public theorem psi_mem_slitPlane {x : ℝ} (hx : -1 < x) : psi x ∈ Complex.slitPlane :=
+-  Complex.mem_slitPlane_iff.2 (Or.inr (by rw [psi_im]; linarith))
+-
+-public theorem psi_ne_zero {x : ℝ} (hx : -1 < x) : psi x ≠ 0 :=
+-  Complex.slitPlane_ne_zero (psi_mem_slitPlane hx)
+-
+-public theorem ofReal_add_one_ne_zero {x : ℝ} (hx : -1 < x) : (x : ℂ) + 1 ≠ 0 := by
+-  exact_mod_cast (by linarith : x + 1 ≠ 0)
+-
+-/-- `|φ(x)|² = (x² + 1)/(x + 1)²`. -/
+-public theorem normSq_phi (x : ℝ) : Complex.normSq (phi x) = (x ^ 2 + 1) / (x + 1) ^ 2 := by
+-  rw [phi, Complex.normSq_div]
+-  have h1 : Complex.normSq ((x : ℂ) + 1) = (x + 1) ^ 2 := by
+-    rw [show (x : ℂ) + 1 = ((x + 1 : ℝ) : ℂ) by push_cast; ring, Complex.normSq_ofReal]
+-    ring
+-  rw [h1, Complex.normSq_apply]
+-  simp
+-  ring
+-
+-public theorem norm_phi_le_one {x : ℝ} (hx : 0 ≤ x) : ‖phi x‖ ≤ 1 := by
+-  rw [← sq_le_one_iff₀ (norm_nonneg _), Complex.sq_norm, normSq_phi,
+-    div_le_one (by positivity)]
+-  nlinarith
+-
+-public theorem norm_phi_lt_one {x : ℝ} (hx : 0 < x) : ‖phi x‖ < 1 := by
+-  rw [← sq_lt_one_iff₀ (norm_nonneg _), Complex.sq_norm, normSq_phi,
+-    div_lt_one (by positivity)]
+-  nlinarith
+-
+-public theorem phi_ne_zero {x : ℝ} (hx : -1 < x) : phi x ≠ 0 :=
+-  div_ne_zero (ofReal_sub_I_ne_zero x) (ofReal_add_one_ne_zero hx)
+-
+-/-- `1 - ψ(x) = (1 + x)(1 - i)/2`. -/
+-public theorem one_sub_psi (x : ℝ) : 1 - psi x = ((1 + x : ℝ) : ℂ) * ((1 - Complex.I) / 2) := by
+-  rw [psi]
+-  push_cast
+-  ring
+-
+-/-- `log(1 - ψ(x)) = log(1 + x) + log((1 - i)/2)` for `x > -1`. -/
+-public theorem log_one_sub_psi {x : ℝ} (hx : -1 < x) :
+-    Complex.log (1 - psi x) = Real.log (1 + x) + Complex.log ((1 - Complex.I) / 2) := by
+-  rw [one_sub_psi, Complex.log_ofReal_mul (by linarith)
+-    (div_ne_zero one_sub_I_ne_zero two_ne_zero)]
+-
+-/-- `ψ(x)/(ψ(x) - 1) = φ(x)`. -/
+-public theorem psi_div_psi_sub_one {x : ℝ} (hx : -1 < x) : psi x / (psi x - 1) = phi x := by
+-  have h1 : psi x - 1 ≠ 0 := by
+-    rw [← neg_sub, neg_ne_zero, one_sub_psi]
+-    exact mul_ne_zero (by exact_mod_cast (by linarith : 1 + x ≠ 0))
+-      (div_ne_zero one_sub_I_ne_zero two_ne_zero)
+-  rw [phi, div_eq_div_iff h1 (ofReal_add_one_ne_zero hx), psi]
+-  linear_combination ((x : ℂ) / 2 + 1 / 2) * Complex.I_sq
+-
+-public theorem psi_zero : psi 0 = (1 + Complex.I) / 2 := by
+-  simp [psi]
+-
+-public theorem psi_one : psi 1 = Complex.I := by
+-  simp only [psi, Complex.ofReal_one, one_mul]
+-  ring
+-
+-public theorem phi_zero : phi 0 = -Complex.I := by
+-  simp [phi]
+-
+-public theorem phi_one : phi 1 = (1 - Complex.I) / 2 := by
+-  simp only [phi, Complex.ofReal_one]
+-  ring
+-
+ /-! ### Derivatives -/
+
+-public theorem hasDerivAt_psi (x : ℝ) : HasDerivAt psi ((Complex.I - 1) / 2) x := by
+-  have h := ((hasDerivAt_id x).ofReal_comp.mul_const ((Complex.I - 1) / 2)).const_add
+-    ((1 + Complex.I) / 2)
+-  rw [Complex.ofReal_one, one_mul] at h
+-  exact h
+-
+-public theorem hasDerivAt_phi {x : ℝ} (hx : -1 < x) :
+-    HasDerivAt phi ((1 + Complex.I) / ((x : ℂ) + 1) ^ 2) x := by
+-  have hid : HasDerivAt (fun y : ℝ ↦ (y : ℂ)) 1 x := by
+-    simpa using (hasDerivAt_id x).ofReal_comp
+-  exact ((hid.sub_const Complex.I).div (hid.add_const 1) (ofReal_add_one_ne_zero hx)).congr_deriv
+-    (by ring)
+-
+-/-- `ψ'/ψ = 1/(x - i)`. -/
+-public theorem deriv_psi_div_psi {x : ℝ} (hx : -1 < x) :
+-    (Complex.I - 1) / 2 / psi x = 1 / ((x : ℂ) - Complex.I) := by
+-  rw [div_eq_div_iff (psi_ne_zero hx) (ofReal_sub_I_ne_zero x), psi]
+-  linear_combination (-1 / 2 : ℂ) * Complex.I_sq
+-
+-/-- `φ'/φ = 1/(x - i) - 1/(x + 1)`. -/
+-public theorem deriv_phi_div_phi {x : ℝ} (hx : -1 < x) :
+-    (1 + Complex.I) / ((x : ℂ) + 1) ^ 2 / phi x =
+-      1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1) := by
+-  have h1 := ofReal_add_one_ne_zero hx
+-  have h2 := ofReal_sub_I_ne_zero x
+-  rw [phi]
+-  field_simp
+-  ring
+-
+ /-! ### The primitive -/
+
+-/-- A primitive of `log²(1 + x)/(x - i)` on `(0, 1)`: with `μ = log((1 - i)/2)`,
+-`μ² log ψ - 2 log(1 + x) Li₂(ψ) + 2 Li₃(φ) + 2 Li₃(ψ) - (log(1 + x) + μ)³/3`. -/
+-@[expose] public noncomputable def primM (x : ℝ) : ℂ :=
+-  Complex.log ((1 - Complex.I) / 2) ^ 2 * Complex.log (psi x)
+-    - 2 * (Real.log (1 + x) : ℂ) * Li 2 (psi x) + 2 * Li 3 (phi x) + 2 * Li 3 (psi x)
+-    - ((Real.log (1 + x) : ℂ) + Complex.log ((1 - Complex.I) / 2)) ^ 3 / 3
+-
+-/-- On `(0, 1)`, `primM' = log²(1 + x)/(x - i)`. -/
+-public theorem hasDerivAt_primM {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+-    HasDerivAt primM ((Real.log (1 + x) : ℂ) ^ 2 / ((x : ℂ) - Complex.I)) x := by
+-  set μ := Complex.log ((1 - Complex.I) / 2) with hμ
+-  have hx' : -1 < x := by linarith
+-  have habs : |x| < 1 := abs_lt.2 ⟨by linarith, hx1⟩
+-  have hψn := norm_psi_lt_one habs
+-  have hψ0 := psi_ne_zero hx'
+-  have hφn := norm_phi_lt_one hx0
+-  have hφ0 := phi_ne_zero hx'
+-  have hψ := hasDerivAt_psi x
+-  have hφ := hasDerivAt_phi hx'
+-  have hu := deriv_psi_div_psi hx'
+-  have hv := deriv_phi_div_phi hx'
+-  have hlog := log_one_sub_psi hx'
+-  -- Landen: `Li₂(ψ) + Li₂(φ) = -½ log²(1 - ψ)`
+-  have hL := Dilog.Li_two_add_Li_two_div_sub_one (z := psi x) (norm_psi_le_one habs.le)
+-    (by rw [psi_re]; linarith)
+-  rw [psi_div_psi_sub_one hx', hlog, ← hμ] at hL
+-  have d1 : HasDerivAt (fun t ↦ Complex.log (psi t)) (1 / ((x : ℂ) - Complex.I)) x := by
+-    have := hψ.clog_real (psi_mem_slitPlane hx')
+-    rwa [hu] at this
+-  have d2 : HasDerivAt (fun t : ℝ ↦ (Real.log (1 + t) : ℂ)) (1 / ((x : ℂ) + 1)) x := by
+-    have := (((hasDerivAt_id x).const_add 1).log (by simp; linarith)).ofReal_comp
+-    refine this.congr_deriv ?_
+-    simp only [id]
+-    push_cast
+-    ring
+-  have d3 : HasDerivAt (fun t ↦ Li 2 (psi t))
+-      (-((Real.log (1 + x) : ℂ) + μ) * (1 / ((x : ℂ) - Complex.I))) x := by
+-    refine ((Dilog.hasDerivAt_Li_two hψn hψ0).comp x hψ).congr_deriv ?_
+-    rw [hlog, ← hu]
+-    ring
+-  have d4 : HasDerivAt (fun t ↦ Li 3 (psi t))
+-      (Li 2 (psi x) * (1 / ((x : ℂ) - Complex.I))) x := by
+-    refine ((Dilog.hasDerivAt_Li_succ 2 hψn hψ0).comp x hψ).congr_deriv ?_
+-    rw [← hu]
+-    ring
+-  have d5 : HasDerivAt (fun t ↦ Li 3 (phi t))
+-      (Li 2 (phi x) * (1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1))) x := by
+-    refine ((Dilog.hasDerivAt_Li_succ 2 hφn hφ0).comp x hφ).congr_deriv ?_
+-    rw [← hv]
+-    ring
+-  have h := ((((d1.const_mul (μ ^ 2)).sub ((d2.const_mul 2).mul d3)).add (d5.const_mul 2)).add
+-    (d4.const_mul 2)).sub (((d2.add_const μ).pow 3).div_const 3)
+-  refine h.congr_deriv ?_
+-  simp only [Nat.add_one_sub_one]
+-  linear_combination (2 * (1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1))) * hL
+-
+-/-- On `(0, 1)`, `(Im primM)' = log²(1 + x)/(1 + x²)`. -/
+-public theorem hasDerivAt_im_primM {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+-    HasDerivAt (fun t ↦ (primM t).im) (Real.log (1 + x) ^ 2 / (1 + x ^ 2)) x := by
+-  rw [← im_ofReal_div_sub_I, Complex.ofReal_pow]
+-  have C : HasFDerivAt Complex.im Complex.imCLM (primM x) := Complex.imCLM.hasFDerivAt
+-  simpa using! C.comp_hasDerivAt x (hasDerivAt_primM hx0 hx1)
+-
+-public theorem continuous_psi : Continuous psi := by
+-  unfold psi
+-  fun_prop
+-
+-public theorem continuousOn_phi : ContinuousOn phi (Icc 0 1) :=
+-  ContinuousOn.div (by fun_prop) (by fun_prop) fun t ht ↦
+-    ofReal_add_one_ne_zero (by linarith [ht.1])
+-
+-/-- `primM` is continuous on `[0, 1]`: `ψ` and `φ` stay in the closed unit disk, where `Li₂` and
+-`Li₃` are continuous, and `ψ` stays in the upper half-plane. -/
+-public theorem continuousOn_primM : ContinuousOn primM (Icc 0 1) := by
+-  have hψ : MapsTo psi (Icc (0 : ℝ) 1) (Metric.closedBall 0 1) := fun t ht ↦
+-    mem_closedBall_zero_iff.2 (norm_psi_le_one (abs_le.2 ⟨by linarith [ht.1], ht.2⟩))
+-  have hφ : MapsTo phi (Icc (0 : ℝ) 1) (Metric.closedBall 0 1) := fun t ht ↦
+-    mem_closedBall_zero_iff.2 (norm_phi_le_one ht.1)
+-  have c1 : ContinuousOn (fun t ↦ Complex.log (psi t)) (Icc 0 1) :=
+-    continuous_psi.continuousOn.clog fun t ht ↦ psi_mem_slitPlane (by linarith [ht.1])
+-  have c2 : ContinuousOn (fun t : ℝ ↦ (Real.log (1 + t) : ℂ)) (Icc 0 1) :=
+-    Complex.continuous_ofReal.comp_continuousOn continuousOn_log_one_add
+-  have c3 : ContinuousOn (fun t ↦ Li 2 (psi t)) (Icc 0 1) :=
+-    (Dilog.continuousOn_Li le_rfl).comp continuous_psi.continuousOn hψ
+-  have c4 : ContinuousOn (fun t ↦ Li 3 (psi t)) (Icc 0 1) :=
+-    (Dilog.continuousOn_Li (by norm_num)).comp continuous_psi.continuousOn hψ
+-  have c5 : ContinuousOn (fun t ↦ Li 3 (phi t)) (Icc 0 1) :=
+-    (Dilog.continuousOn_Li (by norm_num)).comp continuousOn_phi hφ
+-  exact ((((continuousOn_const.mul c1).sub ((continuousOn_const.mul c2).mul c3)).add
+-    (continuousOn_const.mul c5)).add (continuousOn_const.mul c4)).sub
+-    (((c2.add continuousOn_const).pow 3).div_const 3)
+-
+ /-! ### The integral -/
+
+-/-- `∫₀¹ log²(1 + x)/(1 + x²) dx = Im (primM 1 - primM 0)`. -/
+-public theorem integral_log_one_add_sq_div_one_add_sq_eq :
+-    ∫ x in (0 : ℝ)..1, Real.log (1 + x) ^ 2 / (1 + x ^ 2) = (primM 1 - primM 0).im := by
+-  have hcont : ContinuousOn (fun t ↦ (primM t).im) (Icc 0 1) :=
+-    Complex.continuous_im.comp_continuousOn continuousOn_primM
+-  have hint : IntervalIntegrable (fun x : ℝ ↦ Real.log (1 + x) ^ 2 / (1 + x ^ 2)) volume 0 1 := by
+-    refine ContinuousOn.intervalIntegrable ?_
+-    rw [uIcc_of_le zero_le_one]
+-    exact (continuousOn_log_one_add.pow 2).div (by fun_prop) fun t _ ↦ by positivity
+-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one hcont
+-    (fun _ hx ↦ hasDerivAt_im_primM hx.1 hx.2) hint, Complex.sub_im]
+-
+-/-- `Im (primM 1 - primM 0) = 7π³/64 + (3π/16) log² 2 - 2 G log 2 - 4 Im Li₃((1+i)/2)`. -/
+-public theorem im_primM_one_sub_primM_zero :
+-    (primM 1 - primM 0).im = 7 * π ^ 3 / 64 + 3 * π / 16 * Real.log 2 ^ 2 - 2 * G * Real.log 2
+-      - 4 * (Li 3 ((1 + Complex.I) / 2)).im := by
+-  have h2 : (1 : ℝ) + 1 = 2 := by norm_num
+-  simp only [primM, psi_one, psi_zero, phi_one, phi_zero, add_zero, h2, Real.log_one,
+-    Complex.ofReal_zero, zero_add, mul_zero, zero_mul, sub_zero]
+-  rw [Complex.log_I, log_one_add_I_div_two, log_one_sub_I_div_two]
+-  simp only [Complex.sub_im, Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.sub_re,
+-    Complex.add_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, pow_succ,
+-    pow_zero, one_mul, Complex.div_ofNat_im, Complex.div_ofNat_re, Complex.re_ofNat,
+-    Complex.im_ofNat, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub, mul_one]
+-  rw [im_Li_two_I, im_Li_three_I, im_Li_three_neg_I, im_Li_three_one_sub_I_div_two]
+-  ring
+-
+-/-- `∫₀¹ log²(1 + x)/(1 + x²) dx = 7π³/64 + (3π/16) log² 2 - 2 G log 2 - 4 Im Li₃((1+i)/2)`. -/
+-public theorem integral_log_one_add_sq_div_one_add_sq :
+-    ∫ x in (0 : ℝ)..1, Real.log (1 + x) ^ 2 / (1 + x ^ 2) =
+-      7 * π ^ 3 / 64 + 3 * π / 16 * Real.log 2 ^ 2 - 2 * G * Real.log 2
+-        - 4 * (Li 3 ((1 + Complex.I) / 2)).im := by
+-  rw [integral_log_one_add_sq_div_one_add_sq_eq, im_primM_one_sub_primM_zero]
+-
+ end LeanPolyLog.Trilog
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/TrilogLogSubLogSq.lean b/LeanPool/PolylogIntegrals/Lemmas/TrilogLogSubLogSq.lean
+index b160d9e..516fb92 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/TrilogLogSubLogSq.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/TrilogLogSubLogSq.lean
+@@ -43,291 +43,12 @@ namespace LeanPolyLog.Trilog
+
+ /-! ### The point `χ(x)` -/
+
+-/-- `χ(x) = x (1 - i)/(1 + x)`. -/
+-@[expose] public noncomputable def chi (x : ℝ) : ℂ := ((x / (1 + x) : ℝ) : ℂ) * (1 - Complex.I)
+-
+-public theorem chi_re (x : ℝ) : (chi x).re = x / (1 + x) := by
+-  rw [chi, Complex.re_ofReal_mul]
+-  simp
+-
+-/-- `|χ(x)|² = 2 (x/(1 + x))²`. -/
+-public theorem normSq_chi (x : ℝ) : Complex.normSq (chi x) = 2 * (x / (1 + x)) ^ 2 := by
+-  rw [chi, Complex.normSq_mul, Complex.normSq_ofReal, Complex.normSq_apply]
+-  simp
+-  ring
+-
+-/-- On `[0, 1]`, `|χ(x)| ≤ 1/√2 < 3/4`. -/
+-public theorem norm_chi_le {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) : ‖chi x‖ ≤ 3 / 4 := by
+-  rw [← sq_le_sq₀ (norm_nonneg _) (by norm_num), Complex.sq_norm, normSq_chi]
+-  have h1 : 0 < 1 + x := by linarith [hx.1]
+-  have h2 : x / (1 + x) ≤ 1 / 2 := by
+-    rw [div_le_iff₀ h1]
+-    linarith [hx.2]
+-  have h3 : 0 ≤ x / (1 + x) := div_nonneg hx.1 h1.le
+-  nlinarith
+-
+-public theorem norm_chi_lt_one {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) : ‖chi x‖ < 1 :=
+-  (norm_chi_le hx).trans_lt (by norm_num)
+-
+-public theorem chi_ne_zero {x : ℝ} (hx : 0 < x) : chi x ≠ 0 :=
+-  mul_ne_zero (Complex.ofReal_ne_zero.2 (div_pos hx (by linarith)).ne') one_sub_I_ne_zero
+-
+-/-- For `x ≥ 0`, `Re (1 - χ(x)) = 1/(1 + x) > 0`. -/
+-public theorem one_sub_chi_mem_slitPlane {x : ℝ} (hx : 0 ≤ x) : 1 - chi x ∈ Complex.slitPlane := by
+-  refine Complex.mem_slitPlane_iff.2 (Or.inl ?_)
+-  rw [Complex.sub_re, Complex.one_re, chi_re, sub_pos, div_lt_one (by linarith)]
+-  linarith
+-
+-public theorem one_add_mul_I_ne_zero (x : ℝ) : 1 + (x : ℂ) * Complex.I ≠ 0 := by
+-  intro h
+-  simpa using congrArg Complex.re h
+-
+-/-- `1 - χ(x) = (1 + x i)/(1 + x)`. -/
+-public theorem one_sub_chi {x : ℝ} (hx : 0 ≤ x) : 1 - chi x = (1 + x * Complex.I) / (1 + x) := by
+-  have h1 : (1 : ℂ) + x ≠ 0 := by exact_mod_cast (by linarith : (1 : ℝ) + x ≠ 0)
+-  rw [chi]
+-  push_cast
+-  field_simp
+-  ring
+-
+-public theorem chi_zero : chi 0 = 0 := by
+-  simp [chi]
+-
+-public theorem chi_one : chi 1 = (1 - Complex.I) / 2 := by
+-  rw [chi]
+-  push_cast
+-  ring
+-
+ /-! ### Derivatives -/
+
+-public theorem hasDerivAt_chi {x : ℝ} (hx : 0 ≤ x) :
+-    HasDerivAt chi (((1 / (1 + x) ^ 2 : ℝ) : ℂ) * (1 - Complex.I)) x := by
+-  have h1 : 1 + x ≠ 0 := by linarith
+-  have h := ((hasDerivAt_id x).div ((hasDerivAt_id x).const_add 1) h1).ofReal_comp.mul_const
+-    (1 - Complex.I)
+-  refine h.congr_deriv ?_
+-  congr 2
+-  simp only [id]
+-  field_simp
+-  ring
+-
+-/-- `χ'/χ = 1/x - 1/(1 + x)`. -/
+-public theorem deriv_chi_div_chi {x : ℝ} (hx : 0 < x) :
+-    ((1 / (1 + x) ^ 2 : ℝ) : ℂ) * (1 - Complex.I) / chi x =
+-      ((1 / x - 1 / (1 + x) : ℝ) : ℂ) := by
+-  have h1 : 1 + x ≠ 0 := by linarith
+-  rw [chi, mul_div_mul_right _ _ one_sub_I_ne_zero, ← Complex.ofReal_div]
+-  congr 1
+-  field_simp
+-  ring
+-
+-/-- `-χ'/(1 - χ) = 1/(x - i) - 1/(x + 1)`. -/
+-public theorem neg_deriv_chi_div_one_sub_chi {x : ℝ} (hx : 0 ≤ x) :
+-    -(((1 / (1 + x) ^ 2 : ℝ) : ℂ) * (1 - Complex.I)) / (1 - chi x) =
+-      1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1) := by
+-  have h1 : (1 : ℂ) + x ≠ 0 := by exact_mod_cast (by linarith : (1 : ℝ) + x ≠ 0)
+-  have h1' : (x : ℂ) + 1 ≠ 0 := by rwa [add_comm]
+-  have h2 := ofReal_sub_I_ne_zero x
+-  have h3 := one_add_mul_I_ne_zero x
+-  rw [one_sub_chi hx]
+-  push_cast
+-  field_simp
+-  linear_combination (-((x : ℂ) + 1) * (1 + x)) * Complex.I_sq
+-
+ /-! ### The primitive -/
+
+-/-- A primitive of `L(x)² (1/(x - i) - 1/(x + 1))` on `(0, 1)`, with `L(x) = log x - log(1 + x)`:
+-`L² log(1 - χ) + 2 L Li₂(χ) - 2 Li₃(χ)`. -/
+-@[expose] public noncomputable def primJ (x : ℝ) : ℂ :=
+-  ((Real.log x - Real.log (1 + x) : ℝ) : ℂ) ^ 2 * Complex.log (1 - chi x)
+-    + 2 * ((Real.log x - Real.log (1 + x) : ℝ) : ℂ) * Li 2 (chi x) - 2 * Li 3 (chi x)
+-
+-/-- On `(0, 1)`, `primJ' = L² (1/(x - i) - 1/(x + 1))`. -/
+-public theorem hasDerivAt_primJ {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+-    HasDerivAt primJ (((Real.log x - Real.log (1 + x) : ℝ) : ℂ) ^ 2 *
+-      (1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1))) x := by
+-  have hxI : x ∈ Icc (0 : ℝ) 1 := ⟨hx0.le, hx1.le⟩
+-  have hχn := norm_chi_lt_one hxI
+-  have hχ0 := chi_ne_zero hx0
+-  have hχ := hasDerivAt_chi hx0.le
+-  have hw := deriv_chi_div_chi hx0
+-  have huv := neg_deriv_chi_div_one_sub_chi hx0.le
+-  have dL : HasDerivAt (fun t : ℝ ↦ ((Real.log t - Real.log (1 + t) : ℝ) : ℂ))
+-      ((1 / x - 1 / (1 + x) : ℝ) : ℂ) x := by
+-    have := ((hasDerivAt_log hx0.ne').sub
+-      (((hasDerivAt_id x).const_add 1).log (by simp; linarith))).ofReal_comp
+-    refine this.congr_deriv ?_
+-    simp only [id]
+-    push_cast
+-    ring
+-  have dlog : HasDerivAt (fun t ↦ Complex.log (1 - chi t))
+-      (1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1)) x := by
+-    have := (hχ.const_sub 1).clog_real (one_sub_chi_mem_slitPlane hx0.le)
+-    rwa [huv] at this
+-  have d2 : HasDerivAt (fun t ↦ Li 2 (chi t))
+-      (-Complex.log (1 - chi x) * ((1 / x - 1 / (1 + x) : ℝ) : ℂ)) x := by
+-    refine ((Dilog.hasDerivAt_Li_two hχn hχ0).comp x hχ).congr_deriv ?_
+-    rw [← hw]
+-    ring
+-  have d3 : HasDerivAt (fun t ↦ Li 3 (chi t))
+-      (Li 2 (chi x) * ((1 / x - 1 / (1 + x) : ℝ) : ℂ)) x := by
+-    refine ((Dilog.hasDerivAt_Li_succ 2 hχn hχ0).comp x hχ).congr_deriv ?_
+-    rw [← hw]
+-    ring
+-  have h := (((dL.pow 2).mul dlog).add ((dL.const_mul 2).mul d2)).sub (d3.const_mul 2)
+-  refine h.congr_deriv ?_
+-  simp only [Nat.add_one_sub_one, Pi.pow_apply]
+-  ring
+-
+-/-- `Im (a (1/(x - i) - 1/(x + 1))) = a/(1 + x²)` for real `a` and `x`. -/
+-public theorem im_ofReal_mul_sub (a x : ℝ) :
+-    ((a : ℂ) * (1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1))).im = a / (1 + x ^ 2) := by
+-  have : (a : ℂ) * (1 / ((x : ℂ) - Complex.I) - 1 / ((x : ℂ) + 1)) =
+-      (a : ℂ) / ((x : ℂ) - Complex.I) - ((a / (x + 1) : ℝ) : ℂ) := by
+-    push_cast
+-    ring
+-  rw [this, Complex.sub_im, im_ofReal_div_sub_I, Complex.ofReal_im, sub_zero]
+-
+-/-- On `(0, 1)`, `(Im primJ)' = (log x - log(1 + x))²/(1 + x²)`. -/
+-public theorem hasDerivAt_im_primJ {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+-    HasDerivAt (fun t ↦ (primJ t).im)
+-      ((Real.log x - Real.log (1 + x)) ^ 2 / (1 + x ^ 2)) x := by
+-  rw [← im_ofReal_mul_sub, Complex.ofReal_pow]
+-  have C : HasFDerivAt Complex.im Complex.imCLM (primJ x) := Complex.imCLM.hasFDerivAt
+-  simpa using! C.comp_hasDerivAt x (hasDerivAt_primJ hx0 hx1)
+-
+ /-! ### Continuity of the primitive at `0` -/
+
+-/-- `Li_s(z) = z ∑ zⁿ/(n+1)^s`. -/
+-public theorem Li_eq_mul_tsum (s : ℕ) (z : ℂ) :
+-    Li s z = z * ∑' n : ℕ, z ^ n / ((n + 1 : ℂ) ^ s) := by
+-  rcases eq_or_ne z 0 with rfl | hz
+-  · simp
+-  · rw [Dilog.tsum_pow_div_pow_eq_div s hz, mul_div_cancel₀ _ hz]
+-    rfl
+-
+-/-- For `0 ≤ r < 1`, `z ↦ ∑ zⁿ/(n+1)^s` is continuous on the closed ball of radius `r`
+-(Weierstrass M-test with `rⁿ`). -/
+-public theorem continuousOn_tsum_pow_div_succ_pow (s : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+-    ContinuousOn (fun z : ℂ ↦ ∑' n : ℕ, z ^ n / ((n + 1 : ℂ) ^ s)) (Metric.closedBall 0 r) := by
+-  refine continuousOn_tsum (u := fun n ↦ r ^ n) (fun n ↦ by fun_prop)
+-    (summable_geometric_of_lt_one hr0 hr1) fun n z hz ↦ ?_
+-  have hn : ‖(n + 1 : ℂ)‖ = (n : ℝ) + 1 := by
+-    exact_mod_cast RCLike.norm_natCast (K := ℂ) (n + 1)
+-  rw [norm_div, norm_pow, norm_pow, hn]
+-  calc ‖z‖ ^ n / ((n : ℝ) + 1) ^ s ≤ ‖z‖ ^ n :=
+-        div_le_self (by positivity) (one_le_pow₀ (by linarith [n.cast_nonneg (α := ℝ)]))
+-    _ ≤ r ^ n := pow_le_pow_left₀ (norm_nonneg z) (mem_closedBall_zero_iff.1 hz) n
+-
+-/-- `x ↦ x (log x - log(1 + x))` is continuous on `[0, 1]`. -/
+-public theorem continuousOn_mul_log_sub_log :
+-    ContinuousOn (fun t : ℝ ↦ t * (Real.log t - Real.log (1 + t))) (Icc 0 1) := by
+-  have h1 : ContinuousOn (fun t : ℝ ↦ t * Real.log t) (Icc 0 1) := continuous_mul_log.continuousOn
+-  have h2 : ContinuousOn (fun t : ℝ ↦ t * Real.log (1 + t)) (Icc 0 1) :=
+-    continuousOn_id.mul continuousOn_log_one_add
+-  refine (h1.sub h2).congr fun t _ ↦ ?_
+-  simp only [Pi.sub_apply]
+-  ring
+-
+-/-- `x ↦ x (log x - log(1 + x))²` is continuous on `[0, 1]`. -/
+-public theorem continuousOn_mul_log_sub_log_sq :
+-    ContinuousOn (fun t : ℝ ↦ t * (Real.log t - Real.log (1 + t)) ^ 2) (Icc 0 1) := by
+-  have h1 : ContinuousOn (fun t : ℝ ↦ t * Real.log t ^ 2) (Icc 0 1) :=
+-    Arctan.continuousOn_mul_log_sq.mono Icc_subset_Ici_self
+-  have h2 : ContinuousOn (fun t : ℝ ↦ 2 * (t * Real.log t) * Real.log (1 + t)) (Icc 0 1) :=
+-    (continuousOn_const.mul continuous_mul_log.continuousOn).mul continuousOn_log_one_add
+-  have h3 : ContinuousOn (fun t : ℝ ↦ t * Real.log (1 + t) ^ 2) (Icc 0 1) :=
+-    continuousOn_id.mul (continuousOn_log_one_add.pow 2)
+-  refine ((h1.sub h2).add h3).congr fun t _ ↦ ?_
+-  simp only [Pi.add_apply, Pi.sub_apply]
+-  ring
+-
+-public theorem continuousOn_chi : ContinuousOn chi (Icc 0 1) := by
+-  refine ContinuousOn.mul ?_ continuousOn_const
+-  exact Complex.continuous_ofReal.comp_continuousOn
+-    (continuousOn_id.div (by fun_prop) fun t ht ↦ (by linarith [ht.1] : (0 : ℝ) < 1 + t).ne')
+-
+-/-- `primJ` is continuous on `[0, 1]`. On `[0, 1]` it equals
+-`-(x L²/(1 + x)) (1 - i) S₁(χ) + 2 (x L/(1 + x)) (1 - i) S₂(χ) - 2 Li₃(χ)` with
+-`S_s(z) = ∑ zⁿ/(n+1)^s`, and each factor is continuous there. -/
+-public theorem continuousOn_primJ : ContinuousOn primJ (Icc 0 1) := by
+-  have hχ : MapsTo chi (Icc (0 : ℝ) 1) (Metric.closedBall 0 (3 / 4)) := fun t ht ↦
+-    mem_closedBall_zero_iff.2 (norm_chi_le ht)
+-  have hχ1 : MapsTo chi (Icc (0 : ℝ) 1) (Metric.closedBall 0 1) := fun t ht ↦
+-    mem_closedBall_zero_iff.2 ((norm_chi_le ht).trans (by norm_num))
+-  have c1 := (continuousOn_tsum_pow_div_succ_pow 1 (by norm_num) (by norm_num)).comp
+-    continuousOn_chi hχ
+-  have c2 := (continuousOn_tsum_pow_div_succ_pow 2 (by norm_num) (by norm_num)).comp
+-    continuousOn_chi hχ
+-  have c3 := (Dilog.continuousOn_Li (s := 3) (by norm_num)).comp continuousOn_chi hχ1
+-  have hne : ∀ t ∈ Icc (0 : ℝ) 1, 1 + t ≠ 0 := fun t ht ↦
+-    (by linarith [ht.1] : (0 : ℝ) < 1 + t).ne'
+-  have cA : ContinuousOn
+-      (fun t : ℝ ↦ ((t * (Real.log t - Real.log (1 + t)) ^ 2 / (1 + t) : ℝ) : ℂ)) (Icc 0 1) :=
+-    Complex.continuous_ofReal.comp_continuousOn
+-      (continuousOn_mul_log_sub_log_sq.div (by fun_prop) hne)
+-  have cB : ContinuousOn
+-      (fun t : ℝ ↦ ((t * (Real.log t - Real.log (1 + t)) / (1 + t) : ℝ) : ℂ)) (Icc 0 1) :=
+-    Complex.continuous_ofReal.comp_continuousOn
+-      (continuousOn_mul_log_sub_log.div (by fun_prop) hne)
+-  have hF : ContinuousOn (fun t : ℝ ↦
+-      -(((t * (Real.log t - Real.log (1 + t)) ^ 2 / (1 + t) : ℝ) : ℂ) * (1 - Complex.I) *
+-          ∑' n : ℕ, chi t ^ n / ((n + 1 : ℂ) ^ 1)) +
+-        2 * ((t * (Real.log t - Real.log (1 + t)) / (1 + t) : ℝ) : ℂ) * (1 - Complex.I) *
+-          ∑' n : ℕ, chi t ^ n / ((n + 1 : ℂ) ^ 2) - 2 * Li 3 (chi t)) (Icc 0 1) :=
+-    (((cA.mul continuousOn_const).mul c1).neg.add
+-      (((continuousOn_const.mul cB).mul continuousOn_const).mul c2)).sub
+-      (continuousOn_const.mul c3)
+-  refine hF.congr fun t ht ↦ ?_
+-  have hlog : Complex.log (1 - chi t) =
+-      -(chi t * ∑' n : ℕ, chi t ^ n / ((n + 1 : ℂ) ^ 1)) := by
+-    rw [← Li_eq_mul_tsum, Dilog.Li_one (norm_chi_lt_one ht), neg_neg]
+-  simp only [primJ, hlog, Li_eq_mul_tsum 2 (chi t)]
+-  rw [chi]
+-  push_cast
+-  ring
+-
+ /-! ### The integral -/
+
+-/-- `(log x - log(1 + x))²/(1 + x²)` is integrable on `[0, 1]`: it is the nonnegative derivative
+-of the continuous function `Im primJ`. -/
+-public theorem intervalIntegrable_log_sub_log_sq_div_one_add_sq :
+-    IntervalIntegrable (fun x : ℝ ↦ (Real.log x - Real.log (1 + x)) ^ 2 / (1 + x ^ 2))
+-      volume 0 1 := by
+-  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
+-  exact intervalIntegral.integrableOn_deriv_of_nonneg
+-    (Complex.continuous_im.comp_continuousOn continuousOn_primJ)
+-    (fun _ hx ↦ hasDerivAt_im_primJ hx.1 hx.2) fun _ _ ↦ by positivity
+-
+-/-- `∫₀¹ (log x - log(1 + x))²/(1 + x²) dx = Im primJ 1 - Im primJ 0`. -/
+-public theorem integral_log_sub_log_sq_div_one_add_sq_eq :
+-    ∫ x in (0 : ℝ)..1, (Real.log x - Real.log (1 + x)) ^ 2 / (1 + x ^ 2) =
+-      (primJ 1).im - (primJ 0).im :=
+-  intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one
+-    (Complex.continuous_im.comp_continuousOn continuousOn_primJ)
+-    (fun _ hx ↦ hasDerivAt_im_primJ hx.1 hx.2) intervalIntegrable_log_sub_log_sq_div_one_add_sq
+-
+-public theorem primJ_zero : primJ 0 = 0 := by
+-  simp [primJ, chi_zero]
+-
+-/-- `Im primJ 1 = 2 G log 2 + 2 Im Li₃((1+i)/2)`. -/
+-public theorem im_primJ_one :
+-    (primJ 1).im = 2 * G * Real.log 2 + 2 * (Li 3 ((1 + Complex.I) / 2)).im := by
+-  have h1 : 1 - (1 - Complex.I) / 2 = (1 + Complex.I) / 2 := by ring
+-  have h2 : (1 : ℝ) + 1 = 2 := by norm_num
+-  simp only [primJ, chi_one, h1, h2, Real.log_one, zero_sub]
+-  rw [log_one_add_I_div_two]
+-  simp only [Complex.sub_im, Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.add_re,
+-    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, pow_succ, pow_zero, one_mul,
+-    Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, add_zero, zero_add, sub_zero, mul_one]
+-  rw [im_Li_two_one_sub_I_div_two, im_Li_three_one_sub_I_div_two]
+-  ring
+-
+-/-- `∫₀¹ (log x - log(1 + x))²/(1 + x²) dx = 2 G log 2 + 2 Im Li₃((1+i)/2)`. -/
+-public theorem integral_log_sub_log_sq_div_one_add_sq :
+-    ∫ x in (0 : ℝ)..1, (Real.log x - Real.log (1 + x)) ^ 2 / (1 + x ^ 2) =
+-      2 * G * Real.log 2 + 2 * (Li 3 ((1 + Complex.I) / 2)).im := by
+-  rw [integral_log_sub_log_sq_div_one_add_sq_eq, im_primJ_one, primJ_zero, Complex.zero_im,
+-    sub_zero]
+-
+ end LeanPolyLog.Trilog
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/TrilogValues.lean b/LeanPool/PolylogIntegrals/Lemmas/TrilogValues.lean
+index 2db2d37..3a370af 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/TrilogValues.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/TrilogValues.lean
+@@ -43,126 +43,10 @@ namespace LeanPolyLog.Trilog
+
+ /-! ### Conjugation -/
+
+-/-- `Li_s(conj z) = conj (Li_s(z))`. -/
+-public theorem Li_conj (s : ℕ) (z : ℂ) : Li s (conj z) = conj (Li s z) := by
+-  unfold Li
+-  rw [Complex.conj_tsum]
+-  congr 1
+-  funext n
+-  simp
+-
+ /-! ### Values of `Li₃` and `Li₂` -/
+
+-/-- `Im Li₃(i) = β(3) = π³/32`. -/
+-public theorem im_Li_three_I : (Li 3 Complex.I).im = π ^ 3 / 32 := by
+-  set f : ℕ → ℝ := fun n ↦ (Complex.I ^ (n + 1) / ((n : ℂ) + 1) ^ 3).im with hf
+-  have h : HasSum f (Li 3 Complex.I).im :=
+-    Complex.hasSum_im (Dilog.hasSum_Li (s := 3) (by norm_num) (z := Complex.I) (by simp))
+-  have he : HasSum (fun k ↦ f (2 * k)) (π ^ 3 / 32) := by
+-    convert Arctan.hasSum_beta_three using 1
+-    funext k
+-    simp only [hf]
+-    rw [pow_succ, pow_mul, Complex.I_sq]
+-    have : ((-1 : ℂ) ^ k * Complex.I / (((2 * k : ℕ) : ℂ) + 1) ^ 3) =
+-        (((-1 : ℝ) ^ k / (2 * (k : ℝ) + 1) ^ 3 : ℝ) : ℂ) * Complex.I := by
+-      push_cast
+-      ring
+-    rw [this, Complex.mul_I_im, Complex.ofReal_re]
+-  have ho : HasSum (fun k ↦ f (2 * k + 1)) 0 := by
+-    convert hasSum_zero with k
+-    simp only [hf]
+-    rw [show 2 * k + 1 + 1 = 2 * (k + 1) by ring, pow_mul, Complex.I_sq]
+-    have : ((-1 : ℂ) ^ (k + 1) / (((2 * k + 1 : ℕ) : ℂ) + 1) ^ 3) =
+-        (((-1 : ℝ) ^ (k + 1) / (2 * (k : ℝ) + 2) ^ 3 : ℝ) : ℂ) := by
+-      push_cast
+-      ring
+-    rw [this, Complex.ofReal_im]
+-  have h2 := he.even_add_odd ho
+-  rw [add_zero] at h2
+-  exact h.unique h2
+-
+-/-- `Im Li₃(-i) = -π³/32`. -/
+-public theorem im_Li_three_neg_I : (Li 3 (-Complex.I)).im = -(π ^ 3 / 32) := by
+-  rw [← Complex.conj_I, Li_conj, Complex.conj_im, im_Li_three_I]
+-
+-/-- `Im Li₃((1-i)/2) = -Im Li₃((1+i)/2)`. -/
+-public theorem im_Li_three_one_sub_I_div_two :
+-    (Li 3 ((1 - Complex.I) / 2)).im = -(Li 3 ((1 + Complex.I) / 2)).im := by
+-  have h : (1 - Complex.I) / 2 = conj ((1 + Complex.I) / 2) := by
+-    simp only [map_div₀, map_add, map_one, Complex.conj_I, map_ofNat]
+-    ring
+-  rw [h, Li_conj, Complex.conj_im]
+-
+-/-- `1 - i ≠ 0`. -/
+-public theorem one_sub_I_ne_zero : (1 : ℂ) - Complex.I ≠ 0 := by
+-  intro h
+-  simpa using congrArg Complex.re h
+-
+-/-- `(1-i)/2 = 1/(1+i)`. -/
+-public theorem one_sub_I_div_two : (1 - Complex.I) / 2 = 1 / (1 + Complex.I) := by
+-  have h1 : (1 : ℂ) + Complex.I ≠ 0 := by
+-    intro h
+-    simpa using congrArg Complex.re h
+-  field_simp
+-  linear_combination -Complex.I_sq
+-
+-/-- `Im Li₂((1-i)/2) = (π/8) log 2 - G` (A002). -/
+-public theorem im_Li_two_one_sub_I_div_two :
+-    (Li 2 ((1 - Complex.I) / 2)).im = π / 8 * Real.log 2 - G := by
+-  rw [one_sub_I_div_two, Proofs.A002]
+-  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re,
+-    Complex.I_im]
+-  ring
+-
+-/-- `Im Li₂(i) = G` (A001). -/
+-public theorem im_Li_two_I : (Li 2 Complex.I).im = G := by
+-  rw [Proofs.A001]
+-  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re,
+-    Complex.I_im]
+-  ring
+-
+ /-! ### Values of `log` -/
+
+-/-- `log((1-i)/2) = -½ log 2 - (π/4) i`. -/
+-public theorem log_one_sub_I_div_two :
+-    Complex.log ((1 - Complex.I) / 2) =
+-      ((-(Real.log 2 / 2) : ℝ) : ℂ) - ((π / 4 : ℝ) : ℂ) * Complex.I := by
+-  rw [show (1 - Complex.I) / 2 = ((1 / 2 : ℝ) : ℂ) * (1 - Complex.I) by push_cast; ring,
+-    Complex.log_ofReal_mul (by norm_num) one_sub_I_ne_zero, Dilog.log_one_sub_I, one_div,
+-    Real.log_inv]
+-  push_cast
+-  ring
+-
+-/-- `log((1+i)/2) = -½ log 2 + (π/4) i`. -/
+-public theorem log_one_add_I_div_two :
+-    Complex.log ((1 + Complex.I) / 2) =
+-      ((-(Real.log 2 / 2) : ℝ) : ℂ) + ((π / 4 : ℝ) : ℂ) * Complex.I := by
+-  have harg : Complex.arg ((1 - Complex.I) / 2) ≠ π := by
+-    rw [show (1 - Complex.I) / 2 = ((1 / 2 : ℝ) : ℂ) * (1 - Complex.I) by push_cast; ring,
+-      Complex.arg_real_mul _ (by norm_num), Dilog.arg_one_sub_I]
+-    linarith [pi_pos]
+-  have h : (1 + Complex.I) / 2 = conj ((1 - Complex.I) / 2) := by
+-    simp only [map_div₀, map_sub, map_one, Complex.conj_I, map_ofNat, sub_neg_eq_add]
+-  rw [h, Complex.log_conj _ harg, log_one_sub_I_div_two]
+-  simp only [map_sub, map_mul, Complex.conj_ofReal, Complex.conj_I]
+-  ring
+-
+ /-! ### Elementary facts -/
+
+-/-- `x - i ≠ 0` for real `x`. -/
+-public theorem ofReal_sub_I_ne_zero (x : ℝ) : (x : ℂ) - Complex.I ≠ 0 := by
+-  intro h
+-  simpa using congrArg Complex.im h
+-
+-/-- `Im (a/(x - i)) = a/(1 + x²)` for real `a` and `x`. -/
+-public theorem im_ofReal_div_sub_I (a x : ℝ) :
+-    ((a : ℂ) / ((x : ℂ) - Complex.I)).im = a / (1 + x ^ 2) := by
+-  rw [Complex.div_im]
+-  simp [Complex.normSq_apply]
+-  ring
+-
+-/-- `x ↦ log(1 + x)` is continuous on `[0, 1]`. -/
+-public theorem continuousOn_log_one_add : ContinuousOn (fun t : ℝ ↦ Real.log (1 + t)) (Icc 0 1) :=
+-  ContinuousOn.log (by fun_prop) fun t ht ↦ (by linarith [ht.1] : (0 : ℝ) < 1 + t).ne'
+-
+ end LeanPolyLog.Trilog
+diff --git a/LeanPool/PolylogIntegrals/Lemmas/Zeta.lean b/LeanPool/PolylogIntegrals/Lemmas/Zeta.lean
+index 92ce227..d69855b 100644
+--- a/LeanPool/PolylogIntegrals/Lemmas/Zeta.lean
++++ b/LeanPool/PolylogIntegrals/Lemmas/Zeta.lean
+@@ -17,11 +17,4 @@ be used with Mathlib's complex `riemannZeta`.
+
+ namespace LeanPolyLog
+
+-/-- The series definition of Apéry's constant agrees with Mathlib's Riemann zeta function. -/
+-public theorem ofReal_zeta3_eq_riemannZeta_three : (zeta3 : ℂ) = riemannZeta 3 := by
+-  rw [zeta3, Complex.ofReal_tsum,
+-    zeta_eq_tsum_one_div_nat_add_one_cpow (by norm_num : 1 < (3 : ℂ).re)]
+-  simp only [Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_pow,
+-    Complex.ofReal_add, Complex.ofReal_natCast, Complex.cpow_ofNat]
+-
+ end LeanPolyLog
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A001.lean b/LeanPool/PolylogIntegrals/Proofs/A001.lean
+index cfc6106..218dc8c 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A001.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A001.lean
+@@ -21,37 +21,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A001: `Li₂(i) = -π²/48 + iG`. -/
+-public theorem A001 : Li 2 Complex.I = ((-π ^ 2 / 48 : ℝ) : ℂ) + (G : ℂ) * Complex.I := by
+-  -- `h m = iᵐ/m²`, whose `m = 0` term is `1/0 = 0`
+-  set h : ℕ → ℂ := fun m => Complex.I ^ m / (m : ℂ) ^ 2
+-  have he : HasSum (fun k => h (2 * k)) ((-π ^ 2 / 48 : ℝ) : ℂ) := by
+-    rw [← hasSum_nat_add_iff' 1]
+-    convert Complex.hasSum_ofReal.2 (Series.hasSum_eta_two.mul_left (-1 / 4)) using 1
+-    · funext j
+-      simp only [h]
+-      push_cast
+-      rw [pow_mul, Complex.I_sq]
+-      field_simp
+-      ring
+-    · simp [h]
+-      ring
+-  have ho : HasSum (fun k => h (2 * k + 1)) ((G : ℂ) * Complex.I) := by
+-    convert (Complex.hasSum_ofReal.2 Series.hasSum_catalan).mul_right Complex.I using 1
+-    funext k
+-    simp only [h]
+-    push_cast
+-    rw [pow_succ, pow_mul, Complex.I_sq]
+-    ring
+-  have hall := he.even_add_odd ho
+-  rw [← hasSum_nat_add_iff' 1] at hall
+-  simp only [Finset.range_one, Finset.sum_singleton, h, Nat.cast_zero, pow_zero] at hall
+-  unfold Li
+-  convert hall.tsum_eq using 1
+-  · congr 1
+-    funext n
+-    push_cast
+-    ring
+-  · simp
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A002.lean b/LeanPool/PolylogIntegrals/Proofs/A002.lean
+index e96e552..43adc88 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A002.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A002.lean
+@@ -23,23 +23,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A002: `Li₂(1/(1+i)) = 5π²/96 - log²2/8 + i(π log 2 / 8 - G)`. -/
+-public theorem A002 : Li 2 (1 / (1 + Complex.I)) =
+-    ((5 * π ^ 2 / 96 - Real.log 2 ^ 2 / 8 : ℝ) : ℂ)
+-      + ((π / 8 * Real.log 2 - G : ℝ) : ℂ) * Complex.I := by
+-  have hI : (1 : ℂ) / (1 + Complex.I) = Complex.I / (Complex.I - 1) := by
+-    have h1 : (1 : ℂ) + Complex.I ≠ 0 := by
+-      intro h
+-      simpa using congrArg Complex.re h
+-    have h2 : Complex.I - 1 ≠ 0 := by
+-      intro h
+-      simpa using congrArg Complex.re h
+-    rw [div_eq_div_iff h1 h2]
+-    linear_combination -Complex.I_sq
+-  have hL := Dilog.Li_two_add_Li_two_div_sub_one (z := Complex.I) (by simp) (by simp)
+-  rw [A001, Dilog.log_one_sub_I] at hL
+-  rw [hI]
+-  push_cast at hL ⊢
+-  linear_combination hL - ((π : ℂ) ^ 2 / 32) * Complex.I_sq
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A003.lean b/LeanPool/PolylogIntegrals/Proofs/A003.lean
+index 0edcdc5..54fc9a2 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A003.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A003.lean
+@@ -23,28 +23,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A003: `Li₂((√5-1)/2) = π²/10 - log²((1+√5)/2)`. -/
+-public theorem A003 :
+-    Lir 2 ((Real.sqrt 5 - 1) / 2) = π ^ 2 / 10 - Real.log ((1 + Real.sqrt 5) / 2) ^ 2 := by
+-  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+-  have hs2 : 2 < Real.sqrt 5 := by nlinarith [Real.sqrt_nonneg 5]
+-  have hs3 : Real.sqrt 5 < 3 := by nlinarith [Real.sqrt_nonneg 5]
+-  set x := (Real.sqrt 5 - 1) / 2 with hx
+-  have hx0 : 0 < x := by rw [hx]; linarith
+-  have hx1 : x < 1 := by rw [hx]; linarith
+-  -- `x² = 1 - x` and `φ = 1 + x = x⁻¹`
+-  have hsq : 1 - x = x ^ 2 := by rw [hx]; linear_combination -h5 / 4
+-  have hphi : (1 + Real.sqrt 5) / 2 = x⁻¹ :=
+-    eq_inv_of_mul_eq_one_right (by rw [hx]; linear_combination h5 / 4)
+-  have h1x : 1 + x = x⁻¹ := by rw [← hphi, hx]; ring
+-  -- the three identities
+-  have hrefl := Dilog.Lir_two_add_Lir_two_one_sub hx0 hx1
+-  rw [hsq, Real.log_pow] at hrefl
+-  have hdup := Dilog.Lir_two_sq (abs_le.2 ⟨by linarith, hx1.le⟩)
+-  have hlanden := Dilog.Lir_two_neg_add_Lir_two_div hx0.le hx1.le
+-  rw [h1x, div_inv_eq_mul, ← sq, Real.log_inv] at hlanden
+-  rw [hphi, Real.log_inv]
+-  push_cast at hrefl
+-  linear_combination (3 / 5 : ℝ) * hrefl - (1 / 5 : ℝ) * hdup - (2 / 5 : ℝ) * hlanden
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A004.lean b/LeanPool/PolylogIntegrals/Proofs/A004.lean
+index 6124992..d0ca39e 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A004.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A004.lean
+@@ -23,48 +23,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A004 (corrected): `∫₀¹ log(1+x²)/x dx = π²/24`. -/
+-public theorem A004 : ∫ x in (0 : ℝ)..1, Real.log (1 + x ^ 2) / x = π ^ 2 / 24 := by
+-  set F : ℕ → ℝ → ℝ := fun n x => (-1 : ℝ) ^ n / ((n : ℝ) + 1) * x ^ (2 * n + 1)
+-  have hint : ∀ n, MeasureTheory.Integrable (F n)
+-      (MeasureTheory.volume.restrict (Set.Ioc (0 : ℝ) 1)) := fun n =>
+-    (by fun_prop : Continuous (F n)).integrableOn_Ioc
+-  have hval : ∀ n : ℕ,
+-      ∫ x in Set.Ioc (0 : ℝ) 1, F n x = (-1 : ℝ) ^ n / ((n : ℝ) + 1) ^ 2 / 2 := by
+-    intro n
+-    rw [← intervalIntegral.integral_of_le zero_le_one, intervalIntegral.integral_const_mul,
+-      integral_pow]
+-    push_cast
+-    field_simp
+-    ring
+-  have hnorm : ∀ n : ℕ, ∫ x in Set.Ioc (0 : ℝ) 1, ‖F n x‖ = 1 / ((n : ℝ) + 1) ^ 2 / 2 := by
+-    intro n
+-    rw [← intervalIntegral.integral_of_le zero_le_one]
+-    have h : Set.EqOn (fun x => ‖F n x‖) (fun x => 1 / ((n : ℝ) + 1) * x ^ (2 * n + 1))
+-        (Set.uIcc 0 1) := by
+-      intro x hx
+-      rw [Set.uIcc_of_le zero_le_one] at hx
+-      simp only [F, norm_mul, norm_div, norm_pow, norm_neg, norm_one, one_pow, Real.norm_eq_abs,
+-        abs_of_nonneg hx.1]
+-      rw [abs_of_pos (by positivity : (0 : ℝ) < n + 1)]
+-    rw [intervalIntegral.integral_congr h, intervalIntegral.integral_const_mul, integral_pow]
+-    push_cast
+-    field_simp
+-    ring
+-  have hsum := MeasureTheory.hasSum_integral_of_summable_integral_norm hint (by
+-    simp_rw [hnorm]
+-    exact ((summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 one_lt_two)).div_const 2
+-      |>.congr fun n => by push_cast; ring)
+-  simp_rw [hval] at hsum
+-  have heq : ∫ x in Set.Ioc (0 : ℝ) 1, ∑' n, F n x =
+-      ∫ x in (0 : ℝ)..1, Real.log (1 + x ^ 2) / x := by
+-    rw [intervalIntegral.integral_of_le zero_le_one, MeasureTheory.integral_Ioc_eq_integral_Ioo,
+-      MeasureTheory.integral_Ioc_eq_integral_Ioo]
+-    exact MeasureTheory.setIntegral_congr_fun measurableSet_Ioo fun x hx =>
+-      (Series.hasSum_log_one_add_sq_div hx).tsum_eq
+-  rw [heq] at hsum
+-  refine hsum.unique ?_
+-  convert Series.hasSum_eta_two.div_const 2 using 1
+-  ring
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A005.lean b/LeanPool/PolylogIntegrals/Proofs/A005.lean
+index 4381f99..5f7375b 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A005.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A005.lean
+@@ -23,69 +23,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- The antiderivative `H(x) = -log²(1+x²)/(2x²) - log²(1+x²)/2` used for A005. -/
+-private noncomputable def antiderivA005 (x : ℝ) : ℝ :=
+-  -(Real.log (1 + x ^ 2) ^ 2 / (2 * x ^ 2)) - Real.log (1 + x ^ 2) ^ 2 / 2
+-
+-private theorem continuous_antiderivA005 : Continuous antiderivA005 := by
+-  have hc : Continuous fun x : ℝ => Real.log (1 + x ^ 2) ^ 2 / (2 * x ^ 2) := by
+-    refine Series.continuous_of_norm_le_of_tendsto_zero (g := fun x => x ^ 2 / 2)
+-      (fun x hx => ?_) (by simp) (fun x => ?_) ?_
+-    · have h1 : (1 : ℝ) + x ^ 2 ≠ 0 := by positivity
+-      have h2 : 2 * x ^ 2 ≠ 0 := by positivity
+-      fun_prop (disch := assumption)
+-    · rcases eq_or_ne x 0 with rfl | hx
+-      · simp
+-      have hL0 := Series.log_one_add_sq_nonneg x
+-      have hx2 : 0 < 2 * x ^ 2 := by positivity
+-      rw [Real.norm_eq_abs, abs_div, abs_of_nonneg (by positivity), abs_of_pos hx2,
+-        div_le_iff₀ hx2]
+-      have : Real.log (1 + x ^ 2) ^ 2 ≤ (x ^ 2) ^ 2 :=
+-        pow_le_pow_left₀ hL0 (Series.log_one_add_sq_le_sq x) 2
+-      nlinarith
+-    · have : Continuous fun x : ℝ => x ^ 2 / 2 := by fun_prop
+-      simpa using this.tendsto 0
+-  have hc2 : Continuous fun x : ℝ => Real.log (1 + x ^ 2) ^ 2 / 2 := by
+-    have : ∀ x : ℝ, (1 : ℝ) + x ^ 2 ≠ 0 := fun x => by positivity
+-    fun_prop (disch := exact this _)
+-  exact hc.neg.sub hc2
+-
+-private theorem hasDerivAt_antiderivA005 {x : ℝ} (hx : x ≠ 0) :
+-    HasDerivAt antiderivA005
+-      (Real.log (1 + x ^ 2) ^ 2 / x ^ 3 - 2 * (Real.log (1 + x ^ 2) / x)) x := by
+-  have h1 : (1 : ℝ) + x ^ 2 ≠ 0 := by positivity
+-  have hp : HasDerivAt (fun x : ℝ => 1 + x ^ 2) (2 * x) x := by
+-    simpa using (hasDerivAt_pow 2 x).const_add 1
+-  have hL2 := (hp.log h1).pow 2
+-  have hd : HasDerivAt (fun x : ℝ => 2 * x ^ 2) (2 * (2 * x)) x := by
+-    simpa using (hasDerivAt_pow 2 x).const_mul 2
+-  have hq := (hL2.div hd (by positivity)).neg.sub (hL2.div_const 2)
+-  convert hq using 1
+-  · funext y
+-    simp only [antiderivA005, Pi.sub_apply, Pi.neg_apply, Pi.div_apply, Pi.pow_apply]
+-  · simp only [Pi.pow_apply, Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
+-    field_simp
+-    ring
+-
+-/-- A005: `∫₀¹ log²(1+x²)/x³ dx = π²/12 - log²2`. -/
+-public theorem A005 :
+-    ∫ x in (0 : ℝ)..1, Real.log (1 + x ^ 2) ^ 2 / x ^ 3 = π ^ 2 / 12 - Real.log 2 ^ 2 := by
+-  have hi1 : IntervalIntegrable (fun x : ℝ => Real.log (1 + x ^ 2) ^ 2 / x ^ 3)
+-      MeasureTheory.volume 0 1 :=
+-    Series.continuous_log_one_add_sq_sq_div_cube.intervalIntegrable 0 1
+-  have hi2 : IntervalIntegrable (fun x : ℝ => 2 * (Real.log (1 + x ^ 2) / x))
+-      MeasureTheory.volume 0 1 :=
+-    (continuous_const.mul Series.continuous_log_one_add_sq_div).intervalIntegrable 0 1
+-  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one
+-    continuous_antiderivA005.continuousOn (fun x hx => hasDerivAt_antiderivA005 hx.1.ne')
+-    (hi1.sub hi2)
+-  rw [intervalIntegral.integral_sub hi1 hi2, intervalIntegral.integral_const_mul, A004] at hftc
+-  have h1 : antiderivA005 1 = -Real.log 2 ^ 2 := by
+-    norm_num [antiderivA005]
+-    ring
+-  have h0 : antiderivA005 0 = 0 := by
+-    simp [antiderivA005]
+-  rw [h1, h0] at hftc
+-  linarith
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A006.lean b/LeanPool/PolylogIntegrals/Proofs/A006.lean
+index eff2e76..106fd1f 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A006.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A006.lean
+@@ -23,18 +23,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A006 (first half): `∫₀^{π/4} log cos x dx = G/2 - (π/4) log 2`. -/
+-public theorem A006_cos :
+-    ∫ x in (0 : ℝ)..(π / 4), Real.log (Real.cos x) = G / 2 - π / 4 * Real.log 2 := by
+-  have h₁ := LogTrig.integral_log_sin_add_integral_log_cos
+-  have h₂ := LogTrig.integral_log_cos_sub_integral_log_sin
+-  linarith
+-
+-/-- A006 (second half): `∫₀^{π/4} log sin x dx = -G/2 - (π/4) log 2`. -/
+-public theorem A006_sin :
+-    ∫ x in (0 : ℝ)..(π / 4), Real.log (Real.sin x) = -G / 2 - π / 4 * Real.log 2 := by
+-  have h₁ := LogTrig.integral_log_sin_add_integral_log_cos
+-  have h₂ := LogTrig.integral_log_cos_sub_integral_log_sin
+-  linarith
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A007.lean b/LeanPool/PolylogIntegrals/Proofs/A007.lean
+index 7b27b90..e23702f 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A007.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A007.lean
+@@ -21,32 +21,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A007: `∫₀^{π/4} x log cos x dx = πG/8 - (π²/32) log 2 - (21/128) ζ(3)`. -/
+-public theorem A007 : ∫ x in (0 : ℝ)..(π / 4), x * Real.log (Real.cos x) =
+-    π * G / 8 - π ^ 2 / 32 * Real.log 2 - 21 / 128 * zeta3 := by
+-  have hcos : ∀ x ∈ Set.uIcc (0 : ℝ) (π / 4), 0 < cos x := by
+-    intro x hx
+-    rw [Set.uIcc_of_le (by positivity)] at hx
+-    apply cos_pos_of_mem_Ioo
+-    constructor <;> linarith [hx.1, hx.2, pi_pos]
+-  have heq : Set.EqOn (fun x ↦ x * log (1 + 2 * 1 * cos (2 * x) + 1 ^ 2))
+-      (fun x ↦ 2 * log 2 * x + 2 * (x * log (cos x))) (Set.uIcc 0 (π / 4)) := by
+-    intro x hx
+-    have hc := (hcos x hx).ne'
+-    simp only
+-    rw [cos_two_mul, show 1 + 2 * 1 * (2 * cos x ^ 2 - 1) + (1 : ℝ) ^ 2 = 2 ^ 2 * cos x ^ 2 by ring,
+-      log_mul (by positivity) (pow_ne_zero 2 hc), log_pow, log_pow]
+-    push_cast
+-    ring
+-  have hint1 : IntervalIntegrable (fun x : ℝ ↦ 2 * log 2 * x) MeasureTheory.volume 0 (π / 4) :=
+-    (continuous_const.mul continuous_id).intervalIntegrable _ _
+-  have hint2 : IntervalIntegrable (fun x ↦ 2 * (x * log (cos x))) MeasureTheory.volume 0 (π / 4) :=
+-    (ContinuousOn.intervalIntegrable fun x hx ↦
+-      (continuousAt_id.mul (continuous_cos.continuousAt.log (hcos x hx).ne')).continuousWithinAt
+-      ).const_mul 2
+-  have h := Fourier.integral_mul_log_two_add_two_cos
+-  rw [intervalIntegral.integral_congr heq, intervalIntegral.integral_add hint1 hint2,
+-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, integral_id] at h
+-  linear_combination h / 2
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A008.lean b/LeanPool/PolylogIntegrals/Proofs/A008.lean
+index 2cc891d..7ff1a35 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A008.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A008.lean
+@@ -23,56 +23,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A008: `∫₀^{π/4} x log (1 + tan x) dx = (π²/64) log 2 - πG/8 + 21ζ(3)/64`. -/
+-public theorem A008 : ∫ x in (0 : ℝ)..(π / 4), x * Real.log (1 + Real.tan x) =
+-    π ^ 2 / 64 * Real.log 2 - π * G / 8 + 21 * zeta3 / 64 := by
+-  have hcos : ∀ x ∈ Set.uIcc (0 : ℝ) (π / 4), 0 < cos x := by
+-    intro x hx
+-    rw [Set.uIcc_of_le (by positivity)] at hx
+-    apply cos_pos_of_mem_Ioo
+-    constructor <;> linarith [hx.1, hx.2, pi_pos]
+-  have hcos' : ∀ x ∈ Set.uIcc (0 : ℝ) (π / 4), 0 < cos (π / 4 - x) := by
+-    intro x hx
+-    apply hcos
+-    rw [Set.uIcc_of_le (by positivity)] at hx ⊢
+-    constructor <;> linarith [hx.1, hx.2]
+-  have heq : Set.EqOn (fun x ↦ x * log (1 + tan x))
+-      (fun x ↦ log 2 / 2 * x + (x * log (cos (π / 4 - x)) - x * log (cos x)))
+-      (Set.uIcc 0 (π / 4)) := by
+-    intro x hx
+-    have hc := (hcos x hx).ne'
+-    have h1 : 1 + tan x = √2 * cos (π / 4 - x) / cos x := by
+-      rw [tan_eq_sin_div_cos, cos_sub, cos_pi_div_four, sin_pi_div_four]
+-      field_simp
+-      linear_combination (-(cos x + sin x)) * Real.sq_sqrt (zero_le_two (α := ℝ))
+-    simp only
+-    rw [h1, log_div (by positivity [hcos' x hx]) hc, log_mul (by positivity) (hcos' x hx).ne',
+-      log_sqrt zero_le_two]
+-    ring
+-  have hA : IntervalIntegrable (fun x : ℝ ↦ log 2 / 2 * x) MeasureTheory.volume 0 (π / 4) :=
+-    (continuous_const.mul continuous_id).intervalIntegrable _ _
+-  have hB : IntervalIntegrable (fun x ↦ x * log (cos (π / 4 - x))) MeasureTheory.volume 0
+-      (π / 4) :=
+-    ContinuousOn.intervalIntegrable fun x hx ↦ (continuousAt_id.mul
+-      ((continuous_cos.comp (continuous_const.sub continuous_id)).continuousAt.log
+-        (hcos' x hx).ne')).continuousWithinAt
+-  have hC : IntervalIntegrable (fun x ↦ x * log (cos x)) MeasureTheory.volume 0 (π / 4) :=
+-    ContinuousOn.intervalIntegrable fun x hx ↦
+-      (continuousAt_id.mul (continuous_cos.continuousAt.log (hcos x hx).ne')).continuousWithinAt
+-  have hD : IntervalIntegrable (fun x ↦ log (cos x)) MeasureTheory.volume 0 (π / 4) :=
+-    intervalIntegrable_log_cos
+-  have hsub : ∫ x in (0 : ℝ)..(π / 4), x * log (cos (π / 4 - x)) =
+-      π / 4 * (∫ x in (0 : ℝ)..(π / 4), log (cos x)) -
+-        ∫ x in (0 : ℝ)..(π / 4), x * log (cos x) := by
+-    have h := intervalIntegral.integral_comp_sub_left (a := 0) (b := π / 4)
+-      (fun u ↦ (π / 4 - u) * log (cos u)) (π / 4)
+-    simp only [sub_sub_cancel, sub_self, sub_zero] at h
+-    rw [h]
+-    simp_rw [sub_mul]
+-    rw [intervalIntegral.integral_sub (hD.const_mul _) hC, intervalIntegral.integral_const_mul]
+-  rw [intervalIntegral.integral_congr heq, intervalIntegral.integral_add hA (hB.sub hC),
+-    intervalIntegral.integral_sub hB hC, intervalIntegral.integral_const_mul, integral_id, hsub,
+-    A006_cos, A007]
+-  ring
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A009.lean b/LeanPool/PolylogIntegrals/Proofs/A009.lean
+index 6324251..86f91b0 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A009.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A009.lean
+@@ -31,143 +31,4 @@ open Real MeasureTheory Set Filter Topology
+
+ namespace LeanPolyLog.Proofs
+
+-/-- `x² ≤ (π²/4) sin x` on `[0, π/2]`, from Jordan's inequality `(2/π) x ≤ sin x`. -/
+-public theorem sq_le_mul_sin {x : ℝ} (hx : x ∈ Icc 0 (π / 2)) : x ^ 2 ≤ π ^ 2 / 4 * sin x := by
+-  have hj := mul_le_sin hx.1 hx.2
+-  calc x ^ 2 ≤ π / 2 * x := by nlinarith [hx.1, hx.2]
+-    _ = π ^ 2 / 4 * (2 / π * x) := by field_simp; ring
+-    _ ≤ π ^ 2 / 4 * sin x := by gcongr
+-
+-/-- `x ↦ x² log sin x` is continuous on `[0, π/2]`. At `0` it tends to `0`, because
+-`|x² log sin x| ≤ (π²/4) |sin x log sin x|` there. -/
+-public theorem continuousOn_sq_mul_log_sin :
+-    ContinuousOn (fun x : ℝ ↦ x ^ 2 * log (sin x)) (Icc 0 (π / 2)) := by
+-  intro x hx
+-  rcases eq_or_lt_of_le hx.1 with rfl | hx0
+-  · have hg : Tendsto (fun x ↦ π ^ 2 / 4 * ‖sin x * log (sin x)‖) (𝓝[Icc 0 (π / 2)] 0)
+-        (𝓝 0) := by
+-      have h := ((continuous_mul_log.comp continuous_sin).tendsto 0).norm.const_mul (π ^ 2 / 4)
+-      simp only [Function.comp_apply, sin_zero, log_zero, mul_zero, norm_zero] at h
+-      exact h.mono_left nhdsWithin_le_nhds
+-    rw [ContinuousWithinAt]
+-    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul]
+-    refine squeeze_zero_norm' ?_ hg
+-    filter_upwards [self_mem_nhdsWithin] with y hy
+-    rw [norm_mul, norm_mul, ← mul_assoc]
+-    gcongr
+-    rw [Real.norm_of_nonneg (sq_nonneg y),
+-      Real.norm_of_nonneg (sin_nonneg_of_nonneg_of_le_pi hy.1 (by linarith [hy.2, pi_pos]))]
+-    exact sq_le_mul_sin hy
+-  · have hs : sin x ≠ 0 := (sin_pos_of_pos_of_lt_pi hx0 (by linarith [hx.2, pi_pos])).ne'
+-    exact ((continuousAt_id.pow 2).mul (continuous_sin.continuousAt.log hs)).continuousWithinAt
+-
+-/-- `x² cot x` is integrable on `[0, π/2]`, since it is bounded by `π²/4` there. -/
+-public theorem intervalIntegrable_sq_mul_cot :
+-    IntervalIntegrable (fun x : ℝ ↦ x ^ 2 * cot x) volume 0 (π / 2) := by
+-  have hπ : (0 : ℝ) ≤ π / 2 := by positivity
+-  have hcot : (fun x : ℝ ↦ x ^ 2 * cot x) = fun x ↦ x ^ 2 * (cos x / sin x) := by
+-    ext x
+-    rw [cot_eq_cos_div_sin]
+-  rw [hcot]
+-  refine (intervalIntegrable_const (c := π ^ 2 / 4)).mono_fun' ?_ ?_
+-  · exact (by fun_prop : Measurable fun x : ℝ ↦ x ^ 2 * (cos x / sin x)).aestronglyMeasurable
+-  · rw [uIoc_of_le hπ]
+-    filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx
+-    have hs : 0 < sin x := sin_pos_of_pos_of_lt_pi hx.1 (by linarith [hx.2, pi_pos])
+-    rw [norm_mul, norm_div, Real.norm_of_nonneg (sq_nonneg x), Real.norm_of_nonneg hs.le]
+-    calc x ^ 2 * (‖cos x‖ / sin x) ≤ x ^ 2 * (1 / sin x) := by
+-          gcongr
+-          exact abs_cos_le_one x
+-      _ = x ^ 2 / sin x := by ring
+-      _ ≤ π ^ 2 / 4 := by
+-          rw [div_le_iff₀ hs]
+-          exact sq_le_mul_sin ⟨hx.1.le, hx.2⟩
+-
+-/-- `∫₀^{π/2} x log sin x dx = -(π²/8) log 2 + (7/16) ζ(3)`. -/
+-public theorem integral_mul_log_sin :
+-    ∫ x in (0 : ℝ)..(π / 2), x * log (sin x) = -(π ^ 2 / 8 * log 2) + 7 / 16 * zeta3 := by
+-  set J := ∫ x in (0 : ℝ)..(π / 2), x * log (sin x) with hJ
+-  have hπ : (0 : ℝ) ≤ π / 4 := by positivity
+-  have hcos : ∀ x ∈ uIcc (0 : ℝ) (π / 4), 0 < cos x := by
+-    intro x hx
+-    rw [uIcc_of_le hπ] at hx
+-    apply cos_pos_of_mem_Ioo
+-    constructor <;> linarith [hx.1, hx.2, pi_pos]
+-  have hint : ∀ a b : ℝ, IntervalIntegrable (fun x ↦ x * log (sin x)) volume a b :=
+-    fun _ _ ↦ intervalIntegrable_log_sin.continuousOn_mul continuousOn_id
+-  have hC : IntervalIntegrable (fun x ↦ x * log (cos x)) volume 0 (π / 4) :=
+-    ContinuousOn.intervalIntegrable fun x hx ↦
+-      (continuousAt_id.mul (continuous_cos.continuousAt.log (hcos x hx).ne')).continuousWithinAt
+-  have hD : IntervalIntegrable (fun x ↦ log (cos x)) volume 0 (π / 4) :=
+-    intervalIntegrable_log_cos
+-  -- the upper half `[π/4, π/2]`
+-  have hupper : ∫ x in (π / 4)..(π / 2), x * log (sin x) =
+-      π / 2 * (∫ x in (0 : ℝ)..(π / 4), log (cos x)) -
+-        ∫ x in (0 : ℝ)..(π / 4), x * log (cos x) := by
+-    have h := intervalIntegral.integral_comp_sub_left (a := 0) (b := π / 4)
+-      (fun x ↦ x * log (sin x)) (π / 2)
+-    rw [show π / 2 - π / 4 = π / 4 by ring, sub_zero] at h
+-    rw [← h]
+-    simp_rw [sin_pi_div_two_sub, sub_mul]
+-    rw [intervalIntegral.integral_sub (hD.const_mul _) hC, intervalIntegral.integral_const_mul]
+-  -- the lower half `[0, π/4]`
+-  have heq : EqOn (fun x ↦ x * log (sin x))
+-      (fun x ↦ 1 / 2 * (2 * x * log (sin (2 * x))) - log 2 * x - x * log (cos x))
+-      (uIcc 0 (π / 4)) := by
+-    intro x hx
+-    have hc := (hcos x hx).ne'
+-    rw [uIcc_of_le hπ] at hx
+-    rcases eq_or_lt_of_le hx.1 with rfl | hx0
+-    · simp
+-    have hs : sin x ≠ 0 := (sin_pos_of_pos_of_lt_pi hx0 (by linarith [hx.2, pi_pos])).ne'
+-    simp only
+-    rw [sin_two_mul, log_mul (mul_ne_zero two_ne_zero hs) hc, log_mul two_ne_zero hs]
+-    ring
+-  have hA : IntervalIntegrable (fun x ↦ 1 / 2 * (2 * x * log (sin (2 * x)))) volume 0
+-      (π / 4) := by
+-    have h := (hint 0 (π / 2)).comp_mul_left (c := 2)
+-    rw [zero_div, show π / 2 / 2 = π / 4 by ring] at h
+-    exact h.const_mul _
+-  have hB : IntervalIntegrable (fun x : ℝ ↦ log 2 * x) volume 0 (π / 4) :=
+-    (continuous_const.mul continuous_id).intervalIntegrable _ _
+-  have h2 : ∫ x in (0 : ℝ)..(π / 4), 2 * x * log (sin (2 * x)) = J / 2 := by
+-    have h := intervalIntegral.integral_comp_mul_left (a := 0) (b := π / 4)
+-      (fun x ↦ x * log (sin x)) (two_ne_zero (α := ℝ))
+-    rw [mul_zero, show 2 * (π / 4) = π / 2 by ring, smul_eq_mul] at h
+-    rw [h, hJ]
+-    ring
+-  have hlower : ∫ x in (0 : ℝ)..(π / 4), x * log (sin x) =
+-      J / 4 - π ^ 2 / 32 * log 2 - ∫ x in (0 : ℝ)..(π / 4), x * log (cos x) := by
+-    rw [intervalIntegral.integral_congr heq, intervalIntegral.integral_sub (hA.sub hB) hC,
+-      intervalIntegral.integral_sub hA hB, intervalIntegral.integral_const_mul,
+-      intervalIntegral.integral_const_mul, h2, integral_id]
+-    ring
+-  have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint 0 (π / 4))
+-    (hint (π / 4) (π / 2))
+-  rw [hupper, hlower, A006_cos, A007] at hsplit
+-  linarith
+-
+-/-- A009: `∫₀^{π/2} x² cot x dx = (π²/4) log 2 - (7/8) ζ(3)`. -/
+-public theorem A009 :
+-    ∫ x in (0 : ℝ)..(π / 2), x ^ 2 * Real.cot x = π ^ 2 / 4 * Real.log 2 - 7 / 8 * zeta3 := by
+-  have hπ : (0 : ℝ) ≤ π / 2 := by positivity
+-  have hderiv : ∀ x ∈ Ioo (0 : ℝ) (π / 2), HasDerivAt (fun x ↦ x ^ 2 * log (sin x))
+-      (2 * (x * log (sin x)) + x ^ 2 * cot x) x := by
+-    intro x hx
+-    have hs : sin x ≠ 0 := (sin_pos_of_pos_of_lt_pi hx.1 (by linarith [hx.2, pi_pos])).ne'
+-    convert (hasDerivAt_pow 2 x).mul ((hasDerivAt_sin x).log hs) using 1
+-    rw [cot_eq_cos_div_sin]
+-    push_cast
+-    ring
+-  have hint1 : IntervalIntegrable (fun x ↦ 2 * (x * log (sin x))) volume 0 (π / 2) :=
+-    (intervalIntegrable_log_sin.continuousOn_mul continuousOn_id).const_mul 2
+-  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hπ
+-    continuousOn_sq_mul_log_sin hderiv (hint1.add intervalIntegrable_sq_mul_cot)
+-  rw [intervalIntegral.integral_add hint1 intervalIntegrable_sq_mul_cot,
+-    intervalIntegral.integral_const_mul, integral_mul_log_sin, sin_pi_div_two, log_one,
+-    mul_zero] at hFTC
+-  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul, sub_zero]
+-    at hFTC
+-  linear_combination hFTC
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A010.lean b/LeanPool/PolylogIntegrals/Proofs/A010.lean
+index 069ab1e..7c31786 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A010.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A010.lean
+@@ -20,42 +20,4 @@ open Real
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A010: `∫₀^{π/4} x² tan² x dx = -G + π²/16 - π³/192 + (π/4) log 2`. -/
+-public theorem A010 : ∫ x in (0 : ℝ)..(π / 4), x ^ 2 * Real.tan x ^ 2 =
+-    -G + π ^ 2 / 16 - π ^ 3 / 192 + π / 4 * Real.log 2 := by
+-  have hcos : ∀ x ∈ Set.uIcc (0 : ℝ) (π / 4), 0 < cos x := by
+-    intro x hx
+-    rw [Set.uIcc_of_le (by positivity)] at hx
+-    apply cos_pos_of_mem_Ioo
+-    constructor <;> linarith [hx.1, hx.2, pi_pos]
+-  set H : ℝ → ℝ := fun x ↦ x ^ 2 * tan x + 2 * x * log (cos x) - x ^ 3 / 3 with hH
+-  have hderiv : ∀ x ∈ Set.uIcc (0 : ℝ) (π / 4),
+-      HasDerivAt H (x ^ 2 * tan x ^ 2 + 2 * log (cos x)) x := by
+-    intro x hx
+-    have hc := (hcos x hx).ne'
+-    have h1 := (hasDerivAt_pow 2 x).mul (hasDerivAt_tan hc)
+-    have h2 := ((hasDerivAt_id x).const_mul 2).mul ((hasDerivAt_cos x).log hc)
+-    have h3 := (hasDerivAt_pow 3 x).div_const 3
+-    convert (h1.add h2).sub h3 using 1
+-    · rfl
+-    rw [tan_eq_sin_div_cos, id]
+-    field_simp
+-    linear_combination (3 * x ^ 2) * sin_sq_add_cos_sq x
+-  have hint1 : IntervalIntegrable (fun x ↦ x ^ 2 * tan x ^ 2) MeasureTheory.volume 0 (π / 4) :=
+-    ContinuousOn.intervalIntegrable fun x hx ↦
+-      ((continuousAt_id.pow 2).mul
+-        ((hasDerivAt_tan (hcos x hx).ne').continuousAt.pow 2)).continuousWithinAt
+-  have hint2 : IntervalIntegrable (fun x ↦ 2 * log (cos x)) MeasureTheory.volume 0 (π / 4) :=
+-    intervalIntegrable_log_cos.const_mul 2
+-  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hint1.add hint2)
+-  rw [intervalIntegral.integral_add hint1 hint2, intervalIntegral.integral_const_mul,
+-    A006_cos] at hFTC
+-  have hlog : log (√2 / 2) = -(log 2 / 2) := by
+-    rw [log_div (by positivity) two_ne_zero, log_sqrt zero_le_two]
+-    ring
+-  simp only [hH, tan_pi_div_four, cos_pi_div_four, hlog] at hFTC
+-  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul, cos_zero,
+-    log_one, mul_zero, add_zero, zero_div, sub_zero] at hFTC
+-  linear_combination hFTC
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A011.lean b/LeanPool/PolylogIntegrals/Proofs/A011.lean
+index 64d0559..34f4903 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A011.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A011.lean
+@@ -22,22 +22,4 @@ open Real MeasureTheory Set
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A011: `∫₀¹ Li₂(x) / (x √(1-x²)) dx = (3/8) π² log 2 - (7/16) ζ(3)`. -/
+-public theorem A011 : ∫ x in (0 : ℝ)..1, Lir 2 x / (x * Real.sqrt (1 - x ^ 2)) =
+-    3 / 8 * π ^ 2 * Real.log 2 - 7 / 16 * zeta3 := by
+-  rw [Arcsin.integral_Lir_div_mul_sqrt le_rfl (w := fun y ↦ -log y) measurable_log.neg
+-    (fun y hy ↦ neg_nonneg.2 (log_nonpos hy.1.le hy.2)) LogTrig.integrableOn_pow_mul_neg_log
+-    LogTrig.integral_pow_mul_neg_log]
+-  have hint : IntervalIntegrable (fun φ ↦ log (sin φ)) volume 0 (π / 2) :=
+-    intervalIntegrable_log_sin
+-  have hint' : IntervalIntegrable (fun φ ↦ φ * log (sin φ)) volume 0 (π / 2) :=
+-    intervalIntegrable_log_sin.continuousOn_mul continuousOn_id
+-  have h : (fun φ ↦ -log (sin φ) * (π / 2 + φ)) =
+-      fun φ ↦ -(π / 2) * log (sin φ) - φ * log (sin φ) := by
+-    ext φ
+-    ring
+-  rw [h, intervalIntegral.integral_sub (hint.const_mul _) hint',
+-    intervalIntegral.integral_const_mul, integral_log_sin_zero_pi_div_two, integral_mul_log_sin]
+-  ring
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A012.lean b/LeanPool/PolylogIntegrals/Proofs/A012.lean
+index cbe4e06..2d536e4 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A012.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A012.lean
+@@ -28,77 +28,4 @@ namespace LeanPolyLog.Proofs
+
+ open Arctan
+
+-/-- A012: `∫₀¹ arctan x / (x+1) · log x dx = -π³/64 + (G/2) log 2`. -/
+-public theorem A012 :
+-    ∫ x in (0 : ℝ)..1, Real.arctan x / (x + 1) * Real.log x = -π ^ 3 / 64 + G / 2 * Real.log 2 := by
+-  have hV : ContinuousOn (fun x ↦ Lir 2 (-x) + log x * log (1 + x)) (uIcc 0 1) := by
+-    rw [uIcc_of_le zero_le_one]
+-    exact (continuousOn_Lir_neg le_rfl).add continuous_log_mul_log_one_add.continuousOn
+-  have hv' : IntervalIntegrable (fun x : ℝ ↦ log x / (1 + x)) volume 0 1 := by
+-    have h := intervalIntegral.intervalIntegrable_log'.mul_continuousOn
+-      (g := fun x : ℝ ↦ (1 + x)⁻¹) (a := 0) (b := 1) (by
+-        refine ContinuousOn.inv₀ (by fun_prop) fun x hx ↦ ?_
+-        rw [uIcc_of_le zero_le_one] at hx
+-        linarith [hx.1])
+-    simpa only [div_eq_mul_inv] using h
+-  -- integration by parts against `arctan`
+-  have hibp := intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
+-    (u := arctan) (u' := fun x ↦ 1 / (1 + x ^ 2)) (a := 0) (b := 1)
+-    continuous_arctan.continuousOn hV (fun x _ ↦ hasDerivAt_arctan x)
+-    (fun x hx ↦ by
+-      rw [min_eq_left zero_le_one, max_eq_right zero_le_one] at hx
+-      exact hasDerivAt_Lir_two_neg_add hx.1 hx.2)
+-    ((continuous_const.div (by fun_prop) fun x ↦ by positivity).intervalIntegrable 0 1) hv'
+-  rw [arctan_one, arctan_zero, Dilog.Lir_two_neg_one, log_one, zero_mul, zero_mul, add_zero,
+-    sub_zero] at hibp
+-  -- integrability of the pieces
+-  have iA : IntervalIntegrable (fun y : ℝ ↦ log y / (1 + y ^ 2)) volume 0 1 := by
+-    have h := intervalIntegral.intervalIntegrable_log'.mul_continuousOn
+-      (g := fun y : ℝ ↦ (1 + y ^ 2)⁻¹) (a := 0) (b := 1) continuous_inv_one_add_sq.continuousOn
+-    simpa only [div_eq_mul_inv] using h
+-  have iB : IntervalIntegrable (fun y : ℝ ↦ y * log y / (1 + y ^ 2)) volume 0 1 :=
+-    (continuous_mul_log.div (by fun_prop) fun y ↦ by positivity).intervalIntegrable 0 1
+-  have iC : IntervalIntegrable (fun y : ℝ ↦ log y * log (1 + y) / (1 + y ^ 2)) volume 0 1 :=
+-    (continuous_log_mul_log_one_add.div (by fun_prop) fun y ↦ by positivity).intervalIntegrable 0 1
+-  have iLi : IntervalIntegrable (fun x : ℝ ↦ (1 + x ^ 2)⁻¹ * Lir 2 (-x)) volume 0 1 := by
+-    refine ContinuousOn.intervalIntegrable ?_
+-    rw [uIcc_of_le zero_le_one]
+-    exact continuous_inv_one_add_sq.continuousOn.mul (continuousOn_Lir_neg le_rfl)
+-  -- split the remaining integral
+-  have hsplit : ∫ x in (0 : ℝ)..1, 1 / (1 + x ^ 2) * (Lir 2 (-x) + log x * log (1 + x)) =
+-      (∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * Lir 2 (-x)) +
+-        ∫ x in (0 : ℝ)..1, log x * log (1 + x) / (1 + x ^ 2) := by
+-    rw [← intervalIntegral.integral_add iLi iC]
+-    congr 1
+-    ext x
+-    ring
+-  -- the double integral: `Li₂(-x) = ∫₀¹ x log y/(1+xy) dy`, then Fubini and the kernel
+-  have hLi : ∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * Lir 2 (-x) =
+-      log 2 / 2 * -G + π / 4 * -(π ^ 2 / 48) -
+-        ∫ y in (0 : ℝ)..1, log y * log (1 + y) / (1 + y ^ 2) := by
+-    have h1 : ∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * Lir 2 (-x) =
+-        ∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * ∫ y in (0 : ℝ)..1, x * log y / (1 + x * y) := by
+-      refine intervalIntegral.integral_congr fun x hx ↦ ?_
+-      rw [uIcc_of_le zero_le_one] at hx
+-      simp only [integral_mul_log_div_one_add_mul hx.1 hx.2]
+-    have h2 : ∫ y in (0 : ℝ)..1, log y * ∫ x in (0 : ℝ)..1, x / ((1 + x ^ 2) * (1 + x * y)) =
+-        ∫ y in (0 : ℝ)..1, (log 2 / 2 * (log y / (1 + y ^ 2)) +
+-          π / 4 * (y * log y / (1 + y ^ 2)) - log y * log (1 + y) / (1 + y ^ 2)) := by
+-      refine intervalIntegral.integral_congr fun y hy ↦ ?_
+-      rw [uIcc_of_le zero_le_one] at hy
+-      simp only [integral_kernel hy.1]
+-      ring
+-    rw [h1, integral_integral_swap_kernel intervalIntegral.intervalIntegrable_log', h2,
+-      intervalIntegral.integral_sub ((iA.const_mul _).add (iB.const_mul _)) iC,
+-      intervalIntegral.integral_add (iA.const_mul _) (iB.const_mul _),
+-      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
+-      integral_log_div_one_add_sq, integral_mul_log_div_one_add_sq]
+-  have hlhs : ∫ x in (0 : ℝ)..1, Real.arctan x / (x + 1) * Real.log x =
+-      ∫ x in (0 : ℝ)..1, arctan x * (log x / (1 + x)) := by
+-    congr 1
+-    ext x
+-    ring
+-  rw [hlhs, hibp, hsplit, hLi]
+-  ring
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A013.lean b/LeanPool/PolylogIntegrals/Proofs/A013.lean
+index abdccb1..79aafc5 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A013.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A013.lean
+@@ -31,96 +31,4 @@ namespace LeanPolyLog.Proofs
+
+ open Arctan
+
+-/-- A013: `∫₀¹ arctan x / (x+1) · log² x dx = -(π²/24) G - (π³/32) log 2 + (21π/64) ζ(3)`. -/
+-public theorem A013 : ∫ x in (0 : ℝ)..1, Real.arctan x / (x + 1) * Real.log x ^ 2 =
+-    -π ^ 2 / 24 * G - π ^ 3 / 32 * Real.log 2 + 21 * π / 64 * zeta3 := by
+-  have hlog2 : IntervalIntegrable (fun t : ℝ ↦ log t ^ 2) volume 0 1 := by
+-    simpa only [pow_zero, one_mul] using intervalIntegrable_pow_mul_log_sq 0
+-  have hH : ContinuousOn (fun x ↦ -2 * Lir 3 (-x) + 2 * (log x * Lir 2 (-x)) +
+-      log (1 + x) * log x ^ 2) (uIcc 0 1) := by
+-    rw [uIcc_of_le zero_le_one]
+-    exact ((continuousOn_const.mul (continuousOn_Lir_neg (by norm_num))).add
+-      (continuousOn_const.mul continuousOn_log_mul_Lir_two_neg)).add
+-      continuousOn_log_one_add_mul_log_sq
+-  have hv' : IntervalIntegrable (fun x : ℝ ↦ log x ^ 2 / (1 + x)) volume 0 1 := by
+-    have h := hlog2.mul_continuousOn (g := fun x : ℝ ↦ (1 + x)⁻¹) (by
+-      refine ContinuousOn.inv₀ (by fun_prop) fun x hx ↦ ?_
+-      rw [uIcc_of_le zero_le_one] at hx
+-      linarith [hx.1])
+-    simpa only [div_eq_mul_inv] using h
+-  -- integration by parts against `arctan`
+-  have hibp := intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
+-    (u := arctan) (u' := fun x ↦ 1 / (1 + x ^ 2)) (a := 0) (b := 1)
+-    continuous_arctan.continuousOn hH (fun x _ ↦ hasDerivAt_arctan x)
+-    (fun x hx ↦ by
+-      rw [min_eq_left zero_le_one, max_eq_right zero_le_one] at hx
+-      exact hasDerivAt_trilog_primitive hx.1 hx.2)
+-    ((continuous_const.div (by fun_prop) fun x ↦ by positivity).intervalIntegrable 0 1) hv'
+-  simp only [arctan_one, arctan_zero, zero_mul, sub_zero, log_one, mul_zero, ne_eq,
+-    OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, Lir_three_neg_one] at hibp
+-  -- integrability of the pieces
+-  have iLi3 : IntervalIntegrable (fun x : ℝ ↦ (1 + x ^ 2)⁻¹ * Lir 3 (-x)) volume 0 1 := by
+-    refine ContinuousOn.intervalIntegrable ?_
+-    rw [uIcc_of_le zero_le_one]
+-    exact continuous_inv_one_add_sq.continuousOn.mul (continuousOn_Lir_neg (by norm_num))
+-  have iK : IntervalIntegrable (fun x : ℝ ↦ log x * Lir 2 (-x) / (1 + x ^ 2)) volume 0 1 := by
+-    refine ContinuousOn.intervalIntegrable ?_
+-    rw [uIcc_of_le zero_le_one]
+-    exact continuousOn_log_mul_Lir_two_neg.div (by fun_prop) fun x _ ↦ by positivity
+-  have iM : IntervalIntegrable (fun x : ℝ ↦ log (1 + x) * log x ^ 2 / (1 + x ^ 2)) volume 0 1 := by
+-    refine ContinuousOn.intervalIntegrable ?_
+-    rw [uIcc_of_le zero_le_one]
+-    exact continuousOn_log_one_add_mul_log_sq.div (by fun_prop) fun x _ ↦ by positivity
+-  have jA : IntervalIntegrable (fun y : ℝ ↦ log y ^ 2 / (1 + y ^ 2)) volume 0 1 := by
+-    have h := hlog2.mul_continuousOn (g := fun y : ℝ ↦ (1 + y ^ 2)⁻¹)
+-      continuous_inv_one_add_sq.continuousOn
+-    simpa only [div_eq_mul_inv] using h
+-  have jB : IntervalIntegrable (fun y : ℝ ↦ y * log y ^ 2 / (1 + y ^ 2)) volume 0 1 := by
+-    refine ContinuousOn.intervalIntegrable ?_
+-    rw [uIcc_of_le zero_le_one]
+-    exact (continuousOn_mul_log_sq.mono Icc_subset_Ici_self).div (by fun_prop)
+-      fun x _ ↦ by positivity
+-  -- split the remaining integral into `-2 𝒥 + 2 𝒦 + ℳ`
+-  have hsplit : ∫ x in (0 : ℝ)..1, 1 / (1 + x ^ 2) * (-2 * Lir 3 (-x) +
+-      2 * (log x * Lir 2 (-x)) + log (1 + x) * log x ^ 2) =
+-      -2 * (∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * Lir 3 (-x)) +
+-        2 * (∫ x in (0 : ℝ)..1, log x * Lir 2 (-x) / (1 + x ^ 2)) +
+-        ∫ x in (0 : ℝ)..1, log (1 + x) * log x ^ 2 / (1 + x ^ 2) := by
+-    rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
+-      ← intervalIntegral.integral_add (iLi3.const_mul _) (iK.const_mul _),
+-      ← intervalIntegral.integral_add ((iLi3.const_mul _).add (iK.const_mul _)) iM]
+-    congr 1
+-    ext x
+-    ring
+-  -- `𝒥`: `Li₃(-x) = -½ ∫₀¹ x log² y/(1+xy) dy`, then Fubini and the kernel
+-  have hLi3 : ∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * Lir 3 (-x) =
+-      -(1 / 2) * (log 2 / 2 * (π ^ 3 / 16) + π / 4 * (3 / 16 * zeta3) -
+-        ∫ y in (0 : ℝ)..1, log (1 + y) * log y ^ 2 / (1 + y ^ 2)) := by
+-    have h1 : ∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * Lir 3 (-x) = -(1 / 2) *
+-        ∫ x in (0 : ℝ)..1, (1 + x ^ 2)⁻¹ * ∫ y in (0 : ℝ)..1, x * log y ^ 2 / (1 + x * y) := by
+-      rw [← intervalIntegral.integral_const_mul]
+-      refine intervalIntegral.integral_congr fun x hx ↦ ?_
+-      rw [uIcc_of_le zero_le_one] at hx
+-      simp only [integral_mul_log_sq_div_one_add_mul hx.1 hx.2]
+-      ring
+-    have h2 : ∫ y in (0 : ℝ)..1, log y ^ 2 * ∫ x in (0 : ℝ)..1, x / ((1 + x ^ 2) * (1 + x * y)) =
+-        ∫ y in (0 : ℝ)..1, (log 2 / 2 * (log y ^ 2 / (1 + y ^ 2)) +
+-          π / 4 * (y * log y ^ 2 / (1 + y ^ 2)) - log (1 + y) * log y ^ 2 / (1 + y ^ 2)) := by
+-      refine intervalIntegral.integral_congr fun y hy ↦ ?_
+-      rw [uIcc_of_le zero_le_one] at hy
+-      simp only [integral_kernel hy.1]
+-      ring
+-    rw [h1, integral_integral_swap_kernel hlog2, h2,
+-      intervalIntegral.integral_sub ((jA.const_mul _).add (jB.const_mul _)) iM,
+-      intervalIntegral.integral_add (jA.const_mul _) (jB.const_mul _),
+-      intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
+-      integral_log_sq_div_one_add_sq, integral_mul_log_sq_div_one_add_sq]
+-  have hlhs : ∫ x in (0 : ℝ)..1, Real.arctan x / (x + 1) * Real.log x ^ 2 =
+-      ∫ x in (0 : ℝ)..1, arctan x * (log x ^ 2 / (1 + x)) := by
+-    congr 1
+-    ext x
+-    ring
+-  rw [hlhs, hibp, hsplit, hLi3, integral_log_mul_Lir_two_neg_div_one_add_sq]
+-  ring
+-
+ end LeanPolyLog.Proofs
+diff --git a/LeanPool/PolylogIntegrals/Proofs/A014.lean b/LeanPool/PolylogIntegrals/Proofs/A014.lean
+index c0caa9f..34591fd 100644
+--- a/LeanPool/PolylogIntegrals/Proofs/A014.lean
++++ b/LeanPool/PolylogIntegrals/Proofs/A014.lean
+@@ -29,31 +29,4 @@ open Real MeasureTheory
+
+ namespace LeanPolyLog.Proofs
+
+-/-- A014 (simplified form):
+-`∫₀¹ log x · log(1+x) / (1+x²) dx = 11π³/128 + (3π/32) log²2 - 2G log 2 - 3 Im Li₃((1+i)/2)`. -/
+-public theorem A014 : ∫ x in (0 : ℝ)..1, Real.log x * Real.log (x + 1) / (x ^ 2 + 1) =
+-    11 * π ^ 3 / 128 + 3 * π / 32 * Real.log 2 ^ 2 - 2 * G * Real.log 2
+-      - 3 * (Li 3 ((1 + Complex.I) / 2)).im := by
+-  have hK : IntervalIntegrable (fun x : ℝ ↦ Real.log x ^ 2 / (1 + x ^ 2)) volume 0 1 := by
+-    have hlog2 : IntervalIntegrable (fun t : ℝ ↦ Real.log t ^ 2) volume 0 1 := by
+-      simpa only [pow_zero, one_mul] using Arctan.intervalIntegrable_pow_mul_log_sq 0
+-    have h := hlog2.mul_continuousOn (g := fun y : ℝ ↦ (1 + y ^ 2)⁻¹)
+-      Arctan.continuous_inv_one_add_sq.continuousOn
+-    simpa only [div_eq_mul_inv] using h
+-  have hM : IntervalIntegrable (fun x : ℝ ↦ Real.log (1 + x) ^ 2 / (1 + x ^ 2)) volume 0 1 := by
+-    refine ContinuousOn.intervalIntegrable ?_
+-    rw [Set.uIcc_of_le zero_le_one]
+-    exact (Trilog.continuousOn_log_one_add.pow 2).div (by fun_prop) fun t _ ↦ by positivity
+-  have hJ := Trilog.intervalIntegrable_log_sub_log_sq_div_one_add_sq
+-  have hpt : (fun x : ℝ ↦ Real.log x * Real.log (x + 1) / (x ^ 2 + 1)) = fun x ↦
+-      (Real.log x ^ 2 / (1 + x ^ 2) + Real.log (1 + x) ^ 2 / (1 + x ^ 2) -
+-        (Real.log x - Real.log (1 + x)) ^ 2 / (1 + x ^ 2)) / 2 := by
+-    funext x
+-    rw [add_comm x 1]
+-    ring
+-  rw [hpt, intervalIntegral.integral_div, intervalIntegral.integral_sub (hK.add hM) hJ,
+-    intervalIntegral.integral_add hK hM, Arctan.integral_log_sq_div_one_add_sq,
+-    Trilog.integral_log_one_add_sq_div_one_add_sq, Trilog.integral_log_sub_log_sq_div_one_add_sq]
+-  ring
+-
+ end LeanPolyLog.Proofs

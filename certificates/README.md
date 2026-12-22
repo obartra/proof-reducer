@@ -85,3 +85,61 @@ This generator is scoped to a single dependency-free Lean 4.36.0 module named
 `Original`, a single target and whole-line deletions. Statement emission supports
 ordinary nonrecursive data definitions and fails on unsupported root
 dependencies. This fixture does not certify other projects or Lean versions.
+
+## Experimental project certificates
+
+A project certificate uses the original project as its specification. It needs
+no generated Challenge. The verifier fetches a full Git commit from the named
+public repository and creates two clean worktrees. Only the second receives
+the deletion patch. It builds the modules that own the targets on both sides
+and exports the same names from each. Every target in a module shares one
+comparison. The required definition hole list is empty.
+
+The original must match the pinned tree before and after export. The verifier
+checks the challenge export digest again immediately before comparison.
+A changed working tree fails even if Lean could compile it. Each solution
+export must pass stock replay and Comparator. The manifest and dependency Git
+revisions are checked on each side. Mathlib projects also run the project's
+cache command. Pinned dependencies and their build hooks are trusted inputs.
+Use a disposable Linux environment and review the repository and the
+certificate before running it.
+
+The [PolylogIntegrals certificate](polylog-integrals/) is **an extract for one of sixteen identities**.
+It verifies `LeanPolyLog.Proofs.A016` only. The patch can remove other identities.
+Use this example to test verification, not to measure savings for the collection.
+Run `./certificates/polylog-integrals/verify.sh` on Linux to check it.
+
+From a checkout of this branch, the two-module fixture can be checked with
+
+```sh
+./certificates/project-demo/verify.sh
+python3 -m certificates.project_cases
+```
+
+To recreate it, run the following from the repository root with a fresh output
+path. The checkout must contain the requested commit.
+
+```sh
+python3 -m stage1.project_certify --checkout . \
+  --repo https://github.com/obartra/proof-reducer.git \
+  --commit 53618a72d793aea09c6b3228f1ebe3af1c54ee5b \
+  --subdir certificates/project-fixture \
+  --target Types:Example.box_refl --target Results:Example.result \
+  --patch certificates/project-fixture.patch --out ./new-bundle
+./new-bundle/verify.sh
+```
+
+Supply one `--target Module:Namespace.theorem` per theorem. Patch paths are
+relative to the Git root. Only whole-line deletions from ordinary tracked Lean
+files in the project are supported. A generated directory is a verification
+request. Require the final PASS from a clean run. Trust the pinned verifier and
+manifest from a known revision. Neither protects against replacing the entire
+bundle. Only Lean 4.36.0 with a committed manifest and Git-pinned packages is
+supported by this experimental mode. The project verifier tests code using a
+structure, an inductive type, a recursive definition and an instance. The
+standalone statement generator remains limited to simple definitions.
+
+Use `python3 certificates/measure.py certificates/project-demo` for timing and
+resource observations. Disk growth is sampled on the working volume. The
+largest child RSS and sampled aggregate process RSS have different scopes.
+Aggregate RSS may count shared pages more than once.

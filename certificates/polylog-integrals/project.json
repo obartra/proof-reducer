@@ -1,0 +1,23 @@
+{
+  "commit": "29f0f1ef24a2f179d87623622d46b81804752e74",
+  "definition_names": [],
+  "output_tree": "2af512b885391d794cfa37be24631f3ff95bb2b8",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pins": {
+    "lake-manifest.json": "2ad84197d15a05e61c7db2fae71f1d423c15aab1712b500e97fc7a459f6f208b",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "repo": "https://github.com/LeanPool/lean-pool.git",
+  "source_tree": "f452e7749eddf6a233c1358a3a18a6a782e95028",
+  "subdir": ".",
+  "targets": {
+    "LeanPool.PolylogIntegrals.Proofs.A016": [
+      "LeanPolyLog.Proofs.A016"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.36.0"
+}
