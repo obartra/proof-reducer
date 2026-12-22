@@ -1,5 +1,7 @@
 # Performance profiling
 
+Batteries (`List.headD_eq_head?`) figures are **for this theorem only**. SardMoreira (`dimH_image_le_sardMoreiraBound_of_finrank_le`) figures are **for this theorem only**. The zeta23 figures cover the selected theorem set only. They exclude the separate ξ′ and bandwidth-one results.
+
 **Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
 
 In [v0.4.1](releases/v0.4.1.md), `report --fast` uses the root collector by default. Use `--no-root-analysis` for the previous collector. The warm trim measurements below include the fresh kernel checks.

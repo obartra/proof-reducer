@@ -119,6 +119,8 @@ def write_review(pipeline,baseline,classification,refs):
         info=by_id[row['command_id']]
         row.update(group=info['group'],mentions=info.get('mentions',[]))
     value.update(profile='extract',selection_rows=review,groups=group_counts(review),maintainers_choice=[])
+    from .profiles import result_warning
+    value.update(result_warning(mapping, set(by_id), ref['references'], 'extract'))
     atomic(pipeline.out/'report.json',value)
     text=['# Declaration review','',f'Input commit: `{value["input_commit"] or "uncommitted input"}`.',
           f'{len(rows)} removable-command candidates. Input edited: no. Baseline: kernel tier.',
@@ -129,6 +131,9 @@ def write_review(pipeline,baseline,classification,refs):
         text.append('| '+', '.join('`'+n.replace('|','\\|')+'`' for n in r['names'])+
                     f' | {r["file"]} | {r["line_start"]}–{r["line_end"]} | {r["kind"]} | {r["category"]} | {r["reason"]} |')
     text[1:1]=markdown(review,'extract')
+    if 'result_warning' in value:
+        print(value['result_warning'])
+        text[1:1]=['', value['result_warning'], '']
     (pipeline.out/'report.md').write_text('\n'.join(text)+'\n')
     print(f'Declaration review: {pipeline.out / "report.md"} (candidates; input unchanged)')
 

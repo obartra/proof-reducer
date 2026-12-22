@@ -1,5 +1,7 @@
 # Recall measurements
 
+Batteries (`List.headD_eq_head?`) figures are **for this theorem only**. SardMoreira (`dimH_image_le_sardMoreiraBound_of_finrank_le`) figures are **for this theorem only**. The zeta23 figures cover the selected theorem set only. They exclude the separate ξ′ and bandwidth-one results.
+
 **Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
 
 The Batteries leaner-only comparison has 56 names. Of these, 28 additional names jointly passed the current gate, eight were needed by retained project code or compilation registrations, and twenty remain protected. Sixteen protected names are compilation simplification (`csimp`) lemmas; those stay protected because they affect compiled behavior. The existing classification evidence lists every name.

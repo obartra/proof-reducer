@@ -319,6 +319,7 @@ article("benchmarks", "Benchmarks",
     <div class="columns" aria-hidden="true"><span>Project</span><span>Share removed</span><span>Tokens removed</span><span>Commands</span></div>
     {"".join(charts)}</div>
     <p class="sources">{cite("Token counts", "README.md#results")} · {cite("Source commands removed", release)} · {cite("Kernel checks", "docs/releases/v0.4.0.md")}</p>
+    <p>Batteries and SardMoreira each measure one target. Read each figure as <strong>for this theorem only</strong>. The zeta23 figures cover the selected theorem set only, excluding the separate ξ′ and bandwidth-one results.</p>
     <p>Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The {cite("token counter", "docs/METHOD.md#leanlean-token-metric-and-scopes")} skips comments, docstrings and imports.</p>
     <p>A separate test found {cite(miss + " more names", "docs/releases/v0.5.0.md")} that could be removed from zeta23.</p>
     {action("showcase", "How the SardMoreira counts differ")}'''),
@@ -337,7 +338,7 @@ if outside != savings["sardmoreira"][1] - savings["sardmoreira"][0]:
 example = assets["R010"]
 article("showcase", "SardMoreira patches",
         "Some of the <code>extract</code> patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.", [
-    ("The target", f'''<p>This run kept the following theorem from <strong>urkud/SardMoreira</strong>. The patches left every file in place and preserved the Lake configuration.</p>
+    ("The target", f'''<p>The figures are <strong>for this theorem only</strong>. This run kept the following theorem from <strong>urkud/SardMoreira</strong>. The patches left every file in place and preserved the Lake configuration.</p>
     {code(target, "Lean declaration name")}
     <p>{cite("Source " + sard["pin"][:8], "docs/RESULTS.md#pins-and-targets")} · {cite("Lean " + sard["compiler"], sard_file)}</p>'''),
     ("Why the counts differ", f'''<p>The first row covers files reachable from the theorem’s module. The second covers the entire package.</p>

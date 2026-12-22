@@ -18,6 +18,8 @@ proof-reducer --help
 
 Only run this on projects you trust. Lake can execute project code. Allow tens of minutes for a small project and hours for a large one. The [disk checks](docs/METHOD.md#bounded-disk-use) require at least 15 GB free on internal storage or 60 GB on external storage, plus shutdown reserves.
 
+Choose targets from the project's README, paper summary and statement files. Repeat `--target` for each result to preserve. An unreferenced theorem may itself be a deliverable. The `extract` report counts proposed theorems with no recorded callers and lists their names in `unused_theorems` in `report.json`.
+
 ### Try it on Batteries
 
 This example keeps the theorem `List.headD_eq_head?` at a specific Batteries commit. Use a fresh output path.
@@ -73,7 +75,7 @@ If you're reviewing someone else's result, start with a trusted copy of the orig
 
 ## Results
 
-In the Batteries `extract` run, declaration removal saved 2,700 of 7,719 tokens within the target’s import closure. Module extraction kept one of 270 project modules. Those are separate steps. Other targets may need every declaration in the files they use.
+For the Batteries `extract` run (for this theorem only), declaration removal saved 2,700 of 7,719 tokens within the target’s import closure. Module extraction kept one of 270 project modules. Those are separate steps. Other targets may need every declaration in the files they use.
 
 [Reproduction pins and results](docs/RESULTS.md) · [Declaration counts](docs/releases/v0.5.0.md) · [Import counts](docs/releases/v0.5.1.md) · [Timings](docs/PERFORMANCE.md) · [Missed candidates](docs/RECALL.md)
 
