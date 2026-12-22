@@ -13,7 +13,7 @@
   },
   {
     "title": "What changed?",
-    "text": "List.headD_eq_head? in Batteries (extract) Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.",
+    "text": "List.headD_eq_head? in Batteries (extract, for this theorem only) Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.",
     "url": "/proof-reducer/dev/#results",
     "group": "proof-reducer"
   },
@@ -1015,7 +1015,7 @@
   },
   {
     "title": "Results",
-    "text": "The extract profile saved 11.7% to 35.0% of the tokens in the retained files.",
+    "text": "How many tokens did extract remove from each target’s files and their local imports?",
     "url": "/proof-reducer/dev/benchmarks/",
     "group": "Benchmarks"
   },
@@ -1045,7 +1045,7 @@
   },
   {
     "title": "The target",
-    "text": "This run kept the following theorem from urkud/SardMoreira. The patches left every file in place and preserved the Lake configuration. Source 2786449d · Lean 4.36.0",
+    "text": "The figures are for this theorem only. This run kept the following theorem from urkud/SardMoreira. The patches left every file in place and preserved the Lake configuration. Source 2786449d · Lean 4.36.0",
     "url": "/proof-reducer/dev/benchmarks/sardmoreira/#the-target",
     "group": "SardMoreira"
   },

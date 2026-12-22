@@ -24,7 +24,7 @@ Use a fresh output path. Your checkout stays unchanged.
 
 ## What changed?
 
-`List.headD_eq_head?` in Batteries (`extract`)
+`List.headD_eq_head?` in Batteries (`extract`, for this theorem only)
 
 [Reproduce this example →](https://obartra.github.io/proof-reducer/dev/docs/method/)
 

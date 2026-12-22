@@ -1,20 +1,62 @@
 # Benchmarks
 
-The `extract` profile saved 11.7% to 35.0% of the tokens in the retained files.
+How many tokens did `extract` remove from each target’s files and their local imports?
 
 ## Tokens removed
 
 ### Batteries
 
-35.0%  2,700 of 7,719 tokens   46 commands
+35.0%  2,700 of 7,719 tokens   46 commands   
+
+`List.headD_eq_head?` · for this theorem only
 
 ### SardMoreira
 
-12.6%  5,070 of 40,239 tokens   69 commands
+12.6%  5,070 of 40,239 tokens   69 commands   
+
+`dimH_image_le_sardMoreiraBound_of_finrank_le` · for this theorem only
 
 ### zeta23
 
-11.7%  79,122 of 677,650 tokens   549 commands
+11.7%  79,122 of 677,650 tokens   549 commands   
+
+### 17 Solution targets
+
+`two_thirds_on_critical_line`
+
+`two_thirds_on_critical_line_cumulative`
+
+`two_thirds_simple_on_critical_line`
+
+`two_thirds_simple_on_critical_line_cumulative`
+
+`five_sixths_distinct`
+
+`five_sixths_distinct_cumulative`
+
+`montgomery_taylor_on_critical_line`
+
+`montgomery_taylor_simple_on_critical_line_mult`
+
+`montgomery_taylor_simple_on_critical_line_mult_cumulative`
+
+`montgomery_taylor_distinct_mult`
+
+`montgomery_taylor_distinct_mult_cumulative`
+
+`dirichlet_two_thirds_on_critical_line`
+
+`dirichlet_two_thirds_simple_on_critical_line`
+
+`dirichlet_five_sixths_distinct`
+
+`dirichlet_montgomery_taylor_on_critical_line`
+
+`dirichlet_montgomery_taylor_simple_on_critical_line_mult`
+
+`dirichlet_montgomery_taylor_distinct_mult`
+
+From comparator.json. Excludes the separate ξ′ and bandwidth-one results.
 
 [Token counts](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results) · [Source commands removed](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/releases/v0.5.1.md) · [Kernel checks](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/releases/v0.4.0.md)
 

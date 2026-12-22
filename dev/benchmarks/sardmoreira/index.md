@@ -4,7 +4,7 @@ Some of the `extract` patches touched files outside the target’s import closur
 
 ## The target
 
-This run kept the following theorem from urkud/SardMoreira . The patches left every file in place and preserved the Lake configuration.
+The figures are for this theorem only . This run kept the following theorem from urkud/SardMoreira . The patches left every file in place and preserved the Lake configuration.
 
 ```text
 dimH_image_le_sardMoreiraBound_of_finrank_le

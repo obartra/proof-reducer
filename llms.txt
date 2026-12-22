@@ -38,7 +38,7 @@
 
 ## Benchmarks
 
-- [Results](https://obartra.github.io/proof-reducer/benchmarks/index.md): The extract profile saved 11.7% to 35.0% of the tokens in the retained files.
+- [Results](https://obartra.github.io/proof-reducer/benchmarks/index.md): How many tokens did extract remove from each target’s files and their local imports?
 - [SardMoreira](https://obartra.github.io/proof-reducer/benchmarks/sardmoreira/index.md): Some of the extract patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.
 - [Tool comparison](https://obartra.github.io/proof-reducer/benchmarks/comparison/index.md): A lemma can be useful elsewhere in a library and still be unnecessary for a particular theorem. The tools below differ in which uses they count.
 - [Performance](https://obartra.github.io/proof-reducer/benchmarks/performance/index.md): Plan for the build and final checks, even when the candidate list is short.
