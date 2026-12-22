@@ -174,8 +174,34 @@ for name, value, accepted, recall in rows(md, "| Current corpus | Closure tokens
     metrics[name] = (total, saved, count)
 if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
     raise ValueError("Review the current corpus set")
-counts = table("Root-package closure tokens", ["Corpus", "Starting tokens", "Tokens saved"],
-               [(name, number(n), number(s)) for name, (n, s, _) in metrics.items()])
+zeta_targets = (
+    "two_thirds_on_critical_line",
+    "two_thirds_on_critical_line_cumulative",
+    "two_thirds_simple_on_critical_line",
+    "two_thirds_simple_on_critical_line_cumulative",
+    "five_sixths_distinct",
+    "five_sixths_distinct_cumulative",
+    "montgomery_taylor_on_critical_line",
+    "montgomery_taylor_simple_on_critical_line_mult",
+    "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+    "montgomery_taylor_distinct_mult",
+    "montgomery_taylor_distinct_mult_cumulative",
+    "dirichlet_two_thirds_on_critical_line",
+    "dirichlet_two_thirds_simple_on_critical_line",
+    "dirichlet_five_sixths_distinct",
+    "dirichlet_montgomery_taylor_on_critical_line",
+    "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+    "dirichlet_montgomery_taylor_distinct_mult",
+)
+target_labels = {
+    "Batteries": "<code>List.headD_eq_head?</code> · for this theorem only",
+    "SardMoreira": "<code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only",
+    "zeta23": "<details><summary>17 Solution targets</summary><ul>"
+              + "".join(f"<li><code>{escape(t)}</code></li>" for t in zeta_targets)
+              + "</ul>From comparator.json. Excludes the separate ξ′ and bandwidth-one results.</details>",
+}
+counts = table("Root-package closure tokens", ["Project and targets", "Starting tokens", "Tokens saved"],
+               [(name + "<br>" + target_labels[name], number(n), number(s)) for name, (n, s, _) in metrics.items()])
 sard_file = "docs/evidence/unattended-sard-source-scope-metrics.json"
 sard = json.loads(read(sard_file))
 results = read("docs/RESULTS.md")
@@ -311,10 +337,10 @@ for name, (n, saved, count) in metrics.items():
     <div class="track" aria-hidden="true"><span style="width:{100*saved/n:.4f}%"></span></div>
     <strong>{saved/n:.1%}</strong>
     <span class="quantity">{saved:,} of {n:,}<span> tokens</span></span>
-    <span class="commands">{count}<span> commands</span></span></div>''')
-shares = [saved / n for n, saved, _ in metrics.values()]
+    <span class="commands">{count}<span> commands</span></span>
+    <div style="grid-column:1/-1;text-align:left;overflow-wrap:anywhere">{target_labels[name]}</div></div>''')
 article("benchmarks", "Benchmarks",
-        f"The <code>extract</code> profile saved {min(shares):.1%} to {max(shares):.1%} of the tokens in the retained files.", [
+        "How many tokens did <code>extract</code> remove from each target’s files and their local imports?", [
     ("Tokens removed", f'''<div class="results">
     <div class="columns" aria-hidden="true"><span>Project</span><span>Share removed</span><span>Tokens removed</span><span>Commands</span></div>
     {"".join(charts)}</div>
@@ -337,7 +363,7 @@ if outside != savings["sardmoreira"][1] - savings["sardmoreira"][0]:
 example = assets["R010"]
 article("showcase", "SardMoreira patches",
         "Some of the <code>extract</code> patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.", [
-    ("The target", f'''<p>This run kept the following theorem from <strong>urkud/SardMoreira</strong>. The patches left every file in place and preserved the Lake configuration.</p>
+    ("The target", f'''<p>The figures are <strong>for this theorem only</strong>. This run kept the following theorem from <strong>urkud/SardMoreira</strong>. The patches left every file in place and preserved the Lake configuration.</p>
     {code(target, "Lean declaration name")}
     <p>{cite("Source " + sard["pin"][:8], "docs/RESULTS.md#pins-and-targets")} · {cite("Lean " + sard["compiler"], sard_file)}</p>'''),
     ("Why the counts differ", f'''<p>The first row covers files reachable from the theorem’s module. The second covers the entire package.</p>

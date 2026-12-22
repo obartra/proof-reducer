@@ -521,6 +521,14 @@ class NativeMergedTests(unittest.TestCase):
         value=json.loads((fast/'report.json').read_text())
         self.assertTrue(value['no_project_build_or_gate']);self.assertIsNone(value['baseline_gate_tier'])
         self.assertIsNone(value['proposal_gate_tier'])
+        self.assertNotIn('unusedRoot', value.get('unused_theorems', []))
+        before_trim=root/'before-trim'
+        run('report',str(baseline/'work'),'--target','target','--out',str(before_trim),'--fast','--jobs','1')
+        original_report=json.loads((before_trim/'report.json').read_text())
+        self.assertIn('unusedRoot', original_report['unused_theorems'])
+        self.assertNotIn('target', original_report['unused_theorems'])
+        self.assertEqual(original_report['unused_theorem_count'], len(original_report['unused_theorems']))
+        self.assertIn(original_report['result_warning'], (before_trim/'report.md').read_text())
         # A bad subtraction cannot prove a target whose type uses the deleted name.
         request=root/'bad-plan.json';request.write_text(json.dumps(dict(modules=['Fixture.A','Fixture'],removed=[['needed']])))
         p=subprocess.run(['lake','env','lean','--run',str(Path(__file__).with_name('FilteredReplay.lean')),str(request),str(root/'bad-output.json')],cwd=baseline/'work',capture_output=True,text=True)

@@ -219,3 +219,21 @@ def markdown(rows, profile):
                     text.append(f"  - {escape(m['file'])} line {m['line']} — <code>{escape(m['quote'])}</code>")
             text.append("")
     return text
+
+
+def result_warning(mapping, selected, edges, profile):
+    """Count distinct theorem names with no other recorded caller, even among deletions."""
+    if profile != "extract":
+        return {}
+    used = {e["producer"] for e in edges if e["consumer"] != e["producer"]}
+    names = sorted({name for c in mapping["commands"]
+                    if c["id"] in selected and c["id"] not in used
+                    and c["kind"] in ("theorem", "lemma")
+                    for name in c["anchors"]})
+    if not names:
+        return {}
+    count = len(names)
+    noun = "theorem" if count == 1 else "theorems"
+    return {"unused_theorems": names, "unused_theorem_count": count,
+            "result_warning": f"Extract would remove {count} {noun} with no recorded callers. "
+                              "These may be results in their own right. Add them as targets if you want to keep them."}

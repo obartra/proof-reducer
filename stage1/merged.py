@@ -257,7 +257,9 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     profile = getattr(pipeline.args,'selection','extract')
     docs = (root, manifest(root), paths) if profile=='cleanup' or getattr(pipeline.args,'command',None)=='report' else None
     ids, review = select(mapping, ids, edges, profile, getattr(pipeline.args,'include',()), documentation=docs)
-    atomic(out/'selection.json',dict(profile=profile,selection_rows=review,
+    from .profiles import result_warning
+    warning = result_warning(mapping, ids, edges, profile)
+    atomic(out/'selection.json',dict(profile=profile,selection_rows=review, **warning,
            groups=group_counts(review),maintainers_choice=[r for r in review if r['reason']=="maintainer's choice"]))
     validate_selection(mapping, ids, only, module_edits)
     selected = edits_for(mapping, ids)
@@ -651,6 +653,9 @@ def write_review(pipeline, analysis, *, baseline_verified, empty_cleanup=False, 
     if empty_cleanup:
         text[0]='# Cleanup review\n\n'+message
     text[1:1]=markdown(selection['selection_rows'],selection['profile'])
+    if 'result_warning' in selection:
+        print(selection['result_warning'])
+        text[1:1]=['', selection['result_warning'], '']
     (pipeline.out/'report.md').write_text('\n'.join(text)+'\n')
     if empty_cleanup:
         print(message)

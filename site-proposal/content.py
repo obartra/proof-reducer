@@ -107,7 +107,7 @@ def make(spec,samples,base,version):
     <section id="workflows" class="split"><div><h2>Choose a workflow</h2>
     {b.code(b.trim)}<p>Use a fresh output path. Your checkout stays unchanged.</p></div><div class="tasks">{tasks}</div></section>
     <section id="results" class="split"><div><h2>What changed?</h2>
-    <p><code>List.headD_eq_head?</code> in Batteries (<code>extract</code>)</p>{a("how","Reproduce this example →")}</div>
+    <p><code>List.headD_eq_head?</code> in Batteries (<code>extract</code>, for this theorem only)</p>{a("how","Reproduce this example →")}</div>
     <div>{table}<p>Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.</p>
     {a('benchmarks','Compare projects →')}</div></section>
     <section id="checks" class="split"><div><h2>What gets checked?</h2>{a('verify','Verify a result →')}</div>

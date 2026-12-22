@@ -1,6 +1,10 @@
 # Experimental effectiveness modes
 
+This page measures source reductions within the files needed by each target.
+
 **Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
+
+Batteries (`List.headD_eq_head?`) figures are **for this theorem only**. SardMoreira (`dimH_image_le_sardMoreiraBound_of_finrank_le`) figures are **for this theorem only**. The zeta23 figures cover the 17 Solution targets in `comparator.json`. They exclude the separate ξ′ and bandwidth-one results.
 
 Current status: Phase E closed partial/blocked after three read-only diagnostics. The strengthened dependency gate is
 blocked on Lean 4.34 after two compiler failures. No new removals, precision,

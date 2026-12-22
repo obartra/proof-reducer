@@ -1,6 +1,10 @@
 # Comparison with leaner and #show_unused
 
+This comparison measures overlap between proposed deletions in two target closures.
+
 **Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.
+
+Batteries (`List.headD_eq_head?`) figures are **for this theorem only**. The zeta23 figures cover the 17 Solution targets in `comparator.json`. They exclude the separate ξ′ and bandwidth-one results.
 
 Measured 2026-12-10 on the same retained, unpruned target closures used for the
 v0.1 results. No original source, baseline or published result was modified.
