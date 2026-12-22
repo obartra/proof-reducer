@@ -35,7 +35,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_cleanup_decisions(self):
         from .profiles import select
-        commands=[dict(id=i,anchors=[f'N{i}.f{i+11}'],module='A',path='A.lean',start=i,end=i+1)
+        commands=[dict(id=i,anchors=[f'N{i}.fresh{i+11}'],module='A',path='A.lean',start=i,end=i+1)
                   for i in range(20)]
         commands.append(dict(id=20,anchors=['B.extra'],module='B',path='B.lean',start=0,end=1))
         mapping=dict(commands=commands)
@@ -51,6 +51,35 @@ class PackagingTests(unittest.TestCase):
             select(mapping,ids,edges,'cleanup',['Missing'])
         commands.pop(19)
         self.assertFalse(select(mapping,ids,edges,'cleanup')[0])
+
+    def test_cleanup_statement_and_documentation_exclusions(self):
+        from .profiles import select
+        patterns = ['lemma_2_{}','theorem_5_{}_proof','T{}','AB_{}','PROP{}',
+                    'claim{}','def{}','cor{}','thm{}','lem{}','proposition{}',
+                    'definition{}','corollary{}','theorem{}','auto_{}','fresh_{}']
+        commands=[]
+        for pattern in patterns:
+            for i in range(20):
+                module='Demo.Reuse' if pattern=='fresh_{}' else 'Demo.Core'
+                commands.append(dict(id=len(commands), anchors=['N.'+pattern.format(i+1)],
+                                     module=module,path='D.lean',start=i,end=i+1))
+        commands[2]['anchors']=['N.lemma_2_3']
+        commands[40]['anchors']=['N.T48']
+        ids=set(range(len(commands)))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'README.md').write_text('Keep N.auto_1 and \x60Reuse\x60.')
+            docs=(root,['README.md'],['Demo.Reuse','Demo.Core'])
+            def run(profile,include=()):
+                return select(dict(commands=commands),ids,[dict(consumer=280,producer=281)],
+                              profile,include,documentation=docs)
+            selected,rows=run('cleanup')
+            self.assertEqual(selected,set(range(282,300)))
+            for i in (2,20,40,280,300):
+                self.assertEqual(rows[i]['reason'],"maintainer's choice")
+            self.assertEqual(rows[281]['reason'],'required by a retained command')
+            self.assertEqual(run('extract')[0],ids)
+            self.assertEqual(run('cleanup',['N.auto_1'])[0],set(range(280,300)))
 
     def test_cleanup_does_not_opt_in_siblings(self):
         from .profiles import select
@@ -671,6 +700,7 @@ class NativePipelineTests(unittest.TestCase):
         self.assertIn('repeatProof19 ',cleaned)
         choice=(out/'report.md').read_text().split("Maintainer's choice",1)[1]
         self.assertIn("<code>spareRoot</code> in <code>Fixture.lean</code>\n"
+                      "  - Kept for review — documented declaration or module\n"
                       "  - README.md line 1 — <code>Keep \x60spareRoot\x60 for other users.</code>",choice)
         rows=json.loads((out/'report.json').read_text())['maintainers_choice']
         item=next(r for r in rows if 'spareRoot' in r['names'])

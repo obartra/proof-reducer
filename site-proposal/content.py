@@ -135,9 +135,9 @@ def make(spec,samples,base,version):
         out['patches'] += b.code(b.report+' --profile cleanup') + b.code(b.trim+' --emit-patches ./patches --include Namespace.helper')
         out['patches'] += p('Patch output defaults to <code>cleanup</code>. Preview it with <code>report --profile cleanup</code>. '
             'Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. '
-            'Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
+            'After ignoring digits and underscores in the last name component, cleanup sets aside statement names, their proof helpers and names with at most two letters. Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
             'Use <code>--trim-imports</code> to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.')
-        out['review'] += p('Reports default to <code>extract</code>. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Documentation labels never affect selection.')
+        out['review'] += p('Reports default to <code>extract</code>. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Cleanup leaves documented declarations and modules for review. Extract uses mentions as labels only.')
         out['review'] += p('Commit <code>.proof-reducer-keep</code> at the project root to protect names across runs. These entries combine with <code>--keep</code> and override includes.')
     out['protect']=workflow('Protect public names','Use a keep file for named entry points, or limit changes to private commands.',
         b.trim+' --keep ./keep.txt','Put one fully qualified name per line in <code>keep.txt</code>. Blank lines and # comments are allowed. Unknown names stop the run.',

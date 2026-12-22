@@ -22,7 +22,23 @@ def family(name):
     return tuple(parts) if len(parts) > 1 else None
 
 
-def select(mapping, eligible, edges, profile, include=()):
+STATEMENT_WORDS = frozenset({
+    "theorem", "thm", "lemma", "lem", "proposition", "prop", "corollary", "cor",
+    "claim", "clm", "definition", "def",
+})
+
+
+def review_name(name):
+    leaf = re.sub(r"[\d_]", "", name.rsplit(".", 1)[-1]).casefold()
+    # A numbered theorem may have a trailing _proof helper.
+    if leaf in STATEMENT_WORDS or leaf.removesuffix("proof") in STATEMENT_WORDS:
+        return "numbered statement"
+    if sum(c.isalpha() for c in leaf) <= 2:
+        return "short name"
+    return None
+
+
+def select(mapping, eligible, edges, profile, include=(), *, documentation=None):
     """Count distinct source anchors, including used names. Never count helpers."""
     commands = mapping["commands"]
     names = {n for c in commands for n in c["anchors"]}
@@ -33,23 +49,34 @@ def select(mapping, eligible, edges, profile, include=()):
         raise ValueError("Unknown --include name or module: " + ", ".join(sorted(unknown)))
     proposals = set()
     rows = []
-    for c in commands:
-        if c["id"] not in eligible:
-            continue
+    candidates = [c for c in commands if c["id"] in eligible]
+    labels = {}
+    if documentation is not None:
+        root, files, modules = documentation
+        witnesses = [dict(module=c["module"], names=c["anchors"]) for c in candidates]
+        mentions(root, files, witnesses, modules)
+        labels = {c["id"]: r["mentions"] for c, r in zip(candidates, witnesses, strict=True)}
+    for c in candidates:
         anchors = c["anchors"]
         counts = [sizes[family(n)] for n in anchors]
         generated = bool(counts) and min(counts) >= MIN_FAMILY
+        citations = labels.get(c["id"], [])
+        reasons = [review_name(n) if size >= MIN_FAMILY else "outside numbered family"
+                   for n, size in zip(anchors, counts)]
+        if citations:
+            reasons = ["documented declaration or module"] * len(anchors)
         # A command is indivisible. Opting in one name cannot delete an
         # unrelated, unselected sibling from the same command.
         opted = c["module"] in include or (bool(anchors) and all(
-            n in include or size >= MIN_FAMILY for n, size in zip(anchors, counts)
+            n in include or reason is None for n, reason in zip(anchors, reasons)
         ) and bool(include.intersection(anchors)))
-        if profile == "extract" or generated or opted:
+        if profile == "extract" or (generated and not any(reasons)) or opted:
             proposals.add(c["id"])
         rows.append(dict(command_id=c["id"], names=anchors, module=c["module"],
                          file=c["path"], start=c["start"], end=c["end"],
                          group="generated" if generated else "other",
-                         family_sizes=counts, included=opted))
+                         family_sizes=counts, included=opted, mentions=citations,
+                         cleanup_reasons=sorted({r for r in reasons if r})))
     selected = (set(eligible) if profile == "extract" else
                 closed_removals(proposals, eligible, edges))
     for row in rows:
@@ -175,7 +202,7 @@ def markdown(rows, profile):
     from html import escape
     text = [f"## Profile \x60{profile}\x60", "",
             "Generated means at least 20 distinct source names share a numbered pattern. "
-            "Documentation mentions are labels only.", ""]
+            "Cleanup leaves documented items, numbered statements and short names for review.", ""]
     for decision, heading in (("candidate", "Candidates"), ("maintainer's choice", "Maintainer's choice"),
                               ("required by a retained command", "Required by retained commands")):
         for group in ("generated", "other"):
@@ -186,6 +213,8 @@ def markdown(rows, profile):
             for r in items:
                 names = ", ".join(r["names"]) or "(unnamed)"
                 text.append(f"- <code>{escape(names)}</code> in <code>{escape(r['file'])}</code>")
+                if decision == "maintainer's choice" and r.get("cleanup_reasons"):
+                    text.append("  - Kept for review — " + ", ".join(r["cleanup_reasons"]))
                 for m in r.get("mentions", []):
                     text.append(f"  - {escape(m['file'])} line {m['line']} — <code>{escape(m['quote'])}</code>")
             text.append("")
