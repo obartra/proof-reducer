@@ -20,7 +20,7 @@ The submission theorem, the foundation result and four equivalences were all pre
 
 ## What changed
 
-The patch removed 10,874 declarations across 61 files. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.
+The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.
 
 Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.
 
@@ -30,7 +30,7 @@ The original, the reduced project and a clean copy with the patches applied pass
 
 ## Reproduce the cleanup
 
-Use proof-reducer revision `5d088f5bb8900ff2a490ecccb4ef018907960535` and Lean 4.36.0. Set `SDK` to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.
+This command requires the development revision below. It does not work with v0.5.1. The `keep.txt` file protects the entry point and declarations in mutual blocks from deletion. Use proof-reducer revision `5d088f5bb8900ff2a490ecccb4ef018907960535` and Lean 4.36.0. Set `SDK` to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.
 
 ```sh
 git clone --no-checkout https://github.com/leanpool/lean-pool.git lean-pool

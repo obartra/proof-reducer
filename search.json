@@ -991,7 +991,7 @@
   },
   {
     "title": "Results",
-    "text": "These measurements count tokens removed from the targets’ files and their local imports. The first three runs used extract.",
+    "text": "These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used cleanup. The other three runs used extract.",
     "url": "/proof-reducer/benchmarks/",
     "group": "Benchmarks"
   },
@@ -1014,12 +1014,6 @@
     "group": "Results"
   },
   {
-    "title": "NFWeakPartition · cleanup",
-    "text": "The six targets below kept their exact statements. Cleanup removed 1,004,244 of 15,206,059 tokens (6.60%) in their local dependency closure. See the checks and exact command · How to interpret a report",
-    "url": "/proof-reducer/benchmarks/#cleanup",
-    "group": "Results"
-  },
-  {
     "title": "NFWeakPartition",
     "text": "Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.",
     "url": "/proof-reducer/benchmarks/nfweakpartition/",
@@ -1033,7 +1027,7 @@
   },
   {
     "title": "What changed",
-    "text": "The patch removed 10,874 declarations across 61 files. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count. Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.",
+    "text": "The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count. Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. ",
     "url": "/proof-reducer/benchmarks/nfweakpartition/#result",
     "group": "NFWeakPartition"
   },
@@ -1045,7 +1039,7 @@
   },
   {
     "title": "Reproduce the cleanup",
-    "text": "Use proof-reducer revision 5d088f5bb8900ff2a490ecccb4ef018907960535 and Lean 4.36.0. Set SDK to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.",
+    "text": "This command requires the development revision below. It does not work with v0.5.1. The keep.txt file protects the entry point and declarations in mutual blocks from deletion. Use proof-reducer revision 5d088f5bb8900ff2a490ecccb4ef018907960535 and Lean 4.36.0. Set SDK to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse che",
     "url": "/proof-reducer/benchmarks/nfweakpartition/#command",
     "group": "NFWeakPartition"
   },

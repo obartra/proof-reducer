@@ -38,7 +38,7 @@
 
 ## Benchmarks
 
-- [Results](https://obartra.github.io/proof-reducer/dev/benchmarks/index.md): These measurements count tokens removed from the targets’ files and their local imports. The first three runs used extract.
+- [Results](https://obartra.github.io/proof-reducer/dev/benchmarks/index.md): These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used cleanup. The other three runs used extract.
 - [NFWeakPartition](https://obartra.github.io/proof-reducer/dev/benchmarks/nfweakpartition/index.md): Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.
 - [Report accuracy](https://obartra.github.io/proof-reducer/dev/benchmarks/accuracy/index.md): A report lists possible deletions. Only a successful trim verifies a specific selection for the chosen targets.
 - [SardMoreira](https://obartra.github.io/proof-reducer/dev/benchmarks/sardmoreira/index.md): Some of the extract patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.
