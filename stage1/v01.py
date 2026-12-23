@@ -224,19 +224,24 @@ def target_candidates(paths, targets, config=None):
     from .leanlean_tokens import remove_lean_comments
     result=set()
     for target in targets:
-        parent,_,name=target.rpartition('.')
+        # Inside namespace A, theorem B.t introduces A.B.t. Suffixes are
+        # build hints only. Compiled ownership still uses the entire target.
+        parts=target.split('.')
+        spellings={'.'.join(parts[i:]): '.'.join(parts[:i]) for i in range(len(parts))}
+        head=re.compile(r"\b(?:theorem|lemma)\s+(" +
+                        '|'.join(map(re.escape, spellings)) + r")(?![\w'.])")
         matches=[]; qualified=[]
         for mod,path in paths.items():
             raw=path.read_text()
-            if (name or target) not in raw:
+            if parts[-1] not in raw:
                 continue
             source=remove_lean_comments(raw,mask_strings=True)
-            if re.search(r'\b(?:theorem|lemma)\s+'+re.escape(target)+r'(?![\w\'.])',source):
-                qualified.append(mod)
-            if re.search(r'\b(?:theorem|lemma)\s+'+re.escape(name or target)+r'(?![\w\'.])',source):
+            for declaration in head.finditer(source):
+                parent=spellings[declaration[1]]
                 matches.append(mod)
-                if parent and re.search(r'\bnamespace\s+'+re.escape(parent)+r'(?![\w\'.])',source):
+                if not parent or re.search(r"\bnamespace\s+"+re.escape(parent)+r"(?![\w'.])",source):
                     qualified.append(mod)
+                    break
         chosen=qualified or matches
         # Comparator challenges deliberately repeat the same names with sorry.
         # Prefer proof-bearing source roots, then authenticate with the compiled
@@ -244,7 +249,7 @@ def target_candidates(paths, targets, config=None):
         proved=[]
         for mod in chosen:
             source=remove_lean_comments(paths[mod].read_text(),mask_strings=True)
-            marker=re.search(r'\b(?:theorem|lemma)\s+(?:'+re.escape(target)+'|'+re.escape(name or target)+r')(?![\w\'.])',source)
+            marker=head.search(source)
             tail=source[marker.end():] if marker else ''
             body=re.split(r'(?m)^\s*(?:theorem|lemma|def|end)\b',tail,maxsplit=1)[0]
             if not re.search(r'\bsorry\b',body):proved.append(mod)

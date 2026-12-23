@@ -543,6 +543,15 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
                 validate_local_dependencies(root)
             (root/'lakefile.toml').write_text('name="test"\n[[require]]\nname="dep"\npath="vendor/dep"\n')
             validate_local_dependencies(root)
+    def test_partially_qualified_target_build_hints(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths={k:Path(d)/(k+'.lean') for k in ('Proof','Challenge','Other')}
+            paths['Proof'].write_text('namespace A\npublic theorem B.C.t : True := .intro\nend A\n')
+            paths['Challenge'].write_text('namespace A.B\nlemma C.t : True := sorry\nend A.B\n')
+            paths['Other'].write_text('-- theorem B.C.t : True := .intro\ntheorem B.C.t.more : True := .intro\n')
+            self.assertEqual(target_candidates(paths,['A.B.C.t']),{'Proof'})
+            with self.assertRaisesRegex(ValueError,'Cannot locate'):
+                target_candidates({'Other':paths['Other']},['A.B.C.t'])
     def test_report_order_and_per_pass_deltas_after_resume(self):
         rows=[{'pass':name,'scopes':{'closure':{'before':{'lines':100},'after':{'lines':after}},
                                   'whole_package':{'before':{'lines':100},'after':{'lines':after}}}}
