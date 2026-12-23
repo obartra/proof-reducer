@@ -1,6 +1,6 @@
 # Benchmarks
 
-How many tokens did `extract` remove from each target’s files and their local imports?
+These measurements count tokens removed from the targets’ files and their local imports. The first three runs used `extract`.
 
 ## Tokens removed
 
@@ -367,3 +367,19 @@ Each archive contains the run specification and sanitized records. Check its SHA
 [Timing conditions and limitations ↗](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/PERFORMANCE.md) · [Tests for missed deletions ↗](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/RECALL.md)
 
 [Verify a result →](https://obartra.github.io/proof-reducer/latest/verification/)
+
+## NFWeakPartition · cleanup
+
+The six targets below kept their exact statements. Cleanup removed 1,004,244 of 15,206,059 tokens (6.60%)  in their local dependency closure. [See the checks and exact command](https://obartra.github.io/proof-reducer/latest/benchmarks/nfweakpartition/) · [How to interpret a report](https://obartra.github.io/proof-reducer/latest/benchmarks/accuracy/)
+
+`LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP`
+
+`NFChoice.Foundation.NFStandard.NF_proves_not_WPP`
+
+`NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF`
+
+`NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent`
+
+`NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF`
+
+`NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent`

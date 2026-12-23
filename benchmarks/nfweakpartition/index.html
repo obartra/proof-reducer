@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-base="/proof-reducer/" data-route="benchmarks/nfweakpartition/" data-version="v0.5.1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFWeakPartition | proof-reducer</title><meta name="description" content="Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.">
+<link rel="canonical" href="https://obartra.github.io/proof-reducer/benchmarks/nfweakpartition/"><link rel="alternate" type="text/markdown" href="/proof-reducer/benchmarks/nfweakpartition/index.md">
+<link rel="stylesheet" href="/proof-reducer/style.css?v=f31d0e70c268">
+<link rel="stylesheet" href="/proof-reducer/portal.css?v=f53503431259">
+<script src="/proof-reducer/ui.js?v=4ae957cd7aa3"></script><script defer src="/proof-reducer/portal.js?v=e031a42b3b10"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/proof-reducer/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
+<nav class="primary" aria-label="Main"><a href="/proof-reducer/docs/">Docs</a><a href="/proof-reducer/reference/">Reference</a><a href="/proof-reducer/benchmarks/" aria-current="location">Benchmarks</a><a href="/proof-reducer/verification/">Verification</a></nav>
+<a href="https://github.com/obartra/proof-reducer" class="repo">GitHub ↗</a>
+<button id="open-search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
+<main id="main" tabindex="-1" data-pagefind-body class="article"><div class="hero"><h1>NFWeakPartition</h1><p class="lead">Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.</p><div class="tools" data-pagefind-ignore>
+<select id="edition" aria-label="Documentation version"><option value="v0.5.1" selected>v0.5.1</option><option value="dev">dev</option></select>
+<a href="/proof-reducer/benchmarks/nfweakpartition/index.md">Markdown</a><button id="copy-md">Copy Markdown</button><button id="copy-url">Copy link</button>
+<a href="https://github.com/obartra/proof-reducer/blob/v0.5.1/stage1/v01.py">CLI source ↗</a></div></div><div class="rail" data-pagefind-ignore><nav class="siblings" aria-label="Benchmarks"><a href="/proof-reducer/benchmarks/">Results</a><a href="/proof-reducer/benchmarks/nfweakpartition/" aria-current="page">NFWeakPartition</a><a href="/proof-reducer/benchmarks/accuracy/">Report accuracy</a><a href="/proof-reducer/benchmarks/sardmoreira/">SardMoreira</a><a href="/proof-reducer/benchmarks/comparison/">Tool comparison</a><a href="/proof-reducer/benchmarks/performance/">Performance</a></nav><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#scope">Six targets</a><a href="#result">What changed</a><a href="#checks">Verification</a><a href="#command">Reproduce the cleanup</a></nav></div><div class="reading"><section id="scope"><div><h2>Six targets<a class="permalink" href="#scope" aria-label="Link to Six targets">#</a></h2><ul style="overflow-wrap:anywhere">
+<li><code>LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP</code></li>
+<li><code>NFChoice.Foundation.NFStandard.NF_proves_not_WPP</code></li>
+<li><code>NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF</code></li>
+<li><code>NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent</code></li>
+<li><code>NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF</code></li>
+<li><code>NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent</code></li></ul><p>The submission theorem, the foundation result and four equivalences were all preserved.</p></div></section><section id="result"><div><h2>What changed<a class="permalink" href="#result" aria-label="Link to What changed">#</a></h2><p>The patch removed 10,874 declarations across 61 files. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.</p><p>Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.</p></div></section><section id="checks"><div><h2>Verification<a class="permalink" href="#checks" aria-label="Link to Verification">#</a></h2><p>The original, the reduced project and a clean copy with the patches applied passed kernel checks. Each also passed fresh replay for all three target modules, nine checks in total. The submission theorem’s replay covered 3,161 modules.</p></div></section><section id="command"><div><h2>Reproduce the cleanup<a class="permalink" href="#command" aria-label="Link to Reproduce the cleanup">#</a></h2><p>Use proof-reducer revision <code>5d088f5bb8900ff2a490ecccb4ef018907960535</code> and Lean 4.36.0. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.</p><div class="block"><div class="bar">Shell
+<button class="copy">Copy</button></div>
+<pre>git clone --no-checkout https://github.com/leanpool/lean-pool.git lean-pool
+git -C lean-pool sparse-checkout set --no-cone &#x27;/*&#x27; &#x27;!/LeanPool/*&#x27; &#x27;/LeanPool/NFWeakPartition.lean&#x27; &#x27;/LeanPool/NFWeakPartition/&#x27; &#x27;!/LeanPool/NFWeakPartition/Challenge.lean&#x27;
+git -C lean-pool checkout --detach 29f0f1ef24a2f179d87623622d46b81804752e74
+cat &gt; keep.txt &lt;&lt;&#x27;KEEP&#x27;
+main
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.holds_iff
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.reflOfFresh
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.reflOfReflOn
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.holds_iff
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.reflOfFresh
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.reflOfReflOn
+NFChoice.DirectNominalPrf.Nominal.TAlphaClass.reflOfFresh
+NFChoice.DirectNominalPrf.Nominal.TAlphaWff.reflOfFresh
+NFChoice.DirectNominalPrf.Nominal.Totalization.lowerClassPredOption_some_totalize
+NFChoice.DirectNominalPrf.Nominal.Totalization.lowerWffOption_some_totalize
+NFChoice.SemanticCore.Class.mem_vars_of_mem_fv
+NFChoice.SemanticCore.Wff.mem_vars_of_mem_fv
+KEEP
+proof-reducer trim ./lean-pool \
+  --out ./reduced \
+  --emit-patches ./patches \
+  --max-seconds 14400 \
+  --baseline-seconds 7200 \
+  --max-run-bytes 100000000000 \
+  --build-growth-bytes 16000000000 \
+  --merged \
+  --keep ./keep.txt \
+  --timings \
+  --profile cleanup \
+  --jobs 1 \
+  --memory-gib 24 \
+  --toolchain-dir &quot;$SDK&quot; \
+  --cache-dir ./cache \
+  --target LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP \
+  --target NFChoice.Foundation.NFStandard.NF_proves_not_WPP \
+  --target NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF \
+  --target NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent \
+  --target NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF \
+  --target NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent</pre></div></div></section><nav aria-label="Reading order" data-pagefind-ignore class="pager"><a href="/proof-reducer/benchmarks/">← Results</a><a href="/proof-reducer/benchmarks/accuracy/">Report accuracy →</a></nav></div></main>
+<footer><div><strong>proof-reducer</strong><a href="/proof-reducer/project/changelog/">v0.5.1</a><a href="https://github.com/obartra/proof-reducer">GitHub ↗</a><a href="https://github.com/obartra/proof-reducer/blob/main/LICENSE">Apache 2.0</a></div><div><strong>Start</strong><a href="/proof-reducer/docs/">Quickstart</a><a href="/proof-reducer/reference/">Overview</a><a href="/proof-reducer/docs/troubleshooting/">Troubleshooting</a><a href="/proof-reducer/docs/automation/">CI and agents</a></div><div><strong>Research</strong><a href="/proof-reducer/benchmarks/">Results</a><a href="/proof-reducer/verification/checks/">Kernel checks</a><a href="/proof-reducer/verification/">Verify a result</a><a href="/proof-reducer/verification/limits/">Limits and trust</a></div><div><strong>Project</strong><a href="/proof-reducer/project/">About and citation</a><a href="/proof-reducer/project/changelog/">Changelog</a><a href="/proof-reducer/reference/machine/">Machine-readable docs</a><a href="/proof-reducer/reference/compatibility/">Lean compatibility</a></div></footer><dialog id="search" aria-label="Search documentation"><form method="dialog"><input type="search" aria-label="Search" autocomplete="off" placeholder="Find a task, option or field" autofocus><button value="close" aria-label="Close search">Esc</button></form>
+<div role="status" id="result-count"></div><div id="matches"></div></dialog><div id="feedback" role="status"></div></body></html>
