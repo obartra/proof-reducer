@@ -16,7 +16,8 @@ groups = {
       ("report","reference/cli/report","report"),("outputs","reference/outputs","Files and directories"),
       ("fields","reference/outputs/report-json","report.json"),("exit","reference/exit-codes","Exit codes"),
       ("pins","reference/compatibility","Lean compatibility"),("machine","reference/machine","Machine-readable docs")],
-    "Benchmarks":[("benchmarks","benchmarks","Results"),("showcase","benchmarks/sardmoreira","SardMoreira"),
+    "Benchmarks":[("benchmarks","benchmarks","Results"),
+      ("nf","benchmarks/nfweakpartition","NFWeakPartition"),("accuracy","benchmarks/accuracy","Report accuracy"),("showcase","benchmarks/sardmoreira","SardMoreira"),
       ("comparison","benchmarks/comparison","Tool comparison"),("performance","benchmarks/performance","Performance")],
     "Verification":[("verify","verification","Verify a result"),("guarantees","verification/checks","Kernel checks"),
       ("limits","verification/limits","Limits and trust")],
@@ -163,6 +164,71 @@ def make(spec,samples,base,version):
         ('contribute','Contributing',p('Include the tool version, compiler pin, target, minimal reproducer and relevant error. Redact local paths and private inputs. '+b.link(b.REPO+'/issues','Open an issue')+' · '+b.link(b.REPO+'/pulls','Pull requests'))),
         ('license','License',p(b.cite('Apache 2.0','LICENSE')+' · '+b.link(b.REPO+'/blob/main/NOTICE','Attributions')+' · '+b.link(b.REPO+'/blob/main/docs/REPORT.md','Technical report')))])
     out.update(reference_pages(spec,samples,base))
+    NF_LIST=r"""<ul style="overflow-wrap:anywhere">
+<li><code>LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP</code></li>
+<li><code>NFChoice.Foundation.NFStandard.NF_proves_not_WPP</code></li>
+<li><code>NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF</code></li>
+<li><code>NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent</code></li>
+<li><code>NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF</code></li>
+<li><code>NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent</code></li></ul>"""
+    NF_CMD=r"""git clone --no-checkout https://github.com/leanpool/lean-pool.git lean-pool
+git -C lean-pool sparse-checkout set --no-cone '/*' '!/LeanPool/*' '/LeanPool/NFWeakPartition.lean' '/LeanPool/NFWeakPartition/' '!/LeanPool/NFWeakPartition/Challenge.lean'
+git -C lean-pool checkout --detach 29f0f1ef24a2f179d87623622d46b81804752e74
+cat > keep.txt <<'KEEP'
+main
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.holds_iff
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.reflOfFresh
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.reflOfReflOn
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.holds_iff
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.reflOfFresh
+NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.reflOfReflOn
+NFChoice.DirectNominalPrf.Nominal.TAlphaClass.reflOfFresh
+NFChoice.DirectNominalPrf.Nominal.TAlphaWff.reflOfFresh
+NFChoice.DirectNominalPrf.Nominal.Totalization.lowerClassPredOption_some_totalize
+NFChoice.DirectNominalPrf.Nominal.Totalization.lowerWffOption_some_totalize
+NFChoice.SemanticCore.Class.mem_vars_of_mem_fv
+NFChoice.SemanticCore.Wff.mem_vars_of_mem_fv
+KEEP
+proof-reducer trim ./lean-pool \
+  --out ./reduced \
+  --emit-patches ./patches \
+  --max-seconds 14400 \
+  --baseline-seconds 7200 \
+  --max-run-bytes 100000000000 \
+  --build-growth-bytes 16000000000 \
+  --merged \
+  --keep ./keep.txt \
+  --timings \
+  --profile cleanup \
+  --jobs 1 \
+  --memory-gib 24 \
+  --toolchain-dir "$SDK" \
+  --cache-dir ./cache \
+  --target LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP \
+  --target NFChoice.Foundation.NFStandard.NF_proves_not_WPP \
+  --target NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF \
+  --target NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent \
+  --target NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF \
+  --target NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent"""
+    HOP_LIST=r"""<ul style="overflow-wrap:anywhere">
+<li><code>Mathoverflow1973.mathoverflow_1973</code></li>
+<li><code>Mathoverflow1973.SixSphereComplexAtlas.exists_complex_analytic_atlas</code></li>
+<li><code>Mathoverflow1973.SixSphereComplexAtlas.exists_complex_atlas</code></li></ul>"""
+    out['benchmarks']=out['benchmarks'].replace('How many tokens did <code>extract</code> remove from each target’s files and their local imports?', 'These measurements count tokens removed from the targets’ files and their local imports. The first three runs used <code>extract</code>.')
+    out['benchmarks'] += '<section id="cleanup"><div><h2>NFWeakPartition · cleanup</h2>'+p(
+        'The six targets below kept their exact statements. Cleanup removed <strong>1,004,244 of 15,206,059 tokens (6.60%)</strong> in their local dependency closure. '+
+        a('nf','See the checks and exact command')+' · '+a('accuracy','How to interpret a report'))+NF_LIST+'</div></section>'
+    out['nf']=page('NFWeakPartition','Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.',[
+        ('scope','Six targets',NF_LIST+p('The submission theorem, the foundation result and four equivalences were all preserved.')),
+        ('result','What changed',p('The patch removed 10,874 declarations across 61 files. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.')+
+         p('Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.')),
+        ('checks','Verification',p('The original, the reduced project and a clean copy with the patches applied passed kernel checks. Each also passed fresh replay for all three target modules, nine checks in total. The submission theorem’s replay covered 3,161 modules.')),
+        ('command','Reproduce the cleanup',p('Use proof-reducer revision <code>5d088f5bb8900ff2a490ecccb4ef018907960535</code> and Lean 4.36.0. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.')+b.code(NF_CMD))])
+    out['accuracy']=page('Report accuracy','A report lists possible deletions. Only a successful trim verifies a specific selection for the chosen targets.',[
+        ('method','How to read the numbers',p('Precision is the share of proposed command spans accepted by trim. A missed removal is an accepted span absent from the report. Compare the same targets, revision and profile. Neither measure detects a deletion both paths missed.')),
+        ('polylog','PolylogIntegrals · extract',p('For all sixteen identities, including both forms of A006, trim accepted all seven proposals and found no additional spans. This describes one run.')),
+        ('hopf','HopfProblem · extract',p('<strong>Unverified proposals only.</strong> The report proposed 29 commands across 17 files for these three targets:')+HOP_LIST+
+         p('The original proof replay stopped at a memory safeguard before any candidate could be verified. Accepted removals, precision and savings are unknown. This example is excluded from savings comparisons.'))])
     assert set(out)==set(routes)
     return out
 
