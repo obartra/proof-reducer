@@ -9,16 +9,20 @@ _LOCATION = re.compile(r"^error:\s+(.+?\.lean):\d+:\d+:")
 _COLOR = re.compile(r"\x1b\[[0-9;]*m")
 
 
-def failed_files(evidence, receipt, candidate, paths):
+def build_errors(evidence, receipt, candidate, paths):
     """Only exact project paths from the current build log can guide a retry."""
     log = evidence / receipt['log']
     if sha(log) != receipt['log_sha256']:
         raise ValueError('build log hash mismatch')
     known = set(paths)
-    failed = set()
+    failed = {}
+    first = None
     with log.open(errors='replace') as lines:
         for line in lines:
-            match = _LOCATION.match(_COLOR.sub('', line))
+            text = _COLOR.sub('', line).strip()
+            if first is None and text.startswith('error:'):
+                first = text
+            match = _LOCATION.match(text)
             if not match:
                 continue
             path = Path(match[1])
@@ -28,26 +32,136 @@ def failed_files(evidence, receipt, candidate, paths):
                 except ValueError:
                     continue
             if path.as_posix() in known:
-                failed.add(path.as_posix())
-    return sorted(failed)
+                failed.setdefault(path.as_posix(), text)
+    return failed or ({'': first} if first else {})
 
 
-def retry_files(commands, universe, normalize, trials, attempt):
-    """Return a passing selection or None to invoke normal batch splitting."""
+def import_graph(index, paths):
+    graph = defaultdict(set)
+    for row in index:
+        if row['module'] in paths:
+            graph[paths[row['module']]].update(paths[n] for n in row['imports'] if n in paths)
+    return graph
+
+
+def nearest(path, graph, by_file, current):
+    """Prefer local edits, then the nearest edited project import layer."""
+    frontier, seen = {path}, set()
+    while frontier:
+        found = {i for f in frontier for i in by_file.get(f, ()) if i in current}
+        if found:
+            return found
+        seen.update(frontier)
+        frontier = {dep for f in frontier for dep in graph.get(f, ())} - seen
+    return set()
+
+
+def diagnostic(row):
+    messages = row.get('errors', {})
+    text = '; '.join(dict.fromkeys(messages.values())) or row.get('reason', 'source build failed')
+    return f"Build {row['number']} — {text}"
+
+
+def recover(commands, universe, normalize, trials, attempt, graph, lines, split, clusters, *, can_refine=lambda: True):
+    """Narrow by location. Split unresolved edits separately from restored edits."""
     by_file = defaultdict(set)
     for c in commands:
         if c['id'] in universe:
             by_file[c['path']].add(c['id'])
-    current = set(universe)
-    for _ in range(2):
-        files = trials[-1].get('failed_files', ())
-        restore = {i for f in files for i in by_file.get(f, ())}
-        if not current.intersection(restore):
+    current, seen, reasons = set(universe), set(), {}
+    stats = dict(file_guided_rebuilds=0, refinement_builds=0, guided_stop='eight builds')
+    passed = False
+    for _ in range(8):
+        row = trials[-1]
+        files = set(row.get('failed_files', ()))
+        if not files or files <= seen:
+            stats['guided_stop'] = 'repeated files' if files else 'no project location'
             break
-        current = normalize(current - restore)
+        seen.update(files)
+        restore = set()
+        for f in sorted(files):
+            ids = nearest(f, graph, by_file, current)
+            restore.update(ids)
+            for i in ids:
+                reasons[i] = (f"Build {row['number']} — {row['errors'][f]}"
+                              if f in row.get('errors', {}) else diagnostic(row))
+        if not restore:
+            stats['guided_stop'] = 'no nearby edits'
+            break
+        narrowed = normalize(current - restore)
+        for i in current - narrowed - restore:
+            reasons[i] = diagnostic(row) + ' (dependency or module export)'
+        current = narrowed
+        stats['file_guided_rebuilds'] += 1
         if attempt(current):
-            return current
-    return None
+            stats['guided_stop'] = 'passed'
+            passed = True
+            break
+
+    restored = universe - current
+    if passed:
+        accepted = current
+    else:
+        accepted, counts = split(current)
+        stats.update(counts)
+        for i in current - accepted:
+            reasons[i] = last_failure(trials, i)
+
+    total = sum(lines[i] for i in universe)
+    weight = sum(lines[i] for i in restored)
+    stats.update(proposed_lines=total, guided_restored_lines=weight,
+                 guided_restored_commands=len(restored))
+    if restored and weight * 100 >= total:
+        # The passing selection is a floor. A trial may only add removals.
+        units = [group & restored for group in clusters if group & restored]
+        def visit(groups):
+            nonlocal accepted
+            if not groups:
+                return
+            additions = set().union(*groups)
+            trial = normalize(accepted | additions)
+            if not accepted < trial:
+                return
+            if trial != universe:  # the initial full batch already failed
+                if not can_refine():
+                    stats['refinement_budget_exhausted'] = True
+                    return
+                stats['refinement_builds'] += 1
+                if attempt(trial):
+                    accepted = trial
+                    return
+                if len(groups) == 1:
+                    for i in trial - accepted:
+                        reasons[i] = diagnostic(trials[-1])
+            if len(groups) > 1:
+                mid = len(groups) // 2
+                visit(groups[:mid])
+                visit(groups[mid:])
+        visit(units)
+    stats['recovered_commands'] = len(restored & accepted)
+    return accepted, stats, reasons
+
+
+def last_failure(trials, i):
+    return next(diagnostic(t) for t in reversed(trials)
+                if not t['passed'] and i in t['command_ids'])
+
+
+def restoration_rows(commands, accepted, reasons):
+    return [dict(command_id=c['id'], path=c['path'], names=c['anchors'],
+                 status='removed after retry' if c['id'] in accepted else 'kept',
+                 reason=reasons[c['id']])
+            for c in commands if c['id'] in reasons]
+
+
+def restoration_markdown(items):
+    if not items:
+        return []
+    rows = ['', '## Restored after source build failures', '']
+    for item in items:
+        names = ', '.join(item['names']) or f"command {item['command_id']}"
+        rows.append(f"- {item['status']} — `{item['path']}` `{names}` — {item['reason']}")
+    return rows
 
 
 def module_guards(mapping, sources):

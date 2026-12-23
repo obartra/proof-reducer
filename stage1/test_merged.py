@@ -14,8 +14,8 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
-    def test_file_recovery_restores_failed_files_and_dependencies(self):
-        from .build_recovery import retry_files, failed_files
+    def test_only_project_errors_can_guide_recovery(self):
+        from .build_recovery import build_errors
         from .runtime import sha
         from .references import closed_removals
         with tempfile.TemporaryDirectory() as folder:
@@ -24,31 +24,77 @@ class MergedTests(unittest.TestCase):
             log.write_text('error: A.lean:1:0: The current module only contains private declarations.\n'
                            f'error: {root}/B.lean:2:0: example\n'
                            'error: .lake/packages/other/C.lean:1:2: unknown name\nerror: build failed\n')
-            files = failed_files(root, dict(log=log.name, log_sha256=sha(log)), root,
+            files = build_errors(root, dict(log=log.name, log_sha256=sha(log)), root,
                                  ['A.lean', 'B.lean', 'C.lean'])
-            self.assertEqual(files, ['A.lean', 'B.lean'])
-        commands = [dict(id=i, path=f+'.lean') for i,f in enumerate('AABCD')]
-        universe = set(range(5))
-        calls = []
-        def normalize(ids):
-            return closed_removals(ids, universe, [dict(consumer=0, producer=3)])
-        result = retry_files(commands, universe, normalize, [dict(failed_files=files)],
-                             lambda ids: calls.append(ids) is None)
-        self.assertEqual(calls, [{4}])
-        self.assertEqual(result, {4})
+            self.assertEqual(sorted(files), ['A.lean', 'B.lean'])
+            self.assertIn('private declarations',files['A.lean'])
 
-    def test_file_recovery_falls_back_when_unknown_or_after_two_failures(self):
-        from .build_recovery import retry_files
-        commands = [dict(id=i, path=f) for i,f in enumerate('ABCD')]
-        trials = [{}]
-        def fail(ids):
-            trials.append(dict(failed_files=['BCD'[len(trials)-1]]))
-            return False
-        self.assertIsNone(retry_files(commands, set(range(4)), set, trials, fail))
-        self.assertEqual(len(trials), 1)
-        trials[0]['failed_files'] = ['A']
-        self.assertIsNone(retry_files(commands, set(range(4)), set, trials, fail))
-        self.assertEqual(len(trials), 3)
+    def simulate(self, paths, failure, *, lines=None, graph=None, edges=(), fallback=None):
+        from .build_recovery import recover
+        from .references import closed_removals
+        universe = set(range(len(paths)))
+        commands = [dict(id=i,path=f,anchors=[str(i)]) for i,f in enumerate(paths)]
+        trials = []
+        def attempt(ids):
+            files = failure(ids)
+            trials.append(dict(command_ids=sorted(ids),number=len(trials)+1,passed=files is None,
+                               failed_files=files or [],errors={f:'bad '+f for f in files or []}))
+            return files is None
+        self.assertFalse(attempt(universe))
+        result,stats,reasons = recover(
+            commands,universe,lambda ids:closed_removals(ids,universe,edges),trials,attempt,
+            graph or {},lines or [1]*len(paths),fallback or self.fail,reference_clusters(universe,edges))
+        return result,stats,reasons,trials
+
+    def test_one_failure_in_large_file(self):
+        accepted,stats,reasons,trials = self.simulate(['M']*501, lambda s:['M'] if 229 in s else None)
+        self.assertEqual(accepted,set(range(501))-{229})
+        self.assertLess(len(trials),30)
+        self.assertEqual(stats['recovered_commands'],500)
+        self.assertIn('bad M',reasons[229])
+        from .build_recovery import restoration_rows, restoration_markdown
+        items=restoration_rows([dict(id=i,path='M',anchors=['item'+str(i)]) for i in range(501)],
+                               accepted,reasons)
+        text='\n'.join(restoration_markdown(items))
+        self.assertIn('item229` — Build',text)
+        self.assertEqual(text.count('bad M'),501)
+        self.assertEqual(sum(r['status']=='kept' for r in items),1)
+
+    def test_three_files_progress_and_line_threshold(self):
+        result,stats,_,trials = self.simulate('ABCD',lambda s:next(
+            ([f] for i,f in enumerate('ABC') if i in s),None),lines=[1,1,1,400])
+        self.assertEqual(result,{3})
+        self.assertEqual(stats['file_guided_rebuilds'],3)
+        self.assertEqual(len(trials),4)
+
+    def test_imported_failure_restores_nearest_edits_and_dependencies(self):
+        from .build_recovery import import_graph
+        graph=import_graph([dict(module=m,imports=list(v)) for m,v in
+                            [('A','B'),('B','C'),('C','D')]],{k:k for k in 'ABCD'})
+        result,stats,_,trials=self.simulate('BCD',lambda s:['A'] if 0 in s else None,
+            graph=graph,edges=[dict(consumer=0,producer=2)],lines=[1,400,1])
+        self.assertEqual(result,{1})
+        self.assertEqual(len(trials),2)
+
+    def test_unknown_repeated_or_eight_failures_split_narrowed_selection(self):
+        for limit in (0,1,8):
+            splits=[]
+            def split(ids):
+                splits.append(set(ids))
+                return set(),{}
+            def failure(ids):
+                if not limit:
+                    return []
+                return [str(min(limit-1,min(ids)))]
+            _,stats,_,_=self.simulate([str(i) for i in range(9)],failure,
+                lines=[1]*8+[1000],fallback=split)
+            self.assertEqual(splits,[set(range(limit,9))])
+            self.assertEqual(stats['file_guided_rebuilds'],limit)
+
+    def test_exact_one_percent_refines_on_passing_base(self):
+        result,_,_,trials=self.simulate('AAB',lambda s:['A'] if 0 in s else None,lines=[1,1,198])
+        self.assertEqual(result,{1,2})
+        self.assertTrue(all(2 in t['command_ids'] for t in trials))
 
     def test_private_only_prediction_preserves_one_export_and_dependencies(self):
         from .build_recovery import module_guards, preserve_exports
