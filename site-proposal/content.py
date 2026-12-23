@@ -214,16 +214,24 @@ proof-reducer trim ./lean-pool \
 <li><code>Mathoverflow1973.mathoverflow_1973</code></li>
 <li><code>Mathoverflow1973.SixSphereComplexAtlas.exists_complex_analytic_atlas</code></li>
 <li><code>Mathoverflow1973.SixSphereComplexAtlas.exists_complex_atlas</code></li></ul>"""
-    out['benchmarks']=out['benchmarks'].replace('How many tokens did <code>extract</code> remove from each target’s files and their local imports?', 'These measurements count tokens removed from the targets’ files and their local imports. The first three runs used <code>extract</code>.')
-    out['benchmarks'] += '<section id="cleanup"><div><h2>NFWeakPartition · cleanup</h2>'+p(
-        'The six targets below kept their exact statements. Cleanup removed <strong>1,004,244 of 15,206,059 tokens (6.60%)</strong> in their local dependency closure. '+
-        a('nf','See the checks and exact command')+' · '+a('accuracy','How to interpret a report'))+NF_LIST+'</div></section>'
+    nf_row = f'''<div class="result">
+    <h3>NFWeakPartition <code>cleanup</code></h3>
+    <div class="track" aria-hidden="true"><span style="width:6.6042%"></span></div>
+    <strong>6.60%</strong>
+    <span class="quantity">1,004,244 of 15,206,059<span> tokens</span></span>
+    <span class="commands">10,874<span> declarations</span></span>
+    <div style="grid-column:1/-1;text-align:left;overflow-wrap:anywhere">{NF_LIST}
+    {a('nf','Checks and exact command')} · {a('accuracy','Report accuracy')}</div></div>'''
+    out['benchmarks']=out['benchmarks'].replace(
+        'How many tokens did <code>extract</code> remove from each target’s files and their local imports?',
+        'These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used <code>cleanup</code>. The other three runs used <code>extract</code>.'
+    ).replace('<div class="result">',nf_row+'<div class="result">',1)
     out['nf']=page('NFWeakPartition','Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.',[
         ('scope','Six targets',NF_LIST+p('The submission theorem, the foundation result and four equivalences were all preserved.')),
-        ('result','What changed',p('The patch removed 10,874 declarations across 61 files. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.')+
+        ('result','What changed',p('The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.')+
          p('Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.')),
         ('checks','Verification',p('The original, the reduced project and a clean copy with the patches applied passed kernel checks. Each also passed fresh replay for all three target modules, nine checks in total. The submission theorem’s replay covered 3,161 modules.')),
-        ('command','Reproduce the cleanup',p('Use proof-reducer revision <code>5d088f5bb8900ff2a490ecccb4ef018907960535</code> and Lean 4.36.0. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.')+b.code(NF_CMD))])
+        ('command','Reproduce the cleanup',p('This command requires the development revision below. It does not work with v0.5.1. The <code>keep.txt</code> file protects the entry point and declarations in mutual blocks from deletion. Use proof-reducer revision <code>5d088f5bb8900ff2a490ecccb4ef018907960535</code> and Lean 4.36.0. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.')+b.code(NF_CMD))])
     out['accuracy']=page('Report accuracy','A report lists possible deletions. Only a successful trim verifies a specific selection for the chosen targets.',[
         ('method','How to read the numbers',p('Precision is the share of proposed command spans accepted by trim. A missed removal is an accepted span absent from the report. Compare the same targets, revision and profile. Neither measure detects a deletion both paths missed.')),
         ('polylog','PolylogIntegrals · extract',p('For all sixteen identities, including both forms of A006, trim accepted all seven proposals and found no additional spans. This describes one run.')),
