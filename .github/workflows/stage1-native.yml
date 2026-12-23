@@ -65,7 +65,7 @@ jobs:
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
         run: >-
-          python3 .github/ci/run_tests.py --required stage1.test_wrappers.NativeWrappers
+          python3 .github/ci/run_tests.py --required stage1.test_wrappers.NativeWrappers stage1.test_mutual
           stage1.test_import_headers stage1.test_import_patch
 
   pipeline:

@@ -70,6 +70,17 @@ partial def wrapperChain (cmd : Syntax) : Option (Array Json) := do
     ("head_end", toJson headStop.byteIdx), ("in_start", toJson sepStart.byteIdx),
     ("in_end", toJson sepStop.byteIdx)]] ++ rest
 
+def mutualEvidence (stx : Syntax) : List (String × Json) := Id.run do
+  unless stx.getKind == `Lean.Parser.Command.mutual do return []
+  let #[opener, members, closer] := stx.getArgs | return []
+  unless opener.getAtomVal == "mutual" && closer.getAtomVal == "end" do return []
+  let mut ranges := #[]
+  for member in members.getArgs do
+    let some start := member.getPos? | return []
+    let some stop := member.getTailPos? | return []
+    ranges := ranges.push (toJson #[start.byteIdx, stop.byteIdx])
+  return [("mutual_members", .arr ranges)]
+
 def wrapperEvidence (stx : Syntax) : List (String × Json) :=
   if stx.getKind == `Lean.Parser.Command.in then
     [("wrapper_chain", .arr ((wrapperChain stx).getD #[]))]
@@ -93,7 +104,7 @@ unsafe def main (args : List String) : IO Unit := do
     let scopes := (command.getObjValAs? (Array String) "parser_scopes").toOption.getD #[]
     let scopedEnv := scopes.foldl (fun e n => Parser.parserExtension.activateScoped e n.toName) env
     match Parser.runParserCategory scopedEnv `command text with
-    | .ok stx => rows := rows.push <| Json.mkObj <| wrapperEvidence stx ++ [
+    | .ok stx => rows := rows.push <| Json.mkObj <| mutualEvidence stx ++ wrapperEvidence stx ++ [
         ("id", toJson id), ("parsed", toJson true), ("nodes", .arr (syntaxNodes stx)),
         ("bindings", .arr (binderSites stx))]
     | .error message => rows := rows.push <| Json.mkObj [
