@@ -46,6 +46,57 @@ class MergedTests(unittest.TestCase):
             graph or {},lines or [1]*len(paths),fallback or self.fail,reference_clusters(universe,edges))
         return result,stats,reasons,trials
 
+    def refinement_fixture(self, remaining, failure=None):
+        from .build_recovery import recover, refine_with_budget
+        from .merged import ensure_final_build
+        from .runtime import Runner, BudgetExceeded
+        from unittest.mock import patch
+        runner = Runner.__new__(Runner)
+        runner.deadline = runner.phase_deadline = remaining
+        runner.phase_name, runner.interrupted = 'ordinary', False
+        commands = [dict(id=i, path=f) for i,f in enumerate('AAB')]
+        trials = []
+        def attempt(ids):
+            row = dict(command_ids=sorted(ids), number=len(trials)+1, passed=False,
+                       wall_seconds=40, failed_files=['A'], errors={'A':'bad A'})
+            trials.append(row)
+            if runner.phase_name != 'ordinary':
+                self.assertGreaterEqual(remaining-runner.phase_deadline, 120+50+45)
+                if failure == 'timeout':
+                    with patch('time.monotonic', return_value=runner.phase_deadline):
+                        runner.check(Path.cwd())
+                if failure:
+                    raise BudgetExceeded(failure)
+                self.fail('Optional build started without sufficient time')
+            row['passed'] = ids == {2}
+            return row['passed']
+        universe = {0,1,2}
+        self.assertFalse(attempt(universe))
+        with patch('time.monotonic', return_value=0):
+            accepted,stats,_ = recover(
+                commands,universe,set,trials,attempt,{},[1]*3,self.fail,[{0},{1},{2}],
+                refine_attempt=lambda ids: refine_with_budget(
+                    runner,trials,120,False,lambda:attempt(ids)))
+        self.assertEqual(accepted,{2})
+        self.assertTrue(stats['refinement_budget_exhausted'])
+        self.assertEqual(runner.phase_name,'ordinary')
+        self.assertEqual(runner.phase_deadline,remaining)
+        ensure_final_build(trials,accepted,attempt)
+        self.assertTrue(trials[-1]['passed'])
+        return [t['command_ids'] for t in trials]
+
+    def test_optional_refinement_reserves_rebuild_and_final_gate(self):
+        self.assertEqual(self.refinement_fixture(260),[[0,1,2],[2]])
+
+    def test_optional_timeout_rebuilds_last_passing_selection(self):
+        self.assertEqual(self.refinement_fixture(600,'timeout'),[[0,1,2],[2],[0,2],[2]])
+
+    def test_optional_refinement_keeps_other_guards_fatal(self):
+        from .runtime import BudgetExceeded
+        for reason in ('wall budget exhausted','SIGTERM received','aggregate RSS exceeded'):
+            with self.assertRaisesRegex(BudgetExceeded, reason):
+                self.refinement_fixture(600,reason)
+
     def test_one_failure_in_large_file(self):
         accepted,stats,reasons,trials = self.simulate(['M']*501, lambda s:['M'] if 229 in s else None)
         self.assertEqual(accepted,set(range(501))-{229})

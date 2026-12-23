@@ -2,8 +2,9 @@
 from collections import defaultdict
 from pathlib import Path
 import re
+import time
 
-from .runtime import sha
+from .runtime import BudgetExceeded, sha
 
 _LOCATION = re.compile(r"^error:\s+(.+?\.lean):\d+:\d+:")
 _COLOR = re.compile(r"\x1b\[[0-9;]*m")
@@ -62,7 +63,31 @@ def diagnostic(row):
     return f"Build {row['number']} — {text}"
 
 
-def recover(commands, universe, normalize, trials, attempt, graph, lines, split, clusters, *, can_refine=lambda: True):
+def refine_with_budget(runner, trials, gate_seconds, imports, build):
+    """None means stop refining and return to the last passing selection."""
+    if len(trials) >= 47 - int(imports):
+        return None
+    # Use the slowest observed rebuild, including source preparation. Protect
+    # a rebuild, any import trial, child shutdown and the complete gate.
+    estimate = max(30., max(t['wall_seconds'] for t in trials) * 1.25)
+    remaining = min(runner.deadline, runner.phase_deadline) - time.monotonic()
+    shutdown = getattr(runner, 'shutdown_grace_seconds', 45)
+    window = remaining - gate_seconds - (1 + int(imports)) * estimate - shutdown - 30
+    if window < estimate:
+        return None
+    phase = 'optional source refinement'
+    try:
+        with runner.phase(phase, window):
+            return build()
+    except BudgetExceeded as exc:
+        # Never convert an interruption, global deadline or resource guard
+        # into an optional failure.
+        if str(exc) != phase + ' time budget exhausted':
+            raise
+        return None
+
+
+def recover(commands, universe, normalize, trials, attempt, graph, lines, split, clusters, *, refine_attempt=None):
     """Narrow by location. Split unresolved edits separately from restored edits."""
     by_file = defaultdict(set)
     for c in commands:
@@ -116,18 +141,20 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
         units = [group & restored for group in clusters if group & restored]
         def visit(groups):
             nonlocal accepted
-            if not groups:
+            if not groups or stats.get('refinement_budget_exhausted'):
                 return
             additions = set().union(*groups)
             trial = normalize(accepted | additions)
             if not accepted < trial:
                 return
             if trial != universe:  # the initial full batch already failed
-                if not can_refine():
+                previous = len(trials)
+                result = (refine_attempt or attempt)(trial)
+                stats['refinement_builds'] += len(trials) - previous
+                if result is None:
                     stats['refinement_budget_exhausted'] = True
                     return
-                stats['refinement_builds'] += 1
-                if attempt(trial):
+                if result:
                     accepted = trial
                     return
                 if len(groups) == 1:

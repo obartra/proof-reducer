@@ -6,7 +6,7 @@ planning check; it never replaces the stock checker on the emitted project.
 from __future__ import annotations
 
 from collections import defaultdict
-from contextlib import closing
+from contextlib import closing, nullcontext
 from dataclasses import asdict
 import gzip
 import hashlib
@@ -436,25 +436,31 @@ def execute(pipeline, baseline, analysis, out):
     def normalize(ids):
         return preserve_exports(ids, universe, edges, plan.get('module_guards', ()))
 
-    def attempt(ids):
+    def attempt(ids, optional=False):
         nonlocal builds,inventory_expected
         ids = normalize(ids)
         if len(trials) >= 48: raise BudgetExceeded('merged source rebuild cap reached')
         if runner.deadline-time.monotonic() <= reserve+30:
             raise BudgetExceeded('merged final kernel gate reserve reached')
-        es = [*cuts,*edits_for(mapping,ids)]
-        expected = prepare(before,es,mapping)
-        atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
-        atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
-               command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
-        edit_state(candidate,candidate_paths,sources,[*es,*import_edits],out/'held')
-        _,current,_,_=adapter.discover(candidate)
-        started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids))
+        started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids),passed=False)
         try:
-            with runner.phase('merged source build; final gate reserved',runner.deadline-time.monotonic()-reserve):
+            es = [*cuts,*edits_for(mapping,ids)]
+            expected = prepare(before,es,mapping)
+            atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
+            atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
+                   command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
+            edit_state(candidate,candidate_paths,sources,[*es,*import_edits],out/'held')
+            _,current,_,_=adapter.discover(candidate)
+            # Optional builds already have a tighter outer deadline. Keep its
+            # name so only that deadline can end refinement normally.
+            with (nullcontext() if optional else runner.phase(
+                    'merged source build; final gate reserved',runner.deadline-time.monotonic()-reserve)):
                 builds=adapter.build(candidate,current)
             row['passed']=True;inventory_expected=expected
             return True
+        except BudgetExceeded as exc:
+            row.update(reason=str(exc), optional=optional)
+            raise
         except CommandFailed as exc:
             row.update(passed=False,receipt=exc.receipt,reason=str(exc))
             row['errors'] = build_errors(runner.evidence, exc.receipt, candidate, plan['paths'].values())
@@ -484,11 +490,18 @@ def execute(pipeline, baseline, analysis, out):
             return recover_failed_batches(
                 groups,narrowed,attempt,ids_for,normalize,
                 lambda proposed:[edits_for(mapping,c & narrowed) for c in clusters if c & proposed])
+        from .build_recovery import refine_with_budget
+        baseline_time = pipeline.checkpoint['passes']['baseline']['wall_seconds']
+        final_seconds = max(reserve, baseline_time)
+        if getattr(pipeline.args, 'emit_patches', None):
+            final_seconds *= 2  # the applied patches receive their own full gate
+        def refine_attempt(ids):
+            return refine_with_budget(runner, trials, final_seconds,
+                                      bool(getattr(pipeline.args,'trim_imports',False)),
+                                      lambda: attempt(ids, optional=True))
         accepted, stats, reasons = recover(
             commands, universe, normalize, trials, attempt, import_graph(index, plan['paths']),
-            lines, split, clusters,
-            # Leave room to rebuild the last passing selection and test imports.
-            can_refine=lambda: len(trials) < 47 - int(bool(getattr(pipeline.args,'trim_imports',False))))
+            lines, split, clusters, refine_attempt=refine_attempt)
         batch_stats.update(stats)
         for e in edits_for(mapping,universe-accepted):
             restored[e] = reasons[owners_by_span[e.module,e.start,e.end]]
