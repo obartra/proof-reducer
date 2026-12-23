@@ -327,6 +327,14 @@ def subtraction_replay(pipeline, root, modules, selected, out, label, mapping):
     return binding
 
 
+def ensure_final_build(trials, accepted, attempt):
+    """A failed probe leaves its own source on disk, even after an earlier pass."""
+    if trials and trials[-1]['passed'] and trials[-1]['command_ids'] == sorted(accepted):
+        return
+    if not attempt(accepted):
+        raise ValueError('merged final source selection failed its build')
+
+
 def recover_failed_batches(groups, universe, attempt, ids_for, normalize, refine):
     """Bisect failed build groups; passing groups are never subdivided.
 
@@ -416,13 +424,13 @@ def execute(pipeline, baseline, analysis, out):
         config_edits[cfg['path']]=hashlib.sha256(cfg['after'].encode()).hexdigest()
         config_edits[aggregator.relative_to(candidate).as_posix()]=sha(aggregator)
         before.append(dict(module=name,imports=sorted(set(plan['owners'].values())),declarations=[],candidate_only=True))
-    trials=[]; builds=None; last=None; inventory_expected=None
+    trials=[]; builds=None; inventory_expected=None
     # Leave enough wall budget for the complete final stock gate and reporting.
     reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
                           for r in trusted.get('kernel_replay',[]))*1.5 + 120)
     import_edits=[]; import_batch=None
     def attempt(ids):
-        nonlocal builds,last,inventory_expected
+        nonlocal builds,inventory_expected
         ids = closed_removals(ids,universe,edges)
         if len(trials) >= 48: raise BudgetExceeded('merged source rebuild cap reached')
         if runner.deadline-time.monotonic() <= reserve+30:
@@ -438,7 +446,7 @@ def execute(pipeline, baseline, analysis, out):
         try:
             with runner.phase('merged source build; final gate reserved',runner.deadline-time.monotonic()-reserve):
                 builds=adapter.build(candidate,current)
-            row['passed']=True;last=ids;inventory_expected=expected
+            row['passed']=True;inventory_expected=expected
             return True
         except CommandFailed as exc:
             row.update(passed=False,receipt=exc.receipt,reason=str(exc))
@@ -467,8 +475,7 @@ def execute(pipeline, baseline, analysis, out):
             lambda proposed:[edits_for(mapping,c) for c in clusters if c & proposed])
         for e in edits_for(mapping,universe-accepted):
             restored[e]='source-build failure or dependency-closed restoration; see source-build-trials.json'
-        if last!=accepted and not attempt(accepted):
-            raise ValueError('merged final source selection failed its build')
+        ensure_final_build(trials, accepted, attempt)
     selected=edits_for(mapping,accepted);all_edits=[*cuts,*selected]
     validate_selection(mapping, accepted, only, cuts)
     if getattr(pipeline.args,'trim_imports',False):

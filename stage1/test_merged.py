@@ -14,6 +14,21 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_final_build_restores_source_after_failed_probe(self):
+        from .merged import ensure_final_build
+        trials = [dict(command_ids=[1], passed=True), dict(command_ids=[1, 2], passed=False)]
+        disk = {1, 2}
+        def build(ids):
+            disk.clear()
+            disk.update(ids)
+            return True
+        ensure_final_build(trials, {1}, build)
+        self.assertEqual(disk, {1})
+        with self.assertRaisesRegex(ValueError, 'final source selection'):
+            ensure_final_build(trials, {1}, lambda ids: False)
+        ensure_final_build(trials[:1], {1}, lambda ids: self.fail('unnecessary rebuild'))
+
+
     def test_deletion_compacts_only_adjacent_gaps(self):
         from .core import Edit, overlay
         from .references import replay_hint_plan
