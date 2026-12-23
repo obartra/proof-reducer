@@ -223,14 +223,17 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     wanted.update(wrapper_ids)
     wanted.update(e['consumer'] for e in refs['references'] if
                   e['kind']=='unresolved_lexical_reference' and e['consumer'] is not None)
+    from . import mutual
+    blocks, queries = mutual.requests(mapping, live_sources)
     request=out/'syntax-request.json';output=out/'syntax-output.json'
     atomic(request,dict(modules=sorted(live_paths),commands=[dict(id=c['id'],
         text=live_sources[c['module']][c['start']:c['end']].decode(),
         parser_scopes=parser_scopes(live_sources[c['module']],c['start']))
-        for c in mapping['commands'] if c['id'] in wanted]))
+        for c in mapping['commands'] if c['id'] in wanted] + queries))
     syntax_argv = ['lake','env','lean','--run',str(syntax_helper),str(request),str(output)]
     syntax_receipt=runner.run('parse-merged-source',syntax_argv,root)
     syntax={r['id']:r for r in load(output)}
+    outer = {q['id']: syntax.pop(q['id']) for q in queries}
     if set(syntax)!=wanted:raise ValueError('merged parser command coverage differs')
     wrapper_result = wrappers.promote(mapping, live_sources, syntax, wrapper_ids)
     compiler_attributes = promote_decorated(mapping, live_sources, syntax, decorated_ids)
@@ -253,10 +256,19 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         ids=closed_removals(ids-unparsed,ids,edges)
     only = getattr(pipeline.args, 'only', None)
     ids = limit_ids(mapping, ids, edges, only)
+    ids, safe_blocks = mutual.protect(blocks, outer, ids, edges)
     from .profiles import select, group_counts
     profile = getattr(pipeline.args,'selection','extract')
     docs = (root, manifest(root), paths) if profile=='cleanup' or getattr(pipeline.args,'command',None)=='report' else None
     ids, review = select(mapping, ids, edges, profile, getattr(pipeline.args,'include',()), documentation=docs)
+    ids, group_edges = mutual.bind(mapping, safe_blocks, ids, edges)
+    extra.extend(group_edges)
+    by_id = {c['id']: c for c in mapping['commands']}
+    for row in review:
+        c = by_id[row['command_id']]
+        row.update(start=c['start'], end=c['end'])
+        if row['selected'] and c['id'] not in ids:
+            row.update(selected=False, reason='retained mutual block or dependency')
     from .profiles import result_warning
     warning = result_warning(mapping, ids, edges, profile)
     atomic(out/'selection.json',dict(profile=profile,selection_rows=review, **warning,

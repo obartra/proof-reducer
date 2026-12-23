@@ -41,7 +41,7 @@ def annotate(mapping, sources):
         if command.get('source_sha256') != digests.get(module):
             raise ValueError('category source differs from authenticated command mapping')
         source = sources[module]
-        start, end = command['start'], command['end']
+        start, end = command.get('member_range', (command['start'], command['end']))
         if not 0 <= start < end <= len(source):
             raise ValueError('category source-command extent is invalid')
         category, reason = source_category(source[start:end])
