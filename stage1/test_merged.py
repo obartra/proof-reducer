@@ -14,6 +14,73 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_file_recovery_restores_failed_files_and_dependencies(self):
+        from .build_recovery import retry_files, failed_files
+        from .runtime import sha
+        from .references import closed_removals
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            log = root / 'build.log'
+            log.write_text('error: A.lean:1:0: The current module only contains private declarations.\n'
+                           f'error: {root}/B.lean:2:0: example\n'
+                           'error: .lake/packages/other/C.lean:1:2: unknown name\nerror: build failed\n')
+            files = failed_files(root, dict(log=log.name, log_sha256=sha(log)), root,
+                                 ['A.lean', 'B.lean', 'C.lean'])
+            self.assertEqual(files, ['A.lean', 'B.lean'])
+        commands = [dict(id=i, path=f+'.lean') for i,f in enumerate('AABCD')]
+        universe = set(range(5))
+        calls = []
+        def normalize(ids):
+            return closed_removals(ids, universe, [dict(consumer=0, producer=3)])
+        result = retry_files(commands, universe, normalize, [dict(failed_files=files)],
+                             lambda ids: calls.append(ids) is None)
+        self.assertEqual(calls, [{4}])
+        self.assertEqual(result, {4})
+
+    def test_file_recovery_falls_back_when_unknown_or_after_two_failures(self):
+        from .build_recovery import retry_files
+        commands = [dict(id=i, path=f) for i,f in enumerate('ABCD')]
+        trials = [{}]
+        def fail(ids):
+            trials.append(dict(failed_files=['BCD'[len(trials)-1]]))
+            return False
+        self.assertIsNone(retry_files(commands, set(range(4)), set, trials, fail))
+        self.assertEqual(len(trials), 1)
+        trials[0]['failed_files'] = ['A']
+        self.assertIsNone(retry_files(commands, set(range(4)), set, trials, fail))
+        self.assertEqual(len(trials), 3)
+
+    def test_private_only_prediction_preserves_one_export_and_dependencies(self):
+        from .build_recovery import module_guards, preserve_exports
+        names = ['a', 'b', '_private.M.0.h']
+        mapping = dict(commands=[dict(id=i, module='M', records=[i], anchors=[n])
+                                 for i,n in enumerate(names)],
+                       records=[dict(name=n, canonical_module='M') for n in names])
+        self.assertFalse(module_guards(mapping, {'M': b'-- module\ntheorem t : True := trivial'}))
+        guards = module_guards(mapping, {'M': b'/- doc -/\nmodule\n'})
+        ids = {0,1,2,3}
+        edges = [dict(consumer=0,producer=3)]
+        self.assertEqual(preserve_exports(ids, ids, edges, guards), ids)
+        self.assertEqual(preserve_exports({0,1,3}, ids, edges, guards), {1})
+        self.assertEqual(preserve_exports({0,3}, ids, edges, guards), {0,3})
+
+    def test_private_selector_requires_local_definition_and_no_overlap(self):
+        from .fastmap import module_ranges
+        name = '_private.M.0.helper'
+        key = json.dumps(dict(c=dict(m='M',n=name)))
+        data = b'private theorem helper : True := trivial\nend M\n'
+        il = dict(module='M',decls={},references={key:dict(definition=[0,16,0,22])})
+        groups = module_ranges(data, il, private_names={name})[0]
+        self.assertEqual(len(groups), 1)
+        self.assertTrue(groups[0]['private_selector'])
+        self.assertEqual(data[:groups[0]['end']], data.splitlines()[0])
+        self.assertFalse(module_ranges(data, il, private_names={'other'})[0])
+        decorated = dict(il, references={key:dict(definition=[1,16,1,22])})
+        self.assertFalse(module_ranges(b'@[simp]\n'+data, decorated, private_names={name})[0])
+        il['decls']['outer'] = [0,0,0,40,0,16,0,22]
+        self.assertEqual(module_ranges(data, il, private_names={name})[0][0]['anchors'], ['outer'])
+
+
     def test_final_build_restores_source_after_failed_probe(self):
         from .merged import ensure_final_build
         trials = [dict(command_ids=[1], passed=True), dict(command_ids=[1, 2], passed=False)]

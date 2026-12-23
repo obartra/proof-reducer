@@ -17,6 +17,7 @@ import sqlite3
 import time
 import zlib
 
+from .build_recovery import module_guards, preserve_exports
 from .core import Edit, import_closure, module_plan, overlay
 from .fastmap import classify
 from .references import graph, fixed_point, closed_removals
@@ -201,7 +202,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         reach, receipt = adapter.cone(root, sorted(live_paths), mode)
     adapter.targets = original_targets
     mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner,
-                       reference_definitions=True)
+                       reference_definitions=True, private_selectors_enabled=True)
     from .categories import annotate, counts, limit_ids, validate_selection, POLICY as CATEGORY_POLICY
     annotate(mapping, live_sources)
     refs = graph(mapping, live_sources, live_paths, root, runner=runner,
@@ -263,12 +264,14 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     ids, review = select(mapping, ids, edges, profile, getattr(pipeline.args,'include',()), documentation=docs)
     ids, group_edges = mutual.bind(mapping, safe_blocks, ids, edges)
     extra.extend(group_edges)
+    guards = module_guards(mapping, live_sources)
+    ids = preserve_exports(ids, ids, [*edges, *group_edges], guards)
     by_id = {c['id']: c for c in mapping['commands']}
     for row in review:
         c = by_id[row['command_id']]
         row.update(start=c['start'], end=c['end'])
         if row['selected'] and c['id'] not in ids:
-            row.update(selected=False, reason='retained mutual block or dependency')
+            row.update(selected=False, reason='retained block, module export or dependency')
     from .profiles import result_warning
     warning = result_warning(mapping, ids, edges, profile)
     atomic(out/'selection.json',dict(profile=profile,selection_rows=review, **warning,
@@ -288,7 +291,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            paths={m:p.relative_to(root).as_posix() for m,p in paths.items()},
            owners=owners, config=config, packages_dir=str(packages), closure=sorted(closure),
            module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
-           command_ids=sorted(ids), compiled_reference_edges=len(extra),
+           command_ids=sorted(ids), module_guards=guards, compiled_reference_edges=len(extra),
            compiler_attributes=compiler_attributes, wrappers=wrapper_result,
            only=only, category_policy=CATEGORY_POLICY,
            category_counts=counts(mapping, ids), mapped_category_counts=counts(mapping),
@@ -429,9 +432,13 @@ def execute(pipeline, baseline, analysis, out):
     reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
                           for r in trusted.get('kernel_replay',[]))*1.5 + 120)
     import_edits=[]; import_batch=None
+    from .build_recovery import failed_files, retry_files
+    def normalize(ids):
+        return preserve_exports(ids, universe, edges, plan.get('module_guards', ()))
+
     def attempt(ids):
         nonlocal builds,inventory_expected
-        ids = closed_removals(ids,universe,edges)
+        ids = normalize(ids)
         if len(trials) >= 48: raise BudgetExceeded('merged source rebuild cap reached')
         if runner.deadline-time.monotonic() <= reserve+30:
             raise BudgetExceeded('merged final kernel gate reserve reached')
@@ -450,6 +457,7 @@ def execute(pipeline, baseline, analysis, out):
             return True
         except CommandFailed as exc:
             row.update(passed=False,receipt=exc.receipt,reason=str(exc))
+            row['failed_files'] = failed_files(runner.evidence, exc.receipt, candidate, plan['paths'].values())
             if exc.receipt['exit_code']<0:raise BudgetExceeded('source build terminated by signal; no bisection restart')
             return False
         finally:
@@ -459,20 +467,26 @@ def execute(pipeline, baseline, analysis, out):
     batch_stats=dict(avoided_identical_parent_rebuilds=0,passing_batches=0,
                      refined_failed_leaves=0)
     if not attempt(accepted):
-        # Restore dependency-closed module groups, then individual commands.
-        # No diagnostic trial is gated or indexed: only the final source set is.
-        from .sweep import leaves_first
-        groups=leaves_first(index,selected)
-        accepted=set()
-        def ids_for(es):
-            spans={(e.module,e.start,e.end) for e in es}
-            return {c['id'] for c in mapping['commands'] if
-                    any((m,c['start'],c['end']) in spans for m in c['aliases'])}
-        clusters=reference_clusters(universe,edges)
-        accepted,batch_stats=recover_failed_batches(
-            groups,universe,attempt,ids_for,
-            lambda ids:closed_removals(ids,universe,edges),
-            lambda proposed:[edits_for(mapping,c) for c in clusters if c & proposed])
+        accepted = retry_files(mapping['commands'], universe,
+                               normalize,
+                               trials, attempt)
+        guided_builds = len(trials) - 1
+        if accepted is None:
+            # Restore dependency-closed module groups, then individual commands.
+            # No diagnostic trial is gated or indexed: only the final source set is.
+            from .sweep import leaves_first
+            groups=leaves_first(index,selected)
+            accepted=set()
+            def ids_for(es):
+                spans={(e.module,e.start,e.end) for e in es}
+                return {c['id'] for c in mapping['commands'] if
+                        any((m,c['start'],c['end']) in spans for m in c['aliases'])}
+            clusters=reference_clusters(universe,edges)
+            accepted,batch_stats=recover_failed_batches(
+                groups,universe,attempt,ids_for,
+                normalize,
+                lambda proposed:[edits_for(mapping,c) for c in clusters if c & proposed])
+        batch_stats['file_guided_rebuilds'] = guided_builds
         for e in edits_for(mapping,universe-accepted):
             restored[e]='source-build failure or dependency-closed restoration; see source-build-trials.json'
         ensure_final_build(trials, accepted, attempt)

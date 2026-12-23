@@ -27,7 +27,7 @@ def potential(mapping, sources):
                for r in members) != 1:
             continue
         raw = sources[c['module']][c['start']:c['end']]
-        if raw.lstrip().split(None, 1)[:1] in ([h.encode()] for h in HEADS):
+        if c.get('private_selector') or raw.lstrip().split(None, 1)[:1] in ([h.encode()] for h in HEADS):
             result.add(c['id'])
     return result
 
@@ -38,7 +38,11 @@ def certify(c, source, row):
     if not row or row.get('id') != c['id'] or not row.get('parsed'):
         return None
     chain = row.get('wrapper_chain') or []
-    if len(chain) < 2:
+    if c.get('private_selector') and not chain:
+        chain = row.get('nodes', [])[:1]
+        if not chain or chain[0]['start'] != 0:
+            return None
+    elif len(chain) < 2:
         return None
     raw = source[c['start']:c['end']]
     stop = len(raw)
@@ -56,6 +60,16 @@ def certify(c, source, row):
         return None
     ts = tokens(raw[start:])
     if len(ts) < 2:
+        return None
+    private = ts[0][0] == 'private'
+    if private:
+        if (len(ts) < 3 or ts[1][0] not in ('theorem', 'lemma') or
+                not c['anchors'][0].startswith('_private.' + c['module'] + '.') or
+                not any(n['kind'] == COMMAND + 'private' and n['start'] == start
+                        for n in row['nodes'])):
+            return None
+        ts = ts[1:]
+    elif c.get('private_selector'):
         return None
     kind, name = ts[0][0], ts[1][0]
     expected = {'theorem': 'theorem', 'def': 'definition', 'lemma': 'lemma'}
@@ -88,7 +102,7 @@ def promote(mapping, sources, syntax, shortlisted):
         c.update(prior_analysis_bucket=c['bucket'], prior_analysis_reason=c['reason'],
                  bucket='deletable', reason='parser-certified contextual declaration',
                  kind=kind, category=category, category_reason=reason,
-                 wrapper_chain=syntax[c['id']]['wrapper_chain'])
+                 wrapper_chain=syntax[c['id']].get('wrapper_chain', []))
         members = [mapping['records'][i] for i in c['records']]
         for r in members:
             r.update(bucket=c['bucket'], reason=c['reason'])
