@@ -64,7 +64,10 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
             assert page.locator('header nav a').count()==4
             assert page.locator('header nav [aria-current]').count()==int(bool(route) and not route.startswith('project/'))
             if route=='benchmarks/':
-                assert page.locator('.result').count()==3
+                assert page.locator('.result').count()==4
+                first=page.locator('.result').first
+                assert 'NFWeakPartition' in first.inner_text() and 'cleanup' in first.inner_text()
+                assert first.locator('li').count()==6
                 page.locator('.record summary').first.click()
                 assert page.locator('.record[open]').count()==1
             if route=='verification/' and width>980:
