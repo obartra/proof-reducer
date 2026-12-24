@@ -85,6 +85,20 @@ def command_page(cmd,options):
 
 def make(spec,samples,base,version):
     out={key:body for key,body in b.bodies.items() if key in routes}
+    if version=='dev':
+        rows=[row for pin,row in zip(b.pins,b.pin_rows) if pin in spec['lean_versions']]
+        for pin in spec['lean_versions']:
+            if pin in b.pins:
+                continue
+            if pin!='4.34.0-rc2':
+                raise ValueError('Review replay scope for '+pin)
+            rows.append([b.link(b.REPO+'/blob/main/stage1/adapter.py',pin),
+                         'Candidate','Root modules','None listed'])
+        label='Supported compiler pins'
+        headings=['Lean','Channel','Stock replay','Comparator test']
+        out['pins']=out['pins'].replace(b.table(label,headings,b.pin_rows),
+                                         b.table(label,headings,rows))
+        out['limits']=out['limits'].replace(b.pin_list,', '.join(spec['lean_versions']))
     out['how']=re.sub(r'<p class="lead">.*?</p>', '<p class="lead">Start with the target’s transitive imports. Remove declarations in batches, restore failed edits and check the resulting project.</p>',out['how'],count=1)
     out['how']=out['how'].replace('Patch mode keeps the original file layout.',
         f'The Batteries example kept {b.kept_files} of {b.original_files} package modules. Patch mode keeps the original file layout.')

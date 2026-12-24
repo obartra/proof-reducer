@@ -13,7 +13,7 @@ import sys
 import time
 import tomllib
 
-from .adapter import PIN433, PIN434, adapter_for, target_spec
+from .adapter import PIN433, PIN434, PIN434RC2, adapter_for, target_spec
 from .core import metrics, module_plan, near_target_order, overlay, plan, recover, shared_declaration_keys
 from .runtime import BudgetExceeded, CommandFailed, Runner, atomic, copy_budget, disk, manifest, sha, tree_sha
 
@@ -530,8 +530,8 @@ def trim(args):
     signal.signal(signal.SIGTERM, runner.stop)
     baseline, candidate = out / "work", out / "candidate"
     adapter = adapter_for(source, runner, config, targets, args.tier, args.comparator_reason, args.nanoda)
-    if args.fresh_kernel_replay and (adapter.pin not in {PIN434, PIN433} or not args.scope_module):
-        raise ValueError("fresh kernel replay requires a scoped Lean 4.33.1 or 4.34.1 project")
+    if args.fresh_kernel_replay and (adapter.pin not in {PIN434, PIN434RC2, PIN433} or not args.scope_module):
+        raise ValueError("fresh kernel replay requires a scoped Lean 4.33.1, 4.34.0-rc2 or 4.34.1 project")
     adapter.fresh_kernel_replay = args.fresh_kernel_replay
     state = {"phase": "copy", "complete": False}
 
@@ -966,7 +966,7 @@ def main():
     cmd.add_argument("--module-only", action="store_true", help="stop after the gated module closure pass")
     cmd.add_argument("--cone-only", action="store_true", help="freeze the cone without declaration edits")
     cmd.add_argument("--fresh-kernel-replay", action="store_true",
-                     help="replay a scoped Lean 4.34.1 project from stock leanchecker's empty kernel environment")
+                     help="replay a scoped Lean 4.33.1, 4.34.0-rc2 or 4.34.1 project from stock leanchecker's empty kernel environment")
     cmd.add_argument("--seed-baseline", type=Path,
                      help="APFS-clone a trusted earlier run's Lake build for the identical input and targets")
     cmd.add_argument("--resume-verified", type=Path,

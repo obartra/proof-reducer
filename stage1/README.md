@@ -460,6 +460,12 @@ See [the measured run report](../docs/history/STAGE1-SWEEP-2026-12-02.md) and
 
 ## Later adapters
 
+Lean 4.34.0-rc2 is supported for `report` and kernel-tier `trim` on the
+development branch after v0.6.0. The compiler commit is
+`6a10ac8c22beadecabdbb0919c2b50214762f91d`. Stock replay checks selected
+root modules. Scoped runs can request fresh replay of their imports.
+The standalone Comparator for Lean 4.34.1 cannot be used with this pin.
+
 The Lean 4.34.1 adapter uses stock module replay and keeps standalone
 Comparator on the Linux CI path. For a scoped build,
 `--fresh-kernel-replay` asks the stock checker to replay the solution module

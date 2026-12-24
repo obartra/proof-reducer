@@ -155,7 +155,10 @@ def generate(prefix,version,source,choices):
     base=SITE+prefix
     spec,validate=specification(source,version)
     spec['base_url']=base
-    spec['lean_versions']=b.pins
+    spec['lean_versions']=list(b.pins)
+    if version=='dev':
+        adapter=(b.ROOT/'stage1/adapter.py').read_text()
+        spec['lean_versions']=sorted(set(re.findall(r'leanprover/lean4:v([^"]+)"',adapter)))
     spec['help']=['proof-reducer --help','proof-reducer report --help','proof-reducer trim --help']
     spec['artifact_version']=1
     spec['evidence_revision']=b.REV

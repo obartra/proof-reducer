@@ -18,11 +18,11 @@ Full tier additionally uses the independent Comparator with a configured trusted
 
 ## Stock replay scope by Lean version
 
-The default kernel gate in v0.5.1 uses the following protocols. The [compiler adapter](../stage1/adapter.py) selects one from the exact toolchain pin.
+The development version supports the Lean pins below. Lean 4.34.0-rc2 support starts after v0.6.0 and covers the kernel tier only. The [compiler adapter](../stage1/adapter.py) selects one from the exact toolchain pin.
 
 | Lean pin | What the stock checker replays |
 | --- | --- |
-| 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1 | Root-package modules selected by the gate, including the target owners. Lean loads their imports as context. Imported dependencies do not receive a separate full replay. |
+| 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc2, 4.34.1 | Root-package modules selected by the gate, including the target owners. Lean loads their imports as context. Imported dependencies do not receive a separate full replay. |
 | 4.35.0, 4.36.0, 4.37.0-rc1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
 
 Neither default establishes replay of every declaration in every transitive import. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.

@@ -18,6 +18,11 @@ def read(path):
 
 
 root=Path('public').resolve()
+for edition in ('latest','dev'):
+    pin='4.34.0-rc2'
+    expected=edition=='dev' or pin in read(root/'latest/cli.json')['lean_versions']
+    assert (pin in read(root/edition/'cli.json')['lean_versions'])==expected
+    assert (pin in (root/edition/'reference/compatibility/index.html').read_text())==expected
 versions=read(root/'versions.json')
 for prefix in ['', 'latest/', *versions['editions'].values()]:
     folder=root/prefix
