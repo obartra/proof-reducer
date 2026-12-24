@@ -256,6 +256,44 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
             self.assertTrue((clone/'module').stat().st_mode & 0o200)
             self.assertEqual((clone/'module').read_bytes(),b'cached')
 
+    def test_unsafe_optional_build_is_a_miss_before_workspace_changes(self):
+        from unittest.mock import Mock
+        from .__main__ import clone_baseline_seed, UnsafeBuildLink
+        from .v01 import reuse_cached_build
+        with tempfile.TemporaryDirectory() as d, patch.object(sys, 'platform', 'darwin'):
+            root = Path(d)
+            seed, out = root / 'seed', root / 'run'
+            lake = seed / 'work/.lake'
+            lake.mkdir(parents=True)
+            (seed / 'identity.json').write_text('{}')
+            base = out / 'input'
+            current = base / '.lake'
+            current.mkdir(parents=True)
+            (current / 'existing').write_text('keep')
+            runner = Mock()
+            for link in ('../outside', str(lake / 'absolute')):
+                with self.subTest(link=link):
+                    (lake / 'link').symlink_to(link)
+                    reuse_cached_build(seed, base, {}, runner, out, out)
+                    miss = json.loads((out / 'baseline-cache-miss.json').read_text())
+                    self.assertIn('escapes', miss['reason'])
+                    self.assertFalse(miss['cloned'])
+                    self.assertFalse((out / 'warm-baseline.json').exists())
+                    self.assertFalse((out / 'preseed-lake').exists())
+                    self.assertEqual((current / 'existing').read_text(), 'keep')
+                    with self.assertRaises(UnsafeBuildLink):
+                        clone_baseline_seed(seed, base, {}, runner)
+                    with self.assertRaisesRegex(ValueError, 'identity differs'):
+                        reuse_cached_build(seed, base, {'changed': True}, runner, out, out)
+                    runner.run.assert_not_called()
+                    (lake / 'link').unlink()
+            (lake / 'link').symlink_to('local')
+            with patch('stage1.storage.writable_clone'):
+                reuse_cached_build(seed, base, {}, runner, out, out)
+            runner.run.assert_called_once()
+            self.assertTrue((out / 'warm-baseline.json').exists())
+            self.assertEqual((out / 'preseed-lake/existing').read_text(), 'keep')
+
     def test_baseline_cache_binds_gate_identity_and_compiled_bytes(self):
         from .storage import remember_baseline,cached_baseline
         with tempfile.TemporaryDirectory() as d:

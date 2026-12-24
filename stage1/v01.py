@@ -335,6 +335,21 @@ def check_resume_identity(stored, expected):
         raise ValueError('--resume arguments differ from the original run')
 
 
+def reuse_cached_build(seed, root, identity, runner, out, evidence):
+    from .__main__ import clone_baseline_seed, UnsafeBuildLink
+    from .storage import writable_clone
+    previous = out / 'preseed-lake'
+    try:
+        clone_baseline_seed(seed, root, identity, runner, preserve_lake=previous)
+    except UnsafeBuildLink as exc:
+        atomic(evidence / 'baseline-cache-miss.json', dict(reason=str(exc), cloned=False))
+        return
+    writable_clone(root / '.lake', runner)
+    atomic(evidence / 'warm-baseline.json',
+           dict(seed=str(seed), identity_sha256=sha(seed / 'identity.json'),
+                cloned=True, all_baseline_gates_rerun=True, previous_lake_preserved=str(previous)))
+
+
 class Pipeline:
     def __init__(self, args):
         self.args = args
@@ -679,15 +694,9 @@ class Pipeline:
                            toolchain=compiler_pin(root),manifest_sha256=seed_files.get('lake-manifest.json'),targets=targets)
         seed=cached_baseline(self.shared_cache,seed_identity,check=lambda:runner.check(root)) if sys.platform=='darwin' else None
         if seed is not None and seed.resolve()!=out.resolve():
-            from .__main__ import clone_baseline_seed
             self.runner.check(seed)
             if (seed/'work/.lake').stat().st_dev==root.stat().st_dev:
-                if (root/'.lake').exists():(root/'.lake').rename(out/'preseed-lake')
-                clone_baseline_seed(seed,root,seed_identity,runner)
-                from .storage import writable_clone
-                writable_clone(root/'.lake',runner)
-                atomic(ev/'warm-baseline.json',dict(seed=str(seed),identity_sha256=sha(seed/'identity.json'),
-                       cloned=True,all_baseline_gates_rerun=True,previous_lake_preserved=str(out/'preseed-lake')))
+                reuse_cached_build(seed, root, seed_identity, runner, out, ev)
         if any(p['name'] == 'mathlib' for p in resolved.get('packages', [])):
             try:
                 adapter.run(root, 'mathlib-cache', 'exe', 'cache', 'get')
