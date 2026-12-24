@@ -6,6 +6,7 @@
 
 - **Patch output now defaults to `cleanup`.** Use `--emit-patches DIR --profile extract` to keep the broader selection. Reports and reduced projects default to `extract`. Import trimming still requires `--trim-imports`.
 - Cleanup considers unused declarations in numbered families with at least 20 members after replacing digits. It leaves documented items, numbered statement names and very short names for review. Use `--include` with a declaration or module to opt in. A project can commit `.proof-reducer-keep` to preserve choices across runs.
+- Cleanup also keeps numbered names containing a statement word inside a longer name, such as `Theorem5Statement` or `lemma_2_1_claim_3` ([#44](https://github.com/obartra/proof-reducer/pull/44)).
 - Reports group generated-looking and other candidates, quote documentation matches and warn about theorems with no recorded callers. Such theorems may be independent results. Include every result you need as a target. Build hints also recognize partially qualified names.
 - An empty cleanup writes a report without building a candidate or emitting patches. With `--trim-imports`, it still checks imports. Patch cleanup removes adjacent blank space while preserving unrelated spacing.
 - Use `--timings` to record measurements. A bare `--profile` remains a timing alias. Use a profile name to select removals.
