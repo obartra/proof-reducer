@@ -1,4 +1,4 @@
-# proof-reducer v0.5.1
+# proof-reducer v0.6.0
 
 Source: https://obartra.github.io/proof-reducer/index.md
 
@@ -76,12 +76,12 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 
 ## Install in a virtual environment
 
-In the parent directory of your Lean project, install [v0.5.1](https://github.com/obartra/proof-reducer/releases/tag/v0.5.1). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+In the parent directory of your Lean project, install [v0.6.0](https://github.com/obartra/proof-reducer/releases/tag/v0.6.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --branch v0.5.1 https://github.com/obartra/proof-reducer.git &&
+git clone --branch v0.6.0 https://github.com/obartra/proof-reducer.git &&
 cd proof-reducer &&
 python3 -m pip install . &&
 cd .. &&
@@ -169,6 +169,10 @@ Open `review/report.md` for names and source spans. Use `review/report.json` for
 
 [Test deletions in patch mode](https://obartra.github.io/proof-reducer/docs/patches/) or [restrict the search to private commands.](https://obartra.github.io/proof-reducer/docs/protect/)
 
+Reports default to `extract`. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Cleanup leaves documented declarations and modules for review. Extract uses mentions as labels only.
+
+Commit `.proof-reducer-keep` at the project root to protect names across runs. These entries combine with `--keep` and override includes.
+
 
 Source: https://obartra.github.io/proof-reducer/docs/patches/index.md
 
@@ -191,6 +195,16 @@ The complete series is applied to a private checkout and checked. A subset requi
 ## Next step
 
 Share the actual patch files behind the link. [See the SardMoreira example.](https://obartra.github.io/proof-reducer/benchmarks/sardmoreira/)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review --profile cleanup
+```
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --emit-patches ./patches --include Namespace.helper
+```
+
+Patch output defaults to `cleanup`. Preview it with `report --profile cleanup`. Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. Cleanup sets aside names whose last component contains a statement word such as theorem, lemma or claim, and names with at most two letters. This is a naming pattern, not proof that code was generated, so skim each patch before applying it. Use `--include` with an exact name or module for other choices, or `--profile extract` for all eligible declarations. Use `--trim-imports` to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.
 
 
 Source: https://obartra.github.io/proof-reducer/docs/protect/index.md
@@ -511,6 +525,38 @@ proof-reducer trim ./project --target Namespace.main --out ./result --resume
 
 ## --profile
 
+Optional · extract | cleanup
+
+Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+
+Default
+
+cleanup for patches, extract otherwise
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup
+```
+
+## --include
+
+Optional · string · repeatable
+
+Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+
+Default
+
+none
+
+Requires
+
+[--profile](https://obartra.github.io/proof-reducer/reference/cli/trim/#profile)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+```
+
+## --timings
+
 Optional · boolean
 
 Record CPU and sampled memory use by phase.
@@ -520,7 +566,7 @@ Default
 off
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --profile
+proof-reducer trim ./project --target Namespace.main --out ./result --timings
 ```
 
 ## --no-root-analysis
@@ -906,6 +952,38 @@ proof-reducer report ./project --target Namespace.main --out ./result --resume
 
 ## --profile
 
+Optional · extract | cleanup
+
+Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+
+Default
+
+extract
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup
+```
+
+## --include
+
+Optional · string · repeatable
+
+Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+
+Default
+
+none
+
+Requires
+
+[--profile](https://obartra.github.io/proof-reducer/reference/cli/report/#profile)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+```
+
+## --timings
+
 Optional · boolean
 
 Record CPU and sampled memory use by phase.
@@ -915,7 +993,7 @@ Default
 off
 
 ```sh
-proof-reducer report ./project --target Namespace.main --out ./result --profile
+proof-reducer report ./project --target Namespace.main --out ./result --timings
 ```
 
 ## --aggressive
@@ -2429,7 +2507,11 @@ Source: https://obartra.github.io/proof-reducer/project/changelog/index.md
 
 # Changelog
 
-Current release · [v0.5.1](https://github.com/obartra/proof-reducer/releases/tag/v0.5.1) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+Current release · [v0.6.0](https://github.com/obartra/proof-reducer/releases/tag/v0.6.0) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.6.0](https://github.com/obartra/proof-reducer/tree/v0.6.0)
+
+2026-12-24 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.6.0)
 
 ## [v0.5.1](https://github.com/obartra/proof-reducer/tree/v0.5.1)
 

@@ -43,7 +43,7 @@
   },
   {
     "title": "Install in a virtual environment",
-    "text": "In the parent directory of your Lean project, install v0.5.1. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
+    "text": "In the parent directory of your Lean project, install v0.6.0. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
     "url": "/proof-reducer/docs/#install-in-a-virtual-environment",
     "group": "Quickstart"
   },
@@ -385,8 +385,20 @@
   },
   {
     "title": "--profile",
-    "text": "Record CPU and sampled memory use by phase.",
+    "text": "Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.",
     "url": "/proof-reducer/reference/cli/trim/#profile",
+    "group": "trim"
+  },
+  {
+    "title": "--include",
+    "text": "Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.",
+    "url": "/proof-reducer/reference/cli/trim/#include",
+    "group": "trim"
+  },
+  {
+    "title": "--timings",
+    "text": "Record CPU and sampled memory use by phase.",
+    "url": "/proof-reducer/reference/cli/trim/#timings",
     "group": "trim"
   },
   {
@@ -547,8 +559,20 @@
   },
   {
     "title": "--profile",
-    "text": "Record CPU and sampled memory use by phase.",
+    "text": "Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.",
     "url": "/proof-reducer/reference/cli/report/#profile",
+    "group": "report"
+  },
+  {
+    "title": "--include",
+    "text": "Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.",
+    "url": "/proof-reducer/reference/cli/report/#include",
+    "group": "report"
+  },
+  {
+    "title": "--timings",
+    "text": "Record CPU and sampled memory use by phase.",
+    "url": "/proof-reducer/reference/cli/report/#timings",
     "group": "report"
   },
   {
@@ -1285,9 +1309,15 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.5.1 · All releases ↗",
+    "text": "Current release · v0.6.0 · All releases ↗",
     "url": "/proof-reducer/project/changelog/",
     "group": "Project"
+  },
+  {
+    "title": "v0.6.0",
+    "text": "2026-12-24 · Release notes ↗",
+    "url": "/proof-reducer/project/changelog/#v0-6-0",
+    "group": "Changelog"
   },
   {
     "title": "v0.5.1",

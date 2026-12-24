@@ -1,6 +1,10 @@
 # Changelog
 
-Current release · [v0.5.1](https://github.com/obartra/proof-reducer/releases/tag/v0.5.1) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+Current release · [v0.6.0](https://github.com/obartra/proof-reducer/releases/tag/v0.6.0) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.6.0](https://github.com/obartra/proof-reducer/tree/v0.6.0)
+
+2026-12-24 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.6.0)
 
 ## [v0.5.1](https://github.com/obartra/proof-reducer/tree/v0.5.1)
 

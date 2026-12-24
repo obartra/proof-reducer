@@ -17,3 +17,7 @@ Open `review/report.md` for names and source spans. Use `review/report.json` for
 ## Next step
 
 [Test deletions in patch mode](https://obartra.github.io/proof-reducer/docs/patches/) or [restrict the search to private commands.](https://obartra.github.io/proof-reducer/docs/protect/)
+
+Reports default to `extract`. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Cleanup leaves documented declarations and modules for review. Extract uses mentions as labels only.
+
+Commit `.proof-reducer-keep` at the project root to protect names across runs. These entries combine with `--keep` and override includes.

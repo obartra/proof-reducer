@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-base="/proof-reducer/v/0.6.0/" data-route="verification/" data-version="v0.6.0"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a result | proof-reducer</title><meta name="description" content="You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves.">
+<link rel="canonical" href="https://obartra.github.io/proof-reducer/v/0.6.0/verification/"><link rel="alternate" type="text/markdown" href="/proof-reducer/v/0.6.0/verification/index.md">
+<link rel="stylesheet" href="/proof-reducer/v/0.6.0/style.css?v=f31d0e70c268">
+<link rel="stylesheet" href="/proof-reducer/v/0.6.0/portal.css?v=f53503431259">
+<script src="/proof-reducer/v/0.6.0/ui.js?v=7241f1c754fe"></script><script defer src="/proof-reducer/v/0.6.0/portal.js?v=9083d1fed654"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/proof-reducer/v/0.6.0/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
+<nav class="primary" aria-label="Main"><a href="/proof-reducer/v/0.6.0/docs/">Docs</a><a href="/proof-reducer/v/0.6.0/reference/">Reference</a><a href="/proof-reducer/v/0.6.0/benchmarks/">Benchmarks</a><a href="/proof-reducer/v/0.6.0/verification/" aria-current="page">Verification</a></nav>
+<a href="https://github.com/obartra/proof-reducer" class="repo">GitHub ↗</a>
+<button id="open-search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header><aside class="notice">Examples and evidence reviewed for v0.5.1. <a href="/proof-reducer/v/0.6.0/project/changelog/">Check changes.</a></aside>
+<main id="main" tabindex="-1" data-pagefind-body class="article"><div class="hero">
+<h1>Verify a result</h1>
+<p class="lead">You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves.</p><div class="tools" data-pagefind-ignore>
+<select id="edition" aria-label="Documentation version"><option value="v0.6.0" selected>v0.6.0</option><option value="dev">dev</option></select>
+<a href="/proof-reducer/v/0.6.0/verification/index.md">Markdown</a><button id="copy-md">Copy Markdown</button><button id="copy-url">Copy link</button>
+<a href="https://github.com/obartra/proof-reducer/blob/v0.6.0/stage1/v01.py">CLI source ↗</a></div></div><div class="rail" data-pagefind-ignore><nav class="siblings" aria-label="Verification"><a href="/proof-reducer/v/0.6.0/verification/" aria-current="page">Verify a result</a><a href="/proof-reducer/v/0.6.0/verification/checks/">Kernel checks</a><a href="/proof-reducer/v/0.6.0/verification/limits/">Limits and trust</a></nav><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#start-with-the-original-commit">Start with the original commit</a><a href="#build-and-replay">Build and replay</a><a href="#inspect-the-axioms">Inspect the axioms</a><a href="#compare-the-statements">Compare the statements</a><a href="#run-records">Run records</a></nav></div><div class="reading">
+<aside><strong>Don’t build an untrusted submission.</strong> Lake hooks can run arbitrary code. First follow <a href="https://github.com/leanprover/comparator#readme">Comparator’s isolation requirements</a> in a clean environment.</aside>
+<section id="start-with-the-original-commit"><span class="num">01</span>
+<div>
+<h2>Start with the original commit<a class="permalink" href="#start-with-the-original-commit" aria-label="Link to Start with the original commit">#</a></h2>
+<p>Check out the original project from a source you trust. Compare its theorem names, Lean version and dependency revisions with the supplied report. If you received patches, apply the entire series to a clean checkout of that commit.</p></div></section>
+<section id="build-and-replay"><span class="num">02</span>
+<div>
+<h2>Build and replay<a class="permalink" href="#build-and-replay" aria-label="Link to Build and replay">#</a></h2>
+<p>For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace <code>MyProject.Main</code> with the module containing your target. Repeat for each target module.</p>
+<div class="block">
+<div class="bar">Shell · Reduced project<button class="copy">Copy</button></div><pre>lake build &amp;&amp;
+lake env leanchecker -v --fresh MyProject.Main</pre></div>
+<p>Stop if either command fails. The bundled <a href="https://github.com/leanprover/lean4checker#readme">leanchecker</a> replays declarations and imports in a fresh environment. Look for <code>replaying MyProject.Main with --fresh</code> and a zero exit status. This additional check covers the module and its transitive imports. Stock Lean skips unsafe and partial declarations. The <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/stage1/adapter.py">replay performed by trim</a> depends on the compiler version. See <a href="/proof-reducer/v/0.6.0/reference/compatibility/">which versions check root modules and which check target exports</a>.</p></div></section>
+<section id="inspect-the-axioms"><span class="num">03</span>
+<div>
+<h2>Inspect the axioms<a class="permalink" href="#inspect-the-axioms" aria-label="Link to Inspect the axioms">#</a></h2>
+<p>Save the following as <code>Audit.lean</code> in the disposable copy, replacing the example names. Run <code>lake env lean Audit.lean</code>.</p>
+<div class="block">
+<div class="bar">Audit.lean<button class="copy">Copy</button></div><pre><b>import</b> MyProject.Main
+<b>#print axioms</b> Namespace.main</pre></div>
+<p>Reject any axiom outside <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Check every target.</p></div></section>
+<section id="compare-the-statements"><span class="num">04</span>
+<div>
+<h2>Compare the statements<a class="permalink" href="#compare-the-statements" aria-label="Link to Compare the statements">#</a></h2>
+<p>Follow the <a href="https://github.com/leanprover/comparator#readme">Comparator setup and trust requirements ↗</a>. Use your independent statement for <code>Challenge</code> and the reduced proof for <code>Solution</code>. Choose the theorem names and allowed axioms yourself. Check that Comparator supports the toolchain.</p>
+
+<p>Without a passing comparison, you can’t confirm a full-tier result. Even a pass leaves the source inventory, module ownership and definition hashes to check separately.</p></div></section>
+<section id="run-records"><span class="num">05</span>
+<div>
+<h2>Run records<a class="permalink" href="#run-records" aria-label="Link to Run records">#</a></h2>
+<p>Check the input and output files against the manifests. The report should identify the compiler revision and the version of the gate policy, and give a result for each target.</p>
+
+<aside>The <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands">current release</a> has no <code>certify</code> command or statement-only export. Supply your own trusted Comparator challenge.</aside>
+
+<div class="actions"><a href="/proof-reducer/v/0.6.0/verification/checks/">Read the guarantees →</a><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/GATE.md">Gate source ↗</a></div></div></section>
+<nav aria-label="Reading order" data-pagefind-ignore class="pager"><span></span><a href="/proof-reducer/v/0.6.0/verification/checks/">Kernel checks →</a></nav></div></main>
+<footer><div><strong>proof-reducer</strong><a href="/proof-reducer/v/0.6.0/project/changelog/">v0.6.0</a><a href="https://github.com/obartra/proof-reducer">GitHub ↗</a><a href="https://github.com/obartra/proof-reducer/blob/main/LICENSE">Apache 2.0</a></div><div><strong>Start</strong><a href="/proof-reducer/v/0.6.0/docs/">Quickstart</a><a href="/proof-reducer/v/0.6.0/reference/">Overview</a><a href="/proof-reducer/v/0.6.0/docs/troubleshooting/">Troubleshooting</a><a href="/proof-reducer/v/0.6.0/docs/automation/">CI and agents</a></div><div><strong>Research</strong><a href="/proof-reducer/v/0.6.0/benchmarks/">Results</a><a href="/proof-reducer/v/0.6.0/verification/checks/">Kernel checks</a><a href="/proof-reducer/v/0.6.0/verification/">Verify a result</a><a href="/proof-reducer/v/0.6.0/verification/limits/">Limits and trust</a></div><div><strong>Project</strong><a href="/proof-reducer/v/0.6.0/project/">About and citation</a><a href="/proof-reducer/v/0.6.0/project/changelog/">Changelog</a><a href="/proof-reducer/v/0.6.0/reference/machine/">Machine-readable docs</a><a href="/proof-reducer/v/0.6.0/reference/compatibility/">Lean compatibility</a></div></footer><dialog id="search" aria-label="Search documentation"><form method="dialog"><input type="search" aria-label="Search" autocomplete="off" placeholder="Find a task, option or field" autofocus><button value="close" aria-label="Close search">Esc</button></form>
+<div role="status" id="result-count"></div><div id="matches"></div></dialog><div id="feedback" role="status"></div></body></html>

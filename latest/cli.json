@@ -1,5 +1,5 @@
 {
-  "version": "v0.5.1",
+  "version": "v0.6.0",
   "program": "proof-reducer",
   "commands": {
     "trim": {
@@ -44,6 +44,32 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --resume"
       },
       "--profile": {
+        "description": "Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.",
+        "required": false,
+        "repeatable": false,
+        "type": "string",
+        "default": "cleanup for patches, extract otherwise",
+        "requires": [],
+        "conflicts": [],
+        "choices": [
+          "extract",
+          "cleanup"
+        ],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup"
+      },
+      "--include": {
+        "description": "Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.",
+        "required": false,
+        "repeatable": true,
+        "type": "string",
+        "default": [],
+        "requires": [
+          "--profile"
+        ],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra"
+      },
+      "--timings": {
         "description": "Record CPU and sampled memory use by phase.",
         "required": false,
         "repeatable": false,
@@ -51,7 +77,7 @@
         "default": false,
         "requires": [],
         "conflicts": [],
-        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --profile"
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --timings"
       },
       "--no-root-analysis": {
         "description": "Disable the root collector for fast reports.",
@@ -315,6 +341,32 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --resume"
       },
       "--profile": {
+        "description": "Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.",
+        "required": false,
+        "repeatable": false,
+        "type": "string",
+        "default": "extract",
+        "requires": [],
+        "conflicts": [],
+        "choices": [
+          "extract",
+          "cleanup"
+        ],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup"
+      },
+      "--include": {
+        "description": "Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.",
+        "required": false,
+        "repeatable": true,
+        "type": "string",
+        "default": [],
+        "requires": [
+          "--profile"
+        ],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra"
+      },
+      "--timings": {
         "description": "Record CPU and sampled memory use by phase.",
         "required": false,
         "repeatable": false,
@@ -322,7 +374,7 @@
         "default": false,
         "requires": [],
         "conflicts": [],
-        "example": "proof-reducer report ./project --target Namespace.main --out ./result --profile"
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --timings"
       },
       "--aggressive": {
         "description": "Experimental public API proposals for fast reports only.",
@@ -606,5 +658,5 @@
   ],
   "artifact_version": 1,
   "evidence_revision": "e405ccf80cd9a91a33854318e5fde1083c1a2776",
-  "source": "https://github.com/obartra/proof-reducer/blob/v0.5.1/stage1/v01.py"
+  "source": "https://github.com/obartra/proof-reducer/blob/v0.6.0/stage1/v01.py"
 }

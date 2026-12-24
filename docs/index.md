@@ -10,12 +10,12 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 
 ## Install in a virtual environment
 
-In the parent directory of your Lean project, install [v0.5.1](https://github.com/obartra/proof-reducer/releases/tag/v0.5.1). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+In the parent directory of your Lean project, install [v0.6.0](https://github.com/obartra/proof-reducer/releases/tag/v0.6.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --branch v0.5.1 https://github.com/obartra/proof-reducer.git &&
+git clone --branch v0.6.0 https://github.com/obartra/proof-reducer.git &&
 cd proof-reducer &&
 python3 -m pip install . &&
 cd .. &&
