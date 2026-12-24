@@ -9,7 +9,7 @@ import signal
 import time
 
 from .accounting import disjoint_output, retained_commands
-from .adapter import PIN434, adapter_for, target_spec
+from .adapter import PIN434, PIN434RC2, adapter_for, target_spec
 from .core import import_closure, overlay
 from .fastmap import classify, validate_sample, write_classification
 from .probe import accepted_input
@@ -26,8 +26,8 @@ def prepare(args, runner):
     adapter = adapter_for(baseline, runner, config, targets, "kernel", "opt-in full source-command sweep")
     if args.scope_module and not {r["module"] for r in index} <= import_closure(index, [args.scope_module]):
         raise ValueError("scope must rebuild every retained root-package module")
-    if args.fresh_kernel_replay and (adapter.pin != PIN434 or not args.scope_module):
-        raise ValueError("fresh kernel replay requires scoped Lean 4.34.1")
+    if args.fresh_kernel_replay and (adapter.pin not in {PIN434, PIN434RC2} or not args.scope_module):
+        raise ValueError("fresh kernel replay requires scoped Lean 4.34.0-rc2 or 4.34.1")
     adapter.closure_build = True
     adapter.scope_module = args.scope_module
     adapter.fresh_kernel_replay = args.fresh_kernel_replay
