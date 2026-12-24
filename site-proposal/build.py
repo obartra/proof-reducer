@@ -174,34 +174,35 @@ for name, rid in [("Batteries", "R005"), ("SardMoreira", "R010"), ("zeta23", "R0
     metrics[name] = (total, saved, count)
 if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
     raise ValueError("Review the current corpus set")
-zeta_targets = (
-    "two_thirds_on_critical_line",
-    "two_thirds_on_critical_line_cumulative",
-    "two_thirds_simple_on_critical_line",
-    "two_thirds_simple_on_critical_line_cumulative",
-    "five_sixths_distinct",
-    "five_sixths_distinct_cumulative",
-    "montgomery_taylor_on_critical_line",
-    "montgomery_taylor_simple_on_critical_line_mult",
-    "montgomery_taylor_simple_on_critical_line_mult_cumulative",
-    "montgomery_taylor_distinct_mult",
-    "montgomery_taylor_distinct_mult_cumulative",
-    "dirichlet_two_thirds_on_critical_line",
-    "dirichlet_two_thirds_simple_on_critical_line",
-    "dirichlet_five_sixths_distinct",
-    "dirichlet_montgomery_taylor_on_critical_line",
-    "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
-    "dirichlet_montgomery_taylor_distinct_mult",
+zeta_record = (ROOT / "docs/ZETA23.md").read_text(encoding="utf-8")
+zeta_url = f"{REPO}/blob/main/docs/ZETA23.md"
+zeta_targets = re.findall(r"^- `([^`]+)`$", zeta_record, re.M)
+if len(set(zeta_targets)) != 34 or len(zeta_targets) != 34:
+    raise ValueError("Check zeta23 target coverage")
+zeta_before, zeta_after, zeta_saved = (
+    int(v.replace(",", "")) for v in re.search(
+        r"^Target closure \| Tokens \| ([\d,]+) \| ([\d,]+) \| ([\d,]+)", zeta_record, re.M
+    ).groups()
 )
+if zeta_before - zeta_after != zeta_saved:
+    raise ValueError("Check zeta23 closure savings")
+metrics["zeta23"] = (zeta_before, zeta_saved, int(match(r"accepted (\d+) source commands", zeta_record)))
+
+
+def closure_number(name, value):
+    return link(zeta_url, f"{value:,}") if name == "zeta23" else number(value)
+
+
 target_labels = {
     "Batteries": "<code>List.headD_eq_head?</code> · for this theorem only",
     "SardMoreira": "<code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only",
-    "zeta23": "<details><summary>17 Solution targets</summary><ul>"
+    "zeta23": "<details><summary>34 targets · excludes Lemma R tightness and weaker forms of B to E</summary><ul>"
               + "".join(f"<li><code>{escape(t)}</code></li>" for t in zeta_targets)
-              + "</ul>From comparator.json. Excludes the separate ξ′ and bandwidth-one results.</details>",
+              + "</ul>17 Solution, 6 ξ′ and 11 PairCeiling targets.</details>"
+              + link(zeta_url, "Reduced project, checks and command"),
 }
 counts = table("Root-package closure tokens", ["Project and targets", "Starting tokens", "Tokens saved"],
-               [(name + "<br>" + target_labels[name], number(n), number(s)) for name, (n, s, _) in metrics.items()])
+               [(name + "<br>" + target_labels[name], closure_number(name, n), closure_number(name, s)) for name, (n, s, _) in metrics.items()])
 sard_file = "docs/evidence/unattended-sard-source-scope-metrics.json"
 sard = json.loads(read(sard_file))
 results = read("docs/RESULTS.md")
@@ -344,9 +345,10 @@ article("benchmarks", "Benchmarks",
     ("Tokens removed", f'''<div class="results">
     <div class="columns" aria-hidden="true"><span>Project</span><span>Share removed</span><span>Tokens removed</span><span>Commands</span></div>
     {"".join(charts)}</div>
-    <p class="sources">{cite("Token counts", "docs/releases/v0.5.0.md")} · {cite("Source commands removed", release)} · {cite("Kernel checks", "docs/releases/v0.4.0.md")}</p>
+    <p class="sources">Batteries and SardMoreira · {cite("Token counts", "docs/releases/v0.5.0.md")} · {cite("Source commands removed", release)} · {cite("Kernel checks", "docs/releases/v0.4.0.md")}</p>
+    <p>For the 34-target zeta23 <code>extract</code>, peak RSS was 27.40 GiB and peak memory footprint was 31.55 GiB. This single run reused compiled inputs. Both fresh replays passed. The retained theorems imply the weaker forms of B to E. They do not imply the independent tightness result <code>lemmaR_tight</code>.</p>
     <p>Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The {cite("token counter", "docs/METHOD.md#leanlean-token-metric-and-scopes")} skips comments, docstrings and imports.</p>
-    <p>A separate test found {cite(miss + " more names", "docs/releases/v0.5.0.md")} that could be removed from zeta23.</p>
+    <p>An earlier test on 17 targets found {cite(miss + " more names", "docs/releases/v0.5.0.md")} that could be removed from zeta23.</p>
     {action("showcase", "How the SardMoreira counts differ")}'''),
     ("Historical results", f'''<p>These historical <code>extract</code> runs predate the profile flag. Each {cite("result ID", "docs/RESULTS.md")} identifies an earlier run. Where an ID appears twice, the rows describe different parts of the same run.</p>
     <p>{cite("R006", "docs/RESULTS.md#weak-and-failed-results")} is an upper bound. {cite("R007", "docs/RESULTS.md#weak-and-failed-results")} checked rebuilt modules, but baseline replay remained incomplete. The {cite("original archive checkpoints", "README.md#results")} were retired. Experimental folding falls outside <code>trim</code>.</p>
