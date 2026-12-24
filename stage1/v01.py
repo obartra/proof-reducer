@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from .adapter import PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .adapter import challenge_modules, check_challenge_boundaries, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
@@ -685,6 +685,8 @@ class Pipeline:
         # automatic source-build fallback and is retained as a report finding.
         versions = adapter.preflight(root)
         package, paths, roots, packages_dir = adapter.discover(root)
+        challenges = challenge_modules(root, config)
+        check_challenge_boundaries(paths, challenges)
         resolved = json_read(root/'lake-manifest.json')
         # Preserve newly resolved metadata, then reuse the exact built workspace
         # with APFS COW. This is an accelerator: build/replay/audit/diff all rerun.
@@ -702,8 +704,7 @@ class Pipeline:
                 adapter.run(root, 'mathlib-cache', 'exe', 'cache', 'get')
             except CommandFailed as exc:
                 atomic(ev/'cache-fallback.json', {'reason':str(exc), 'automatic':True})
-        challenge = config['challenge_module'] if config else None
-        build_paths = {m:p for m,p in paths.items() if m != challenge}
+        build_paths = {m:p for m,p in paths.items() if m not in challenges}
         candidates=target_candidates(build_paths, targets, config)
         if self.keep_names or self.review_scope:
             # Review complete source ownership; keep names may belong to otherwise
@@ -717,13 +718,13 @@ class Pipeline:
             repeated_imports_skipped=set(candidates)==set(build_paths),
             reason='Every registered root-package module was explicitly built' if set(candidates)==set(build_paths) else 'Native import closure of the selected roots'))
         index = adapter.index(root, compiled_paths)
-        owners = target_owners(index, targets, challenge)
+        owners = target_owners(index, targets, challenges)
         from .review import keep_owners
         keep_owners(index,self.keep_names)
         gate = adapter.gate(root, compiled_paths, owners, versions, builds=builds)
         gate = adapter.compare(root, root, owners, gate, gate)
         # Include challenge inventories for the historical retained format only.
-        if challenge in paths:
+        for challenge in sorted(challenges.intersection(paths)):
             adapter.run(root, 'challenge-build', 'build', '+'+challenge)
             index.extend(adapter.index(root, [challenge]))
         identity_files = manifest(root)
@@ -980,7 +981,7 @@ class Pipeline:
         if manifest(candidate)!=before:
             raise ValueError('Emitted project differs from the gated source')
         original_index=adapter.index(root,paths)
-        owners=target_owners(original_index,targets,config['challenge_module'] if config else None)
+        owners=target_owners(original_index,targets,challenge_modules(root, config))
         name=configure_output(candidate,owners,receipt_dir/'evidence')
         # Freeze source ownership from the retained compiled data and .ilean
         # ranges before building. Reuse PR G's audited generated-family rule;
@@ -1015,7 +1016,7 @@ class Pipeline:
                'inventory_artifacts':binding,'source_plan':'unchanged retained commands; empty import-only library',
                'output_config_provenance':str(receipt_dir/'evidence/output-config-provenance.json')})
         trusted=json_read(final/'gate.json')
-        owners=target_owners(index,targets,config['challenge_module'] if config else None)
+        owners=target_owners(index,targets,challenge_modules(root, config))
         gate=adapter.gate(candidate,modules,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
         gate=adapter.compare(candidate,root,owners,trusted,gate)
         gate['emission_inventory']={'rule':audit['rule'],'passed':True,

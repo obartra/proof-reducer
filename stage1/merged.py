@@ -137,7 +137,7 @@ def reference_clusters(ids, edges):
 
 
 def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fast_report=False):
-    from .adapter import adapter_for, target_spec
+    from .adapter import adapter_for, target_spec, challenge_modules
     from .__main__ import target_owners
     from .retained import load_retained
     out.mkdir(); (out/'evidence').mkdir()
@@ -150,6 +150,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     adapter = adapter_for(root, runner, config, targets, 'kernel')
     adapter.analysis_batch_commit = bool(getattr(pipeline.args,'analysis_batch_commit',False))
     package, paths, _, packages = adapter.discover(root)
+    challenges = challenge_modules(root, config)
     root_data = None
     if index is None:
         # Analysis-only mode never fetches/builds project artifacts.
@@ -158,22 +159,20 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         if not built: raise ValueError('report --fast requires a locally compiled project; run lake build first')
         if getattr(pipeline.args, 'root_analysis', False):
             from .root_analysis import collect
-            challenge = (config or {}).get('challenge_module')
-            ordinary = {m:p for m,p in built.items() if m != challenge}
+            ordinary = {m:p for m,p in built.items() if m not in challenges}
             root_data = collect(adapter, root, ordinary, out,
                 targets=list(dict.fromkeys([*targets, *pipeline.keep_names])))
             index = root_data.index()
-            if challenge in built:
-                isolated = out/'challenge-root-analysis'
+            for i, challenge in enumerate(sorted(challenges.intersection(built))):
+                isolated = out/f'challenge-root-analysis-{i}'
                 isolated.mkdir()
                 index += collect(adapter, root, {challenge:built[challenge]}, isolated, targets=[]).index()
         else:
             index = adapter.index(root, built)
-    owners = target_owners(index, targets, (config or {}).get('challenge_module'))
+    owners = target_owners(index, targets, challenges)
     from .review import keep_owners
     protected = set(keep_owners(index, pipeline.keep_names).values())
-    if config:
-        protected.add(config['challenge_module'])
+    protected.update(challenges)
     sources = {m:p.read_bytes() for m,p in paths.items()}
     module_edits, closure = module_plan(index, sources, owners.values(), protected)
     retained_paths={paths[m].resolve() for m in set(paths)-{e.module for e in module_edits}}
@@ -184,7 +183,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         raise ValueError('patch baseline must cover every root-package module; omit --baseline-from or use a full-scope baseline')
     omitted = {e.module for e in module_edits}
     live_index = [r for r in index if r['module'] not in omitted and
-                  r['module'] != (config or {}).get('challenge_module')]
+                  r['module'] not in challenges]
     live_paths = {r['module']:paths[r['module']] for r in live_index}
     live_sources = {m:sources[m] for m in live_paths}
     original_targets = adapter.targets
@@ -289,7 +288,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            profile=profile, include=getattr(pipeline.args,'include',[]),
            baseline=str(baseline) if baseline else None, root=str(root), package=package,
            paths={m:p.relative_to(root).as_posix() for m,p in paths.items()},
-           owners=owners, config=config, packages_dir=str(packages), closure=sorted(closure),
+           owners=owners, challenges=sorted(challenges), config=config, packages_dir=str(packages), closure=sorted(closure),
            module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
            command_ids=sorted(ids), module_guards=guards, compiled_reference_edges=len(extra),
            compiler_attributes=compiler_attributes, wrappers=wrapper_result,
@@ -427,7 +426,11 @@ def execute(pipeline, baseline, analysis, out):
             for e in plan['module_edits']]
     omitted = {e.module for e in cuts}
     modules = {r['module'] for r in index} - omitted
-    if plan['config']: modules.discard(plan['config']['challenge_module'])
+    from .adapter import challenge_modules
+    challenges = challenge_modules(root, plan['config'])
+    if sorted(challenges) != plan.get('challenges', sorted(challenges)):
+        raise ValueError('Comparator isolation boundaries changed')
+    modules.difference_update(challenges)
     universe = set(plan['command_ids']); edges = [*refs['references'],*extra]
     validate_selection(mapping, universe, only, cuts)
     selected = edits_for(mapping, universe)
@@ -591,7 +594,7 @@ def execute(pipeline, baseline, analysis, out):
     if import_batch is not None:verify_batch(import_batch,actual)
     verify_copy(root, candidate, expected)
     audit=check(before,actual,all_edits,expected)
-    owners=target_owners(actual,pipeline.args.target,(plan['config'] or {}).get('challenge_module'))
+    owners=target_owners(actual,pipeline.args.target,challenges)
     gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
     gate=adapter.compare(candidate,root,owners,trusted,gate)
     verify_copy(root, candidate, expected)

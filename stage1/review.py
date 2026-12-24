@@ -245,7 +245,8 @@ def emit_patches(pipeline,source,baseline,final,out):
             'native_inventory_cache_reused':cached is not None,
             'native_inventory_cache_policy':'Byte-identical source and root/dependency compiled artifacts; no gate is skipped',
             'source_plan':'exact patch bytes reproduce the gated Stage 1 result'})
-        owners=target_owners(index,targets,config['challenge_module'] if config else None)
+        from .adapter import challenge_modules
+        owners=target_owners(index,targets,challenge_modules(candidate, config))
         trusted=json.loads((final/'gate.json').read_text())
         gate=adapter.gate(candidate,paths,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
         # This inventory certificate compares the already gated final project
