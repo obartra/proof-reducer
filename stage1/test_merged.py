@@ -14,6 +14,19 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_challenges_come_from_every_comparator_config(self):
+        from .adapter import challenge_modules
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for suffix, module in [('', 'Stub'), ('-other', 'Stub2')]:
+                (root/f'comparator{suffix}.json').write_text(json.dumps(
+                    dict(challenge_module=module, solution_module='One')))
+            self.assertEqual(challenge_modules(root), {'Stub','Stub2'})
+            (root/'comparator-bad.json').write_text(json.dumps(
+                dict(challenge_module='One', solution_module='Two')))
+            with self.assertRaisesRegex(ValueError, 'also registered as a solution'):
+                challenge_modules(root)
+
     def test_only_project_errors_can_guide_recovery(self):
         from .build_recovery import build_errors
         from .runtime import sha
@@ -669,6 +682,70 @@ class MergedTests(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE')=='1','opt-in native merged pipeline')
 class NativeMergedTests(unittest.TestCase):
+    def test_two_comparator_configs_and_extra_target_through_patch_gate(self):
+        from .adapter import PIN
+        root = Path(tempfile.mkdtemp(prefix='multi-challenge-')).resolve()
+        source, patches, out = root/'input', root/'patches', root/'out'
+        source.mkdir()
+        (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN', PIN)+'\n')
+        (source/'lakefile.toml').write_text('name="Fixture"\ndefaultTargets=["Fixture"]\n'
+            '[[lean_lib]]\nname="Fixture"\n[[lean_lib]]\nname="Challenge"\n')
+        (source/'Fixture').mkdir()
+        (source/'Challenge').mkdir()
+        (source/'Fixture.lean').write_text('import Fixture.A\nimport Fixture.B\n'
+            'theorem extra : True := .intro\ntheorem unusedRoot : True := .intro\n')
+        for letter, stub, suffix in [('A','Challenge',''), ('B','Challenge.XiPrime','-xiprime')]:
+            shared = f'def value{letter} : Nat := 1\n'
+            claim = f'theorem result{letter} : value{letter} = 1 := '
+            (source/'Fixture'/f'{letter}.lean').write_text(shared+claim+'rfl\n')
+            (source/(stub.replace('.', '/')+'.lean')).write_text(shared+claim+'by sorry\n')
+            (source/f'comparator{suffix}.json').write_text(json.dumps(dict(
+                challenge_module=stub, solution_module='Fixture.'+letter,
+                theorem_names=['result'+letter], definition_names=[], permitted_axioms=[])))
+        (source/'.gitignore').write_text('.lake/\n')
+        for cmd in (['lake','update'], ['git','init','-q'], ['git','add','.'],
+                    ['git','-c','user.name=Fixture','-c','user.email=test@example.org','commit','-qm','input']):
+            subprocess.run(cmd, cwd=source, check=True)
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+            '--target','resultA','--target','resultB','--target','extra','--merged',
+            '--profile','extract','--emit-patches',str(patches),'--jobs','1','--out',str(out)],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assertNotIn('unusedRoot', (out/'Fixture.lean').read_text())
+        for path in ['Challenge.lean','Challenge/XiPrime.lean']:
+            self.assertEqual((source/path).read_bytes(), (out/path).read_bytes())
+        checkpoint = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
+        for phase in ['merged-candidate','patches']:
+            gate = json.loads((Path(checkpoint['passes'][phase]['path'])/'gate.json').read_text())
+            self.assertTrue(gate['passed'] and gate['dependency_identity']['passed'])
+            self.assertEqual(gate['exact_statement_diff'], 'pass')
+            self.assertEqual({n:r['module'] for n,r in gate['statements'].items()},
+                             dict(resultA='Fixture.A', resultB='Fixture.B', extra='Fixture'))
+
+    def test_unrelated_modules_may_reuse_a_name_beside_a_challenge(self):
+        from .adapter import PIN
+        root = Path(tempfile.mkdtemp(prefix='reused-name-')).resolve()
+        source, out = root/'input', root/'out'
+        (source/'App').mkdir(parents=True)
+        for path, text in {
+                'lean-toolchain': os.getenv('STAGE1_FIXTURE_PIN', PIN)+'\n',
+                'lakefile.toml': 'name="app"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\nglobs=["App.+"]\n'
+                                 '[[lean_lib]]\nname="Challenge"\n',
+                'comparator.json': json.dumps(dict(challenge_module='Challenge', solution_module='App.Main',
+                    theorem_names=['target'], definition_names=[], permitted_axioms=[])),
+                'Challenge.lean': 'theorem target : 1 + 1 = 2 := by sorry\n',
+                'App/Main.lean': 'theorem unused : True := .intro\ntheorem target : 1 + 1 = 2 := rfl\n',
+                # Nothing imports these two together, so Lean accepts both.
+                'App/X.lean': 'def reused : Nat := 1\n',
+                'App/Y.lean': 'def reused : Nat := 2\n'}.items():
+            (source/path).write_text(text)
+        subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+            '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assertNotIn('unused', (out/'App/Main.lean').read_text())
+
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         from .adapter import PIN
         pin=os.getenv('STAGE1_FIXTURE_PIN',PIN)

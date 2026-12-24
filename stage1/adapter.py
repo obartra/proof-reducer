@@ -40,6 +40,28 @@ def export_targets(names, definitions=()):
     return list(dict.fromkeys([*names, *definitions, *sorted(AXIOMS), *COMPARATOR_PRIMITIVES]))
 
 
+def challenge_modules(project, config=None):
+    """Discover isolation boundaries independently of Comparator target coverage."""
+    modules = set()
+    solutions = set()
+    specs = [config] if config else []
+    for path in sorted(project.glob("comparator*.json")):
+        if path.name == "comparator.json" or path.name.startswith("comparator-"):
+            spec = json.loads(path.read_text())
+            if isinstance(spec, dict) and "challenge_module" in spec:
+                specs.append(spec)
+    for spec in specs:
+        challenge, solution = spec.get("challenge_module"), spec.get("solution_module")
+        if not all(isinstance(m, str) and NAME.fullmatch(m) for m in (challenge, solution) if m is not None) or challenge is None:
+            raise ValueError("invalid Comparator module name")
+        modules.add(challenge)
+        if solution is not None:
+            solutions.add(solution)
+    if modules & solutions:
+        raise ValueError("Comparator challenge also registered as a solution")
+    return modules
+
+
 def target_spec(raw, project):
     path = Path(raw)
     if path.suffix == ".json":
@@ -190,16 +212,12 @@ class Lean435:
 
     def index(self, root, modules):
         names = sorted(modules)
-        challenge = self.config.get("challenge_module") if self.config else None
-        if challenge in names and len(names) > 1:
-            # A trusted statement stub can repeat solution names. Inspect its
-            # metadata separately; never import it into the solution environment.
-            live = self.native(root, "index", ["index"],
-                               {"modules": [m for m in names if m != challenge]})[0]
-            frozen = self.native(root, "challenge-index", ["index"],
-                                 {"modules": [challenge]})[0]
-            return live + frozen
-        return self.native(root, "index", ["index"], {"modules": names})[0]
+        isolated = challenge_modules(root, self.config).intersection(names)
+        ordinary = [m for m in names if m not in isolated]
+        rows = self.native(root, "index", ["index"], {"modules": ordinary})[0] if ordinary else []
+        for module in sorted(isolated):
+            rows.extend(self.native(root, "challenge-index", ["index"], {"modules": [module]})[0])
+        return rows
 
     def inspect(self, root, module, source):
         setup = self.new_path("setup")

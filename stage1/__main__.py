@@ -488,8 +488,9 @@ def report(out, package, index, sources, selected, restored, reasons, gate, fall
 
 def target_owners(index, targets, challenge=None):
     owners = {}
+    excluded = {challenge} if isinstance(challenge, str) else set(challenge or ())
     for row in index:
-        if row["module"] == challenge:
+        if row["module"] in excluded:
             continue
         for decl in row["declarations"]:
             if decl["name"] in targets and decl["theorem"]:

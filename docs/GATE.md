@@ -155,3 +155,13 @@ remain exact within each context; a collision never authorizes a changed value.
 Nine component methods, including the isolated-context and data-change
 controls, pass on all five pins. Final entrypoint and public CI validation pass.
 Zeta23 remains resource-incomplete; these fixture passes do not certify its corpus.
+
+## Comparator challenges in patch mode
+
+The merged kernel trim reads `comparator.json` and `comparator-*.json` to
+identify statement modules, even when some targets fall outside those files.
+It builds and indexes each challenge separately. Only the solution side can
+supply target proofs. Patches preserve the challenge sources. Lean decides
+whether names clash. Project output accepts unrelated modules that reuse a name.
+Patch mode indexes every ordinary module together and still refuses them.
+This isolation does not grant a Comparator verdict.
