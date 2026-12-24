@@ -32,6 +32,7 @@
 - [#36](https://github.com/obartra/proof-reducer/issues/36) MarkoffModP stops at the generated declaration inventory check for dependency-owned helpers.
 - [#38](https://github.com/obartra/proof-reducer/issues/38) Patch mode can load conflicting challenge declarations when the target list extends beyond a Comparator configuration.
 - [#40](https://github.com/obartra/proof-reducer/issues/40) Lean 4.34.0-rc2 is unsupported. Lean 4.34.1 is a different pin.
+- [#41](https://github.com/obartra/proof-reducer/issues/41) On macOS, a repeat run can stop with 'a retained Lake build link escapes the copied build directory'. Use a new `--cache-dir`.
 
 ## 0.5.1
 
