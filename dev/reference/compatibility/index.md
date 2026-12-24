@@ -25,6 +25,7 @@ For example, `leanprover/lean4:v[4.36.0](https://github.com/obartra/proof-reduce
 | [4.35.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) |
 | [4.36.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Stable | Target export | None listed |
 | [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Candidate | Target export | None listed |
+| [4.34.0-rc2](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Root modules | None listed |
 
 Root modules.  Lean checks declarations in the selected project modules. It loads dependencies as context without replaying every import.
 

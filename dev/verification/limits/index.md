@@ -18,7 +18,7 @@ The definition check covers data and computational helpers in your own package t
 
 ## Compiler support
 
-The supported Lean versions are [4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
+The supported Lean versions are [4.33.0, 4.33.0-rc2, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.36.0, 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
 
 [Lean versions and Comparator support →](https://obartra.github.io/proof-reducer/dev/reference/compatibility/)
 
