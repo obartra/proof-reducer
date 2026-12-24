@@ -217,6 +217,23 @@ def check(baseline, candidate, selected, expected):
             item = external.get((module, key))
             if item and key not in anchors and wanted[key][1] is True:
                 changes.append(dict(item, kind='disappearance', before=list(wanted.pop(key)), after=None))
+        # A duplicate dependency theorem can change canonical owner when
+        # the other copy disappears. Require both frozen source witnesses.
+        # The identity audit must still replay the survivor in isolation.
+        for key in sorted(wanted.keys() & actual.keys(), key=repr):
+            if wanted[key] == actual[key] or key in anchors:
+                continue
+            old, theorem = wanted[key]
+            kept = external.get((module, key))
+            lost = external.get((old, key))
+            if (kept and lost and old != module and theorem is True
+                    and actual[key][0] == module and actual[key][1] is True
+                    and kept['dependency_module'] == lost['dependency_module']
+                    and before.get(old, {}).get(key) == (old, True)
+                    and old in after and key not in after[old]):
+                changes.append(dict(kept, kind='owner_change', before=list(wanted[key]),
+                                    after=list(actual[key])))
+                wanted[key] = actual[key]
         if wanted != actual:
             differences[module] = dict(missing=sorted(repr(k) for k in wanted.keys() - actual.keys()),
                 extra=sorted(repr(k) for k in actual.keys() - wanted.keys()),

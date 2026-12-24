@@ -15,9 +15,13 @@ Before merged builds, the planner records unmapped baseline theorem copies named
 The dependency's Lean source must match the manifest revision. Its .ilean
 selection must spell the parent, including an exact fully qualified match for
 `_root_.` names. The source, .ilean and .olean hashes bind both copies.
-Only disappearance of the recorded key in its original module qualifies.
-Authored helpers, unknown names, extra occurrences and changes to the owner or
-kind get no exception. Each successful build is checked before refinement.
+A recorded occurrence may disappear. If its removal changes the canonical
+owner, the old and surviving modules must both have held authenticated copies
+in the baseline. Lean replays the surviving module in isolation before and
+after trimming. Both copies must be kernel-checked propositions with identical
+type and proof body. A new occurrence cannot qualify.
+Authored helpers, unknown names, extra occurrences, other owner changes and
+changes of kind get no exception. Each successful build is checked before refinement.
 Inventory time counts toward the optional refinement budget. If that check
 rejects a refinement or exceeds its local deadline, the report records why.
 The tool rebuilds the last passing selection and runs the full gate on it.

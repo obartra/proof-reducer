@@ -746,7 +746,7 @@ class NativeMergedTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         self.assertNotIn('unused', (out/'App/Main.lean').read_text())
 
-    def test_disappearing_dependency_helper_passes_the_whole_gate(self):
+    def dependency_fixture(self):
         from .adapter import PIN
         pin=os.getenv('STAGE1_FIXTURE_PIN',PIN)
         root=Path(tempfile.mkdtemp(prefix='v06-dependency-helper-')).resolve()
@@ -763,6 +763,50 @@ class NativeMergedTests(unittest.TestCase):
         (source/'lean-toolchain').write_text(pin+'\n')
         (source/'lakefile.toml').write_text('name="app"\ndefaultTargets=["App"]\n[[require]]\nname="dep"\n'
             f'git="{dep.as_uri()}"\nrev="{git(dep,"rev-parse","HEAD")}"\n[[lean_lib]]\nname="App"\n')
+        return root, source, git
+
+    def test_dependency_copies_in_both_import_orders_through_patch_gate(self):
+        observed = []
+        for first, second in [('Drop','Keep'), ('Keep','Drop')]:
+            with self.subTest(first=first):
+                root, source, git = self.dependency_fixture()
+                (source/'App.lean').write_text(f'import App.{first}\nimport App.{second}\n')
+                for module, name in [('Drop','unused'), ('Keep','target')]:
+                    (source/'App'/f'{module}.lean').write_text(
+                        f'import Dep\n\ntheorem {name} (a b : Nat) (h : a = b) (ha : 0 < a) (hb : 0 < b) :\n'
+                        '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n')
+                (source/'.gitignore').write_text('.lake/\n')
+                subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+                git(source,'init','-q')
+                git(source,'add','-A')
+                git(source,'commit','-qm','Input')
+                out = root/'out'
+                run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+                    '--target','target','--profile','extract','--emit-patches',str(root/'patches'),
+                    '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+                    capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+                self.assertNotIn('unused', (out/'App/Drop.lean').read_text())
+                self.assertEqual((out/'App/Keep.lean').read_bytes(), (source/'App/Keep.lean').read_bytes())
+                ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
+                for phase in ['patches','merged-candidate']:
+                    gate = json.loads((Path(ck['passes'][phase]['path'])/'gate.json').read_text())
+                    self.assertTrue(gate['passed'] and gate['dependency_identity']['passed'])
+                    self.assertEqual(gate['exact_statement_diff'], 'pass')
+                events = gate['dependency_helpers']
+                self.assertIn(('App.Drop','disappearance'), [(e['module'],e['kind']) for e in events])
+                changes = [e for e in events if e['kind']=='owner_change']
+                observed.append(len(changes))
+                if changes:
+                    self.assertEqual(changes[0]['before'], ['App.Drop', True])
+                    self.assertEqual(changes[0]['after'], ['App.Keep', True])
+                    proof, = gate['dependency_identity']['dependency_copy_checks']
+                    self.assertEqual(proof['keys'], [['Dep','f','congr_simp']])
+                    self.assertTrue(proof['same_type_and_body'] and proof['kernel_propositions'])
+        self.assertCountEqual(observed, [0,1])
+
+    def test_disappearing_dependency_helper_passes_the_whole_gate(self):
+        root, source, _ = self.dependency_fixture()
         (source/'App.lean').write_text('import App.Main\n')
         # simp creates App.Main's copy of Dep.f.congr_simp. Removing its only
         # user removes the copy, while the parent stays in the dependency.
