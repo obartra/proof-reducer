@@ -95,6 +95,12 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
         page.locator('#theme').click()
         assert page.locator('html').get_attribute('data-theme')!=theme
         page.close()
+    page=browser.new_page()
+    page.route('**/versions.json',lambda route:route.abort())
+    page.goto(site+'reference/cli/trim/')
+    # The version menu cannot navigate before its list loads, so it must not accept a choice.
+    assert page.locator('#edition').is_disabled()
+    page.close()
     page=browser.new_page(java_script_enabled=False)
     page.goto(site+'reference/cli/trim/')
     assert page.locator('#trim-imports').is_visible()
