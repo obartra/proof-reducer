@@ -80,7 +80,8 @@ def dependency_sources(artifacts):
                     continue
                 start, end = positions.byte(*loc[4:6]), positions.byte(*loc[6:8])
                 spelling = data[start:end].decode().strip('«»')
-                if spelling and (name == spelling or name.endswith('.' + spelling)):
+                if spelling and (spelling == '_root_.' + name if spelling.startswith('_root_.')
+                                 else name == spelling or name.endswith('.' + spelling)):
                     names.append(name); anchors.add(tuple(name.split('.')))
             except (ValueError, TypeError):
                 continue
@@ -185,6 +186,15 @@ def check(baseline, candidate, selected, expected):
     if 'dependency_artifacts' in expected:
         if dependency_sources(expected['dependency_artifacts'])[0] != expected['dependency_artifacts']:
             raise ValueError('dependency source anchors changed')
+    external = {}
+    for item in expected.get('dependency_disappearances', []):
+        parent = item['source_key']
+        if (item['key'] != [*parent, 'congr_simp'] or not any(
+                spec['module'] == item['dependency_module'] and
+                '.'.join(parent) in spec['source_names']
+                for spec in expected['dependency_artifacts'])):
+            raise ValueError('dependency helper parent mismatch')
+        external[item['module'], tuple(item['key'])] = item
     before, after = inventory(baseline), inventory(candidate)
     whole = {e.module for e in selected if e.whole}
     gone = {key for e in selected if not e.whole for key in e.keys}
@@ -203,6 +213,10 @@ def check(baseline, candidate, selected, expected):
     for module in sorted(wanted_modules):
         wanted = {k: v for k, v in before[module].items() if k not in gone and helper(k) is None}
         actual = {k: v for k, v in after[module].items() if helper(k) is None}
+        for key in wanted.keys() - actual.keys():
+            item = external.get((module, key))
+            if item and key not in anchors and wanted[key][1] is True:
+                changes.append(dict(item, kind='disappearance', before=list(wanted.pop(key)), after=None))
         if wanted != actual:
             differences[module] = dict(missing=sorted(repr(k) for k in wanted.keys() - actual.keys()),
                 extra=sorted(repr(k) for k in actual.keys() - wanted.keys()),

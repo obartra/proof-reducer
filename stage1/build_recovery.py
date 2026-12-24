@@ -141,7 +141,7 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
         units = [group & restored for group in clusters if group & restored]
         def visit(groups):
             nonlocal accepted
-            if not groups or stats.get('refinement_budget_exhausted'):
+            if not groups or 'refinement_stop' in stats:
                 return
             additions = set().union(*groups)
             trial = normalize(accepted | additions)
@@ -152,7 +152,9 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
                 result = (refine_attempt or attempt)(trial)
                 stats['refinement_builds'] += len(trials) - previous
                 if result is None:
-                    stats['refinement_budget_exhausted'] = True
+                    last = trials[-1] if len(trials) > previous else {}
+                    stats['refinement_stop'] = last.get('reason', 'insufficient refinement budget')
+                    stats['refinement_budget_exhausted'] = not stats['refinement_stop'].startswith('inventory rejected:')
                     return
                 if result:
                     accepted = trial

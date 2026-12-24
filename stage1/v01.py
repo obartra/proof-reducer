@@ -1110,6 +1110,8 @@ class Pipeline:
         if merged_record:
             summary=Path(merged_record['path'])/'category-summary.json'
             if summary.is_file():value['removal_categories']=json_read(summary)
+            if summary.with_name('gate.json').is_file():
+                value['dependency_helpers'] = json_read(summary.with_name('gate.json')).get('dependency_helpers', [])
             recovery=summary.with_name('restorations.json')
             if recovery.is_file():value['build_restorations']=json_read(recovery)
             if getattr(self.args,'trim_imports',False):
@@ -1126,6 +1128,8 @@ class Pipeline:
         text += ['',f'Peak RSS: {peak} bytes. Restored commands: {len(restores)}.',
                  f'Provenance: {value["provenance_map_path"]}',f'Error: {value["error"] or "none"}','',
                  '```sh',value['resume_command'],'```','']
+        from .dependency_helpers import helper_lines
+        text.extend(helper_lines(value.get('dependency_helpers', [])))
         text.insert(1, f"Profile `{value['profile']}`")
         if value.get('selection_rows'):
             from .profiles import markdown

@@ -10,6 +10,21 @@ A successful `trim` or fully patched input must build, replay in the stock kerne
 
 The baseline binds source commit and source hashes, compiler identity, dependency pins, target names and statement types. The adapter checks the official compiler commit. Source inventories require the planned authored-command changes exactly; unknown compiled records must also match exactly. Compiler-generated non-source families are mapped to source owners, and every appearance, disappearance or owner change is recorded in provenance. A source declaration named like a generated helper is not exempt.
 
+Before merged builds, the planner records unmapped baseline theorem copies named
+`parent.congr_simp` only when a unique pinned Git dependency supplies the parent.
+The dependency's Lean source must match the manifest revision. Its .ilean
+selection must spell the parent, including an exact fully qualified match for
+`_root_.` names. The source, .ilean and .olean hashes bind both copies.
+Only disappearance of the recorded key in its original module qualifies.
+Authored helpers, unknown names, extra occurrences and changes to the owner or
+kind get no exception. Each successful build is checked before refinement.
+Inventory time counts toward the optional refinement budget. If that check
+rejects a refinement or exceeds its local deadline, the report records why.
+The tool rebuilds the last passing selection and runs the full gate on it.
+A required inventory failure stops the run.
+The final gate still requires kernel proof evidence and lists every accepted
+dependency helper with its original module and the parent's module.
+
 The target axiom audit allows `propext`, `Classical.choice` and `Quot.sound`, and rejects `sorryAx` or any other unapproved axiom. The final exact statement comparison is against the trusted baseline's elaborated types, not a textual approximation. `.olean`/`.ilean` artifacts for every emitted registered module, including the synthetic default root, must exist before gating. The emitted bare `lake build` must pass.
 
 Patch mode adds checks that each patch applies independently to the original input commit, that the complete series reproduces the gated source manifest exactly, and that the fully patched original project passes the same mandatory gates. It preserves the input Lake configuration. Subsets of the series have no gate claim. Report mode gates its baseline only; listed removals are proposals.

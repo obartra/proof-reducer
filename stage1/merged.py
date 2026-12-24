@@ -330,6 +330,29 @@ def subtraction_replay(pipeline, root, modules, selected, out, label, mapping):
     return binding
 
 
+def check_trial_inventory(row, optional, runner, candidate, audit):
+    """Only an optional extension may roll back to a verified selection."""
+    started = time.monotonic()
+    row.update(passed=False, inventory_passed=False, optional=optional)
+    try:
+        result = audit()
+        # Pure Python comparison can finish after the last subprocess check.
+        runner.check(candidate)
+    except BudgetExceeded as exc:
+        row.update(reason=str(exc))
+        raise  # Only refine_with_budget handles the local phase deadline.
+    except (ValueError, CommandFailed) as exc:
+        row.update(reason=f'inventory rejected: {exc}')
+        if not optional:
+            raise
+        runner.check(candidate)
+        return False
+    finally:
+        row['inventory_seconds'] = time.monotonic() - started
+    row.update(passed=True, inventory_passed=True, candidate_sha256=result['candidate_sha256'])
+    return True
+
+
 def ensure_final_build(trials, accepted, attempt):
     """A failed probe leaves its own source on disk, even after an earlier pass."""
     if trials and trials[-1]['passed'] and trials[-1]['command_ids'] == sorted(accepted):
@@ -378,7 +401,8 @@ def recover_failed_batches(groups, universe, attempt, ids_for, normalize, refine
 def execute(pipeline, baseline, analysis, out):
     from .__main__ import clone_baseline, edit_state, report, target_owners
     from .adapter import adapter_for
-    from .generated_inventory import prepare, check
+    from .generated_inventory import check
+    from .dependency_helpers import discover, freeze, verify_copy, helper_lines
     from .v01 import configure_output, emitted_artifacts
     out.mkdir(); (out/'evidence').mkdir()
     runner = pipeline.runner
@@ -427,6 +451,7 @@ def execute(pipeline, baseline, analysis, out):
         config_edits[cfg['path']]=hashlib.sha256(cfg['after'].encode()).hexdigest()
         config_edits[aggregator.relative_to(candidate).as_posix()]=sha(aggregator)
         before.append(dict(module=name,imports=sorted(set(plan['owners'].values())),declarations=[],candidate_only=True))
+    dependencies = discover(root, root/plan['packages_dir'], mapping, runner)
     trials=[]; builds=None; inventory_expected=None
     # Leave enough wall budget for the complete final stock gate and reporting.
     reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
@@ -445,7 +470,7 @@ def execute(pipeline, baseline, analysis, out):
         started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids),passed=False)
         try:
             es = [*cuts,*edits_for(mapping,ids)]
-            expected = prepare(before,es,mapping)
+            expected = freeze(before,es,mapping,dependencies)
             atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
             atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
                    command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
@@ -456,8 +481,6 @@ def execute(pipeline, baseline, analysis, out):
             with (nullcontext() if optional else runner.phase(
                     'merged source build; final gate reserved',runner.deadline-time.monotonic()-reserve)):
                 builds=adapter.build(candidate,current)
-            row['passed']=True;inventory_expected=expected
-            return True
         except BudgetExceeded as exc:
             row.update(reason=str(exc), optional=optional)
             raise
@@ -467,6 +490,14 @@ def execute(pipeline, baseline, analysis, out):
             row['failed_files'] = sorted(f for f in row['errors'] if f)
             if exc.receipt['exit_code']<0:raise BudgetExceeded('source build terminated by signal; no bisection restart')
             return False
+        else:
+            def audit_trial():
+                verify_copy(root, candidate, expected)
+                return check(before, adapter.index(candidate, current), es, expected)
+            if not check_trial_inventory(row, optional, runner, candidate, audit_trial):
+                return None
+            inventory_expected = expected
+            return True
         finally:
             row['wall_seconds']=time.monotonic()-started;trials.append(row)
             atomic(out/'source-build-trials.json',trials)
@@ -551,17 +582,20 @@ def execute(pipeline, baseline, analysis, out):
     if accepted!=universe:
         subtraction=subtraction_replay(pipeline,root,modules,selected,out,'final-subtraction',mapping)
     expected=inventory_expected
-    if expected!=prepare(before,all_edits,mapping):
+    if expected!=freeze(before,all_edits,mapping,dependencies):
         raise ValueError('final inventory plan was not frozen before its successful build')
     atomic(out/'generated-inventory-expected.json',expected)
     _,current,_,_=adapter.discover(candidate)
     artifacts=emitted_artifacts(candidate,current,out/'emitted-artifacts.json')
     actual=adapter.index(candidate,current)
     if import_batch is not None:verify_batch(import_batch,actual)
+    verify_copy(root, candidate, expected)
     audit=check(before,actual,all_edits,expected)
     owners=target_owners(actual,pipeline.args.target,(plan['config'] or {}).get('challenge_module'))
     gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
     gate=adapter.compare(candidate,root,owners,trusted,gate)
+    verify_copy(root, candidate, expected)
+    gate['dependency_helpers'] = [e for e in audit['generated_changes'] if 'dependency_module' in e]
     if manifest(candidate)!=expected_source:
         raise ValueError('merged source changed during its final gate')
     batch_stats.update(proposed_commands=len(universe),accepted_commands=len(accepted),
@@ -583,6 +617,8 @@ def execute(pipeline, baseline, analysis, out):
     report(out,plan['package'],index,sources,all_edits,restored,{},gate,None,[],
            closure=set(plan['closure']),module_edits=cuts,source_paths=paths,
            global_families=True,actual_index=actual)
+    with (out/'REPORT.md').open('a') as stream:
+        stream.writelines(line+'\n' for line in helper_lines(gate['dependency_helpers']))
     recovery_rows = restoration_rows(mapping['commands'], accepted, reasons)
     if recovery_rows:
         atomic(out/'restorations.json', recovery_rows)

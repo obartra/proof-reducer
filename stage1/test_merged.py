@@ -62,6 +62,16 @@ class MergedTests(unittest.TestCase):
             trials.append(row)
             if runner.phase_name != 'ordinary':
                 self.assertGreaterEqual(remaining-runner.phase_deadline, 120+50+45)
+                if failure in ('inventory', 'slow inventory'):
+                    from .merged import check_trial_inventory
+                    def audit():
+                        if failure == 'inventory':
+                            raise ValueError('unknown declaration')
+                        return dict(candidate_sha256='ok')
+                    runner.check = (lambda cwd: None) if failure == 'inventory' else runner.check
+                    with patch('time.monotonic', side_effect=[0] + [runner.phase_deadline] * 3):
+                        if not check_trial_inventory(row, True, runner, Path.cwd(), audit):
+                            return None
                 if failure == 'timeout':
                     with patch('time.monotonic', return_value=runner.phase_deadline):
                         runner.check(Path.cwd())
@@ -78,12 +88,32 @@ class MergedTests(unittest.TestCase):
                 refine_attempt=lambda ids: refine_with_budget(
                     runner,trials,120,False,lambda:attempt(ids)))
         self.assertEqual(accepted,{2})
-        self.assertTrue(stats['refinement_budget_exhausted'])
+        self.assertEqual(stats['refinement_budget_exhausted'], failure != 'inventory')
+        if failure in ('inventory', 'slow inventory'):
+            self.assertFalse(trials[-1]['inventory_passed'])
+            self.assertIn('unknown declaration' if failure == 'inventory' else 'time budget exhausted',
+                          stats['refinement_stop'])
+            if failure == 'slow inventory':
+                self.assertGreater(trials[-1]['inventory_seconds'], 0)
         self.assertEqual(runner.phase_name,'ordinary')
         self.assertEqual(runner.phase_deadline,remaining)
         ensure_final_build(trials,accepted,attempt)
         self.assertTrue(trials[-1]['passed'])
         return [t['command_ids'] for t in trials]
+
+    def test_inventory_rejection_rebuilds_passing_selection(self):
+        self.assertEqual(self.refinement_fixture(600, 'inventory')[-2:], [[0,2],[2]])
+
+    def test_inventory_elapsed_counts_toward_optional_deadline(self):
+        self.assertEqual(self.refinement_fixture(600, 'slow inventory')[-2:], [[0,2],[2]])
+
+    def test_required_inventory_rejection_and_timeout_abort(self):
+        from .merged import check_trial_inventory
+        from .runtime import BudgetExceeded
+        from unittest.mock import Mock
+        for exc in (ValueError('unexpected helper'), BudgetExceeded('time budget exhausted')):
+            with self.assertRaises(type(exc)):
+                check_trial_inventory({}, False, Mock(), Path.cwd(), Mock(side_effect=exc))
 
     def test_optional_refinement_reserves_rebuild_and_final_gate(self):
         self.assertEqual(self.refinement_fixture(260),[[0,1,2],[2]])
@@ -639,6 +669,39 @@ class MergedTests(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE')=='1','opt-in native merged pipeline')
 class NativeMergedTests(unittest.TestCase):
+    def test_disappearing_dependency_helper_passes_the_whole_gate(self):
+        from .adapter import PIN
+        pin=os.getenv('STAGE1_FIXTURE_PIN',PIN)
+        root=Path(tempfile.mkdtemp(prefix='v06-dependency-helper-')).resolve()
+        def git(cwd,*args):
+            return subprocess.check_output(['git','-c','user.name=Fixture','-c','user.email=test@example.org',*args],
+                                           cwd=cwd).decode().strip()
+        dep=root/'dep';(dep/'Dep').mkdir(parents=True)
+        (dep/'lean-toolchain').write_text(pin+'\n')
+        (dep/'lakefile.toml').write_text('name="dep"\n[[lean_lib]]\nname="Dep"\n')
+        (dep/'Dep.lean').write_text('import Dep.Basic\n')
+        (dep/'Dep/Basic.lean').write_text('def Dep.f (n : Nat) (_h : 0 < n) : Nat := n + 1\n')
+        git(dep,'init','-q');git(dep,'add','-A');git(dep,'commit','-qm','Fixture')
+        source=root/'input';(source/'App').mkdir(parents=True)
+        (source/'lean-toolchain').write_text(pin+'\n')
+        (source/'lakefile.toml').write_text('name="app"\ndefaultTargets=["App"]\n[[require]]\nname="dep"\n'
+            f'git="{dep.as_uri()}"\nrev="{git(dep,"rev-parse","HEAD")}"\n[[lean_lib]]\nname="App"\n')
+        (source/'App.lean').write_text('import App.Main\n')
+        # simp creates App.Main's copy of Dep.f.congr_simp. Removing its only
+        # user removes the copy, while the parent stays in the dependency.
+        (source/'App/Main.lean').write_text('import Dep\n\ntheorem unused (a b : Nat) (h : a = b) (ha : 0 < a) (hb : 0 < b) :\n'
+            '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n\ntheorem target (a : Nat) : a + 0 = a := by\n  simp\n')
+        subprocess.run(['lake','update'],cwd=source,check=True,stdout=subprocess.DEVNULL)
+        out=root/'out'
+        p=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(out),
+                          '--merged','--jobs','1','--memory-gib','8','--max-seconds','900'],capture_output=True,text=True)
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        report=json.loads((out/'report.json').read_text())
+        self.assertEqual(report['gate_tier'],'kernel')
+        self.assertEqual([(e['key'],e['module'],e['dependency_module']) for e in report['dependency_helpers']],
+                         [(['Dep','f','congr_simp'],'App.Main','Dep.Basic')])
+        self.assertNotIn('unused',(out/'App/Main.lean').read_text())
+
     def test_merged_matches_slow_and_fast_report_has_no_project_build_or_gate(self):
         from .adapter import PIN
         from .runtime import manifest

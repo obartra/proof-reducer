@@ -293,9 +293,6 @@ class GeneratedAudit(unittest.TestCase):
             check(before, after, [], expected)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 class RemovedOwnerWitnesses(unittest.TestCase):
     def data(self):
         ds=[dict(key=k,name='.'.join(k),canonical_module='M',theorem=False)
@@ -348,3 +345,105 @@ class RemovedOwnerWitnesses(unittest.TestCase):
         from .generated_inventory import prepare
         b,e,m,a=self.data();b[0]['candidate_only']=True
         with self.assertRaisesRegex(ValueError,'cannot contain baseline declarations'):prepare(b,e,m)
+
+class DependencyHelperInventory(unittest.TestCase):
+    def setUp(self):
+        import subprocess
+        from types import SimpleNamespace
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.packages = self.root/'.lake/packages'
+        dep = self.packages/'mathlib'
+        lib = dep/'.lake/build/lib/lean/Mathlib'
+        lib.mkdir(parents=True)
+        (dep/'Mathlib').mkdir()
+        self.source = dep/'Mathlib/Example.lean'
+        name = '_root_.Demo.base'
+        self.source.write_text(f'def {name} := 0\n')
+        def git(*args):
+            return subprocess.check_output(['git', *args], cwd=dep).decode().strip()
+        git('init','-q')
+        git('add','Mathlib/Example.lean')
+        git('-c','user.name=Fixture','-c','user.email=test@example.org',
+            'commit','-qm','Fixture')
+        self.pin = dict(name='mathlib', type='git', rev=git('rev-parse','HEAD'))
+        (self.root/'lake-manifest.json').write_text(json.dumps(dict(packages=[self.pin])))
+        self.olean = lib/'Example.olean'
+        self.olean.write_bytes(b'compiled')
+        self.ilean = lib/'Example.ilean'
+        self.ilean.write_text(json.dumps(dict(version=5, module='Mathlib.Example',
+            decls={'Demo.base':[0,0,0,25,0,4,0,4+len(name)]})))
+        self.root_info = self.root/'Main.ilean'
+        self.root_info.write_text(json.dumps(dict(version=5, module='Main', decls={})))
+        self.runner = SimpleNamespace(check=lambda _: None)
+        self.name = 'Demo.base.congr_simp'
+
+    def plan(self, name=None, authored=False):
+        from .dependency_helpers import discover, freeze
+        name = name or self.name
+        decl = dict(name=name, key=name.split('.'), theorem=True, canonical_module='Main')
+        self.before = [dict(module='Main', declarations=[decl])]
+        self.after = [dict(module='Main', declarations=[])]
+        mapping = dict(commands=[dict(anchors=[name], id=0)] if authored else [],
+                       records=[dict(decl, module='Main', command_id=None)],
+                       ilean_evidence={'Main':dict(path=str(self.root_info), sha256=sha(self.root_info))})
+        deps = discover(self.root, self.packages, mapping, self.runner)
+        return freeze(self.before, [], mapping, deps)
+
+    def audit(self, expected):
+        from .generated_inventory import check
+        return check(self.before, self.after, [], expected)
+
+    def test_mathlib_owned_disappearance(self):
+        from .dependency_helpers import helper_lines
+        events = self.audit(self.plan())['generated_changes']
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]['dependency_module'], 'Mathlib.Example')
+        self.assertIn(self.name, '\n'.join(helper_lines(events)))
+
+    def test_unknown_wrong_parent_and_authored(self):
+        for name in ['Demo.base.made_up', 'Demo.wrong.congr_simp',
+                     'Demo.base.congr_simp.extra', self.name]:
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError,'source/unknown'):
+                self.audit(self.plan(name, authored=name == self.name))
+        self.root_info.write_text(json.dumps(dict(version=5, module='Main',
+                                                 decls={self.name:[0]*8})))
+        with self.assertRaisesRegex(ValueError,'source/unknown'):
+            self.audit(self.plan())
+
+    def test_changed_artifacts_and_unpinned_source(self):
+        expected = self.plan()
+        for path in (self.source, self.olean, self.ilean):
+            original = path.read_bytes()
+            path.write_bytes(original+b' ')
+            with self.assertRaisesRegex(ValueError,'artifacts changed'):
+                self.audit(expected)
+            path.write_bytes(original)
+        self.source.write_bytes(self.source.read_bytes()+b' ')
+        with self.assertRaisesRegex(ValueError,'manifest pin'):
+            self.plan()
+
+    def test_changed_candidate_copy(self):
+        import shutil
+        from .dependency_helpers import verify_copy
+        expected = self.plan()
+        candidate = self.root/'candidate'
+        shutil.copytree(self.root/'.lake', candidate/'.lake')
+        shutil.copy(self.root/'lake-manifest.json', candidate)
+        verify_copy(self.root, candidate, expected)
+        (candidate/self.olean.relative_to(self.root)).write_bytes(b'other')
+        with self.assertRaisesRegex(ValueError, 'candidate dependency artifact changed'):
+            verify_copy(self.root, candidate, expected)
+
+    def test_extra_or_changed_still_fails(self):
+        expected = self.plan()
+        for change in [dict(theorem=False), dict(canonical_module='Elsewhere'),
+                       dict(key=['Demo','other','congr_simp'])]:
+            self.after[0]['declarations'] = [dict(self.before[0]['declarations'][0], **change)]
+            with self.assertRaisesRegex(ValueError,'source/unknown'):
+                self.audit(expected)
+
+
+if __name__ == '__main__':
+    unittest.main()
