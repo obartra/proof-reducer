@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "mockup"
-REV = "e405ccf80cd9a91a33854318e5fde1083c1a2776"
+REV = "f04f8ac76382089bb1655aff101671a7b2f7ece9"
 REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
@@ -64,7 +64,7 @@ def cite(label, path="README.md#install-and-commands"):
     return link(SOURCE + path, label)
 
 
-def number(n, path="README.md#results"):
+def number(n, path="docs/releases/v0.5.0.md"):
     return cite(f"{n:,}", path)
 
 
@@ -99,11 +99,11 @@ changes = read("CHANGELOG.md")
 citation = read("CITATION.cff")
 if snapshot["tag"] != "v" + version:
     raise ValueError("Package and reviewed release must agree")
-# The pinned changelog covers releases through the preceding minor version.
 prior = match(r"^version: (\S+)", citation)
-if changes.splitlines()[2] != f"## {prior} ({match(r'^date-released: (.*)', citation)})":
+if prior != version or changes.splitlines()[2] != f"## {version}":
     raise ValueError("Citation and changelog disagree")
-release = f"docs/releases/v{version}.md"
+# Declaration and import measurements belong to their original releases.
+release = "docs/releases/v0.5.1.md"
 notes = read(release)
 reviewed = version
 published = []
@@ -134,25 +134,22 @@ closure_evidence = read("docs/releases/v0.5.0.md")
 verified = json.loads(read("docs/evidence/v051-import-results.json"))
 recovered, possible = map(int, re.search(r"(\d+) of (\d+) previously missed names", closure_evidence).groups())
 miss = str(possible - recovered)
-pin_text = match(r"^Supported compiler pins: (.*?)\. Unsupported", md)
+pin_text = read("docs/GATE.md").split("| Lean pin |")[1].split("\n\n")[0]
 pins = re.findall(r"4\.\d+\.\d+(?:-rc\d+)?", pin_text)
 if set(pins) != set(re.findall(r'leanprover/lean4:v([^"]+)"', read("stage1/adapter.py"))):
-    raise ValueError("README and compiler adapters disagree")
+    raise ValueError("Gate documentation and compiler adapters disagree")
 pin_list = ", ".join(pins[:-1]) + " and " + pins[-1]
-rss = match(r"up to (\d+ GiB RSS)", md)
-cap = match(r"with a (\d+ GiB RSS) hard limit", md)
-hours = match(r"Defaults are (\d+ hours)", md)
-python_version = match(r"Linux, (Python [\d.]+\+)", md)
-commands = re.findall(r"^proof-reducer (?:trim|report) .+$", md, re.M)
-trim, report, patch, batteries, internal = [" ".join(c.split()) for c in commands[:5]]
-fast = next(c for c in commands if c.endswith("--fast"))
-if not all(k in c for k, c in zip(["trim ./project", "report ./project", "--emit-patches",
-                                    "batteries.git@", "--only internal"], commands)):
-    raise ValueError("Review the examples after README changes")
-checkout = match(r"^(git clone [^\n]+\ncd proof-reducer\npython3 -m pip install .)", md)
-install = checkout.replace("git clone ", f"git clone --branch v{version} ")
-setup = " &&\n".join(["python3 -m venv .venv", ". .venv/bin/activate",
-                       *install.splitlines(), "cd .."])
+cli = read("stage1/v01.py")
+cap = match(r"0<args.memory_gib<=(\d+)", cli) + " GiB"
+hours = str(int(match(r"'--max-seconds',type=int,default=(\d+)", cli)) // 3600) + " hours"
+python_version = match(r"Linux, use (Python [\d.]+\+)", md)
+examples = md.replace("\\\n", " ")
+report, trim, patch = re.findall(r"^proof-reducer (?:trim|report) \./project .+$", examples, re.M)
+batteries = match(r"^(proof-reducer trim https://github.com/leanprover-community/batteries.git@.+)", examples)
+fast = report.replace("./project", "./already-built-project") + " --fast"
+internal = fast + " --only internal"
+setup = match(r"```sh\n([\s\S]+?) &&\nproof-reducer --help", md)
+setup = re.sub(r"--branch v[\d.]+ ", f"--branch v{version} ", setup)
 accepted_by_corpus = {
     name.split(",")[0]: fraction.replace(" ", "")
     for name, fraction, *_ in rows(notes, "| Corpus | Accepted / proposed declaration commands | Explicit imports before → after | Previous source builds (s) | With import trimming (s) |")
@@ -163,13 +160,16 @@ savings = {
         "| Corpus | Accepted / proposed commands | Closure tokens / lines saved | Whole package tokens / lines saved |")
 }
 metrics = {}
-for name, value, accepted, recall in rows(md, "| Current corpus | Closure tokens saved | Accepted commands | Scoped miss-protocol recall |"):
-    saved, total = [int(v.replace(",", "")) for v in value.split("/")]
-    count = int(accepted.split()[0].rstrip(","))
-    if not 0 <= saved <= total or accepted_by_corpus[name] != f"{count}/{count}" or saved != savings[name.lower()][0]:
+results = read("docs/RESULTS.md")
+for name, rid in [("Batteries", "R005"), ("SardMoreira", "R010"), ("zeta23", "R003")]:
+    row = match(rf"^\| {rid} \| {name} closure [^\n]+?\| ([\d,]+) → [\d,]+ \| kernel", results)
+    total = int(row.replace(",", ""))
+    saved = savings[name.lower()][0]
+    count = int(verified[name]["gate_accepted_report_candidates"])
+    if not 0 <= saved <= total or accepted_by_corpus[name] != f"{count}/{count}":
         raise ValueError(name)
     record = verified[name]
-    if not record["same_command_and_module_spans"] or record["gate_accepted_report_candidates"] != count:
+    if not record["same_command_and_module_spans"]:
         raise ValueError("Changed declaration coverage")
     metrics[name] = (total, saved, count)
 if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
@@ -299,7 +299,7 @@ def article(slug, heading, intro, parts):
 
 
 register("index", template("index", counts=counts, install=escape(setup), trim=escape(trim),
-                           report=escape(report), pins=pin_list, miss=miss, rss=rss, cap=cap,
+                           report=escape(report), pins=pin_list, miss=miss, cap=cap,
                            python=python_version, version=version, reviewed=reviewed))
 register("guarantees", template("guarantees"))
 register("verify", template("verify"))
@@ -344,7 +344,7 @@ article("benchmarks", "Benchmarks",
     ("Tokens removed", f'''<div class="results">
     <div class="columns" aria-hidden="true"><span>Project</span><span>Share removed</span><span>Tokens removed</span><span>Commands</span></div>
     {"".join(charts)}</div>
-    <p class="sources">{cite("Token counts", "README.md#results")} · {cite("Source commands removed", release)} · {cite("Kernel checks", "docs/releases/v0.4.0.md")}</p>
+    <p class="sources">{cite("Token counts", "docs/releases/v0.5.0.md")} · {cite("Source commands removed", release)} · {cite("Kernel checks", "docs/releases/v0.4.0.md")}</p>
     <p>Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The {cite("token counter", "docs/METHOD.md#leanlean-token-metric-and-scopes")} skips comments, docstrings and imports.</p>
     <p>A separate test found {cite(miss + " more names", "docs/releases/v0.5.0.md")} that could be removed from zeta23.</p>
     {action("showcase", "How the SardMoreira counts differ")}'''),
@@ -387,8 +387,8 @@ article("limits", "Limits",
     <p>An attribute alone doesn’t always protect a definition. For example, <code>trim</code> can remove an unused definition marked <code>inline</code>. It leaves unfamiliar wrappers intact.</p>''' + action("configuration", "How to write a keep file")),
     ("Definitions in other packages", '''<p>The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. The axiom audit follows references into other packages. <a href="pins.html">Replay coverage</a> depends on the Lean version.</p>''' + action("guarantees", "Definition and proof checks")),
     ("Compiler support", f'''<p>The supported Lean versions are {cite(pin_list)}. If the version in <code>lean-toolchain</code> differs, the run stops before copying any source.</p>''' + action("pins", "Lean versions and Comparator support")),
-    ("Time, memory and storage", f'''<p>The zeta23 run used up to {cite(rss)}. The hard limit is {cite(cap, "README.md#status-and-limits")}. Cache misses can trigger large builds.</p>
-    <p>The tool requires at least {cite(match(r"Production floors are ([^+]+?) plus", md), "README.md#status-and-limits")} of free space, plus room to shut down safely. Check the {cite("disk policy", "docs/METHOD.md#bounded-disk-use")} before a long run.</p>
+    ("Time, memory and storage", f'''<p>The memory limit is {cite(cap, "stage1/v01.py")}. Cache misses can trigger large builds.</p>
+    <p>Keep at least 15 GB free on internal storage or 60 GB on external storage, plus room to shut down safely. Check the {cite("disk policy", "docs/METHOD.md#bounded-disk-use")} before a long run.</p>
     <aside>If time runs short, <code>trim</code> may skip a deletion to leave enough time for the final build and checks. That can leave you with an empty diff.</aside>'''),
     ("Untrusted submissions", '''<p>Lake hooks and project files can execute code. Only run <code>trim</code> on projects you trust. For an unfamiliar submission, get the statement independently and set up an isolated environment before running anything.</p>''' + action("verify", "Review a submission"))
 ])
@@ -460,7 +460,7 @@ article("configuration", "Configuration",
     ("The keep file", f'''<p>Write one fully qualified declaration name per line. Blank lines and comments beginning with <code>#</code> are allowed. The tool keeps each declaration and its compiled dependencies. An unknown name stops the run.</p>
     {code(keep_example, "keep.txt")}
     {code(trim + " --keep ./keep.txt")}'''),
-    ("Time, memory and disk", f'''<p>The default time limit is {cite(hours)}. The worker count and memory budget depend on your machine. The hard memory limit is {cite(cap, "README.md#status-and-limits")}.</p>
+    ("Time, memory and disk", f'''<p>The default time limit is {cite(hours, "stage1/v01.py")}. The worker count and memory budget depend on your machine. The hard memory limit is {cite(cap, "stage1/v01.py")}.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
     <dt>--memory-gib</dt><dd>Set the memory budget in GiB.</dd>
     <dt>--max-seconds</dt><dd>Bound the run time in seconds.</dd>
@@ -497,6 +497,7 @@ entries = re.findall(r"^## (\d+\.\d+\.\d+)\b", changes, re.M)
 if reviewed not in entries:
     entries.insert(0, reviewed)
 summaries = {
+    "0.6.0": "Patch output now defaults to <code>cleanup</code>. Use <code>--profile extract</code> for broader removal. Certificate verification is experimental.",
     "0.5.1": "Use <code>trim --trim-imports</code> to remove redundant direct imports after declaration selection. The full result must pass the kernel gate.",
     "0.5.0": "Check declarations inside nested <code>open</code>, <code>omit</code> and <code>set_option</code> commands.",
     "0.4.1": "Made root-package analysis the default for <code>report --fast</code>. Use <code>--no-root-analysis</code> to select the previous implementation.",

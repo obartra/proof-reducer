@@ -8,7 +8,7 @@
 <main id="main" tabindex="-1" class="home">
 <div class="hero">
 <div>
-<div class="tag">Lean 4 &nbsp; <a href="changelog.html">v0.5.1</a></div>
+<div class="tag">Lean 4 &nbsp; <a href="changelog.html">v0.6.0</a></div>
 
 <h1>Trim a<br><span>Lean project</span></h1>
 
@@ -95,24 +95,22 @@
 <div class="split">
 <div>
 <h2>Code removed</h2>
-<p>The <code>extract</code> table counts tokens removed from the target modules and their imports within the package. It excludes entire modules dropped during extraction.</p><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md#leanlean-token-metric-and-scopes">How tokens are counted ↗</a>
+<p>The <code>extract</code> table counts tokens removed from the target modules and their imports within the package. It excludes entire modules dropped during extraction.</p><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#leanlean-token-metric-and-scopes">How tokens are counted ↗</a>
 <p><a href="benchmarks.html">All benchmarks →</a></p></div>
-<div><table aria-label="Root-package closure tokens"><thead><tr><th scope="col">Project and targets</th><th scope="col">Starting tokens</th><th scope="col">Tokens saved</th></tr></thead><tbody><tr><th scope="row">Batteries<br><code>List.headD_eq_head?</code> · for this theorem only</th><td><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results">7,719</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results">2,700</a></td></tr><tr><th scope="row">SardMoreira<br><code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only</th><td><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results">40,239</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results">5,070</a></td></tr><tr><th scope="row">zeta23<br><details><summary>17 Solution targets</summary><ul><li><code>two_thirds_on_critical_line</code></li><li><code>two_thirds_on_critical_line_cumulative</code></li><li><code>two_thirds_simple_on_critical_line</code></li><li><code>two_thirds_simple_on_critical_line_cumulative</code></li><li><code>five_sixths_distinct</code></li><li><code>five_sixths_distinct_cumulative</code></li><li><code>montgomery_taylor_on_critical_line</code></li><li><code>montgomery_taylor_simple_on_critical_line_mult</code></li><li><code>montgomery_taylor_simple_on_critical_line_mult_cumulative</code></li><li><code>montgomery_taylor_distinct_mult</code></li><li><code>montgomery_taylor_distinct_mult_cumulative</code></li><li><code>dirichlet_two_thirds_on_critical_line</code></li><li><code>dirichlet_two_thirds_simple_on_critical_line</code></li><li><code>dirichlet_five_sixths_distinct</code></li><li><code>dirichlet_montgomery_taylor_on_critical_line</code></li><li><code>dirichlet_montgomery_taylor_simple_on_critical_line_mult</code></li><li><code>dirichlet_montgomery_taylor_distinct_mult</code></li></ul>From comparator.json. Excludes the separate ξ′ and bandwidth-one results.</details></th><td><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results">677,650</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#results">79,122</a></td></tr></tbody></table>
-<aside>In zeta23, a separate test found <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/releases/v0.5.0.md">3 removable names</a> that <code>trim</code> had kept.</aside></div></div></section>
+<div><table aria-label="Root-package closure tokens"><thead><tr><th scope="col">Project and targets</th><th scope="col">Starting tokens</th><th scope="col">Tokens saved</th></tr></thead><tbody><tr><th scope="row">Batteries<br><code>List.headD_eq_head?</code> · for this theorem only</th><td><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md">7,719</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md">2,700</a></td></tr><tr><th scope="row">SardMoreira<br><code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only</th><td><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md">40,239</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md">5,070</a></td></tr><tr><th scope="row">zeta23<br><details><summary>17 Solution targets</summary><ul><li><code>two_thirds_on_critical_line</code></li><li><code>two_thirds_on_critical_line_cumulative</code></li><li><code>two_thirds_simple_on_critical_line</code></li><li><code>two_thirds_simple_on_critical_line_cumulative</code></li><li><code>five_sixths_distinct</code></li><li><code>five_sixths_distinct_cumulative</code></li><li><code>montgomery_taylor_on_critical_line</code></li><li><code>montgomery_taylor_simple_on_critical_line_mult</code></li><li><code>montgomery_taylor_simple_on_critical_line_mult_cumulative</code></li><li><code>montgomery_taylor_distinct_mult</code></li><li><code>montgomery_taylor_distinct_mult_cumulative</code></li><li><code>dirichlet_two_thirds_on_critical_line</code></li><li><code>dirichlet_two_thirds_simple_on_critical_line</code></li><li><code>dirichlet_five_sixths_distinct</code></li><li><code>dirichlet_montgomery_taylor_on_critical_line</code></li><li><code>dirichlet_montgomery_taylor_simple_on_critical_line_mult</code></li><li><code>dirichlet_montgomery_taylor_distinct_mult</code></li></ul>From comparator.json. Excludes the separate ξ′ and bandwidth-one results.</details></th><td><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md">677,650</a></td><td><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md">79,122</a></td></tr></tbody></table>
+<aside>In zeta23, a separate test found <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md">3 removable names</a> that <code>trim</code> had kept.</aside></div></div></section>
 <section id="quickstart">
 <div class="split">
 <div>
 <h2>Quickstart</h2>
-<p>Use macOS or Linux with <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Run this from the parent directory of your project. Use new directories for the checkout and virtual environment. Stop if any command fails.</p>
+<p>Use macOS or Linux with <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands">Python 3.11+</a>, Git, curl and tar with zstd support. Run this from the parent directory of your project. Use new directories for the checkout and virtual environment. Stop if any command fails.</p>
 <p>Only build projects you trust. Lake hooks can run code on your machine.</p></div>
 <div>
 <div class="block">
 <div class="bar">Shell · Install<button class="copy">Copy</button></div><pre>python3 -m venv .venv &amp;&amp;
 . .venv/bin/activate &amp;&amp;
-git clone --branch v0.5.1 https://github.com/obartra/proof-reducer.git &amp;&amp;
-cd proof-reducer &amp;&amp;
-python3 -m pip install . &amp;&amp;
-cd ..</pre></div>
+git clone --branch v0.6.0 https://github.com/obartra/proof-reducer.git &amp;&amp;
+python3 -m pip install ./proof-reducer</pre></div>
 <p>Replace <code>./project</code> and <code>Namespace.main</code> with your project path and target.</p>
 <div class="block">
 <div class="bar">
@@ -131,13 +129,13 @@ cd ..</pre></div>
 <div>
 <p><code>trim</code> only deletes source. It never rewrites a proof and can leave unused declarations behind. It protects names in your keep file and their dependencies. It also keeps commands it can’t trace to source and treats instances, attributes, syntax and initialization conservatively.</p>
 
-<p>Supported Lean versions are <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands">4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1</a>. The rc suffix marks a release candidate.</p>
+<p>Supported Lean versions are <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands">4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1</a>. The rc suffix marks a release candidate.</p>
 
-<p>Peak memory for the zeta23 run was <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands">26 GiB RSS</a>. The hard limit is <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits">36 GiB RSS</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>
+<p>The hard limit is <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py">36 GiB</a>.</p><a href="limits.html">Read all limits →</a></div></div></section>
 
 </main>
 <footer><div><strong>proof-reducer</strong>
-<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.5.1">v0.5.1</a>
-<a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.6.0">v0.6.0</a>
+<a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
 </body>
 </html>
