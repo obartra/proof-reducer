@@ -6,7 +6,7 @@ Extract a Lean 4 project for selected theorems or generate patches against the o
 
 ## Install and commands
 
-On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check your project's `lean-toolchain` against the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash.
+On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check your project's `lean-toolchain` against the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash. The [development version](docs/GATE.md#stock-replay-scope-by-lean-version) also supports Lean 4.34.0-rc2 for the kernel tier. That pin is unavailable in v0.6.0.
 
 ```sh
 python3 -m venv .venv &&

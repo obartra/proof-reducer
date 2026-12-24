@@ -18,7 +18,7 @@ Full tier additionally uses the independent Comparator with a configured trusted
 
 ## Stock replay scope by Lean version
 
-The default kernel gate in v0.5.1 uses the following protocols. The [compiler adapter](../stage1/adapter.py) selects one from the exact toolchain pin.
+The development version supports the Lean pins below. Lean 4.34.0-rc2 support starts after v0.6.0 and covers the kernel tier only. The [compiler adapter](../stage1/adapter.py) selects one from the exact toolchain pin.
 
 | Lean pin | What the stock checker replays |
 | --- | --- |
