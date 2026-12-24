@@ -72,7 +72,54 @@ class Positions:
         return offset
 
 
-def module_ranges(data, ilean):
+def private_selectors(data, ilean, local_names, positions, ranges):
+    """Propose gaps only. A name selector alone never authorizes deletion."""
+    candidates = []
+    module = ilean['module']
+    for encoded, ref in ilean.get('references', {}).items():
+        try:
+            ident = json.loads(encoded).get('c') or {}
+            name = ident.get('n', '')
+            loc = ref.get('definition')
+            if (ident.get('m') != module or name not in local_names or
+                    not name.startswith('_private.' + module + '.') or
+                    name in ilean['decls'] or not loc or len(loc) != 4):
+                continue
+            a, b = positions.byte(*loc[:2]), positions.byte(*loc[2:])
+            start = positions.starts[loc[0]]
+            if (not re.fullmatch(rb'private[ \t]+(?:theorem|lemma)[ \t]+', data[start:a]) or
+                    data[a:b].decode() != name.rsplit('.', 1)[-1] or
+                    any(lo < b and start < hi for lo, hi, *_ in ranges)):
+                continue
+            candidates.append((start, name, a, b))
+        except (TypeError, ValueError, IndexError, AttributeError):
+            continue
+    boundaries = sorted({r[0] for r in ranges + candidates} | {len(data)})
+    for start, name, a, b in candidates:
+        if sum(c[0] == start for c in candidates) != 1:
+            continue
+        # A missing range cannot tell us whether an attribute belongs to
+        # this command. Never detach an attribute or a documentation comment.
+        previous = max((hi for _, hi, *_ in ranges if hi <= start), default=0)
+        gap = re.sub(rb'(?m)^[ \t]*@\[[^\]\n]*\][ \t]+(?:public[ \t]+)?section[ \t]*$',
+                     b'', data[previous:start])
+        if b"@[" in gap or b"/--" in gap:
+            continue
+        end = boundaries[bisect_right(boundaries, start)]
+        # Stop before a namespace delimiter. Lean must parse the exact gap.
+        raw = re.split(rb'(?m)^end\b', data[start:end], maxsplit=1)[0].rstrip()
+        # Leave every trailing wrapper with the following declaration.
+        while raw:
+            text = raw.decode()
+            offset = wrapper_offset(remove_lean_comments(text, mask_strings=True))
+            if offset is None:
+                break
+            raw = text[:offset].rstrip().encode()
+        if start + len(raw) > b:
+            yield start, start + len(raw), name, a
+
+
+def module_ranges(data, ilean, *, private_names=None):
     positions = Positions(data)
     ranges, invalid = [], {}
     for name, loc in ilean.get("decls", {}).items():
@@ -86,6 +133,10 @@ def module_ranges(data, ilean):
             ranges.append((start, end, name, sel))
         except (ValueError, TypeError) as exc:
             invalid[name] = str(exc)
+    inferred = {}
+    if private_names:
+        inferred = {r[2]: r for r in private_selectors(data, ilean, private_names, positions, ranges)}
+        ranges.extend(inferred.values())
     # Nested where/structure declarations belong to the enclosing command.
     # Intersecting extents are merged, never independently cut.
     groups = []
@@ -112,6 +163,9 @@ def module_ranges(data, ilean):
                 break
             group["start"] = start
         previous_end = group["end"]
+    for group in groups:
+        if any(n in inferred for n in group['anchors']):
+            group['private_selector'] = True
     lookup = {name: i for i, group in enumerate(groups) for name in group["anchors"]}
     return groups, lookup, invalid, positions
 
@@ -163,7 +217,7 @@ def reference_owned_anchors(ilean, lookup, commands, module, source, local_names
     return mapped
 
 
-def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, reference_definitions=False):
+def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, reference_definitions=False, private_selectors_enabled=False):
     live = {tuple(k) for k in cone}
     fixed_keys = {k for e in fixed for k in e.keys}
     fixed_records = {(r["module"], tuple(d["key"])) for r in index for d in r["declarations"]
@@ -200,7 +254,8 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, refere
                        if d.get("canonical_module", module) == module}
         local_ilean = {**ilean, "decls": {name: loc for name, loc in ilean.get("decls", {}).items()
                                           if name in local_names}}
-        groups, lookup, invalid, positions = module_ranges(sources[module], local_ilean)
+        groups, lookup, invalid, positions = module_ranges(sources[module], local_ilean,
+            private_names=local_names if private_selectors_enabled else None)
         by_local = {}
         for i, group in enumerate(groups):
             key = (str(paths[module].relative_to(root)), group["start"], group["end"])
@@ -293,7 +348,7 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, refere
             bucket, reason = "generated_helper_of_in_cone_command", "source command owns a cone constant"
         elif cmd.get("invalid_metadata"):
             bucket, reason = "unmapped", "invalid range/reference metadata in module"
-        elif cmd["attribute_or_wrapper"] or cmd.get("attribute_reference"):
+        elif cmd.get("private_selector") or cmd["attribute_or_wrapper"] or cmd.get("attribute_reference"):
             bucket, reason = "syntax_attribute_scoped_initialize", "decorated/wrapped or referenced outside declaration ranges"
         elif cmd["deriving"]:
             bucket, reason = "instance", "command includes deriving-generated instances; retained as a whole"

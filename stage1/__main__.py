@@ -81,14 +81,20 @@ def git_rev(project):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def clone_baseline_seed(seed, baseline, identity, runner):
+class UnsafeBuildLink(ValueError):
+    """A retained Lake tree cannot be copied into another workspace."""
+
+
+def clone_baseline_seed(seed, baseline, identity, runner, *, preserve_lake=None):
     seed = seed.resolve()
     if json.loads((seed / "identity.json").read_text()) != identity:
         raise ValueError("the retained baseline identity differs from this run")
     retained = seed / "work" / ".lake"
     if sys.platform != "darwin" or retained.stat().st_dev != baseline.stat().st_dev:
         raise ValueError("baseline seeds require APFS on the same volume")
-    if not retained.is_dir() or retained.is_symlink() or seed.is_relative_to(baseline.parent):
+    if retained.is_symlink():
+        raise UnsafeBuildLink("the retained Lake build directory is a link")
+    if not retained.is_dir() or seed.is_relative_to(baseline.parent):
         raise ValueError("invalid retained baseline build directory")
     for folder, dirs, files in os.walk(retained):
         runner.check(baseline)
@@ -96,7 +102,10 @@ def clone_baseline_seed(seed, baseline, identity, runner):
             path = Path(folder) / name
             if path.is_symlink() and (Path(os.readlink(path)).is_absolute() or
                                       not path.resolve().is_relative_to(retained)):
-                raise ValueError("a retained Lake build link escapes the copied build directory")
+                raise UnsafeBuildLink("a retained Lake build link escapes the copied build directory")
+    # Validate before moving the existing build. An optional miss leaves it intact.
+    if preserve_lake is not None and (baseline / ".lake").exists():
+        (baseline / ".lake").rename(preserve_lake)
     runner.run("clone-baseline-seed", ["/bin/cp", "-c", "-R", "-P", "-p",
                str(retained), str(baseline / ".lake")], baseline)
 

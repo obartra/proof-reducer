@@ -6,7 +6,7 @@ planning check; it never replaces the stock checker on the emitted project.
 from __future__ import annotations
 
 from collections import defaultdict
-from contextlib import closing
+from contextlib import closing, nullcontext
 from dataclasses import asdict
 import gzip
 import hashlib
@@ -17,6 +17,7 @@ import sqlite3
 import time
 import zlib
 
+from .build_recovery import module_guards, preserve_exports
 from .core import Edit, import_closure, module_plan, overlay
 from .fastmap import classify
 from .references import graph, fixed_point, closed_removals
@@ -201,7 +202,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         reach, receipt = adapter.cone(root, sorted(live_paths), mode)
     adapter.targets = original_targets
     mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner,
-                       reference_definitions=True)
+                       reference_definitions=True, private_selectors_enabled=True)
     from .categories import annotate, counts, limit_ids, validate_selection, POLICY as CATEGORY_POLICY
     annotate(mapping, live_sources)
     refs = graph(mapping, live_sources, live_paths, root, runner=runner,
@@ -263,12 +264,14 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     ids, review = select(mapping, ids, edges, profile, getattr(pipeline.args,'include',()), documentation=docs)
     ids, group_edges = mutual.bind(mapping, safe_blocks, ids, edges)
     extra.extend(group_edges)
+    guards = module_guards(mapping, live_sources)
+    ids = preserve_exports(ids, ids, [*edges, *group_edges], guards)
     by_id = {c['id']: c for c in mapping['commands']}
     for row in review:
         c = by_id[row['command_id']]
         row.update(start=c['start'], end=c['end'])
         if row['selected'] and c['id'] not in ids:
-            row.update(selected=False, reason='retained mutual block or dependency')
+            row.update(selected=False, reason='retained block, module export or dependency')
     from .profiles import result_warning
     warning = result_warning(mapping, ids, edges, profile)
     atomic(out/'selection.json',dict(profile=profile,selection_rows=review, **warning,
@@ -288,7 +291,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            paths={m:p.relative_to(root).as_posix() for m,p in paths.items()},
            owners=owners, config=config, packages_dir=str(packages), closure=sorted(closure),
            module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
-           command_ids=sorted(ids), compiled_reference_edges=len(extra),
+           command_ids=sorted(ids), module_guards=guards, compiled_reference_edges=len(extra),
            compiler_attributes=compiler_attributes, wrappers=wrapper_result,
            only=only, category_policy=CATEGORY_POLICY,
            category_counts=counts(mapping, ids), mapped_category_counts=counts(mapping),
@@ -429,27 +432,39 @@ def execute(pipeline, baseline, analysis, out):
     reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
                           for r in trusted.get('kernel_replay',[]))*1.5 + 120)
     import_edits=[]; import_batch=None
-    def attempt(ids):
+    from .build_recovery import build_errors, recover, import_graph, restoration_rows, restoration_markdown
+    def normalize(ids):
+        return preserve_exports(ids, universe, edges, plan.get('module_guards', ()))
+
+    def attempt(ids, optional=False):
         nonlocal builds,inventory_expected
-        ids = closed_removals(ids,universe,edges)
+        ids = normalize(ids)
         if len(trials) >= 48: raise BudgetExceeded('merged source rebuild cap reached')
         if runner.deadline-time.monotonic() <= reserve+30:
             raise BudgetExceeded('merged final kernel gate reserve reached')
-        es = [*cuts,*edits_for(mapping,ids)]
-        expected = prepare(before,es,mapping)
-        atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
-        atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
-               command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
-        edit_state(candidate,candidate_paths,sources,[*es,*import_edits],out/'held')
-        _,current,_,_=adapter.discover(candidate)
-        started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids))
+        started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids),passed=False)
         try:
-            with runner.phase('merged source build; final gate reserved',runner.deadline-time.monotonic()-reserve):
+            es = [*cuts,*edits_for(mapping,ids)]
+            expected = prepare(before,es,mapping)
+            atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
+            atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
+                   command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
+            edit_state(candidate,candidate_paths,sources,[*es,*import_edits],out/'held')
+            _,current,_,_=adapter.discover(candidate)
+            # Optional builds already have a tighter outer deadline. Keep its
+            # name so only that deadline can end refinement normally.
+            with (nullcontext() if optional else runner.phase(
+                    'merged source build; final gate reserved',runner.deadline-time.monotonic()-reserve)):
                 builds=adapter.build(candidate,current)
             row['passed']=True;inventory_expected=expected
             return True
+        except BudgetExceeded as exc:
+            row.update(reason=str(exc), optional=optional)
+            raise
         except CommandFailed as exc:
             row.update(passed=False,receipt=exc.receipt,reason=str(exc))
+            row['errors'] = build_errors(runner.evidence, exc.receipt, candidate, plan['paths'].values())
+            row['failed_files'] = sorted(f for f in row['errors'] if f)
             if exc.receipt['exit_code']<0:raise BudgetExceeded('source build terminated by signal; no bisection restart')
             return False
         finally:
@@ -458,23 +473,38 @@ def execute(pipeline, baseline, analysis, out):
     accepted=set(universe);restored={}
     batch_stats=dict(avoided_identical_parent_rebuilds=0,passing_batches=0,
                      refined_failed_leaves=0)
+    reasons = {}
     if not attempt(accepted):
-        # Restore dependency-closed module groups, then individual commands.
-        # No diagnostic trial is gated or indexed: only the final source set is.
+        from .leanlean_tokens import remove_lean_comments
         from .sweep import leaves_first
-        groups=leaves_first(index,selected)
-        accepted=set()
+        commands = [c for c in mapping['commands'] if c['id'] in universe]
+        lines = {c['id']: sum(bool(line.strip()) for line in remove_lean_comments(
+                    sources[c['module']][c['start']:c['end']].decode()).splitlines())
+                 for c in commands}
+        owners_by_span = {(m,c['start'],c['end']):c['id'] for c in commands for m in c['aliases']}
         def ids_for(es):
-            spans={(e.module,e.start,e.end) for e in es}
-            return {c['id'] for c in mapping['commands'] if
-                    any((m,c['start'],c['end']) in spans for m in c['aliases'])}
-        clusters=reference_clusters(universe,edges)
-        accepted,batch_stats=recover_failed_batches(
-            groups,universe,attempt,ids_for,
-            lambda ids:closed_removals(ids,universe,edges),
-            lambda proposed:[edits_for(mapping,c) for c in clusters if c & proposed])
+            return {owners_by_span[e.module,e.start,e.end] for e in es}
+        clusters = reference_clusters(universe, edges)
+        def split(narrowed):
+            groups = leaves_first(index, edits_for(mapping, narrowed))
+            return recover_failed_batches(
+                groups,narrowed,attempt,ids_for,normalize,
+                lambda proposed:[edits_for(mapping,c & narrowed) for c in clusters if c & proposed])
+        from .build_recovery import refine_with_budget
+        baseline_time = pipeline.checkpoint['passes']['baseline']['wall_seconds']
+        final_seconds = max(reserve, baseline_time)
+        if getattr(pipeline.args, 'emit_patches', None):
+            final_seconds *= 2  # the applied patches receive their own full gate
+        def refine_attempt(ids):
+            return refine_with_budget(runner, trials, final_seconds,
+                                      bool(getattr(pipeline.args,'trim_imports',False)),
+                                      lambda: attempt(ids, optional=True))
+        accepted, stats, reasons = recover(
+            commands, universe, normalize, trials, attempt, import_graph(index, plan['paths']),
+            lines, split, clusters, refine_attempt=refine_attempt)
+        batch_stats.update(stats)
         for e in edits_for(mapping,universe-accepted):
-            restored[e]='source-build failure or dependency-closed restoration; see source-build-trials.json'
+            restored[e] = reasons[owners_by_span[e.module,e.start,e.end]]
         ensure_final_build(trials, accepted, attempt)
     selected=edits_for(mapping,accepted);all_edits=[*cuts,*selected]
     validate_selection(mapping, accepted, only, cuts)
@@ -553,6 +583,11 @@ def execute(pipeline, baseline, analysis, out):
     report(out,plan['package'],index,sources,all_edits,restored,{},gate,None,[],
            closure=set(plan['closure']),module_edits=cuts,source_paths=paths,
            global_families=True,actual_index=actual)
+    recovery_rows = restoration_rows(mapping['commands'], accepted, reasons)
+    if recovery_rows:
+        atomic(out/'restorations.json', recovery_rows)
+        with (out/'REPORT.md').open('a') as stream:
+            stream.write('\n'.join(restoration_markdown(recovery_rows)) + '\n')
     # Final record counts come from the rebuilt inventory, including generated
     # drift. Whole-package source includes the new import-only output library.
     from .sizes import size_scopes

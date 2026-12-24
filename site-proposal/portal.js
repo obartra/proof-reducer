@@ -28,6 +28,8 @@
     $('#copy-url').onclick = () => copy(false)
     const select = $('#edition')
     const project = '/proof-reducer/'
+    // The static options cannot navigate until the version list has loaded.
+    select.disabled = true
     fetchText(project + 'versions.json').then(JSON.parse).then(({editions,stable}) => {
       select.replaceChildren()
       editions.latest = 'latest/'
@@ -38,7 +40,8 @@
       select.onchange = () => {
         location.assign(project + editions[select.value] + route + location.hash)
       }
-    }).catch(() => { select.disabled = true })
+      select.disabled = false
+    }).catch(() => {})
   }
   function render(rows, q) {
     list.replaceChildren()

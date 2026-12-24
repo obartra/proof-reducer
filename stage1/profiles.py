@@ -28,10 +28,23 @@ STATEMENT_WORDS = frozenset({
 })
 
 
+def words(leaf):
+    """Split a name at underscores, digits, symbols and capital letters."""
+    out = []
+    for run in re.findall(r"[^\W\d_]+", leaf):
+        start = 0
+        for i in range(1, len(run)):
+            # Break before a capital that follows a lower-case letter or starts a word.
+            if run[i].isupper() and (not run[i-1].isupper() or run[i+1:i+2].islower()):
+                out.append(run[start:i])
+                start = i
+        out.append(run[start:])
+    return [w.casefold() for w in out]
+
+
 def review_name(name):
-    leaf = re.sub(r"[\d_]", "", name.rsplit(".", 1)[-1]).casefold()
-    # A numbered theorem may have a trailing _proof helper.
-    if leaf in STATEMENT_WORDS or leaf.removesuffix("proof") in STATEMENT_WORDS:
+    leaf = name.rsplit(".", 1)[-1]
+    if any(w.removesuffix("proof") in STATEMENT_WORDS or w in STATEMENT_WORDS for w in words(leaf)):
         return "numbered statement"
     if sum(c.isalpha() for c in leaf) <= 2:
         return "short name"
