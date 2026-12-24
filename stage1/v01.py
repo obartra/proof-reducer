@@ -1101,6 +1101,8 @@ class Pipeline:
         if merged_record:
             summary=Path(merged_record['path'])/'category-summary.json'
             if summary.is_file():value['removal_categories']=json_read(summary)
+            recovery=summary.with_name('restorations.json')
+            if recovery.is_file():value['build_restorations']=json_read(recovery)
             if getattr(self.args,'trim_imports',False):
                 gate_path=summary.with_name('gate.json')
                 if gate_path.is_file():
@@ -1119,6 +1121,9 @@ class Pipeline:
         if value.get('selection_rows'):
             from .profiles import markdown
             text.extend(markdown(value['selection_rows'],value['profile']))
+        if value.get('build_restorations'):
+            from .build_recovery import restoration_markdown
+            text.extend(restoration_markdown(value['build_restorations']))
         (self.state/'report.md').write_text('\n'.join(text))
 
     def resume_command(self):

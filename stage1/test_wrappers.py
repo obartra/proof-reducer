@@ -15,6 +15,44 @@ from .reference_syntax import HELPER
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'requires pinned Lean')
 class NativeWrappers(unittest.TestCase):
+    def test_private_selector_and_wrapped_private_proof(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            src = root/'Fixture.lean'
+            src.write_text('private theorem helper : True := trivial\n'
+                           'set_option pp.all true in\nprivate theorem nested : True := helper\n'
+                           'theorem target : True := trivial\n')
+            artifact = root/'.lake/build/lib/lean/Fixture.ilean'
+            artifact.parent.mkdir(parents=True)
+            subprocess.run(['lean','-i',str(artifact),src.name],cwd=root,check=True)
+            il = read(artifact,'Fixture')
+            local = {json.loads(k)['c']['n'] for k in il['references']
+                     if json.loads(k).get('c',{}).get('m')=='Fixture'}
+            names = {n for n in local.union(il['decls']) if n.split('.')[-1] in ('helper','nested','target')}
+            self.assertEqual(len(names),3)
+            for n in names:
+                if n.endswith('.helper'):
+                    il['decls'].pop(n,None)
+            from unittest.mock import patch
+            index = [dict(module='Fixture',imports=[i[0] for i in il['directImports']],
+                          declarations=[dict(name=n,key=n.split('.')) for n in names])]
+            sources={'Fixture':src.read_bytes()}
+            with patch('stage1.fastmap.read_ilean',return_value=il):
+                m=classify(index,[],sources,{'Fixture':src},root,private_selectors_enabled=True)
+            wanted=wrappers.potential(m,sources)
+            commands=[c for c in m['commands'] if c['id'] in wanted]
+            self.assertEqual(len(commands),2, m["commands"])
+            request=[dict(id=c['id'],text=sources['Fixture'][c['start']:c['end']].decode())
+                     for c in commands]
+            (root/'request').write_text(json.dumps(dict(modules=['Init'],commands=request)))
+            subprocess.run(['lean','--run',str(HELPER.resolve()),'request','response'],cwd=root,check=True)
+            rows={r['id']:r for r in json.loads((root/'response').read_text())}
+            for c in commands:
+                self.assertIsNone(wrappers.certify(c,sources['Fixture'],{}))
+                self.assertIsNone(wrappers.certify(dict(c,selection_start=0),sources['Fixture'],rows[c['id']]))
+            self.assertEqual(set(wrappers.promote(m,sources,rows,wanted)['parser_certified']),wanted)
+            self.assertTrue(all(c['category']=='internal' for c in commands))
+
     def test_context_and_ownership(self):
         text = """section
 variable (x : Nat)

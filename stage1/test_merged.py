@@ -14,6 +14,170 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
+    def test_only_project_errors_can_guide_recovery(self):
+        from .build_recovery import build_errors
+        from .runtime import sha
+        from .references import closed_removals
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            log = root / 'build.log'
+            log.write_text('error: A.lean:1:0: The current module only contains private declarations.\n'
+                           f'error: {root}/B.lean:2:0: example\n'
+                           'error: .lake/packages/other/C.lean:1:2: unknown name\nerror: build failed\n')
+            files = build_errors(root, dict(log=log.name, log_sha256=sha(log)), root,
+                                 ['A.lean', 'B.lean', 'C.lean'])
+            self.assertEqual(sorted(files), ['A.lean', 'B.lean'])
+            self.assertIn('private declarations',files['A.lean'])
+
+    def simulate(self, paths, failure, *, lines=None, graph=None, edges=(), fallback=None):
+        from .build_recovery import recover
+        from .references import closed_removals
+        universe = set(range(len(paths)))
+        commands = [dict(id=i,path=f,anchors=[str(i)]) for i,f in enumerate(paths)]
+        trials = []
+        def attempt(ids):
+            files = failure(ids)
+            trials.append(dict(command_ids=sorted(ids),number=len(trials)+1,passed=files is None,
+                               failed_files=files or [],errors={f:'bad '+f for f in files or []}))
+            return files is None
+        self.assertFalse(attempt(universe))
+        result,stats,reasons = recover(
+            commands,universe,lambda ids:closed_removals(ids,universe,edges),trials,attempt,
+            graph or {},lines or [1]*len(paths),fallback or self.fail,reference_clusters(universe,edges))
+        return result,stats,reasons,trials
+
+    def refinement_fixture(self, remaining, failure=None):
+        from .build_recovery import recover, refine_with_budget
+        from .merged import ensure_final_build
+        from .runtime import Runner, BudgetExceeded
+        from unittest.mock import patch
+        runner = Runner.__new__(Runner)
+        runner.deadline = runner.phase_deadline = remaining
+        runner.phase_name, runner.interrupted = 'ordinary', False
+        commands = [dict(id=i, path=f) for i,f in enumerate('AAB')]
+        trials = []
+        def attempt(ids):
+            row = dict(command_ids=sorted(ids), number=len(trials)+1, passed=False,
+                       wall_seconds=40, failed_files=['A'], errors={'A':'bad A'})
+            trials.append(row)
+            if runner.phase_name != 'ordinary':
+                self.assertGreaterEqual(remaining-runner.phase_deadline, 120+50+45)
+                if failure == 'timeout':
+                    with patch('time.monotonic', return_value=runner.phase_deadline):
+                        runner.check(Path.cwd())
+                if failure:
+                    raise BudgetExceeded(failure)
+                self.fail('Optional build started without sufficient time')
+            row['passed'] = ids == {2}
+            return row['passed']
+        universe = {0,1,2}
+        self.assertFalse(attempt(universe))
+        with patch('time.monotonic', return_value=0):
+            accepted,stats,_ = recover(
+                commands,universe,set,trials,attempt,{},[1]*3,self.fail,[{0},{1},{2}],
+                refine_attempt=lambda ids: refine_with_budget(
+                    runner,trials,120,False,lambda:attempt(ids)))
+        self.assertEqual(accepted,{2})
+        self.assertTrue(stats['refinement_budget_exhausted'])
+        self.assertEqual(runner.phase_name,'ordinary')
+        self.assertEqual(runner.phase_deadline,remaining)
+        ensure_final_build(trials,accepted,attempt)
+        self.assertTrue(trials[-1]['passed'])
+        return [t['command_ids'] for t in trials]
+
+    def test_optional_refinement_reserves_rebuild_and_final_gate(self):
+        self.assertEqual(self.refinement_fixture(260),[[0,1,2],[2]])
+
+    def test_optional_timeout_rebuilds_last_passing_selection(self):
+        self.assertEqual(self.refinement_fixture(600,'timeout'),[[0,1,2],[2],[0,2],[2]])
+
+    def test_optional_refinement_keeps_other_guards_fatal(self):
+        from .runtime import BudgetExceeded
+        for reason in ('wall budget exhausted','SIGTERM received','aggregate RSS exceeded'):
+            with self.assertRaisesRegex(BudgetExceeded, reason):
+                self.refinement_fixture(600,reason)
+
+    def test_one_failure_in_large_file(self):
+        accepted,stats,reasons,trials = self.simulate(['M']*501, lambda s:['M'] if 229 in s else None)
+        self.assertEqual(accepted,set(range(501))-{229})
+        self.assertLess(len(trials),30)
+        self.assertEqual(stats['recovered_commands'],500)
+        self.assertIn('bad M',reasons[229])
+        from .build_recovery import restoration_rows, restoration_markdown
+        items=restoration_rows([dict(id=i,path='M',anchors=['item'+str(i)]) for i in range(501)],
+                               accepted,reasons)
+        text='\n'.join(restoration_markdown(items))
+        self.assertIn('item229` — Build',text)
+        self.assertEqual(text.count('bad M'),501)
+        self.assertEqual(sum(r['status']=='kept' for r in items),1)
+
+    def test_three_files_progress_and_line_threshold(self):
+        result,stats,_,trials = self.simulate('ABCD',lambda s:next(
+            ([f] for i,f in enumerate('ABC') if i in s),None),lines=[1,1,1,400])
+        self.assertEqual(result,{3})
+        self.assertEqual(stats['file_guided_rebuilds'],3)
+        self.assertEqual(len(trials),4)
+
+    def test_imported_failure_restores_nearest_edits_and_dependencies(self):
+        from .build_recovery import import_graph
+        graph=import_graph([dict(module=m,imports=list(v)) for m,v in
+                            [('A','B'),('B','C'),('C','D')]],{k:k for k in 'ABCD'})
+        result,stats,_,trials=self.simulate('BCD',lambda s:['A'] if 0 in s else None,
+            graph=graph,edges=[dict(consumer=0,producer=2)],lines=[1,400,1])
+        self.assertEqual(result,{1})
+        self.assertEqual(len(trials),2)
+
+    def test_unknown_repeated_or_eight_failures_split_narrowed_selection(self):
+        for limit in (0,1,8):
+            splits=[]
+            def split(ids):
+                splits.append(set(ids))
+                return set(),{}
+            def failure(ids):
+                if not limit:
+                    return []
+                return [str(min(limit-1,min(ids)))]
+            _,stats,_,_=self.simulate([str(i) for i in range(9)],failure,
+                lines=[1]*8+[1000],fallback=split)
+            self.assertEqual(splits,[set(range(limit,9))])
+            self.assertEqual(stats['file_guided_rebuilds'],limit)
+
+    def test_exact_one_percent_refines_on_passing_base(self):
+        result,_,_,trials=self.simulate('AAB',lambda s:['A'] if 0 in s else None,lines=[1,1,198])
+        self.assertEqual(result,{1,2})
+        self.assertTrue(all(2 in t['command_ids'] for t in trials))
+
+    def test_private_only_prediction_preserves_one_export_and_dependencies(self):
+        from .build_recovery import module_guards, preserve_exports
+        names = ['a', 'b', '_private.M.0.h']
+        mapping = dict(commands=[dict(id=i, module='M', records=[i], anchors=[n])
+                                 for i,n in enumerate(names)],
+                       records=[dict(name=n, canonical_module='M') for n in names])
+        self.assertFalse(module_guards(mapping, {'M': b'-- module\ntheorem t : True := trivial'}))
+        guards = module_guards(mapping, {'M': b'/- doc -/\nmodule\n'})
+        ids = {0,1,2,3}
+        edges = [dict(consumer=0,producer=3)]
+        self.assertEqual(preserve_exports(ids, ids, edges, guards), ids)
+        self.assertEqual(preserve_exports({0,1,3}, ids, edges, guards), {1})
+        self.assertEqual(preserve_exports({0,3}, ids, edges, guards), {0,3})
+
+    def test_private_selector_requires_local_definition_and_no_overlap(self):
+        from .fastmap import module_ranges
+        name = '_private.M.0.helper'
+        key = json.dumps(dict(c=dict(m='M',n=name)))
+        data = b'private theorem helper : True := trivial\nend M\n'
+        il = dict(module='M',decls={},references={key:dict(definition=[0,16,0,22])})
+        groups = module_ranges(data, il, private_names={name})[0]
+        self.assertEqual(len(groups), 1)
+        self.assertTrue(groups[0]['private_selector'])
+        self.assertEqual(data[:groups[0]['end']], data.splitlines()[0])
+        self.assertFalse(module_ranges(data, il, private_names={'other'})[0])
+        decorated = dict(il, references={key:dict(definition=[1,16,1,22])})
+        self.assertFalse(module_ranges(b'@[simp]\n'+data, decorated, private_names={name})[0])
+        il['decls']['outer'] = [0,0,0,40,0,16,0,22]
+        self.assertEqual(module_ranges(data, il, private_names={name})[0][0]['anchors'], ['outer'])
+
+
     def test_final_build_restores_source_after_failed_probe(self):
         from .merged import ensure_final_build
         trials = [dict(command_ids=[1], passed=True), dict(command_ids=[1, 2], passed=False)]
