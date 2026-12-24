@@ -18,15 +18,15 @@ The definition check covers data and computational helpers in your own package t
 
 ## Compiler support
 
-The supported Lean versions are [4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
+The supported Lean versions are [4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
 
 [Lean versions and Comparator support →](https://obartra.github.io/proof-reducer/dev/reference/compatibility/)
 
 ## Time, memory and storage
 
-The zeta23 run used up to [26 GiB RSS](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands). The hard limit is [36 GiB RSS](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits). Cache misses can trigger large builds.
+The memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py). Cache misses can trigger large builds.
 
-The tool requires at least [15 GB internal / 60 GB external](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits) of free space, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md#bounded-disk-use) before a long run.
+Keep at least 15 GB free on internal storage or 60 GB on external storage, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#bounded-disk-use) before a long run.
 
 If time runs short, `trim` may skip a deletion to leave enough time for the final build and checks. That can leave you with an empty diff.
 

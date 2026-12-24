@@ -4,7 +4,7 @@ Run `trim` on a local Lean project and build the result in `./trimmed`. The orig
 
 ## What you’ll need
 
-Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/dev/reference/compatibility/).
+Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/dev/reference/compatibility/).
 
 Only build a project you trust. Lake hooks can execute code on your machine. Check the [memory and disk requirements](https://obartra.github.io/proof-reducer/dev/verification/limits/) before starting.
 
@@ -16,9 +16,7 @@ In the parent directory of your Lean project, install [v0.6.0](https://github.co
 python3 -m venv .venv &&
 . .venv/bin/activate &&
 git clone --branch main https://github.com/obartra/proof-reducer.git &&
-cd proof-reducer &&
-python3 -m pip install . &&
-cd .. &&
+python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
 
@@ -49,10 +47,10 @@ Before publishing, copy the reduced source and project configuration into a clea
 
 ## Example with Batteries
 
-This [example from the README](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands) uses a fixed revision of Batteries and the theorem `List.headD_eq_head?`. Check the source before running it.
+This [example from the README](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) uses a fixed revision of Batteries and the theorem `List.headD_eq_head?`. Check the source before running it.
 
 ```sh
-proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 --target 'List.headD_eq_head?' --out ./batteries-trimmed
+proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed
 ```
 
 [Command reference →](https://obartra.github.io/proof-reducer/dev/reference/)

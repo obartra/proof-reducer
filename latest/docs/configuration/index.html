@@ -10,7 +10,7 @@
 <nav class="primary" aria-label="Main"><a href="/proof-reducer/latest/docs/" aria-current="location">Docs</a><a href="/proof-reducer/latest/reference/">Reference</a><a href="/proof-reducer/latest/benchmarks/">Benchmarks</a><a href="/proof-reducer/latest/verification/">Verification</a></nav>
 <a href="https://github.com/obartra/proof-reducer" class="repo">GitHub ↗</a>
 <button id="open-search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span><kbd>/</kbd></button>
-<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header><aside class="notice">Examples and evidence reviewed for v0.5.1. <a href="/proof-reducer/latest/project/changelog/">Check changes.</a></aside>
+<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main" tabindex="-1" data-pagefind-body class="article"><div class="hero"><h1>Configuration</h1><p class="lead">Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to <code>--keep</code>.</p><div class="tools" data-pagefind-ignore>
 <select id="edition" aria-label="Documentation version"><option value="v0.6.0" selected>v0.6.0</option><option value="dev">dev</option></select>
 <a href="/proof-reducer/latest/docs/configuration/index.md">Markdown</a><button id="copy-md">Copy Markdown</button><button id="copy-url">Copy link</button>
@@ -34,13 +34,13 @@ Namespace.publicDef</pre></div>
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt</pre></div></div></section>
 <section id="time-memory-and-disk">
-<div><h2>Time, memory and disk<a class="permalink" href="#time-memory-and-disk" aria-label="Link to Time, memory and disk">#</a></h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#install-and-commands">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/README.md#status-and-limits">36 GiB RSS</a>.</p>
+<div><h2>Time, memory and disk<a class="permalink" href="#time-memory-and-disk" aria-label="Link to Time, memory and disk">#</a></h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py">36 GiB</a>.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
     <dt>--memory-gib</dt><dd>Set the memory budget in GiB.</dd>
     <dt>--max-seconds</dt><dd>Bound the run time in seconds.</dd>
     <dt>--cache-dir</dt><dd>Share a stable cache directory across runs.</dd>
     <dt>--max-run-bytes</dt><dd>Limit the drop in free disk space, including writes by other processes.</dd></dl>
-    <p><a href="https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
 <section id="interrupted-runs">
 <div><h2>Interrupted runs<a class="permalink" href="#interrupted-runs" aria-label="Link to Interrupted runs">#</a></h2><p>Keep the entire <code>&lt;out&gt;.proof-reducer</code> directory, including <code>checkpoint.json</code>. Repeat the original command with <code>--resume</code> and the same <code>--out</code> path, even if the output symlink doesn’t exist yet. For the keep-file example, run</p>
     <div class="block"><div class="bar">Shell

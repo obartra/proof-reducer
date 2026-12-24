@@ -90,7 +90,7 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/docs/",
-      "command": "proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 --target 'List.headD_eq_head?' --out ./batteries-trimmed",
+      "command": "proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed",
       "argv": [
         "proof-reducer",
         "trim",
@@ -280,7 +280,7 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/docs/method/",
-      "command": "proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 --target 'List.headD_eq_head?' --out ./batteries-trimmed",
+      "command": "proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed",
       "argv": [
         "proof-reducer",
         "trim",

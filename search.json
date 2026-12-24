@@ -211,7 +211,7 @@
   },
   {
     "title": "Time, memory and disk",
-    "text": "The default time limit is 12 hours. The worker count and memory budget depend on your machine. The hard memory limit is 36 GiB RSS. Storage and shutdown rules ↗",
+    "text": "The default time limit is 12 hours. The worker count and memory budget depend on your machine. The hard memory limit is 36 GiB. Storage and shutdown rules ↗",
     "url": "/proof-reducer/docs/configuration/#time-memory-and-disk",
     "group": "Resources and caching"
   },
@@ -1063,7 +1063,7 @@
   },
   {
     "title": "Reproduce the cleanup",
-    "text": "This command requires the development revision below. It does not work with v0.5.1. The keep.txt file protects the entry point and declarations in mutual blocks from deletion. Use proof-reducer revision 5d088f5bb8900ff2a490ecccb4ef018907960535 and Lean 4.36.0. Set SDK to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse che",
+    "text": "Use proof-reducer v0.6.0 with Lean 4.36.0. Offline selection at this release matched all 10,874 commands from the verified run at 5d088f5. The keep.txt file protects the entry point and declarations in mutual blocks from deletion. Set SDK to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge s",
     "url": "/proof-reducer/benchmarks/nfweakpartition/#command",
     "group": "NFWeakPartition"
   },
@@ -1219,7 +1219,7 @@
   },
   {
     "title": "Kernel replay",
-    "text": "In v0.5.1, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the exact pins and replay scope. To check all transitive imports, run a fresh replay for each target module.",
+    "text": "In v0.6.0, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the exact pins and replay scope. To check all transitive imports, run a fresh replay for each target module.",
     "url": "/proof-reducer/verification/checks/#kernel-replay",
     "group": "Kernel checks"
   },
@@ -1273,7 +1273,7 @@
   },
   {
     "title": "Time, memory and storage",
-    "text": "The zeta23 run used up to 26 GiB RSS. The hard limit is 36 GiB RSS. Cache misses can trigger large builds. The tool requires at least 15 GB internal / 60 GB external of free space, plus room to shut down safely. Check the disk policy before a long run.",
+    "text": "The memory limit is 36 GiB. Cache misses can trigger large builds. Keep at least 15 GB free on internal storage or 60 GB on external storage, plus room to shut down safely. Check the disk policy before a long run.",
     "url": "/proof-reducer/verification/limits/#time-memory-and-storage",
     "group": "Limits and trust"
   },
@@ -1309,13 +1309,13 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.6.0 · All releases ↗",
+    "text": "Current release · v0.6.0 · Full changelog ↗",
     "url": "/proof-reducer/project/changelog/",
     "group": "Project"
   },
   {
     "title": "v0.6.0",
-    "text": "2026-12-24 · Release notes ↗",
+    "text": "Patch output now defaults to cleanup. Use --profile extract for broader removal. Certificate verification is experimental. Changelog ↗",
     "url": "/proof-reducer/project/changelog/#v0-6-0",
     "group": "Changelog"
   },

@@ -2,7 +2,7 @@
 
 At kernel tier, `trim` preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.
 
-[Gate revision 6 ↗](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/GATE.md) [Supported Lean pins →](https://obartra.github.io/proof-reducer/latest/reference/compatibility/)
+[Gate revision 6 ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) [Supported Lean pins →](https://obartra.github.io/proof-reducer/latest/reference/compatibility/)
 
 ## Fresh build
 
@@ -10,7 +10,7 @@ Before editing, `trim` records the source, compiler, dependency revisions and th
 
 ## Kernel replay
 
-In v0.5.1, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the [exact pins and replay scope](https://obartra.github.io/proof-reducer/latest/reference/compatibility/). To check all transitive imports, [run a fresh replay](https://obartra.github.io/proof-reducer/latest/verification/) for each target module.
+In v0.6.0, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the [exact pins and replay scope](https://obartra.github.io/proof-reducer/latest/reference/compatibility/). To check all transitive imports, [run a fresh replay](https://obartra.github.io/proof-reducer/latest/verification/) for each target module.
 
 ## Axiom audit
 
@@ -32,7 +32,7 @@ In patch mode, `trim` applies all the patches to a clean copy of the original co
 
 `report` checks the original project only. `report --fast` skips that check too.
 
-The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The [4.34.1 and 4.35.0 fixtures](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/docs/GATE.md) demonstrate the setup.
+The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The [4.34.1 and 4.35.0 fixtures](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) demonstrate the setup.
 
 A successful run gives no guarantee of minimality.
 

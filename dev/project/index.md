@@ -4,7 +4,7 @@ proof-reducer is an open-source Lean 4 tool by Oscar Bartra.
 
 ## Citation
 
-Include the release and the result ID when citing a measurement. [Citation metadata](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/CITATION.cff) · [Example citation](https://obartra.github.io/proof-reducer/dev/benchmarks/sardmoreira/#cite-a-result)
+Include the release and the result ID when citing a measurement. [Citation metadata](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CITATION.cff) · [Example citation](https://obartra.github.io/proof-reducer/dev/benchmarks/sardmoreira/#cite-a-result)
 
 ## Contributing
 
@@ -12,4 +12,4 @@ Include the tool version, compiler pin, target, minimal reproducer and relevant 
 
 ## License
 
-[Apache 2.0](https://github.com/obartra/proof-reducer/blob/e405ccf80cd9a91a33854318e5fde1083c1a2776/LICENSE) · [Attributions](https://github.com/obartra/proof-reducer/blob/main/NOTICE) · [Technical report](https://github.com/obartra/proof-reducer/blob/main/docs/REPORT.md)
+[Apache 2.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/LICENSE) · [Attributions](https://github.com/obartra/proof-reducer/blob/main/NOTICE) · [Technical report](https://github.com/obartra/proof-reducer/blob/main/docs/REPORT.md)

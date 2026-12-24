@@ -30,7 +30,7 @@ The original, the reduced project and a clean copy with the patches applied pass
 
 ## Reproduce the cleanup
 
-This command requires the development revision below. It does not work with v0.5.1. The `keep.txt` file protects the entry point and declarations in mutual blocks from deletion. Use proof-reducer revision `5d088f5bb8900ff2a490ecccb4ef018907960535` and Lean 4.36.0. Set `SDK` to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.
+Use proof-reducer v0.6.0 with Lean 4.36.0. Offline selection at this release matched all 10,874 commands from the verified run at `5d088f5`. The `keep.txt` file protects the entry point and declarations in mutual blocks from deletion. Set `SDK` to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.
 
 ```sh
 git clone --no-checkout https://github.com/leanpool/lean-pool.git lean-pool
