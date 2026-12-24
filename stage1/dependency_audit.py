@@ -261,9 +261,13 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
         parent=tuple(event['source_key'])
         # Every event occurs in a surviving root module. Inspect its baseline
         # source parent even when the helper itself is a new appearance.
+        # A verified dependency helper's parent is outside the root package. Its
+        # pinned source and compiled hashes bind it. The helper is still inspected.
+        external=(event['kind']=='disappearance' and event['after'] is None and
+                  bool(event.get('dependency_module')) and tuple(event['key'])==(*parent,'congr_simp'))
         for side in ['before','after']:
             modules[side].add(event['module'])
-            if side=='before' or parent not in removed:
+            if not external and (side=='before' or parent not in removed):
                 requested[side].add(parent)
             if event[side] is not None:
                 modules[side].add(event[side][0])

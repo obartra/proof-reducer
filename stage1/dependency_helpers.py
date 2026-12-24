@@ -44,10 +44,8 @@ def discover(root, packages, mapping, runner):
     if (root/pins.get('packagesDir', '.lake/packages')).resolve() != packages.resolve():
         raise ValueError('dependency package directory differs')
     owners = defaultdict(list)
-    # Filter on the serialized names first. Only parsed declaration selections
-    # with independently verified spelling can grant authority.
-    pattern = re.compile(b'|'.join(re.escape(json.dumps(n, ensure_ascii=False).encode())
-                                   for n in sorted(wanted)))
+    # Only parsed declaration selections with independently verified spelling
+    # can grant authority. Parsing keeps the cost independent of the helper count.
     for pin in pins['packages']:
         rev = pin.get('rev', '')
         if (pin.get('type') != 'git' or not re.fullmatch('[0-9a-f]{40}', rev)
@@ -61,12 +59,9 @@ def discover(root, packages, mapping, runner):
                 runner.check(root)
             if path.resolve() != path.absolute() or not path.is_file():
                 continue
-            raw = path.read_bytes()
-            if not pattern.search(raw):
-                continue
             stem = path.relative_to(lib).with_suffix('')
             module = '.'.join(stem.parts)
-            decls = json.loads(raw).get('decls', {})
+            decls = json.loads(path.read_bytes()).get('decls', {})
             matches = wanted.keys() & decls.keys()
             if not matches:
                 continue
