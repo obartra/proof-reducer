@@ -81,6 +81,21 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(run('extract')[0],ids)
             self.assertEqual(run('cleanup',['N.auto_1'])[0],set(range(280,300)))
 
+    def test_statement_word_inside_a_numbered_name_is_kept(self):
+        from .profiles import select, review_name
+        def selected(pattern):
+            commands=[dict(id=i,anchors=['N.'+pattern.format(i)],module='Demo',path='D.lean',
+                           start=i,end=i+1) for i in range(20)]
+            return len(select(dict(commands=commands),set(range(20)),[],'cleanup')[0])
+        for pattern in ('Theorem{}Statement','gm3_theorem_2_{}','lemma_2_1_claim_{}',
+                        'theorem_5_{}_proof','XLemma{}','lemmaproof{}'):
+            with self.subTest(pattern=pattern):self.assertEqual(selected(pattern),0)
+        for pattern in ('nb050_fresh_{}','nb050_compact_fv_empty_{}','nb3AlphaDummy{}',
+                        'dilemma_{}','default_{}'):
+            with self.subTest(pattern=pattern):self.assertEqual(selected(pattern),20)
+        # Only the last component is a statement name.
+        self.assertIsNone(review_name('Theorem.fresh_1'))
+
     def test_cleanup_does_not_opt_in_siblings(self):
         from .profiles import select
         mapping=dict(commands=[dict(id=1, anchors=['A.x','A.y'], module='A',

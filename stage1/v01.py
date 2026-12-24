@@ -424,7 +424,7 @@ class Pipeline:
                     'gate_policy':'analysis-only-no-gate' if getattr(args,'fast',False) else POLICY}
         if self.keep_names or self.review_scope:
             if getattr(args,'selection','extract')=='cleanup':
-                identity['cleanup_policy']='numbered-review-v2'
+                identity['cleanup_policy']='numbered-review-v3'
             identity.update(command=getattr(args,'command','trim'),keep=self.keep_names,
                             emit_patches=str(getattr(args,'emit_patches',None)))
         if getattr(args,'merged',False) or getattr(args,'fast',False):
