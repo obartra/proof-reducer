@@ -507,7 +507,7 @@ class NativeMergedTests(unittest.TestCase):
         new=merged.with_name(merged.name+'.proof-reducer')
         c=json.loads((new/'checkpoint.json').read_text());final=Path(c['passes']['merged-candidate']['path'])
         admissions=list(new.rglob('*kernel-replay-admission.json'))
-        if os.getenv('STAGE1_FIXTURE_PIN',PIN) in {'leanprover/lean4:v4.34.1','leanprover/lean4:v4.33.0-rc2','leanprover/lean4:v4.33.0'}:
+        if os.getenv('STAGE1_FIXTURE_PIN',PIN) in {'leanprover/lean4:v4.34.0-rc2','leanprover/lean4:v4.34.1','leanprover/lean4:v4.33.0-rc2','leanprover/lean4:v4.33.0'}:
             self.assertTrue(admissions,'batched replay must record measured admission')
         for admission in admissions:
             measured=json.loads(admission.read_text())
