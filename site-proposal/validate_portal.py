@@ -1,6 +1,7 @@
 """Exercise the published tree at its real subpath, including non-JS access."""
 import json
 import re
+import subprocess
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -38,8 +39,13 @@ for path in re.findall(r'https://obartra.github.io/proof-reducer/([^)]*)',Path('
     dest,_,frag=path.partition('#')
     target=root/dest
     if target.is_dir(): target=target/'index.html'
-    assert target.is_file(),path
-    if frag:assert f'id="{frag}"' in target.read_text()
+    if target.is_file(): text=target.read_text()
+    else:
+        # Older editions are not rebuilt. They stay in the published archive.
+        assert re.match(r'v/\d+\.\d+\.\d+/',dest),path
+        if dest.endswith('/'): dest+='index.html'
+        text=subprocess.run(['git','show','origin/gh-pages:'+dest],check=True,capture_output=True,text=True).stdout
+    if frag:assert f'id="{frag}"' in text
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
