@@ -2,7 +2,21 @@
 
 The 34 targets retained 973,649 of 1,099,852 closure tokens. The reduction was 126,203 tokens (11.47%) and 8,719 counted lines (11.43%). The output is a separate project.
 
-**Scope matters.** These targets exclude the [separate tightness result](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/README.md#what-is-proved) `Zeta23.ZeroSide.TightMult.lemmaR_tight`. The extract removes its file. Add that theorem as a target to retain the result. The earlier 549-command measurement covered only 17 targets and is superseded for this comparison.
+**Scope matters.** The extract drops `Zeta23.ZeroSide.TightMult.lemmaR_tight`. This [independent result](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/README.md#what-is-proved) establishes tightness of the rank–trace bound. The retained theorems do not imply it.
+
+The retained theorems **do imply the weaker Cauchy–Schwarz forms of B to E**. They give larger lower bounds for the same counts. The extract removes the separate proofs below. The first four rows cover the ten library declarations in the [audit](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/AUDIT.md). The last three cover additional cumulative forms, [alternate names](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/Zeta23/Unconditional.lean) and a corollary that counts simple zeros throughout the strip, which include those on the critical line.
+
+| Result | Removed declarations |
+|---|---|
+| B | `Zeta23.thmB₀`, `Zeta23.thmB₀_cumulative` |
+| C | `Zeta23.thmC₀`, `Zeta23.thmC₀_cumulative` |
+| D | `Zeta23.ThmD.thmD₀_simple`, `Zeta23.ThmD.thmD₀_dist` |
+| E | `Zeta23.ThmE.thmE_B₀`, `Zeta23.ThmE.thmE_C₀`, `Zeta23.ThmDE.thmE_D₀_simple`, `Zeta23.ThmDE.thmE_D₀_dist` |
+| D, cumulative | `Zeta23.ThmD.thmD₀_simple_cumulative`, `Zeta23.ThmD.thmD₀_dist_cumulative` |
+| B and C, alternate names | `Zeta23.half_simple_on_critical_line`, `Zeta23.three_quarters_distinct` |
+| B, simple zeros anywhere in the strip | `Zeta23.thmB₀_Nsimple` |
+
+The ten old unqualified challenge names in the audit had already been retired upstream. They are not counted as deletions. The two namespaced Theorem A wrappers in `Unconditional.lean` also disappeared, but the corresponding target statements are identical in strength and are outside this list. The earlier 549-command measurement covered only 17 targets and is superseded for this comparison.
 
 Scope | Measure | Before | After | Saved
 ---|---|---:|---:|---:
