@@ -85,6 +85,14 @@ jobs:
       STAGE2_REQUIRED: "true"
     steps: *kernel-verdict
 
+  kernel-434-rc2:
+    name: Lean 4.34.0-rc2 kernel
+    needs: native-434-rc2
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
   kernel-433:
     name: Lean 4.33.0-rc2 kernel
     needs: native-433
@@ -186,6 +194,14 @@ jobs:
       version: '4.34.1'
       sha256: 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
       stage2: true
+
+  native-434-rc2:
+    name: Lean 4.34.0-rc2 native shards
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.34.0-rc2'
+      sha256: 3d011041203acacf300d343a39673f7d233743397993797c941346ae9e5df1a8
 
   native-433:
     name: Lean 4.33.0-rc2 native shards

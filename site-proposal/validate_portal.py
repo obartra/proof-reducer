@@ -1,6 +1,7 @@
 """Exercise the published tree at its real subpath, including non-JS access."""
 import json
 import re
+import subprocess
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -17,6 +18,11 @@ def read(path):
 
 
 root=Path('public').resolve()
+for edition in ('latest','dev'):
+    pin='4.34.0-rc2'
+    expected=edition=='dev' or pin in read(root/'latest/cli.json')['lean_versions']
+    assert (pin in read(root/edition/'cli.json')['lean_versions'])==expected
+    assert (pin in (root/edition/'reference/compatibility/index.html').read_text())==expected
 versions=read(root/'versions.json')
 for prefix in ['', 'latest/', *versions['editions'].values()]:
     folder=root/prefix
@@ -38,8 +44,13 @@ for path in re.findall(r'https://obartra.github.io/proof-reducer/([^)]*)',Path('
     dest,_,frag=path.partition('#')
     target=root/dest
     if target.is_dir(): target=target/'index.html'
-    assert target.is_file(),path
-    if frag:assert f'id="{frag}"' in target.read_text()
+    if target.is_file(): text=target.read_text()
+    else:
+        # Older editions are not rebuilt. They stay in the published archive.
+        assert re.match(r'v/\d+\.\d+\.\d+/',dest),path
+        if dest.endswith('/'): dest+='index.html'
+        text=subprocess.run(['git','show','origin/gh-pages:'+dest],check=True,capture_output=True,text=True).stdout
+    if frag:assert f'id="{frag}"' in text
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -95,6 +106,21 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
         page.locator('#theme').click()
         assert page.locator('html').get_attribute('data-theme')!=theme
         page.close()
+    page=browser.new_page()
+    page.route('**/versions.json',lambda route:route.abort())
+    page.goto(site+'reference/cli/trim/')
+    # The version menu cannot navigate before its list loads, so it must not accept a choice.
+    assert page.locator('#edition').is_disabled()
+    page.close()
+    # Development pages become the stable pages at the next release.
+    page=browser.new_page(viewport={'width':1280,'height':800})
+    page.on('pageerror',lambda exc:errors.append(page.url+' '+str(exc)))
+    for route in sorted({urlsplit(r['url']).path.removeprefix('/proof-reducer/') for r in read(root/'dev/search.json')}):
+        page.goto(site+route)
+        page.wait_for_load_state('networkidle')
+        for block in page.locator('.block').all():
+            assert (block.locator('.copy').get_attribute('aria-label') or '').startswith('Copy '),route
+    page.close()
     page=browser.new_page(java_script_enabled=False)
     page.goto(site+'reference/cli/trim/')
     assert page.locator('#trim-imports').is_visible()

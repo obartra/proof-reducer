@@ -16,7 +16,7 @@ import sys
 import time
 
 from .accounting import PROBE_ORDER, account, affected_counts, disjoint_output, probe_plan, retained_commands
-from .adapter import PIN434, adapter_for, target_spec
+from .adapter import PIN434, PIN434RC2, adapter_for, target_spec
 from .core import Edit, overlay, recover
 from .retained import load_cone, load_retained
 from .runtime import MIN_FREE, BudgetExceeded, CommandFailed, Runner, atomic, manifest, sha
@@ -96,8 +96,8 @@ def run(args):
                           "bounded opt-in retained-declaration probe" if args.tier == "kernel" else None)
     adapter.fresh_kernel_replay = args.fresh_kernel_replay
     adapter.scope_module = args.scope_module
-    if args.fresh_kernel_replay and (adapter.pin != PIN434 or not args.scope_module):
-        raise ValueError("fresh replay requires a scoped Lean 4.34.1 project")
+    if args.fresh_kernel_replay and (adapter.pin not in {PIN434, PIN434RC2} or not args.scope_module):
+        raise ValueError("fresh replay requires a scoped Lean 4.34.0-rc2 or 4.34.1 project")
     adapter.closure_build = True
     current, current_gate, fixed, expected = accepted_input(args.accepted_run, baseline, identity, index)
     if current_gate.get("tier") != "kernel":

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.block').forEach(block => {
     const tabs = block.querySelectorAll('.tab')
     const copy = block.querySelector('.copy')
-    const section = block.closest('section').querySelector('h2').textContent
+    const section = (block.closest('section') || document).querySelector('h1, h2').textContent
     const status = document.createElement('span')
     status.className = 'sr-only'
     status.setAttribute('role', 'status')

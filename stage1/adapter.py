@@ -15,6 +15,7 @@ from .stream import build_cone
 
 
 PIN = "leanprover/lean4:v4.35.0"
+PIN434RC2 = "leanprover/lean4:v4.34.0-rc2"
 PIN434 = "leanprover/lean4:v4.34.1"
 PIN433 = "leanprover/lean4:v4.33.1"
 PIN433RC2 = "leanprover/lean4:v4.33.0-rc2"
@@ -421,9 +422,9 @@ class Lean433(Lean434):
 
     def gate_preflight(self, root):
         if self.nanoda:
-            raise ValueError("4.33.1 independent kernel is not integrated into this adapter")
+            raise ValueError(f"{self.version} independent kernel is not integrated into this adapter")
         if self.tier == "full":
-            raise ValueError("4.33.1 adapter supports kernel tier only; no pinned Comparator")
+            raise ValueError(f"{self.version} adapter supports kernel tier only; no pinned Comparator")
 
     def compare(self, root, baseline_root, owners, baseline, result):
         from .dependency_audit import audit_pair, POLICY
@@ -473,6 +474,8 @@ COMPILERS = {
     for cls in (Lean435, Lean434, Lean433, Lean433RC2, Lean4330)
 }
 COMPILERS.update({
+    # Stock module replay only. The standalone Comparator is pinned to 4.34.1.
+    PIN434RC2: CompilerSpec("4.34.0-rc2", "6a10ac8c22beadecabdbb0919c2b50214762f91d", Lean433, True),
     "leanprover/lean4:v4.36.0": CompilerSpec("4.36.0", "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", ExportKernelAdapter),
     "leanprover/lean4:v4.37.0-rc1": CompilerSpec("4.37.0-rc1", "0b77e12952ad39077d80d8bd6b66d601f225c321", ExportKernelAdapter, True),
 })

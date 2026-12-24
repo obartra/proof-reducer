@@ -478,7 +478,7 @@ class IntegrationFixtures(unittest.TestCase):
                                     ilean=str(first/'work/.lake/build/lib/lean/Left.ilean'),
                                     olean=str(first/'work/.lake/build/lib/lean/Left.olean'))])
         warm_argv.extend(['--working-candidate',str(cache),'--generated-dependency-artifacts',str(dependency_file)])
-        if os.getenv('STAGE1_FIXTURE_PIN','').endswith('4.34.1'):
+        if os.getenv('STAGE1_FIXTURE_PIN','').endswith(('4.34.1', '4.34.0-rc2')):
             warm_argv.extend(['--fresh-kernel-replay','--scope-module','Solution'])
         warm_argv[warm_argv.index('--gate-seconds')+1]='90'
         warm_argv[warm_argv.index('--max-seconds')+1]='240'

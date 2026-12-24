@@ -13,7 +13,7 @@ import sys
 import time
 import tomllib
 
-from .adapter import PIN433, PIN434, adapter_for, target_spec
+from .adapter import PIN433, PIN434, PIN434RC2, adapter_for, target_spec
 from .core import metrics, module_plan, near_target_order, overlay, plan, recover, shared_declaration_keys
 from .runtime import BudgetExceeded, CommandFailed, Runner, atomic, copy_budget, disk, manifest, sha, tree_sha
 
@@ -81,14 +81,20 @@ def git_rev(project):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def clone_baseline_seed(seed, baseline, identity, runner):
+class UnsafeBuildLink(ValueError):
+    """A retained Lake tree cannot be copied into another workspace."""
+
+
+def clone_baseline_seed(seed, baseline, identity, runner, *, preserve_lake=None):
     seed = seed.resolve()
     if json.loads((seed / "identity.json").read_text()) != identity:
         raise ValueError("the retained baseline identity differs from this run")
     retained = seed / "work" / ".lake"
     if sys.platform != "darwin" or retained.stat().st_dev != baseline.stat().st_dev:
         raise ValueError("baseline seeds require APFS on the same volume")
-    if not retained.is_dir() or retained.is_symlink() or seed.is_relative_to(baseline.parent):
+    if retained.is_symlink():
+        raise UnsafeBuildLink("the retained Lake build directory is a link")
+    if not retained.is_dir() or seed.is_relative_to(baseline.parent):
         raise ValueError("invalid retained baseline build directory")
     for folder, dirs, files in os.walk(retained):
         runner.check(baseline)
@@ -96,7 +102,10 @@ def clone_baseline_seed(seed, baseline, identity, runner):
             path = Path(folder) / name
             if path.is_symlink() and (Path(os.readlink(path)).is_absolute() or
                                       not path.resolve().is_relative_to(retained)):
-                raise ValueError("a retained Lake build link escapes the copied build directory")
+                raise UnsafeBuildLink("a retained Lake build link escapes the copied build directory")
+    # Validate before moving the existing build. An optional miss leaves it intact.
+    if preserve_lake is not None and (baseline / ".lake").exists():
+        (baseline / ".lake").rename(preserve_lake)
     runner.run("clone-baseline-seed", ["/bin/cp", "-c", "-R", "-P", "-p",
                str(retained), str(baseline / ".lake")], baseline)
 
@@ -521,8 +530,8 @@ def trim(args):
     signal.signal(signal.SIGTERM, runner.stop)
     baseline, candidate = out / "work", out / "candidate"
     adapter = adapter_for(source, runner, config, targets, args.tier, args.comparator_reason, args.nanoda)
-    if args.fresh_kernel_replay and (adapter.pin not in {PIN434, PIN433} or not args.scope_module):
-        raise ValueError("fresh kernel replay requires a scoped Lean 4.33.1 or 4.34.1 project")
+    if args.fresh_kernel_replay and (adapter.pin not in {PIN434, PIN434RC2, PIN433} or not args.scope_module):
+        raise ValueError("fresh kernel replay requires a scoped Lean 4.33.1, 4.34.0-rc2 or 4.34.1 project")
     adapter.fresh_kernel_replay = args.fresh_kernel_replay
     state = {"phase": "copy", "complete": False}
 
@@ -957,7 +966,7 @@ def main():
     cmd.add_argument("--module-only", action="store_true", help="stop after the gated module closure pass")
     cmd.add_argument("--cone-only", action="store_true", help="freeze the cone without declaration edits")
     cmd.add_argument("--fresh-kernel-replay", action="store_true",
-                     help="replay a scoped Lean 4.34.1 project from stock leanchecker's empty kernel environment")
+                     help="replay a scoped Lean 4.33.1, 4.34.0-rc2 or 4.34.1 project from stock leanchecker's empty kernel environment")
     cmd.add_argument("--seed-baseline", type=Path,
                      help="APFS-clone a trusted earlier run's Lake build for the identical input and targets")
     cmd.add_argument("--resume-verified", type=Path,

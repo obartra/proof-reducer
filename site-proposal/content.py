@@ -85,6 +85,20 @@ def command_page(cmd,options):
 
 def make(spec,samples,base,version):
     out={key:body for key,body in b.bodies.items() if key in routes}
+    if version=='dev':
+        rows=[row for pin,row in zip(b.pins,b.pin_rows) if pin in spec['lean_versions']]
+        for pin in spec['lean_versions']:
+            if pin in b.pins:
+                continue
+            if pin!='4.34.0-rc2':
+                raise ValueError('Review replay scope for '+pin)
+            rows.append([b.link(b.REPO+'/blob/main/stage1/adapter.py',pin),
+                         'Candidate','Root modules','None listed'])
+        label='Supported compiler pins'
+        headings=['Lean','Channel','Stock replay','Comparator test']
+        out['pins']=out['pins'].replace(b.table(label,headings,b.pin_rows),
+                                         b.table(label,headings,rows))
+        out['limits']=out['limits'].replace(b.pin_list,', '.join(spec['lean_versions']))
     out['how']=re.sub(r'<p class="lead">.*?</p>', '<p class="lead">Start with the target’s transitive imports. Remove declarations in batches, restore failed edits and check the resulting project.</p>',out['how'],count=1)
     out['how']=out['how'].replace('Patch mode keeps the original file layout.',
         f'The Batteries example kept {b.kept_files} of {b.original_files} package modules. Patch mode keeps the original file layout.')
@@ -136,7 +150,7 @@ def make(spec,samples,base,version):
         out['patches'] += b.code(b.report+' --profile cleanup') + b.code(b.trim+' --emit-patches ./patches --include Namespace.helper')
         out['patches'] += p('Patch output defaults to <code>cleanup</code>. Preview it with <code>report --profile cleanup</code>. '
             'Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. '
-            'After ignoring digits and underscores in the last name component, cleanup sets aside statement names, their proof helpers and names with at most two letters. Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
+            'Cleanup sets aside names whose last component contains a statement word such as theorem, lemma or claim, and names with at most two letters. This is a naming pattern, not proof that code was generated, so skim each patch before applying it. Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
             'Use <code>--trim-imports</code> to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.')
         out['review'] += p('Reports default to <code>extract</code>. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Cleanup leaves documented declarations and modules for review. Extract uses mentions as labels only.')
         out['review'] += p('Commit <code>.proof-reducer-keep</code> at the project root to protect names across runs. These entries combine with <code>--keep</code> and override includes.')
@@ -157,7 +171,7 @@ def make(spec,samples,base,version):
         ('empty','No removals',p('Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.'))])
     out['performance']=page('Performance','Plan for the build and final checks, even when the candidate list is short.',[
         ('timing','Measured runs',p('Batteries took about 28 minutes including maintenance. A warm zeta23 trim took about an hour on v0.4.1. These runs used different conditions. '+b.cite('Timings and methodology','docs/PERFORMANCE.md'))),
-        ('cost','Before a large run',p('The zeta23 build reached 26 GiB RSS. Cache misses can trigger substantial source builds. '+a('configuration','Set resource limits.'))),
+        ('cost','Before a large run',p('One 34-target zeta23 <code>extract</code> run with compiled inputs peaked at 27.40 GiB RSS and 31.55 GiB memory footprint. '+a('benchmarks','See target scope and checks.')+' Cache misses can trigger substantial source builds. '+a('configuration','Set resource limits.'))),
         ('fast','Analysis only',p('For a compiled checkout, '+a('report','report --fast','#fast')+' skips the build and gate. Its runtime is not comparable to a verified trim.'))])
     out['project']=page('Project','proof-reducer is an open-source Lean 4 tool by Oscar Bartra.',[
         ('cite','Citation',p('Include the release and the result ID when citing a measurement. '+b.cite('Citation metadata','CITATION.cff')+' · '+a('showcase','Example citation','#cite-a-result'))),
@@ -231,7 +245,7 @@ proof-reducer trim ./lean-pool \
         ('result','What changed',p('The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.')+
          p('Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.')),
         ('checks','Verification',p('The original, the reduced project and a clean copy with the patches applied passed kernel checks. Each also passed fresh replay for all three target modules, nine checks in total. The submission theorem’s replay covered 3,161 modules.')),
-        ('command','Reproduce the cleanup',p('This command requires the development revision below. It does not work with v0.5.1. The <code>keep.txt</code> file protects the entry point and declarations in mutual blocks from deletion. Use proof-reducer revision <code>5d088f5bb8900ff2a490ecccb4ef018907960535</code> and Lean 4.36.0. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.')+b.code(NF_CMD))])
+        ('command','Reproduce the cleanup',p('Use proof-reducer v0.6.0 with Lean 4.36.0. Offline selection at this release matched all 10,874 commands from the verified run at <code>5d088f5</code>. The <code>keep.txt</code> file protects the entry point and declarations in mutual blocks from deletion. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.')+b.code(NF_CMD))])
     out['accuracy']=page('Report accuracy','A report lists possible deletions. Only a successful trim verifies a specific selection for the chosen targets.',[
         ('method','How to read the numbers',p('Precision is the share of proposed command spans accepted by trim. A missed removal is an accepted span absent from the report. Compare the same targets, revision and profile. Neither measure detects a deletion both paths missed.')),
         ('polylog','PolylogIntegrals · extract',p('For all sixteen identities, including both forms of A006, trim accepted all seven proposals and found no additional spans. This describes one run.')),
