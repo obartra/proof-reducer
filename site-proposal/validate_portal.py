@@ -107,6 +107,15 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
     # The version menu cannot navigate before its list loads, so it must not accept a choice.
     assert page.locator('#edition').is_disabled()
     page.close()
+    # Development pages become the stable pages at the next release.
+    page=browser.new_page(viewport={'width':1280,'height':800})
+    page.on('pageerror',lambda exc:errors.append(page.url+' '+str(exc)))
+    for route in sorted({urlsplit(r['url']).path.removeprefix('/proof-reducer/') for r in read(root/'dev/search.json')}):
+        page.goto(site+route)
+        page.wait_for_load_state('networkidle')
+        for block in page.locator('.block').all():
+            assert (block.locator('.copy').get_attribute('aria-label') or '').startswith('Copy '),route
+    page.close()
     page=browser.new_page(java_script_enabled=False)
     page.goto(site+'reference/cli/trim/')
     assert page.locator('#trim-imports').is_visible()
