@@ -36,9 +36,9 @@ These measurements count tokens removed from the targets’ files and their loca
 
 ### zeta23
 
-11.7%  79,122 of 677,650 tokens   549 commands   
+11.5%  126,203 of 1,099,852 tokens   850 commands   
 
-### 17 Solution targets
+### 34 targets · excludes Lemma R tightness and weaker forms of B to E
 
 `two_thirds_on_critical_line`
 
@@ -74,13 +74,49 @@ These measurements count tokens removed from the targets’ files and their loca
 
 `dirichlet_montgomery_taylor_distinct_mult`
 
-From comparator.json. Excludes the separate ξ′ and bandwidth-one results.
+`xiPrime_zeros_in_open_critical_strip`
 
-[Token counts](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md) · [Source commands removed](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.1.md) · [Kernel checks](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.0.md)
+`xiPrime_over_xi_re_pos`
+
+`xiPrime_simple_zeros_on_critical_line`
+
+`xiPrime_simple_zeros_on_critical_line_cumulative`
+
+`xiPrime_simple_zeros_on_critical_line_quartic`
+
+`xiPrime_simple_zeros_on_critical_line_quartic_cumulative`
+
+`Zeta23.PairCeiling.ceiling_stability`
+
+`Zeta23.PairCeiling.ceiling_nearCUE`
+
+`Zeta23.PairCeiling.lawN256_rows`
+
+`Zeta23.PairCeiling.ceiling_law256`
+
+`Zeta23.PairCeiling.ceiling_law256_decimal`
+
+`Zeta23.PairCeiling.ceiling_signed`
+
+`Zeta23.PairCeiling.ceiling_nearCUE_signed`
+
+`Zeta23.PairCeiling.ceiling_law256_signed`
+
+`Zeta23.PairCeiling.D1_nonneg_of_edgeNonneg`
+
+`Zeta23.PairCeiling.LawN256_check`
+
+`Zeta23.PairCeiling.LawN256_edge`
+
+17 Solution, 6 ξ′ and 11 PairCeiling targets.[Reduced project, checks and command](https://github.com/obartra/proof-reducer/blob/main/docs/ZETA23.md)
+
+Batteries and SardMoreira · [Token counts](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md) · [Source commands removed](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.1.md) · [Kernel checks](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.0.md)
+
+For the 34-target zeta23 `extract`, peak RSS was 27.40 GiB and peak memory footprint was 31.55 GiB. This single run reused compiled inputs. Both fresh replays passed. The retained theorems imply the weaker forms of B to E. They do not imply the independent tightness result `lemmaR_tight`.
 
 Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The [token counter](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#leanlean-token-metric-and-scopes) skips comments, docstrings and imports.
 
-A separate test found [3 more names](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md) that could be removed from zeta23.
+An earlier test on 17 targets found [3 more names](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md) that could be removed from zeta23.
 
 [How the SardMoreira counts differ →](https://obartra.github.io/proof-reducer/latest/benchmarks/sardmoreira/)
 

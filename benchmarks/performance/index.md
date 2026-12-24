@@ -8,7 +8,7 @@ Batteries took about 28 minutes including maintenance. A warm zeta23 trim took a
 
 ## Before a large run
 
-The zeta23 build reached 26 GiB RSS. Cache misses can trigger substantial source builds. [Set resource limits.](https://obartra.github.io/proof-reducer/docs/configuration/)
+One 34-target zeta23 `extract` run with compiled inputs peaked at 27.40 GiB RSS and 31.55 GiB memory footprint. [See target scope and checks.](https://obartra.github.io/proof-reducer/benchmarks/) Cache misses can trigger substantial source builds. [Set resource limits.](https://obartra.github.io/proof-reducer/docs/configuration/)
 
 ## Analysis only
 
