@@ -14,25 +14,18 @@ from .merged import candidate_ids, compiled_edges, reference_clusters, local_com
 
 
 class MergedTests(unittest.TestCase):
-    def test_challenge_preflight(self):
-        from .adapter import challenge_modules, check_challenge_boundaries
+    def test_challenges_come_from_every_comparator_config(self):
+        from .adapter import challenge_modules
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            paths = {name: root/(name+'.lean') for name in ['One','Two','Stub','Stub2']}
             for suffix, module in [('', 'Stub'), ('-other', 'Stub2')]:
                 (root/f'comparator{suffix}.json').write_text(json.dumps(
                     dict(challenge_module=module, solution_module='One')))
-            isolated = challenge_modules(root)
-            self.assertEqual(isolated, {'Stub','Stub2'})
-            for path in paths.values():
-                path.write_text('def x := 1\n')
-            with self.assertRaisesRegex(ValueError, 'clashing declaration x'):
-                check_challenge_boundaries(paths, isolated)
-            paths['Two'].write_text('namespace Other\ndef x := 2\nend Other\n-- import Stub\n')
-            check_challenge_boundaries(paths, isolated)
-            paths['Two'].write_text('public import Stub2\n')
-            with self.assertRaisesRegex(ValueError, 'imports isolated'):
-                check_challenge_boundaries(paths, isolated)
+            self.assertEqual(challenge_modules(root), {'Stub','Stub2'})
+            (root/'comparator-bad.json').write_text(json.dumps(
+                dict(challenge_module='One', solution_module='Two')))
+            with self.assertRaisesRegex(ValueError, 'also registered as a solution'):
+                challenge_modules(root)
 
     def test_only_project_errors_can_guide_recovery(self):
         from .build_recovery import build_errors
@@ -728,6 +721,30 @@ class NativeMergedTests(unittest.TestCase):
             self.assertEqual(gate['exact_statement_diff'], 'pass')
             self.assertEqual({n:r['module'] for n,r in gate['statements'].items()},
                              dict(resultA='Fixture.A', resultB='Fixture.B', extra='Fixture'))
+
+    def test_unrelated_modules_may_reuse_a_name_beside_a_challenge(self):
+        from .adapter import PIN
+        root = Path(tempfile.mkdtemp(prefix='reused-name-')).resolve()
+        source, out = root/'input', root/'out'
+        (source/'App').mkdir(parents=True)
+        for path, text in {
+                'lean-toolchain': os.getenv('STAGE1_FIXTURE_PIN', PIN)+'\n',
+                'lakefile.toml': 'name="app"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\nglobs=["App.+"]\n'
+                                 '[[lean_lib]]\nname="Challenge"\n',
+                'comparator.json': json.dumps(dict(challenge_module='Challenge', solution_module='App.Main',
+                    theorem_names=['target'], definition_names=[], permitted_axioms=[])),
+                'Challenge.lean': 'theorem target : 1 + 1 = 2 := by sorry\n',
+                'App/Main.lean': 'theorem unused : True := .intro\ntheorem target : 1 + 1 = 2 := rfl\n',
+                # Nothing imports these two together, so Lean accepts both.
+                'App/X.lean': 'def reused : Nat := 1\n',
+                'App/Y.lean': 'def reused : Nat := 2\n'}.items():
+            (source/path).write_text(text)
+        subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+            '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assertNotIn('unused', (out/'App/Main.lean').read_text())
 
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         from .adapter import PIN

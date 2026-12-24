@@ -62,43 +62,6 @@ def challenge_modules(project, config=None):
     return modules
 
 
-def check_challenge_boundaries(paths, challenges):
-    """Early diagnostics for ordinary source headers. The compiled checks remain authoritative."""
-    if not challenges:
-        return
-    from .leanlean_tokens import remove_lean_comments
-    declarations = {}
-    for module, path in sorted(paths.items()):
-        if module in challenges:
-            continue
-        scopes = []
-        for line in remove_lean_comments(path.read_text(), mask_strings=True).splitlines():
-            header = re.match(r"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?(.+)", line)
-            if header:
-                overlap = challenges.intersection(header[1].split())
-                if overlap:
-                    raise ValueError(f"{module} imports isolated Comparator challenge {min(overlap)}")
-            # Restrict this diagnostic to simple, unambiguous declaration headers.
-            scope = re.match(r"^(namespace|(?:noncomputable )?section|end)\b\s*([\w'.]*)", line)
-            if scope:
-                if scope[1] == "end":
-                    if scopes:
-                        scopes.pop()
-                else:
-                    scopes.append(scope[2] if scope[1] == "namespace" else "")
-                continue
-            decl = re.match(r"^(?:(?:public|noncomputable|unsafe|protected)\s+)*"
-                            r"(?:def|abbrev|theorem|lemma|axiom|opaque|inductive|structure)\s+"
-                            r"([\w'.!?]+)(?=\s|:|$)", line)
-            if decl:
-                name = decl[1]
-                full = (name.removeprefix("_root_.") if name.startswith("_root_.")
-                        else ".".join(filter(None, [*scopes, name])))
-                previous = declarations.setdefault(full, module)
-                if previous != module and paths[previous] != path:
-                    raise ValueError(f"clashing declaration {full} in {previous} and {module} before build")
-
-
 def target_spec(raw, project):
     path = Path(raw)
     if path.suffix == ".json":

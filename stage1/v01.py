@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from .adapter import challenge_modules, check_challenge_boundaries, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .adapter import challenge_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
@@ -686,7 +686,6 @@ class Pipeline:
         versions = adapter.preflight(root)
         package, paths, roots, packages_dir = adapter.discover(root)
         challenges = challenge_modules(root, config)
-        check_challenge_boundaries(paths, challenges)
         resolved = json_read(root/'lake-manifest.json')
         # Preserve newly resolved metadata, then reuse the exact built workspace
         # with APFS COW. This is an accelerator: build/replay/audit/diff all rerun.
