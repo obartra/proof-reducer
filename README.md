@@ -59,7 +59,7 @@ See [configuration](https://obartra.github.io/proof-reducer/docs/configuration/)
 
 ### Choosing what to remove
 
-The [development guide](https://obartra.github.io/proof-reducer/dev/docs/patches/) covers selection profiles on main. Project output defaults to `extract` and patches default to `cleanup`. The current release predates these options.
+The [development guide](https://obartra.github.io/proof-reducer/dev/docs/patches/) covers selection profiles on main. Project output defaults to `extract` and patches default to `cleanup`. These options require v0.6.0 or newer. The v0.5.1 quickstart above uses the earlier CLI.
 
 ## Automation
 

@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.6.0
+
+### Selection and changed defaults
+
+- **Patch output now defaults to `cleanup`.** Use `--emit-patches DIR --profile extract` to keep the broader selection. Reports and reduced projects default to `extract`. Import trimming still requires `--trim-imports`.
+- Cleanup considers unused declarations in numbered families with at least 20 members after replacing digits. It leaves documented items, numbered statement names and very short names for review. Use `--include` with a declaration or module to opt in. A project can commit `.proof-reducer-keep` to preserve choices across runs.
+- Reports group generated-looking and other candidates, quote documentation matches and warn about theorems with no recorded callers. Such theorems may be independent results. Include every result you need as a target. Build hints also recognize partially qualified names.
+- An empty cleanup writes a report without building a candidate or emitting patches. With `--trim-imports`, it still checks imports. Patch cleanup removes adjacent blank space while preserving unrelated spacing.
+- Use `--timings` to record measurements. A bare `--profile` remains a timing alias. Use a profile name to select removals.
+
+### Verification and reliability
+
+- Selection treats complete mutual blocks as a group and protects partially used blocks. After a failed removal probe, trim rebuilds the chosen sources before final checks.
+- The [gate guide](docs/GATE.md) now distinguishes stock replay on Lean 4.33 and 4.34, which checks selected root modules with imports as context, from target-export replay on 4.35 and later supported pins, which includes reachable dependencies.
+- Native fixture jobs run separately by Lean pin. The command supervisor wakes when a subprocess exits. Stage 2 reads its toolchain directory from `PROOF_REDUCER_TOOLCHAINS`.
+
+### Experimental features
+
+- On Lean 4.36, `stage1.statement` and `stage1.certify` support a standalone challenge and certificate for a single module without project dependencies. The verifier checks integrity and leaves no definition holes open in Comparator.
+- `stage1.project_certify` checks a deletions-only patch against a pinned original using matching target exports. The [examples and Linux checks](certificates/README.md) cover multiple files and targets, tampering and a Mathlib example. The PolylogIntegrals demonstration is an extract for one of sixteen identities.
+- The `report --fast` options `--aggressive` and `--analysis-batch-commit` remain experimental. Neither enables trimming.
+
+### Documentation and results
+
+- The quickstart and versioned reference include a Lean example, searchable commands, machine-readable CLI metadata and schemas. The site adds direct navigation, reading outlines, keyboard search controls and Linux browser tests. Public technical reports distinguish proposals from verified reductions.
+- Benchmark tables now identify targets and lead with the six-target NFWeakPartition `cleanup` result. The published zeta23 `extract` figure covers the original **17 targets**. A 34-target run is pending.
+
+### Known limits
+
+- [#36](https://github.com/obartra/proof-reducer/issues/36) MarkoffModP stops at the generated declaration inventory check for dependency-owned helpers.
+- [#38](https://github.com/obartra/proof-reducer/issues/38) Patch mode can load conflicting challenge declarations when the target list extends beyond a Comparator configuration.
+- [#40](https://github.com/obartra/proof-reducer/issues/40) Lean 4.34.0-rc2 is unsupported. Lean 4.34.1 is a different pin.
+
+## 0.5.1
+
+[Optional import trimming](docs/releases/v0.5.1.md) adds `--trim-imports` after declaration selection.
+
 ## 0.5.0 (2026-12-17)
 
 Support parser-checked contextual declarations. See the [three corpus results](docs/releases/v0.5.0.md).
