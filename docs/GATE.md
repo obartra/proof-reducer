@@ -15,15 +15,19 @@ Before merged builds, the planner records unmapped baseline theorem copies named
 The dependency's Lean source must match the manifest revision. Its .ilean
 selection must spell the parent, including an exact fully qualified match for
 `_root_.` names. The source, .ilean and .olean hashes bind both copies.
-A recorded occurrence may disappear. When importing several modules makes a
-dependency appear to own that occurrence, the audit imports the original root
-module in isolation. Lean must identify the local copy as a theorem owned by
-that module and certify its type as a proposition. The audit records this
-check separately and keeps the dependency outside the root package. If its removal changes the canonical
+A recorded occurrence may disappear. If its removal changes the canonical
 owner, every surviving module must have held an authenticated copy in the
-baseline. So must the old module, unless the whole file is a planned cut. Lean
-replays each surviving module in isolation before and after trimming. Both copies must be kernel-checked propositions with identical
-type and proof body. A new occurrence cannot qualify.
+baseline. So must the old module, unless the whole file is a planned cut.
+
+A dependency module can hold its own copy of the same theorem. Importing several
+modules together can then report the dependency as owner, before or after the
+cut. The dependency stays outside the root package. The audit imports each local
+module in isolation, where Lean must identify the module's own copy as a theorem
+whose type is a proposition. It records these checks separately.
+
+Lean replays each surviving module in isolation before and after
+trimming. Both copies must be kernel-checked propositions with identical type and
+proof body. A new occurrence cannot qualify.
 Authored helpers, unknown names, extra occurrences, other owner changes and
 changes of kind get no exception. Each successful build is checked before refinement.
 Inventory time counts toward the optional refinement budget. If that check

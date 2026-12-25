@@ -335,35 +335,50 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     return result
 
 
-def isolated_disappearances(adapter, baseline_root, rows, events):
-    """A combined import can attribute a local theorem to a dependency copy."""
+def isolated_events(adapter, root, baseline_root, rows, events):
+    """Audit helper events in which a dependency copy is the reported owner.
+
+    A combined import can attribute a local theorem to an independent copy in a
+    dependency. Never add that module to the root set. Import each local module
+    alone, so Lean identifies its own copy.
+    """
     indexed = {row['module']: row for row in rows}
-    isolated, ordinary = [], []
+    ordinary, lost, surviving = [], {}, {}
     for event in events:
-        old = event['before']
-        if old is None or old[0] in indexed:
+        old, new = event['before'], event['after']
+        if all(side is None or side[0] in indexed for side in (old, new)):
             ordinary.append(event)
             continue
         module, key = event['module'], tuple(event['key'])
         copies = [d for d in indexed.get(module, {}).get('declarations', [])
                   if tuple(d['key']) == key]
-        if not (event['kind'] == 'disappearance' and event['after'] is None
+        gone = event['kind'] == 'disappearance' and new is None
+        moved = event['kind'] == 'owner_change' and new is not None and new[1] is True
+        if not ((gone or moved) and old is not None
                 and old[1] is True and event.get('dependency_module')
                 and event['family'] == 'congr_simp'
                 and key == (*event['source_key'], 'congr_simp')
                 and len(copies) == 1 and copies[0]['canonical_module'] == old[0]):
             raise ValueError('audit context lacks compiled module metadata')
+        (lost if gone else surviving).setdefault(module, []).append(event)
+    receipts = []
+    for module, group in sorted(lost.items()):
         # Use the same pinned-parent inventory authority as a local disappearance.
-        # Never add an external module to the root set or inspect its body.
+        keys = [tuple(e['key']) for e in group]
         data, binding = snapshot(adapter, baseline_root, [module], targets=[],
-                                 inspect=[key], values=[key])
-        row = data['declarations'].get(key)
-        if not (kernel_proposition(row) and row['owner'] == module
-                and row['kind'] == 'theorem' and row.get('type_sha256')
-                and len(row.get('value_sha256', ())) == 1):
-            raise ValueError(f'unverified isolated dependency helper: {module} {key}')
-        isolated.append(dict(event=event, baseline=binding, kernel_proposition=True))
-    return ordinary, isolated
+                                 inspect=keys, values=keys)
+        for event, key in zip(group, keys):
+            row = data['declarations'].get(key)
+            if not (kernel_proposition(row) and row['owner'] == module
+                    and row['kind'] == 'theorem' and row.get('type_sha256')
+                    and len(row.get('value_sha256', ())) == 1):
+                raise ValueError(f'unverified isolated dependency helper: {module} {key}')
+            receipts.append(dict(event=event, baseline=binding, kernel_proposition=True))
+    for proof in audit_surviving_copies(
+            adapter, root, baseline_root, [e for group in surviving.values() for e in group]):
+        receipts.extend(dict(event=event, copy_check=proof, kernel_proposition=True)
+                        for event in surviving[proof['module']])
+    return ordinary, receipts
 
 
 def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
@@ -371,8 +386,8 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
     if rows is None:
         return _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit)
     from .audit_contexts import plan_contexts
-    events, isolated = isolated_disappearances(
-        adapter, baseline_root, rows, inventory_audit.get('generated_changes', []))
+    events, isolated = isolated_events(
+        adapter, root, baseline_root, rows, inventory_audit.get('generated_changes', []))
     wanted=set(owners.values()) | {r['event']['module'] for r in isolated}
     for event in events:
         wanted.add(event['module'])
@@ -411,7 +426,7 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
     for receipt in isolated:
         event = receipt['event']
         result = next(r for r in results if event['module'] in r['context']['modules'])
-        result.setdefault('isolated_disappearances', []).append(receipt)
+        result.setdefault('isolated_events', []).append(receipt)
         covered_events.add((event['module'], event['kind'], tuple(event['key'])))
     if covered_events!={(e['module'],e['kind'],tuple(e['key'])) for e in inventory_audit.get('generated_changes',[])}:
         raise ValueError('compiled context event coverage differs')
