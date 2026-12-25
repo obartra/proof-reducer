@@ -21,8 +21,10 @@ baseline. So must the old module, unless the whole file is a planned cut.
 
 A dependency module can hold its own copy of the same theorem. Importing several
 modules together can then report the dependency as owner, before or after the
-cut. The dependency stays outside the root package. The audit imports each local
-module in isolation, where Lean must identify the module's own copy as a theorem
+cut. The reported owner also depends on import order, so a small set of modules
+can name a different owner from the whole package. The dependency stays outside
+the root package. For every such event, the audit imports the local module in
+isolation, where Lean must identify the module's own copy as a theorem
 whose type is a proposition. It records these checks separately.
 
 Lean replays each surviving module in isolation before and after
