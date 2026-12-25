@@ -2,6 +2,8 @@
 
 The reduced project saves **116,262 of 1,101,088 target closure tokens (10.56%)**. All 50 statements matched exactly. This extract keeps the independent Lemma R tightness result and the 15 weaker forms of B to E, wrappers and corollaries omitted from the [earlier 34-target extract](ZETA23-34.md).
 
+Every theorem that the project's [axiom audit](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/AUDIT.md) lists by its current name is a target or is used by one. Two duplicate names are not protected. `Zeta23.two_thirds_on_critical_line` and `Zeta23.two_thirds_on_critical_line_cumulative` in [`Unconditional.lean`](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23/Zeta23/Unconditional.lean) restate Theorem A for auditors, and nothing else in the project uses them. The `Solution` targets of the same names keep Theorem A.
+
 ## Size of the extract
 
 Scope | Measure | Original | Reduced | Saved
