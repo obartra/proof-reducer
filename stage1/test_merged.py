@@ -886,11 +886,25 @@ class NativeMergedTests(unittest.TestCase):
                 self.assert_fresh_gates(out, patches=patches)
                 self.assertNotIn('theorem unused', (out/'App/Main.lean').read_text())
                 ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
-                for step in ['merged-candidate'] + (['patches'] if patches else []):
-                    gate = json.loads((Path(ck['passes'][step]['path'])/'gate.json').read_text())
-                    copies = gate['dependency_identity']['isolated_disappearances']
-                    self.assertEqual([(r['event']['before'], r['event']['module'], r['kernel_proposition'])
-                                      for r in copies], [(['Dep.Other', True], 'App.Main', True)])
+                # The original-to-reduced comparison certifies the disappearance
+                # in both output modes. Applying the patch compares two copies
+                # of the reduced source, so no second disappearance is allowed.
+                merged = Path(ck['passes']['merged-candidate']['path'])
+                gate = json.loads((merged/'gate.json').read_text())
+                copies = gate['dependency_identity']['isolated_disappearances']
+                self.assertEqual([(r['event']['before'], r['event']['module'], r['kernel_proposition'])
+                                  for r in copies], [(['Dep.Other', True], 'App.Main', True)])
+                if patches:
+                    applied = Path(ck['passes']['patches']['path'])
+                    audit = json.loads((applied/'provenance.json').read_text())['generated_inventory_audit']
+                    self.assertTrue(audit['passed'])
+                    self.assertEqual(audit['generated_changes'], [])
+                    patched = json.loads((applied/'gate.json').read_text())
+                    self.assertEqual(patched['exact_statement_diff'], 'pass')
+                    self.assertEqual(patched['dependency_identity'].get('isolated_disappearances', []), [])
+                    summary = json.loads((applied/'patch-summary.json').read_text())
+                    self.assertEqual([path for row in summary['patches'] for path in row['paths']],
+                                     ['App/Main.lean'])
 
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         root, source, _ = self.dependency_fixture()
