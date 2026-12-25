@@ -247,6 +247,36 @@ def audit_auxiliary_changes(before, after, inventory_audit):
 
 
 
+def verify_surviving_copy(module, key, original, candidate):
+    for row in (original, candidate):
+        if (not kernel_proposition(row) or row.get('owner') != module
+                or row.get('kind') != 'theorem' or not row.get('type_sha256')
+                or len(row.get('value_sha256', ())) != 1):
+            raise ValueError(f'unverified dependency proposition copy: {module} {key}')
+    if any(original[k] != candidate[k] for k in ('type_sha256', 'value_sha256', 'identity_sha256')):
+        raise ValueError(f'dependency helper type or body changed: {module} {key}')
+
+
+def audit_surviving_copies(adapter, root, baseline_root, events):
+    # The combined environment can hide the original value behind another
+    # module's same-named constant. Import each surviving module on its own.
+    groups = {}
+    for event in events:
+        if event['kind'] == 'owner_change' and event.get('dependency_module'):
+            groups.setdefault(event['module'], []).append(tuple(event['key']))
+    receipts = []
+    for module, keys in sorted(groups.items()):
+        args = dict(modules=[module], targets=[], inspect=keys, values=keys)
+        before, initial = snapshot(adapter, baseline_root, role='original', **args)
+        after, final = snapshot(adapter, root, role='candidate', **args)
+        for key in keys:
+            verify_surviving_copy(module, key, before['declarations'].get(key),
+                                  after['declarations'].get(key))
+        receipts.append(dict(module=module, keys=keys, baseline=initial, candidate=final,
+                             same_type_and_body=True, kernel_propositions=True))
+    return receipts
+
+
 def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     events=(inventory_audit or {}).get('generated_changes',[])
     modules={'before':set(owners.values()),'after':set(owners.values())}
@@ -263,7 +293,8 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
         # source parent even when the helper itself is a new appearance.
         # A verified dependency helper's parent is outside the root package. Its
         # pinned source and compiled hashes bind it. The helper is still inspected.
-        external=(event['kind']=='disappearance' and event['after'] is None and
+        external=((event['kind']=='disappearance' and event['after'] is None or
+                   event['kind']=='owner_change' and event['after'][1] is True) and
                   bool(event.get('dependency_module')) and tuple(event['key'])==(*parent,'congr_simp'))
         for side in ['before','after']:
             modules[side].add(event['module'])
@@ -296,6 +327,8 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     absent_after={tuple(key) for key in (inventory_audit or {}).get('actually_removed_keys',[])}
     after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
     result=compare_snapshots(before,after)
+    if copies := audit_surviving_copies(adapter,root,baseline_root,events):
+        result["dependency_copy_checks"] = copies
     if inventory_audit is None and Path(root).resolve()!=Path(baseline_root).resolve():
         raise ValueError("new kernel policy requires an explicit source/unknown inventory certificate for a candidate")
     result.update(auxiliary_changes=audit_auxiliary_changes(before,after,inventory_audit),baseline=binding,candidate=other)

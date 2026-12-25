@@ -395,6 +395,35 @@ class DependencyHelperInventory(unittest.TestCase):
         from .generated_inventory import check
         return check(self.before, self.after, [], expected)
 
+    def test_dependency_copy_requires_both_witnesses_and_lost_occurrence(self):
+        from .expected_inventory import digest
+        expected = self.plan()
+        decl = self.before[0]['declarations'][0]
+        self.before.append(dict(module='Kept', declarations=[dict(decl)]))
+        self.after.append(dict(module='Kept', declarations=[dict(decl, canonical_module='Kept')]))
+        expected['baseline_sha256'] = digest(self.before)
+        with self.assertRaisesRegex(ValueError, 'source/unknown'):
+            self.audit(expected)
+        witnesses = expected['dependency_disappearances']
+        witnesses.append(dict(witnesses[0], module='Kept'))
+        self.assertEqual(self.audit(expected)['change_counts'], dict(owner_change=1, disappearance=1))
+        self.after[0]['declarations'] = [decl]
+        with self.assertRaisesRegex(ValueError, 'source/unknown'):
+            self.audit(expected)
+
+    def test_copy_requires_identical_kernel_checked_theorem(self):
+        from .dependency_audit import verify_surviving_copy
+        key = tuple(self.name.split('.'))
+        row = dict(owner='Keep', kind='theorem', kernel_proposition_checked=True,
+                   kernel_proposition=True, type_sha256='type', value_sha256=['body'], identity_sha256='id')
+        verify_surviving_copy('Keep', key, row, row)
+        for change in [dict(kernel_proposition=False), dict(kernel_proposition_checked=False),
+                       dict(kind='definition'), dict(owner='Drop'), dict(value_sha256=[]),
+                       dict(type_sha256='other'),
+                       dict(value_sha256=['other']), dict(identity_sha256='other')]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_surviving_copy('Keep', key, row, dict(row, **change))
+
     def test_mathlib_owned_disappearance(self):
         from .dependency_helpers import helper_lines
         events = self.audit(self.plan())['generated_changes']

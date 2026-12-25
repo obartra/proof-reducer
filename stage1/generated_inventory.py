@@ -217,6 +217,25 @@ def check(baseline, candidate, selected, expected):
             item = external.get((module, key))
             if item and key not in anchors and wanted[key][1] is True:
                 changes.append(dict(item, kind='disappearance', before=list(wanted.pop(key)), after=None))
+        # Removing the copy that Lean reported as owner moves ownership to
+        # another baseline copy in every module that holds one. Require frozen
+        # source witnesses for the surviving copies, and for the old copy unless
+        # its whole module is a planned cut. The identity audit must still replay
+        # each surviving module in isolation.
+        for key in sorted(wanted.keys() & actual.keys(), key=repr):
+            if wanted[key] == actual[key] or key in anchors:
+                continue
+            old, theorem = wanted[key]
+            new = actual[key][0]
+            copies = [external.get((m, key)) for m in {module, old, new} - whole]
+            if (all(copies) and len({c['dependency_module'] for c in copies}) == 1
+                    and old not in (module, new) and theorem is True and actual[key][1] is True
+                    and before.get(old, {}).get(key) == (old, True)
+                    and key in before.get(new, {}) and after.get(new, {}).get(key) == (new, True)
+                    and key not in after.get(old, {})):
+                changes.append(dict(external[module, key], kind='owner_change', before=list(wanted[key]),
+                                    after=list(actual[key])))
+                wanted[key] = actual[key]
         if wanted != actual:
             differences[module] = dict(missing=sorted(repr(k) for k in wanted.keys() - actual.keys()),
                 extra=sorted(repr(k) for k in actual.keys() - wanted.keys()),

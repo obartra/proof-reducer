@@ -112,9 +112,9 @@ def freeze(before, edits, mapping, dependencies):
 def helper_lines(events):
     if events:
         yield ''
-        yield '## Disappeared dependency helpers'
+        yield '## Dependency helper changes'
         for event in events:
-            yield (f"- `{'.'.join(event['key'])}` in `{event['module']}` "
+            yield (f"- {event['kind']} `{'.'.join(event['key'])}` in `{event['module']}` "
                    f"from `{event['dependency_module']}`")
 
 
