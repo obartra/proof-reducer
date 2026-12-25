@@ -1021,7 +1021,7 @@
   },
   {
     "title": "Tokens removed",
-    "text": "Batteries and SardMoreira · Token counts · Source commands removed · Kernel checks For the 34-target zeta23 extract, peak RSS was 27.40 GiB and peak memory footprint was 31.55 GiB. This single run reused compiled inputs. Both fresh replays passed. The retained theorems imply the weaker forms of B to E. They do not imply the independent tightness result lemmaR_tight. Each percentage counts deletion",
+    "text": "Batteries and SardMoreira · Token counts · Source commands removed · Kernel checks For the 50-target zeta23 extract, peak RSS was 26.88 GiB and peak memory footprint was 30.93 GiB. This single run reused compiled inputs. Both fresh replays passed. This extract retains the weaker forms of B to E and the independent tightness result lemmaR_tight. Each percentage counts deletions within the target mo",
     "url": "/proof-reducer/dev/benchmarks/#tokens-removed",
     "group": "Results"
   },
@@ -1171,7 +1171,7 @@
   },
   {
     "title": "Before a large run",
-    "text": "One 34-target zeta23 extract run with compiled inputs peaked at 27.40 GiB RSS and 31.55 GiB memory footprint. See target scope and checks. Cache misses can trigger substantial source builds. Set resource limits.",
+    "text": "One 50-target zeta23 extract run with compiled inputs peaked at 26.88 GiB RSS and 30.93 GiB memory footprint. See target scope and checks. Cache misses can trigger substantial source builds. Set resource limits.",
     "url": "/proof-reducer/dev/benchmarks/performance/#cost",
     "group": "Performance"
   },
