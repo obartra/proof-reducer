@@ -16,9 +16,9 @@ The dependency's Lean source must match the manifest revision. Its .ilean
 selection must spell the parent, including an exact fully qualified match for
 `_root_.` names. The source, .ilean and .olean hashes bind both copies.
 A recorded occurrence may disappear. If its removal changes the canonical
-owner, the old and surviving modules must both have held authenticated copies
-in the baseline. Lean replays the surviving module in isolation before and
-after trimming. Both copies must be kernel-checked propositions with identical
+owner, every surviving module must have held an authenticated copy in the
+baseline. So must the old module, unless the whole file is a planned cut. Lean
+replays each surviving module in isolation before and after trimming. Both copies must be kernel-checked propositions with identical
 type and proof body. A new occurrence cannot qualify.
 Authored helpers, unknown names, extra occurrences, other owner changes and
 changes of kind get no exception. Each successful build is checked before refinement.

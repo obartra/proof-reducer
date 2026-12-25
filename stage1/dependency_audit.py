@@ -294,7 +294,7 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
         # A verified dependency helper's parent is outside the root package. Its
         # pinned source and compiled hashes bind it. The helper is still inspected.
         external=((event['kind']=='disappearance' and event['after'] is None or
-                   event['kind']=='owner_change' and event['after']==[event['module'], True]) and
+                   event['kind']=='owner_change' and event['after'][1] is True) and
                   bool(event.get('dependency_module')) and tuple(event['key'])==(*parent,'congr_simp'))
         for side in ['before','after']:
             modules[side].add(event['module'])

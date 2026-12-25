@@ -770,8 +770,8 @@ class NativeMergedTests(unittest.TestCase):
         for first, second in [('Drop','Keep'), ('Keep','Drop')]:
             with self.subTest(first=first):
                 root, source, git = self.dependency_fixture()
-                (source/'App.lean').write_text(f'import App.{first}\nimport App.{second}\n')
-                for module, name in [('Drop','unused'), ('Keep','target')]:
+                (source/'App.lean').write_text(f'import App.{first}\nimport App.{second}\nimport App.Third\n')
+                for module, name in [('Drop','unused'), ('Keep','target'), ('Third','other')]:
                     (source/'App'/f'{module}.lean').write_text(
                         f'import Dep\n\ntheorem {name} (a b : Nat) (h : a = b) (ha : 0 < a) (hb : 0 < b) :\n'
                         '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n')
@@ -782,8 +782,8 @@ class NativeMergedTests(unittest.TestCase):
                 git(source,'commit','-qm','Input')
                 out = root/'out'
                 run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
-                    '--target','target','--profile','extract','--emit-patches',str(root/'patches'),
-                    '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+                    '--target','target','--target','other','--profile','extract',
+                    '--emit-patches',str(root/'patches'),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
                     capture_output=True, text=True)
                 self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
                 self.assertNotIn('unused', (out/'App/Drop.lean').read_text())
@@ -798,12 +798,37 @@ class NativeMergedTests(unittest.TestCase):
                 changes = [e for e in events if e['kind']=='owner_change']
                 observed.append(len(changes))
                 if changes:
-                    self.assertEqual(changes[0]['before'], ['App.Drop', True])
-                    self.assertEqual(changes[0]['after'], ['App.Keep', True])
-                    proof, = gate['dependency_identity']['dependency_copy_checks']
-                    self.assertEqual(proof['keys'], [['Dep','f','congr_simp']])
-                    self.assertTrue(proof['same_type_and_body'] and proof['kernel_propositions'])
-        self.assertCountEqual(observed, [0,1])
+                    # Every surviving copy reports the new owner and is replayed alone.
+                    for change in changes:
+                        self.assertEqual(change['before'], ['App.Drop', True])
+                        self.assertEqual(change['after'], ['App.Keep', True])
+                    proofs = gate['dependency_identity']['dependency_copy_checks']
+                    self.assertEqual([p['module'] for p in proofs], ['App.Keep','App.Third'])
+                    for proof in proofs:
+                        self.assertEqual(proof['keys'], [['Dep','f','congr_simp']])
+                        self.assertTrue(proof['same_type_and_body'] and proof['kernel_propositions'])
+        self.assertCountEqual(observed, [0,2])
+
+    def test_dependency_copy_survives_removal_of_the_owner_module(self):
+        root, source, _ = self.dependency_fixture()
+        (source/'App.lean').write_text('import App.Drop\nimport App.Keep\n')
+        for module, name in [('Drop','unused'), ('Keep','target')]:
+            (source/'App'/f'{module}.lean').write_text(
+                f'import Dep\n\ntheorem {name} (a b : Nat) (h : a = b) (ha : 0 < a) (hb : 0 < b) :\n'
+                '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n')
+        subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+        # A keep file makes the inventory cover the whole package, so App.Drop
+        # is indexed first and then cut as a file.
+        keep, out = root/'keep.txt', root/'out'
+        keep.write_text('target\n')
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+            '--keep',str(keep),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assertFalse((out/'App/Drop.lean').exists())
+        events = json.loads((out/'report.json').read_text())['dependency_helpers']
+        self.assertEqual([(e['module'],e['kind'],e['before'],e['after']) for e in events],
+                         [('App.Keep','owner_change',['App.Drop',True],['App.Keep',True])])
 
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         root, source, _ = self.dependency_fixture()
