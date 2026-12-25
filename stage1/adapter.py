@@ -85,6 +85,17 @@ def target_spec(raw, project):
     return names, spec
 
 
+def fresh_replay_cost(rows):
+    """Serial wall times add. Process-tree peaks do not."""
+    receipts = [r["replay"] for r in rows if r.get("protocol") == "stock leanchecker --fresh"]
+    if not receipts:
+        return None
+    return dict(modules=len(receipts),
+                wall_seconds=sum(r["wall_seconds"] for r in receipts),
+                peak_rss_bytes=max(r["peak_rss_bytes"] for r in receipts),
+                peak_footprint_bytes=max(r["command_peak_memory_footprint_bytes"] for r in receipts) or None)
+
+
 class Lean435:
     pin = PIN
     version = "4.35.0"
@@ -245,10 +256,14 @@ class Lean435:
         ):
             raise ValueError("exact elaborated target statement or owner changed")
         exports, replays = self.kernel_replay(root, owners, modules)
-        return dict(passed=True, tier="kernel", versions=versions, build=builds,
+        result = dict(passed=True, tier="kernel", versions=versions, build=builds,
                     kernel_replay=replays, statements=statements, axiom_audit=audit,
                     exact_statement_diff="pass" if baseline else "trusted baseline",
                     solution_exports=exports, inventory_audit=inventory_audit)
+        costs = fresh_replay_cost(replays)
+        if costs is not None:
+            result["fresh_replay_cost"] = costs
+        return result
 
     def kernel_replay(self, root, owners, modules):
         exports, replays = {}, []
@@ -349,13 +364,30 @@ class Lean434(Lean435):
         if self.nanoda:
             raise ValueError("standalone Nanoda is only supported by the 4.35 adapter")
 
+    def fresh_replays(self, root, modules):
+        """Run serially so overlapping closures never occupy memory together."""
+        rows = []
+        for module in sorted(set(modules)):
+            try:
+                replay = self.run(root, "kernel-replay", "env", "leanchecker", "--fresh", module)
+            except BudgetExceeded as exc:
+                reason = str(exc)
+                if "budget exhausted" in reason and ("wall" in reason or "time" in reason):
+                    advice = "Allow more time for the complete import closure."
+                elif "RSS" in reason or "footprint" in reason:
+                    advice = "Use a machine with enough available memory for the complete import closure."
+                else:
+                    raise
+                raise BudgetExceeded(
+                    f"Fresh replay of {module} incomplete after {len(rows)} completed modules: "
+                    f"{reason}. {advice} No verification result was issued."
+                ) from exc
+            rows.append(dict(module=module, replay=replay, protocol="stock leanchecker --fresh"))
+        return rows
+
     def kernel_replay(self, root, owners, modules):
         if self.fresh_kernel_replay:
-            scope = self.scope_module
-            return {}, [{
-                "module": scope,
-                "replay": self.run(root, "kernel-replay", "env", "leanchecker", "--fresh", scope),
-            }]
+            return {}, self.fresh_replays(root, [self.scope_module])
         required=sorted(set(owners.values()) | {
             name for name,path in modules.items() if path.is_file()})
         if getattr(self,'kernel_batch',False):
