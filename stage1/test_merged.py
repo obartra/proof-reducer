@@ -985,11 +985,13 @@ class NativeMergedTests(unittest.TestCase):
                 self.assertEqual((out/'App/Drop.lean').exists(), case == 'hidden')
                 ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
                 gate = json.loads((Path(ck['passes']['merged-candidate']['path'])/'gate.json').read_text())
-                receipt, = gate['dependency_identity']['isolated_events']
-                event = receipt['event']
-                self.assertEqual((event['module'], event['kind'], event['before'], event['after']),
-                                 ('App.Keep', 'owner_change', before, after))
-                self.assertTrue(receipt['copy_check']['same_type_and_body'])
+                receipts = {r['event']['module']: r for r in gate['dependency_identity']['isolated_events']}
+                self.assertEqual({m: (r['event']['kind'], r['event']['before'], r['event']['after'])
+                                  for m, r in receipts.items()},
+                                 {'App.Keep': ('owner_change', before, after),
+                                  # Only the hidden case removes a local copy.
+                                  **({'App.Drop': ('disappearance', before, None)} if case == 'hidden' else {})})
+                self.assertTrue(receipts['App.Keep']['copy_check']['same_type_and_body'])
 
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         root, source, _ = self.dependency_fixture()
