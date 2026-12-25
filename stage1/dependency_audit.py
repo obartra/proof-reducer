@@ -335,13 +335,61 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     return result
 
 
+def isolated_events(adapter, root, baseline_root, rows, events):
+    """Audit helper events in which a dependency copy is the reported owner.
+
+    A combined import can attribute a local theorem to an independent copy in a
+    dependency. Never add that module to the root set. Import each local module
+    alone, so Lean identifies its own copy.
+    """
+    indexed = {row['module']: row for row in rows}
+    ordinary, lost, surviving = [], {}, {}
+    for event in events:
+        old, new = event['before'], event['after']
+        if all(side is None or side[0] in indexed for side in (old, new)):
+            ordinary.append(event)
+            continue
+        module, key = event['module'], tuple(event['key'])
+        copies = [d for d in indexed.get(module, {}).get('declarations', [])
+                  if tuple(d['key']) == key]
+        gone = event['kind'] == 'disappearance' and new is None
+        moved = event['kind'] == 'owner_change' and new is not None and new[1] is True
+        if not ((gone or moved) and old is not None
+                and old[1] is True and event.get('dependency_module')
+                and event['family'] == 'congr_simp'
+                and key == (*event['source_key'], 'congr_simp')
+                and len(copies) == 1 and copies[0]['canonical_module'] == old[0]):
+            raise ValueError('audit context lacks compiled module metadata')
+        (lost if gone else surviving).setdefault(module, []).append(event)
+    receipts = []
+    for module, group in sorted(lost.items()):
+        # Use the same pinned-parent inventory authority as a local disappearance.
+        keys = [tuple(e['key']) for e in group]
+        data, binding = snapshot(adapter, baseline_root, [module], targets=[],
+                                 inspect=keys, values=keys)
+        for event, key in zip(group, keys):
+            row = data['declarations'].get(key)
+            if not (kernel_proposition(row) and row['owner'] == module
+                    and row['kind'] == 'theorem' and row.get('type_sha256')
+                    and len(row.get('value_sha256', ())) == 1):
+                raise ValueError(f'unverified isolated dependency helper: {module} {key}')
+            receipts.append(dict(event=event, baseline=binding, kernel_proposition=True))
+    for proof in audit_surviving_copies(
+            adapter, root, baseline_root, [e for group in surviving.values() for e in group]):
+        receipts.extend(dict(event=event, copy_check=proof, kernel_proposition=True)
+                        for event in surviving[proof['module']])
+    return ordinary, receipts
+
+
 def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
     rows=(inventory_audit or {}).get('compiled_context_modules')
     if rows is None:
         return _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit)
     from .audit_contexts import plan_contexts
-    wanted=set(owners.values())
-    for event in inventory_audit.get('generated_changes',[]):
+    events, isolated = isolated_events(
+        adapter, root, baseline_root, rows, inventory_audit.get('generated_changes', []))
+    wanted=set(owners.values()) | {r['event']['module'] for r in isolated}
+    for event in events:
         wanted.add(event['module'])
         wanted.update(event[side][0] for side in ['before','after'] if event[side] is not None)
     wanted.update(inventory_audit.get('retained_helper_modules',[]))
@@ -355,7 +403,7 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
         sub=dict(inventory_audit)
         sub.pop('compiled_context_modules',None)
         sub['_context_import_modules']=context['modules']
-        sub['generated_changes']=[e for e in inventory_audit.get('generated_changes',[]) if e['module'] in cone]
+        sub['generated_changes']=[e for e in events if e['module'] in cone]
         for event in sub['generated_changes']:
             if any(event[side] is not None and event[side][0] not in cone for side in ['before','after']):
                 raise ValueError('helper owner change crosses incompatible compiled contexts')
@@ -375,6 +423,11 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
         results.append(result)
     if covered_helpers!={tuple(h['key']) for h in inventory_audit.get('retained_helpers',[])}:
         raise ValueError('compiled context helper coverage differs')
+    for receipt in isolated:
+        event = receipt['event']
+        result = next(r for r in results if event['module'] in r['context']['modules'])
+        result.setdefault('isolated_events', []).append(receipt)
+        covered_events.add((event['module'], event['kind'], tuple(event['key'])))
     if covered_events!={(e['module'],e['kind'],tuple(e['key'])) for e in inventory_audit.get('generated_changes',[])}:
         raise ValueError('compiled context event coverage differs')
     if inventory_audit.get('removed_source_owners') and not set(inventory_audit.get('reference_modules',[]))<=affected:
