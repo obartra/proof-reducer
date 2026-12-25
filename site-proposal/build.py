@@ -177,7 +177,7 @@ if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
 zeta_record = (ROOT / "docs/ZETA23.md").read_text(encoding="utf-8")
 zeta_url = f"{REPO}/blob/main/docs/ZETA23.md"
 zeta_targets = re.findall(r"^- `([^`]+)`$", zeta_record, re.M)
-if len(set(zeta_targets)) != 34 or len(zeta_targets) != 34:
+if len(set(zeta_targets)) != 50 or len(zeta_targets) != 50:
     raise ValueError("Check zeta23 target coverage")
 zeta_before, zeta_after, zeta_saved = (
     int(v.replace(",", "")) for v in re.search(
@@ -196,9 +196,9 @@ def closure_number(name, value):
 target_labels = {
     "Batteries": "<code>List.headD_eq_head?</code> · for this theorem only",
     "SardMoreira": "<code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only",
-    "zeta23": "<details><summary>34 targets · excludes Lemma R tightness and weaker forms of B to E</summary><ul>"
+    "zeta23": "<details><summary>50 targets · includes Lemma R tightness and weaker forms of B to E</summary><ul>"
               + "".join(f"<li><code>{escape(t)}</code></li>" for t in zeta_targets)
-              + "</ul>17 Solution, 6 ξ′ and 11 PairCeiling targets.</details>"
+              + "</ul>17 Solution, 6 ξ′, 11 PairCeiling, Lemma R tightness and 15 related forms of B to E.</details>"
               + link(zeta_url, "Reduced project, checks and command"),
 }
 counts = table("Root-package closure tokens", ["Project and targets", "Starting tokens", "Tokens saved"],
@@ -346,7 +346,7 @@ article("benchmarks", "Benchmarks",
     <div class="columns" aria-hidden="true"><span>Project</span><span>Share removed</span><span>Tokens removed</span><span>Commands</span></div>
     {"".join(charts)}</div>
     <p class="sources">Batteries and SardMoreira · {cite("Token counts", "docs/releases/v0.5.0.md")} · {cite("Source commands removed", release)} · {cite("Kernel checks", "docs/releases/v0.4.0.md")}</p>
-    <p>For the 34-target zeta23 <code>extract</code>, peak RSS was 27.40 GiB and peak memory footprint was 31.55 GiB. This single run reused compiled inputs. Both fresh replays passed. The retained theorems imply the weaker forms of B to E. They do not imply the independent tightness result <code>lemmaR_tight</code>.</p>
+    <p>For the 50-target zeta23 <code>extract</code>, peak RSS was 26.88 GiB and peak memory footprint was 30.93 GiB. This single run reused compiled inputs. Both fresh replays passed. This extract retains the weaker forms of B to E and the independent tightness result <code>lemmaR_tight</code>.</p>
     <p>Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The {cite("token counter", "docs/METHOD.md#leanlean-token-metric-and-scopes")} skips comments, docstrings and imports.</p>
     <p>An earlier test on 17 targets found {cite(miss + " more names", "docs/releases/v0.5.0.md")} that could be removed from zeta23.</p>
     {action("showcase", "How the SardMoreira counts differ")}'''),

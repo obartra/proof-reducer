@@ -171,7 +171,7 @@ def make(spec,samples,base,version):
         ('empty','No removals',p('Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.'))])
     out['performance']=page('Performance','Plan for the build and final checks, even when the candidate list is short.',[
         ('timing','Measured runs',p('Batteries took about 28 minutes including maintenance. A warm zeta23 trim took about an hour on v0.4.1. These runs used different conditions. '+b.cite('Timings and methodology','docs/PERFORMANCE.md'))),
-        ('cost','Before a large run',p('One 34-target zeta23 <code>extract</code> run with compiled inputs peaked at 27.40 GiB RSS and 31.55 GiB memory footprint. '+a('benchmarks','See target scope and checks.')+' Cache misses can trigger substantial source builds. '+a('configuration','Set resource limits.'))),
+        ('cost','Before a large run',p('One 50-target zeta23 <code>extract</code> run with compiled inputs peaked at 26.88 GiB RSS and 30.93 GiB memory footprint. '+a('benchmarks','See target scope and checks.')+' Cache misses can trigger substantial source builds. '+a('configuration','Set resource limits.'))),
         ('fast','Analysis only',p('For a compiled checkout, '+a('report','report --fast','#fast')+' skips the build and gate. Its runtime is not comparable to a verified trim.'))])
     out['project']=page('Project','proof-reducer is an open-source Lean 4 tool by Oscar Bartra.',[
         ('cite','Citation',p('Include the release and the result ID when citing a measurement. '+b.cite('Citation metadata','CITATION.cff')+' · '+a('showcase','Example citation','#cite-a-result'))),
