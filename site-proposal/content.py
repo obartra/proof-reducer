@@ -232,7 +232,7 @@ proof-reducer trim ./lean-pool \
          p('Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.')),
         ('checks','Verification',p('The original, the reduced project and a clean copy with the patches applied passed kernel checks. Each also passed fresh replay for all three target modules, nine checks in total. The submission theorem’s replay covered 3,161 modules.')),
         ('fresh','Fresh replay',p('Each cell gives the number of modules, the declarations eligible for replay and the elapsed seconds for one successful stock leanchecker --fresh run. The three import closures overlap.')+
-         '<div style="overflow-x:auto"><table><thead><tr><th>Target module</th><th>Original</th><th>Reduced</th><th>Applied patches</th></tr></thead><tbody>'
+         '<div class="fresh-replay" role="region" aria-label="Fresh replay results" tabindex="0"><table><thead><tr><th>Target module</th><th>Original</th><th>Reduced</th><th>Applied patches</th></tr></thead><tbody>'
          '<tr><th>Equivalence</th><td>2,493 · 237,862 · 75.1 s</td><td>2,493 · 237,862 · 73.8 s</td><td>2,493 · 237,862 · 74.1 s</td></tr>'
          '<tr><th>NotWPP</th><td>3,159 · 344,211 · 89.1 s</td><td>3,159 · 325,655 · 87.9 s</td><td>3,159 · 325,655 · 87.8 s</td></tr>'
          '<tr><th>Submission</th><td>3,161 · 344,219 · 89.2 s</td><td>3,161 · 325,663 · 87.8 s</td><td>3,161 · 325,663 · 87.6 s</td></tr>'

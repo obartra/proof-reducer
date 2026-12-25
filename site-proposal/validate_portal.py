@@ -74,6 +74,13 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
             assert page.locator('h1').count()==1
             assert page.locator('header nav a').count()==4
             assert page.locator('header nav [aria-current]').count()==int(bool(route) and not route.startswith('project/'))
+            if route=='benchmarks/nfweakpartition/':
+                table=page.locator('.fresh-replay')
+                assert table.locator('tbody th').all_text_contents()==['Equivalence','NotWPP','Submission']
+                assert table.locator('tbody th').evaluate_all(
+                    "cells => cells.every(c => getComputedStyle(c).whiteSpace === 'nowrap')")
+                if width <= 390:
+                    assert table.evaluate("el => {el.scrollLeft = el.scrollWidth; return el.scrollLeft > 0}")
             if route=='benchmarks/':
                 assert page.locator('.result').count()==4
                 first=page.locator('.result').first
