@@ -852,6 +852,46 @@ class NativeMergedTests(unittest.TestCase):
         self.assertEqual([(e['module'],e['kind'],e['before'],e['after']) for e in events],
                          [('App.Keep','owner_change',['App.Drop',True],['App.Keep',True])])
 
+    def test_dependency_module_masks_local_copy(self):
+        # Dep.Other and App.Main each compile a congruence proof independently.
+        # Importing Dep.Other first makes the combined owner external.
+        for patches in (False, True):
+            with self.subTest(patches=patches):
+                root, source, git = self.dependency_fixture()
+                dep = root/'dep'
+                proof = (' (a b : Nat) (h : a = b) (ha : 0 < a) (hb : 0 < b) :\n'
+                         '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n')
+                (dep/'Dep/Other.lean').write_text('import Dep.Basic\ntheorem depProof' + proof)
+                (dep/'Dep.lean').write_text('import Dep.Other\n')
+                git(dep, 'add', '-A')
+                git(dep, 'commit', '-qm', 'Independent copy')
+                lake = source/'lakefile.toml'
+                lake.write_text(lake.read_text().replace(git(dep,'rev-parse','HEAD^'),git(dep,'rev-parse','HEAD')))
+                (source/'App.lean').write_text('import Dep.Other\nimport App.Main\ntheorem target : True := retained\n')
+                (source/'App/Main.lean').write_text('import Dep.Basic\ntheorem unused' + proof +
+                                                    '\ntheorem retained : True := True.intro\n')
+                (source/'.gitignore').write_text('.lake/\n')
+                subprocess.run(['lake','update'], cwd=source, check=True)
+                git(source,'init','-q')
+                git(source,'add','-A')
+                git(source,'commit','-qm','Input')
+                out = root/'out'
+                argv = [sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                        '--merged','--profile','extract','--jobs','1','--memory-gib','8',
+                        '--max-seconds','900','--out',str(out)]
+                if patches:
+                    argv += ['--emit-patches',str(root/'patches')]
+                run = subprocess.run(argv,capture_output=True,text=True)
+                self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+                self.assert_fresh_gates(out, patches=patches)
+                self.assertNotIn('theorem unused', (out/'App/Main.lean').read_text())
+                ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
+                for step in ['merged-candidate'] + (['patches'] if patches else []):
+                    gate = json.loads((Path(ck['passes'][step]['path'])/'gate.json').read_text())
+                    copies = gate['dependency_identity']['isolated_disappearances']
+                    self.assertEqual([(r['event']['before'], r['event']['module'], r['kernel_proposition'])
+                                      for r in copies], [(['Dep.Other', True], 'App.Main', True)])
+
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         root, source, _ = self.dependency_fixture()
         (source/'App.lean').write_text('import App.Main\n')

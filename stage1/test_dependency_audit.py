@@ -31,6 +31,31 @@ class AuditContextPlanningTests(unittest.TestCase):
         b['declarations'].append(dict(key=['payload'],canonical_module='A'))
         self.assertEqual(len(plan_contexts([a,b],['A','B'],{'target':'B'})),1)
 
+    def test_external_owner_requires_a_local_kernel_proof(self):
+        from unittest.mock import patch
+        from .dependency_audit import isolated_disappearances
+        key = ('Dep', 'f', 'congr_simp')
+        rows = [dict(module='App', declarations=[dict(key=key, canonical_module='Dep.Other')])]
+        event = dict(module='App', key=key, source_key=key[:-1], dependency_module='Dep.Basic',
+                     family='congr_simp', kind='disappearance', before=['Dep.Other', True], after=None)
+        good = dict(kernel_proposition=True, kernel_proposition_checked=True, owner='App',
+                    kind='theorem', type_sha256='type', value_sha256=['body'])
+        with patch('stage1.dependency_audit.snapshot') as snap:
+            for change in [dict(owner='Dep.Other'), dict(kind='definition'),
+                           dict(kernel_proposition_checked=False), dict(value_sha256=[])]:
+                snap.return_value = ({'declarations': {key: dict(good, **change)}}, {})
+                with self.assertRaisesRegex(ValueError, 'unverified isolated'):
+                    isolated_disappearances(None, None, rows, [event])
+            snap.return_value = ({'declarations': {key: good}}, {})
+            for change in [dict(dependency_module=None), dict(kind='owner_change'),
+                           dict(before=['Missing', True]), dict(source_key=['Other'])]:
+                with self.assertRaisesRegex(ValueError, 'metadata'):
+                    isolated_disappearances(None, None, rows, [dict(event, **change)])
+            ordinary, receipts = isolated_disappearances(None, None, rows, [event])
+            self.assertEqual(ordinary, [])
+            self.assertEqual(receipts[0]['event'], event)
+
+
 class DependencyAuditTests(unittest.TestCase):
     def baseline(self):
         return {'header':{'targets':['target']},'declarations':{('payload',):{'name':'payload','kind':'definition','protected':True,'identity_sha256':'old'}},'axioms':[]}

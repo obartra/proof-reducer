@@ -335,13 +335,46 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     return result
 
 
+def isolated_disappearances(adapter, baseline_root, rows, events):
+    """A combined import can attribute a local theorem to a dependency copy."""
+    indexed = {row['module']: row for row in rows}
+    isolated, ordinary = [], []
+    for event in events:
+        old = event['before']
+        if old is None or old[0] in indexed:
+            ordinary.append(event)
+            continue
+        module, key = event['module'], tuple(event['key'])
+        copies = [d for d in indexed.get(module, {}).get('declarations', [])
+                  if tuple(d['key']) == key]
+        if not (event['kind'] == 'disappearance' and event['after'] is None
+                and old[1] is True and event.get('dependency_module')
+                and event['family'] == 'congr_simp'
+                and key == (*event['source_key'], 'congr_simp')
+                and len(copies) == 1 and copies[0]['canonical_module'] == old[0]):
+            raise ValueError('audit context lacks compiled module metadata')
+        # Use the same pinned-parent inventory authority as a local disappearance.
+        # Never add an external module to the root set or inspect its body.
+        data, binding = snapshot(adapter, baseline_root, [module], targets=[],
+                                 inspect=[key], values=[key])
+        row = data['declarations'].get(key)
+        if not (kernel_proposition(row) and row['owner'] == module
+                and row['kind'] == 'theorem' and row.get('type_sha256')
+                and len(row.get('value_sha256', ())) == 1):
+            raise ValueError(f'unverified isolated dependency helper: {module} {key}')
+        isolated.append(dict(event=event, baseline=binding, kernel_proposition=True))
+    return ordinary, isolated
+
+
 def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
     rows=(inventory_audit or {}).get('compiled_context_modules')
     if rows is None:
         return _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit)
     from .audit_contexts import plan_contexts
-    wanted=set(owners.values())
-    for event in inventory_audit.get('generated_changes',[]):
+    events, isolated = isolated_disappearances(
+        adapter, baseline_root, rows, inventory_audit.get('generated_changes', []))
+    wanted=set(owners.values()) | {r['event']['module'] for r in isolated}
+    for event in events:
         wanted.add(event['module'])
         wanted.update(event[side][0] for side in ['before','after'] if event[side] is not None)
     wanted.update(inventory_audit.get('retained_helper_modules',[]))
@@ -355,7 +388,7 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
         sub=dict(inventory_audit)
         sub.pop('compiled_context_modules',None)
         sub['_context_import_modules']=context['modules']
-        sub['generated_changes']=[e for e in inventory_audit.get('generated_changes',[]) if e['module'] in cone]
+        sub['generated_changes']=[e for e in events if e['module'] in cone]
         for event in sub['generated_changes']:
             if any(event[side] is not None and event[side][0] not in cone for side in ['before','after']):
                 raise ValueError('helper owner change crosses incompatible compiled contexts')
@@ -375,6 +408,11 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
         results.append(result)
     if covered_helpers!={tuple(h['key']) for h in inventory_audit.get('retained_helpers',[])}:
         raise ValueError('compiled context helper coverage differs')
+    for receipt in isolated:
+        event = receipt['event']
+        result = next(r for r in results if event['module'] in r['context']['modules'])
+        result.setdefault('isolated_disappearances', []).append(receipt)
+        covered_events.add((event['module'], event['kind'], tuple(event['key'])))
     if covered_events!={(e['module'],e['kind'],tuple(e['key'])) for e in inventory_audit.get('generated_changes',[])}:
         raise ValueError('compiled context event coverage differs')
     if inventory_audit.get('removed_source_owners') and not set(inventory_audit.get('reference_modules',[]))<=affected:
