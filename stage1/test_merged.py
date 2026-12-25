@@ -823,7 +823,8 @@ class NativeMergedTests(unittest.TestCase):
                     for change in changes:
                         self.assertEqual(change['before'], ['App.Drop', True])
                         self.assertEqual(change['after'], ['App.Keep', True])
-                    proofs = gate['dependency_identity']['dependency_copy_checks']
+                    proofs = [r['copy_check'] for r in gate['dependency_identity']['isolated_events']
+                              if r['event']['kind'] == 'owner_change']
                     self.assertEqual([p['module'] for p in proofs], ['App.Keep','App.Third'])
                     for proof in proofs:
                         self.assertEqual(proof['keys'], [['Dep','f','congr_simp']])
@@ -905,6 +906,43 @@ class NativeMergedTests(unittest.TestCase):
                     summary = json.loads((applied/'patch-summary.json').read_text())
                     self.assertEqual([path for row in summary['patches'] for path in row['paths']],
                                      ['App/Main.lean'])
+
+    def test_helper_owner_can_differ_between_inventory_and_target_context(self):
+        # The inventory imports App first, which loads App.Drop before Dep.Other.
+        # The target context starts at App.Core, which loads Dep.Other first.
+        root, source, git = self.dependency_fixture()
+        dep = root/'dep'
+        proof = (' (a b : Nat) (h : a = b) (ha : 0 < a) (hb : 0 < b) :\n'
+                 '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n')
+        (dep/'Dep/Other.lean').write_text('import Dep.Basic\ntheorem depProof' + proof)
+        (dep/'Dep.lean').write_text('import Dep.Other\n')
+        git(dep, 'add', '-A')
+        git(dep, 'commit', '-qm', 'Independent copy')
+        lake = source/'lakefile.toml'
+        lake.write_text(lake.read_text().replace(git(dep,'rev-parse','HEAD^'), git(dep,'rev-parse','HEAD')))
+        (source/'App.lean').write_text('import App.Drop\nimport App.Core\nimport App.Keep\n')
+        (source/'App/Core.lean').write_text('import Dep.Other\ntheorem target : 1 + 1 = 2 := rfl\n')
+        (source/'App/Drop.lean').write_text('import Dep.Basic\ntheorem unused' + proof + '\ntheorem other : True := trivial\n')
+        (source/'App/Keep.lean').write_text('import Dep.Basic\ntheorem kept' + proof)
+        (source/'.gitignore').write_text('.lake/\n')
+        subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+        git(source, 'init', '-q')
+        git(source, 'add', '-A')
+        git(source, 'commit', '-qm', 'Input')
+        out = root/'out'
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+            '--target','target','--target','other','--target','kept','--profile','extract',
+            '--emit-patches',str(root/'patches'),'--merged','--jobs','1','--memory-gib','8',
+            '--max-seconds','900','--out',str(out)], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assert_fresh_gates(out, patches=True)
+        self.assertNotIn('unused', (out/'App/Drop.lean').read_text())
+        ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
+        gate = json.loads((Path(ck['passes']['merged-candidate']['path'])/'gate.json').read_text())
+        events = [r['event'] for r in gate['dependency_identity']['isolated_events']]
+        self.assertIn(('App.Drop', 'disappearance', ['App.Drop', True]),
+                      [(e['module'], e['kind'], e['before']) for e in events])
+        self.assertIn(('App.Keep', 'owner_change'), [(e['module'], e['kind']) for e in events])
 
     def test_ownership_moves_between_dependency_and_local_copies(self):
         # A cut can remove the only import of the dependency's copy, or remove

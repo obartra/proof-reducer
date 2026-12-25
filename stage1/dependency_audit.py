@@ -336,17 +336,20 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
 
 
 def isolated_events(adapter, root, baseline_root, rows, events):
-    """Audit helper events in which a dependency copy is the reported owner.
+    """Audit every dependency helper event in the local module that holds it.
 
-    A combined import can attribute a local theorem to an independent copy in a
-    dependency. Never add that module to the root set. Import each local module
-    alone, so Lean identifies its own copy.
+    The owner that Lean reports for duplicate copies depends on import order.
+    The inventory imports the whole package, while a target context imports a
+    few modules, so the two can disagree and a dependency copy can come first.
+    Never add that module to the root set. Import each local module alone, so
+    Lean identifies its own copy.
     """
     indexed = {row['module']: row for row in rows}
     ordinary, lost, surviving = [], {}, {}
     for event in events:
         old, new = event['before'], event['after']
-        if all(side is None or side[0] in indexed for side in (old, new)):
+        if (not event.get('dependency_module')
+                and all(side is None or side[0] in indexed for side in (old, new))):
             ordinary.append(event)
             continue
         module, key = event['module'], tuple(event['key'])
