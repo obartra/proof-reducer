@@ -188,21 +188,7 @@ def make(spec,samples,base,version):
     NF_CMD=r"""git clone --no-checkout https://github.com/leanpool/lean-pool.git lean-pool
 git -C lean-pool sparse-checkout set --no-cone '/*' '!/LeanPool/*' '/LeanPool/NFWeakPartition.lean' '/LeanPool/NFWeakPartition/' '!/LeanPool/NFWeakPartition/Challenge.lean'
 git -C lean-pool checkout --detach 29f0f1ef24a2f179d87623622d46b81804752e74
-cat > keep.txt <<'KEEP'
-main
-NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.holds_iff
-NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.reflOfFresh
-NFChoice.DefinitionLeaves.AlphaTransport.AlphaClass.reflOfReflOn
-NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.holds_iff
-NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.reflOfFresh
-NFChoice.DefinitionLeaves.AlphaTransport.AlphaWff.reflOfReflOn
-NFChoice.DirectNominalPrf.Nominal.TAlphaClass.reflOfFresh
-NFChoice.DirectNominalPrf.Nominal.TAlphaWff.reflOfFresh
-NFChoice.DirectNominalPrf.Nominal.Totalization.lowerClassPredOption_some_totalize
-NFChoice.DirectNominalPrf.Nominal.Totalization.lowerWffOption_some_totalize
-NFChoice.SemanticCore.Class.mem_vars_of_mem_fv
-NFChoice.SemanticCore.Wff.mem_vars_of_mem_fv
-KEEP
+printf '%s\n' main > keep.txt
 proof-reducer trim ./lean-pool \
   --out ./reduced \
   --emit-patches ./patches \
@@ -242,10 +228,17 @@ proof-reducer trim ./lean-pool \
     ).replace('<div class="result">',nf_row+'<div class="result">',1)
     out['nf']=page('NFWeakPartition','Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.',[
         ('scope','Six targets',NF_LIST+p('The submission theorem, the foundation result and four equivalences were all preserved.')),
-        ('result','What changed',p('The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 283 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.')+
+        ('result','What changed',p('The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 307 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.')+
          p('Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.')),
         ('checks','Verification',p('The original, the reduced project and a clean copy with the patches applied passed kernel checks. Each also passed fresh replay for all three target modules, nine checks in total. The submission theorem’s replay covered 3,161 modules.')),
-        ('command','Reproduce the cleanup',p('Use proof-reducer v0.6.0 with Lean 4.36.0. Offline selection at this release matched all 10,874 commands from the verified run at <code>5d088f5</code>. The <code>keep.txt</code> file protects the entry point and declarations in mutual blocks from deletion. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.')+b.code(NF_CMD))])
+        ('fresh','Fresh replay',p('Each cell gives the number of modules, the declarations eligible for replay and the elapsed seconds for one successful stock leanchecker --fresh run. The three import closures overlap.')+
+         '<div style="overflow-x:auto"><table><thead><tr><th>Target module</th><th>Original</th><th>Reduced</th><th>Applied patches</th></tr></thead><tbody>'
+         '<tr><th>Equivalence</th><td>2,493 · 237,862 · 75.1 s</td><td>2,493 · 237,862 · 73.8 s</td><td>2,493 · 237,862 · 74.1 s</td></tr>'
+         '<tr><th>NotWPP</th><td>3,159 · 344,211 · 89.1 s</td><td>3,159 · 325,655 · 87.9 s</td><td>3,159 · 325,655 · 87.8 s</td></tr>'
+         '<tr><th>Submission</th><td>3,161 · 344,219 · 89.2 s</td><td>3,161 · 325,663 · 87.8 s</td><td>3,161 · 325,663 · 87.6 s</td></tr>'
+         '</tbody></table></div>'),
+        ('build','Single build observations',p('With one worker, compiled dependencies and no compiled project modules, <code>lake build LeanPool</code> took 1,458.1 seconds on the original and 1,264.2 seconds after applying the patches. Each build ran once.')),
+        ('command','Reproduce the cleanup',p('Use proof-reducer v0.6.0 with Lean 4.36.0. The <code>keep.txt</code> file protects only the entry point <code>main</code>. Dropping all 12 manual entries for mutual blocks left the same 10,874 names, with none added or lost. Set <code>SDK</code> to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.')+b.code(NF_CMD))])
     out['accuracy']=page('Report accuracy','A report lists possible deletions. Only a successful trim verifies a specific selection for the chosen targets.',[
         ('method','How to read the numbers',p('Precision is the share of proposed command spans accepted by trim. A missed removal is an accepted span absent from the report. Compare the same targets, revision and profile. Neither measure detects a deletion both paths missed.')),
         ('polylog','PolylogIntegrals · extract',p('For all sixteen identities, including both forms of A006, trim accepted all seven proposals and found no additional spans. This describes one run.')),
