@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from pathlib import Path
+import hashlib
 import json
 import os
 import platform
@@ -99,7 +100,17 @@ def require_fresh_coverage(gate, pin, targets):
         if (receipt["exit_code"] == 0 and not receipt.get("stopped")
                 and receipt["argv"] == ["lake", "env", "leanchecker", "-v", "--fresh", module]
                 and row.get("marker") == f"replaying {module} with --fresh"):
-            pending.discard(module)
+            # The compiled closure is the output of Lean importing this
+            # single module. Keep its exact bytes with promoted baselines.
+            raw = row.get("closure_json", "")
+            witness = row.get("closure_receipt", {})
+            if (witness.get("exit_code") != 0 or witness.get("module") != module
+                    or witness.get("evidence_sha256") != hashlib.sha256(raw.encode()).hexdigest()):
+                raise ValueError(f"invalid compiled closure receipt for {module}")
+            closure = json.loads(raw)
+            if not isinstance(closure, list) or module not in closure:
+                raise ValueError(f"compiled closure omitted replay root {module}")
+            pending.difference_update(closure)
     if pending:
         raise ValueError("missing stock fresh replay for " + ", ".join(sorted(pending))
                          + ". Run a new baseline with the current gate.")
@@ -281,11 +292,8 @@ class Lean435:
                     exact_statement_diff="pass" if baseline else "trusted baseline",
                     solution_exports=exports, inventory_audit=inventory_audit)
         if isinstance(self, Lean434):
-            # Retain the ordinary root checks. An explicit scoped replay may
-            # already have covered one of the audited target modules.
-            checked = {r["module"] for r in replays if r.get("protocol") == "stock leanchecker --fresh"}
-            required = {row["module"] for row in statements.values()}
-            replays.extend(self.fresh_replays(root, required - checked))
+            if not self.fresh_kernel_replay:
+                replays.extend(self.fresh_replays(root, {r["module"] for r in statements.values()}))
             require_fresh_coverage(result, self.pin, self.targets)
         costs = fresh_replay_cost(replays)
         if costs is not None:
@@ -391,10 +399,36 @@ class Lean434(Lean435):
         if self.nanoda:
             raise ValueError("standalone Nanoda is only supported by the 4.35 adapter")
 
+    def compiled_closure(self, root, module):
+        # Use the same compiled input and Lake search path as the checker.
+        # Importing a union here could attribute one target's imports to another.
+        request = self.new_path("fresh-root", ".txt")
+        request.write_text(module)
+        names, receipt = self.native(root, "fresh-closure", ["closure", str(request)])
+        raw = (self.evidence / receipt["evidence"]).read_bytes()
+        if (module not in names or json.loads(raw) != names
+                or hashlib.sha256(raw).hexdigest() != receipt["evidence_sha256"]):
+            raise ValueError(f"invalid compiled import closure for {module}")
+        return set(names), raw.decode(), dict(receipt, module=module)
+
     def fresh_replays(self, root, modules):
         """Run serially so overlapping closures never occupy memory together."""
-        rows = []
+        closures = {}
         for module in sorted(set(modules)):
+            try:
+                closures[module] = self.compiled_closure(root, module)
+            except BudgetExceeded as exc:
+                if "budget exhausted" not in str(exc):
+                    raise
+                raise BudgetExceeded(
+                    f"Fresh replay planning for {module} incomplete: {exc}. "
+                    "Allow more time for the complete import closure."
+                ) from exc
+        roots = set(closures)
+        for module, (imports, _, _) in closures.items():
+            roots.difference_update(imports - {module})
+        rows = []
+        for module in sorted(roots):
             try:
                 replay = self.run(root, "kernel-replay", "env", "leanchecker", "-v", "--fresh", module)
             except BudgetExceeded as exc:
@@ -414,12 +448,15 @@ class Lean434(Lean435):
             if (sha(log) != replay["log_sha256"] or
                     [line for line in log.read_text().splitlines() if line.startswith("replaying ")] != [marker]):
                 raise ValueError(f"missing or ambiguous fresh replay marker for {module}")
-            rows.append(dict(module=module, replay=replay, marker=marker, protocol="stock leanchecker --fresh"))
+            _, raw, witness = closures[module]
+            rows.append(dict(module=module, replay=replay, marker=marker,
+                             closure_json=raw, closure_receipt=witness,
+                             protocol="stock leanchecker --fresh"))
         return rows
 
     def kernel_replay(self, root, owners, modules):
         if self.fresh_kernel_replay:
-            return {}, self.fresh_replays(root, [self.scope_module])
+            return {}, self.fresh_replays(root, {self.scope_module, *owners.values()})
         required=sorted(set(owners.values()) | {
             name for name,path in modules.items() if path.is_file()})
         if getattr(self,'kernel_batch',False):

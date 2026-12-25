@@ -711,7 +711,7 @@ class NativeMergedTests(unittest.TestCase):
             '--profile','extract','--emit-patches',str(patches),'--jobs','1','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
-        self.assert_fresh_gates(out, patches=True)
+        self.assert_fresh_gates(out, patches=True, expected_roots=["Fixture"])
         self.assertNotIn('unusedRoot', (out/'Fixture.lean').read_text())
         for path in ['Challenge.lean','Challenge/XiPrime.lean']:
             self.assertEqual((source/path).read_bytes(), (out/path).read_bytes())
@@ -747,7 +747,7 @@ class NativeMergedTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         self.assertNotIn('unused', (out/'App/Main.lean').read_text())
 
-    def assert_fresh_gates(self, out, patches=False):
+    def assert_fresh_gates(self, out, patches=False, expected_roots=None):
         checkpoint = json.loads((out.parent/(out.name+'.proof-reducer')/'checkpoint.json').read_text())
         phases = ['baseline', 'merged-candidate'] + (['patches'] if patches else [])
         for phase in phases:
@@ -759,7 +759,8 @@ class NativeMergedTests(unittest.TestCase):
                 continue
             self.assertGreater(len(gate['kernel_replay']), len(rows))
             owners = {r['module'] for r in gate['statements'].values()}
-            self.assertEqual([r['module'] for r in rows], sorted(owners))
+            self.assertEqual([r['module'] for r in rows], expected_roots or sorted(owners))
+            self.assertTrue(owners <= set().union(*(json.loads(r['closure_json']) for r in rows)))
             for row in rows:
                 self.assertEqual(row['marker'], 'replaying '+row['module']+' with --fresh')
                 self.assertEqual(row['replay']['exit_code'], 0)

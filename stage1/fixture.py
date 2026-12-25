@@ -665,7 +665,7 @@ class IntegrationFixtures(unittest.TestCase):
         proc = fixture_run([sys.executable, "-m", "stage1", "probe", "--resume-verified", str(first),
             "--accepted-run", str(baseline), "--reuse-cone-from", str(first), "--inventory-from", str(first),
             "--targets", "proof", "--out", str(probe), "--max-seconds", "120",
-            "--rebuild-seconds", "10", "--gate-seconds", "15",
+            "--rebuild-seconds", "10", "--gate-seconds", "45",
             # Tiny hosted fixtures use the same explicit floor as other tests.
             # Retained project commands keep their explicit 15 GB requirement.
             "--minimum-free-bytes", str(MIN_FREE)], capture_output=True, text=True)
@@ -780,7 +780,8 @@ class IntegrationFixtures(unittest.TestCase):
                 "demo a = demo b := demo.congr_simp a b h\n")
         (root / "Probe/Main.lean").write_text(
             "import Probe.Left\nimport Probe.Right\ntheorem proof : True := True.intro\n")
-        runner = Runner(root / "evidence", 180)
+        # Both gates replay the core library from an empty environment.
+        runner = Runner(root / "evidence", 480)
         # This dependency-free four-module fixture writes under 1 MiB. Explicit
         # 128/64 MiB budgets still preserve the production floor/shutdown reserve.
         runner.space_estimates.update(build=128 * 1024**2, export=64 * 1024**2)
@@ -845,7 +846,8 @@ class IntegrationFixtures(unittest.TestCase):
                 "demo a = demo b := demo.congr_simp a b h\n")
         (root / "Probe/Main.lean").write_text(
             "import Probe.Left\nimport Probe.Right\ntheorem proof : True := True.intro\n")
-        runner = Runner(root / "evidence", 180)
+        # Both gates replay the core library from an empty environment.
+        runner = Runner(root / "evidence", 480)
         # This dependency-free four-module fixture writes under 1 MiB. Explicit
         # 128/64 MiB budgets still preserve the production floor/shutdown reserve.
         runner.space_estimates.update(build=128 * 1024**2, export=64 * 1024**2)

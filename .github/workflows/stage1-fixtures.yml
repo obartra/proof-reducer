@@ -68,7 +68,7 @@ jobs:
               .result == "success" and
               .outputs.integration == "true" and .outputs.stream == "true" and
               .outputs.imports == "true" and .outputs.pipeline == "true" and
-              .outputs.interfaces == "true" and
+              .outputs.merged == "true" and .outputs.interfaces == "true" and
               ($stage2 == "false" or .outputs.stage2 == "true"))
           ' <<< "$NATIVE" || {
             echo "::error::Required native suite failed, was cancelled, or did not report success."
