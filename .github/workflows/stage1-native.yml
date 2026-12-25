@@ -22,7 +22,7 @@ on:
       pipeline:
         value: ${{ jobs.pipeline.outputs.passed }}
       merged:
-        value: ${{ jobs.merged.outputs.passed }}
+        value: ${{ jobs.merged.outputs.passed == 'true' && jobs.merged-rest.outputs.passed == 'true' }}
       interfaces:
         value: ${{ jobs.interfaces.outputs.passed }}
       stage2:
@@ -117,7 +117,23 @@ jobs:
         id: merged
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: python3 .github/ci/run_tests.py --required stage1.test_merged.NativeMergedTests
+        run: python3 .github/ci/run_tests.py --required --shard 1/2 stage1.test_merged.NativeMergedTests
+
+  # The other half of the merged gates. Both halves must send a receipt.
+  merged-rest:
+    name: Merged trim and patch gates, second half
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      passed: ${{ steps.merged.outputs.passed }}
+    steps:
+      - *checkout
+      - *setup-lean
+      - name: Native merged trim
+        id: merged
+        env:
+          PROOF_REDUCER_TEST_NATIVE: "1"
+        run: python3 .github/ci/run_tests.py --required --shard 2/2 stage1.test_merged.NativeMergedTests
 
   interfaces:
     name: Native dependency and interface controls
