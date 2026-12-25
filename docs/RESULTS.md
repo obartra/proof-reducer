@@ -1,5 +1,7 @@
 # Results and reproduction
 
+See also the [four-target AxiomMath extract](AXIOMMATH.md) with separate fresh replays.
+
 These measurements show how much source each run removed while keeping its selected results.
 
 **Selection profile · `extract`.** Historical proof-reducer measurements here predate the profile flag. They cover target-directed extraction without a numbered-family filter. The original checks and limitations still apply.

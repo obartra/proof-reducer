@@ -1,0 +1,106 @@
+{
+  "profile": "extract",
+  "tool_commit": "5aa46cfe7409b92d3301a37fe6feeda241a83816",
+  "project_commit": "58669f754852dbd4b7afa061b0272bd93ecf35b4",
+  "targets": [
+    "reduction_lemma",
+    "abc_bound_E2",
+    "abc_bound_E4",
+    "main_theorem"
+  ],
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "report_sha256": "1ec9617d2b475d3f2258d3bc3d3a924bc7bc3986adcd0b5160282ec9c629f759",
+  "removed": [
+    "radical_E4_bound",
+    "E2Helpers.E2XBoundHelpers.denom_pos",
+    "E2Helpers.E2XBoundHelpers.cleared_ineq"
+  ],
+  "counts": {
+    "closure": {
+      "before": {
+        "declarations": 687,
+        "files": 1,
+        "known_compiled_declarations": 687,
+        "leanlean_tokens": 80421,
+        "lines": 5051,
+        "modules_without_compiled_inventory": 0
+      },
+      "after": {
+        "declarations": 684,
+        "files": 1,
+        "known_compiled_declarations": 684,
+        "leanlean_tokens": 80181,
+        "lines": 5039,
+        "modules_without_compiled_inventory": 0
+      }
+    },
+    "whole_package": {
+      "before": {
+        "declarations": 727,
+        "files": 2,
+        "known_compiled_declarations": 727,
+        "leanlean_tokens": 81566,
+        "lines": 5120,
+        "modules_without_compiled_inventory": 0
+      },
+      "after": {
+        "declarations": 724,
+        "files": 3,
+        "known_compiled_declarations": 724,
+        "leanlean_tokens": 81326,
+        "lines": 5109,
+        "modules_without_compiled_inventory": 0
+      }
+    }
+  },
+  "fresh_checks": {
+    "baseline": {
+      "gate_sha256": "0bc52a58bb812ce280543a3d78843843671ce6ee670655019cda913963ab5bdf",
+      "coverage_sha256": "75e6eefe16bd78512da48a9fab0e4fd5195c8f3086de276d5a57a5cdcb6a9fc3",
+      "module": "RamanujanTauMissesPrimes.solution",
+      "marker": "replaying RamanujanTauMissesPrimes.solution with --fresh",
+      "eligible": 771245,
+      "unsafe": 716,
+      "partial": 3725,
+      "modules": 10583,
+      "nonempty": 10215,
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "--fresh",
+        "RamanujanTauMissesPrimes.solution"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 970.1609033329878,
+      "peak_rss_bytes": 11466407936,
+      "command_peak_memory_footprint_bytes": 4363632744,
+      "log_sha256": "c5d33db3f8f00e9e6f4b36340ec6f7e4caf0f27c31b7103262b1cfd2a804af42"
+    },
+    "merged-candidate": {
+      "gate_sha256": "49cc1166d824f237455fe68c33b83ce1470576f22272814613f678625a7f7930",
+      "coverage_sha256": "7df561b56b0f698498a49dcb2a893060824c0cc746b2bcbdfee07eb8a7fe1ecb",
+      "module": "RamanujanTauMissesPrimes.solution",
+      "marker": "replaying RamanujanTauMissesPrimes.solution with --fresh",
+      "eligible": 771242,
+      "unsafe": 716,
+      "partial": 3725,
+      "modules": 10583,
+      "nonempty": 10215,
+      "argv": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "--fresh",
+        "RamanujanTauMissesPrimes.solution"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 970.8313081659726,
+      "peak_rss_bytes": 11467472896,
+      "command_peak_memory_footprint_bytes": 4366745560,
+      "log_sha256": "c5d33db3f8f00e9e6f4b36340ec6f7e4caf0f27c31b7103262b1cfd2a804af42"
+    }
+  }
+}
