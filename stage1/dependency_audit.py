@@ -7,7 +7,7 @@ import hashlib,json,os
 from pathlib import Path
 
 RULE='root-target-data-identity-proof-irrelevance-v6'
-POLICY='kernel-plus-root-data-identity-proof-irrelevance-v6'
+POLICY='kernel-plus-root-data-identity-proof-irrelevance-fresh-v7'
 SCOPE='root-package-target-dependencies-v1'
 HELPER=Path(__file__).with_name('DependencyAudit.lean')
 ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}

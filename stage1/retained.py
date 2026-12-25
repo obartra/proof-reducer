@@ -3,7 +3,7 @@
 import copy
 import json
 
-from .adapter import HELPER
+from .adapter import HELPER, require_fresh_coverage
 from .runtime import manifest, sha
 
 
@@ -54,6 +54,7 @@ def load_retained(previous, targets):
         raise ValueError("retained run has no completed verified baseline")
     if identity["targets"] != targets:
         raise ValueError("retained baseline targets differ")
+    require_fresh_coverage(gate, identity["toolchain"], targets)
     versions = gate["versions"]
     if (versions["native_helper_sha256"] != sha(HELPER) or
             versions["leanlean_counter_sha256"] != sha(HELPER.with_name("leanlean_tokens.py"))):

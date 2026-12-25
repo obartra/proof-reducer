@@ -85,6 +85,26 @@ def target_spec(raw, project):
     return names, spec
 
 
+def require_fresh_coverage(gate, pin, targets):
+    if pin not in {PIN433RC2, PIN4330, PIN433, PIN434RC2, PIN434}:
+        return
+    statements = gate["statements"]
+    if set(statements) != set(targets) or not statements:
+        raise ValueError("fresh replay target list differs")
+    pending = {row["module"] for row in statements.values()}
+    for row in gate["kernel_replay"]:
+        if row.get("protocol") != "stock leanchecker --fresh":
+            continue
+        module, receipt = row["module"], row["replay"]
+        if (receipt["exit_code"] == 0 and not receipt.get("stopped")
+                and receipt["argv"] == ["lake", "env", "leanchecker", "-v", "--fresh", module]
+                and row.get("marker") == f"replaying {module} with --fresh"):
+            pending.discard(module)
+    if pending:
+        raise ValueError("missing stock fresh replay for " + ", ".join(sorted(pending))
+                         + ". Run a new baseline with the current gate.")
+
+
 def fresh_replay_cost(rows):
     """Serial wall times add. Process-tree peaks do not."""
     receipts = [r["replay"] for r in rows if r.get("protocol") == "stock leanchecker --fresh"]
@@ -260,6 +280,13 @@ class Lean435:
                     kernel_replay=replays, statements=statements, axiom_audit=audit,
                     exact_statement_diff="pass" if baseline else "trusted baseline",
                     solution_exports=exports, inventory_audit=inventory_audit)
+        if isinstance(self, Lean434):
+            # Retain the ordinary root checks. An explicit scoped replay may
+            # already have covered one of the audited target modules.
+            checked = {r["module"] for r in replays if r.get("protocol") == "stock leanchecker --fresh"}
+            required = {row["module"] for row in statements.values()}
+            replays.extend(self.fresh_replays(root, required - checked))
+            require_fresh_coverage(result, self.pin, self.targets)
         costs = fresh_replay_cost(replays)
         if costs is not None:
             result["fresh_replay_cost"] = costs
@@ -369,7 +396,7 @@ class Lean434(Lean435):
         rows = []
         for module in sorted(set(modules)):
             try:
-                replay = self.run(root, "kernel-replay", "env", "leanchecker", "--fresh", module)
+                replay = self.run(root, "kernel-replay", "env", "leanchecker", "-v", "--fresh", module)
             except BudgetExceeded as exc:
                 reason = str(exc)
                 if "budget exhausted" in reason and ("wall" in reason or "time" in reason):
@@ -382,7 +409,12 @@ class Lean434(Lean435):
                     f"Fresh replay of {module} incomplete after {len(rows)} completed modules: "
                     f"{reason}. {advice} No verification result was issued."
                 ) from exc
-            rows.append(dict(module=module, replay=replay, protocol="stock leanchecker --fresh"))
+            marker = f"replaying {module} with --fresh"
+            log = self.evidence / replay["log"]
+            if (sha(log) != replay["log_sha256"] or
+                    [line for line in log.read_text().splitlines() if line.startswith("replaying ")] != [marker]):
+                raise ValueError(f"missing or ambiguous fresh replay marker for {module}")
+            rows.append(dict(module=module, replay=replay, marker=marker, protocol="stock leanchecker --fresh"))
         return rows
 
     def kernel_replay(self, root, owners, modules):
