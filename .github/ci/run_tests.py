@@ -41,6 +41,22 @@ class TimedResult(unittest.TextTestResult):
         super().stopTest(test)
 
 
+def cases(suite):
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            yield from cases(item)
+        else:
+            yield item
+
+
+def shard(suite, spec):
+    """Take every Nth discovered case, so shards 1/N to N/N cover each case once."""
+    part, total = map(int, spec.split("/"))
+    if not 1 <= part <= total:
+        raise ValueError(f"invalid shard {spec}")
+    return unittest.TestSuite(sorted(cases(suite), key=lambda case: case.id())[part - 1 :: total])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     skip_policy = parser.add_mutually_exclusive_group()
@@ -48,11 +64,14 @@ def main():
     skip_policy.add_argument(
         "--full-tier", action="store_true", help="Allow the existing kernel-only exclusions"
     )
+    parser.add_argument("--shard", metavar="K/N", help="Run one deterministic part of the selected cases")
     parser.add_argument("selectors", nargs="+")
     args = parser.parse_args()
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     suite = unittest.defaultTestLoader.loadTestsFromNames(args.selectors)
+    if args.shard:
+        suite = shard(suite, args.shard)
     started = perf_counter()
     result = unittest.TextTestRunner(verbosity=2, resultclass=TimedResult).run(suite)
     elapsed = perf_counter() - started

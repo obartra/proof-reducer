@@ -41,12 +41,12 @@ The development version supports the Lean pins below. Lean 4.34.0-rc2 support st
 
 | Lean pin | What the stock checker replays |
 | --- | --- |
-| 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc2, 4.34.1 | Root-package modules selected by the gate, including the target owners. Lean loads their imports as context. Imported dependencies do not receive a separate full replay. |
+| 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc2, 4.34.1 | The ordinary root checks plus stock `--fresh` replay of target modules and their transitive imports. |
 | 4.35.0, 4.36.0, 4.37.0-rc1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
 
-Neither default establishes replay of every declaration in every transitive import. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.
+On 4.33 and 4.34 the original, reduced and applied-patch gates each require a zero exit and a matching verbose replay marker for each replay root. Lean reads the compiled import closure of each target module separately. If another target module imports it directly or transitively, the importing module’s replay covers both. Unrelated roots run separately. The gate checks the union of the recorded closures against all target owners. The `fresh_replay_cost` field in `gate.json` gives total wall seconds, maximum sampled RSS and maximum measured footprint where available. A resource stop leaves verification incomplete. Baselines without the required receipts need a new run. Earlier releases retain their original scope. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.
 
-For an additional check of the entire compiled import closure, run the following in the built project for **each distinct module defining a target**. Replace `MyProject.Main` with its actual name.
+To repeat the fresh check manually or add it to an export-based run, run the following in the built project for **each distinct module defining a target**. Replace `MyProject.Main` with its actual name.
 
 ```sh
 lake env leanchecker -v --fresh MyProject.Main
@@ -56,7 +56,7 @@ Check for `replaying MyProject.Main with --fresh` and exit status zero. Lean sta
 
 ## Root-package target dependency identities (revision 6)
 
-`kernel-plus-root-data-identity-proof-irrelevance-v6` supplements stock replay, exact
+`kernel-plus-root-data-identity-proof-irrelevance-fresh-v7` supplements stock replay, exact
 source/unknown inventory, the axiom audit and exact target statement comparison.
 The definition-identity check hashes the root package's own declarations reached
 from the targets, together with their compiler-generated helpers. The root

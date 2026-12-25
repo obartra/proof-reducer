@@ -711,6 +711,7 @@ class NativeMergedTests(unittest.TestCase):
             '--profile','extract','--emit-patches',str(patches),'--jobs','1','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assert_fresh_gates(out, patches=True, expected_roots=["Fixture"])
         self.assertNotIn('unusedRoot', (out/'Fixture.lean').read_text())
         for path in ['Challenge.lean','Challenge/XiPrime.lean']:
             self.assertEqual((source/path).read_bytes(), (out/path).read_bytes())
@@ -745,6 +746,25 @@ class NativeMergedTests(unittest.TestCase):
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         self.assertNotIn('unused', (out/'App/Main.lean').read_text())
+
+    def assert_fresh_gates(self, out, patches=False, expected_roots=None):
+        checkpoint = json.loads((out.parent/(out.name+'.proof-reducer')/'checkpoint.json').read_text())
+        phases = ['baseline', 'merged-candidate'] + (['patches'] if patches else [])
+        for phase in phases:
+            gate = json.loads((Path(checkpoint['passes'][phase]['path'])/'gate.json').read_text())
+            self.assertTrue(gate['passed'] and gate['dependency_identity']['passed'])
+            rows = [r for r in gate['kernel_replay'] if r.get('protocol') == 'stock leanchecker --fresh']
+            if not gate['versions']['pin'].startswith(('leanprover/lean4:v4.33.', 'leanprover/lean4:v4.34.')):
+                self.assertEqual(rows, [])
+                continue
+            self.assertGreater(len(gate['kernel_replay']), len(rows))
+            owners = {r['module'] for r in gate['statements'].values()}
+            self.assertEqual([r['module'] for r in rows], expected_roots or sorted(owners))
+            self.assertTrue(owners <= set().union(*(json.loads(r['closure_json']) for r in rows)))
+            for row in rows:
+                self.assertEqual(row['marker'], 'replaying '+row['module']+' with --fresh')
+                self.assertEqual(row['replay']['exit_code'], 0)
+            self.assertGreater(gate['fresh_replay_cost']['wall_seconds'], 0)
 
     def dependency_fixture(self):
         from .adapter import PIN
@@ -786,6 +806,7 @@ class NativeMergedTests(unittest.TestCase):
                     '--emit-patches',str(root/'patches'),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
                     capture_output=True, text=True)
                 self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+                self.assert_fresh_gates(out, patches=True)
                 self.assertNotIn('unused', (out/'App/Drop.lean').read_text())
                 self.assertEqual((out/'App/Keep.lean').read_bytes(), (source/'App/Keep.lean').read_bytes())
                 ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
@@ -825,6 +846,7 @@ class NativeMergedTests(unittest.TestCase):
             '--keep',str(keep),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assert_fresh_gates(out)
         self.assertFalse((out/'App/Drop.lean').exists())
         events = json.loads((out/'report.json').read_text())['dependency_helpers']
         self.assertEqual([(e['module'],e['kind'],e['before'],e['after']) for e in events],
@@ -842,6 +864,7 @@ class NativeMergedTests(unittest.TestCase):
         p=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(out),
                           '--merged','--jobs','1','--memory-gib','8','--max-seconds','900'],capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        self.assert_fresh_gates(out)
         report=json.loads((out/'report.json').read_text())
         self.assertEqual(report['gate_tier'],'kernel')
         self.assertEqual([(e['key'],e['module'],e['dependency_module']) for e in report['dependency_helpers']],

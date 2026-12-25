@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from .__main__ import clone_baseline, freeze_packages
 from .adapter import PIN, adapter_for
@@ -30,6 +31,14 @@ def native_fixture_argv(argv):
             value = int(args[i + 1])
             if value > 0:
                 args[i + 1] = str(value * 4)
+    # Lean 4.33 and 4.34 gates also replay the core library from an empty
+    # environment. A slow runner needs more than a minute for that. A gate that
+    # does not fit stops the search early and keeps the original source.
+    if os.environ.get('STAGE1_FIXTURE_PIN', PIN).startswith(('leanprover/lean4:v4.33.', 'leanprover/lean4:v4.34.')):
+        for flag, extra in [('--gate-seconds', 180), ('--max-seconds', 900)]:
+            if flag in args:
+                pos = args.index(flag) + 1
+                args[pos] = str(int(args[pos]) + extra)
     # Legacy trim admission requires a separate approval above ten minutes.
     # Keep these small disposable fixtures within that existing bound; do not
     # manufacture approval receipts or change production admission rules.
@@ -118,6 +127,12 @@ class PlannerFixtures(unittest.TestCase):
         bounded = native_fixture_argv(trim)
         self.assertEqual(bounded[bounded.index('--max-seconds') + 1], '600')
         self.assertEqual(bounded[bounded.index('--gate-seconds') + 1], '80')
+        with patch.dict(os.environ, STAGE1_FIXTURE_PIN='leanprover/lean4:v4.34.1'):
+            replayed = native_fixture_argv(args)
+            self.assertEqual(replayed[replayed.index('--gate-seconds') + 1], '260')
+            self.assertEqual(replayed[replayed.index('--max-seconds') + 1], '1620')
+            bounded = native_fixture_argv(trim)
+            self.assertEqual(bounded[bounded.index('--max-seconds') + 1], '600')
         other=['leanchecker','--fresh','F']
         self.assertEqual(native_fixture_argv(other),other)
 
@@ -665,7 +680,7 @@ class IntegrationFixtures(unittest.TestCase):
         proc = fixture_run([sys.executable, "-m", "stage1", "probe", "--resume-verified", str(first),
             "--accepted-run", str(baseline), "--reuse-cone-from", str(first), "--inventory-from", str(first),
             "--targets", "proof", "--out", str(probe), "--max-seconds", "120",
-            "--rebuild-seconds", "10", "--gate-seconds", "15",
+            "--rebuild-seconds", "10", "--gate-seconds", "45",
             # Tiny hosted fixtures use the same explicit floor as other tests.
             # Retained project commands keep their explicit 15 GB requirement.
             "--minimum-free-bytes", str(MIN_FREE)], capture_output=True, text=True)
@@ -780,7 +795,8 @@ class IntegrationFixtures(unittest.TestCase):
                 "demo a = demo b := demo.congr_simp a b h\n")
         (root / "Probe/Main.lean").write_text(
             "import Probe.Left\nimport Probe.Right\ntheorem proof : True := True.intro\n")
-        runner = Runner(root / "evidence", 180)
+        # Both gates replay the core library from an empty environment.
+        runner = Runner(root / "evidence", 480)
         # This dependency-free four-module fixture writes under 1 MiB. Explicit
         # 128/64 MiB budgets still preserve the production floor/shutdown reserve.
         runner.space_estimates.update(build=128 * 1024**2, export=64 * 1024**2)
@@ -845,7 +861,8 @@ class IntegrationFixtures(unittest.TestCase):
                 "demo a = demo b := demo.congr_simp a b h\n")
         (root / "Probe/Main.lean").write_text(
             "import Probe.Left\nimport Probe.Right\ntheorem proof : True := True.intro\n")
-        runner = Runner(root / "evidence", 180)
+        # Both gates replay the core library from an empty environment.
+        runner = Runner(root / "evidence", 480)
         # This dependency-free four-module fixture writes under 1 MiB. Explicit
         # 128/64 MiB budgets still preserve the production floor/shutdown reserve.
         runner.space_estimates.update(build=128 * 1024**2, export=64 * 1024**2)

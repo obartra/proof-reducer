@@ -45,7 +45,7 @@ jobs:
           stage2.test_external stage1.test_v01.PackagingTests stage1.test_merged.MergedTests
           stage1.test_import_trim stage1.test_dependency_audit stage1.test_categories
           stage1.test_volume_identity stage1.test_profiling stage1.test_batch_commit
-          stage1.test_aggressive stage1.test_root_analysis
+          stage1.test_aggressive stage1.test_root_analysis stage1.test_fresh_replay
 
   # These jobs provide the public required check names.
   kernel-435:
@@ -68,7 +68,7 @@ jobs:
               .result == "success" and
               .outputs.integration == "true" and .outputs.stream == "true" and
               .outputs.imports == "true" and .outputs.pipeline == "true" and
-              .outputs.interfaces == "true" and
+              .outputs.merged == "true" and .outputs.interfaces == "true" and
               ($stage2 == "false" or .outputs.stage2 == "true"))
           ' <<< "$NATIVE" || {
             echo "::error::Required native suite failed, was cancelled, or did not report success."

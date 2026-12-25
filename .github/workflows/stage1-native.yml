@@ -14,15 +14,17 @@ on:
         default: false
     outputs:
       integration:
-        value: ${{ jobs.fixtures.outputs.integration }}
+        value: ${{ jobs.fixtures.outputs.integration == 'true' && jobs.fixtures-rest.outputs.integration == 'true' }}
       stream:
         value: ${{ jobs.fixtures.outputs.stream }}
       imports:
         value: ${{ jobs.fixtures.outputs.imports }}
       pipeline:
         value: ${{ jobs.pipeline.outputs.passed }}
+      merged:
+        value: ${{ jobs.merged.outputs.passed }}
       interfaces:
-        value: ${{ inputs.stage2 && jobs.interfaces.outputs.passed || !inputs.stage2 && jobs.pipeline.outputs.interfaces }}
+        value: ${{ jobs.interfaces.outputs.passed }}
       stage2:
         value: ${{ jobs.interfaces.outputs.stage2 }}
 
@@ -54,7 +56,7 @@ jobs:
           sha256: ${{ inputs.sha256 }}
       - name: Kernel fixtures
         id: integration
-        run: python3 .github/ci/run_tests.py --required stage1.fixture.IntegrationFixtures
+        run: python3 .github/ci/run_tests.py --required --shard 1/2 stage1.fixture.IntegrationFixtures
       - name: Compare streamed and imported cones
         id: stream
         env:
@@ -68,13 +70,26 @@ jobs:
           python3 .github/ci/run_tests.py --required stage1.test_wrappers.NativeWrappers stage1.test_mutual
           stage1.test_import_headers stage1.test_import_patch
 
+  # The other half of the kernel fixtures. Both halves must send a receipt.
+  fixtures-rest:
+    name: Kernel controls, second half
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      integration: ${{ steps.integration.outputs.passed }}
+    steps:
+      - *checkout
+      - *setup-lean
+      - name: Kernel fixtures
+        id: integration
+        run: python3 .github/ci/run_tests.py --required --shard 2/2 stage1.fixture.IntegrationFixtures
+
   pipeline:
     name: Unattended pipeline
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
       passed: ${{ steps.pipeline.outputs.passed }}
-      interfaces: ${{ steps.interfaces.outputs.passed }}
     steps:
       - *checkout
       - *setup-lean
@@ -84,23 +99,28 @@ jobs:
           PROOF_REDUCER_TEST_NATIVE: "1"
         run: >-
           python3 .github/ci/run_tests.py --required stage1.test_v01
-          stage1.test_merged.NativeMergedTests
           stage1.test_categories.NativeCategoryReportTests
           stage1.test_aggressive.NativeAggressiveReportTests
           stage1.test_root_analysis.NativeRootAnalysisTests
-      # The interfaces suite shares this runner on pins without Stage 2.
-      - name: Native dependency reports
-        id: interfaces
-        if: ${{ !inputs.stage2 }}
+
+  # Separate the replay-heavy suites without extending any runner timeout.
+  merged:
+    name: Merged trim and patch gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      passed: ${{ steps.merged.outputs.passed }}
+    steps:
+      - *checkout
+      - *setup-lean
+      - name: Native merged trim
+        id: merged
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: &interfaces >-
-          python3 .github/ci/run_tests.py --required
-          stage1.test_dependency_audit.NativeDependencyIdentityTests
+        run: python3 .github/ci/run_tests.py --required stage1.test_merged.NativeMergedTests
 
   interfaces:
     name: Native dependency and interface controls
-    if: ${{ inputs.stage2 }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
@@ -113,9 +133,10 @@ jobs:
         id: interfaces
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
-        run: *interfaces
+        run: python3 .github/ci/run_tests.py --required stage1.test_dependency_audit.NativeDependencyIdentityTests
       - name: Stage 2 native folding and interface controls
         id: stage2
+        if: ${{ inputs.stage2 }}
         env:
           STAGE2_TEST_NATIVE: "1"
         run: python3 .github/ci/run_tests.py --required stage2.test_native

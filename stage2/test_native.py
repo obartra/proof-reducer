@@ -105,8 +105,13 @@ end AliasFixture
   adapter_class=Lean434 if '4.34.1'in(self.root/'version.txt').read_text()else Lean435
   adapter=adapter_class(self.runner,None,['AliasFixture.goal'],tier='kernel')
   if adapter_class is Lean434:adapter.fresh_kernel_replay=True;adapter.scope_module='F'
+  lake_run=adapter.run
+  if adapter_class is Lean434:
+   (after/'lakefile.toml').write_text('name = "Wrapper"\n[[lean_lib]]\nname = "F"\n')
   def direct(root,label,*args,output=None):
    assert args[0]=='env'
+   if args[1]=='leanchecker' and '--fresh' in args:
+    return lake_run(root,label,*args,output=output)
    old_path=os.environ['LEAN_PATH'];os.environ['LEAN_PATH']=str(root/'.lake/build/lib/lean')+':'+old_path
    try:return self.runner.run(label,[str(self.bin/args[1]),*args[2:]],root,output=output)
    finally:os.environ['LEAN_PATH']=old_path
