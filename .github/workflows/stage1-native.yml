@@ -14,7 +14,7 @@ on:
         default: false
     outputs:
       integration:
-        value: ${{ jobs.fixtures.outputs.integration }}
+        value: ${{ jobs.fixtures.outputs.integration == 'true' && jobs.fixtures-rest.outputs.integration == 'true' }}
       stream:
         value: ${{ jobs.fixtures.outputs.stream }}
       imports:
@@ -56,7 +56,7 @@ jobs:
           sha256: ${{ inputs.sha256 }}
       - name: Kernel fixtures
         id: integration
-        run: python3 .github/ci/run_tests.py --required stage1.fixture.IntegrationFixtures
+        run: python3 .github/ci/run_tests.py --required --shard 1/2 stage1.fixture.IntegrationFixtures
       - name: Compare streamed and imported cones
         id: stream
         env:
@@ -69,6 +69,20 @@ jobs:
         run: >-
           python3 .github/ci/run_tests.py --required stage1.test_wrappers.NativeWrappers stage1.test_mutual
           stage1.test_import_headers stage1.test_import_patch
+
+  # The other half of the kernel fixtures. Both halves must send a receipt.
+  fixtures-rest:
+    name: Kernel controls, second half
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      integration: ${{ steps.integration.outputs.passed }}
+    steps:
+      - *checkout
+      - *setup-lean
+      - name: Kernel fixtures
+        id: integration
+        run: python3 .github/ci/run_tests.py --required --shard 2/2 stage1.fixture.IntegrationFixtures
 
   pipeline:
     name: Unattended pipeline
