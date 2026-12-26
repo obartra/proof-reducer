@@ -178,6 +178,64 @@ class DependencyAuditTests(unittest.TestCase):
         self.assertEqual({m for c in calls for m in c[1]},{'A','B','Shared'})
         self.assertTrue(all(c[2]==[dict(module='Shared')] for c in calls))
 
+    def proof_rows(self, first, second, value=7, prop=True, nested='first'):
+        """Data that uses two generated proofs; the second's type mentions one."""
+        def const(node, *name): return {'node':node,'tag':'const','payload':[list(name),[]],'children':[]}
+        def app(node, *children): return {'node':node,'tag':'app','payload':None,'children':list(children)}
+        def decl(name, kind, type_node, values, proposition):
+            return {'declaration':name,'name':'.'.join(name),'kind':kind,'owner':'M','protected':kind=='definition',
+                    'type_node':type_node,'value_nodes':values,'extra':[],'level_params':[],
+                    'kernel_proposition_checked':True,'kernel_proposition':proposition}
+        return [self.rows()[0],
+            const(0,'P'), const(1,'Q'), const(2,'data',first), const(3,'data',second),
+            app(4,1,2 if nested=='first' else 3), {'node':5,'tag':'nat','payload':value,'children':[]},
+            app(6,5,2), app(7,6,3), const(8,'Nat'),
+            decl(['target'],'definition',8,[7],False),
+            decl(['data',first],'theorem',0,[],prop), decl(['data',second],'theorem',4,[],prop),
+            {'complete':True,'nodes':9,'declarations':3,'axioms':[]}]
+
+    def compare_streams(self, before, after):
+        from .dependency_audit import renumbered_proof_changes
+        from .runtime import sha
+        with tempfile.TemporaryDirectory() as tmp:
+            sides=[]
+            for name,rows in (('before',before),('after',after)):
+                path=Path(tmp)/name
+                path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+                sides.append({**read_snapshot(path),'stream':(path,sha(path))})
+            return compare_snapshots(*sides,renumbered_proof_changes(*sides))
+
+    def test_generated_proof_numbers_may_change(self):
+        before=self.proof_rows('_proof_1','_proof_2')
+        self.assertEqual(self.compare_streams(before,before)['renumbered_generated_proofs'],[])
+        after=self.proof_rows('_proof_2','_proof_1')
+        self.assertEqual(self.compare_streams(before,after)['renumbered_generated_proofs'],['target'])
+
+    def test_renumbered_proofs_never_hide_another_change(self):
+        before=self.proof_rows('_proof_1','_proof_2')
+        changed={
+            'data value':self.proof_rows('_proof_2','_proof_1',value=8),
+            'not certified':self.proof_rows('_proof_2','_proof_1',prop=False),
+            'authored theorem':self.proof_rows('other','_proof_1')}
+        # The references moved to proofs of different statements.
+        moved=self.proof_rows('_proof_2','_proof_1',nested='second')
+        for row in moved:
+            if row.get('kind')=='theorem':
+                row['type_node']={0:4,4:0}[row['type_node']]
+        changed['different statements']=moved
+        universes=copy.deepcopy(self.proof_rows('_proof_2','_proof_1'))
+        universes[3]['payload'][1]=[['zero']]
+        changed['universe arguments']=universes
+        for name,after in changed.items():
+            with self.subTest(name), self.assertRaisesRegex(ValueError,'target dependency identity changed'):
+                self.compare_streams(before,after)
+
+    def test_generated_proofs_that_refer_to_each_other_are_rejected(self):
+        before=self.proof_rows('_proof_1','_proof_2')
+        after=self.proof_rows('_proof_2','_proof_1',nested='second')
+        with self.assertRaisesRegex(ValueError,'refer to each other'):
+            self.compare_streams(before,after)
+
     def test_streamed_hashes_are_sha256(self):self.assertEqual(len(self.parse(self.rows())['declarations'][('target',)]['identity_sha256']),64)
     def test_incomplete_stream_rejected(self):
         with self.assertRaisesRegex(ValueError,'incomplete'):self.parse(self.rows()[:-1])

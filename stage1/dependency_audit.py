@@ -3,11 +3,11 @@
 This audit supplements stock replay; neither this parser nor its hashes replace
 kernel checking. The authoritative auxiliary flags come from Lean extensions.
 """
-import hashlib,json,os
+import hashlib,json,os,re
 from pathlib import Path
 
-RULE='root-target-data-identity-proof-irrelevance-v6'
-POLICY='kernel-plus-root-data-identity-proof-irrelevance-fresh-v7'
+RULE='root-target-data-identity-proof-irrelevance-v7'
+POLICY='kernel-plus-root-data-identity-proof-irrelevance-fresh-v8'
 SCOPE='root-package-target-dependencies-v1'
 HELPER=Path(__file__).with_name('DependencyAudit.lean')
 ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}
@@ -67,7 +67,90 @@ def read_snapshot(path, *, fingerprints=None):
     if not keys<=decls.keys():raise ValueError('dependency audit omitted requested encoded name')
     return {'header':header,'declarations':decls,'axioms':complete['axioms'],'nodes':len(nodes),'removed_owner_certificate':removed_owners,'external_declarations_traversed':complete.get('external_declarations_traversed',0)}
 
-def compare_snapshots(before,after):
+# Lean stores a proof found inside a definition as a separate theorem, named
+# after the declaration being compiled and numbered in creation order.
+GENERATED_PROOF=re.compile(r'_proof_[1-9][0-9]*')
+
+
+def generated_proofs(data):
+    """Return the compiled proofs that a reference may name by number."""
+    return {key: row for key, row in data['declarations'].items()
+            if (row['kind'] == 'theorem' and kernel_proposition(row)
+                and isinstance(key[-1], str) and GENERATED_PROOF.fullmatch(key[-1]))}
+
+
+def proof_blind_identities(data, keys):
+    """Rehash declarations with generated proofs named by what they prove.
+
+    A reference to a generated proof becomes its universe parameters, its type
+    and the universe arguments supplied. Two such references are definitionally
+    equal by proof irrelevance. Types can mention other generated proofs, so
+    they are resolved the same way. Every other constant keeps its exact name.
+    """
+    from .runtime import sha
+    path, expected = data['stream']
+    if sha(path) != expected:
+        raise ValueError('dependency audit stream changed after it was read')
+    proofs = generated_proofs(data)
+    hashes, pending = [], {}
+    with Path(path).open() as stream:
+        for line in stream:
+            row = json.loads(line)
+            if 'node' not in row:
+                continue
+            tag, payload, children = row['tag'], row['payload'], row['children']
+            proof = proofs.get(tuple(payload[0])) if tag == 'const' else None
+            if proof is None and all(hashes[i] is not None for i in children):
+                hashes.append(digest(['expression-v1', tag, payload, [hashes[i] for i in children]]))
+            else:
+                pending[len(hashes)] = tag, payload, children, proof
+                hashes.append(None)
+
+    def resolve(root):
+        stack, active = [root], set()
+        while stack:
+            node = stack[-1]
+            if hashes[node] is not None:
+                stack.pop()
+                continue
+            tag, payload, children, proof = pending[node]
+            needed = [proof['type_node']] if proof else children
+            missing = [i for i in needed if hashes[i] is None]
+            if missing:
+                if node in active:
+                    raise ValueError('generated proof types refer to each other')
+                active.add(node)
+                stack.extend(missing)
+            elif proof:
+                hashes[node] = digest(['generated-proof-v1', proof['level_params'],
+                                       hashes[proof['type_node']], payload[1]])
+            else:
+                hashes[node] = digest(['expression-v1', tag, payload, [hashes[i] for i in children]])
+        return hashes[root]
+
+    result = {}
+    for key in keys:
+        row = data['declarations'][key]
+        result[key] = digest([row['kind'], row['level_params'], resolve(row['type_node']),
+                              [resolve(i) for i in row['value_nodes']], row['extra']])
+    return result
+
+
+def renumbered_proof_changes(before, after):
+    """Find data declarations that differ only in generated proof names."""
+    if not all('stream' in data for data in (before, after)):
+        return set()
+    new = after['declarations']
+    keys = [key for key, row in before['declarations'].items()
+            if (key in new and row['identity_sha256'] != new[key]['identity_sha256']
+                and not kernel_proposition(row) and not kernel_proposition(new[key]))]
+    if not keys:
+        return set()
+    old_hashes, new_hashes = (proof_blind_identities(data, keys) for data in (before, after))
+    return {key for key in keys if old_hashes[key] == new_hashes[key]}
+
+
+def compare_snapshots(before,after,renumbered=()):
     if before['header']['targets']!=after['header']['targets']:raise ValueError('dependency audit targets differ')
     required={key:row for key,row in before['declarations'].items() if row['protected']}
     differences=[]
@@ -75,10 +158,12 @@ def compare_snapshots(before,after):
         new=after['declarations'].get(key)
         if kernel_proposition(old) and (new is None or kernel_proposition(new)):
             continue
+        if new is not None and key in renumbered:
+            continue
         if new is None or new['identity_sha256']!=old['identity_sha256']:
             differences.append({'name':old['name'],'kind':old['kind'],'reason':'missing' if new is None else 'type, body, universe, inductive or recursor identity changed'})
     if differences:raise ValueError('target dependency identity changed: '+json.dumps(differences,sort_keys=True))
-    return {'rule':RULE,'identity_scope':SCOPE,'dependency_trust_boundary':'Pinned dependency declaration bodies are not hashed; complete target axiom walk, stock replay and exact statements remain mandatory','passed':True,'protected_declarations':len(required),'before_declarations':len(before['declarations']),'after_declarations':len(after['declarations']),'axioms':sorted(set(after['axioms']))}
+    return {'rule':RULE,'renumbered_generated_proofs':sorted(required[key]['name'] for key in required.keys() & set(renumbered)),'identity_scope':SCOPE,'dependency_trust_boundary':'Pinned dependency declaration bodies are not hashed; complete target axiom walk, stock replay and exact statements remain mandatory','passed':True,'protected_declarations':len(required),'before_declarations':len(before['declarations']),'after_declarations':len(after['declarations']),'axioms':sorted(set(after['axioms']))}
 
 def compiled_key(root,modules):
     from .runtime import sha
@@ -145,6 +230,7 @@ def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),value
         if not hasattr(adapter,'_fingerprints'):adapter._fingerprints={}
         cache=adapter._fingerprints.setdefault(key,{})
     data=read_snapshot(output,fingerprints=cache)
+    data['stream']=(output,sha(output))
     if mode!='ordinary':
         marker=execution_marker(output,role,data,paths)
         execution=dict(mode=mode,compiled_sha256=key,marker=marker)
@@ -187,7 +273,7 @@ def removed_owner_authority(before, after, inventory_audit):
     return {tuple(w['key']):w for w in witnesses}
 
 
-def audit_auxiliary_changes(before, after, inventory_audit):
+def audit_auxiliary_changes(before, after, inventory_audit, renumbered=()):
     """Generated-looking names are never authority to change a declaration.
 
     This supplements exact source/unknown inventory. A removed-source exception
@@ -211,6 +297,9 @@ def audit_auxiliary_changes(before, after, inventory_audit):
         # Unchanged helpers need no auxiliary/proof metadata, private or public.
         if same(old,new) and kind not in {'owner_change','kind_change'}:
             return 'identical compiled type/body and owner; no proof certification needed'
+        if (key in renumbered and old.get('owner')==new.get('owner')
+                and kind not in {'owner_change','kind_change'}):
+            return 'identical except for the numbers of generated proofs with the same types'
         present=[row for row in [old,new] if row is not None]
         if present and all(kernel_proposition(row) for row in present):
             return 'proof-irrelevant: each present type checked as Prop in the replayed kernel environment'
@@ -326,12 +415,13 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     # Protected target dependencies stay in `required` and still fail missing.
     absent_after={tuple(key) for key in (inventory_audit or {}).get('actually_removed_keys',[])}
     after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
-    result=compare_snapshots(before,after)
+    renumbered=renumbered_proof_changes(before,after)
+    result=compare_snapshots(before,after,renumbered)
     if copies := audit_surviving_copies(adapter,root,baseline_root,events):
         result["dependency_copy_checks"] = copies
     if inventory_audit is None and Path(root).resolve()!=Path(baseline_root).resolve():
         raise ValueError("new kernel policy requires an explicit source/unknown inventory certificate for a candidate")
-    result.update(auxiliary_changes=audit_auxiliary_changes(before,after,inventory_audit),baseline=binding,candidate=other)
+    result.update(auxiliary_changes=audit_auxiliary_changes(before,after,inventory_audit,renumbered),baseline=binding,candidate=other)
     return result
 
 

@@ -993,6 +993,32 @@ class NativeMergedTests(unittest.TestCase):
                                   **({'App.Drop': ('disappearance', before, None)} if case == 'hidden' else {})})
                 self.assertTrue(receipts['App.Keep']['copy_check']['same_type_and_body'])
 
+    def test_removal_that_renumbers_generated_proofs_passes_the_whole_gate(self):
+        # Creation order numbers these proofs. The tactic stores its proof
+        # early once `Optional` is gone, which swaps the two numbers.
+        root, source, git = self.dependency_fixture()
+        (source/'App.lean').write_text('import App.Main\n')
+        (source/'App/Tac.lean').write_text(
+            'import Lean\nopen Lean Elab Tactic\nelab "late_proof" : tactic => do\n'
+            '  if (← getEnv).contains `Optional then evalTactic (← `(tactic| decide))\n'
+            '  else evalTactic (← `(tactic| as_aux_lemma => decide))\n')
+        (source/'App/Main.lean').write_text(
+            'import App.Tac\ntheorem Optional : True := trivial\n'
+            'def pair : Fin 5 × Fin 7 := (⟨2, by decide⟩, ⟨3, by late_proof⟩)\n'
+            'def reuse : Fin 7 := ⟨3, by decide⟩\ntheorem target : pair.2 = reuse := rfl\n')
+        (source/'.gitignore').write_text('.lake/\n')
+        subprocess.run(['lake','update'],cwd=source,check=True,stdout=subprocess.DEVNULL)
+        git(source,'init','-q');git(source,'add','-A');git(source,'commit','-qm','Input')
+        out=root/'out'
+        p=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(out),
+                          '--merged','--profile','extract','--emit-patches',str(root/'patches'),
+                          '--jobs','1','--memory-gib','8','--max-seconds','900'],capture_output=True,text=True)
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        self.assertNotIn('theorem Optional',(out/'App/Main.lean').read_text())
+        ck=json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
+        gate=json.loads((Path(ck['passes']['merged-candidate']['path'])/'gate.json').read_text())
+        self.assertEqual(gate['dependency_identity']['renumbered_generated_proofs'],['pair','reuse'])
+
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         root, source, _ = self.dependency_fixture()
         (source/'App.lean').write_text('import App.Main\n')

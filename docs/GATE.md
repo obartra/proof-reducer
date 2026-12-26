@@ -64,9 +64,9 @@ lake env leanchecker -v --fresh MyProject.Main
 
 Check for `replaying MyProject.Main with --fresh` and exit status zero. Lean starts with an empty kernel environment and replays the module and its transitive imports together. Stock Lean skips unsafe and partial declarations. A successful export or root-module check alone cannot serve as a receipt for this command.
 
-## Root-package target dependency identities (revision 6)
+## Root-package target dependency identities (revision 7)
 
-`kernel-plus-root-data-identity-proof-irrelevance-fresh-v7` supplements stock replay, exact
+`kernel-plus-root-data-identity-proof-irrelevance-fresh-v8` supplements stock replay, exact
 source/unknown inventory, the axiom audit and exact target statement comparison.
 The definition-identity check hashes the root package's own declarations reached
 from the targets, together with their compiler-generated helpers. The root
@@ -84,7 +84,20 @@ nor those other checks has been weakened or replaced.
 
 The root identity covers type/value expressions, inductive and constructor
 metadata, recursor rules and instances. Binder names and nonsemantic expression
-metadata are ignored; constant names, levels, types and values remain exact.
+metadata are ignored; constant names, levels, types and values remain exact,
+with one exception for the numbers of generated proofs.
+
+Lean stores a proof found inside a definition as a separate theorem named
+`<declaration>._proof_N`. The number depends on the order in which Lean creates
+those theorems, so removing unrelated code can change it. When a definition's
+exact identity differs, the check compares it again with each reference to such
+a proof replaced by the proof's universe parameters, type and universe
+arguments. This applies only to theorems that the replayed kernel certified as
+propositions. Two proofs of the same proposition are definitionally equal, so
+the definition's meaning is unchanged. A different type, value or any other
+constant name still fails. The receipt lists these definitions under
+`renumbered_generated_proofs`.
+
 Every baseline protected non-proposition root constant must remain, even when
 the candidate proof no longer reaches it. Missing compiled values, unavailable helper metadata
 and unclassified inventory records fail closed. Requests, outputs and resume
