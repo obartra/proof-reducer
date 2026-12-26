@@ -47,7 +47,8 @@ unsafe def statement (input output : String) : IO Unit := do
   let render := fun (e : Expr) => (Meta.ppExpr e).run' |>.toIO
     {fileName := "<statement>", fileMap := default,
      options := ({} : Options).setBool `pp.fullNames true |>.setBool `pp.universes true
-       |>.setBool `pp.explicit true |>.setBool `pp.notation false |>.setBool `pp.proofs true}
+       |>.setBool `pp.explicit true |>.setBool `pp.notation false |>.setBool `pp.proofs true
+       |>.setBool `pp.deepTerms true |>.setNat `pp.maxSteps 1000000000}
     {env := env}
   let mut pending := (dependencies ci.type).map fun n => (n, false)
   let mut seen : Std.HashSet Name := {}

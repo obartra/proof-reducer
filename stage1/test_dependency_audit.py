@@ -230,6 +230,21 @@ class DependencyAuditTests(unittest.TestCase):
             with self.subTest(name), self.assertRaisesRegex(ValueError,'target dependency identity changed'):
                 self.compare_streams(before,after)
 
+    def test_target_statement_is_compared_in_full(self):
+        def theorem(rows, **change):
+            return [{**r,'kind':'theorem','kernel_proposition':True,'protected':False,'value_nodes':[],
+                     'type_node':7,**change} if r.get('name')=='target' else r for r in rows]
+        before=theorem(self.proof_rows('_proof_1','_proof_2'))
+        renumbered=theorem(self.proof_rows('_proof_2','_proof_1'))
+        self.assertEqual(self.compare_streams(before,renumbered)['renumbered_generated_proofs'],['target'])
+        changed={'type':theorem(self.proof_rows('_proof_1','_proof_2',value=8)),
+                 'type and numbers':theorem(self.proof_rows('_proof_2','_proof_1',value=8)),
+                 'universes':theorem(self.proof_rows('_proof_1','_proof_2'),level_params=['u']),
+                 'kind':theorem(self.proof_rows('_proof_1','_proof_2'),kind='axiom')}
+        for name,after in changed.items():
+            with self.subTest(name), self.assertRaisesRegex(ValueError,'target statement changed'):
+                self.compare_streams(before,after)
+
     def test_generated_proofs_that_refer_to_each_other_are_rejected(self):
         before=self.proof_rows('_proof_1','_proof_2')
         after=self.proof_rows('_proof_2','_proof_1',nested='second')
@@ -320,7 +335,7 @@ class AuxiliaryAuthorityTests(unittest.TestCase):
         p['actually_removed_keys']=[list(key)]
         for snapshot in [b,a]:
             snapshot.update(header={'targets':['target']},axioms=[])
-            for row in snapshot['declarations'].values():row['protected']=False
+            for name,row in snapshot['declarations'].items():row.update(protected=False,name='.'.join(name))
         b['declarations'][key]['protected']=protected
         if protected:
             b['declarations'][key]['kernel_proposition']=False

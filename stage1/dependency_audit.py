@@ -131,27 +131,49 @@ def proof_blind_identities(data, keys):
     result = {}
     for key in keys:
         row = data['declarations'][key]
-        result[key] = digest([row['kind'], row['level_params'], resolve(row['type_node']),
-                              [resolve(i) for i in row['value_nodes']], row['extra']])
+        statement = [row['kind'], row['level_params'], resolve(row['type_node'])]
+        result[key] = (digest(statement), digest([
+            *statement, [resolve(i) for i in row['value_nodes']], row['extra']]))
     return result
 
 
+def target_rows(data):
+    targets = set(data['header']['targets'])
+    return {key: row for key, row in data['declarations'].items() if row['name'] in targets}
+
+
+def same_statement(old, new):
+    return all(old[k] == new[k] for k in ('kind', 'level_params', 'type_sha256'))
+
+
 def renumbered_proof_changes(before, after):
-    """Find data declarations that differ only in generated proof names."""
+    """Find target statements and data that differ only in generated proof names."""
     if not all('stream' in data for data in (before, after)):
         return set()
     new = after['declarations']
-    keys = [key for key, row in before['declarations'].items()
+    statements = {key for key, row in target_rows(before).items()
+                  if key in new and not same_statement(row, new[key])}
+    data = {key for key, row in before['declarations'].items()
             if (key in new and row['identity_sha256'] != new[key]['identity_sha256']
-                and not kernel_proposition(row) and not kernel_proposition(new[key]))]
+                and not kernel_proposition(row) and not kernel_proposition(new[key]))}
+    keys = statements | data
     if not keys:
         return set()
-    old_hashes, new_hashes = (proof_blind_identities(data, keys) for data in (before, after))
-    return {key for key in keys if old_hashes[key] == new_hashes[key]}
+    old_hashes, new_hashes = (proof_blind_identities(side, keys) for side in (before, after))
+    # A target's proof may change, so only its statement is compared.
+    return {key for key in keys if all(
+        old_hashes[key][part] == new_hashes[key][part]
+        for part, wanted in ((0, statements), (1, data)) if key in wanted)}
 
 
 def compare_snapshots(before,after,renumbered=()):
     if before['header']['targets']!=after['header']['targets']:raise ValueError('dependency audit targets differ')
+    # The gate also compares printed statements, but Lean's printer shortens
+    # deep terms. The hash of the compiled type covers all of it.
+    changed=[row['name'] for key,row in target_rows(before).items()
+             if key not in renumbered and not (
+                 key in after['declarations'] and same_statement(row,after['declarations'][key]))]
+    if changed:raise ValueError('target statement changed: '+json.dumps(sorted(changed)))
     required={key:row for key,row in before['declarations'].items() if row['protected']}
     differences=[]
     for key,old in required.items():
@@ -163,7 +185,7 @@ def compare_snapshots(before,after,renumbered=()):
         if new is None or new['identity_sha256']!=old['identity_sha256']:
             differences.append({'name':old['name'],'kind':old['kind'],'reason':'missing' if new is None else 'type, body, universe, inductive or recursor identity changed'})
     if differences:raise ValueError('target dependency identity changed: '+json.dumps(differences,sort_keys=True))
-    return {'rule':RULE,'renumbered_generated_proofs':sorted(required[key]['name'] for key in required.keys() & set(renumbered)),'identity_scope':SCOPE,'dependency_trust_boundary':'Pinned dependency declaration bodies are not hashed; complete target axiom walk, stock replay and exact statements remain mandatory','passed':True,'protected_declarations':len(required),'before_declarations':len(before['declarations']),'after_declarations':len(after['declarations']),'axioms':sorted(set(after['axioms']))}
+    return {'rule':RULE,'renumbered_generated_proofs':sorted(before['declarations'][key]['name'] for key in renumbered),'identity_scope':SCOPE,'dependency_trust_boundary':'Pinned dependency declaration bodies are not hashed; complete target axiom walk, stock replay and exact statements remain mandatory','passed':True,'protected_declarations':len(required),'before_declarations':len(before['declarations']),'after_declarations':len(after['declarations']),'axioms':sorted(set(after['axioms']))}
 
 def compiled_key(root,modules):
     from .runtime import sha

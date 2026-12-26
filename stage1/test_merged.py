@@ -993,31 +993,50 @@ class NativeMergedTests(unittest.TestCase):
                                   **({'App.Drop': ('disappearance', before, None)} if case == 'hidden' else {})})
                 self.assertTrue(receipts['App.Keep']['copy_check']['same_type_and_body'])
 
-    def test_removal_that_renumbers_generated_proofs_passes_the_whole_gate(self):
-        # Creation order numbers these proofs. The tactic stores its proof
-        # early once `Optional` is gone, which swaps the two numbers.
+    def order_sensitive_trim(self, main):
+        """Trim a project whose syntax expands differently without `Optional`."""
         root, source, git = self.dependency_fixture()
-        (source/'App.lean').write_text('import App.Main\n')
+        (source/'App.lean').write_text('module\npublic import App.Main\n')
         (source/'App/Tac.lean').write_text(
-            'import Lean\nopen Lean Elab Tactic\nelab "late_proof" : tactic => do\n'
+            'module\npublic import Lean\npublic meta section\nopen Lean Elab Tactic\nelab "late_proof" : tactic => do\n'
             '  if (← getEnv).contains `Optional then evalTactic (← `(tactic| decide))\n'
-            '  else evalTactic (← `(tactic| as_aux_lemma => decide))\n')
+            '  else evalTactic (← `(tactic| as_aux_lemma => decide))\n'
+            'elab "one_or_two" : term => do\n'
+            '  Term.elabTerm (← if (← getEnv).contains `Optional then `(2) else `(1)) (some (mkConst ``Nat))\n')
         (source/'App/Main.lean').write_text(
-            'import App.Tac\ntheorem Optional : True := trivial\n'
-            'def pair : Fin 5 × Fin 7 := (⟨2, by decide⟩, ⟨3, by late_proof⟩)\n'
-            'def reuse : Fin 7 := ⟨3, by decide⟩\ntheorem target : pair.2 = reuse := rfl\n')
+            'module\npublic import Lean\npublic meta import App.Tac\n@[expose] public section\n'
+            'theorem Optional : True := trivial\n'+main)
         (source/'.gitignore').write_text('.lake/\n')
         subprocess.run(['lake','update'],cwd=source,check=True,stdout=subprocess.DEVNULL)
         git(source,'init','-q');git(source,'add','-A');git(source,'commit','-qm','Input')
-        out=root/'out'
-        p=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(out),
-                          '--merged','--profile','extract','--emit-patches',str(root/'patches'),
-                          '--jobs','1','--memory-gib','8','--max-seconds','900'],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(root/'out'),
+                            '--merged','--profile','extract','--emit-patches',str(root/'patches'),
+                            '--jobs','1','--memory-gib','8','--max-seconds','900'],capture_output=True,text=True)
+        return root, run
+
+    def test_removal_that_renumbers_generated_proofs_passes_the_whole_gate(self):
+        # Creation order numbers these proofs. The tactic stores its proof
+        # early once `Optional` is gone, which swaps the two numbers. The
+        # target's statement contains one of them.
+        root, p = self.order_sensitive_trim(
+            'def pair : Fin 5 × Fin 7 := (⟨2, by decide⟩, ⟨3, by late_proof⟩)\n'
+            'def reuse : Fin 7 := ⟨3, by decide⟩\n'
+            'theorem target : pair.2 = ⟨3, by decide⟩ ∧ pair.2 = reuse := ⟨rfl, rfl⟩\n')
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
-        self.assertNotIn('theorem Optional',(out/'App/Main.lean').read_text())
+        self.assertNotIn('theorem Optional',(root/'out/App/Main.lean').read_text())
         ck=json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
         gate=json.loads((Path(ck['passes']['merged-candidate']['path'])/'gate.json').read_text())
-        self.assertEqual(gate['dependency_identity']['renumbered_generated_proofs'],['pair','reuse'])
+        self.assertEqual(gate['dependency_identity']['renumbered_generated_proofs'],['pair','reuse','target'])
+
+    def test_statement_change_that_lean_prints_as_an_ellipsis_fails_the_gate(self):
+        # Lean's printer shortens deep terms, so both statements print alike.
+        value='one_or_two'
+        for _ in range(80):
+            value=f'Nat.succ ({value})'
+        root, p = self.order_sensitive_trim(f'theorem target : ∃ n : Nat, n = {value} := ⟨_, rfl⟩\n')
+        self.assertNotEqual(p.returncode,0)
+        self.assertIn('target statement changed: ["target"]',p.stdout+p.stderr)
+        self.assertFalse((root/'out').exists())
 
     def test_disappearing_dependency_helper_passes_the_whole_gate(self):
         root, source, _ = self.dependency_fixture()

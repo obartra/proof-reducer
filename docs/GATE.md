@@ -39,7 +39,7 @@ A required inventory failure stops the run.
 The final gate still requires kernel proof evidence and lists every accepted
 dependency helper with its original module and the parent's module.
 
-The target axiom audit allows `propext`, `Classical.choice` and `Quot.sound`, and rejects `sorryAx` or any other unapproved axiom. The final exact statement comparison is against the trusted baseline's elaborated types, not a textual approximation. `.olean`/`.ilean` artifacts for every emitted registered module, including the synthetic default root, must exist before gating. The emitted bare `lake build` must pass.
+The target axiom audit allows `propext`, `Classical.choice` and `Quot.sound`, and rejects `sorryAx` or any other unapproved axiom. The final exact statement comparison is against the trusted baseline's elaborated types, not a textual approximation. It hashes each target's complete compiled type and universe parameters. Printed statements in the receipts are for reading only: Lean shortens deep terms when it prints them. `.olean`/`.ilean` artifacts for every emitted registered module, including the synthetic default root, must exist before gating. The emitted bare `lake build` must pass.
 
 Patch mode adds checks that each patch applies independently to the original input commit, that the complete series reproduces the gated source manifest exactly, and that the fully patched original project passes the same mandatory gates. It preserves the input Lake configuration. Subsets of the series have no gate claim. Report mode gates its baseline only; listed removals are proposals.
 
@@ -90,12 +90,12 @@ with one exception for the numbers of generated proofs.
 Lean stores a proof found inside a definition as a separate theorem named
 `<declaration>._proof_N`. The number depends on the order in which Lean creates
 those theorems, so removing unrelated code can change it. When a definition's
-exact identity differs, the check compares it again with each reference to such
-a proof replaced by the proof's universe parameters, type and universe
-arguments. This applies only to theorems that the replayed kernel certified as
+exact identity or a target's exact statement differs, the check compares it again
+with each reference to such a proof replaced by the proof's universe parameters,
+type and universe arguments. This applies only to theorems that the replayed kernel certified as
 propositions. Two proofs of the same proposition are definitionally equal, so
-the definition's meaning is unchanged. A different type, value or any other
-constant name still fails. The receipt lists these definitions under
+the meaning is unchanged. A different type, value or any other
+constant name still fails. The receipt lists these declarations under
 `renumbered_generated_proofs`.
 
 Every baseline protected non-proposition root constant must remain, even when
