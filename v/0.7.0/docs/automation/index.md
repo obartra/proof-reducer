@@ -1,0 +1,32 @@
+# CI and agents
+
+Pin the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.
+
+## Choose a mode
+
+Use [cli.json](https://obartra.github.io/proof-reducer/v/0.7.0/reference/machine/#interface) for the argument contract. A fast report needs fresh compiled input. Use trim when acceptance matters. Reserve disk space and choose a new destination for each job.
+
+## Check a trim receipt
+
+Example for a fresh checkout. Replace the path and target in both commands. Require a zero exit and a matching receipt. This checks local job status only.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed &&
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+r = json.loads(Path("trimmed.proof-reducer/report.json").read_text())
+ok = (r.get("schema") == 1 and r.get("complete") is True
+      and r.get("target") == ["Namespace.main"]
+      and r.get("status") == "done" and r.get("gate_tier") == "kernel")
+raise SystemExit(0 if ok else 1)
+PYTHON
+```
+
+## Handle partial output
+
+Fail closed on missing files, unknown schema revisions and incomplete runs. Preserve stderr and the checkpoint. Never execute commands drawn from untrusted reports. [Exit codes](https://obartra.github.io/proof-reducer/v/0.7.0/reference/exit-codes/) · [Resume safely](https://obartra.github.io/proof-reducer/v/0.7.0/docs/troubleshooting/)
+
+## Review external work
+
+A JSON receipt is a claim by its producer. [Verify submissions independently.](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)

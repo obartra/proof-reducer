@@ -1,0 +1,67 @@
+# Changelog
+
+Current release · [v0.7.0](https://github.com/obartra/proof-reducer/releases/tag/v0.7.0) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.7.0](https://github.com/obartra/proof-reducer/tree/v0.7.0)
+
+2026-12-26 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.7.0)
+
+## [v0.6.0](https://github.com/obartra/proof-reducer/tree/v0.6.0)
+
+Patch output now defaults to `cleanup`. Use `--profile extract` for broader removal. Certificate verification is experimental.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)
+
+## [v0.5.1](https://github.com/obartra/proof-reducer/tree/v0.5.1)
+
+Use `trim --trim-imports` to remove redundant direct imports after declaration selection. The full result must pass the kernel gate.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.1.md)
+
+## [v0.5.0](https://github.com/obartra/proof-reducer/tree/v0.5.0)
+
+Check declarations inside nested `open`, `omit` and `set_option` commands.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md)
+
+## [v0.4.1](https://github.com/obartra/proof-reducer/tree/v0.4.1)
+
+Made root-package analysis the default for `report --fast`. Use `--no-root-analysis` to select the previous implementation.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.1.md)
+
+## [v0.4.0](https://github.com/obartra/proof-reducer/tree/v0.4.0)
+
+Added `--root-analysis` as an option for fast reports.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.0.md)
+
+## [v0.3.1](https://github.com/obartra/proof-reducer/tree/v0.3.1)
+
+Allowed `trim` to remove unused definitions marked `@[inline]`, `@[expose]` or `@[specialize]` when the other checks pass.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.3.1.md)
+
+## [v0.3.0](https://github.com/obartra/proof-reducer/tree/v0.3.0)
+
+Combined compiled and source references in the default deletion plan. The `--slow` flag retains the previous algorithm.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.3.0.md)
+
+## [v0.2.0](https://github.com/obartra/proof-reducer/tree/v0.2.0)
+
+Added `report`, keep files and the option to write deletion patches.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)
+
+## [v0.1.1](https://github.com/obartra/proof-reducer/tree/v0.1.1)
+
+Corrected spacing in the documentation and split the test suite into separate jobs.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)
+
+## [v0.1.0](https://github.com/obartra/proof-reducer/tree/v0.1.0)
+
+Introduced `trim` with checkpoints for interrupted runs.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)

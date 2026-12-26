@@ -1,0 +1,2640 @@
+# proof-reducer v0.7.0
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/index.md
+
+# Trim a Lean project
+
+Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the [compiler version](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/).
+
+[Quickstart →](https://obartra.github.io/proof-reducer/v/0.7.0/docs/)
+
+[CLI reference](https://obartra.github.io/proof-reducer/v/0.7.0/reference/)
+
+● Retained ◌ Removed ◆ Target [SardMoreira example →](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/sardmoreira/)
+
+## Choose a workflow
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed
+```
+
+Use a fresh output path. Your checkout stays unchanged.
+
+- [Extract one or more theorems `trim`→](https://obartra.github.io/proof-reducer/v/0.7.0/docs/extract/)
+- [Review candidate deletions `report`→](https://obartra.github.io/proof-reducer/v/0.7.0/docs/review/)
+- [Inspect an existing build `report --fast`→](https://obartra.github.io/proof-reducer/v/0.7.0/docs/review/)
+- [Prepare a patch series `trim --emit-patches`→](https://obartra.github.io/proof-reducer/v/0.7.0/docs/patches/)
+- [Remove redundant imports `trim --trim-imports`→](https://obartra.github.io/proof-reducer/v/0.7.0/docs/imports/)
+
+## What changed?
+
+`List.headD_eq_head?` in Batteries (`extract`, for this theorem only)
+
+[Reproduce this example →](https://obartra.github.io/proof-reducer/v/0.7.0/docs/method/)
+
+| Batteries | Before | After |
+| --- | --- | --- |
+| Package modules | 270 | 1 |
+| Tokens in retained files | 7,719 | 5,019 |
+
+Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.
+
+[Compare projects →](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/)
+
+## What gets checked?
+
+[Verify a result →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+A successful `trim` builds the output, replays proofs, audits axioms and checks target statements and computational definitions.
+
+Proofs are not rewritten. Unused declarations can remain. Downstream clients may need names outside your targets.
+
+[Exact checks](https://obartra.github.io/proof-reducer/v/0.7.0/verification/checks/) · [Limits and trust](https://obartra.github.io/proof-reducer/v/0.7.0/verification/limits/)
+
+## Before you run
+
+[Install proof-reducer →](https://obartra.github.io/proof-reducer/v/0.7.0/docs/)
+
+macOS or Linux, Python 3.11+, Git, curl and tar with zstd. [Check your Lean version](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/).
+
+Allow tens of minutes to hours. Free-space floors start at 15 GB internally or 60 GB externally, plus reserves. Memory is capped at 36 GiB. Lake hooks can execute code. Only build trusted inputs.
+
+[Resource settings](https://obartra.github.io/proof-reducer/v/0.7.0/docs/configuration/) · [Measured runtimes](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/performance/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/index.md
+
+# Quickstart
+
+Run `trim` on a local Lean project and build the result in `./trimmed`. The original checkout stays unchanged.
+
+## What you’ll need
+
+Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/).
+
+Only build a project you trust. Lake hooks can execute code on your machine. Check the [memory and disk requirements](https://obartra.github.io/proof-reducer/v/0.7.0/verification/limits/) before starting.
+
+## Install in a virtual environment
+
+In the parent directory of your Lean project, install [v0.7.0](https://github.com/obartra/proof-reducer/releases/tag/v0.7.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+
+```sh
+python3 -m venv .venv &&
+. .venv/bin/activate &&
+git clone --branch v0.7.0 https://github.com/obartra/proof-reducer.git &&
+python3 -m pip install ./proof-reducer &&
+proof-reducer --help
+```
+
+## Optional review
+
+Replace `./project` with the path to the project and `Namespace.main` with the full theorem name. Choose an unused output directory.
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review
+```
+
+Open `./review/report.md` for the file, line range and reason for each proposed deletion. The same data is in `./review/report.json`. Only the original project has been checked.
+
+## Build the reduced project
+
+You can run trim directly. Replace the path and target with your own. The second command builds the result again, so you’ll need Lake and the matching Lean toolchain in your shell.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed &&
+(cd ./trimmed && lake build)
+```
+
+Keep `./trimmed.proof-reducer` on disk. Deleting it breaks the `./trimmed` symlink.
+
+Before publishing, copy the reduced source and project configuration into a clean directory and build it there. Share that copy with the relevant records. The state directory can contain private inputs and caches.
+
+[Recheck the result →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+## Example with Batteries
+
+This [example from the README](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) uses a fixed revision of Batteries and the theorem `List.headD_eq_head?`. Check the source before running it.
+
+```sh
+proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed
+```
+
+[Command reference →](https://obartra.github.io/proof-reducer/v/0.7.0/reference/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/extract/index.md
+
+# Extract a proof
+
+Pass one or more fully qualified theorem names. Each target adds its dependencies to the result.
+
+## Run
+
+Replace the path and names. Omit the second target for a single theorem. For a monorepo, add `--subdir lean` if the package is under `lean/`.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --target Namespace.other --out ./trimmed
+```
+
+## Check the result
+
+Look for `kernel tier passed`. Inspect `./trimmed.proof-reducer/report.json`. Keep the state directory and the output symlink together.
+
+## Next step
+
+To share the project, copy the files behind the symlink to a clean directory and build there. [Check a submission.](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/review/index.md
+
+# Find unused declarations
+
+Start with a report if you want to inspect candidates before changing any files.
+
+## Run
+
+A full report builds the baseline. Add `--fast` only after building the local checkout. Fast mode trusts existing compiled data.
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review
+```
+
+## Check the result
+
+Open `review/report.md` for names and source spans. Use `review/report.json` for automation. A candidate may still be needed by elaboration.
+
+## Next step
+
+[Test deletions in patch mode](https://obartra.github.io/proof-reducer/v/0.7.0/docs/patches/) or [restrict the search to private commands.](https://obartra.github.io/proof-reducer/v/0.7.0/docs/protect/)
+
+Reports default to `extract`. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Cleanup leaves documented declarations and modules for review. Extract uses mentions as labels only.
+
+Commit `.proof-reducer-keep` at the project root to protect names across runs. These entries combine with `--keep` and override includes.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/patches/index.md
+
+# Prepare patches
+
+Keep the original Lake configuration and package layout.
+
+## Run
+
+Start from a clean, committed checkout. Add a keep file if clients depend on other public declarations.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --emit-patches ./patches
+```
+
+## Check the result
+
+The complete series is applied to a private checkout and checked. A subset requires a fresh check. Review the diff and test downstream consumers before merging.
+
+## Next step
+
+Share the actual patch files behind the link. [See the SardMoreira example.](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/sardmoreira/)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review --profile cleanup
+```
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --emit-patches ./patches --include Namespace.helper
+```
+
+Patch output defaults to `cleanup`. Preview it with `report --profile cleanup`. Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. Cleanup sets aside names whose last component contains a statement word such as theorem, lemma or claim, and names with at most two letters. This is a naming pattern, not proof that code was generated, so skim each patch before applying it. Use `--include` with an exact name or module for other choices, or `--profile extract` for all eligible declarations. Use `--trim-imports` to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/protect/index.md
+
+# Protect public names
+
+Use a keep file for named entry points, or limit changes to private commands.
+
+## Run
+
+Put one fully qualified name per line in `keep.txt`. Blank lines and # comments are allowed. Unknown names stop the run.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt
+```
+
+## Check the result
+
+The listed names and their compiled dependencies are protected. For a wider restriction, replace the keep option with `--only internal`. This preserves public commands and the module layout.
+
+## Next step
+
+[Review what the checks cover](https://obartra.github.io/proof-reducer/v/0.7.0/verification/limits/) and build dependent packages separately.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/imports/index.md
+
+# Trim imports
+
+Check direct imports after selecting declarations.
+
+## Run
+
+Use the default planner. This option conflicts with `--slow` and `--only internal`.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --trim-imports
+```
+
+## Check the result
+
+Inspect `import_trimming` in the run report. The extra rebuild checks import order. The counts cover retained project files and exclude generated entry points.
+
+## Next step
+
+[Option details](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#trim-imports) · [Combine with patch mode](https://obartra.github.io/proof-reducer/v/0.7.0/docs/patches/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/configuration/index.md
+
+# Configuration
+
+Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to `--keep`.
+
+## Redundant imports
+
+Add `--trim-imports` to the default trim command to check redundant direct imports. The full project is checked after deletion. See the [command and restrictions](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#trim-imports).
+
+## Multiple theorems
+
+Repeat `--target` for each theorem. If the Lean package is in a subdirectory, pass its path with `--subdir`. For a Git URL, append `@` and the commit hash in hexadecimal.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --target Namespace.other --out ./both
+```
+
+Replace both example names with declarations in your project.
+
+## The keep file
+
+Write one fully qualified declaration name per line. Blank lines and comments beginning with `#` are allowed. The tool keeps each declaration and its compiled dependencies. An unknown name stops the run.
+
+```text
+# Replace these examples with existing names
+Namespace.publicLemma
+Namespace.publicDef
+```
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt
+```
+
+## Time, memory and disk
+
+The default time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py). The worker count and memory budget depend on your machine. The hard memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py).
+
+--jobs
+
+Limit concurrent workers.
+
+--memory-gib
+
+Set the memory budget in GiB.
+
+--max-seconds
+
+Bound the run time in seconds.
+
+--cache-dir
+
+Share a stable cache directory across runs.
+
+--max-run-bytes
+
+Limit the drop in free disk space, including writes by other processes.
+
+[Storage and shutdown rules ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#bounded-disk-use)
+
+## Interrupted runs
+
+Keep the entire `<out>.proof-reducer` directory, including `checkpoint.json`. Repeat the original command with `--resume` and the same `--out` path, even if the output symlink doesn’t exist yet. For the keep-file example, run
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt --resume
+```
+
+If you’ve changed the source, options or saved files, the checkpoint may no longer match. Start a new run in a different output directory.
+
+[Resource limits →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/limits/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/troubleshooting/index.md
+
+# Troubleshooting
+
+Check stderr first. A failure before initialization may leave no report.
+
+## Resume an interrupted run
+
+Keep the sibling state directory and checkpoint.json. Use the original command and version with the same arguments and output path, even if the symlink is missing.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --resume
+```
+
+## Output already exists
+
+If you are starting a different run, choose a new --out and a fresh patch path. Do not overwrite the original evidence.
+
+## Missing compiled targets
+
+Run lake build on a trusted local checkout before report --fast. For Git URLs, use a full report.
+
+## Disk or memory limit
+
+Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. [Review budgets.](https://obartra.github.io/proof-reducer/v/0.7.0/docs/configuration/)
+
+## Unsupported Lean version
+
+Compare lean-toolchain with the [supported pins](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/). Changing the pin changes the input you are checking.
+
+## No removals
+
+Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/automation/index.md
+
+# CI and agents
+
+Pin the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.
+
+## Choose a mode
+
+Use [cli.json](https://obartra.github.io/proof-reducer/v/0.7.0/reference/machine/#interface) for the argument contract. A fast report needs fresh compiled input. Use trim when acceptance matters. Reserve disk space and choose a new destination for each job.
+
+## Check a trim receipt
+
+Example for a fresh checkout. Replace the path and target in both commands. Require a zero exit and a matching receipt. This checks local job status only.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed &&
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+r = json.loads(Path("trimmed.proof-reducer/report.json").read_text())
+ok = (r.get("schema") == 1 and r.get("complete") is True
+      and r.get("target") == ["Namespace.main"]
+      and r.get("status") == "done" and r.get("gate_tier") == "kernel")
+raise SystemExit(0 if ok else 1)
+PYTHON
+```
+
+## Handle partial output
+
+Fail closed on missing files, unknown schema revisions and incomplete runs. Preserve stderr and the checkpoint. Never execute commands drawn from untrusted reports. [Exit codes](https://obartra.github.io/proof-reducer/v/0.7.0/reference/exit-codes/) · [Resume safely](https://obartra.github.io/proof-reducer/v/0.7.0/docs/troubleshooting/)
+
+## Review external work
+
+A JSON receipt is a claim by its producer. [Verify submissions independently.](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/docs/method/index.md
+
+# How trim works
+
+Start with the target’s transitive imports. Remove declarations in batches, restore failed edits and check the resulting project.
+
+## The original project
+
+Start with the [Batteries commit](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets) and the fully qualified theorem name. Before deleting anything, `trim` builds a private copy of the library and records the theorem’s elaborated type and defining module.
+
+Review the pinned source before running this command. Lake hooks can execute code.
+
+```sh
+proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed
+```
+
+## Following imports
+
+Starting from the module that defines the theorem, `trim` follows imports recursively. The modules it reaches, including the starting module, form the import closure .
+
+By default, `trim` drops the package’s source files outside that closure. The Batteries example kept 1 of 270 package modules. Patch mode keeps the original file layout.
+
+## Deleting declarations
+
+A single Lean definition can generate several declarations. Before deleting the definition, `trim` checks for references to those declarations in the code it intends to keep.
+
+Those references don’t capture every use of notation or an open namespace. If a batch of deletions breaks the build, `trim` splits the batch and retries smaller groups.
+
+## Checking the result
+
+The reduced project must build with exactly the planned edits. Lean’s kernel checks the [replay scope for the selected compiler](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/). The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on.
+
+In patch mode, `trim` also applies the full series to a clean checkout and checks that copy.
+
+[Method ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md)
+
+[Checks and exceptions →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/checks/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/index.md
+
+# CLI reference
+
+The supported integration surface is the command line and its output files. Python implementation modules are internal.
+
+## Commands
+
+[trim](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/) builds and checks a reduced project or a full patch series.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed
+```
+
+[report](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/) proposes deletions for inspection. No proposal has passed a deletion check.
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review
+```
+
+## Common options
+
+[--target](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#target) · [--keep](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#keep) · [--only](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#only) · [--resume](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#resume) · [--jobs](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#jobs) · [--memory-gib](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#memory-gib) · [--emit-patches](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#emit-patches) · [--trim-imports](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#trim-imports) · [--fast](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#fast)
+
+## Automation
+
+[Files and directories](https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/) · [report.json](https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/report-json/) · [Exit codes](https://obartra.github.io/proof-reducer/v/0.7.0/reference/exit-codes/) · [Machine-readable docs](https://obartra.github.io/proof-reducer/v/0.7.0/reference/machine/) · [CI and agents](https://obartra.github.io/proof-reducer/v/0.7.0/docs/automation/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/index.md
+
+# trim
+
+Build a reduced project or a checked patch series. The source checkout stays unchanged.
+
+## Usage
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed
+```
+
+Use a fresh output path. [Locate the output](https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/) · [Interpret exit codes](https://obartra.github.io/proof-reducer/v/0.7.0/reference/exit-codes/) · [Supported toolchains](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/)
+
+## project
+
+Required · string
+
+Local Lake checkout or Git URL with @ and a hexadecimal revision.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result
+```
+
+## --target
+
+Required · string · repeatable
+
+Fully qualified declaration to preserve. Repeat for multiple targets.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result
+```
+
+## --out
+
+Required · path
+
+Fresh destination. For report the default is a sibling named -report, or ./proof-reducer-report for Git inputs.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result
+```
+
+## --resume
+
+Optional · boolean
+
+Continue the same run with the same inputs, options and checkpoint.
+
+Default
+
+off
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --resume
+```
+
+## --profile
+
+Optional · extract | cleanup
+
+Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+
+Default
+
+cleanup for patches, extract otherwise
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup
+```
+
+## --include
+
+Optional · string · repeatable
+
+Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+
+Default
+
+none
+
+Requires
+
+[--profile](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#profile)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+```
+
+## --timings
+
+Optional · boolean
+
+Record CPU and sampled memory use by phase.
+
+Default
+
+off
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --timings
+```
+
+## --no-root-analysis
+
+Optional · boolean
+
+Disable the root collector for fast reports.
+
+Default
+
+off
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --no-root-analysis
+```
+
+## --jobs
+
+Optional · integer
+
+Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.
+
+Default
+
+machine-dependent
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --jobs 2
+```
+
+## --memory-gib
+
+Optional · integer
+
+Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.
+
+Default
+
+machine-dependent
+
+Range
+
+1 to 36
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --memory-gib 2
+```
+
+## --max-seconds
+
+Optional · integer
+
+Total wall time budget in seconds. Short runs can withdraw untested proposals.
+
+Default
+
+43,200
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --max-seconds 43200
+```
+
+## --baseline-seconds
+
+Optional · integer
+
+Cumulative baseline budget in seconds, up to six hours.
+
+Default
+
+21,600
+
+Range
+
+1 to 21600
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --baseline-seconds 21600
+```
+
+## --build-growth-bytes
+
+Optional · integer
+
+Estimated additional space for the build, in bytes.
+
+Default
+
+4,000,000,000
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000
+```
+
+## --max-run-bytes
+
+Optional · integer
+
+Limit the observed loss of free space on the volume, including concurrent writers.
+
+Default
+
+100,000,000,000
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --max-run-bytes 100000000000
+```
+
+## --cache-dir
+
+Optional · path
+
+Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.
+
+Default
+
+unset
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --cache-dir ./cache
+```
+
+## --erase-finished-scratch
+
+Optional · boolean
+
+Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.
+
+Default
+
+off
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --erase-finished-scratch
+```
+
+## --subdir
+
+Optional · string
+
+Path to the Lean package within the repository.
+
+Default
+
+package root
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --subdir lean
+```
+
+## --toolchain-dir
+
+Optional · path
+
+Directory for compiler installations.
+
+Default
+
+unset
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains
+```
+
+## --keep
+
+Optional · path · since v0.2.0
+
+UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.
+
+Default
+
+unset
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --keep ./keep.txt
+```
+
+## --only
+
+Optional · internal
+
+Restrict removal to private commands. Preserve the module layout and public declarations.
+
+Default
+
+unset
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#slow), [--trim-imports](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#trim-imports)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --only internal
+```
+
+## --merged
+
+Optional · boolean · since v0.3.0
+
+Combine compiled and source references in one plan. The default for trim.
+
+Default
+
+on
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#slow)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --merged
+```
+
+## --slow
+
+Optional · boolean
+
+Use the earlier sweep and source-reference passes.
+
+Default
+
+off
+
+Conflicts
+
+[--merged](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#merged), [--only](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#only), [--trim-imports](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#trim-imports)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --slow
+```
+
+## --baseline-from
+
+Optional · path
+
+Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.
+
+Default
+
+unset
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
+```
+
+## --stream-threshold
+
+Optional · integer
+
+Root-package module count above which analysis streams the dependency cone.
+
+Default
+
+64
+
+Range
+
+0 to unbounded
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --stream-threshold 64
+```
+
+## --trim-imports
+
+Optional · boolean · since v0.5.1
+
+Remove redundant ordinary imports after declaration selection. Recheck import order and run the kernel checks.
+
+Default
+
+off
+
+Conflicts
+
+[--only](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#only), [--slow](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/trim/#slow)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --trim-imports
+```
+
+## --emit-patches
+
+Optional · path · since v0.2.0
+
+Write patches for a clean Git checkout. The complete applied series is checked. Individual subsets carry no such guarantee.
+
+Default
+
+unset
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --emit-patches ./patches
+```
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/index.md
+
+# report
+
+List candidate deletions. A successful report does not establish that a deletion is safe.
+
+## Usage
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./review
+```
+
+Use a fresh output path. [Locate the output](https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/) · [Interpret exit codes](https://obartra.github.io/proof-reducer/v/0.7.0/reference/exit-codes/) · [Supported toolchains](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/)
+
+## Analysis modes
+
+The default report builds and checks the baseline. Use `--fast` on a local build to skip those checks. Neither mode verifies proposed deletions.
+
+```sh
+proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast
+```
+
+## project
+
+Required · string
+
+Local Lake checkout or Git URL with @ and a hexadecimal revision.
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result
+```
+
+## --target
+
+Required · string · repeatable
+
+Fully qualified declaration to preserve. Repeat for multiple targets.
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result
+```
+
+## --out
+
+Optional · path
+
+Fresh destination. For report the default is a sibling named -report, or ./proof-reducer-report for Git inputs.
+
+Default
+
+unset
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result
+```
+
+## --resume
+
+Optional · boolean
+
+Continue the same run with the same inputs, options and checkpoint.
+
+Default
+
+off
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --resume
+```
+
+## --profile
+
+Optional · extract | cleanup
+
+Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+
+Default
+
+extract
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup
+```
+
+## --include
+
+Optional · string · repeatable
+
+Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+
+Default
+
+none
+
+Requires
+
+[--profile](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#profile)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+```
+
+## --timings
+
+Optional · boolean
+
+Record CPU and sampled memory use by phase.
+
+Default
+
+off
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --timings
+```
+
+## --aggressive
+
+Optional · boolean · experimental
+
+Experimental public API proposals for fast reports only.
+
+Default
+
+off
+
+Requires
+
+[--fast](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#fast)
+
+Conflicts
+
+[--only](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#only)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --fast --aggressive
+```
+
+## --analysis-batch-commit
+
+Optional · boolean · experimental
+
+Experimental ingestion in complete batches during fast analysis.
+
+Default
+
+off
+
+Requires
+
+[--fast](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#fast)
+
+Conflicts
+
+[--root-analysis](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#root-analysis)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --fast --analysis-batch-commit
+```
+
+## --root-analysis
+
+Optional · boolean · since v0.4.0
+
+Analyze root-package metadata. Enabled for fast reports unless batch commit is selected.
+
+Default
+
+automatic
+
+Requires
+
+[--fast](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#fast)
+
+Conflicts
+
+[--no-root-analysis](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#no-root-analysis), [--analysis-batch-commit](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#analysis-batch-commit)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --fast --root-analysis
+```
+
+## --no-root-analysis
+
+Optional · boolean
+
+Disable the root collector for fast reports.
+
+Default
+
+off
+
+Conflicts
+
+[--root-analysis](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#root-analysis)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --no-root-analysis
+```
+
+## --jobs
+
+Optional · integer
+
+Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.
+
+Default
+
+machine-dependent
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --jobs 2
+```
+
+## --memory-gib
+
+Optional · integer
+
+Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.
+
+Default
+
+machine-dependent
+
+Range
+
+1 to 36
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --memory-gib 2
+```
+
+## --max-seconds
+
+Optional · integer
+
+Total wall time budget in seconds. Short runs can withdraw untested proposals.
+
+Default
+
+43,200
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --max-seconds 43200
+```
+
+## --baseline-seconds
+
+Optional · integer
+
+Cumulative baseline budget in seconds, up to six hours.
+
+Default
+
+21,600
+
+Range
+
+1 to 21600
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --baseline-seconds 21600
+```
+
+## --build-growth-bytes
+
+Optional · integer
+
+Estimated additional space for the build, in bytes.
+
+Default
+
+4,000,000,000
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000
+```
+
+## --max-run-bytes
+
+Optional · integer
+
+Limit the observed loss of free space on the volume, including concurrent writers.
+
+Default
+
+100,000,000,000
+
+Range
+
+1 to unbounded
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --max-run-bytes 100000000000
+```
+
+## --cache-dir
+
+Optional · path
+
+Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.
+
+Default
+
+unset
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --cache-dir ./cache
+```
+
+## --erase-finished-scratch
+
+Optional · boolean
+
+Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.
+
+Default
+
+off
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --erase-finished-scratch
+```
+
+## --subdir
+
+Optional · string
+
+Path to the Lean package within the repository.
+
+Default
+
+package root
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --subdir lean
+```
+
+## --toolchain-dir
+
+Optional · path
+
+Directory for compiler installations.
+
+Default
+
+unset
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains
+```
+
+## --keep
+
+Optional · path · since v0.2.0
+
+UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.
+
+Default
+
+unset
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --keep ./keep.txt
+```
+
+## --only
+
+Optional · internal
+
+Restrict removal to private commands. Preserve the module layout and public declarations.
+
+Default
+
+unset
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#slow), [--aggressive](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#aggressive)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --only internal
+```
+
+## --merged
+
+Optional · boolean · since v0.3.0
+
+Combine compiled and source references in one plan. The default for trim.
+
+Default
+
+off
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#slow)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --merged
+```
+
+## --slow
+
+Optional · boolean
+
+Use the earlier sweep and source-reference passes.
+
+Default
+
+off
+
+Conflicts
+
+[--merged](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#merged), [--only](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#only), [--fast](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#fast)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --slow
+```
+
+## --baseline-from
+
+Optional · path
+
+Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.
+
+Default
+
+unset
+
+Conflicts
+
+[--fast](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#fast)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
+```
+
+## --stream-threshold
+
+Optional · integer
+
+Root-package module count above which analysis streams the dependency cone.
+
+Default
+
+64
+
+Range
+
+0 to unbounded
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --stream-threshold 64
+```
+
+## --fast
+
+Optional · boolean · since v0.3.0
+
+Analyze an already compiled local checkout. Skips source build, freshness checks and kernel replay.
+
+Default
+
+off
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#slow), [--baseline-from](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#baseline-from)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --fast
+```
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/index.md
+
+# Files and directories
+
+Choose a new output path. Preserve its sibling state directory when moving or resuming a run.
+
+## trim --out ./trimmed
+
+`./trimmed` points into `./trimmed.proof-reducer/`. The sibling directory holds checkpoint.json, report.md, report.json and provenance-map.json. It can contain private inputs, caches and absolute paths.
+
+## report --out ./review
+
+Read `./review/report.json` for candidate details or `./review/report.md` for the human-readable list. The internal state receipt may lack these review fields.
+
+## --emit-patches ./patches
+
+The patch path links into run state. Distribute the patch files and summary together. Check the complete series against the original commit.
+
+## Publishing
+
+Copy the reduced project behind its link and rebuild it in isolation. Inspect records before sharing. [Report field reference](https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/report-json/) · [Resume a run](https://obartra.github.io/proof-reducer/v/0.7.0/docs/troubleshooting/#resume)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/report-json/index.md
+
+# report.json
+
+Schema 1 · Use the receipt for the requested mode. The examples below show selected fields from synthetic runs.
+
+## Example receipts
+
+[trim schema](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/trim.json)
+
+```json
+{
+  "schema": 1,
+  "complete": true,
+  "status": "done",
+  "target": [
+    "Namespace.main"
+  ],
+  "gate_tier": "kernel"
+}
+```
+
+[report schema](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/report.json)
+
+```json
+{
+  "schema": 1,
+  "complete": true,
+  "status": "done",
+  "target": [
+    "Namespace.main"
+  ],
+  "gate_tier": null,
+  "mode": "report",
+  "baseline_gate_tier": "kernel",
+  "proposal_gate_tier": null,
+  "removable_commands": 0,
+  "removable_declarations": []
+}
+```
+
+[fast schema](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/fast.json)
+
+```json
+{
+  "schema": 1,
+  "complete": true,
+  "status": "done",
+  "target": [
+    "Namespace.main"
+  ],
+  "gate_tier": null,
+  "mode": "report --fast",
+  "baseline_gate_tier": null,
+  "proposal_gate_tier": null,
+  "removable_commands": 0,
+  "removable_declarations": []
+}
+```
+
+[stopped schema](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/stopped.json)
+
+```json
+{
+  "schema": 1,
+  "complete": false,
+  "status": "stopped",
+  "target": [
+    "Namespace.main"
+  ],
+  "gate_tier": null,
+  "error": "Example run interrupted"
+}
+```
+
+## schema
+
+integer
+
+Format revision. Reject unknown revisions before consuming fields.
+
+## complete
+
+boolean
+
+Completion of the requested mode. A completed report still contains proposals.
+
+## status
+
+string
+
+Last recorded phase. A finished run records done. A handled pipeline failure records stopped.
+
+## error
+
+string or null
+
+Failure detail if available. A failure before pipeline creation may leave no receipt.
+
+## target
+
+array
+
+Requested declaration names. Match these to the intended input.
+
+## toolchain
+
+string or null
+
+Compiler pin, if resolved.
+
+## gate_tier
+
+string or null
+
+Final output tier. A successful trim records kernel. Reports have no final tier.
+
+## gate_policy
+
+string or null
+
+Identity policy recorded for the result, when available.
+
+## baseline_gate_tier
+
+string or null
+
+Checks on the starting project only. Null on fast reports.
+
+## proposal_gate_tier
+
+null
+
+Proposals are unverified, even after a successful baseline.
+
+## mode
+
+string
+
+Report variant. A trim receipt need not carry this field.
+
+## removable_commands
+
+integer
+
+Count of proposed source commands.
+
+## declaration_count
+
+integer
+
+Names associated with proposed commands. A command may introduce several names.
+
+## removable_declarations
+
+array
+
+Candidate rows with file, module, line_start, line_end, names, kind, reason and status.
+
+## passes
+
+array
+
+Per-pass measurements and checks. A successful pass alone does not certify the final output.
+
+## wall_seconds
+
+number
+
+Elapsed seconds since this run started.
+
+## peak_rss_bytes
+
+number or null
+
+Peak resident memory, in bytes.
+
+## peak_memory_footprint_bytes
+
+number or null
+
+Footprint measurement when available on macOS.
+
+## memory_footprint_metric
+
+string
+
+Platform-specific measurement used for committed memory.
+
+## baseline_mode
+
+string
+
+How the initial project was prepared or why it was skipped.
+
+## resume_command
+
+string
+
+Suggested invocation. Inspect it as data and reconstruct arguments from trusted inputs.
+
+## provenance_map_path
+
+string
+
+Local provenance record. Paths can contain private information.
+
+## storage
+
+object
+
+Volume budget, shared cache and scratch cleanup information.
+
+## patches
+
+object
+
+Applied patch summary when patch output exists.
+
+## import_trimming
+
+object
+
+Import counts in retained files when import trimming ran.
+
+## only
+
+string or null
+
+The selected command restriction, if any.
+
+## category_counts
+
+object
+
+Proposed commands grouped by source category.
+
+## removal_categories
+
+object
+
+Category summary from the merged candidate, when emitted.
+
+## input_edited
+
+boolean
+
+Report mode leaves the source checkout unchanged.
+
+## metadata_freshness
+
+string
+
+Compiled-input freshness limitation for merged reports.
+
+## no_project_build_or_gate
+
+boolean
+
+True for a fast report.
+
+## limitation
+
+string
+
+Interpretation limits recorded alongside the candidate list.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/exit-codes/index.md
+
+# Exit codes
+
+Interpret the process result together with the requested command and its receipt.
+
+## 0 · Completed
+
+For trim, check the target list, status, completion and gate tier in the fresh receipt. For report, success means the candidate list was written.
+
+## 1 · Run failure
+
+Handled build, resource and validation failures print details on stderr. If the pipeline initialized, inspect the stopped receipt.
+
+## 2 · Invalid invocation
+
+Check required arguments, numeric ranges and conflicting flags. [Review command syntax.](https://obartra.github.io/proof-reducer/v/0.7.0/reference/)
+
+## Other termination
+
+Treat any other exit, signal, missing receipt or malformed JSON as unknown. Never reuse an earlier success.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/index.md
+
+# Supported Lean versions
+
+Use the exact version listed in your project’s `lean-toolchain` file. A release candidate and the final release count as different versions.
+
+## Finding your version
+
+Run this in the root of your Lean project.
+
+```text
+cat lean-toolchain
+```
+
+For example, `leanprover/lean4:v[4.36.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands)` selects the exact version after the `v`. If your version isn’t listed below, the tool stops before copying or building the project.
+
+## Version table
+
+`report` and `trim` support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository.
+
+| Lean | Channel | Stock replay | Comparator test |
+| --- | --- | --- | --- |
+| [4.33.0-rc2](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Candidate | Root modules | None listed |
+| [4.33.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Stable | Root modules | None listed |
+| [4.33.1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Stable | Root modules | None listed |
+| [4.34.1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Stable | Root modules | [Passes](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) |
+| [4.35.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) |
+| [4.36.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Stable | Target export | None listed |
+| [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) | Candidate | Target export | None listed |
+
+Root modules.  Lean checks declarations in the selected project modules. It loads dependencies as context without replaying every import.
+
+Target export.  Lean checks the exported target declarations and the dependencies included in that export. Other declarations in those modules may be absent.
+
+For the full import closure, [run a separate fresh replay](https://obartra.github.io/proof-reducer/v/0.7.0/verification/) for each target module.
+
+[Compiler specifications ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/adapter.py) · [Gate tiers ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md)
+
+## What to include with a proof
+
+Include the exact compiler and dependency revisions along with the original statements. To claim full tier, include the passing Comparator result for your own challenge.
+
+[Check the result →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/reference/machine/index.md
+
+# Machine-readable docs
+
+Fetch a versioned manifest for reproducible integrations. Each page also has a Markdown sibling at index.md.
+
+## Discovery
+
+[llms.txt](https://obartra.github.io/proof-reducer/v/0.7.0/llms.txt) · [llms-full.txt](https://obartra.github.io/proof-reducer/v/0.7.0/llms-full.txt) · [versions.json](https://obartra.github.io/proof-reducer/v/0.7.0/versions.json) · [sitemap.xml](https://obartra.github.io/proof-reducer/v/0.7.0/sitemap.xml)
+
+## CLI metadata
+
+[cli.json](https://obartra.github.io/proof-reducer/v/0.7.0/cli.json) lists supported options by command, effective defaults, types, requirements, conflicts and examples. [examples.json](https://obartra.github.io/proof-reducer/v/0.7.0/examples.json) contains invocations checked by the parser.
+
+## JSON Schema
+
+[trim](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/trim.json) · [report](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/report.json) · [fast](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/fast.json) · [stopped](https://obartra.github.io/proof-reducer/v/0.7.0/schemas/stopped.json)
+
+These schemas validate the core fields of schema 1. Additional fields are allowed. Passing validation alone proves nothing about the input or the proof. [Field definitions.](https://obartra.github.io/proof-reducer/v/0.7.0/reference/outputs/report-json/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/index.md
+
+# Benchmarks
+
+These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used `cleanup`. The other three runs used `extract`.
+
+## Tokens removed
+
+### NFWeakPartition `cleanup`
+
+6.60%  1,004,244 of 15,206,059 tokens   10,874 declarations   
+
+`LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP`
+
+`NFChoice.Foundation.NFStandard.NF_proves_not_WPP`
+
+`NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF`
+
+`NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent`
+
+`NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF`
+
+`NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent`
+
+[Checks and exact command](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/nfweakpartition/) · [Report accuracy](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/accuracy/)
+
+### Batteries
+
+35.0%  2,700 of 7,719 tokens   46 commands   
+
+`List.headD_eq_head?` · for this theorem only
+
+### SardMoreira
+
+12.6%  5,070 of 40,239 tokens   69 commands   
+
+`dimH_image_le_sardMoreiraBound_of_finrank_le` · for this theorem only
+
+### zeta23
+
+10.6%  116,262 of 1,101,088 tokens   793 commands   
+
+### 50 targets · includes Lemma R tightness and weaker forms of B to E
+
+`two_thirds_on_critical_line`
+
+`two_thirds_on_critical_line_cumulative`
+
+`two_thirds_simple_on_critical_line`
+
+`two_thirds_simple_on_critical_line_cumulative`
+
+`five_sixths_distinct`
+
+`five_sixths_distinct_cumulative`
+
+`montgomery_taylor_on_critical_line`
+
+`montgomery_taylor_simple_on_critical_line_mult`
+
+`montgomery_taylor_simple_on_critical_line_mult_cumulative`
+
+`montgomery_taylor_distinct_mult`
+
+`montgomery_taylor_distinct_mult_cumulative`
+
+`dirichlet_two_thirds_on_critical_line`
+
+`dirichlet_two_thirds_simple_on_critical_line`
+
+`dirichlet_five_sixths_distinct`
+
+`dirichlet_montgomery_taylor_on_critical_line`
+
+`dirichlet_montgomery_taylor_simple_on_critical_line_mult`
+
+`dirichlet_montgomery_taylor_distinct_mult`
+
+`xiPrime_zeros_in_open_critical_strip`
+
+`xiPrime_over_xi_re_pos`
+
+`xiPrime_simple_zeros_on_critical_line`
+
+`xiPrime_simple_zeros_on_critical_line_cumulative`
+
+`xiPrime_simple_zeros_on_critical_line_quartic`
+
+`xiPrime_simple_zeros_on_critical_line_quartic_cumulative`
+
+`Zeta23.thmB₀`
+
+`Zeta23.thmB₀_cumulative`
+
+`Zeta23.thmC₀`
+
+`Zeta23.thmC₀_cumulative`
+
+`Zeta23.thmB₀_Nsimple`
+
+`Zeta23.PairCeiling.lawN256_rows`
+
+`Zeta23.PairCeiling.ceiling_law256`
+
+`Zeta23.PairCeiling.ceiling_law256_decimal`
+
+`Zeta23.PairCeiling.LawN256_check`
+
+`Zeta23.PairCeiling.ceiling_nearCUE`
+
+`Zeta23.PairCeiling.ceiling_signed`
+
+`Zeta23.PairCeiling.ceiling_nearCUE_signed`
+
+`Zeta23.PairCeiling.ceiling_law256_signed`
+
+`Zeta23.PairCeiling.D1_nonneg_of_edgeNonneg`
+
+`Zeta23.PairCeiling.LawN256_edge`
+
+`Zeta23.PairCeiling.ceiling_stability`
+
+`Zeta23.ThmD.thmD₀_simple`
+
+`Zeta23.ThmD.thmD₀_dist`
+
+`Zeta23.ThmD.thmD₀_simple_cumulative`
+
+`Zeta23.ThmD.thmD₀_dist_cumulative`
+
+`Zeta23.ThmDE.thmE_D₀_simple`
+
+`Zeta23.ThmDE.thmE_D₀_dist`
+
+`Zeta23.ThmE.thmE_B₀`
+
+`Zeta23.ThmE.thmE_C₀`
+
+`Zeta23.half_simple_on_critical_line`
+
+`Zeta23.three_quarters_distinct`
+
+`Zeta23.ZeroSide.TightMult.lemmaR_tight`
+
+17 Solution, 6 ξ′, 11 PairCeiling, Lemma R tightness and 15 related forms of B to E.[Reduced project, checks and command](https://github.com/obartra/proof-reducer/blob/main/docs/ZETA23.md)
+
+Batteries and SardMoreira · [Token counts](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md) · [Source commands removed](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.1.md) · [Kernel checks](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.0.md)
+
+For the 50-target zeta23 `extract`, peak RSS was 26.88 GiB and peak memory footprint was 30.93 GiB. This single run reused compiled inputs. Both fresh replays passed. This extract retains the weaker forms of B to E and the independent tightness result `lemmaR_tight`.
+
+Each percentage counts deletions within the target modules and their imports in the same package. It excludes whole modules removed during extraction and external dependencies. The [token counter](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#leanlean-token-metric-and-scopes) skips comments, docstrings and imports.
+
+An earlier test on 17 targets found [3 more names](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md) that could be removed from zeta23.
+
+[How the SardMoreira counts differ →](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/sardmoreira/)
+
+## Historical results
+
+These historical `extract` runs predate the profile flag. Each [result ID](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md) identifies an earlier run. Where an ID appears twice, the rows describe different parts of the same run.
+
+[R006](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#weak-and-failed-results) is an upper bound. [R007](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#weak-and-failed-results) checked rebuilt modules, but baseline replay remained incomplete. The [original archive checkpoints](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#results) were retired. Experimental folding falls outside `trim`.
+
+### R001 · Nonvanishing package → import closure
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[189,309 → 2,924](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[27,659,537 → 441,096](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[437,103,926 → 5,842,590](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R001-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R001 · Nonvanishing closure declarations
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[2,924 → 2,924](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[441,096 → 338,757](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[5,842,590 → 4,268,818](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R001-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R002 · Readable GRH closure declarations
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[803 → 803](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[299,902 → 298,537](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[4,512,645 → 4,492,258](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R002-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R003 · zeta23 package → import closure
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[323 → 190](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[80,911 → 48,950](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[1,151,257 → 677,650](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R003-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R003 · zeta23 closure declarations
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[190 → 190](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[48,950 → 43,809](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[677,650 → 605,192](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R003-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R004 · DeepMind package → import closure
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[7,479 → 67](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[4,809,582 → 17,705](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[63,035,047 → 205,365](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R004-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R004 · DeepMind closure declarations
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[67 → 67](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[17,705 → 17,705](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[205,365 → 205,365](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R004-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R005 · Batteries package → import closure
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[270 → 1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[20,548 → 495](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[229,700 → 7,719](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R005-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R005 · Batteries closure declarations
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[1 → 1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[495 → 453](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[7,719 → 7,010](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R005-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R006 · RH archive outside source-constant cone
+
+[measurement only · upper bound](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[17,777 modules](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[1,271,622 outside-cone lines](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[19,809,807 / 237,123,043 (8.35%)](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R006-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R007 · RH archive A005 root-package component
+
+[rebuilt-kernel · not kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[−71](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[−4,534](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[−74,838](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R007-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R008 · Nonvanishing closure Stage 2, after R001
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[2,924 → 2,924](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[338,757 → 338,452](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[4,268,818 → 4,251,027](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R008-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R009 · GRH closure Stage 2, after R002
+
+[kernel](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[803 → 803](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[298,537 → 298,503](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[4,492,258 → 4,485,418](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R009-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R010 · SardMoreira whole-package patches
+
+[kernel · 68 commands, 2 patches](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[23 → 23](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[3,823 → 3,247](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[43,385 → 36,148](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R010-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R010 · SardMoreira closure within the same patches
+
+[kernel · same 68 commands, 2 patches](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[19 → 19](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[3,513 → 3,128](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[40,239 → 35,374](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R010-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+### R011 · Community RH baseline
+
+[failed baseline · no patches](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Files
+
+[unavailable](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Lines
+
+[unavailable](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+Tokens
+
+[unavailable](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md)
+
+[Download evidence ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R011-evidence.tar.gz) · [Source pins ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets)
+
+## Evidence archives
+
+Each archive contains the run specification and sanitized records. Check its SHA-256 against the [asset registry](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/results/registry.json). To replay the proof you’ll need to rebuild from the original inputs, where those are still available.
+
+[Timing conditions and limitations ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/PERFORMANCE.md) · [Tests for missed deletions ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RECALL.md)
+
+[Verify a result →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/nfweakpartition/index.md
+
+# NFWeakPartition
+
+Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.
+
+## Six targets
+
+`LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP`
+
+`NFChoice.Foundation.NFStandard.NF_proves_not_WPP`
+
+`NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF`
+
+`NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent`
+
+`NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF`
+
+`NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent`
+
+The submission theorem, the foundation result and four equivalences were all preserved.
+
+## What changed
+
+The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 307 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.
+
+Across the selected package, tokens fell from 15,207,028 to 14,202,784 and counted lines from 1,806,858 to 1,708,178. This excludes other LeanPool projects.
+
+## Verification
+
+The original, the reduced project and a clean copy with the patches applied passed kernel checks. Each also passed fresh replay for all three target modules, nine checks in total. The submission theorem’s replay covered 3,161 modules.
+
+## Fresh replay
+
+Each cell gives the number of modules, the declarations eligible for replay and the elapsed seconds for one successful stock leanchecker --fresh run. The three import closures overlap.
+
+| Target module | Original | Reduced | Applied patches |
+| --- | --- | --- | --- |
+| Equivalence | 2,493 · 237,862 · 75.1 s | 2,493 · 237,862 · 73.8 s | 2,493 · 237,862 · 74.1 s |
+| NotWPP | 3,159 · 344,211 · 89.1 s | 3,159 · 325,655 · 87.9 s | 3,159 · 325,655 · 87.8 s |
+| Submission | 3,161 · 344,219 · 89.2 s | 3,161 · 325,663 · 87.8 s | 3,161 · 325,663 · 87.6 s |
+
+## Single build observations
+
+With one worker, compiled dependencies and no compiled project modules, `lake build LeanPool` took 1,458.1 seconds on the original and 1,264.2 seconds after applying the patches. Each build ran once.
+
+## Reproduce the cleanup
+
+Use proof-reducer v0.6.0 with Lean 4.36.0. The `keep.txt` file protects only the entry point `main`. Dropping all 12 manual entries for mutual blocks left the same 10,874 names, with none added or lost. Set `SDK` to the Lean installation directory. Start in an empty directory. Only local paths have been replaced in the command. The sparse checkout excludes the challenge stub.
+
+```sh
+git clone --no-checkout https://github.com/leanpool/lean-pool.git lean-pool
+git -C lean-pool sparse-checkout set --no-cone '/*' '!/LeanPool/*' '/LeanPool/NFWeakPartition.lean' '/LeanPool/NFWeakPartition/' '!/LeanPool/NFWeakPartition/Challenge.lean'
+git -C lean-pool checkout --detach 29f0f1ef24a2f179d87623622d46b81804752e74
+printf '%s\n' main > keep.txt
+proof-reducer trim ./lean-pool \
+  --out ./reduced \
+  --emit-patches ./patches \
+  --max-seconds 14400 \
+  --baseline-seconds 7200 \
+  --max-run-bytes 100000000000 \
+  --build-growth-bytes 16000000000 \
+  --merged \
+  --keep ./keep.txt \
+  --timings \
+  --profile cleanup \
+  --jobs 1 \
+  --memory-gib 24 \
+  --toolchain-dir "$SDK" \
+  --cache-dir ./cache \
+  --target LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP \
+  --target NFChoice.Foundation.NFStandard.NF_proves_not_WPP \
+  --target NFChoice.Foundation.NFStandard.models_NF_iff_literalHailperinNF \
+  --target NFChoice.Foundation.NFStandard.nf_literalHailperin_deductivelyEquivalent \
+  --target NFChoice.Foundation.NFStandard.models_NF_iff_HailperinNF \
+  --target NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent
+```
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/accuracy/index.md
+
+# Report accuracy
+
+A report lists possible deletions. Only a successful trim verifies a specific selection for the chosen targets.
+
+## How to read the numbers
+
+Precision is the share of proposed command spans accepted by trim. A missed removal is an accepted span absent from the report. Compare the same targets, revision and profile. Neither measure detects a deletion both paths missed.
+
+## PolylogIntegrals · extract
+
+For all sixteen identities, including both forms of A006, trim accepted all seven proposals and found no additional spans. This describes one run.
+
+## HopfProblem · extract
+
+Unverified proposals only.  The report proposed 29 commands across 17 files for these three targets:
+
+`Mathoverflow1973.mathoverflow_1973`
+
+`Mathoverflow1973.SixSphereComplexAtlas.exists_complex_analytic_atlas`
+
+`Mathoverflow1973.SixSphereComplexAtlas.exists_complex_atlas`
+
+The original proof replay stopped at a memory safeguard before any candidate could be verified. Accepted removals, precision and savings are unknown. This example is excluded from savings comparisons.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/sardmoreira/index.md
+
+# SardMoreira patches
+
+Some of the `extract` patches touched files outside the target’s import closure. Counting the entire package therefore gives a larger reduction than counting the closure alone.
+
+## The target
+
+The figures are for this theorem only . This run kept the following theorem from urkud/SardMoreira . The patches left every file in place and preserved the Lake configuration.
+
+```text
+dimH_image_le_sardMoreiraBound_of_finrank_le
+```
+
+[Source 2786449d](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#pins-and-targets) · [Lean 4.36.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json)
+
+## Why the counts differ
+
+The first row covers files reachable from the theorem’s module. The second covers the entire package.
+
+| Scope | Files | Before | After |
+| --- | --- | --- | --- |
+| Closure | [19](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) | [40,239](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) | [35,169](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) |
+| Package | [23](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) | [43,385](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) | [35,943](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) |
+
+The patches removed [5,070](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#sardmoreira-scope-reconciliation) tokens from the import closure and [7,442](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#sardmoreira-scope-reconciliation) across the package. The remaining [2,372](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#sardmoreira-scope-reconciliation) came from `ConstantRank.lean`, `MeasureNNReal.lean` and `Unused.lean`.
+
+The [original count](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) predates the current definition checks. A [later run](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.0.md) applied the patches, passed the updated checks and reproduced the savings.
+
+## The earlier R010 result
+
+The later run removed one more lemma from `ContDiff.lean` than [R010](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#sardmoreira-scope-reconciliation) did. Its output therefore contains [205](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#sardmoreira-scope-reconciliation) fewer tokens than the earlier result.
+
+[Download R010-evidence.tar.gz ↗](https://github.com/obartra/proof-reducer/releases/download/v0.2.0/R010-evidence.tar.gz)
+
+```text
+shasum -a 256 R010-evidence.tar.gz
+```
+
+Compare the output with the [registry digest](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/results/registry.json). A match confirms the archive bytes only. If the digest differs, stop.
+
+```text
+afc6d114193109dd3e3dda632cf99fe8105dbe57c715d54f1a216264650ab40a
+```
+
+## Cite a result
+
+For the figures in the table, cite the [token counts](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) and the [verification record](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/v051-import-results.json) together.
+
+Using `extract` in urkud/SardMoreira at [2786449d](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#sardmoreira-scope-reconciliation) (Lean [4.36.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json)), the target `dimH_image_le_sardMoreiraBound_of_finrank_le` retained [35,169](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) tokens in its closure. The entire package retained [35,943](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/evidence/unattended-sard-source-scope-metrics.json) tokens.
+
+For the earlier patch series, cite [R010](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/RESULTS.md#sardmoreira-scope-reconciliation) in the [v0.2.0 evidence release](https://github.com/obartra/proof-reducer/releases/tag/v0.2.0).
+
+[All benchmarks →](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/comparison/index.md
+
+# Comparing Lean tools
+
+A lemma can be useful elsewhere in a library and still be unnecessary for a particular theorem. The tools below differ in which uses they count.
+
+## Unused declarations
+
+`#show_unused` inspects the current file. `leaner` can identify candidates and propose edits. `proof-reducer report` starts from the theorems you name and looks for declarations you could remove while keeping those proofs.
+
+## Batteries and zeta23
+
+`trim` checks the final project or complete patch series. In the [historical comparison](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/COMPARISON.md), leaner’s deletion output failed to build on both tested inputs. The diagnostic from `#show_unused` was read-only.
+
+For `extract`, the fractions show how many of the constant names removed by proof-reducer [v0.1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/COMPARISON.md) each tool also flagged. One source command can define several constants.
+
+| Corpus | Tool | Overlap |
+| --- | --- | --- |
+| Batteries | leaner | [5 / 13](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/COMPARISON.md) |
+| Batteries | #show_unused | [13 / 13](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/COMPARISON.md) |
+| zeta23 | leaner | [459 / 495](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/COMPARISON.md) |
+| zeta23 | #show_unused | [0 / 495](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/COMPARISON.md) |
+
+In zeta23, `#show_unused` examined only `Solution`, which contained the wrappers. The unused declarations were in imported modules.
+
+## Verify a submission
+
+Lean’s `leanchecker` replays compiled declarations. Comparator tests a solution against a trusted challenge under a configured policy. Neither step searches for source deletions.
+
+[Verify a result →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/performance/index.md
+
+# Performance
+
+Plan for the build and final checks, even when the candidate list is short.
+
+## Measured runs
+
+Batteries took about 28 minutes including maintenance. A warm zeta23 trim took about an hour on v0.4.1. These runs used different conditions. [Timings and methodology](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/PERFORMANCE.md)
+
+## Before a large run
+
+One 50-target zeta23 `extract` run with compiled inputs peaked at 26.88 GiB RSS and 30.93 GiB memory footprint. [See target scope and checks.](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/) Cache misses can trigger substantial source builds. [Set resource limits.](https://obartra.github.io/proof-reducer/v/0.7.0/docs/configuration/)
+
+## Analysis only
+
+For a compiled checkout, [report --fast](https://obartra.github.io/proof-reducer/v/0.7.0/reference/cli/report/#fast) skips the build and gate. Its runtime is not comparable to a verified trim.
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/verification/index.md
+
+# Verify a result
+
+You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves.
+
+Don’t build an untrusted submission.  Lake hooks can run arbitrary code. First follow [Comparator’s isolation requirements](https://github.com/leanprover/comparator#readme) in a clean environment.
+
+## Start with the original commit
+
+Check out the original project from a source you trust. Compare its theorem names, Lean version and dependency revisions with the supplied report. If you received patches, apply the entire series to a clean checkout of that commit.
+
+## Build and replay
+
+For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace `MyProject.Main` with the module containing your target. Repeat for each target module.
+
+```sh
+lake build &&
+lake env leanchecker -v --fresh MyProject.Main
+```
+
+Stop if either command fails. The bundled [leanchecker](https://github.com/leanprover/lean4checker#readme) replays declarations and imports in a fresh environment. Look for `replaying MyProject.Main with --fresh` and a zero exit status. This additional check covers the module and its transitive imports. Stock Lean skips unsafe and partial declarations. The [replay performed by trim](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/adapter.py) depends on the compiler version. See [which versions check root modules and which check target exports](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/).
+
+## Inspect the axioms
+
+Save the following as `Audit.lean` in the disposable copy, replacing the example names. Run `lake env lean Audit.lean`.
+
+```lean
+import MyProject.Main
+#print axioms Namespace.main
+```
+
+Reject any axiom outside `propext`, `Classical.choice` and `Quot.sound`. Check every target.
+
+## Compare the statements
+
+Follow the [Comparator setup and trust requirements ↗](https://github.com/leanprover/comparator#readme). Use your independent statement for `Challenge` and the reduced proof for `Solution`. Choose the theorem names and allowed axioms yourself. Check that Comparator supports the toolchain.
+
+Without a passing comparison, you can’t confirm a full-tier result. Even a pass leaves the source inventory, module ownership and definition hashes to check separately.
+
+## Run records
+
+Check the input and output files against the manifests. The report should identify the compiler revision and the version of the gate policy, and give a result for each target.
+
+The [current release](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) has no `certify` command or statement-only export. Supply your own trusted Comparator challenge.
+
+[Read the guarantees →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/checks/)[Gate source ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/verification/checks/index.md
+
+# Guarantees
+
+At kernel tier, `trim` preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.
+
+[Gate revision 6 ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) [Supported Lean pins →](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/)
+
+## Fresh build
+
+Before editing, `trim` records the source, compiler, dependency revisions and theorem types. It builds the reduced project with `lake build` and checks the changes against the planned edits. Compiled records it can’t classify must match exactly.
+
+## Kernel replay
+
+In v0.6.0, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the [exact pins and replay scope](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/). To check all transitive imports, [run a fresh replay](https://obartra.github.io/proof-reducer/v/0.7.0/verification/) for each target module.
+
+## Axiom audit
+
+Only `propext`, `Classical.choice` and `Quot.sound` are allowed. Even an indirect use of `sorryAx` causes `trim` to fail.
+
+## Exact statements
+
+The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. `trim` compares the types after elaboration.
+
+## Definition identity
+
+For each target, `trim` compares hashes of the types and bodies of the data definitions it uses, including computational helpers. This comparison covers the project’s own package. It excludes the bodies of definitions in pinned dependencies.
+
+An auxiliary proof may change or disappear. Lean’s kernel must establish that its type is a proposition in each project where it occurs. The target statements must still agree exactly.
+
+## Reports, patches and Comparator
+
+In patch mode, `trim` applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself.
+
+`report` checks the original project only. `report --fast` skips that check too.
+
+The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The [4.34.1 and 4.35.0 fixtures](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) demonstrate the setup.
+
+A successful run gives no guarantee of minimality.
+
+[Verify a result →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)[Limits and memory](https://obartra.github.io/proof-reducer/v/0.7.0/verification/limits/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/verification/limits/index.md
+
+# Limits
+
+A proof by `simp` can depend on a lemma whose name never appears in the source. `trim` follows the elaborated proof term. It won’t rewrite the proof to avoid a dependency, and it can leave unused declarations behind.
+
+## Protected declarations
+
+`trim` keeps the theorems you name, the declarations in your keep file and their compiled dependencies. It also keeps unfamiliar syntax and commands it can’t trace to source. It treats instances, scoped commands and initialization conservatively.
+
+An attribute alone doesn’t always protect a definition. For example, `trim` can remove an unused definition marked `inline`. It leaves unfamiliar wrappers intact.
+
+[How to write a keep file →](https://obartra.github.io/proof-reducer/v/0.7.0/docs/configuration/)
+
+## Definitions in other packages
+
+The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. The axiom audit follows references into other packages. [Replay coverage](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/) depends on the Lean version.
+
+[Definition and proof checks →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/checks/)
+
+## Compiler support
+
+The supported Lean versions are [4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
+
+[Lean versions and Comparator support →](https://obartra.github.io/proof-reducer/v/0.7.0/reference/compatibility/)
+
+## Time, memory and storage
+
+The memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py). Cache misses can trigger large builds.
+
+Keep at least 15 GB free on internal storage or 60 GB on external storage, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#bounded-disk-use) before a long run.
+
+If time runs short, `trim` may skip a deletion to leave enough time for the final build and checks. That can leave you with an empty diff.
+
+## Untrusted submissions
+
+Lake hooks and project files can execute code. Only run `trim` on projects you trust. For an unfamiliar submission, get the statement independently and set up an isolated environment before running anything.
+
+[Review a submission →](https://obartra.github.io/proof-reducer/v/0.7.0/verification/)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/project/index.md
+
+# Project
+
+proof-reducer is an open-source Lean 4 tool by Oscar Bartra.
+
+## Citation
+
+Include the release and the result ID when citing a measurement. [Citation metadata](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CITATION.cff) · [Example citation](https://obartra.github.io/proof-reducer/v/0.7.0/benchmarks/sardmoreira/#cite-a-result)
+
+## Contributing
+
+Include the tool version, compiler pin, target, minimal reproducer and relevant error. Redact local paths and private inputs. [Open an issue](https://github.com/obartra/proof-reducer/issues) · [Pull requests](https://github.com/obartra/proof-reducer/pulls)
+
+## License
+
+[Apache 2.0](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/LICENSE) · [Attributions](https://github.com/obartra/proof-reducer/blob/main/NOTICE) · [Technical report](https://github.com/obartra/proof-reducer/blob/main/docs/REPORT.md)
+
+
+Source: https://obartra.github.io/proof-reducer/v/0.7.0/project/changelog/index.md
+
+# Changelog
+
+Current release · [v0.7.0](https://github.com/obartra/proof-reducer/releases/tag/v0.7.0) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.7.0](https://github.com/obartra/proof-reducer/tree/v0.7.0)
+
+2026-12-26 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.7.0)
+
+## [v0.6.0](https://github.com/obartra/proof-reducer/tree/v0.6.0)
+
+Patch output now defaults to `cleanup`. Use `--profile extract` for broader removal. Certificate verification is experimental.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)
+
+## [v0.5.1](https://github.com/obartra/proof-reducer/tree/v0.5.1)
+
+Use `trim --trim-imports` to remove redundant direct imports after declaration selection. The full result must pass the kernel gate.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.1.md)
+
+## [v0.5.0](https://github.com/obartra/proof-reducer/tree/v0.5.0)
+
+Check declarations inside nested `open`, `omit` and `set_option` commands.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.5.0.md)
+
+## [v0.4.1](https://github.com/obartra/proof-reducer/tree/v0.4.1)
+
+Made root-package analysis the default for `report --fast`. Use `--no-root-analysis` to select the previous implementation.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.1.md)
+
+## [v0.4.0](https://github.com/obartra/proof-reducer/tree/v0.4.0)
+
+Added `--root-analysis` as an option for fast reports.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.4.0.md)
+
+## [v0.3.1](https://github.com/obartra/proof-reducer/tree/v0.3.1)
+
+Allowed `trim` to remove unused definitions marked `@[inline]`, `@[expose]` or `@[specialize]` when the other checks pass.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.3.1.md)
+
+## [v0.3.0](https://github.com/obartra/proof-reducer/tree/v0.3.0)
+
+Combined compiled and source references in the default deletion plan. The `--slow` flag retains the previous algorithm.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/releases/v0.3.0.md)
+
+## [v0.2.0](https://github.com/obartra/proof-reducer/tree/v0.2.0)
+
+Added `report`, keep files and the option to write deletion patches.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)
+
+## [v0.1.1](https://github.com/obartra/proof-reducer/tree/v0.1.1)
+
+Corrected spacing in the documentation and split the test suite into separate jobs.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)
+
+## [v0.1.0](https://github.com/obartra/proof-reducer/tree/v0.1.0)
+
+Introduced `trim` with checkpoints for interrupted runs.
+
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/CHANGELOG.md)
