@@ -280,9 +280,12 @@ class Lean435:
         for row in statements.values():
             if set(row["axioms"]) - AXIOMS:
                 raise ValueError(f"forbidden axioms on {row['name']}: {row['axioms']}")
+        # Early check on printed text. A removal can renumber the generated
+        # proofs it names; compare() then checks the complete compiled type.
+        def printed(row):
+            return re.sub(r"\b_proof_\d+\b", "_proof_", row["type"]), row["module"]
         if baseline and any(
-            (row["type"], row["module"]) !=
-            (baseline["statements"][name]["type"], baseline["statements"][name]["module"])
+            printed(row) != printed(baseline["statements"][name])
             for name, row in statements.items()
         ):
             raise ValueError("exact elaborated target statement or owner changed")
