@@ -4,7 +4,7 @@ Run `trim` on a local Lean project and build the result in `./trimmed`. The orig
 
 ## What you’ll need
 
-Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/reference/compatibility/).
+Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/README.md#install-and-commands), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/reference/compatibility/).
 
 Only build a project you trust. Lake hooks can execute code on your machine. Check the [memory and disk requirements](https://obartra.github.io/proof-reducer/verification/limits/) before starting.
 
@@ -47,7 +47,7 @@ Before publishing, copy the reduced source and project configuration into a clea
 
 ## Example with Batteries
 
-This [example from the README](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/README.md#install-and-commands) uses a fixed revision of Batteries and the theorem `List.headD_eq_head?`. Check the source before running it.
+This [example from the README](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/README.md#install-and-commands) uses a fixed revision of Batteries and the theorem `List.headD_eq_head?`. Check the source before running it.
 
 ```sh
 proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed

@@ -979,7 +979,7 @@
   },
   {
     "title": "Version table",
-    "text": "report and trim support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository. Root modules. Lean checks declarations in the selected project modules. It loads dependencies as context without replaying every import. Target export. Lean checks the exported target declarations and the dependencies included in that export. Other de",
+    "text": "report and trim support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository. Root modules and fresh replay. Lean checks declarations in the selected project modules. A separate leanchecker --fresh run then rechecks each target module and everything it imports, including Lean’s core library. Target export. Lean checks the expor",
     "url": "/proof-reducer/latest/reference/compatibility/#version-table",
     "group": "Lean compatibility"
   },
@@ -1015,7 +1015,7 @@
   },
   {
     "title": "Results",
-    "text": "These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used cleanup. The other three runs used extract.",
+    "text": "These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used cleanup. The other four runs used extract.",
     "url": "/proof-reducer/latest/benchmarks/",
     "group": "Benchmarks"
   },
@@ -1231,7 +1231,7 @@
   },
   {
     "title": "Kernel replay",
-    "text": "In v0.6.0, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the exact pins and replay scope. To check all transitive imports, run a fresh replay for each target module.",
+    "text": "On supported Lean 4.33 and 4.34 pins, the gate replays the root modules and then runs a fresh replay of every target module and all its imports. Lean 4.35 through 4.37 pins replay target exports. See the exact pins and replay scope. On those versions, run a fresh replay of each target module to check all its imports.",
     "url": "/proof-reducer/latest/verification/checks/#kernel-replay",
     "group": "Kernel checks"
   },
@@ -1243,7 +1243,7 @@
   },
   {
     "title": "Exact statements",
-    "text": "The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. trim compares the types after elaboration.",
+    "text": "The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. trim compares each target’s complete compiled type, universe parameters and kind. Releases before v0.7.0 compared printed statements, which Lean shortens when terms are nested deeply.",
     "url": "/proof-reducer/latest/verification/checks/#exact-statements",
     "group": "Kernel checks"
   },
@@ -1279,7 +1279,7 @@
   },
   {
     "title": "Compiler support",
-    "text": "The supported Lean versions are 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1. If the version in lean-toolchain differs, the run stops before copying any source.",
+    "text": "The supported Lean versions are 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1. If the version in lean-toolchain differs, the run stops before copying any source.",
     "url": "/proof-reducer/latest/verification/limits/#compiler-support",
     "group": "Limits and trust"
   },
@@ -1321,13 +1321,13 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.7.0 · All releases ↗",
+    "text": "Current release · v0.7.0 · Full changelog ↗",
     "url": "/proof-reducer/latest/project/changelog/",
     "group": "Project"
   },
   {
     "title": "v0.7.0",
-    "text": "2026-12-26 · Release notes ↗",
+    "text": "Corrects the target statement check, which now compares complete compiled types. Lean 4.33 and 4.34 runs also replay every import of the target modules. Use this release or later to check statements. Changelog ↗",
     "url": "/proof-reducer/latest/project/changelog/#v0-7-0",
     "group": "Changelog"
   },

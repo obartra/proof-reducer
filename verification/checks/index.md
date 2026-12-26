@@ -2,7 +2,7 @@
 
 At kernel tier, `trim` preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.
 
-[Gate revision 6 ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) [Supported Lean pins →](https://obartra.github.io/proof-reducer/reference/compatibility/)
+[Gate revision 7 ↗](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/docs/GATE.md) [Supported Lean pins →](https://obartra.github.io/proof-reducer/reference/compatibility/)
 
 ## Fresh build
 
@@ -10,7 +10,7 @@ Before editing, `trim` records the source, compiler, dependency revisions and th
 
 ## Kernel replay
 
-In v0.6.0, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the [exact pins and replay scope](https://obartra.github.io/proof-reducer/reference/compatibility/). To check all transitive imports, [run a fresh replay](https://obartra.github.io/proof-reducer/verification/) for each target module.
+On supported Lean 4.33 and 4.34 pins, the gate replays the root modules and then runs a fresh replay of every target module and all its imports. Lean 4.35 through 4.37 pins replay target exports. See the [exact pins and replay scope](https://obartra.github.io/proof-reducer/reference/compatibility/). On those versions, [run a fresh replay](https://obartra.github.io/proof-reducer/verification/) of each target module to check all its imports.
 
 ## Axiom audit
 
@@ -18,7 +18,7 @@ Only `propext`, `Classical.choice` and `Quot.sound` are allowed. Even an indirec
 
 ## Exact statements
 
-The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. `trim` compares the types after elaboration.
+The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. `trim` compares each target’s complete compiled type, universe parameters and kind. Releases before v0.7.0 compared printed statements, which Lean shortens when terms are nested deeply.
 
 ## Definition identity
 
@@ -32,7 +32,7 @@ In patch mode, `trim` applies all the patches to a clean copy of the original co
 
 `report` checks the original project only. `report --fast` skips that check too.
 
-The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The [4.34.1 and 4.35.0 fixtures](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/GATE.md) demonstrate the setup.
+The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The [4.34.1 and 4.35.0 fixtures](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/docs/GATE.md) demonstrate the setup.
 
 A successful run gives no guarantee of minimality.
 

@@ -32,7 +32,7 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./ke
 
 ## Time, memory and disk
 
-The default time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py). The worker count and memory budget depend on your machine. The hard memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py).
+The default time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/stage1/v01.py). The worker count and memory budget depend on your machine. The hard memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/stage1/v01.py).
 
 --jobs
 
@@ -54,7 +54,7 @@ Share a stable cache directory across runs.
 
 Limit the drop in free disk space, including writes by other processes.
 
-[Storage and shutdown rules ↗](https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#bounded-disk-use)
+[Storage and shutdown rules ↗](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/docs/METHOD.md#bounded-disk-use)
 
 ## Interrupted runs
 
