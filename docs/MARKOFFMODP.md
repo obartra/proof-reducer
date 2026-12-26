@@ -11,7 +11,7 @@ The extract saves **209,862 tokens (20.36%)** and **24,945 lines** in the target
 | Whole package | Lines | 144,466 | 109,577 | 34,889 |
 | Whole package | Compiled declarations | 15,241 | 12,276 | 2,965 |
 
-The whole package here means the sparse MarkoffModP checkout below. No files were removed whole. The closure retained 527 files and the package retained 622. Compiled declaration counts include generated helpers.
+The extract accepted 1,783 source commands across 341 files. The whole package here means the sparse MarkoffModP checkout below. No files were removed whole. The closure retained 527 files and the package retained 622. Compiled declaration counts include generated helpers.
 
 ## What the extract leaves out
 

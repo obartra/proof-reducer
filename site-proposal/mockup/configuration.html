@@ -26,13 +26,13 @@ Namespace.publicDef</pre></div>
 <button class="copy">Copy</button></div>
 <pre>proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt</pre></div></div></section>
 <section id="time-memory-and-disk">
-<div><h2>Time, memory and disk</h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/stage1/v01.py">36 GiB</a>.</p>
+<div><h2>Time, memory and disk</h2><p>The default time limit is <a href="https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/stage1/v01.py">12 hours</a>. The worker count and memory budget depend on your machine. The hard memory limit is <a href="https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/stage1/v01.py">36 GiB</a>.</p>
     <dl><dt>--jobs</dt><dd>Limit concurrent workers.</dd>
     <dt>--memory-gib</dt><dd>Set the memory budget in GiB.</dd>
     <dt>--max-seconds</dt><dd>Bound the run time in seconds.</dd>
     <dt>--cache-dir</dt><dd>Share a stable cache directory across runs.</dd>
     <dt>--max-run-bytes</dt><dd>Limit the drop in free disk space, including writes by other processes.</dd></dl>
-    <p><a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
+    <p><a href="https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/docs/METHOD.md#bounded-disk-use">Storage and shutdown rules ↗</a></p></div></section>
 <section id="interrupted-runs">
 <div><h2>Interrupted runs</h2><p>Keep the entire <code>&lt;out&gt;.proof-reducer</code> directory, including <code>checkpoint.json</code>. Repeat the original command with <code>--resume</code> and the same <code>--out</code> path, even if the output symlink doesn’t exist yet. For the keep-file example, run</p>
     <div class="block"><div class="bar">Shell
@@ -42,7 +42,7 @@ Namespace.publicDef</pre></div>
     <div class="actions"><a href="limits.html">Resource limits →</a></div></div></section></div>
 </main>
 <footer><div><strong>proof-reducer</strong>
-<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.6.0">v0.6.0</a>
-<a href="https://github.com/obartra/proof-reducer/blob/f04f8ac76382089bb1655aff101671a7b2f7ece9/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
+<a href="https://github.com/obartra/proof-reducer/releases/tag/v0.7.0">v0.7.0</a>
+<a href="https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/LICENSE">Apache 2.0</a><a href="showcase.html#cite-a-result">Cite a result</a></div><div><strong>Guide</strong><a href="how.html">How it works</a><a href="guarantees.html">Guarantees</a><a href="verify.html">Verify a result</a><a href="limits.html">Limits</a><a href="comparison.html">Comparison</a></div><div><strong>Evidence</strong><a href="benchmarks.html">Benchmarks</a><a href="showcase.html">Showcase</a></div><div><strong>Docs</strong><a href="docs.html">Quickstart</a><a href="commands.html">Commands</a><a href="configuration.html" aria-current="page">Configuration</a><a href="pins.html">Lean versions</a><a href="changelog.html">Changelog</a></div></footer>
 </body>
 </html>

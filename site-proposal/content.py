@@ -224,7 +224,7 @@ proof-reducer trim ./lean-pool \
     {a('nf','Checks and exact command')} · {a('accuracy','Report accuracy')}</div></div>'''
     out['benchmarks']=out['benchmarks'].replace(
         'How many tokens did <code>extract</code> remove from each target’s files and their local imports?',
-        'These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used <code>cleanup</code>. The other three runs used <code>extract</code>.'
+        'These measurements count tokens removed from the targets’ files and their local imports. NFWeakPartition used <code>cleanup</code>. The other four runs used <code>extract</code>.'
     ).replace('<div class="result">',nf_row+'<div class="result">',1)
     out['nf']=page('NFWeakPartition','Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.',[
         ('scope','Six targets',NF_LIST+p('The submission theorem, the foundation result and four equivalences were all preserved.')),
