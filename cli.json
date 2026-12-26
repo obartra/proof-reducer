@@ -1,5 +1,5 @@
 {
-  "version": "v0.7.0",
+  "version": "v0.7.1",
   "program": "proof-reducer",
   "commands": {
     "trim": {
@@ -247,6 +247,7 @@
         "conflicts": [
           "--merged",
           "--only",
+          "--lake-update",
           "--trim-imports"
         ],
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --slow"
@@ -260,6 +261,18 @@
         "requires": [],
         "conflicts": [],
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01"
+      },
+      "--lake-update": {
+        "description": "Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--slow"
+        ],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --lake-update"
       },
       "--stream-threshold": {
         "description": "Root-package module count above which analysis streams the dependency cone.",
@@ -592,7 +605,8 @@
         "conflicts": [
           "--merged",
           "--only",
-          "--fast"
+          "--fast",
+          "--lake-update"
         ],
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --slow"
       },
@@ -607,6 +621,19 @@
           "--fast"
         ],
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01"
+      },
+      "--lake-update": {
+        "description": "Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--slow",
+          "--fast"
+        ],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --lake-update"
       },
       "--stream-threshold": {
         "description": "Root-package module count above which analysis streams the dependency cone.",
@@ -628,7 +655,8 @@
         "requires": [],
         "conflicts": [
           "--slow",
-          "--baseline-from"
+          "--baseline-from",
+          "--lake-update"
         ],
         "input": "local compiled checkout",
         "since": "0.3.0",
@@ -659,5 +687,5 @@
   ],
   "artifact_version": 1,
   "evidence_revision": "00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6",
-  "source": "https://github.com/obartra/proof-reducer/blob/v0.7.0/stage1/v01.py"
+  "source": "https://github.com/obartra/proof-reducer/blob/v0.7.1/stage1/v01.py"
 }

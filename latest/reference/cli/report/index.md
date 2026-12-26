@@ -422,7 +422,7 @@ off
 
 Conflicts
 
-[--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#merged), [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#only), [--fast](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#fast)
+[--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#merged), [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#only), [--fast](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#fast), [--lake-update](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#lake-update)
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./result --slow
@@ -444,6 +444,24 @@ Conflicts
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
+```
+
+## --lake-update
+
+Optional · boolean
+
+Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.
+
+Default
+
+off
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#slow), [--fast](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#fast)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --lake-update
 ```
 
 ## --stream-threshold
@@ -476,7 +494,7 @@ off
 
 Conflicts
 
-[--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#slow), [--baseline-from](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#baseline-from)
+[--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#slow), [--baseline-from](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#baseline-from), [--lake-update](https://obartra.github.io/proof-reducer/latest/reference/cli/report/#lake-update)
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./result --fast

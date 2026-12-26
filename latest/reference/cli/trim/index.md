@@ -340,7 +340,7 @@ off
 
 Conflicts
 
-[--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#merged), [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only), [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
+[--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#merged), [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only), [--lake-update](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#lake-update), [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./result --slow
@@ -358,6 +358,24 @@ unset
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
+```
+
+## --lake-update
+
+Optional · boolean
+
+Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.
+
+Default
+
+off
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --lake-update
 ```
 
 ## --stream-threshold

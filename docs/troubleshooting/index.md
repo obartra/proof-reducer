@@ -29,3 +29,13 @@ Compare lean-toolchain with the [supported pins](https://obartra.github.io/proof
 ## No removals
 
 Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.
+
+## Imports missing from a patched dependency
+
+A project can patch its dependencies in a hook that runs only with `lake update`. A fresh copy then misses those changes, and the baseline fails with errors such as unknown module prefix or bad import. Add `--lake-update` to a new run.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --lake-update
+```
+
+Locked revisions and project files must stay the same. The final checks require identical dependency changes.

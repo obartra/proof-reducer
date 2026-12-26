@@ -266,6 +266,20 @@
       ]
     },
     {
+      "page": "https://obartra.github.io/proof-reducer/latest/docs/troubleshooting/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed --lake-update",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./trimmed",
+        "--lake-update"
+      ]
+    },
+    {
       "page": "https://obartra.github.io/proof-reducer/latest/docs/automation/",
       "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed",
       "argv": [
@@ -663,6 +677,20 @@
         "./result",
         "--baseline-from",
         "./previous.proof-reducer/passes/baseline-01"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/latest/reference/cli/trim/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --lake-update",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./result",
+        "--lake-update"
       ]
     },
     {
@@ -1114,6 +1142,20 @@
         "./result",
         "--baseline-from",
         "./previous.proof-reducer/passes/baseline-01"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/latest/reference/cli/report/",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./result --lake-update",
+      "argv": [
+        "proof-reducer",
+        "report",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./result",
+        "--lake-update"
       ]
     },
     {
