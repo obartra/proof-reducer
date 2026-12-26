@@ -6,12 +6,12 @@ Extract a Lean 4 project for selected theorems or generate patches against the o
 
 ## Install and commands
 
-On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check your project's `lean-toolchain` against the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash. The [development version](docs/GATE.md#stock-replay-scope-by-lean-version) also supports Lean 4.34.0-rc2 for the kernel tier. That pin is unavailable in v0.6.0.
+On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check your project's `lean-toolchain` against the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash. Lean 4.34.0-rc2 supports the [kernel tier](docs/GATE.md#stock-replay-scope-by-lean-version) only.
 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --branch v0.6.0 https://github.com/obartra/proof-reducer.git &&
+git clone --branch v0.7.0 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -59,11 +59,11 @@ See [configuration](https://obartra.github.io/proof-reducer/docs/configuration/)
 
 ### Choosing what to remove
 
-In v0.6.0, project output defaults to `extract` and patches default to `cleanup`. Preview a patch selection with `report --profile cleanup`. See the [v0.6.0 patch guide](https://obartra.github.io/proof-reducer/v/0.6.0/docs/patches/) for examples.
+Project output defaults to `extract` and patches default to `cleanup`. Preview a patch selection with `report --profile cleanup`. See the [v0.7.0 patch guide](https://obartra.github.io/proof-reducer/v/0.7.0/docs/patches/) for examples.
 
 ## Automation
 
-Pin the [v0.6.0 CLI metadata](https://obartra.github.io/proof-reducer/v/0.6.0/cli.json) alongside the executable. Read the [CI guide](https://obartra.github.io/proof-reducer/docs/automation/) before relying on a receipt. A completed report can still contain unverified proposals.
+Pin the [v0.7.0 CLI metadata](https://obartra.github.io/proof-reducer/v/0.7.0/cli.json) alongside the executable. Read the [CI guide](https://obartra.github.io/proof-reducer/docs/automation/) before relying on a receipt. A completed report can still contain unverified proposals.
 
 [JSON schemas](https://obartra.github.io/proof-reducer/reference/machine/) · [Output fields](https://obartra.github.io/proof-reducer/reference/outputs/report-json/) · [Exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Agent index](https://obartra.github.io/proof-reducer/llms.txt)
 

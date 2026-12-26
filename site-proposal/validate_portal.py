@@ -82,7 +82,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
                 if width <= 390:
                     assert table.evaluate("el => {el.scrollLeft = el.scrollWidth; return el.scrollLeft > 0}")
             if route=='benchmarks/':
-                assert page.locator('.result').count()==4
+                assert page.locator('.result').count()==5
                 first=page.locator('.result').first
                 assert 'NFWeakPartition' in first.inner_text() and 'cleanup' in first.inner_text()
                 assert first.locator('li').count()==6

@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "mockup"
-REV = "f04f8ac76382089bb1655aff101671a7b2f7ece9"
+REV = "00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6"
 REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
@@ -174,6 +174,18 @@ for name, rid in [("Batteries", "R005"), ("SardMoreira", "R010"), ("zeta23", "R0
     metrics[name] = (total, saved, count)
 if set(metrics) != {"Batteries", "SardMoreira", "zeta23"}:
     raise ValueError("Review the current corpus set")
+markoff_record = (ROOT / "docs/MARKOFFMODP.md").read_text(encoding="utf-8")
+markoff_url = f"{REPO}/blob/main/docs/MARKOFFMODP.md"
+markoff_targets = re.findall(r"^  --target (\S+)", markoff_record, re.M)
+if len(markoff_targets) != 14 or len(set(markoff_targets)) != 14:
+    raise ValueError("Check MarkoffModP target coverage")
+markoff_before, markoff_after, markoff_saved = (
+    int(v.replace(",", "")) for v in re.search(
+        r"^\| Target closure \| Tokens \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \|", markoff_record, re.M
+    ).groups()
+)
+if markoff_before - markoff_after != markoff_saved:
+    raise ValueError("Check MarkoffModP closure savings")
 zeta_record = (ROOT / "docs/ZETA23.md").read_text(encoding="utf-8")
 zeta_url = f"{REPO}/blob/main/docs/ZETA23.md"
 zeta_targets = re.findall(r"^- `([^`]+)`$", zeta_record, re.M)
@@ -186,14 +198,20 @@ zeta_before, zeta_after, zeta_saved = (
 )
 if zeta_before - zeta_after != zeta_saved:
     raise ValueError("Check zeta23 closure savings")
+metrics["MarkoffModP"] = (markoff_before, markoff_saved,
+                          int(match(r"accepted ([\d,]+) source commands", markoff_record).replace(",", "")))
 metrics["zeta23"] = (zeta_before, zeta_saved, int(match(r"accepted (\d+) source commands", zeta_record)))
 
 
 def closure_number(name, value):
-    return link(zeta_url, f"{value:,}") if name == "zeta23" else number(value)
+    url = {"zeta23": zeta_url, "MarkoffModP": markoff_url}.get(name)
+    return link(url, f"{value:,}") if url else number(value)
 
 
 target_labels = {
+    "MarkoffModP": "<details><summary>14 targets · strong approximation for the Markoff surface</summary><ul>"
+                   + "".join(f"<li><code>{escape(t)}</code></li>" for t in markoff_targets)
+                   + "</ul></details>" + link(markoff_url, "Reduced project, patches, checks and command"),
     "Batteries": "<code>List.headD_eq_head?</code> · for this theorem only",
     "SardMoreira": "<code>dimH_image_le_sardMoreiraBound_of_finrank_le</code> · for this theorem only",
     "zeta23": "<details><summary>50 targets · includes Lemma R tightness and weaker forms of B to E</summary><ul>"
@@ -338,7 +356,7 @@ for name, (n, saved, count) in metrics.items():
     <div class="track" aria-hidden="true"><span style="width:{100*saved/n:.4f}%"></span></div>
     <strong>{saved/n:.1%}</strong>
     <span class="quantity">{saved:,} of {n:,}<span> tokens</span></span>
-    <span class="commands">{count}<span> commands</span></span>
+    <span class="commands">{count:,}<span> commands</span></span>
     <div style="grid-column:1/-1;text-align:left;overflow-wrap:anywhere">{target_labels[name]}</div></div>''')
 article("benchmarks", "Benchmarks",
         "How many tokens did <code>extract</code> remove from each target’s files and their local imports?", [
@@ -478,7 +496,7 @@ article("configuration", "Configuration",
 gate = read("docs/GATE.md")
 fixtures = re.findall(r"4\.\d+\.\d+", match(r"Public fixtures exercise full tier on (.*)", gate))
 pin_rows = [[cite(pin), "Candidate" if "-rc" in pin else "Stable",
-             "Root modules" if pin.startswith(("4.33.", "4.34.")) else "Target export",
+             "Root modules and fresh replay" if pin.startswith(("4.33.", "4.34.")) else "Target export",
              cite("Passes", "docs/GATE.md") if pin in fixtures else "None listed"] for pin in pins]
 article("pins", "Supported Lean versions",
         "Use the exact version listed in your project’s <code>lean-toolchain</code> file. A release candidate and the final release count as different versions.", [
@@ -487,9 +505,9 @@ article("pins", "Supported Lean versions",
     <p>For example, <code>leanprover/lean4:v{cite(pins[-2])}</code> selects the exact version after the <code>v</code>. If your version isn’t listed below, the tool stops before copying or building the project.</p>'''),
     ("Version table", f'''<p><code>report</code> and <code>trim</code> support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository.</p>
     {table("Supported compiler pins", ["Lean", "Channel", "Stock replay", "Comparator test"], pin_rows)}
-    <p><strong>Root modules.</strong> Lean checks declarations in the selected project modules. It loads dependencies as context without replaying every import.</p>
+    <p><strong>Root modules and fresh replay.</strong> Lean checks declarations in the selected project modules. A separate <code>leanchecker --fresh</code> run then rechecks each target module and everything it imports, including Lean’s core library.</p>
     <p><strong>Target export.</strong> Lean checks the exported target declarations and the dependencies included in that export. Other declarations in those modules may be absent.</p>
-    <p>For the full import closure, <a href="verify.html">run a separate fresh replay</a> for each target module.</p>
+    <p>On versions that use target exports, <a href="verify.html">run a separate fresh replay</a> of each target module to check its full import closure.</p>
     <p>{cite("Compiler specifications ↗", "stage1/adapter.py")} · {cite("Gate tiers ↗", "docs/GATE.md")}</p>'''),
     ("What to include with a proof", '''<p>Include the exact compiler and dependency revisions along with the original statements. To claim full tier, include the passing Comparator result for your own challenge.</p>''' + action("verify", "Check the result"))
 ])
@@ -499,6 +517,7 @@ entries = re.findall(r"^## (\d+\.\d+\.\d+)\b", changes, re.M)
 if reviewed not in entries:
     entries.insert(0, reviewed)
 summaries = {
+    "0.7.0": "Corrects the target statement check, which now compares complete compiled types. Lean 4.33 and 4.34 runs also replay every import of the target modules. Use this release or later to check statements.",
     "0.6.0": "Patch output now defaults to <code>cleanup</code>. Use <code>--profile extract</code> for broader removal. Certificate verification is experimental.",
     "0.5.1": "Use <code>trim --trim-imports</code> to remove redundant direct imports after declaration selection. The full result must pass the kernel gate.",
     "0.5.0": "Check declarations inside nested <code>open</code>, <code>omit</code> and <code>set_option</code> commands.",

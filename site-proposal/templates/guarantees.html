@@ -1,7 +1,7 @@
 <div class="hero">
 <h1>Guarantees</h1>
 <p class="lead">At kernel tier, <code>trim</code> preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.</p></div>
-<p><a class="badge" href="${source}docs/GATE.md">Gate revision 6 ↗</a> <a class="badge" href="pins.html">Supported Lean pins →</a></p>
+<p><a class="badge" href="${source}docs/GATE.md">Gate revision 7 ↗</a> <a class="badge" href="pins.html">Supported Lean pins →</a></p>
 <section>
 <div>
 <h2>Fresh build</h2>
@@ -9,7 +9,7 @@
 <section>
 <div>
 <h2>Kernel replay</h2>
-<p>In v0.6.0, supported Lean 4.33 and 4.34 pins replay root modules with imported dependencies as context. Lean 4.35 through 4.37 pins replay target exports. See the <a href="pins.html">exact pins and replay scope</a>. To check all transitive imports, <a href="verify.html">run a fresh replay</a> for each target module.</p></div></section>
+<p>On supported Lean 4.33 and 4.34 pins, the gate replays the root modules and then runs a fresh replay of every target module and all its imports. Lean 4.35 through 4.37 pins replay target exports. See the <a href="pins.html">exact pins and replay scope</a>. On those versions, <a href="verify.html">run a fresh replay</a> of each target module to check all its imports.</p></div></section>
 <section>
 <div>
 <h2>Axiom audit</h2>
@@ -17,7 +17,7 @@
 <section>
 <div>
 <h2>Exact statements</h2>
-<p>The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. <code>trim</code> compares the types after elaboration.</p></div></section>
+<p>The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. <code>trim</code> compares each target’s complete compiled type, universe parameters and kind. Releases before v0.7.0 compared printed statements, which Lean shortens when terms are nested deeply.</p></div></section>
 <section>
 <div>
 <h2>Definition identity</h2>
