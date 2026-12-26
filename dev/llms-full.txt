@@ -358,6 +358,16 @@ Compare lean-toolchain with the [supported pins](https://obartra.github.io/proof
 
 Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.
 
+## Imports missing from a patched dependency
+
+A project can patch its dependencies in a hook that runs only with `lake update`. A fresh copy then misses those changes, and the baseline fails with errors such as unknown module prefix or bad import. Add `--lake-update` to a new run.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --lake-update
+```
+
+Locked revisions and project files must stay the same. The final checks require identical dependency changes.
+
 
 Source: https://obartra.github.io/proof-reducer/dev/docs/automation/index.md
 
@@ -807,7 +817,7 @@ off
 
 Conflicts
 
-[--merged](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#merged), [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only), [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports)
+[--merged](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#merged), [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only), [--lake-update](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#lake-update), [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports)
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./result --slow
@@ -825,6 +835,24 @@ unset
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
+```
+
+## --lake-update
+
+Optional · boolean
+
+Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.
+
+Default
+
+off
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#slow)
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./result --lake-update
 ```
 
 ## --stream-threshold
@@ -1304,7 +1332,7 @@ off
 
 Conflicts
 
-[--merged](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#merged), [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#only), [--fast](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#fast)
+[--merged](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#merged), [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#only), [--fast](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#fast), [--lake-update](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#lake-update)
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./result --slow
@@ -1326,6 +1354,24 @@ Conflicts
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
+```
+
+## --lake-update
+
+Optional · boolean
+
+Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.
+
+Default
+
+off
+
+Conflicts
+
+[--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#slow), [--fast](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#fast)
+
+```sh
+proof-reducer report ./project --target Namespace.main --out ./result --lake-update
 ```
 
 ## --stream-threshold
@@ -1358,7 +1404,7 @@ off
 
 Conflicts
 
-[--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#slow), [--baseline-from](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#baseline-from)
+[--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#slow), [--baseline-from](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#baseline-from), [--lake-update](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#lake-update)
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./result --fast

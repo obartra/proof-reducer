@@ -264,6 +264,12 @@
     "group": "Troubleshooting"
   },
   {
+    "title": "Imports missing from a patched dependency",
+    "text": "A project can patch its dependencies in a hook that runs only with lake update. A fresh copy then misses those changes, and the baseline fails with errors such as unknown module prefix or bad import. Add --lake-update to a new run. Locked revisions and project files must stay the same. The final checks require identical dependency changes.",
+    "url": "/proof-reducer/dev/docs/troubleshooting/#dependency-setup",
+    "group": "Troubleshooting"
+  },
+  {
     "title": "CI and agents",
     "text": "Pin the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.",
     "url": "/proof-reducer/dev/docs/automation/",
@@ -498,6 +504,12 @@
     "group": "trim"
   },
   {
+    "title": "--lake-update",
+    "text": "Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.",
+    "url": "/proof-reducer/dev/reference/cli/trim/#lake-update",
+    "group": "trim"
+  },
+  {
     "title": "--stream-threshold",
     "text": "Root-package module count above which analysis streams the dependency cone.",
     "url": "/proof-reducer/dev/reference/cli/trim/#stream-threshold",
@@ -687,6 +699,12 @@
     "title": "--baseline-from",
     "text": "Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.",
     "url": "/proof-reducer/dev/reference/cli/report/#baseline-from",
+    "group": "report"
+  },
+  {
+    "title": "--lake-update",
+    "text": "Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.",
+    "url": "/proof-reducer/dev/reference/cli/report/#lake-update",
     "group": "report"
   },
   {
