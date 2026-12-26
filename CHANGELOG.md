@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.7.0
+
+### Correction to the target statement check
+
+- Earlier versions compared target statements as printed text. Lean's printer replaces deeply nested terms with `⋯`, so two different statements could print alike. In a small project built to trigger this, a target changed from `∃ n, n = 82` to `∃ n, n = 81` and the gate passed. It needs project syntax whose expansion depends on a removed declaration, together with a very deep statement ([#66](https://github.com/obartra/proof-reducer/pull/66)).
+- The gate now compares each target's complete compiled type, universe parameters and kind.
+- The published kernel tier results were checked again from their saved evidence, and no target statement changed. The v0.2.0 archives hold printed statements without compiled types. In those, every `⋯` stands for a proof whose proposition is visible in the statement.
+- **Upgrade if you rely on v0.6.0 or earlier to check statements.** The gate policy changed, so start a new run instead of resuming an old one.
+
+### Verification
+
+- On Lean 4.33 and 4.34 the gate now runs `leanchecker --fresh` in addition to the ordinary replay. It covers every target module and its transitive imports. Each fresh replay also rechecks Lean's core library, so it takes at least about a minute and far longer on large projects. Receipts record the time and memory used ([#56](https://github.com/obartra/proof-reducer/pull/56), [#55](https://github.com/obartra/proof-reducer/pull/55)).
+- The gate accepts a changed number in a generated proof name such as `_proof_3` when the replayed kernel certifies both proofs and their types match ([#66](https://github.com/obartra/proof-reducer/pull/66)).
+- Trims now handle congruence theorems that Lean generates for declarations in a dependency. Each affected copy is checked in its own module ([#37](https://github.com/obartra/proof-reducer/pull/37), [#53](https://github.com/obartra/proof-reducer/pull/53), [#58](https://github.com/obartra/proof-reducer/pull/58), [#63](https://github.com/obartra/proof-reducer/pull/63)).
+
+### Trimming
+
+- After a failed candidate build, `trim` uses Lean's errors to choose which removals to restore. It then tries to recover the restored items when they matter, and keeps time for the final checks ([#48](https://github.com/obartra/proof-reducer/pull/48)).
+- Projects can have several Comparator configurations, and targets can lie outside them ([#52](https://github.com/obartra/proof-reducer/pull/52)).
+- Kernel tier supports Lean 4.34.0-rc2 ([#42](https://github.com/obartra/proof-reducer/pull/42)).
+- An optional cached build with an unsafe link is now skipped instead of stopping a repeat run ([#43](https://github.com/obartra/proof-reducer/pull/43)).
+
+### Results
+
+- [zeta23](docs/ZETA23.md) keeps 50 targets, including the independent Lemma R tightness result and the weaker forms of B to E. The extract saves 116,262 of 1,101,088 closure tokens (10.56%).
+- The six-target NFWeakPartition `cleanup` removes 10,874 declarations and saves 1,004,244 closure tokens. Only `main` needs a keep entry.
+- [AxiomMath](docs/AXIOMMATH.md) saves 240 of 80,421 closure tokens (0.30%) across four targets. The original project has little unused code.
+
+### Known limits
+
+- [#36](https://github.com/obartra/proof-reducer/issues/36) A complete MarkoffModP trim is not yet verified.
+
 ## 0.6.0
 
 ### Selection and changed defaults
