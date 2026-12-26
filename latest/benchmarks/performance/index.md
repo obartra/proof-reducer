@@ -4,7 +4,7 @@ Plan for the build and final checks, even when the candidate list is short.
 
 ## Measured runs
 
-Batteries took about 28 minutes including maintenance. A warm zeta23 trim took about an hour on v0.4.1. These runs used different conditions. [Timings and methodology](https://github.com/obartra/proof-reducer/blob/00dea9a93abc98fe7a6ec07fcf4dbf108086f8a6/docs/PERFORMANCE.md)
+Batteries took about 28 minutes including maintenance. A warm zeta23 trim took about an hour on v0.4.1. These runs used different conditions. [Timings and methodology](https://github.com/obartra/proof-reducer/blob/958c97416d117c7e5b22e4f38822a9e3a4576daf/docs/PERFORMANCE.md)
 
 ## Before a large run
 
