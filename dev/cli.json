@@ -124,7 +124,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --max-seconds 43200"
       },
       "--baseline-seconds": {
-        "description": "Cumulative baseline budget in seconds, up to six hours.",
+        "description": "Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.",
         "required": false,
         "repeatable": false,
         "type": "integer",
@@ -132,7 +132,6 @@
         "requires": [],
         "conflicts": [],
         "minimum": 1,
-        "maximum": 21600,
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --baseline-seconds 21600"
       },
       "--build-growth-bytes": {
@@ -482,7 +481,7 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --max-seconds 43200"
       },
       "--baseline-seconds": {
-        "description": "Cumulative baseline budget in seconds, up to six hours.",
+        "description": "Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.",
         "required": false,
         "repeatable": false,
         "type": "integer",
@@ -490,7 +489,6 @@
         "requires": [],
         "conflicts": [],
         "minimum": 1,
-        "maximum": 21600,
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --baseline-seconds 21600"
       },
       "--build-growth-bytes": {

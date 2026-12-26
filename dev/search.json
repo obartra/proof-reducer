@@ -433,7 +433,7 @@
   },
   {
     "title": "--baseline-seconds",
-    "text": "Cumulative baseline budget in seconds, up to six hours.",
+    "text": "Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.",
     "url": "/proof-reducer/dev/reference/cli/trim/#baseline-seconds",
     "group": "trim"
   },
@@ -631,7 +631,7 @@
   },
   {
     "title": "--baseline-seconds",
-    "text": "Cumulative baseline budget in seconds, up to six hours.",
+    "text": "Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.",
     "url": "/proof-reducer/dev/reference/cli/report/#baseline-seconds",
     "group": "report"
   },

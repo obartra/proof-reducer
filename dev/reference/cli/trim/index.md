@@ -172,7 +172,7 @@ proof-reducer trim ./project --target Namespace.main --out ./result --max-second
 
 Optional · integer
 
-Cumulative baseline budget in seconds, up to six hours.
+Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.
 
 Default
 
@@ -180,7 +180,7 @@ Default
 
 Range
 
-1 to 21600
+1 to unbounded
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./result --baseline-seconds 21600
