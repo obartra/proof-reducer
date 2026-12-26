@@ -83,6 +83,11 @@ def specification(source,version):
         help_text['--include'] = 'Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.'
     if '--lake-update' in parsers['trim']._option_string_actions:
         help_text['--lake-update'] = 'Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.'
+    limits = bounds.copy()
+    if 'args.baseline_seconds<=21600' not in source:
+        # Later versions limit the baseline only by the overall time budget.
+        limits['baseline-seconds'] = (1, None)
+        help_text['--baseline-seconds'] = 'Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.'
     commands={}
     seen=set()
     for cmd,parser in parsers.items():
@@ -106,8 +111,8 @@ def specification(source,version):
             if a.choices: item['choices']=list(a.choices)
             if key in DATES:item['since']=DATES[key]
             if key in requires and key!='--root-analysis':item['experimental']=True
-            if key[2:] in bounds:
-                lo,hi=bounds[key[2:]]
+            if key[2:] in limits:
+                lo,hi=limits[key[2:]]
                 item['minimum']=lo
                 if hi is not None:item['maximum']=hi
             opts[key]=item

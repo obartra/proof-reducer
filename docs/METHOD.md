@@ -151,6 +151,9 @@ the original wall and storage budgets and refuses a different policy, including
 a completed legacy receipt without that revision. Resume it with its frozen
 runtime, or use a fresh output and the explicit authenticated baseline option.
 An old kernel receipt is never silently upgraded to a newer body/helper audit.
+
+Time already spent counts after a resume. If a run stopped at a time limit, repeat
+its command with `--resume` and a higher `--baseline-seconds` or `--max-seconds`.
 LeanLean tokens exclude import commands; the separately reported nonblank,
 non-comment source-line metric includes import lines.
 

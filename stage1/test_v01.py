@@ -26,6 +26,18 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual(args.selection,expected)
                 self.assertTrue(args.profile)
 
+    def test_baseline_limit_can_exceed_six_hours(self):
+        from .v01 import main
+        with patch('stage1.v01.Pipeline') as pipeline:
+            main(['trim','project','--out','out','--target','Demo','--max-seconds','90000','--baseline-seconds','80000'])
+            self.assertEqual(pipeline.call_args.args[0].baseline_seconds,80000)
+            with self.assertRaises(SystemExit),patch('sys.stderr'):
+                main(['trim','project','--out','out','--target','Demo','--baseline-seconds','0'])
+        for left,expected in [(80000,(80000,27000)),(900,(900,900))]:
+            pipeline=object.__new__(Pipeline)
+            pipeline.runner=type('R',(),dict(deadline=__import__('time').monotonic()+left+.5))()
+            self.assertEqual((pipeline.overall_remaining(),pipeline.remaining()),expected)
+
     def test_keep_file_union(self):
         from .profiles import project_keep
         with tempfile.TemporaryDirectory() as directory:

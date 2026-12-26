@@ -490,11 +490,15 @@ class Pipeline:
         atomic(self.state / 'status.json', {k: self.checkpoint.get(k) for k in
                ('phase', 'updated_at', 'pid', 'complete', 'error', 'passes')})
 
-    def remaining(self):
+    def overall_remaining(self):
         seconds = int(self.runner.deadline - time.monotonic())
         if seconds < 30:
             raise BudgetExceeded('overall wall budget exhausted')
-        return min(27000, seconds)
+        return seconds
+
+    def remaining(self):
+        # The earlier passes accept at most 27,000 seconds each.
+        return min(27000, self.overall_remaining())
 
     def phase(self, name, action):
         previous = self.checkpoint['passes'].get(name)
@@ -675,7 +679,7 @@ class Pipeline:
         preserve_git_context(source,root,self.state,self.runner)
         out.mkdir(parents=True)
         ev = out/'evidence'; ev.mkdir()
-        runner = Runner(ev, min(self.remaining(),getattr(self.args,'baseline_seconds',21600)), minimum_free=15_000_000_000)
+        runner = Runner(ev, min(self.overall_remaining(),getattr(self.args,'baseline_seconds',21600)), minimum_free=15_000_000_000)
         runner.deadline-=max(0,time.time()-self.checkpoint.get('baseline_started_at',time.time()))
         self.active_runner = runner
         targets, config = target_spec(','.join(self.args.target), root)
@@ -1211,7 +1215,7 @@ def main(argv=None):
         analysis.add_argument('--no-root-analysis',dest='root_analysis',action='store_false',help='use the original collector for report --fast; preserved in resume commands')
         parser.add_argument('--jobs',type=int,default=jobs);parser.add_argument('--memory-gib',type=int,default=memory)
         parser.add_argument('--max-seconds',type=int,default=43200)
-        parser.add_argument('--baseline-seconds',type=int,default=21600,help='cumulative baseline phase limit, maximum six hours')
+        parser.add_argument('--baseline-seconds',type=int,default=21600,help='cumulative baseline phase limit; a stopped run can resume with a higher one')
         parser.add_argument('--build-growth-bytes',type=int,default=4_000_000_000)
         parser.add_argument('--max-run-bytes',type=int,default=100_000_000_000,help='hard cap on maximum observed volume free-space decline, including shared caches and other writers')
         parser.add_argument('--cache-dir',type=Path,help='shared compiler-isolated downloads/readers (default: output parent/.proof-reducer-cache)')
@@ -1274,7 +1278,7 @@ def main(argv=None):
         p.error('--lake-update cannot use --slow or --fast')
     if getattr(args,'fast',False) and not Path(args.project).expanduser().is_dir():
         p.error('report --fast requires a local compiled checkout; git URLs need a full run first')
-    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.stream_threshold<0 or not 0<args.baseline_seconds<=21600:
+    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.stream_threshold<0 or args.baseline_seconds<=0:
         p.error('positive budgets required; memory must be at most 36 GiB')
     pipeline=None
     try:

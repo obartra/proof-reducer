@@ -191,6 +191,25 @@ class NativeDependencySetupTests(unittest.TestCase):
         warm = self.hook_trim(root, source, 'warm', '--baseline-from', baseline, '--lake-update')
         self.assertEqual(warm.returncode, 0, warm.stdout+warm.stderr)
 
+    def test_stopped_baseline_resumes_with_a_higher_limit(self):
+        root, source = self.update_hook_fixture(self.ADD_MODULE)
+        git = lambda *a: subprocess.run(['git', '-c', 'user.name=T', '-c', 'user.email=t@example.org', *a],
+                                        cwd=source, check=True, stdout=subprocess.DEVNULL)
+        text = (source/'App.lean').read_text()
+        (source/'App').mkdir(exist_ok=True)
+        (source/'App/Slow.lean').write_text('import Dep.Extra\nimport Lean\nrun_cmd IO.sleep 60000\n')
+        (source/'App.lean').write_text('import App.Slow\n' + text)
+        git('add', '-A'); git('commit', '-qm', 'Slow module')
+        first = self.hook_trim(root, source, 'out', '--lake-update', '--baseline-seconds', '45')
+        self.assertNotEqual(first.returncode, 0)
+        self.assertFalse((root/'out').exists())
+        built = root/'out.proof-reducer/baseline-work/.lake/packages/dep/.lake/build/lib/lean/Dep/Extra.olean'
+        before = built.stat().st_mtime_ns
+        second = self.hook_trim(root, source, 'out', '--lake-update', '--resume', '--baseline-seconds', '30000')
+        self.assertEqual(second.returncode, 0, second.stdout+second.stderr)
+        self.assertEqual(built.stat().st_mtime_ns, before)
+        self.assertNotIn('unused', (root/'out/App.lean').read_text())
+
     def test_update_hook_cannot_change_project_files(self):
         root, source = self.update_hook_fixture(
             self.ADD_MODULE + '  IO.FS.writeFile (pkg.dir / "Added.lean") "axiom bad : False\\n"\n')
