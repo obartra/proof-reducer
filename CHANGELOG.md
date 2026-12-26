@@ -25,12 +25,9 @@
 ### Results
 
 - [zeta23](docs/ZETA23.md) keeps 50 targets, including the independent Lemma R tightness result and the weaker forms of B to E. The extract saves 116,262 of 1,101,088 closure tokens (10.56%).
+- [MarkoffModP](docs/MARKOFFMODP.md) keeps 14 targets. The extract saves 209,862 of 1,030,553 closure tokens (20.36%). The reduced project and the applied patches both pass, which resolves [#36](https://github.com/obartra/proof-reducer/issues/36).
 - The six-target NFWeakPartition `cleanup` removes 10,874 declarations and saves 1,004,244 closure tokens. Only `main` needs a keep entry.
 - [AxiomMath](docs/AXIOMMATH.md) saves 240 of 80,421 closure tokens (0.30%) across four targets. The original project has little unused code.
-
-### Known limits
-
-- [#36](https://github.com/obartra/proof-reducer/issues/36) A complete MarkoffModP trim is not yet verified.
 
 ## 0.6.0
 
