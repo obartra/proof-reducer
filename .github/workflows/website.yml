@@ -74,7 +74,12 @@ jobs:
           # Remove only artifacts produced by this project. Never remove the v/ archive.
           git rm -rq --ignore-unmatch -- docs reference benchmarks verification project latest dev pagefind schemas
           git rm -q --ignore-unmatch -- ':(top,glob)*.html' ':(top,glob)*.js' ':(top,glob)*.css' ':(top,glob)*.ttf' ':(top,glob)*-license.txt'
+          # Archive an edition once its documentation has been updated for that release.
+          if [[ "$(jq -r .stable ../public/versions.json)" != "$(jq -r .reviewed_evidence ../public/versions.json)" ]]; then
+            rm -rf ../public/v/*
+          fi
           for edition in ../public/v/*; do
+            [[ -d "$edition" ]] || continue
             if [[ -d v/$(basename "$edition") ]]; then
               rm -r -- "$edition"
             fi
@@ -88,6 +93,7 @@ jobs:
           for folder in sorted(Path('v').iterdir()):
               if re.fullmatch(r'\d+\.\d+\.\d+',folder.name) and (folder/'index.html').is_file():
                   manifest['editions']['v'+folder.name]=folder.as_posix()+'/'
+          manifest['editions']={k:v for k,v in manifest['editions'].items() if Path(v).is_dir()}
           path.write_text(json.dumps(manifest,indent=2)+'\n')
           PY
           touch .nojekyll
