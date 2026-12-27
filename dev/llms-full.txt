@@ -2455,6 +2455,14 @@ Source: https://obartra.github.io/proof-reducer/dev/benchmarks/comparison/index.
 
 A lemma can be useful elsewhere in a library and still be unnecessary for a particular theorem. The tools below differ in which uses they count.
 
+## Similar projects
+
+[lean-strip](https://github.com/eth-sri/lean-strip) is the closest tool. It removes what a project’s main theorems don’t need, then rebuilds and checks the result with Comparator. It has been tested on far more projects than `proof-reducer`. Try it first if your project already has a Comparator configuration.
+
+[OpenAIproofs](https://github.com/b-mehta/OpenAIproofs) has smaller versions of several openai/math results, including Schanuel, Beal and the Riemann hypothesis. Start there if you need one of those.
+
+We haven’t run these two. Our descriptions come from their documentation.
+
 ## Unused declarations
 
 `#show_unused` inspects the current file. `leaner` can identify candidates and propose edits. `proof-reducer report` starts from the theorems you name and looks for declarations you could remove while keeping those proofs.

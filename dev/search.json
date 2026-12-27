@@ -1158,6 +1158,12 @@
     "group": "Benchmarks"
   },
   {
+    "title": "Similar projects",
+    "text": "lean-strip is the closest tool. It removes what a project’s main theorems don’t need, then rebuilds and checks the result with Comparator. It has been tested on far more projects than proof-reducer. Try it first if your project already has a Comparator configuration. OpenAIproofs has smaller versions of several openai/math results, including Schanuel, Beal and the Riemann hypothesis. Start there i",
+    "url": "/proof-reducer/dev/benchmarks/comparison/#similar-projects",
+    "group": "Tool comparison"
+  },
+  {
     "title": "Unused declarations",
     "text": "#show_unused inspects the current file. leaner can identify candidates and propose edits. proof-reducer report starts from the theorems you name and looks for declarations you could remove while keeping those proofs.",
     "url": "/proof-reducer/dev/benchmarks/comparison/#unused-declarations",
