@@ -120,7 +120,7 @@ def decorate(key,body,base,version,choices):
         controls=f'''<div class="tools" data-pagefind-ignore>
 <select id="edition" aria-label="Documentation version">{options}</select>
 <a href="{href(key)}index.md">Markdown</a><button id="copy-md">Copy Markdown</button><button id="copy-url">Copy link</button>
-<a href="{b.REPO}/blob/{'main' if version=='dev' else version}/stage1/v01.py">CLI source ↗</a></div>'''
+<a href="{b.REPO}/blob/{'main' if version=='dev' else version}/stage1/{'split.py' if key in ('split','large') else 'v01.py'}">CLI source ↗</a></div>'''
         body=intro+'</p>'+controls+'</div>'+rail+'<div class="reading">'+rest+f'<nav aria-label="Reading order" data-pagefind-ignore class="pager">{prev}{nxt}</nav></div>'
     footer='<footer><div><strong>proof-reducer</strong>'+link(href("changelog"),version)+link(b.REPO,'GitHub ↗')+link(b.REPO+'/blob/main/LICENSE','Apache 2.0')+'</div>'
     for name,keys in [('Start',['docs','reference','trouble','ci']),('Research',['benchmarks','guarantees','verify','limits']),('Project',['project','changelog','machine','pins'])]:
@@ -149,17 +149,17 @@ def digest(file):
     return b.hashlib.sha256((b.HERE/file).read_bytes()).hexdigest()[:12]
 
 
-def generate(prefix,version,source,choices):
+def generate(prefix,version,source,split_source,choices):
     root=PUBLIC/prefix
     root.mkdir(parents=True,exist_ok=True)
     base=SITE+prefix
-    spec,validate=specification(source,version)
+    spec,validate=specification(source,version,split_source)
     spec['base_url']=base
     spec['lean_versions']=list(b.pins)
     if version=='dev':
         adapter=(b.ROOT/'stage1/adapter.py').read_text()
         spec['lean_versions']=sorted(set(re.findall(r'leanprover/lean4:v([^"]+)"',adapter)))
-    spec['help']=['proof-reducer --help','proof-reducer report --help','proof-reducer trim --help']
+    spec['help']=['proof-reducer --help','proof-reducer report --help','proof-reducer trim --help','proof-reducer split --help']
     spec['artifact_version']=1
     spec['evidence_revision']=b.REV
     spec['source']=b.REPO+'/blob/'+('main' if version=='dev' else version)+'/stage1/v01.py'
@@ -225,10 +225,11 @@ def generate(prefix,version,source,choices):
 def main():
     tag='v'+b.version
     choices={tag:'v/'+b.version+'/','dev':'dev/'}
-    source=subprocess.check_output(['git','show',tag+':stage1/v01.py'],cwd=b.ROOT,text=True)
-    dev=(b.ROOT/'stage1/v01.py').read_text()
-    for prefix in ['', 'latest/', choices[tag]]:generate(prefix,tag,source,choices)
-    generate('dev/','dev',dev,choices)
+    files=['stage1/v01.py','stage1/split.py']
+    released=[subprocess.check_output(['git','show',tag+':'+f],cwd=b.ROOT,text=True) for f in files]
+    dev=[(b.ROOT/f).read_text() for f in files]
+    for prefix in ['', 'latest/', choices[tag]]:generate(prefix,tag,*released,choices)
+    generate('dev/','dev',*dev,choices)
 
 
 if __name__=='__main__':main()

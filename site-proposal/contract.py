@@ -73,8 +73,44 @@ def parser_from(source):
     return env['sub'].choices, validate
 
 
-def specification(source,version):
-    parsers,validate=parser_from(source)
+SPLIT_HELP = {
+    'project': 'Local Lake checkout. Git URLs are not supported.',
+    '--module': 'Module that holds the theorem you want.',
+    '--patch': 'Write a Git patch to a new file. Without it, the command only shows the savings.',
+    '--name': 'Name of the new file under each connector. Change it if that file already exists.',
+}
+
+
+def split_options(source):
+    """Read the split parser without running the command."""
+    body = next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='main').body
+    stop = next(i for i,n in enumerate(body) if ast.unparse(n)=='args = parser.parse_args(argv)')
+    env = dict(Path=Path,argparse=argparse)
+    exec(compile(ast.Module(body[:stop],[]),'split-parser','exec'),env)
+    parser = env['parser']
+    examples = {'--patch':'./split.patch','--name':'Small'}
+    opts = {}
+    for a in parser._actions:
+        if a.dest=='help': continue
+        key = a.option_strings[0] if a.option_strings else a.dest
+        argv = ['split','./project','--module','Foo.Main']
+        if key in examples: argv += ['--patch','./split.patch']
+        if key=='--name': argv += [key,examples[key]]
+        parser.parse_args(argv[1:])
+        opts[key] = dict(description=SPLIT_HELP[key],required=a.required,repeatable=False,
+                         type='path' if a.type is Path else 'string',default=a.default,requires=[],conflicts=[],
+                         since='0.8.0',example='proof-reducer '+' '.join(argv))
+    assert set(opts)==set(SPLIT_HELP)
+    return opts, parser.parse_args
+
+
+def specification(source,version,split_source):
+    parsers,validate_run=parser_from(source)
+    split,parse_split=split_options(split_source)
+
+    def validate(argv):
+        if argv[:1]==['split']: parse_split(argv[1:])
+        else: validate_run(argv)
     help_text = HELP.copy()
     profiles = '--include' in parsers['trim']._option_string_actions
     if profiles:
@@ -138,6 +174,7 @@ def specification(source,version):
                     except SystemExit as e:
                         assert e.code==2
                     else: raise ValueError((cmd,key,other))
+    commands['split']=split
     return dict(version=version,program='proof-reducer',commands=commands,
                 exit_codes={'0':'Completed the requested mode','1':'Handled run failure','2':'CLI usage error'}),validate
 

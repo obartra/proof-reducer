@@ -1,6 +1,6 @@
 # proof-reducer
 
-Extract a Lean 4 project for selected theorems or generate patches against the original checkout. `trim` checks the result with Lean’s kernel. `report` lists possible deletions. Both leave your checkout unchanged.
+Extract a Lean 4 project for selected theorems or generate patches against the original checkout. `trim` checks the result with Lean’s kernel. `report` lists possible deletions. `split` makes a patch for projects that are too large to build. All three leave your checkout unchanged.
 
 [Quickstart](https://obartra.github.io/proof-reducer/docs/) · [CLI reference](https://obartra.github.io/proof-reducer/reference/) · [Benchmarks](https://obartra.github.io/proof-reducer/benchmarks/) · [Verification](https://obartra.github.io/proof-reducer/verification/) · [Changelog](CHANGELOG.md)
 
@@ -11,7 +11,7 @@ On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --branch v0.7.1 https://github.com/obartra/proof-reducer.git &&
+git clone --branch v0.8.0 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -38,17 +38,19 @@ Replace `./project` with the Lake project directory and `Namespace.main` with a 
 | Goal | Command | What you get |
 | --- | --- | --- |
 | Review possible deletions | `report` | A checked baseline and a list of candidates in `review/report.md` and `review/report.json`. Individual deletions are unverified. |
+| Make a large proof buildable | `split` | A patch that cuts the files one module imports. It takes seconds and doesn't build anything. Build the module to check it. |
 | Inspect an existing build | `report --fast` | Candidates from compiled artifacts. No build, freshness check or kernel replay. |
 | Share a proof | `trim` | A separate project containing the modules needed for the targets, with checked deletions. |
 | Propose changes upstream | `trim --emit-patches` | Patches against a clean Git commit. The original module layout and Lake configuration stay intact. Only the complete applied series is checked. |
 
 ```sh
+proof-reducer split ./project --module Foo.Main --patch ./split.patch
 proof-reducer report ./project --target Namespace.main --out ./review
 proof-reducer trim ./project --target Namespace.main --out ./trimmed
 proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patches ./patches
 ```
 
-Each command runs independently. A report is optional.
+Each command runs independently. A report is optional. Only use [`split`](docs/SPLIT.md) if the project is too large to build as it is.
 
 - **Protect additional declarations** with `--keep ./keep.txt`. List one fully qualified name per line. The tool also keeps their dependencies.
 - **Limit changes to private commands** with `--only internal`. This preserves whole modules and public declarations.
@@ -60,11 +62,11 @@ See [configuration](https://obartra.github.io/proof-reducer/docs/configuration/)
 
 ### Choosing what to remove
 
-Project output defaults to `extract` and patches default to `cleanup`. Preview a patch selection with `report --profile cleanup`. See the [v0.7.1 patch guide](https://obartra.github.io/proof-reducer/v/0.7.1/docs/patches/) for examples.
+Project output defaults to `extract` and patches default to `cleanup`. Preview a patch selection with `report --profile cleanup`. See the [v0.8.0 patch guide](https://obartra.github.io/proof-reducer/v/0.8.0/docs/patches/) for examples.
 
 ## Automation
 
-Pin the [v0.7.1 CLI metadata](https://obartra.github.io/proof-reducer/v/0.7.1/cli.json) alongside the executable. Read the [CI guide](https://obartra.github.io/proof-reducer/docs/automation/) before relying on a receipt. A completed report can still contain unverified proposals.
+Pin the [v0.8.0 CLI metadata](https://obartra.github.io/proof-reducer/v/0.8.0/cli.json) alongside the executable. Read the [CI guide](https://obartra.github.io/proof-reducer/docs/automation/) before relying on a receipt. A completed report can still contain unverified proposals.
 
 [JSON schemas](https://obartra.github.io/proof-reducer/reference/machine/) · [Output fields](https://obartra.github.io/proof-reducer/reference/outputs/report-json/) · [Exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Agent index](https://obartra.github.io/proof-reducer/llms.txt)
 

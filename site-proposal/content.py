@@ -8,12 +8,13 @@ from contract import FIELDS
 # Slug, relative directory, link label. Directory order defines the reading path.
 groups = {
     "Documentation":[("docs","docs","Quickstart"),("extract","docs/extract","Extract a proof"),
+      ("large","docs/large-projects","Split a large project"),
       ("review","docs/review","Find unused declarations"),("patches","docs/patches","Prepare patches"),
       ("protect","docs/protect","Protect public names"),("imports","docs/imports","Trim imports"),
       ("configuration","docs/configuration","Resources and caching"),("trouble","docs/troubleshooting","Troubleshooting"),
       ("ci","docs/automation","CI and agents"),("how","docs/method","How trim works")],
     "Reference":[("reference","reference","Overview"),("trim","reference/cli/trim","trim"),
-      ("report","reference/cli/report","report"),("outputs","reference/outputs","Files and directories"),
+      ("report","reference/cli/report","report"),("split","reference/cli/split","split"),("outputs","reference/outputs","Files and directories"),
       ("fields","reference/outputs/report-json","report.json"),("exit","reference/exit-codes","Exit codes"),
       ("pins","reference/compatibility","Lean compatibility"),("machine","reference/machine","Machine-readable docs")],
     "Benchmarks":[("benchmarks","benchmarks","Results"),
@@ -51,10 +52,15 @@ def workflow(title,intro,cmd,reason,check,next_step):
                             ('next','Next step',p(next_step))])
 
 
+SPLIT='proof-reducer split ./project --module Foo.Main'
+
+
 def command_page(cmd,options):
-    intro=('Build a reduced project or a checked patch series. The source checkout stays unchanged.' if cmd=='trim'
+    intro=('Cut the files that one module imports, without building the project.' if cmd=='split' else 'Build a reduced project or a checked patch series. The source checkout stays unchanged.' if cmd=='trim'
            else 'List candidate deletions. A successful report does not establish that a deletion is safe.')
-    parts=[('usage','Usage',b.code(b.trim if cmd=='trim' else b.report)+p(
+    parts=[('usage','Usage',b.code(SPLIT+' --patch ./split.patch')+p(
+        'The patch is a proposal. Build the module after you apply it. '+a('large','Follow the full workflow'))) if cmd=='split' else
+        ('usage','Usage',b.code(b.trim if cmd=='trim' else b.report)+p(
         'Use a fresh output path. '+a('outputs','Locate the output')+' · '+a('exit','Interpret exit codes')+
         ' · '+a('pins','Supported toolchains')))]
     if cmd=='report':
@@ -112,6 +118,7 @@ def make(spec,samples,base,version):
     <p class="lead">Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the {a('pins','compiler version')}.</p>
     <div class="actions"><a class="btn" href="docs.html">Quickstart →</a>{a('reference','CLI reference')}</div></div>{figure}</div>'''
     jobs=[('Extract one or more theorems','trim','extract'),('Review candidate deletions','report','review'),
+          ('Split a project that is too large to build','split','large'),
           ('Inspect an existing build','report --fast','review'),('Prepare a patch series','trim --emit-patches','patches'),
           ('Remove redundant imports','trim --trim-imports','imports')]
     tasks=''.join(f'<a href="{key}.html"><span>{title}</span><code>{cmd}</code><span aria-hidden="true">→</span></a>' for title,cmd,key in jobs)
@@ -138,6 +145,16 @@ def make(spec,samples,base,version):
         'Replace the path and names. Omit the second target for a single theorem. For a monorepo, add <code>--subdir lean</code> if the package is under <code>lean/</code>.',
         'Look for <code>kernel tier passed</code>. Inspect <code>./trimmed.proof-reducer/report.json</code>. Keep the state directory and the output symlink together.',
         'To share the project, copy the files behind the symlink to a clean directory and build there. '+a('verify','Check a submission.'))
+    out['large']=page('Split a large project','Some proofs need a lot of memory only because they import files they barely use. <code>split</code> cuts those imports before the first build.',[
+        ('preview','See the savings',b.code(SPLIT)+p('The command reads source text, so it takes seconds and builds nothing. <code>--module</code> is the module that holds the theorem you want.')),
+        ('apply','Apply the patch',b.code(SPLIT+' --patch ./split.patch')+p('Then run these from the root of the Git repository. If the Lake project is in a subdirectory, run <code>lake build</code> there.')+
+         b.code('git apply ./split.patch\nlake build Foo.Main')),
+        ('check','Check the result',p('Lean checks the proof when you build it. Compare the theorem’s statement and axioms with the original. Then use '+a('trim','trim')+' to remove the unused code that remains.')),
+        ('changes','What it changes',p('Connector files hold only theorems that link other results. Importing one brings in whatever any of its theorems needs. The command moves the theorems that your module uses into a new file with only the imports they need. The original file imports the new one, so other modules keep every theorem.')),
+        ('results','Examples',p('Both examples are from '+b.link('https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2','openai/math')+'.')+
+         b.table('Project files imported',['Theorem','Before','After'],[('Four exponentials','4,808','690'),('Schanuel','5,985','1,886')])+
+         p('The smaller four exponentials version built in 23 minutes on a 2-core machine with 8 GB of memory. The largest process used 2.9 GiB. '+b.link(b.REPO+'/blob/main/docs/SPLIT.md','Details'))),
+        ('limits','Limits',p('Most projects have no files of this kind, and for those the command changes nothing. In openai/math it cut more than 20% of the files for 5 of 226 larger proofs. It reports names that it couldn’t find, and you may need to add an import by hand. One large file that your proof uses will stay.'))])
     out['review']=workflow('Find unused declarations','Start with a report if you want to inspect candidates before changing any files.',b.report,
         'A full report builds the baseline. Add <code>--fast</code> only after building the local checkout. Fast mode trusts existing compiled data.',
         'Open <code>review/report.md</code> for names and source spans. Use <code>review/report.json</code> for automation. A candidate may still be needed by elaboration.',
@@ -166,7 +183,7 @@ def make(spec,samples,base,version):
         ('resume','Resume an interrupted run',p('Keep the sibling state directory and checkpoint.json. Use the original command and version with the same arguments and output path, even if the symlink is missing.')+b.code(b.trim+' --resume')),
         ('out','Output already exists',p('If you are starting a different run, choose a new --out and a fresh patch path. Do not overwrite the original evidence.')),
         ('compiled','Missing compiled targets',p('Run lake build on a trusted local checkout before report --fast. For Git URLs, use a full report.')),
-        ('disk','Disk or memory limit',p('Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. ' +a('configuration','Review budgets.'))),
+        ('disk','Disk or memory limit',p('If the original project is too large to build, try '+a('large','split')+' first. Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. ' +a('configuration','Review budgets.'))),
         ('pin','Unsupported Lean version',p('Compare lean-toolchain with the '+a('pins','supported pins')+'. Changing the pin changes the input you are checking.')),
         ('empty','No removals',p('Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.'))])
     if '--lake-update' in spec['commands']['trim']:
@@ -253,7 +270,7 @@ proof-reducer trim ./lean-pool \
 def reference_pages(spec,samples,base):
     out={cmd:command_page(cmd,opts) for cmd,opts in spec['commands'].items()}
     out['reference']=page('CLI reference','The supported integration surface is the command line and its output files. Python implementation modules are internal.',[
-        ('commands','Commands',p(a('trim','trim')+' builds and checks a reduced project or a full patch series.')+b.code(b.trim)+p(a('report','report')+' proposes deletions for inspection. No proposal has passed a deletion check.')+b.code(b.report)),
+        ('commands','Commands',p(a('trim','trim')+' builds and checks a reduced project or a full patch series.')+b.code(b.trim)+p(a('report','report')+' proposes deletions for inspection. No proposal has passed a deletion check.')+b.code(b.report)+p(a('split','split')+' cuts the files a module imports before the first build. The patch is unchecked until you build it.')+b.code(SPLIT)),
         ('common','Common options',p(' · '.join(a('trim','--'+k,'#'+k) for k in ['target','keep','only','resume','jobs','memory-gib','emit-patches','trim-imports'])+' · '+a('report','--fast','#fast'))),
         ('integration','Automation',p(' · '.join(a(k,labels[k]) for k in ['outputs','fields','exit','machine','ci'])))])
     out['outputs']=page('Files and directories','Choose a new output path. Preserve its sibling state directory when moving or resuming a run.',[
