@@ -2,7 +2,6 @@
 
 ## Unreleased
 
-- New `proof-reducer scan` command. It lists declarations that look unused from source text, without a build. Treat its total as a minimum. It found 95% of the unused declarations in MarkoffModP, but only 6% in two openai/math proofs. It verifies nothing. See [the scan notes](docs/SCAN.md).
 - `--baseline-seconds` can now exceed six hours. The original project's build and checks share this limit, and a large project could need more. A run that stopped at the limit can resume with a higher `--baseline-seconds` and `--max-seconds`. It keeps the modules it already compiled.
 
 ## 0.7.1

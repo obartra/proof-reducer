@@ -1195,7 +1195,7 @@ class Pipeline:
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(prog='proof-reducer',epilog='Use "proof-reducer scan --help" for a quick estimate that needs no build.')
+    p=argparse.ArgumentParser(prog='proof-reducer')
     sub=p.add_subparsers(dest='command',required=True)
     jobs,memory=defaults()
     for command in ('trim','report'):
