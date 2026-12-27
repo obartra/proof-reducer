@@ -411,6 +411,33 @@ class DependencyHelperInventory(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'source/unknown'):
             self.audit(expected)
 
+    def test_import_order_can_move_the_owner_between_surviving_copies(self):
+        from .expected_inventory import digest
+        expected = self.plan()
+        decl = self.before[0]['declarations'][0]
+        moved = dict(decl, canonical_module='Kept')
+        self.before.append(dict(module='Kept', declarations=[dict(decl)]))
+        self.after = [dict(module=m, declarations=[dict(moved)]) for m in ('Main', 'Kept')]
+        expected['baseline_sha256'] = digest(self.before)
+        # Both surviving copies need a pinned source witness.
+        with self.assertRaisesRegex(ValueError, 'source/unknown'):
+            self.audit(expected)
+        witnesses = expected['dependency_disappearances']
+        witnesses.append(dict(witnesses[0], module='Kept'))
+        receipt = self.audit(expected)
+        self.assertEqual(receipt['change_counts'], dict(owner_change=2))
+        self.assertEqual({e['module'] for e in receipt['generated_changes']}, {'Main', 'Kept'})
+        # The copies must agree on the owner, and it must stay a theorem.
+        for index, change in [(0, dict(canonical_module='Main')), (1, dict(canonical_module='Main')),
+                              (0, dict(theorem=False)), (1, dict(theorem=False)),
+                              (0, dict(canonical_module='Elsewhere'))]:
+            with self.subTest(index=index, change=change):
+                original = self.after[index]['declarations']
+                self.after[index]['declarations'] = [dict(moved, **change)]
+                with self.assertRaisesRegex(ValueError, 'source/unknown'):
+                    self.audit(expected)
+                self.after[index]['declarations'] = original
+
     def test_copy_requires_identical_kernel_checked_theorem(self):
         from .dependency_audit import verify_surviving_copy
         key = tuple(self.name.split('.'))

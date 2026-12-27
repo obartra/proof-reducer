@@ -217,11 +217,14 @@ def check(baseline, candidate, selected, expected):
             item = external.get((module, key))
             if item and key not in anchors and wanted[key][1] is True:
                 changes.append(dict(item, kind='disappearance', before=list(wanted.pop(key)), after=None))
-        # Removing the copy that Lean reported as owner moves ownership to
-        # another baseline copy in every module that holds one. Require frozen
-        # source witnesses for the surviving copies, and for the old copy unless
-        # its whole module is a planned cut. A cut can also hide or reveal an
-        # independent copy in a dependency, whose module is outside this index.
+        # Lean reports the first copy it loads as the owner. Removing that copy,
+        # or only changing the import order, moves ownership to another copy in
+        # every module that holds one. Require frozen source witnesses for the
+        # surviving copies, and for the old copy unless its whole module is a
+        # planned cut. If the old copy survives, the new owner must be another
+        # baseline copy, and the old copy's module must report it too. If the
+        # old copy is gone, the cut can also hide or reveal an independent copy
+        # in a dependency, whose module is outside this index.
         # The identity audit must still replay each surviving module in isolation.
         for key in sorted(wanted.keys() & actual.keys(), key=repr):
             if wanted[key] == actual[key] or key in anchors:
@@ -231,9 +234,10 @@ def check(baseline, candidate, selected, expected):
             roots = {module} | ({old, new} & before.keys())
             copies = [external.get((m, key)) for m in roots - whole]
             if (all(copies) and len({c['dependency_module'] for c in copies}) == 1
-                    and old not in (module, new) and theorem is True and actual[key][1] is True
+                    and old != new and theorem is True and actual[key][1] is True
                     and (old not in before or before[old].get(key) == (old, True)
-                         and key not in after.get(old, {}))
+                         and (key not in after.get(old, {})
+                              or new in before and after[old][key] == (new, True)))
                     and (new not in before or key in before[new]
                          and after.get(new, {}).get(key) == (new, True))):
                 changes.append(dict(external[module, key], kind='owner_change', before=list(wanted[key]),

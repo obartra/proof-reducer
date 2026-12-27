@@ -4,6 +4,7 @@
 
 - New `proof-reducer split` command. It cuts the files that a proof imports before the first build, so a proof that is too large to build may fit on an ordinary computer. It writes a Git patch for you to build and check. See [Splitting before the first build](docs/SPLIT.md).
 - `--baseline-seconds` can now exceed six hours. The original project's build and checks share this limit, and a large project could need more. A run that stopped at the limit can resume with a higher `--baseline-seconds` and `--max-seconds`. It keeps the modules it already compiled.
+- Fixed a false rejection after deleting files. Lean can compile the same helper theorem into several modules, and it names the first one it loads as the owner. Deleting a file can change that order while every copy stays the same. The inventory check now accepts this when both owners are recorded copies that survive. Each copy is still compared on its own with the original.
 
 ## 0.7.1
 

@@ -853,6 +853,34 @@ class NativeMergedTests(unittest.TestCase):
         self.assertEqual([(e['module'],e['kind'],e['before'],e['after']) for e in events],
                          [('App.Keep','owner_change',['App.Drop',True],['App.Keep',True])])
 
+    def test_import_order_moves_the_owner_between_surviving_copies(self):
+        # App.Drop imports App.Second, so its copy is indexed first. Cutting
+        # App.Drop puts App.First first. Both copies survive unchanged.
+        root, source, _ = self.dependency_fixture()
+        proof = (' (a b : Nat) (h : a = b) (ha : 0 < a) (hb : 0 < b) :\n'
+                 '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n')
+        for module, text in {
+                'App': 'import App.Drop\nimport App.Main\n',
+                'App/Drop': 'import App.Second\ntheorem unused : True := trivial\n',
+                'App/First': 'import Dep\ntheorem first' + proof,
+                'App/Second': 'import Dep\ntheorem second' + proof,
+                'App/Main': 'import App.First\nimport App.Second\ntheorem target' + proof.replace(
+                    'by\n  simp [h]', 'first a b h ha hb |>.trans ((second a b h ha hb).symm.trans (first a b h ha hb))')}.items():
+            (source/f'{module}.lean').write_text(text)
+        subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+        keep, out = root/'keep.txt', root/'out'
+        keep.write_text('target\n')
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+            '--keep',str(keep),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assert_fresh_gates(out)
+        self.assertFalse((out/'App/Drop.lean').exists())
+        events = json.loads((out/'report.json').read_text())['dependency_helpers']
+        self.assertEqual([(e['module'],e['kind'],e['before'],e['after']) for e in events],
+                         [(m,'owner_change',['App.Second',True],['App.First',True])
+                          for m in ('App.First','App.Second')])
+
     def test_dependency_module_masks_local_copy(self):
         # Dep.Other and App.Main each compile a congruence proof independently.
         # Importing Dep.Other first makes the combined owner external.
