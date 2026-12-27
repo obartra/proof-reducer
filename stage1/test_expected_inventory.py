@@ -438,6 +438,25 @@ class DependencyHelperInventory(unittest.TestCase):
                     self.audit(expected)
                 self.after[index]['declarations'] = original
 
+    def test_import_order_can_move_the_owner_to_a_dependency(self):
+        from .expected_inventory import digest
+        expected = self.plan()
+        decl = self.before[0]['declarations'][0]
+        self.before.append(dict(module='Plain', declarations=[]))
+        expected['baseline_sha256'] = digest(self.before)
+        self.after.append(dict(module='Plain', declarations=[]))
+        self.after[0]['declarations'] = [dict(decl, canonical_module='Mathlib.Other')]
+        self.assertEqual(self.audit(expected)['change_counts'], dict(owner_change=1))
+        # A project module without a copy cannot be the owner.
+        self.after[0]['declarations'] = [dict(decl, canonical_module='Plain')]
+        with self.assertRaisesRegex(ValueError, 'source/unknown'):
+            self.audit(expected)
+        # The helper still needs its pinned source witness.
+        self.after[0]['declarations'] = [dict(decl, canonical_module='Mathlib.Other')]
+        expected['dependency_disappearances'] = []
+        with self.assertRaisesRegex(ValueError, 'source/unknown'):
+            self.audit(expected)
+
     def test_copy_requires_identical_kernel_checked_theorem(self):
         from .dependency_audit import verify_surviving_copy
         key = tuple(self.name.split('.'))
@@ -494,7 +513,7 @@ class DependencyHelperInventory(unittest.TestCase):
 
     def test_extra_or_changed_still_fails(self):
         expected = self.plan()
-        for change in [dict(theorem=False), dict(canonical_module='Elsewhere'),
+        for change in [dict(theorem=False), dict(theorem=False, canonical_module='Mathlib.Other'),
                        dict(key=['Demo','other','congr_simp'])]:
             self.after[0]['declarations'] = [dict(self.before[0]['declarations'][0], **change)]
             with self.assertRaisesRegex(ValueError,'source/unknown'):

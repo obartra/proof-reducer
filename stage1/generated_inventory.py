@@ -221,10 +221,10 @@ def check(baseline, candidate, selected, expected):
         # or only changing the import order, moves ownership to another copy in
         # every module that holds one. Require frozen source witnesses for the
         # surviving copies, and for the old copy unless its whole module is a
-        # planned cut. If the old copy survives, the new owner must be another
-        # baseline copy, and the old copy's module must report it too. If the
-        # old copy is gone, the cut can also hide or reveal an independent copy
-        # in a dependency, whose module is outside this index.
+        # planned cut. If the old copy survives, its module must report the new
+        # owner too. The new owner is another baseline copy or an independent
+        # copy in a dependency. Both inventories list every project module, so
+        # an owner outside them belongs to a dependency.
         # The identity audit must still replay each surviving module in isolation.
         for key in sorted(wanted.keys() & actual.keys(), key=repr):
             if wanted[key] == actual[key] or key in anchors:
@@ -236,8 +236,7 @@ def check(baseline, candidate, selected, expected):
             if (all(copies) and len({c['dependency_module'] for c in copies}) == 1
                     and old != new and theorem is True and actual[key][1] is True
                     and (old not in before or before[old].get(key) == (old, True)
-                         and (key not in after.get(old, {})
-                              or new in before and after[old][key] == (new, True)))
+                         and after.get(old, {}).get(key) in (None, (new, True)))
                     and (new not in before or key in before[new]
                          and after.get(new, {}).get(key) == (new, True))):
                 changes.append(dict(external[module, key], kind='owner_change', before=list(wanted[key]),
