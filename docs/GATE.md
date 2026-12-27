@@ -20,7 +20,9 @@ hash. The gate records it with the names of the changed packages. The patched
 dependency code is trusted in the same way as any other dependency source.
 
 Before merged builds, the planner records unmapped baseline theorem copies named
-`parent.congr_simp` only when a unique pinned Git dependency supplies the parent.
+`parent.congr_simp`, `parent.eq_def`, `parent.eq_unfold` or `parent.eq_N` only
+when a unique pinned Git dependency supplies the parent. The equation lemmas can
+also be private to the module that holds them. Their prefix must name that module.
 The dependency's Lean source must match the manifest revision, or the changes
 recorded by `--lake-update`. Its .ilean
 selection must spell the parent, including an exact fully qualified match for

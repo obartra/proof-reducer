@@ -897,6 +897,40 @@ class NativeMergedTests(unittest.TestCase):
                 self.assertEqual(set(checks), {e['module'] for e in events})
                 self.assertTrue(all(c['same_type_and_body'] and c['kernel_propositions'] for c in checks.values()))
 
+    def test_equation_lemmas_of_a_dependency_can_disappear(self):
+        # Unfolding an imported definition stores its equation lemma in the
+        # module that used it. The lemma is private after a private import.
+        for case, header, key in [
+                ('public', 'import Dep.Eqn\n', ['Dep', 'g', 'eq_1']),
+                ('private', 'module\nimport Dep.Eqn\n',
+                 ['_private', 'App', 'Main', 0, 'Dep', 'g', 'eq_1'])]:
+            with self.subTest(case=case):
+                root, source, git = self.dependency_fixture()
+                dep = root/'dep'
+                (dep/'Dep/Eqn.lean').write_text(
+                    'module\n@[expose] public def Dep.g (n : Nat) : Nat := n + 1\n')
+                (dep/'Dep.lean').write_text('import Dep.Eqn\n')
+                git(dep, 'add', '-A')
+                git(dep, 'commit', '-qm', 'Definition')
+                lake = source/'lakefile.toml'
+                lake.write_text(lake.read_text().replace(git(dep,'rev-parse','HEAD^'), git(dep,'rev-parse','HEAD')))
+                public = 'public ' if case == 'private' else ''
+                (source/'App.lean').write_text(header.split('import')[0] + 'import App.Main\n')
+                (source/'App/Main.lean').write_text(
+                    header + 'theorem unused (n : Nat) : Dep.g n = n + 1 := by simp only [Dep.g]\n'
+                    + public + 'theorem target : 1 + 1 = 2 := rfl\n')
+                subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+                out = root/'out'
+                run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                    '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+                    capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+                self.assert_fresh_gates(out)
+                self.assertNotIn('unused', (out/'App/Main.lean').read_text())
+                events = json.loads((out/'report.json').read_text())['dependency_helpers']
+                self.assertEqual([(e['module'],e['kind'],e['key'],e['family'],e['dependency_module']) for e in events],
+                                 [('App.Main','disappearance',key,'eq_1','Dep.Eqn')])
+
     def test_dependency_module_masks_local_copy(self):
         # Dep.Other and App.Main each compile a congruence proof independently.
         # Importing Dep.Other first makes the combined owner external.

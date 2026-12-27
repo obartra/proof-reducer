@@ -379,10 +379,10 @@ class DependencyHelperInventory(unittest.TestCase):
         self.runner = SimpleNamespace(check=lambda _: None)
         self.name = 'Demo.base.congr_simp'
 
-    def plan(self, name=None, authored=False):
+    def plan(self, name=None, authored=False, key=None, theorem=True):
         from .dependency_helpers import discover, freeze
-        name = name or self.name
-        decl = dict(name=name, key=name.split('.'), theorem=True, canonical_module='Main')
+        name = name or ('.'.join(map(str, key)) if key else self.name)
+        decl = dict(name=name, key=key or name.split('.'), theorem=theorem, canonical_module='Main')
         self.before = [dict(module='Main', declarations=[decl])]
         self.after = [dict(module='Main', declarations=[])]
         mapping = dict(commands=[dict(anchors=[name], id=0)] if authored else [],
@@ -476,6 +476,40 @@ class DependencyHelperInventory(unittest.TestCase):
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]['dependency_module'], 'Mathlib.Example')
         self.assertIn(self.name, '\n'.join(helper_lines(events)))
+
+    def test_equation_lemmas_disappear_only_with_a_matching_private_prefix(self):
+        from .expected_inventory import digest
+        from .generated_inventory import dependency_helper
+        parent = ('Demo', 'base')
+        for key, expected in [
+                ((*parent, 'eq_1'), (parent, 'eq_1')),
+                ((*parent, 'eq_def'), (parent, 'eq_def')),
+                (('_private', 'Main', 0, *parent, 'eq_1'), (parent, 'eq_1')),
+                (('_private', 'Other', 0, *parent, 'eq_1'), None),
+                (('_private', 'Main', 1, *parent, 'eq_1'), None),
+                (('_private', 'Main', '0', *parent, 'eq_1'), None),
+                (('_private', 'Main', *parent, 'eq_1'), None),
+                (('_private', 'Main', 0, *parent, 'congr_simp'), None),
+                ((*parent, 'eq_1', 'extra'), None),
+                ((*parent, 'eq_'), None),
+                ((*parent, 'eq_1x'), None),
+                (('eq_1',), None)]:
+            with self.subTest(key=key):
+                self.assertEqual(dependency_helper(key, 'Main'), expected)
+        for key in [[*parent, 'eq_1'], ['_private', 'Main', 0, *parent, 'eq_1']]:
+            with self.subTest(key=key):
+                expected = self.plan(key=key)
+                self.assertEqual([(e['kind'], e['family']) for e in self.audit(expected)['generated_changes']],
+                                 [('disappearance', 'eq_1')])
+                row = self.before[0]['declarations'][0]
+                self.after[0]['declarations'] = [dict(row, canonical_module='Mathlib.Other')]
+                if key[0] == '_private':
+                    with self.assertRaisesRegex(ValueError, 'source/unknown'):
+                        self.audit(expected)
+                # A definition with this name isn't a helper lemma.
+                expected = self.plan(key=key, theorem=False)
+                with self.assertRaisesRegex(ValueError, 'source/unknown'):
+                    self.audit(expected)
 
     def test_unknown_wrong_parent_and_authored(self):
         for name in ['Demo.base.made_up', 'Demo.wrong.congr_simp',

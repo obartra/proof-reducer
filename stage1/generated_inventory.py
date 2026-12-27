@@ -52,6 +52,28 @@ def named_family(key, anchors):
                 family=str(name[len(parent)]), private_copy=public != key)
 
 
+DEPENDENCY_FAMILY = re.compile(r"congr_simp|eq_def|eq_unfold|eq_\d+")
+
+
+def dependency_helper(key, module):
+    """Split a compiled helper's name into its dependency parent and family.
+
+    A module keeps equation lemmas for an imported definition under its own
+    private prefix. Another module's prefix never qualifies.
+    """
+    key = tuple(key)
+    prefix = ('_private', *module.split('.'), 0)
+    private = key[:1] == ('_private',)
+    if private:
+        if key[:len(prefix)] != prefix or type(key[len(prefix)-1]) is not int:
+            return None
+        key = key[len(prefix):]
+    if (len(key) < 2 or not all(isinstance(k, str) and k and '.' not in k for k in key)
+            or not DEPENDENCY_FAMILY.fullmatch(key[-1]) or private and key[-1] == 'congr_simp'):
+        return None
+    return key[:-1], key[-1]
+
+
 def dependency_sources(artifacts):
     """Authenticate cached source anchors outside the root-package map.
 
@@ -189,7 +211,7 @@ def check(baseline, candidate, selected, expected):
     external = {}
     for item in expected.get('dependency_disappearances', []):
         parent = item['source_key']
-        if (item['key'] != [*parent, 'congr_simp'] or not any(
+        if (dependency_helper(item['key'], item['module']) != (tuple(parent), item['family']) or not any(
                 spec['module'] == item['dependency_module'] and
                 '.'.join(parent) in spec['source_names']
                 for spec in expected['dependency_artifacts'])):
@@ -227,7 +249,8 @@ def check(baseline, candidate, selected, expected):
         # an owner outside them belongs to a dependency.
         # The identity audit must still replay each surviving module in isolation.
         for key in sorted(wanted.keys() & actual.keys(), key=repr):
-            if wanted[key] == actual[key] or key in anchors:
+            # A private helper belongs to one module, so its owner never moves.
+            if wanted[key] == actual[key] or key in anchors or key[:1] == ('_private',):
                 continue
             old, theorem = wanted[key]
             new = actual[key][0]

@@ -6,21 +6,24 @@ import re
 import subprocess
 
 from .dependency_setup import package_state
-from .generated_inventory import dependency_sources, prepare
+from .generated_inventory import dependency_helper, dependency_sources, prepare
 from .ilean import read as read_ilean
 from .runtime import sha
 
 
 def candidates(mapping):
-    """Only unmapped baseline congruence lemmas without an authored range."""
-    result = defaultdict(set)
+    """Only unmapped baseline helper lemmas without an authored range.
+
+    Lean derives congruence and equation lemmas from an imported definition.
+    """
+    result = defaultdict(lambda: (set(), set()))
     authored = {a for c in mapping['commands'] for a in c['anchors']}
     for row in mapping['records']:
         key = tuple(row['key'])
-        if (len(key) < 2 or key[-1] != 'congr_simp' or
-                not all(isinstance(k, str) and k and '.' not in k for k in key)):
+        helper = dependency_helper(key, row['module'])
+        if helper is None:
             continue
-        name = '.'.join(key)
+        name = '.'.join(map(str, key))
         if row.get('command_id') is not None or name in authored:
             continue
         evidence = mapping['ilean_evidence'].get(row['module'])
@@ -30,7 +33,9 @@ def candidates(mapping):
         if sha(path) != evidence['sha256']:
             raise ValueError('root declaration evidence changed')
         if name not in read_ilean(path, row['module'])['decls']:
-            result['.'.join(key[:-1])].add(row['module'])
+            modules, families = result['.'.join(helper[0])]
+            modules.add(row['module'])
+            families.add(helper[1])
     return result
 
 
@@ -100,12 +105,13 @@ def discover(root, packages, mapping, runner, setup=None):
             spec = dict(module=module, **files, hashes={k:sha(p) for k,p in files.items()})
             bound, anchors = dependency_sources([spec])
             for name in matches:
-                if tuple(name.split('.')) in anchors and name+'.congr_simp' not in decls:
+                if tuple(name.split('.')) in anchors and not any(
+                        f'{name}.{family}' in decls for family in wanted[name][1]):
                     owners[name].append(bound[0])
     unique = {n:v[0] for n,v in owners.items() if len(v) == 1}
     artifacts = {item['ilean']:item for item in unique.values()}
     ordered = sorted(artifacts.values(), key=lambda a: (a['module'], a['ilean']))
-    return ordered, {n: (item['module'], wanted[n]) for n, item in unique.items()}
+    return ordered, {n: (item['module'], wanted[n][0]) for n, item in unique.items()}
 
 
 def freeze(before, edits, mapping, dependencies):
@@ -115,18 +121,18 @@ def freeze(before, edits, mapping, dependencies):
     if not parents:
         return expected
     expected['dependency_artifacts'] = artifacts
-    expected['dependency_policy'] = 'pinned-congr-simp-disappearance-v1'
+    expected['dependency_policy'] = 'pinned-helper-lemma-disappearance-v2'
     allowed = []
     for row in before:
         for decl in row['declarations']:
             key = decl['key']
-            if key[-1:] != ['congr_simp'] or decl.get('theorem') is not True:
+            helper = dependency_helper(key, row['module'])
+            if helper is None or decl.get('theorem') is not True:
                 continue
-            parent = '.'.join(map(str, key[:-1]))
-            if parent in parents and row['module'] in parents[parent][1] and all(
-                    isinstance(k, str) and '.' not in k for k in key):
-                allowed.append(dict(module=row['module'], key=key, source_key=key[:-1],
-                                    command_id=None, family='congr_simp',
+            parent = '.'.join(helper[0])
+            if parent in parents and row['module'] in parents[parent][1]:
+                allowed.append(dict(module=row['module'], key=key, source_key=list(helper[0]),
+                                    command_id=None, family=helper[1],
                                     dependency_module=parents[parent][0]))
     expected['dependency_disappearances'] = allowed
     return expected
@@ -137,7 +143,7 @@ def helper_lines(events):
         yield ''
         yield '## Dependency helper changes'
         for event in events:
-            yield (f"- {event['kind']} `{'.'.join(event['key'])}` in `{event['module']}` "
+            yield (f"- {event['kind']} `{'.'.join(map(str, event['key']))}` in `{event['module']}` "
                    f"from `{event['dependency_module']}`")
 
 

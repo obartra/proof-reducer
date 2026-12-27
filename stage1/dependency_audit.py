@@ -6,6 +6,8 @@ kernel checking. The authoritative auxiliary flags come from Lean extensions.
 import hashlib,json,os,re
 from pathlib import Path
 
+from .generated_inventory import dependency_helper
+
 RULE='root-target-data-identity-proof-irrelevance-v7'
 POLICY='kernel-plus-root-data-identity-proof-irrelevance-fresh-v8'
 SCOPE='root-package-target-dependencies-v1'
@@ -406,7 +408,8 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
         # pinned source and compiled hashes bind it. The helper is still inspected.
         external=((event['kind']=='disappearance' and event['after'] is None or
                    event['kind']=='owner_change' and event['after'][1] is True) and
-                  bool(event.get('dependency_module')) and tuple(event['key'])==(*parent,'congr_simp'))
+                  bool(event.get('dependency_module')) and
+                  dependency_helper(event['key'],event['module'])==(parent,event['family']))
         for side in ['before','after']:
             modules[side].add(event['module'])
             if not external and (side=='before' or parent not in removed):
@@ -471,8 +474,7 @@ def isolated_events(adapter, root, baseline_root, rows, events):
         moved = event['kind'] == 'owner_change' and new is not None and new[1] is True
         if not ((gone or moved) and old is not None
                 and old[1] is True and event.get('dependency_module')
-                and event['family'] == 'congr_simp'
-                and key == (*event['source_key'], 'congr_simp')
+                and dependency_helper(key, module) == (tuple(event['source_key']), event['family'])
                 and len(copies) == 1 and copies[0]['canonical_module'] == old[0]):
             raise ValueError('audit context lacks compiled module metadata')
         (lost if gone else surviving).setdefault(module, []).append(event)
