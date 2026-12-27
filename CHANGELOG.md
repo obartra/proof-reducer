@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New `proof-reducer split` command. It cuts the files that a proof imports before the first build, so a proof that is too large to build may fit on an ordinary computer. It writes a Git patch for you to build and check. See [Splitting before the first build](docs/SPLIT.md).
 - `--baseline-seconds` can now exceed six hours. The original project's build and checks share this limit, and a large project could need more. A run that stopped at the limit can resume with a higher `--baseline-seconds` and `--max-seconds`. It keeps the modules it already compiled.
 
 ## 0.7.1

@@ -15,4 +15,4 @@ if [ -z "${PROOF_REDUCER_PYTHON:-}" ]; then
   printf '%s\n' 'proof-reducer requires Python 3.11 or newer' >&2
   exit 2
 fi
-exec "$PROOF_REDUCER_PYTHON" -B -m stage1.v01 "$@"
+exec "$PROOF_REDUCER_PYTHON" -B -m stage1.cli "$@"

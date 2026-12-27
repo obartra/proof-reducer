@@ -46,7 +46,7 @@ jobs:
           stage1.test_import_trim stage1.test_dependency_audit stage1.test_categories
           stage1.test_volume_identity stage1.test_profiling stage1.test_batch_commit
           stage1.test_aggressive stage1.test_root_analysis stage1.test_fresh_replay
-          stage1.test_dependency_setup.DependencySetupTests
+          stage1.test_dependency_setup.DependencySetupTests stage1.test_split.SplitTests
 
   # These jobs provide the public required check names.
   kernel-435:
