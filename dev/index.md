@@ -18,6 +18,7 @@ Use a fresh output path. Your checkout stays unchanged.
 
 - [Extract one or more theorems `trim`→](https://obartra.github.io/proof-reducer/dev/docs/extract/)
 - [Review candidate deletions `report`→](https://obartra.github.io/proof-reducer/dev/docs/review/)
+- [Split a project that is too large to build `split`→](https://obartra.github.io/proof-reducer/dev/docs/large-projects/)
 - [Inspect an existing build `report --fast`→](https://obartra.github.io/proof-reducer/dev/docs/review/)
 - [Prepare a patch series `trim --emit-patches`→](https://obartra.github.io/proof-reducer/dev/docs/patches/)
 - [Remove redundant imports `trim --trim-imports`→](https://obartra.github.io/proof-reducer/dev/docs/imports/)

@@ -660,6 +660,52 @@
         "since": "0.3.0",
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --fast"
       }
+    },
+    "split": {
+      "project": {
+        "description": "Local Lake checkout. Git URLs are not supported.",
+        "required": true,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.8.0",
+        "example": "proof-reducer split ./project --module Foo.Main"
+      },
+      "--module": {
+        "description": "Module that holds the theorem you want.",
+        "required": true,
+        "repeatable": false,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.8.0",
+        "example": "proof-reducer split ./project --module Foo.Main"
+      },
+      "--patch": {
+        "description": "Write a Git patch to a new file. Without it, the command only shows the savings.",
+        "required": false,
+        "repeatable": false,
+        "type": "path",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.8.0",
+        "example": "proof-reducer split ./project --module Foo.Main --patch ./split.patch"
+      },
+      "--name": {
+        "description": "Name of the new file under each connector. Change it if that file already exists.",
+        "required": false,
+        "repeatable": false,
+        "type": "string",
+        "default": "Core",
+        "requires": [],
+        "conflicts": [],
+        "since": "0.8.0",
+        "example": "proof-reducer split ./project --module Foo.Main --patch ./split.patch --name Small"
+      }
     }
   },
   "exit_codes": {
@@ -681,9 +727,10 @@
   "help": [
     "proof-reducer --help",
     "proof-reducer report --help",
-    "proof-reducer trim --help"
+    "proof-reducer trim --help",
+    "proof-reducer split --help"
   ],
   "artifact_version": 1,
-  "evidence_revision": "958c97416d117c7e5b22e4f38822a9e3a4576daf",
+  "evidence_revision": "7d216a49c4dabd4d222ffa144685b8dc9e0b4b78",
   "source": "https://github.com/obartra/proof-reducer/blob/main/stage1/v01.py"
 }

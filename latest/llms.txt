@@ -16,6 +16,7 @@
 
 - [Quickstart](https://obartra.github.io/proof-reducer/latest/docs/index.md): Run trim on a local Lean project and build the result in ./trimmed. The original checkout stays unchanged.
 - [Extract a proof](https://obartra.github.io/proof-reducer/latest/docs/extract/index.md): Pass one or more fully qualified theorem names. Each target adds its dependencies to the result.
+- [Split a large project](https://obartra.github.io/proof-reducer/latest/docs/large-projects/index.md): Some proofs need a lot of memory only because they import files they barely use. split cuts those imports before the first build.
 - [Find unused declarations](https://obartra.github.io/proof-reducer/latest/docs/review/index.md): Start with a report if you want to inspect candidates before changing any files.
 - [Prepare patches](https://obartra.github.io/proof-reducer/latest/docs/patches/index.md): Keep the original Lake configuration and package layout.
 - [Protect public names](https://obartra.github.io/proof-reducer/latest/docs/protect/index.md): Use a keep file for named entry points, or limit changes to private commands.
@@ -30,6 +31,7 @@
 - [Overview](https://obartra.github.io/proof-reducer/latest/reference/index.md): The supported integration surface is the command line and its output files. Python implementation modules are internal.
 - [trim](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/index.md): Build a reduced project or a checked patch series. The source checkout stays unchanged.
 - [report](https://obartra.github.io/proof-reducer/latest/reference/cli/report/index.md): List candidate deletions. A successful report does not establish that a deletion is safe.
+- [split](https://obartra.github.io/proof-reducer/latest/reference/cli/split/index.md): Cut the files that one module imports, without building the project.
 - [Files and directories](https://obartra.github.io/proof-reducer/latest/reference/outputs/index.md): Choose a new output path. Preserve its sibling state directory when moving or resuming a run.
 - [report.json](https://obartra.github.io/proof-reducer/latest/reference/outputs/report-json/index.md): Schema 1 · Use the receipt for the requested mode. The examples below show selected fields from synthetic runs.
 - [Exit codes](https://obartra.github.io/proof-reducer/latest/reference/exit-codes/index.md): Interpret the process result together with the requested command and its receipt.
@@ -54,4 +56,4 @@
 ## Project
 
 - [About and citation](https://obartra.github.io/proof-reducer/latest/project/index.md): proof-reducer is an open-source Lean 4 tool by Oscar Bartra.
-- [Changelog](https://obartra.github.io/proof-reducer/latest/project/changelog/index.md): Current release · v0.8.0 · All releases ↗
+- [Changelog](https://obartra.github.io/proof-reducer/latest/project/changelog/index.md): Current release · v0.8.0 · Full changelog ↗

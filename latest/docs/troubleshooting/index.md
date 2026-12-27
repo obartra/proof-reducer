@@ -20,7 +20,7 @@ Run lake build on a trusted local checkout before report --fast. For Git URLs, u
 
 ## Disk or memory limit
 
-Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. [Review budgets.](https://obartra.github.io/proof-reducer/latest/docs/configuration/)
+If the original project is too large to build, try [split](https://obartra.github.io/proof-reducer/latest/docs/large-projects/) first. Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. [Review budgets.](https://obartra.github.io/proof-reducer/latest/docs/configuration/)
 
 ## Unsupported Lean version
 

@@ -16,6 +16,12 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed
 proof-reducer report ./project --target Namespace.main --out ./review
 ```
 
+[split](https://obartra.github.io/proof-reducer/reference/cli/split/) cuts the files a module imports before the first build. The patch is unchecked until you build it.
+
+```sh
+proof-reducer split ./project --module Foo.Main
+```
+
 ## Common options
 
 [--target](https://obartra.github.io/proof-reducer/reference/cli/trim/#target) · [--keep](https://obartra.github.io/proof-reducer/reference/cli/trim/#keep) · [--only](https://obartra.github.io/proof-reducer/reference/cli/trim/#only) · [--resume](https://obartra.github.io/proof-reducer/reference/cli/trim/#resume) · [--jobs](https://obartra.github.io/proof-reducer/reference/cli/trim/#jobs) · [--memory-gib](https://obartra.github.io/proof-reducer/reference/cli/trim/#memory-gib) · [--emit-patches](https://obartra.github.io/proof-reducer/reference/cli/trim/#emit-patches) · [--trim-imports](https://obartra.github.io/proof-reducer/reference/cli/trim/#trim-imports) · [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)

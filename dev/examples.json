@@ -117,6 +117,30 @@
       ]
     },
     {
+      "page": "https://obartra.github.io/proof-reducer/dev/docs/large-projects/",
+      "command": "proof-reducer split ./project --module Foo.Main",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/docs/large-projects/",
+      "command": "proof-reducer split ./project --module Foo.Main --patch ./split.patch",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main",
+        "--patch",
+        "./split.patch"
+      ]
+    },
+    {
       "page": "https://obartra.github.io/proof-reducer/dev/docs/review/",
       "command": "proof-reducer report ./project --target Namespace.main --out ./review",
       "argv": [
@@ -329,6 +353,17 @@
         "Namespace.main",
         "--out",
         "./review"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/",
+      "command": "proof-reducer split ./project --module Foo.Main",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main"
       ]
     },
     {
@@ -1185,6 +1220,69 @@
         "--out",
         "./result",
         "--fast"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
+      "command": "proof-reducer split ./project --module Foo.Main --patch ./split.patch",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main",
+        "--patch",
+        "./split.patch"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
+      "command": "proof-reducer split ./project --module Foo.Main",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
+      "command": "proof-reducer split ./project --module Foo.Main",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
+      "command": "proof-reducer split ./project --module Foo.Main --patch ./split.patch",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main",
+        "--patch",
+        "./split.patch"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
+      "command": "proof-reducer split ./project --module Foo.Main --patch ./split.patch --name Small",
+      "argv": [
+        "proof-reducer",
+        "split",
+        "./project",
+        "--module",
+        "Foo.Main",
+        "--patch",
+        "./split.patch",
+        "--name",
+        "Small"
       ]
     }
   ],

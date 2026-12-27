@@ -90,6 +90,48 @@
     "group": "Extract a proof"
   },
   {
+    "title": "Split a large project",
+    "text": "Some proofs need a lot of memory only because they import files they barely use. split cuts those imports before the first build.",
+    "url": "/proof-reducer/latest/docs/large-projects/",
+    "group": "Documentation"
+  },
+  {
+    "title": "See the savings",
+    "text": "The command reads source text, so it takes seconds and builds nothing. --module is the module that holds the theorem you want.",
+    "url": "/proof-reducer/latest/docs/large-projects/#preview",
+    "group": "Split a large project"
+  },
+  {
+    "title": "Apply the patch",
+    "text": "Then run these from the root of the Git repository. If the Lake project is in a subdirectory, run lake build there.",
+    "url": "/proof-reducer/latest/docs/large-projects/#apply",
+    "group": "Split a large project"
+  },
+  {
+    "title": "Check the result",
+    "text": "Lean checks the proof when you build it. Compare the theorem’s statement and axioms with the original. Then use trim to remove the unused code that remains.",
+    "url": "/proof-reducer/latest/docs/large-projects/#check",
+    "group": "Split a large project"
+  },
+  {
+    "title": "What it changes",
+    "text": "Connector files hold only theorems that link other results. Importing one brings in whatever any of its theorems needs. The command moves the theorems that your module uses into a new file with only the imports they need. The original file imports the new one, so other modules keep every theorem.",
+    "url": "/proof-reducer/latest/docs/large-projects/#changes",
+    "group": "Split a large project"
+  },
+  {
+    "title": "Examples",
+    "text": "Both examples are from openai/math. The smaller four exponentials version built in 23 minutes on a 2-core machine with 8 GB of memory. The largest process used 2.9 GiB. Details",
+    "url": "/proof-reducer/latest/docs/large-projects/#results",
+    "group": "Split a large project"
+  },
+  {
+    "title": "Limits",
+    "text": "Most projects have no files of this kind, and for those the command changes nothing. In openai/math it cut more than 20% of the files for 5 of 226 larger proofs. It reports names that it couldn’t find, and you may need to add an import by hand. One large file that your proof uses will stay.",
+    "url": "/proof-reducer/latest/docs/large-projects/#limits",
+    "group": "Split a large project"
+  },
+  {
     "title": "Find unused declarations",
     "text": "Start with a report if you want to inspect candidates before changing any files.",
     "url": "/proof-reducer/latest/docs/review/",
@@ -247,7 +289,7 @@
   },
   {
     "title": "Disk or memory limit",
-    "text": "Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. Review budgets.",
+    "text": "If the original project is too large to build, try split first. Check free space on both volumes. Other writers count toward the free-space budget. Reduce --jobs for a new run. Review budgets.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#disk",
     "group": "Troubleshooting"
   },
@@ -337,7 +379,7 @@
   },
   {
     "title": "Commands",
-    "text": "trim builds and checks a reduced project or a full patch series. report proposes deletions for inspection. No proposal has passed a deletion check.",
+    "text": "trim builds and checks a reduced project or a full patch series. report proposes deletions for inspection. No proposal has passed a deletion check. split cuts the files a module imports before the first build. The patch is unchecked until you build it.",
     "url": "/proof-reducer/latest/reference/#commands",
     "group": "Overview"
   },
@@ -718,6 +760,42 @@
     "text": "Analyze an already compiled local checkout. Skips source build, freshness checks and kernel replay.",
     "url": "/proof-reducer/latest/reference/cli/report/#fast",
     "group": "report"
+  },
+  {
+    "title": "split",
+    "text": "Cut the files that one module imports, without building the project.",
+    "url": "/proof-reducer/latest/reference/cli/split/",
+    "group": "Reference"
+  },
+  {
+    "title": "Usage",
+    "text": "The patch is a proposal. Build the module after you apply it. Follow the full workflow",
+    "url": "/proof-reducer/latest/reference/cli/split/#usage",
+    "group": "split"
+  },
+  {
+    "title": "project",
+    "text": "Local Lake checkout. Git URLs are not supported.",
+    "url": "/proof-reducer/latest/reference/cli/split/#project",
+    "group": "split"
+  },
+  {
+    "title": "--module",
+    "text": "Module that holds the theorem you want.",
+    "url": "/proof-reducer/latest/reference/cli/split/#module",
+    "group": "split"
+  },
+  {
+    "title": "--patch",
+    "text": "Write a Git patch to a new file. Without it, the command only shows the savings.",
+    "url": "/proof-reducer/latest/reference/cli/split/#patch",
+    "group": "split"
+  },
+  {
+    "title": "--name",
+    "text": "Name of the new file under each connector. Change it if that file already exists.",
+    "url": "/proof-reducer/latest/reference/cli/split/#name",
+    "group": "split"
   },
   {
     "title": "Files and directories",
@@ -1345,13 +1423,13 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.8.0 · All releases ↗",
+    "text": "Current release · v0.8.0 · Full changelog ↗",
     "url": "/proof-reducer/latest/project/changelog/",
     "group": "Project"
   },
   {
     "title": "v0.8.0",
-    "text": "2026-12-27 · Release notes ↗",
+    "text": "Adds split, which cuts the files that one module imports without building the project. Changelog ↗",
     "url": "/proof-reducer/latest/project/changelog/#v0-8-0",
     "group": "Changelog"
   },

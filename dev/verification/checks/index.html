@@ -10,14 +10,14 @@
 <nav class="primary" aria-label="Main"><a href="/proof-reducer/dev/docs/">Docs</a><a href="/proof-reducer/dev/reference/">Reference</a><a href="/proof-reducer/dev/benchmarks/">Benchmarks</a><a href="/proof-reducer/dev/verification/" aria-current="location">Verification</a></nav>
 <a href="https://github.com/obartra/proof-reducer" class="repo">GitHub ↗</a>
 <button id="open-search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span><kbd>/</kbd></button>
-<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header><aside class="notice">Development build. Examples and evidence reviewed for v0.7.1. <a href="/proof-reducer/dev/project/changelog/">Check changes.</a></aside>
+<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header><aside class="notice">Development build. Examples and evidence reviewed for v0.8.0. <a href="/proof-reducer/dev/project/changelog/">Check changes.</a></aside>
 <main id="main" tabindex="-1" data-pagefind-body class="article"><div class="hero">
 <h1>Guarantees</h1>
 <p class="lead">At kernel tier, <code>trim</code> preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.</p><div class="tools" data-pagefind-ignore>
 <select id="edition" aria-label="Documentation version"><option value="v0.8.0">v0.8.0</option><option value="dev" selected>dev</option></select>
 <a href="/proof-reducer/dev/verification/checks/index.md">Markdown</a><button id="copy-md">Copy Markdown</button><button id="copy-url">Copy link</button>
 <a href="https://github.com/obartra/proof-reducer/blob/main/stage1/v01.py">CLI source ↗</a></div></div><div class="rail" data-pagefind-ignore><nav class="siblings" aria-label="Verification"><a href="/proof-reducer/dev/verification/">Verify a result</a><a href="/proof-reducer/dev/verification/checks/" aria-current="page">Kernel checks</a><a href="/proof-reducer/dev/verification/limits/">Limits and trust</a></nav><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#fresh-build">Fresh build</a><a href="#kernel-replay">Kernel replay</a><a href="#axiom-audit">Axiom audit</a><a href="#exact-statements">Exact statements</a><a href="#definition-identity">Definition identity</a><a href="#reports-patches-and-comparator">Reports, patches and Comparator</a></nav></div><div class="reading">
-<p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/958c97416d117c7e5b22e4f38822a9e3a4576daf/docs/GATE.md">Gate revision 7 ↗</a> <a class="badge" href="/proof-reducer/dev/reference/compatibility/">Supported Lean pins →</a></p>
+<p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/docs/GATE.md">Gate revision 7 ↗</a> <a class="badge" href="/proof-reducer/dev/reference/compatibility/">Supported Lean pins →</a></p>
 <section id="fresh-build">
 <div>
 <h2>Fresh build<a class="permalink" href="#fresh-build" aria-label="Link to Fresh build">#</a></h2>
@@ -46,7 +46,7 @@
 
 <p>In patch mode, <code>trim</code> applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself.</p><p><code>report</code> checks the original project only. <code>report --fast</code> skips that check too.</p>
 
-<p>The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The <a href="https://github.com/obartra/proof-reducer/blob/958c97416d117c7e5b22e4f38822a9e3a4576daf/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
+<p>The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The <a href="https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/docs/GATE.md">4.34.1 and 4.35.0 fixtures</a> demonstrate the setup.</p>
 
 <p>A successful run gives no guarantee of minimality.</p>
 

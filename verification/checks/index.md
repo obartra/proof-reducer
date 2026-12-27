@@ -2,7 +2,7 @@
 
 At kernel tier, `trim` preserves the elaborated type and defining module of every target theorem. Code that imports the original library may still depend on declarations removed from the reduced project.
 
-[Gate revision 7 ↗](https://github.com/obartra/proof-reducer/blob/958c97416d117c7e5b22e4f38822a9e3a4576daf/docs/GATE.md) [Supported Lean pins →](https://obartra.github.io/proof-reducer/reference/compatibility/)
+[Gate revision 7 ↗](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/docs/GATE.md) [Supported Lean pins →](https://obartra.github.io/proof-reducer/reference/compatibility/)
 
 ## Fresh build
 
@@ -32,7 +32,7 @@ In patch mode, `trim` applies all the patches to a clean copy of the original co
 
 `report` checks the original project only. `report --fast` skips that check too.
 
-The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The [4.34.1 and 4.35.0 fixtures](https://github.com/obartra/proof-reducer/blob/958c97416d117c7e5b22e4f38822a9e3a4576daf/docs/GATE.md) demonstrate the setup.
+The full tier requires a separate check with Comparator against a trusted challenge for the same targets. The [4.34.1 and 4.35.0 fixtures](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/docs/GATE.md) demonstrate the setup.
 
 A successful run gives no guarantee of minimality.
 
