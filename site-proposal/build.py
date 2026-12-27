@@ -420,6 +420,10 @@ for corpus, tool, _, shared, *_ in rows(read(comparison), "| Corpus | Tool | Rep
         overlap.append([corpus, escape(tool.strip("`")), cite(shared, comparison)])
 article("comparison", "Comparing Lean tools",
         "A lemma can be useful elsewhere in a library and still be unnecessary for a particular theorem. The tools below differ in which uses they count.", [
+    ("Similar projects", f'''<p>{link("https://github.com/eth-sri/lean-strip", "lean-strip")} is the closest tool. It removes what a project’s main theorems don’t need, then rebuilds and checks the result with Comparator. It has been tested on far more projects than <code>proof-reducer</code>. Try it first if your project already has a Comparator configuration.</p>
+    <p>{link("https://github.com/b-mehta/OpenAIproofs", "OpenAIproofs")} has smaller versions of several openai/math results, including Schanuel, Beal and the Riemann hypothesis. Start there if you need one of those.</p>
+    <p>We haven’t run these two. Our descriptions come from their documentation.</p>
+    '''),
     ("Unused declarations", '''<p><code>#show_unused</code> inspects the current file. <code>leaner</code> can identify candidates and propose edits. <code>proof-reducer report</code> starts from the theorems you name and looks for declarations you could remove while keeping those proofs.</p>
     '''),
     ("Batteries and zeta23", f'''<p><code>trim</code> checks the final project or complete patch series. In the {cite("historical comparison", comparison)}, leaner’s deletion output failed to build on both tested inputs. The diagnostic from <code>#show_unused</code> was read-only.</p>

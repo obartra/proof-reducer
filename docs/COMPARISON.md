@@ -1,4 +1,25 @@
-# Comparison with leaner and #show_unused
+# Comparison with other tools
+
+## Related projects
+
+We haven't run these two. The descriptions come from their own documentation, read in December 2026.
+
+**[lean-strip](https://github.com/eth-sri/lean-strip)** is the closest tool to proof-reducer. It also removes what a project's main theorems don't need, then rebuilds and checks the result. Its authors report that Comparator accepted 735 of 739 results from the Palomar registry after stripping, with 36% of Lean tokens removed overall. That is far broader testing than ours.
+
+| | lean-strip | proof-reducer |
+|---|---|---|
+| Targets | A Comparator configuration | Theorem names |
+| Final check | Comparator | Lean's kernel and a comparison of each target's compiled statement |
+| Output | Edits the project and keeps the originals, or a dry run | A separate copy and patches |
+| Choosing what stays | Fixed rules | Fixed rules and an optional keep file |
+
+Try lean-strip first if your project already has a Comparator configuration. proof-reducer may suit you better if you want to choose what stays or review patches.
+
+**[OpenAIproofs](https://github.com/b-mehta/OpenAIproofs)** is Bhavik Mehta's smaller version of several openai/math results, including Schanuel, Beal and the Riemann hypothesis. It removes unused code, shortens proofs and moves them to a newer Lean. Start there if you need one of those results.
+
+lean-strip and proof-reducer both have to build a project before they can reduce it. That can be the hardest step for a very large proof.
+
+# Measured comparison with leaner and #show_unused
 
 This comparison measures overlap between proposed deletions in two target closures.
 

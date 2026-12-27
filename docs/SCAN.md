@@ -1,6 +1,6 @@
 # Source scan
 
-`proof-reducer scan` estimates how much of a project its targets don't use. It reads source text only, so it needs no Lean installation and no build. It never changes the project.
+`proof-reducer scan` finds code that a project's targets don't use. It reads source text only, so it needs no Lean installation and no build. It never changes the project.
 
 ```sh
 proof-reducer scan ./project --target Namespace.main
@@ -19,18 +19,21 @@ Names are matched by their last component. If two declarations end in `main`, a 
 
 ## How close it is
 
-MarkoffModP has a [published extract](MARKOFFMODP.md) that Lean checked. With the same 14 targets and keep file, the scan gives:
+**Treat the total as a minimum.** What the scan flags is usually unused, but it can miss most of the unused code. We compared it with three finished proofs:
 
-| Declarations | Count | Code lines |
+| Project | Flagged declarations that were unused | Unused declarations that it found |
 |---|---:|---:|
-| Flagged by the scan | 1,257 | 24,733 |
-| Removed by the checked extract | 1,276 | 24,546 |
-| In both | 1,208 | 23,835 |
+| [MarkoffModP](MARKOFFMODP.md), 14 targets | 96% (1,208 of 1,257) | 95% (1,208 of 1,276) |
+| [openai/math](https://github.com/openai/math), four exponentials | 100% (6,558 of 6,558) | 6% (6,558 of 112,139) |
+| openai/math, Schanuel | 100% (7,186 of 7,186) | 6% (7,186 of 118,071) |
 
-So 96% of the flagged declarations were also removed, and the scan found 95% of the removed ones. Line counts here cover theorems, lemmas, definitions and abbreviations. This is one project, so expect the figures to vary.
+For MarkoffModP, unused means removed by our published extract, which Lean checked. For openai/math at commit `0a7d702`, it means missing from the [proof exports](https://math.mit.edu/~drew/schanuel/) that Andrew Sutherland published. An export lists every declaration that the finished proof depends on. A tactic or notation can need a declaration without leaving its name there, so those unused counts are upper limits.
+
+The scan misses so much in openai/math because it matches names by their last component. Thousands of declarations there share endings, and a mention of one keeps them all. The result is closer when most names are distinct.
 
 ## Limits
 
+- **A low total doesn't mean that a project is lean.** See the table above.
 - **It verifies nothing.** Use `proof-reducer trim` to remove code and have Lean check the result.
 - Unused doesn't mean unwanted. A declaration can explain an argument, follow a paper or prove a result that you didn't list as a target.
 - A macro or tactic that builds a name from parts can hide a use.
