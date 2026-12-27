@@ -1,5 +1,5 @@
 {
-  "version": "v0.7.1",
+  "version": "v0.8.0",
   "program": "proof-reducer",
   "commands": {
     "trim": {
@@ -124,7 +124,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --max-seconds 43200"
       },
       "--baseline-seconds": {
-        "description": "Cumulative baseline budget in seconds, up to six hours.",
+        "description": "Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.",
         "required": false,
         "repeatable": false,
         "type": "integer",
@@ -132,7 +132,6 @@
         "requires": [],
         "conflicts": [],
         "minimum": 1,
-        "maximum": 21600,
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --baseline-seconds 21600"
       },
       "--build-growth-bytes": {
@@ -482,7 +481,7 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --max-seconds 43200"
       },
       "--baseline-seconds": {
-        "description": "Cumulative baseline budget in seconds, up to six hours.",
+        "description": "Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.",
         "required": false,
         "repeatable": false,
         "type": "integer",
@@ -490,7 +489,6 @@
         "requires": [],
         "conflicts": [],
         "minimum": 1,
-        "maximum": 21600,
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --baseline-seconds 21600"
       },
       "--build-growth-bytes": {
@@ -687,5 +685,5 @@
   ],
   "artifact_version": 1,
   "evidence_revision": "958c97416d117c7e5b22e4f38822a9e3a4576daf",
-  "source": "https://github.com/obartra/proof-reducer/blob/v0.7.1/stage1/v01.py"
+  "source": "https://github.com/obartra/proof-reducer/blob/v0.8.0/stage1/v01.py"
 }
