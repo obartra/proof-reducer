@@ -18,15 +18,15 @@ The definition check covers data and computational helpers in your own package t
 
 ## Compiler support
 
-The supported Lean versions are [4.33.0, 4.33.0-rc2, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.36.0, 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
+The supported Lean versions are [4.33.0, 4.33.0-rc2, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.36.0, 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
 
 [Lean versions and Comparator support →](https://obartra.github.io/proof-reducer/dev/reference/compatibility/)
 
 ## Time, memory and storage
 
-The memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/stage1/v01.py). Cache misses can trigger large builds.
+The memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/stage1/v01.py). Cache misses can trigger large builds.
 
-Keep at least 15 GB free on internal storage or 60 GB on external storage, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/docs/METHOD.md#bounded-disk-use) before a long run.
+Keep at least 15 GB free on internal storage or 60 GB on external storage, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/METHOD.md#bounded-disk-use) before a long run.
 
 If time runs short, `trim` may skip a deletion to leave enough time for the final build and checks. That can leave you with an empty diff.
 

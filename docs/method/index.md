@@ -4,7 +4,7 @@ Start with the target’s transitive imports. Remove declarations in batches, re
 
 ## The original project
 
-Start with the [Batteries commit](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/docs/RESULTS.md#pins-and-targets) and the fully qualified theorem name. Before deleting anything, `trim` builds a private copy of the library and records the theorem’s elaborated type and defining module.
+Start with the [Batteries commit](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/RESULTS.md#pins-and-targets) and the fully qualified theorem name. Before deleting anything, `trim` builds a private copy of the library and records the theorem’s elaborated type and defining module.
 
 Review the pinned source before running this command. Lake hooks can execute code.
 
@@ -30,6 +30,6 @@ The reduced project must build with exactly the planned edits. Lean’s kernel c
 
 In patch mode, `trim` also applies the full series to a clean checkout and checks that copy.
 
-[Method ↗](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/docs/METHOD.md)
+[Method ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/METHOD.md)
 
 [Checks and exceptions →](https://obartra.github.io/proof-reducer/verification/checks/)
