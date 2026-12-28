@@ -6,7 +6,7 @@ kernel checking. The authoritative auxiliary flags come from Lean extensions.
 import hashlib,json,os,re
 from pathlib import Path
 
-from .generated_inventory import dependency_helper
+from .generated_inventory import dependency_helper, private_splitter
 
 RULE='root-target-data-identity-proof-irrelevance-v7'
 POLICY='kernel-plus-root-data-identity-proof-irrelevance-fresh-v8'
@@ -229,7 +229,7 @@ def semantic_snapshot(data):
     cert['affected_modules']=sorted(cert['affected_modules'])
     return header,rows,cert,sorted(data['axioms']),data['external_declarations_traversed']
 
-def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),values=(),removed_owners=(),removed=(),targets=None):
+def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),values=(),removed_owners=(),splitters=(),removed=(),targets=None):
     from .runtime import atomic,sha
     request=adapter.new_path('dependency-audit-request');output=adapter.new_path('dependency-audit','.jsonl')
     for key in [*required,*inspect,*values]:
@@ -242,7 +242,7 @@ def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),value
     mode=os.environ.get('PROOF_REDUCER_IDENTITY','integrated')
     if mode not in ('ordinary','shadow','integrated'):raise ValueError('unknown identity mode')
     execution={}
-    payload={'root_modules':root_modules,'modules':sorted(set(modules)),'targets':adapter.targets if targets is None else targets,'required_keys':list(required),'inspect_keys':list(inspect),'value_keys':list(values),'removed_owner_checks':list(removed_owners),'planned_removed_keys':list(removed)}
+    payload={'root_modules':root_modules,'modules':sorted(set(modules)),'targets':adapter.targets if targets is None else targets,'required_keys':list(required),'inspect_keys':list(inspect),'value_keys':list(values),'removed_owner_checks':list(removed_owners),'splitter_checks':list(splitters),'planned_removed_keys':list(removed)}
     if mode!='ordinary':
         key,paths=compiled_key(root,root_modules)
         payload['fingerprint_mode']=role
@@ -297,6 +297,33 @@ def removed_owner_authority(before, after, inventory_audit):
     return {tuple(w['key']):w for w in witnesses}
 
 
+def splitter_authority(before, after, inventory_audit):
+    """Private matcher splitters that only proofs refer to, on the side that has them."""
+    witnesses=inventory_audit.get('private_splitters',[])
+    present={tuple(k) for k in inventory_audit.get('actually_removed_keys',[])}
+    result={}
+    for kind,side,other in [('disappearance',before,after),('appearance',after,before)]:
+        group={tuple(w['key']):w for w in witnesses if w['kind']==kind}
+        if not group:continue
+        cert=side.get('removed_owner_certificate')
+        if not cert or cert.get('complete') is not True or cert.get('splitter_references')!=[]:
+            raise ValueError('private splitters need a complete compiled proof-only certificate: '
+                             +repr((cert or {}).get('splitter_references')))
+        row=lambda w:(tuple(w['key']),tuple(w['source_key']),w['module'])
+        if sorted(map(row,cert.get('splitters',[])),key=repr)!=sorted(map(row,group.values()),key=repr):
+            raise ValueError('private splitter certificate coverage differs')
+        for key,witness in group.items():
+            row_=side['declarations'].get(key)
+            if (not private_splitter(key,witness['source_key'],witness['module']) or row_ is None
+                    or row_.get('owner')!=witness['module'] or tuple(witness['source_key']) not in side['declarations']
+                    or key in other['declarations'] or (key in present)!=(kind=='disappearance')):
+                raise ValueError('private splitter witness is incomplete or differs from compiled inventory')
+            result[key]=witness
+    if len(result)!=len(witnesses):
+        raise ValueError('private splitter witness is duplicated or has an unknown kind')
+    return result
+
+
 def audit_auxiliary_changes(before, after, inventory_audit, renumbered=()):
     """Generated-looking names are never authority to change a declaration.
 
@@ -313,7 +340,8 @@ def audit_auxiliary_changes(before, after, inventory_audit, renumbered=()):
     removed={tuple(key) for key in inventory_audit.get('planned_removed_keys',[])}
     events=inventory_audit.get('generated_changes',[])
     allowed=removed_owner_authority(before,after,inventory_audit)
-    checked=[]
+    splitters=splitter_authority(before,after,inventory_audit)
+    checked=[];rejected=[]
     def same(old,new):
         return (old is not None and new is not None and
                 old['identity_sha256']==new['identity_sha256'] and old.get('owner')==new.get('owner'))
@@ -336,13 +364,19 @@ def audit_auxiliary_changes(before, after, inventory_audit, renumbered=()):
         if (event['kind']=='disappearance' and event['after'] is None and key in allowed
                 and tuple(allowed[key]['source_key'])==parent):
             authority='compiled removed source-command owner; no kept compiled references'
+        elif key in splitters and splitters[key]['kind']==event['kind'] and tuple(splitters[key]['source_key'])==parent:
+            authority='private matcher splitter; only compiled proofs refer to it'
         else:
             # Exact source/unknown checking already classified this as a helper.
             # Missing metadata on a purported present side is never ignored.
             for label,snapshot in [('before',before),('after',after)]:
                 if event[label] is not None and key not in snapshot['declarations']:
                     raise ValueError('helper change lacks compiled metadata: '+repr((key,label)))
-            authority=certify(key,old,new,event['kind'])
+            try:
+                authority=certify(key,old,new,event['kind'])
+            except ValueError as error:
+                # Report every rejected change together. Each audit can take hours.
+                rejected.append(str(error));continue
         checked.append({'key':list(key),'kind':event['kind'],'module':event['module'],'authority':authority})
     kept_checked=[];proof_changes=[]
     for item in inventory_audit.get('retained_helpers',[]):
@@ -350,12 +384,21 @@ def audit_auxiliary_changes(before, after, inventory_audit, renumbered=()):
         if before['declarations'].get(parent) is None:
             raise ValueError('kept-helper source parent lacks compiled metadata: '+repr(parent))
         old=before['declarations'].get(key);new=after['declarations'].get(key)
-        authority=certify(key,old,new,'retained helper')
+        # The disappearance was authorized above, with its definition kept.
+        if key in splitters:
+            continue
+        try:
+            authority=certify(key,old,new,'retained helper')
+        except ValueError as error:
+            rejected.append(str(error));continue
         if not same(old,new):proof_changes.append({'key':list(key),'authority':authority})
         kept_checked.append(list(key))
+    if rejected:
+        raise ValueError('; '.join(rejected))
     return {'passed':True,'changes':len(checked),'events':checked,
             'kept_definition_helpers_checked':kept_checked,'kernel_certified_kept_helper_changes':proof_changes,
             'removed_owner_disappearances':len(allowed),
+            'private_splitter_changes':len(splitters),
             'policy':'Identical helpers need no flags; changed kept helpers need replayed kernel type : Prop; removed-owner helpers need compiled ownership and no kept references'}
 
 
@@ -428,18 +471,24 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     for module in (inventory_audit or {}).get('retained_helper_modules',[]):
         modules['before'].add(module);modules['after'].add(module)
     removed_owners=(inventory_audit or {}).get('removed_source_owners',[])
-    if removed_owners:
+    splitters={kind:[w for w in (inventory_audit or {}).get('private_splitters',[]) if w['kind']==kind]
+               for kind in ('disappearance','appearance')}
+    if removed_owners or splitters['disappearance']:
         modules['before'].update(inventory_audit['reference_modules'])
+    if splitters['appearance']:
+        # Every module that could refer to a new splitter must be in the replay.
+        _,candidate_modules,_,_=adapter.discover(root)
+        modules['after'].update(set(inventory_audit['reference_modules']) & set(candidate_modules))
         for witness in removed_owners:
             requested['before'].update([tuple(witness['key']),tuple(witness['source_key'])])
-    before,binding=snapshot(adapter,baseline_root,modules['before'],inspect=sorted(requested['before'],key=repr),values=sorted(values,key=repr),removed_owners=removed_owners,removed=(inventory_audit or {}).get('actually_removed_keys',[]),targets=sorted(owners))
+    before,binding=snapshot(adapter,baseline_root,modules['before'],inspect=sorted(requested['before'],key=repr),values=sorted(values,key=repr),removed_owners=removed_owners,splitters=splitters['disappearance'],removed=(inventory_audit or {}).get('actually_removed_keys',[]),targets=sorted(owners))
     required=[list(key) for key,row in before['declarations'].items() if row['protected'] and not kernel_proposition(row)]
     # The exact compiled inventory can certify a helper's disappearance.
     # Its baseline Prop certificate remains mandatory; asking the candidate
     # to export that absent helper would fail before the authority check.
     # Protected target dependencies stay in `required` and still fail missing.
     absent_after={tuple(key) for key in (inventory_audit or {}).get('actually_removed_keys',[])}
-    after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
+    after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,splitters=splitters['appearance'],inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
     renumbered=renumbered_proof_changes(before,after)
     result=compare_snapshots(before,after,renumbered)
     if copies := audit_surviving_copies(adapter,root,baseline_root,events):
@@ -529,6 +578,7 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
         covered_helpers.update(tuple(h['key']) for h in sub['retained_helpers'])
         sub['retained_helper_modules']=sorted(cone & set(inventory_audit.get('retained_helper_modules',[])))
         sub['removed_source_owners']=[w for w in inventory_audit.get('removed_source_owners',[]) if w['module'] in cone]
+        sub['private_splitters']=[w for w in inventory_audit.get('private_splitters',[]) if w['module'] in cone]
         sub['reference_modules']=sorted(cone & set(inventory_audit.get('reference_modules',[])))
         context_owners={t:owners[t] for t in context['targets']}
         result=_audit_pair_single(adapter,root,baseline_root,context_owners,sub)
@@ -547,7 +597,8 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
         covered_events.add((event['module'], event['kind'], tuple(event['key'])))
     if covered_events!={(e['module'],e['kind'],tuple(e['key'])) for e in inventory_audit.get('generated_changes',[])}:
         raise ValueError('compiled context event coverage differs')
-    if inventory_audit.get('removed_source_owners') and not set(inventory_audit.get('reference_modules',[]))<=affected:
+    if (inventory_audit.get('removed_source_owners') or any(
+            w['kind']=='disappearance' for w in inventory_audit.get('private_splitters',[]))) and not set(inventory_audit.get('reference_modules',[]))<=affected:
         raise ValueError('compiled context kept-reference coverage differs')
     if len(results)==1:
         return results[0]

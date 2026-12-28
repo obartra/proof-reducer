@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -896,6 +897,67 @@ class NativeMergedTests(unittest.TestCase):
                 checks = {r['event']['module']: r['copy_check'] for r in gate['dependency_identity']['isolated_events']}
                 self.assertEqual(set(checks), {e['module'] for e in events})
                 self.assertTrue(all(c['same_type_and_body'] and c['kernel_propositions'] for c in checks.values()))
+
+    def splitter_fixture(self, defs, main):
+        root = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, root)
+        source = root/'input'; (source/'App').mkdir(parents=True)
+        (source/'lean-toolchain').write_text(os.environ['STAGE1_FIXTURE_PIN']+'\n')
+        (source/'lakefile.toml').write_text(
+            'name="app"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\n')
+        (source/'App.lean').write_text('module\npublic import App.Main\n')
+        (source/'App/Defs.lean').write_text(
+            'module\n@[expose] public def word : List Nat → Nat → Nat\n  | [], _ => 1\n'
+            '  | [a], n => a + n\n  | a :: b :: l, n => a + word (b :: l) n\n' + defs)
+        (source/'App/Main.lean').write_text('module\npublic import App.Defs\n' + main)
+        return root, source
+
+    def test_private_splitter_can_change_while_its_definition_stays(self):
+        # Unfolding `word` stores a matcher splitter, a definition, under the
+        # private prefix of the module that unfolded it.
+        lemma = ' (n : Nat) : word [] n = 1 := by simp only [word]\n'
+        target = 'public theorem target : word [2] 3 = 5 := rfl\n'
+        for case, defs, main, changes in [
+                ('other module', '', 'theorem unused' + lemma + target, [('App.Main', 'disappearance')]),
+                ('same module', 'theorem unused' + lemma, target, [('App.Defs', 'disappearance')]),
+                ('moves', 'theorem unused' + lemma, 'public theorem target' + lemma,
+                 [('App.Defs', 'disappearance'), ('App.Main', 'appearance')])]:
+            with self.subTest(case=case):
+                root, source = self.splitter_fixture(defs, main)
+                out = root/'out'
+                run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                    '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
+                    capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+                self.assert_fresh_gates(out)
+                self.assertFalse(any('unused' in p.read_text() for p in (out/'App').glob('*.lean')))
+                ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
+                gate = json.loads((Path(ck['passes']['merged-candidate']['path'])/'gate.json').read_text())
+                audit = gate['dependency_identity']['auxiliary_changes']
+                self.assertEqual(audit['private_splitter_changes'], len(changes))
+                self.assertEqual(sorted((e['module'], e['kind'], e['key']) for e in audit['events']
+                                        if e['authority'].startswith('private matcher splitter')),
+                                 [(m, k, ['_private', *m.split('.'), 0, 'word', 'match_1', 'splitter']) for m, k in changes])
+
+    def test_lean_reports_a_definition_that_uses_a_private_splitter(self):
+        lemma = 'theorem lemma (n : Nat) : word [] n = 1 := by simp only [word]\n'
+        key = ['_private', 'App', 'Defs', 0, 'word', 'match_1', 'splitter']
+        modules = ['App', 'App.Defs', 'App.Main']
+        for extra, expected in [('', []), ('public noncomputable def leak := @word.match_1.splitter\n',
+                                           [dict(kept=['leak'], helper=key)])]:
+            with self.subTest(expected=expected):
+                root, source = self.splitter_fixture(lemma + extra, 'public theorem target : True := trivial\n')
+                subprocess.run(['lake','build'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+                request, output = root/'request.json', root/'output.jsonl'
+                request.write_text(json.dumps(dict(
+                    root_modules=modules, modules=modules, targets=['target'], required_keys=[], inspect_keys=[key, ['word']],
+                    value_keys=[], removed_owner_checks=[], planned_removed_keys=[],
+                    splitter_checks=[dict(key=key, source_key=['word'], module='App.Defs')])))
+                subprocess.run(['lake','env','lean','--run',str(Path(__file__).with_name('DependencyAudit.lean')),
+                    str(request),str(output)], cwd=source, check=True, capture_output=True)
+                cert = next(row['removed_owner_certificate'] for row in map(json.loads, output.read_text().splitlines())
+                            if 'removed_owner_certificate' in row)
+                self.assertEqual(cert['splitter_references'], expected)
+                self.assertEqual([w['key'] for w in cert['splitters']], [key])
 
     def test_equation_lemmas_of_a_dependency_can_disappear(self):
         # Unfolding an imported definition stores its equation lemma in the

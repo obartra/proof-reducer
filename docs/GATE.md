@@ -31,6 +31,14 @@ A recorded occurrence may disappear. If its removal changes the canonical
 owner, every surviving module must have held an authenticated copy in the
 baseline. So must the old module, unless the whole file is a planned cut.
 
+Unfolding a definition by cases makes Lean store a splitter for its matcher,
+under the private prefix of the module that unfolded it. The splitter is a
+definition, so proof irrelevance doesn't cover it. Removing a proof can remove
+a splitter while its definition stays, or move it to the next module that needs
+one. The gate accepts this only when Lean confirms that nothing but the bodies
+of theorems refers to the splitter. It checks every downstream module, in the
+original project for a removed splitter and in the result for a new one.
+
 A dependency module can hold its own copy of the same theorem. Importing several
 modules together can then report the dependency as owner, before or after the
 cut. The reported owner also depends on import order, so a small set of modules

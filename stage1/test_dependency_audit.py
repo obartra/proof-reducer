@@ -409,6 +409,58 @@ class RemovedSourceOwnerTests(unittest.TestCase):
         b,a,p=self.data();b['removed_owner_certificate']['owners'][0]['compiled_prefix_owner']=False
         with self.assertRaisesRegex(ValueError,'witness'):self.audit(b,a,p)
 
+class PrivateSplitterTests(unittest.TestCase):
+    key=['_private','M',0,'d','match_1','splitter']
+
+    def data(self, kind='disappearance'):
+        witness=dict(key=self.key,source_key=['d'],module='M',kind=kind)
+        full={'declarations':{('d',):{'kind':'definition','owner':'M'},
+                              tuple(self.key):{'kind':'definition','owner':'M','identity_sha256':'x'}},
+              'removed_owner_certificate':dict(complete=True,splitter_references=[],
+                  splitters=[dict(key=self.key,source_key=['d'],module='M')])}
+        bare={'declarations':{('d',):{'kind':'definition','owner':'M'}}}
+        gone=kind=='disappearance'
+        event=dict(key=self.key,source_key=['d'],kind=kind,module='M',
+                   before=['M',False] if gone else None,after=None if gone else ['M',False])
+        plan={'passed':True,'actually_removed_keys':[self.key] if gone else [],'private_splitters':[witness],
+              'generated_changes':[event],
+              'retained_helpers':[dict(key=self.key,source_key=['d'])] if gone else []}
+        return (full,bare,plan) if gone else (bare,full,plan)
+
+    def test_only_a_complete_proof_only_certificate_authorizes_a_change(self):
+        from .dependency_audit import audit_auxiliary_changes as audit
+        for kind in ('disappearance','appearance'):
+            side=0 if kind=='disappearance' else 1
+            self.assertEqual(audit(*self.data(kind))['private_splitter_changes'],1)
+            for change in (dict(splitter_references=[dict(kept=['e'],helper=self.key)]),
+                           dict(complete=False),dict(splitters=[]),
+                           dict(splitters=[dict(key=self.key,source_key=['d'],module='N')])):
+                with self.subTest(kind=kind,change=change):
+                    data=self.data(kind);data[side]['removed_owner_certificate'].update(change)
+                    with self.assertRaisesRegex(ValueError,'private splitter'):audit(*data)
+            data=self.data(kind);data[side]['declarations'][tuple(self.key)]['owner']='N'
+            with self.assertRaisesRegex(ValueError,'witness'):audit(*data)
+            data=self.data(kind);data[2]['private_splitters']=[]
+            with self.assertRaisesRegex(ValueError,'kernel proposition'):audit(*data)
+
+    def test_every_rejected_change_is_reported(self):
+        from .dependency_audit import audit_auxiliary_changes as audit
+        b,a,p=self.data();p['private_splitters']=[];p['retained_helpers']=[]
+        other=[*self.key[:3],'d','match_2','splitter']
+        b['declarations'][tuple(other)]=dict(b['declarations'][tuple(self.key)])
+        p['generated_changes'].append(dict(p['generated_changes'][0],key=other))
+        with self.assertRaisesRegex(ValueError,'match_1.*match_2'):audit(b,a,p)
+
+    def test_name_and_module_must_match(self):
+        from .generated_inventory import private_splitter as ok
+        self.assertTrue(ok(self.key,['d'],'M'))
+        self.assertTrue(ok([*self.key,'_sparseCasesOn_2'],['d'],'M'))
+        self.assertTrue(ok(self.key,['_private','N',0,'d'],'M'))
+        for key,parent,module in [(self.key,['d'],'N'),(self.key,['e'],'M'),(self.key[3:],['d'],'M'),
+                                  (['_private','M',1,*self.key[3:]],['d'],'M'),([*self.key,'x'],['d'],'M'),
+                                  ([*self.key[:-1],'other'],['d'],'M'),(self.key[:-1],['d'],'M')]:
+            with self.subTest(key=key,parent=parent,module=module):self.assertFalse(ok(key,parent,module))
+
 class PrivateRemovedOwnerTests(RemovedSourceOwnerTests):
     def test_native_private_resolution_needs_source_binding_and_lean_certificate(self):
         b,a,p=self.data();private=['_private','M',0,'d','_f'];w=p['removed_source_owners'][0]

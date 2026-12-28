@@ -247,6 +247,27 @@ unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name Con
     owners := owners.push (Json.mkObj [("key", key), ("source_key", source),
       ("module", toJson module.toString), ("compiled_prefix_owner", toJson true),
       ("private_name_resolution", toJson privateResolved), ("resolved_name", name publicName)])
+  -- The definition of a private matcher splitter can stay, or be in another
+  -- module. Only proofs may refer to such a splitter.
+  let mut splitters := #[]
+  let mut splitterNames : Std.HashSet Name := {}
+  for check in (request.getObjValAs? (Array Json) "splitter_checks").toOption.getD #[] do
+    let key ← IO.ofExcept (check.getObjVal? "key")
+    let source ← IO.ofExcept (check.getObjVal? "source_key")
+    let n ← IO.ofExcept (decodeName key)
+    let parent ← IO.ofExcept (decodeName source)
+    let expectedModule ← IO.ofExcept (check.getObjValAs? String "module")
+    unless isPrivateName n && (privateToUserName parent).isPrefixOf (privateToUserName n) do
+      throw (IO.userError s!"invalid private splitter {n}")
+    let some _ := (checked.toKernelEnv.find? n).orElse (fun _ => raw[n]?) | throw (IO.userError s!"missing compiled helper {n}")
+    let some _ := (checked.toKernelEnv.find? parent).orElse (fun _ => raw[parent]?) | throw (IO.userError s!"missing compiled helper parent {parent}")
+    let some owner := env.getModuleIdxFor? n | throw (IO.userError s!"helper has no compiled owner {n}")
+    let module := env.header.moduleNames[owner.toNat]!
+    unless module.toString == expectedModule do
+      throw (IO.userError s!"private splitter module differs {n}")
+    splitterNames := splitterNames.insert n
+    affected := affected.insert module
+    splitters := splitters.push (Json.mkObj [("key", key), ("source_key", source), ("module", toJson module.toString)])
   -- Imported modules form a DAG. A fixed point also handles any header order.
   let mut changed := true
   while changed do
@@ -257,8 +278,9 @@ unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name Con
         changed := true
   let mut kept := 0
   let mut references := #[]
+  let mut splitterReferences := #[]
   let mut visited : Std.HashSet Name := {}
-  if !wanted.isEmpty then
+  if !wanted.isEmpty || !splitterNames.isEmpty then
     for module in env.header.moduleNames, md in env.header.moduleData do
       if !affected.contains module then continue
       for n in md.constNames do
@@ -274,7 +296,11 @@ unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name Con
         for edge in edges do
           if wanted.contains edge then
             references := references.push (Json.mkObj [("kept", name n), ("helper", name edge)])
-  return Json.mkObj [("owners", .arr owners), ("kept_declarations_checked", toJson kept),
+        if !splitterNames.contains n then
+          for edge in (if ci.isTheorem then dependencies ci.type else edges) do
+            if splitterNames.contains edge then
+              splitterReferences := splitterReferences.push (Json.mkObj [("kept", name n), ("helper", name edge)])
+  return Json.mkObj [("owners", .arr owners), ("splitters", .arr splitters), ("splitter_references", .arr splitterReferences), ("kept_declarations_checked", toJson kept),
     ("affected_modules", toJson (affected.toArray.map Name.toString)),
     ("kept_references", .arr references), ("complete", toJson true)]
 

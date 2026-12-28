@@ -52,6 +52,32 @@ def named_family(key, anchors):
                 family=str(name[len(parent)]), private_copy=public != key)
 
 
+SPLITTER = re.compile(r"_sparseCasesOn_\d+")
+
+
+def private_splitter(key, source_key, module):
+    """Recognize the matcher splitter that one module keeps for itself.
+
+    Unfolding a definition by cases makes Lean store a splitter for its matcher,
+    under the private prefix of the module that unfolded it. The definition can
+    be in another module. Removing a proof can remove a splitter while its
+    definition stays, or move the splitter to the next module that needs it.
+    """
+    key, parent = tuple(key), tuple(source_key)
+    prefix = ('_private', *module.split('.'), 0)
+    if key[:len(prefix)] != prefix or type(key[len(prefix)-1]) is not int:
+        return False
+    public = key[len(prefix):]
+    if parent[:1] == ('_private',):
+        marker = next((i for i, part in enumerate(parent) if type(part) is int), None)
+        parent = parent[marker+1:] if marker is not None else ()
+    tail = public[len(parent):]
+    return bool(parent and public[:len(parent)] == parent and len(tail) in (2, 3)
+                and all(isinstance(part, str) for part in tail)
+                and re.fullmatch(r"match_\d+(?:_\d+)*", tail[0]) and tail[1] == 'splitter'
+                and (len(tail) == 2 or SPLITTER.fullmatch(tail[2])))
+
+
 DEPENDENCY_FAMILY = re.compile(r"congr_simp|eq_def|eq_unfold|eq_\d+")
 
 
@@ -307,9 +333,16 @@ def check(baseline, candidate, selected, expected):
                    for e in selected):
             continue
         removed_owners.append(witness)
+    # A splitter can appear, or disappear while its definition stays. Lean must
+    # confirm that only proofs refer to it.
+    owned = {tuple(w['key']) for w in removed_owners}
+    splitters = [dict(key=c['key'], source_key=c['source_key'], module=c['module'], kind=c['kind'])
+                 for c in changes if c['kind'] in ('appearance', 'disappearance') and tuple(c['key']) not in owned
+                 and [c['module'], False] in (c['before'], c['after'])
+                 and private_splitter(c['key'], c['source_key'], c['module'])]
     # Unrelated statement-stub modules must not be co-imported into the real
     # solution environment. Include every indexed downstream root module.
-    reference_modules = {w['module'] for w in removed_owners}
+    reference_modules = {w['module'] for w in [*removed_owners, *splitters]}
     changed = True
     while changed:
         changed = False
@@ -319,7 +352,8 @@ def check(baseline, candidate, selected, expected):
                 reference_modules.add(row['module']); changed = True
     return dict(schema=1, rule=expected['rule'], passed=True, expected_sha256=digest(expected),
                 candidate_sha256=digest(candidate), generated_changes=changes,
-                removed_source_owners=removed_owners, reference_modules=sorted(reference_modules),
+                removed_source_owners=removed_owners, private_splitters=splitters,
+                reference_modules=sorted(reference_modules),
                 actually_removed_keys=[list(k) for k in sorted(({k for ds in before.values() for k in ds} - present_keys), key=repr)],
                 planned_removed_keys=[list(k) for k in sorted(gone | {k for m in whole for k in before.get(m, {})}, key=repr)],
                 retained_helpers=[retained_helpers[k] for k in sorted(retained_helpers, key=repr)],
