@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Supports Lean 4.35.0-rc2 and 4.35.0-rc3.
 - `trim` now uses the whole machine by default: every core that has 4 GiB of memory, and 80% of physical memory. Use `--jobs` and `--memory-gib` to limit it. The defaults used to stop at four jobs and 36 GiB.
 - `--memory-gib` no longer has a 36 GiB maximum.
 - A stopped run can resume with different `--jobs` and `--memory-gib` values. This helps if it ran out of memory.

@@ -73,7 +73,7 @@ The table lists the supported Lean pins. Lean 4.34.0-rc2 requires v0.7.0 or late
 | Lean pin | What the stock checker replays |
 | --- | --- |
 | 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc2, 4.34.1 | The ordinary root checks plus stock `--fresh` replay of target modules and their transitive imports. |
-| 4.35.0, 4.36.0, 4.37.0-rc1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
+| 4.35.0-rc2, 4.35.0-rc3, 4.35.0, 4.36.0, 4.37.0-rc1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
 
 On 4.33 and 4.34 the original, reduced and applied-patch gates each require a zero exit and a matching verbose replay marker for each replay root. Lean reads the compiled import closure of each target module separately. If another target module imports it directly or transitively, the importing module’s replay covers both. Unrelated roots run separately. The gate checks the union of the recorded closures against all target owners. The `fresh_replay_cost` field in `gate.json` gives total wall seconds, maximum sampled RSS and maximum measured footprint where available. A resource stop leaves verification incomplete. Baselines without the required receipts need a new run. Earlier releases retain their original scope. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.
 

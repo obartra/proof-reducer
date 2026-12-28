@@ -599,6 +599,8 @@ COMPILERS = {
 COMPILERS.update({
     # Stock module replay only. The standalone Comparator is pinned to 4.34.1.
     PIN434RC2: CompilerSpec("4.34.0-rc2", "6a10ac8c22beadecabdbb0919c2b50214762f91d", Lean433, True),
+    "leanprover/lean4:v4.35.0-rc2": CompilerSpec("4.35.0-rc2", "11acb17ec6b07a8f9e9173e6845197929540936b", ExportKernelAdapter, True),
+    "leanprover/lean4:v4.35.0-rc3": CompilerSpec("4.35.0-rc3", "470d5ce1400764999581fd26d5d72b00d990b0f4", ExportKernelAdapter, True),
     "leanprover/lean4:v4.36.0": CompilerSpec("4.36.0", "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", ExportKernelAdapter),
     "leanprover/lean4:v4.37.0-rc1": CompilerSpec("4.37.0-rc1", "0b77e12952ad39077d80d8bd6b66d601f225c321", ExportKernelAdapter, True),
 })
