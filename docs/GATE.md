@@ -37,7 +37,8 @@ definition, so proof irrelevance doesn't cover it. Removing a proof can remove
 a splitter while its definition stays, or move it to the next module that needs
 one. The gate accepts this only when Lean confirms that nothing but the bodies
 of theorems refers to the splitter. It checks every downstream module, in the
-original project for a removed splitter and in the result for a new one.
+original project for a removed splitter and in the result for a new one. A
+target's proof may then lose a splitter that it used indirectly.
 
 A dependency module can hold its own copy of the same theorem. Importing several
 modules together can then report the dependency as owner, before or after the

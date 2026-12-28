@@ -168,7 +168,7 @@ def renumbered_proof_changes(before, after):
         for part, wanted in ((0, statements), (1, data)) if key in wanted)}
 
 
-def compare_snapshots(before,after,renumbered=()):
+def compare_snapshots(before,after,renumbered=(),proof_only=()):
     if before['header']['targets']!=after['header']['targets']:raise ValueError('dependency audit targets differ')
     # The gate also compares printed statements, but Lean's printer shortens
     # deep terms. The hash of the compiled type covers all of it.
@@ -183,6 +183,10 @@ def compare_snapshots(before,after,renumbered=()):
         if kernel_proposition(old) and (new is None or kernel_proposition(new)):
             continue
         if new is not None and key in renumbered:
+            continue
+        # A target's proof can use a splitter that moved to another module.
+        # Lean confirmed that no statement or definition refers to it.
+        if new is None and key in proof_only:
             continue
         if new is None or new['identity_sha256']!=old['identity_sha256']:
             differences.append({'name':old['name'],'kind':old['kind'],'reason':'missing' if new is None else 'type, body, universe, inductive or recursor identity changed'})
@@ -482,7 +486,9 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
         _,candidate_modules,_,_=adapter.discover(root)
         modules['after'].update(set(inventory_audit['reference_modules']) & set(candidate_modules))
     before,binding=snapshot(adapter,baseline_root,modules['before'],inspect=sorted(requested['before'],key=repr),values=sorted(values,key=repr),removed_owners=removed_owners,splitters=splitters['disappearance'],removed=(inventory_audit or {}).get('actually_removed_keys',[]),targets=sorted(owners))
-    required=[list(key) for key,row in before['declarations'].items() if row['protected'] and not kernel_proposition(row)]
+    moved={tuple(w['key']) for w in splitters['disappearance']}
+    required=[list(key) for key,row in before['declarations'].items()
+              if row['protected'] and not kernel_proposition(row) and key not in moved]
     # The exact compiled inventory can certify a helper's disappearance.
     # Its baseline Prop certificate remains mandatory; asking the candidate
     # to export that absent helper would fail before the authority check.
@@ -490,7 +496,10 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     absent_after={tuple(key) for key in (inventory_audit or {}).get('actually_removed_keys',[])}
     after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,splitters=splitters['appearance'],inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
     renumbered=renumbered_proof_changes(before,after)
-    result=compare_snapshots(before,after,renumbered)
+    # This raises unless Lean certified every private splitter change.
+    proof_only={key for key,w in splitter_authority(before,after,inventory_audit or {}).items()
+                if w['kind']=='disappearance'}
+    result=compare_snapshots(before,after,renumbered,proof_only)
     if copies := audit_surviving_copies(adapter,root,baseline_root,events):
         result["dependency_copy_checks"] = copies
     if inventory_audit is None and Path(root).resolve()!=Path(baseline_root).resolve():

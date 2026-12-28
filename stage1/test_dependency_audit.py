@@ -443,6 +443,18 @@ class PrivateSplitterTests(unittest.TestCase):
             data=self.data(kind);data[2]['private_splitters']=[]
             with self.assertRaisesRegex(ValueError,'kernel proposition'):audit(*data)
 
+    def test_target_can_lose_only_an_authorized_splitter(self):
+        from .dependency_audit import compare_snapshots
+        helper=DependencyAuditTests();key=tuple(self.key)
+        before,after=helper.baseline(),helper.baseline()
+        row=dict(next(r for r in before['declarations'].values() if r['protected']),name='splitter')
+        before['declarations'][key]=row
+        with self.assertRaisesRegex(ValueError,'missing'):compare_snapshots(before,after)
+        self.assertTrue(compare_snapshots(before,after,(),{key})['passed'])
+        # A splitter that stays must keep its identity.
+        after['declarations'][key]=dict(row,identity_sha256='changed')
+        with self.assertRaisesRegex(ValueError,'identity changed'):compare_snapshots(before,after,(),{key})
+
     def test_every_rejected_change_is_reported(self):
         from .dependency_audit import audit_auxiliary_changes as audit
         b,a,p=self.data();p['private_splitters']=[];p['retained_helpers']=[]
