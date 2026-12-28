@@ -11,7 +11,7 @@ import shlex
 # Semantics that argparse cannot express. Keep in sync with main's validation.
 HELP = {
     'project': 'The folder of your Lake project, or a Git URL followed by @ and a commit hash.',
-    '--target': 'The full name of a theorem to keep. Repeat it to keep more than one.',
+    '--target': 'The full name of a theorem or definition to keep. Repeat it to keep more than one.',
     '--out': 'A new folder for the result. It must not exist yet.',
     '--keep': 'A text file of other names to keep, one full name per line. Everything they depend on stays too.',
     '--resume': 'Continue a run that stopped. Repeat the original command and add this option.',

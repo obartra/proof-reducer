@@ -4,6 +4,7 @@
 
 - Supports Lean 4.35.0-rc2 and 4.35.0-rc3.
 - `trim` now uses the whole machine by default: every core that has 4 GiB of memory, and 80% of physical memory. Use `--jobs` and `--memory-gib` to limit it. The defaults used to stop at four jobs and 36 GiB.
+- `--target` accepts definitions, structures and other types, not only theorems. The final checks compare the whole definition.
 - Needs far less free disk space to start. It used to need more than 26 GB on a Mac, or 71 GB on an external drive. It now leaves 5 GiB free, plus 5 GB on a Mac and what the next step needs. Use `--min-free-gib` to leave more.
 - `--memory-gib` no longer has a 36 GiB maximum.
 - A stopped run can resume with different `--jobs` and `--memory-gib` values. This helps if it ran out of memory.
