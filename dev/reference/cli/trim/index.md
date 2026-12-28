@@ -157,7 +157,7 @@ Continue a run that stopped. Repeat the original command and add this option.
 
 How many jobs to run at once. Use fewer to leave room for other work or to save memory.
 
-Default: up to 4, depending on cores and memory
+Default: one for each core with 4 GiB of memory
 
 ### --memory-gib
 
@@ -165,7 +165,7 @@ Default: up to 4, depending on cores and memory
 
 How much memory the run may use, in GiB. The run stops if it needs more.
 
-Default: 65% of the machine’s memory, up to 36
+Default: 80% of the machine’s memory
 
 ### --max-seconds
 

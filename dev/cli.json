@@ -103,7 +103,7 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "up to 4, depending on cores and memory",
+        "default_text": "one for each core with 4 GiB of memory",
         "minimum": 1,
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --jobs 2"
       },
@@ -116,9 +116,8 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "65% of the machine’s memory, up to 36",
+        "default_text": "80% of the machine’s memory",
         "minimum": 1,
-        "maximum": 36,
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --memory-gib 2"
       },
       "--max-seconds": {
@@ -483,7 +482,7 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "up to 4, depending on cores and memory",
+        "default_text": "one for each core with 4 GiB of memory",
         "minimum": 1,
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --jobs 2"
       },
@@ -496,9 +495,8 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "65% of the machine’s memory, up to 36",
+        "default_text": "80% of the machine’s memory",
         "minimum": 1,
-        "maximum": 36,
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --memory-gib 2"
       },
       "--max-seconds": {

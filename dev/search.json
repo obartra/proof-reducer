@@ -469,7 +469,7 @@
   },
   {
     "title": "Speed and limits",
-    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: up to 4, depending on cores and memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 65% of the machine’s memory, up to 36 Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result. Default: 43,200 (12 hours) Time limit for",
+    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 80% of the machine’s memory Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result. Default: 43,200 (12 hours) Time limit for building ",
     "url": "/proof-reducer/dev/reference/cli/trim/#speed-and-limits",
     "group": "trim"
   },
@@ -691,7 +691,7 @@
   },
   {
     "title": "Speed and limits",
-    "text": "Skip the build and read the files that your last lake build left. This takes seconds or minutes, but the list may be out of date if you changed the code since. Can’t be used with --slow or --baseline-from or --lake-update How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: up to 4, depending on cores and memory How much memory the run may use, in GiB. T",
+    "text": "Skip the build and read the files that your last lake build left. This takes seconds or minutes, but the list may be out of date if you changed the code since. Can’t be used with --slow or --baseline-from or --lake-update How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. T",
     "url": "/proof-reducer/dev/reference/cli/report/#speed-and-limits",
     "group": "report"
   },
