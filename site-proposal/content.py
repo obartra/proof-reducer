@@ -176,7 +176,7 @@ def make(spec,samples,base,version):
     {a('guarantees','Exact checks')} · {a('limits','Limits and trust')}</div></section>
     <section id="requirements" class="split"><div><h2>Before you run</h2>{a('docs','Install proof-reducer →')}</div>
     <div><p>macOS or Linux, Python 3.11+, Git, curl and tar with zstd. {a('pins','Check your Lean version')}.</p>
-    <p>A small project takes minutes and a large one takes hours. Keep at least 15 GB free on an internal disk, or 60 GB on an external one. You can {a('trim','limit the cores and memory','#speed-and-limits')} it uses.</p>
+    <p>A small project takes minutes and a large one takes hours. Keep at least 15 GB of disk space free, and more for a large project. You can {a('trim','limit the cores and memory','#speed-and-limits')} it uses.</p>
     <p>Building a Lean project can run its code, so only use projects you trust.</p></div></section>'''
     out['extract']=workflow('Extract a proof','Pass one or more fully qualified theorem names. Each target adds its dependencies to the result.',
         b.trim.replace(' --out',' --target Namespace.other --out'),

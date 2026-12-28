@@ -404,7 +404,9 @@ class Pipeline:
         os.environ['PROOF_REDUCER_JOB_RECORD'] = str(self.state / 'checkpoint.json')
         os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
         os.environ['PYTHONPATH'] = str(Path(__file__).resolve().parent.parent) + os.pathsep + os.environ.get('PYTHONPATH','')
-        self.runner = Runner(self.state / 'evidence', args.max_seconds, minimum_free=15_000_000_000)
+        self.minimum_free=getattr(args,'min_free_gib',5)*2**30
+        os.environ['STAGE1_MIN_FREE_BYTES']=str(self.minimum_free)
+        self.runner = Runner(self.state / 'evidence', args.max_seconds, minimum_free=self.minimum_free)
         # Child pass supervisors have their own 45-second stop transaction.
         # Keep this outer owner alive until they have reaped their native jobs.
         self.runner.shutdown_grace_seconds = 120
@@ -684,7 +686,7 @@ class Pipeline:
         preserve_git_context(source,root,self.state,self.runner)
         out.mkdir(parents=True)
         ev = out/'evidence'; ev.mkdir()
-        runner = Runner(ev, min(self.overall_remaining(),getattr(self.args,'baseline_seconds',21600)), minimum_free=15_000_000_000)
+        runner = Runner(ev, min(self.overall_remaining(),getattr(self.args,'baseline_seconds',21600)), minimum_free=getattr(self,'minimum_free',5*2**30))
         runner.deadline-=max(0,time.time()-self.checkpoint.get('baseline_started_at',time.time()))
         self.active_runner = runner
         targets, config = target_spec(','.join(self.args.target), root)
@@ -1184,6 +1186,7 @@ class Pipeline:
         elif getattr(self.args,'command',None)=='report' and getattr(self.args,'fast',False):argv+=['--no-root-analysis']
         if getattr(self.args,'emit_patches',None):argv+=['--emit-patches',str(self.args.emit_patches)]
         argv+=['--max-run-bytes',str(getattr(self.args,'max_run_bytes',100_000_000_000)), '--baseline-seconds',str(getattr(self.args,'baseline_seconds',21600))]
+        if getattr(self.args,'min_free_gib',5)!=5:argv+=['--min-free-gib',str(self.args.min_free_gib)]
         if getattr(self.args,'cache_dir',None):argv+=['--cache-dir',str(self.args.cache_dir)]
         if getattr(self.args,'erase_finished_scratch',False):argv+=['--erase-finished-scratch']
         if self.args.subdir:argv+=['--subdir',self.args.subdir]
@@ -1222,6 +1225,7 @@ def main(argv=None):
         parser.add_argument('--max-seconds',type=int,default=43200)
         parser.add_argument('--baseline-seconds',type=int,default=21600,help='cumulative baseline phase limit; a stopped run can resume with a higher one')
         parser.add_argument('--build-growth-bytes',type=int,default=4_000_000_000)
+        parser.add_argument('--min-free-gib',type=int,default=5,help='free disk space to leave, in GiB; the run stops before it uses more')
         parser.add_argument('--max-run-bytes',type=int,default=100_000_000_000,help='hard cap on maximum observed volume free-space decline, including shared caches and other writers')
         parser.add_argument('--cache-dir',type=Path,help='shared compiler-isolated downloads/readers (default: output parent/.proof-reducer-cache)')
         parser.add_argument('--erase-finished-scratch',action='store_true',help='explicitly erase unreferenced finished candidate build payload; retain sources, setup, logs and records')
@@ -1283,8 +1287,8 @@ def main(argv=None):
         p.error('--lake-update cannot use --slow or --fast')
     if getattr(args,'fast',False) and not Path(args.project).expanduser().is_dir():
         p.error('report --fast requires a local compiled checkout; git URLs need a full run first')
-    if args.jobs<1 or args.memory_gib<=0 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.stream_threshold<0 or args.baseline_seconds<=0:
-        p.error('positive budgets required')
+    if args.jobs<1 or args.memory_gib<=0 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.min_free_gib<5 or args.stream_threshold<0 or args.baseline_seconds<=0:
+        p.error('Limits must be positive, and --min-free-gib at least 5')
     pipeline=None
     try:
         pipeline=Pipeline(args);pipeline.run()

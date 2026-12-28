@@ -16,7 +16,7 @@ python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
 
-Only run this on projects you trust. Lake can execute project code. Allow tens of minutes for a small project and hours for a large one. The [disk checks](docs/METHOD.md#bounded-disk-use) require at least 15 GB free on internal storage or 60 GB on external storage, plus shutdown reserves.
+Only run this on projects you trust. Lake can execute project code. Allow tens of minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project.
 
 Choose targets from the project's README, paper summary and statement files. Repeat `--target` for each result to preserve. An unreferenced theorem may itself be a deliverable. The `extract` report counts proposed theorems with no recorded callers and lists their names in `unused_theorems` in `report.json`.
 

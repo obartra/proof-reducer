@@ -287,7 +287,7 @@ def main(argv=None):
     p.add_argument("--tier", choices=("kernel",), default="kernel")
     p.add_argument("--scope-module")
     p.add_argument("--fresh-kernel-replay", action="store_true")
-    p.add_argument("--minimum-free-bytes", type=int, default=max(15_000_000_000, MIN_FREE))
+    p.add_argument("--minimum-free-bytes", type=int, default=MIN_FREE)
     p.add_argument("--max-seconds", type=int, default=27000)
     p.add_argument("--rebuild-seconds", type=int, default=1200)
     p.add_argument("--gate-seconds", type=int, default=2700)

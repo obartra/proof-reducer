@@ -165,7 +165,7 @@ against the five SDK definitions; native fixtures mutate each field independentl
 
 ## Execution limits
 
-Production copy, build and export admissions enforce 15 GB internal / 60 GB external floors, plus an 11 GB shutdown reserve and estimated writes. External jobs verify volume identity, ownership and fail closed on disconnect. Aggregate memory is limited to `--memory-gib`. Failure and restore receipts remain durable; only finished scratch may be cleaned under its applicable authorization. Hosted public fixtures use bounded disposable runners with a separately explicit 8 GB test floor.
+Production copy, build and export admissions leave `--min-free-gib` free, plus a small shutdown reserve and the estimated writes. External jobs verify volume identity, ownership and fail closed on disconnect. Aggregate memory is limited to `--memory-gib`. Failure and restore receipts remain durable; only finished scratch may be cleaned under its applicable authorization. Hosted public fixtures use bounded disposable runners with a separately explicit 8 GB test floor.
 
 Fixtures cover unplanned source edits, mapped generated ownership changes, missing output artifacts, keep protection, report/patch behavior, failed/resumed output and artifact tampering.
 

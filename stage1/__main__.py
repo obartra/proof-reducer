@@ -15,7 +15,7 @@ import tomllib
 
 from .adapter import PIN433, PIN434, PIN434RC2, adapter_for, target_spec
 from .core import metrics, module_plan, near_target_order, overlay, plan, recover, shared_declaration_keys
-from .runtime import BudgetExceeded, CommandFailed, Runner, atomic, copy_budget, disk, manifest, sha, tree_sha
+from .runtime import MIN_FREE, BudgetExceeded, CommandFailed, Runner, atomic, copy_budget, disk, manifest, sha, tree_sha
 
 
 def copy_file(source, dest, runner):
@@ -982,7 +982,7 @@ def main():
                      help="omit outside-closure modules before copying the warm module-pass workspace")
     cmd.add_argument("--isolate-packages", action="store_true",
                      help="clone dependency build state without changing retained baseline permissions")
-    cmd.add_argument("--minimum-free-bytes", type=int, default=8_000_000_000)
+    cmd.add_argument("--minimum-free-bytes", type=int, default=MIN_FREE)
     cmd.add_argument("--workspace-root", type=Path)
     cmd.add_argument("--workspace-cap-bytes", type=int)
     cmd.add_argument("--cone", choices=("auto", "import", "stream"), default="auto")
@@ -1009,8 +1009,8 @@ def main():
         parser.error("--comparator-reason requires --tier kernel")
     if args.max_seconds <= 0:
         parser.error("--max-seconds must be positive")
-    if args.minimum_free_bytes < 8_000_000_000:
-        parser.error("minimum free space cannot be below 8 GB")
+    if args.minimum_free_bytes < MIN_FREE:
+        parser.error(f"minimum free space cannot be below {MIN_FREE:,} bytes")
     if bool(args.workspace_root) != bool(args.workspace_cap_bytes) or (args.workspace_cap_bytes is not None and args.workspace_cap_bytes <= 0):
         parser.error("workspace root and positive cap must be supplied together")
     if args.stream_threshold < 0 or any(getattr(args, name + "_seconds") <= 0 for name in

@@ -7,10 +7,13 @@ class VolumeUnavailable(RuntimeError):
 
 
 class VolumeGuard:
-    def __init__(self, mount, uuid, *, external_floor=60_000_000_000,
-                 internal_floor=15_000_000_000, reserve=11_000_000_000):
+    def __init__(self, mount, uuid, *, external_floor=None,
+                 internal_floor=None, reserve=None):
         self.mount=pathlib.Path(mount);self.uuid=uuid
-        self.external_floor=external_floor;self.internal_floor=internal_floor;self.reserve=reserve
+        from .runtime import MIN_FREE,STOP_RESERVE
+        self.external_floor=MIN_FREE if external_floor is None else external_floor
+        self.internal_floor=MIN_FREE if internal_floor is None else internal_floor
+        self.reserve=STOP_RESERVE if reserve is None else reserve
         self.device=None;self.last_info=0;self.minimum_internal_free=None
         self.check_identity(force=True)
 

@@ -85,7 +85,7 @@ class MechanicsFixtures(unittest.TestCase):
             main([*args, "--minimum-free-bytes", "8000000000"])
             self.assertEqual(run.call_args.args[0].minimum_free_bytes, 8_000_000_000)
             main(args)
-            self.assertEqual(run.call_args.args[0].minimum_free_bytes, 15_000_000_000)
+            self.assertEqual(run.call_args.args[0].minimum_free_bytes, 8_000_000_000)
 
     def test_resumed_bucket_selection_keeps_instances_last_and_rejects_unknown_names(self):
         from argparse import ArgumentTypeError

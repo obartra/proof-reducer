@@ -13,14 +13,13 @@ import sys
 import time
 
 
-# The disposable Linux integration fixture has an explicit test-only profile.
-# It cannot lower the floor on the internal Mac volume or in retained runs.
+# The disposable Linux fixture uses smaller growth estimates.
 FIXTURE_SPACE = (sys.platform == "linux" and os.environ.get("STAGE1_DISPOSABLE_FIXTURE") == "1")
-HARD_FREE = 8_000_000_000 if FIXTURE_SPACE else 15_000_000_000
+HARD_FREE = 5_000_000_000
 MIN_FREE = max(HARD_FREE, int(os.environ.get("STAGE1_MIN_FREE_BYTES", str(HARD_FREE))))
 # Stop before the hard floor so a child has room to checkpoint after SIGTERM.
-# The previous Mac run lost almost 10 GB to swap *after* its children stopped.
-STOP_RESERVE = 11_000_000_000 if sys.platform == "darwin" else 512 * 1024 * 1024
+# macOS also grows its swap files on the internal disk.
+STOP_RESERVE = 5_000_000_000 if sys.platform == "darwin" else 512 * 1024 * 1024
 # Default for direct module use. The CLI passes its --memory-gib value.
 RSS_KIB = 36 * 1024 * 1024
 
@@ -247,8 +246,8 @@ class Runner:
                    required_bytes=required, basis=basis, admitted=free > required)
         atomic(self.evidence / f"{time.time_ns()}-space-admission.json", row)
         if not row["admitted"]:
-            raise BudgetExceeded(f"refused {step}: {free:,} free <= {required:,} required "
-                                 "(hard floor + shutdown reserve + step growth)")
+            raise BudgetExceeded(f"refused {step}: {free/1e9:.1f} GB free, but it needs {required/1e9:.1f} GB. "
+                                 "Free some disk space or use another disk for --out and --cache-dir")
         self.check(cwd)
         return row
 

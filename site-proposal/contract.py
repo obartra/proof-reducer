@@ -42,7 +42,7 @@ HELP = {
 # What the reader types after the option, and defaults that need words.
 VALUES = {'--target':'NAME','--out':'FOLDER','--keep':'FILE','--profile':'extract | cleanup','--include':'NAME','--only':'internal',
           '--jobs':'N','--memory-gib':'N','--max-seconds':'N','--baseline-seconds':'N','--build-growth-bytes':'N','--max-run-bytes':'N',
-          '--stream-threshold':'N','--cache-dir':'FOLDER','--toolchain-dir':'FOLDER','--subdir':'FOLDER','--emit-patches':'FOLDER',
+          '--stream-threshold':'N','--min-free-gib':'N','--cache-dir':'FOLDER','--toolchain-dir':'FOLDER','--subdir':'FOLDER','--emit-patches':'FOLDER',
           '--baseline-from':'FOLDER','--module':'NAME','--patch':'FILE','--name':'NAME'}
 DEFAULT_TEXT = {'--out':{'report':'<project>-report next to the project'},'--cache-dir':'.proof-reducer-cache next to the output folder',
                 '--toolchain-dir':'an installed compiler, or a download','--profile':{'trim':'extract, or cleanup with --emit-patches'}}
@@ -50,7 +50,7 @@ GROUPS = [
     ('What to keep',['project','--target','--keep','--only']),
     ('What to remove',['--profile','--include','--trim-imports']),
     ('Output',['--out','--emit-patches','--resume']),
-    ('Speed and limits',['--fast','--jobs','--memory-gib','--max-seconds','--baseline-seconds']),
+    ('Speed and limits',['--fast','--jobs','--memory-gib','--min-free-gib','--max-seconds','--baseline-seconds']),
     ('Project setup',['--subdir','--lake-update','--cache-dir','--toolchain-dir']),
     ('Rarely needed',['--max-run-bytes','--build-growth-bytes','--erase-finished-scratch','--baseline-from','--stream-threshold','--timings',
                       '--merged','--slow','--root-analysis','--no-root-analysis','--aggressive','--analysis-batch-commit']),
@@ -60,7 +60,7 @@ pairs = [('merged','slow'),('slow','only'),('fast','slow'),('fast','baseline-fro
          ('lake-update','slow'),('lake-update','fast'),('trim-imports','only'),('trim-imports','slow'),('aggressive','only'),
          ('root-analysis','no-root-analysis'),('root-analysis','analysis-batch-commit')]
 bounds = {'jobs':(1,None),'memory-gib':(1,36),'max-seconds':(1,None),'baseline-seconds':(1,21600),
-          'build-growth-bytes':(1,None),'max-run-bytes':(1,None),'stream-threshold':(0,None)}
+          'build-growth-bytes':(1,None),'max-run-bytes':(1,None),'min-free-gib':(5,None),'stream-threshold':(0,None)}
 DATES = {'--trim-imports':'0.5.1','--emit-patches':'0.2.0','--keep':'0.2.0','--fast':'0.3.0','--merged':'0.3.0','--root-analysis':'0.4.0'}
 EXAMPLES = {'--profile':'cleanup','--include':'Namespace.extra','--only':'internal','--target':'Namespace.extra','--out':'./result','--subdir':'lean',
             '--keep':'./keep.txt','--cache-dir':'./cache','--emit-patches':'./patches',
@@ -134,6 +134,8 @@ def specification(source,version,split_source):
         help_text['--timings'] = help_text['--profile']
         help_text['--profile'] = 'How much to remove. extract removes everything it can that your targets don’t use. cleanup removes only unused families of numbered names, which are usually generated.'
         help_text['--include'] = 'With cleanup, also consider this declaration or module. Repeat it to add more.'
+    if '--min-free-gib' in parsers['trim']._option_string_actions:
+        help_text['--min-free-gib'] = 'How much disk space to leave free, in GiB. The run stops before it uses more.'
     if '--lake-update' in parsers['trim']._option_string_actions:
         help_text['--lake-update'] = 'Run lake update in the copy before building. Use it if the project changes its dependencies during lake update.'
     limits = bounds.copy()

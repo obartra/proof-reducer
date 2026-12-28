@@ -33,7 +33,7 @@ It does not sum cloned folder sizes and is not an exclusive ownership estimate.
 Other writers may therefore make a run stop early. Admissions reserve the next
 step's estimated writes and the shutdown reserve; the live supervisor stops
 before the limit. The starting sample and high-water mark survive `--resume`.
-The existing absolute free-space floors and RSS limit remain mandatory.
+The run also stops before it leaves less than `--min-free-gib` free, 5 GiB by default. On macOS it keeps 5 GB more in reserve, because the system may grow its swap files.
 `report.json` records the cap, samples, accounting rule and cache locations.
 
 The baseline phase has its own cumulative six-hour limit (`--baseline-seconds`,

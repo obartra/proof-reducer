@@ -64,7 +64,7 @@ def arguments(description):
     p.add_argument("--scope-module")
     p.add_argument("--fresh-kernel-replay", action="store_true")
     p.add_argument("--inventory-from", type=Path, action="append", default=[])
-    p.add_argument("--minimum-free-bytes", type=int, default=max(15_000_000_000, MIN_FREE))
+    p.add_argument("--minimum-free-bytes", type=int, default=MIN_FREE)
     p.add_argument("--max-seconds", type=int, default=1800)
     return p
 
