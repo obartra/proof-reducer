@@ -576,19 +576,27 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
     wanted.update(inventory_audit.get('reference_modules',[]))
     contexts=plan_contexts(rows,wanted,owners)
     keys_by_module={row['module']:{tuple(d['key']) for d in row['declarations']} for row in rows}
+    later_by_module={row['module']:keys_by_module[row['module']]-{tuple(k) for k in row['removed']}|{tuple(k) for k in row['added']}
+                     for row in rows}
     results=[];covered_helpers=set();covered_events=set();affected=set()
     for context in contexts:
         cone=set(context['closure'])
         present=set().union(*(keys_by_module[m] for m in cone))
+        later=set().union(*(later_by_module[m] for m in cone))
         sub=dict(inventory_audit)
         sub.pop('compiled_context_modules',None)
         sub['_context_import_modules']=context['modules']
+        # Another module can declare the same name on its own, such as a
+        # Comparator challenge. Only the modules of this context count here.
+        sub['actually_removed_keys']=[list(k) for k in sorted(present-later,key=repr)]
+        sub['planned_removed_keys']=[k for k in inventory_audit.get('planned_removed_keys',[]) if tuple(k) not in later]
         sub['generated_changes']=[e for e in events if e['module'] in cone]
         for event in sub['generated_changes']:
             if any(event[side] is not None and event[side][0] not in cone for side in ['before','after']):
                 raise ValueError('helper owner change crosses incompatible compiled contexts')
             covered_events.add((event['module'],event['kind'],tuple(event['key'])))
-        sub['retained_helpers']=[h for h in inventory_audit.get('retained_helpers',[]) if tuple(h['key']) in present]
+        sub['retained_helpers']=[h for h in inventory_audit.get('retained_helpers',[]) if tuple(h['key']) in present
+                                 and tuple(h['source_key']) not in present-later]
         covered_helpers.update(tuple(h['key']) for h in sub['retained_helpers'])
         sub['retained_helper_modules']=sorted(cone & set(inventory_audit.get('retained_helper_modules',[])))
         sub['removed_source_owners']=[w for w in inventory_audit.get('removed_source_owners',[]) if w['module'] in cone]

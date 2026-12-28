@@ -211,6 +211,9 @@ def prepare(baseline, selected, mapping, *, dependency_artifacts=None, owner_pol
         commands = {c['id']: c for c in mapping['commands']}
         witnesses = []
         compiled = {tuple(d['key']): d for row in baseline for d in row['declarations']}
+        # Another module can declare the same name on its own. Prefer the copy
+        # in the module that the frozen source mapping names.
+        here = {(row['module'], tuple(d['key'])): d for row in baseline for d in row['declarations']}
         for record in mapping['records']:
             key = tuple(record['key']); info = generated.get(key)
             if info is None:
@@ -223,8 +226,8 @@ def prepare(baseline, selected, mapping, *, dependency_artifacts=None, owner_pol
                     or (key[:len(parent)] != parent and not info.get('private_copy')) or len(key) <= len(parent)
                     or c.get('invalid_metadata') or not c.get('source_sha256')):
                 continue
-            owner = compiled[parent].get('canonical_module', c['module'])
-            helper_owner = compiled[key].get('canonical_module', record['module'])
+            owner = here.get((c['module'], parent), compiled[parent]).get('canonical_module', c['module'])
+            helper_owner = here.get((record['module'], key), compiled[key]).get('canonical_module', record['module'])
             if owner != helper_owner or owner not in c['aliases']:
                 continue
             witnesses.append(dict(key=list(key), source_key=list(parent), command_id=cid,
@@ -240,6 +243,26 @@ def prepare(baseline, selected, mapping, *, dependency_artifacts=None, owner_pol
         result['removed_source_owners'] = [unique[k] for k in sorted(unique, key=repr)]
     if dependencies is not None:
         result['dependency_artifacts'] = dependencies
+    return result
+
+
+def separate_modules(before):
+    """Pairs of modules that declare the same name on their own.
+
+    Lean can't import both, for example a Comparator challenge and its solution.
+    A change to a name in one of them says nothing about the other.
+    """
+    owners = defaultdict(lambda: defaultdict(set))
+    for module, declarations in before.items():
+        for key, (owner, _) in declarations.items():
+            owners[key][owner].add(module)
+    result = defaultdict(set)
+    for groups in owners.values():
+        if len(groups) > 1:
+            for owner, modules in groups.items():
+                others = set().union(*(m for o, m in groups.items() if o != owner))
+                for module in modules:
+                    result[module] |= others
     return result
 
 
@@ -284,7 +307,9 @@ def check(baseline, candidate, selected, expected):
     if set(after) != wanted_modules:
         raise ValueError("candidate compiled inventory has unexpected modules")
     differences, changes = {}, []
+    separate = separate_modules(before)
     for module in sorted(wanted_modules):
+        gone = {key for e in selected if not e.whole and e.module not in separate.get(module, ()) for key in e.keys}
         wanted = {k: v for k, v in before[module].items() if k not in gone and helper(k) is None}
         actual = {k: v for k, v in after[module].items() if helper(k) is None}
         for key in wanted.keys() - actual.keys():
@@ -336,19 +361,24 @@ def check(baseline, candidate, selected, expected):
     if differences:
         raise ValueError("candidate source/unknown inventory differs from plan: " + repr(differences))
     present_keys = {key for declarations in after.values() for key in declarations}
+    gone = {key for e in selected if not e.whole for key in e.keys}
+    def present_with(module):
+        apart = separate.get(module)
+        return {key for m, ds in after.items() if m not in apart for key in ds} if apart else present_keys
     retained_helpers = {}
     retained_modules = set()
     for module in wanted_modules:
+        beside = present_with(module)
         for key in before[module]:
             info = helper(key)
-            if info is not None and tuple(info['source_key']) in present_keys:
+            if info is not None and tuple(info['source_key']) in beside:
                 retained_helpers[key] = dict(info)
                 retained_modules.add(module)
     # Bind the exception to the actual selected source range (or whole module),
     # never merely to an arbitrary planned compiled key.
     removed_owners = []
     for witness in expected.get('removed_source_owners', []):
-        if tuple(witness['key']) in present_keys:
+        if tuple(witness['key']) in present_with(witness['module']):
             continue
         parent = tuple(witness['source_key'])
         if parent not in gone and not any(parent in before.get(m, {}) for m in whole):
@@ -385,6 +415,8 @@ def check(baseline, candidate, selected, expected):
                 retained_helpers=[retained_helpers[k] for k in sorted(retained_helpers, key=repr)],
                 retained_helper_modules=sorted(retained_modules),
                 compiled_context_modules=[dict(module=row['module'], imports=row.get('imports', []),
+                    removed=[list(k) for k in sorted(before[row['module']].keys() - after.get(row['module'], {}).keys(), key=repr)],
+                    added=[list(k) for k in sorted(after.get(row['module'], {}).keys() - before[row['module']].keys(), key=repr)],
                     declarations=[dict(key=d['key'], canonical_module=d.get('canonical_module', row['module']))
                                   for d in row['declarations']]) for row in baseline],
                 change_counts=dict(Counter(x["kind"] for x in changes)),

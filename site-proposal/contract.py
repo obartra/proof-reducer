@@ -75,7 +75,7 @@ def parser_from(source):
     # Profile-aware versions normalize argv immediately before parsing.
     if isinstance(body[parse-1],ast.Assign) and ast.unparse(body[parse-1]).startswith('raw ='):
         parse -= 1
-    env = dict(defaults=lambda:(2,8),Path=Path,argparse=argparse)
+    env = dict(defaults=lambda:(2,8),Path=Path,argparse=argparse,named_targets=lambda raw,project:[raw])
     exec(compile(ast.Module(body[:parse],[]),'cli-parser','exec'),env)
     check = compile(ast.Module(body[parse:stop],[]),'cli-preflight','exec')
 
@@ -138,6 +138,8 @@ def specification(source,version,split_source):
         help_text['--min-free-gib'] = 'How much disk space to leave free, in GiB. The run stops before it uses more.'
     if '--lake-update' in parsers['trim']._option_string_actions:
         help_text['--lake-update'] = 'Run lake update in the copy before building. Use it if the project changes its dependencies during lake update.'
+    if 'named_targets' in source:
+        help_text['--target'] += ' You can also give a Comparator file, such as comparator.json, to keep every result it lists.'
     limits = bounds.copy()
     if 'args.baseline_seconds<=21600' not in source:
         # Later versions limit the baseline only by the overall time budget.

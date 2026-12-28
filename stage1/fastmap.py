@@ -287,15 +287,14 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, refere
                 ident = json.loads(encoded).get("c")
                 if not ident:
                     continue
-                outside = False
+                outside = []
                 for loc in locations.get("usages", []):
                     pos = positions.byte(*loc[:2])
                     j = bisect_right(starts, pos) - 1
                     if j < 0 or pos >= groups[j]["end"]:
-                        outside = True
-                        break
+                        outside.append((module, pos))
                 if outside:
-                    refs.append((ident["m"], ident["n"]))
+                    refs.append((ident["m"], ident["n"], outside))
             except (ValueError, TypeError, KeyError):
                 # Corrupt reference metadata makes the entire module ineligible.
                 invalid["<reference>"] = "invalid reference metadata"
@@ -329,10 +328,11 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, refere
                 return next(iter(ids)) if len(ids) == 1 else None
             name = name.rsplit(".", 1)[0] if "." in name else ""
         return None
-    for module, name in refs:
+    for module, name, outside in refs:
         cid = locate(module, name)
         if cid is not None:
             commands[cid]["attribute_reference"] = True
+            commands[cid].setdefault("outside_uses", []).extend(outside)
     records = []
     for row in index:
         module = row["module"]

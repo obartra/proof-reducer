@@ -93,12 +93,12 @@ def local_compiled_edges(adapter, root, index, mapping, out):
               modules=len(modules),external_data_read=False)
 
 
-def candidate_ids(mapping, references, extra_edges=(), conditional=()):
+def candidate_ids(mapping, references, extra_edges=(), conditional=(), lines=frozenset()):
     eligible = {c['id'] for c in mapping['commands'] if c['bucket'] == 'deletable'
-                and c['records'] and not c['cone_keys']}
+                and (c['records'] or c['id'] in lines) and not c['cone_keys']}
     edges = [*references['references'], *extra_edges]
     from .registrations import removable
-    return removable(mapping, eligible, edges, set(conditional)), edges
+    return removable(mapping, eligible, edges, set(conditional), lines), edges
 
 
 def edits_for(mapping, ids):
@@ -224,6 +224,11 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     mapping = classify(live_index, reach['cone'], live_sources, live_paths, root, runner=runner,
                        reference_definitions=True, private_selectors_enabled=True)
     from .categories import annotate, counts, limit_ids, validate_selection, POLICY as CATEGORY_POLICY
+    # Narrower modes choose declarations by name, so they leave these lines alone.
+    lines, line_edges = frozenset(), []
+    if getattr(pipeline.args,'selection','extract') == 'extract' and not getattr(pipeline.args,'only',None):
+        from . import leftovers
+        line_edges, lines = leftovers.add(mapping, live_sources)
     annotate(mapping, live_sources)
     refs = graph(mapping, live_sources, live_paths, root, runner=runner,
                  imports={r['module']:r['imports'] for r in live_index}, generation_guard=False)
@@ -277,7 +282,8 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         local_receipt=None
     else:
         extra,local_receipt=local_compiled_edges(adapter,root,live_index,mapping,out)
-    ids, edges = candidate_ids(mapping, refs, extra, conditional)
+    extra.extend(line_edges)
+    ids, edges = candidate_ids(mapping, refs, extra, conditional, lines)
     unparsed={cid for cid in ids if not syntax[cid]['parsed']}
     if unparsed:
         ids=closed_removals(ids-unparsed,ids,edges)

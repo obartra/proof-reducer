@@ -51,6 +51,18 @@ def challenge_modules(project, config=None):
             spec = json.loads(path.read_text())
             if isinstance(spec, dict) and "challenge_module" in spec:
                 specs.append(spec)
+    # A collection of proofs keeps one file per entry in subfolders. These only
+    # say which modules state the same results again, so skip any odd ones.
+    nested = []
+    for path in comparator_files(project):
+        if path.parent != project:
+            try:
+                spec = json.loads(path.read_text())
+                pair = [spec["challenge_module"], spec["solution_module"]]
+                if all(isinstance(m, str) and NAME.fullmatch(m) for m in pair):
+                    nested.append(pair)
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
     for spec in specs:
         challenge, solution = spec.get("challenge_module"), spec.get("solution_module")
         if not all(isinstance(m, str) and NAME.fullmatch(m) for m in (challenge, solution) if m is not None) or challenge is None:
@@ -60,8 +72,38 @@ def challenge_modules(project, config=None):
             solutions.add(solution)
     if modules & solutions:
         raise ValueError("Comparator challenge also registered as a solution")
-    return modules
+    solutions |= {solution for _, solution in nested}
+    return modules | {challenge for challenge, _ in nested} - solutions
 
+
+def comparator_files(project):
+    """Comparator files in the project, without its dependencies and hidden folders."""
+    found = []
+    for folder, names, files in os.walk(project):
+        names[:] = sorted(n for n in names if not n.startswith(".") and n != "lake-packages")
+        found += [Path(folder)/n for n in sorted(files)
+                  if n == "comparator.json" or n.startswith("comparator-") and n.endswith(".json")]
+    return found
+
+
+def named_targets(raw, project):
+    """Replace the path of a Comparator file with the results that it lists."""
+    if not raw.endswith(".json"):
+        return [raw]
+    places = [Path(raw).expanduser(), Path(project).expanduser()/raw]
+    path = next((p for p in places if p.is_file()), None)
+    if path is None:
+        if "/" not in raw:
+            return [raw]  # A Lean name can end in .json.
+        raise ValueError(f"Comparator file not found: {raw}")
+    try:
+        spec = json.loads(path.read_text())
+        names = [*spec.get("theorem_names", []), *spec.get("definition_names", [])]
+    except (ValueError, AttributeError, TypeError) as error:
+        raise ValueError(f"could not read the Comparator file {raw}: {error}") from error
+    if not names or not all(isinstance(n, str) and NAME.fullmatch(n) for n in names):
+        raise ValueError(f"the Comparator file {raw} lists no results")
+    return names
 
 def target_spec(raw, project):
     path = Path(raw)
@@ -87,7 +129,7 @@ def target_spec(raw, project):
 
 
 def require_fresh_coverage(gate, pin, targets):
-    if pin not in {PIN433RC2, PIN4330, PIN433, PIN434RC2, PIN434}:
+    if not replays_fresh(pin):
         return
     statements = gate["statements"]
     if set(statements) != set(targets) or not statements:
@@ -635,12 +677,21 @@ COMPILERS = {
 }
 COMPILERS.update({
     # Stock module replay only. The standalone Comparator is pinned to 4.34.1.
+    "leanprover/lean4:v4.32.0": CompilerSpec("4.32.0", "8c9756b28d64dab099da31a4c09229a9e6a2ef35", Lean433),
+    "leanprover/lean4:v4.33.0-rc1": CompilerSpec("4.33.0-rc1", "62eed1db4d67327ec8120be05f1a1b0847d74561", Lean433, True),
+    "leanprover/lean4:v4.34.0-rc1": CompilerSpec("4.34.0-rc1", "3447a668783dbce1a8fdb97101dd067687b2b418", Lean433, True),
+    "leanprover/lean4:v4.34.0": CompilerSpec("4.34.0", "293d5d0c0c3f3dded4688b3ccd6a33939ac5102b", Lean433),
     PIN434RC2: CompilerSpec("4.34.0-rc2", "6a10ac8c22beadecabdbb0919c2b50214762f91d", Lean433, True),
     "leanprover/lean4:v4.35.0-rc2": CompilerSpec("4.35.0-rc2", "11acb17ec6b07a8f9e9173e6845197929540936b", ExportKernelAdapter, True),
     "leanprover/lean4:v4.35.0-rc3": CompilerSpec("4.35.0-rc3", "470d5ce1400764999581fd26d5d72b00d990b0f4", ExportKernelAdapter, True),
     "leanprover/lean4:v4.36.0": CompilerSpec("4.36.0", "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", ExportKernelAdapter),
     "leanprover/lean4:v4.37.0-rc1": CompilerSpec("4.37.0-rc1", "0b77e12952ad39077d80d8bd6b66d601f225c321", ExportKernelAdapter, True),
 })
+
+
+def replays_fresh(pin):
+    """Lean 4.34 and earlier check a whole module with its imports, not an export."""
+    return issubclass(COMPILERS[pin].protocol, Lean434)
 
 
 def adapter_for(project, *args):

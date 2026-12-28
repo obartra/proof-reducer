@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from .__main__ import clone_baseline, freeze_packages
-from .adapter import PIN, adapter_for
+from .adapter import PIN, adapter_for, replays_fresh
 from .core import Edit, import_closure, metrics, module_plan, plan, recover
 from .runtime import MIN_FREE, Runner
 
@@ -31,10 +31,10 @@ def native_fixture_argv(argv):
             value = int(args[i + 1])
             if value > 0:
                 args[i + 1] = str(value * 4)
-    # Lean 4.33 and 4.34 gates also replay the core library from an empty
+    # Lean 4.34 and earlier gates also replay the core library from an empty
     # environment. A slow runner needs more than a minute for that. A gate that
     # does not fit stops the search early and keeps the original source.
-    if os.environ.get('STAGE1_FIXTURE_PIN', PIN).startswith(('leanprover/lean4:v4.33.', 'leanprover/lean4:v4.34.')):
+    if replays_fresh(os.environ.get('STAGE1_FIXTURE_PIN', PIN)):
         for flag, extra in [('--gate-seconds', 180), ('--max-seconds', 900)]:
             if flag in args:
                 pos = args.index(flag) + 1

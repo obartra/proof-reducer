@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from .adapter import challenge_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .adapter import challenge_modules, covering_modules, named_targets, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
@@ -105,7 +105,10 @@ def compiled_module_paths(adapter, root, paths, candidates):
     if candidates==set(paths):
         return dict(paths)
     closure=set()
-    for module in sorted(candidates):
+    covered=covering_modules(candidates,paths)
+    for module in sorted(candidates,key=lambda m:(m in covered,m)):
+        # The compiled closure that lists a module also lists all its imports.
+        if module in closure:continue
         request=adapter.new_path('build-root','.txt');request.write_text(module)
         imported,_=adapter.native(root,'build-root-closure',['closure',str(request)])
         closure.update(imported)
@@ -1207,7 +1210,8 @@ def main(argv=None):
     jobs,memory=defaults()
     for command in ('trim','report'):
         parser=sub.add_parser(command,help='kernel-gated trim' if command=='trim' else 'read-only declaration review')
-        parser.add_argument('project');parser.add_argument('--target',action='append',required=True)
+        parser.add_argument('project')
+        parser.add_argument('--target',action='append',required=True,help='full name of a result to keep, or a Comparator file that lists them')
         parser.add_argument('--out',type=Path,required=command=='trim')
         parser.add_argument('--resume',action='store_true')
         parser.add_argument('--profile', dest='selection', choices=['extract','cleanup'],
@@ -1246,6 +1250,10 @@ def main(argv=None):
     args = p.parse_args(['--timings' if flag == '--profile' and
                          raw[i+1:i+2] not in (['cleanup'], ['extract']) else flag
                          for i,flag in enumerate(raw)])
+    try:
+        args.target = list(dict.fromkeys(name for raw in args.target for name in named_targets(raw,args.project)))
+    except (ValueError,OSError) as error:
+        p.error(str(error))
     args.selection = args.selection or ('cleanup' if getattr(args,'emit_patches',None) else 'extract')
     args.include = sorted({v.removeprefix('_root_.') for v in args.include})
     if args.selection == 'cleanup':

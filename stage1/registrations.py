@@ -139,9 +139,11 @@ def promote(mapping, sources, syntax, shortlisted):
                              need_subject=sorted(conditional))
 
 
-def removable(mapping, eligible, edges, conditional):
+def removable(mapping, eligible, edges, conditional, lines=frozenset()):
     """Greatest removable set in which every registration loses a subject."""
-    if not conditional:
+    from .leftovers import together
+    attributes = {c['id'] for c in mapping['commands'] if c['id'] in lines and c['kind'] == 'attribute'}
+    if not conditional and not attributes:
         return {cid for cid, value in fixed_point(eligible, edges).items() if value == 'A'}
     kinds = {c['id']: c['kind'] for c in mapping['commands']}
     subjects = {}
@@ -153,6 +155,7 @@ def removable(mapping, eligible, edges, conditional):
     while True:
         ids = {cid for cid, value in fixed_point(eligible, edges).items() if value == 'A'}
         stay = {cid for cid in conditional & ids if not subjects.get(cid, set()) & ids}
+        stay |= together(ids, edges, attributes)
         if not stay:
             return ids
         eligible -= stay

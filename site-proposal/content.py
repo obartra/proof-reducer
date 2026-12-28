@@ -139,9 +139,7 @@ def make(spec,samples,base,version):
         for pin in spec['lean_versions']:
             if pin in b.pins:
                 continue
-            scope={'4.34.0-rc2':'Root modules','4.35.0-rc2':'Target export','4.35.0-rc3':'Target export'}.get(pin)
-            if scope is None:
-                raise ValueError('Review replay scope for '+pin)
+            scope='Target export' if [int(n) for n in pin.split('-')[0].split('.')]>=[4,35] else 'Root modules'
             rows.append([b.link(b.REPO+'/blob/main/stage1/adapter.py',pin),
                          'Candidate' if '-rc' in pin else 'Stable',scope,'None listed'])
         label='Supported compiler pins'

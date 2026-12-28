@@ -555,7 +555,7 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
             with self.assertRaisesRegex(ValueError,'owned symlink'):python_shims(state,Admission())
 
     def test_compiler_registry_is_cli_interface(self):
-        from .adapter import COMPILERS, ExportKernelAdapter
+        from .adapter import COMPILERS, ExportKernelAdapter, replays_fresh
         from .v01 import SUPPORTED
         self.assertEqual(SUPPORTED,{pin:spec.commit for pin,spec in COMPILERS.items()})
         for spec in COMPILERS.values():self.assertEqual(spec.release_candidate,'-rc' in spec.version)
@@ -569,6 +569,9 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
                 self.assertEqual(adapter.version,version)
                 self.assertEqual(adapter.commit,SUPPORTED[compiler_pin(root)])
             self.assertTrue(COMPILERS[pin].release_candidate)
+        fresh={spec.version for pin,spec in COMPILERS.items() if replays_fresh(pin)}
+        self.assertEqual({v for v in fresh if not v.startswith(('4.32.','4.33.','4.34.'))},set())
+        self.assertEqual(len(fresh),9)
 
     def test_unsupported_source_precedes_full_inventory(self):
         from argparse import Namespace

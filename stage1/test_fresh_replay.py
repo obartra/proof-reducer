@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call
 
-from .adapter import Lean433, Lean434, PIN434, covering_modules, fresh_replay_cost, require_fresh_coverage
+from .adapter import Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage
 from .runtime import BudgetExceeded, sha
 
 
@@ -120,3 +120,21 @@ class FreshReplayTests(unittest.TestCase):
             self.assertEqual(covering_modules({'A', 'Top', 'C'}, paths), {'A': 'Top'})
             self.assertEqual(covering_modules({'A', 'C'}, paths), {})
             self.assertEqual(covering_modules({'A', 'B', 'Top'}, paths), {'A': 'Top', 'B': 'Top'})
+
+    def test_comparator_files_in_subfolders(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def write(path, value):
+                (root/path).parent.mkdir(parents=True, exist_ok=True)
+                (root/path).write_text(value if isinstance(value, str) else json.dumps(value))
+            write('entries/A/comparator.json', dict(challenge_module='A.Challenge', solution_module='A.Solution',
+                                                    theorem_names=['a.b'], definition_names=['c']))
+            write('entries/B/comparator.json', dict(challenge_module='A.Solution', solution_module='B.Solution', theorem_names=['d']))
+            write('entries/C/comparator.json', 'not JSON')
+            write('.lake/packages/x/comparator.json', dict(challenge_module='X', solution_module='Y', theorem_names=['e']))
+            self.assertEqual(challenge_modules(root), {'A.Challenge'})
+            self.assertEqual(named_targets('entries/A/comparator.json', root), ['a.b', 'c'])
+            self.assertEqual(named_targets('Name.json', root), ['Name.json'])
+            for path in ('entries/C/comparator.json', 'missing/comparator.json'):
+                with self.assertRaises(ValueError):
+                    named_targets(path, root)

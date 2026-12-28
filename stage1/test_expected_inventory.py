@@ -235,6 +235,22 @@ class GeneratedAudit(unittest.TestCase):
         self.assertEqual({x['command_id'] for x in receipt['generated_changes']}, {0})
         self.assertEqual(before[0]['declarations'][0], after[0]['declarations'][0])
 
+    def test_a_challenge_keeps_its_copy_of_a_removed_name(self):
+        from .generated_inventory import prepare, check
+        before, _, mapping = fixture()
+        before.append(dict(module='Challenge', imports=[], declarations=[
+            dict(key=['proof'], name='proof', canonical_module='Challenge', theorem=True)]))
+        selected = [Edit('Base', 6, 10, (('proof',),))]
+        expected = prepare(before, selected, mapping)
+        after = deepcopy(before)
+        after[0]['declarations'].pop()
+        receipt = check(before, after, selected, expected)
+        rows = {row['module']: row for row in receipt['compiled_context_modules']}
+        self.assertEqual((rows['Base']['removed'], rows['Challenge']['removed']), ([['proof']], []))
+        after[-1]['declarations'] = []
+        with self.assertRaisesRegex(ValueError, "'Challenge'.*missing"):
+            check(before, after, selected, expected)
+
     def test_equation_lemma_of_a_generated_function_may_appear(self):
         # Removing one proof made another create `RamanujanTau.ctorIdx.eq_1`.
         from .generated_inventory import prepare, check

@@ -42,7 +42,7 @@ jobs:
           stage1.test_volume_identity stage1.test_profiling stage1.test_batch_commit
           stage1.test_aggressive stage1.test_root_analysis stage1.test_fresh_replay
           stage1.test_dependency_setup.DependencySetupTests stage1.test_split.SplitTests
-          stage1.test_registrations.RegistrationTests
+          stage1.test_registrations.RegistrationTests stage1.test_leftovers.LeftoverTests
 
   # These jobs provide the public required check names.
   kernel-435:
@@ -120,6 +120,38 @@ jobs:
   kernel-437:
     name: Lean 4.37.0-rc1 kernel
     needs: native-437
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-340:
+    name: Lean 4.34.0 kernel
+    needs: native-340
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-340-rc1:
+    name: Lean 4.34.0-rc1 kernel
+    needs: native-340-rc1
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-330-rc1:
+    name: Lean 4.33.0-rc1 kernel
+    needs: native-330-rc1
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-320:
+    name: Lean 4.32.0 kernel
+    needs: native-320
     if: *native-verdict
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -248,3 +280,35 @@ jobs:
     with:
       version: '4.37.0-rc1'
       sha256: 2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d
+
+  native-340:
+    name: Lean 4.34.0 native shards
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.34.0'
+      sha256: caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b
+
+  native-340-rc1:
+    name: Lean 4.34.0-rc1 native shards
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.34.0-rc1'
+      sha256: 41dc6a6ec143ece8ed4ba4c4c6978c91f21ad5cbe3c4e7728ad31b869961dc17
+
+  native-330-rc1:
+    name: Lean 4.33.0-rc1 native shards
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.33.0-rc1'
+      sha256: 25e7b3e18ec75a4e2529fc23194be8e3cc3183df99b553f870d8a111c7488210
+
+  native-320:
+    name: Lean 4.32.0 native shards
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.32.0'
+      sha256: fca846f3588724a38ad19ee40292c67cb7438d7555903372e3308eef795ba516

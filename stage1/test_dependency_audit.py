@@ -150,7 +150,7 @@ class DependencyAuditTests(unittest.TestCase):
         rows=[dict(module='Shared',imports=[],declarations=[dict(key=['gone'],canonical_module='Shared')]),
               dict(module='A',imports=['Shared'],declarations=[dict(key=['target'],canonical_module='A')]),
               dict(module='B',imports=['Shared'],declarations=[dict(key=['target'],canonical_module='B')])]
-        return dict(passed=True,compiled_context_modules=rows,generated_changes=[],retained_helpers=[],
+        return dict(passed=True,compiled_context_modules=[dict(r,removed=[],added=[]) for r in rows],generated_changes=[],retained_helpers=[],
                     retained_helper_modules=[],removed_source_owners=[dict(module='Shared')],
                     reference_modules=['Shared','A','B'])
     def test_isolated_reference_certificates_must_cover_every_context(self):
@@ -642,7 +642,7 @@ unsafe def main (args : List String) : IO Unit := do
         inventory=dict(passed=True,generated_changes=[],removed_source_owners=[],reference_modules=[],
             actually_removed_keys=[],planned_removed_keys=[],retained_helper_modules=['A','B'],
             retained_helpers=[dict(key=['payload','helper'],source_key=['payload']),dict(key=['payload','proof'],source_key=['payload'])],
-            compiled_context_modules=[dict(module=r['module'],imports=r['imports'],declarations=r['declarations']) for r in index])
+            compiled_context_modules=[dict(module=r['module'],imports=r['imports'],declarations=r['declarations'],removed=[],added=[]) for r in index])
         import shutil
         candidate=root/'candidate';shutil.copytree(baseline,candidate)
         (candidate/'B.lean').write_text(source(8,'True ∧ True'))

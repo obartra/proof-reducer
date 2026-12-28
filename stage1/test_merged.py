@@ -740,14 +740,17 @@ class NativeMergedTests(unittest.TestCase):
         root = Path(tempfile.mkdtemp(prefix='reused-name-')).resolve()
         source, out = root/'input', root/'out'
         (source/'App').mkdir(parents=True)
+        spare = ('def spare : Nat → Nat\n  | 0 => 1\n  | n + 1 => spare n + n\n'
+                 'theorem spare_zero : spare 0 = 1 := by simp [spare]\n')
         for path, text in {
                 'lean-toolchain': os.getenv('STAGE1_FIXTURE_PIN', PIN)+'\n',
                 'lakefile.toml': 'name="app"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\nglobs=["App.+"]\n'
                                  '[[lean_lib]]\nname="Challenge"\n',
                 'comparator.json': json.dumps(dict(challenge_module='Challenge', solution_module='App.Main',
                     theorem_names=['target'], definition_names=[], permitted_axioms=[])),
-                'Challenge.lean': 'theorem target : 1 + 1 = 2 := by sorry\n',
-                'App/Main.lean': 'theorem unused : True := .intro\ntheorem target : 1 + 1 = 2 := rfl\n',
+                # The challenge repeats definitions that the solution can lose.
+                'Challenge.lean': spare + 'theorem target : 1 + 1 = 2 := by sorry\n',
+                'App/Main.lean': 'theorem unused : True := .intro\n' + spare + 'theorem target : 1 + 1 = 2 := rfl\n',
                 # Nothing imports these two together, so Lean accepts both.
                 'App/X.lean': 'def reused : Nat := 1\n',
                 'App/Y.lean': 'def reused : Nat := 2\n'}.items():
@@ -757,16 +760,19 @@ class NativeMergedTests(unittest.TestCase):
             '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
-        self.assertNotIn('unused', (out/'App/Main.lean').read_text())
+        for name in ('unused', 'spare'):
+            self.assertNotIn(name, (out/'App/Main.lean').read_text())
+        self.assertIn('spare', (out/'Challenge.lean').read_text())
 
     def assert_fresh_gates(self, out, patches=False, expected_roots=None):
+        from .adapter import replays_fresh
         checkpoint = json.loads((out.parent/(out.name+'.proof-reducer')/'checkpoint.json').read_text())
         phases = ['baseline', 'merged-candidate'] + (['patches'] if patches else [])
         for phase in phases:
             gate = json.loads((Path(checkpoint['passes'][phase]['path'])/'gate.json').read_text())
             self.assertTrue(gate['passed'] and gate['dependency_identity']['passed'])
             rows = [r for r in gate['kernel_replay'] if r.get('protocol') == 'stock leanchecker --fresh']
-            if not gate['versions']['pin'].startswith(('leanprover/lean4:v4.33.', 'leanprover/lean4:v4.34.')):
+            if not replays_fresh(gate['versions']['pin']):
                 self.assertEqual(rows, [])
                 continue
             self.assertGreater(len(gate['kernel_replay']), len(rows))
@@ -1217,7 +1223,7 @@ class NativeMergedTests(unittest.TestCase):
         self.assertNotIn('unused',(out/'App/Main.lean').read_text())
 
     def test_merged_matches_slow_and_fast_report_has_no_project_build_or_gate(self):
-        from .adapter import PIN
+        from .adapter import PIN, replays_fresh
         from .runtime import manifest
         root=Path(tempfile.mkdtemp(prefix='v03-merged-'))
         source=root/'input';source.mkdir()
@@ -1248,7 +1254,7 @@ class NativeMergedTests(unittest.TestCase):
         new=merged.with_name(merged.name+'.proof-reducer')
         c=json.loads((new/'checkpoint.json').read_text());final=Path(c['passes']['merged-candidate']['path'])
         admissions=list(new.rglob('*kernel-replay-admission.json'))
-        if os.getenv('STAGE1_FIXTURE_PIN',PIN) in {'leanprover/lean4:v4.34.0-rc2','leanprover/lean4:v4.34.1','leanprover/lean4:v4.33.0-rc2','leanprover/lean4:v4.33.0'}:
+        if replays_fresh(os.getenv('STAGE1_FIXTURE_PIN',PIN)):
             self.assertTrue(admissions,'batched replay must record measured admission')
         for admission in admissions:
             measured=json.loads(admission.read_text())
