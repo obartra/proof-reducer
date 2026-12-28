@@ -70,12 +70,13 @@ def propose(mapping, sources, syntax, kinds, edges, ordinary_ids):
               if parsed_declaration(commands[cid], sources[commands[cid]['module']],
                                     syntax.get(cid), kind)}
     classes = fixed_point(set(ordinary_ids) | parsed, edges)
-    proposed = {cid for cid in parsed if classes[cid] == 'A'}
+    # The ordinary plan already removes some of these.
+    proposed = {cid for cid in parsed - set(ordinary_ids) if classes[cid] == 'A'}
     return dict(policy=POLICY, category='public_api_removal',
                 shortlisted_commands=len(kinds),
                 command_ids=sorted(proposed), kinds={str(cid): kinds[cid] for cid in sorted(proposed)},
                 parser_retained=sorted(set(kinds) - parsed),
-                kept_reference_retained=sorted(parsed - proposed),
+                kept_reference_retained=sorted(parsed - proposed - set(ordinary_ids)),
                 ordinary_command_ids=sorted(ordinary_ids),
                 scope='joint hypothetical ordinary plus public-API deletion set; mapped root source commands only',
                 gate_tier=None, trim_supported=False, cluster_bisection_run=False,

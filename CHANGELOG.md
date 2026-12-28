@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.9.0
 
 - `trim` removes much more unused code:
   - Lemmas and instances with attributes such as `@[simp]` go when the type or definition they are about goes. They used to keep it alive.
+  - Other unused lemmas and instances with attributes go too, if a proof that used one would name it. Lemmas proved by `rfl` and coercions leave no trace, so they stay with the code they are about.
   - Types with a `deriving` clause can be removed.
   - A variable called `n` no longer keeps every declaration whose name ends in `.n`. A short name only counts where its namespace is open.
   - `variable` lines and separate `attribute [...] name` lines go when only removed code needs them. They used to keep the types and lemmas they mention.
@@ -16,6 +17,7 @@
 - Supports Lean 4.32.0, 4.33.0-rc1, 4.34.0-rc1, 4.34.0, 4.35.0-rc2 and 4.35.0-rc3.
 - `trim` now uses the whole machine by default: every core that has 4 GiB of memory, and 80% of physical memory. Use `--jobs` and `--memory-gib` to limit it. The defaults used to stop at four jobs and 36 GiB.
 - `trim` is faster and needs less memory. It no longer checks the original project against itself twice, runs an extra proof check that only helped with planning, or checks shared proofs again when one target's file imports another's. It reads only your project's compiled files to plan, not every dependency.
+- With several targets, the final proof check runs once for all of them if Lean can import them together. It used to check their shared dependencies again for each file that defines a target. On a project like zeta23, that meant replaying almost the same 10,000 modules several times.
 - Keeps the solution module that a Comparator file names when all its results are targets, even if that module only has imports. The project's own Comparator check still works on the result.
 - Fixed a false rejection when a Comparator challenge repeats a definition that `trim` removes from the solution. The check treated the challenge's own copy as removed too.
 - `--target` accepts a Comparator file, such as `--target entries/A/comparator.json`, and keeps every result it lists. Comparator files in subfolders are now found, so a file that states the same results again no longer stops the analysis.

@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call
 
-from .adapter import Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
-from .runtime import BudgetExceeded, sha
+from .adapter import COMBINED, fresh_command, Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
+from .runtime import BudgetExceeded, CommandFailed, sha
 
 
 def closure(module, *imports):
@@ -20,7 +20,8 @@ def closure(module, *imports):
 class FreshReplayTests(unittest.TestCase):
     def adapter(self, cls, runner):
         instance = cls(runner, None, [])
-        instance.compiled_closure = lambda root, m: closure(m, "Init")
+        instance.compiled_closure = lambda root, m, path=(): closure(m, "Init")
+        instance.combine_roots = lambda *_: None  # Lean can't import these together.
         return instance
 
     def test_costs_are_per_distinct_module(self):
@@ -87,7 +88,7 @@ class FreshReplayTests(unittest.TestCase):
             root = Path(folder)
             runner = Mock(evidence=root)
             adapter = Lean434(runner, None, [])
-            def native(project, label, args):
+            def native(project, label, args, path=()):
                 module = Path(args[-1]).read_text()
                 names = {"A": ["A"], "C": ["A", "B", "C"]}[module]
                 output = project / (module + ".json")
@@ -109,6 +110,52 @@ class FreshReplayTests(unittest.TestCase):
             _, rows[0]["closure_json"], rows[0]["closure_receipt"] = closure("C", "B")
             with self.assertRaisesRegex(ValueError, "missing stock fresh replay for A"):
                 require_fresh_coverage(gate, PIN434, ["t", "s"])
+
+    def test_targets_that_import_together_share_one_replay(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            runner = Mock(evidence=root)
+            adapter = Lean434(runner, None, [])
+            names = {"A": ["Init", "A"], "B": ["Init", "B"], COMBINED: ["Init", "A", "B", COMBINED]}
+            def native(project, label, args, path=()):
+                module = Path(args[-1]).read_text()
+                self.assertEqual(bool(path), module == COMBINED)
+                output = root / (module + ".json")
+                output.write_text(json.dumps(names[module]))
+                return names[module], dict(exit_code=0, evidence=output.name, evidence_sha256=sha(output))
+            adapter.native = native
+            log = root / "fresh.log"
+            log.write_text(f"replaying {COMBINED} with --fresh\n")
+            def run(label, argv, cwd, output=None):
+                if output:
+                    output.write_text("/project/lib\n")
+                return dict(exit_code=0, log=log.name, log_sha256=sha(log), argv=argv)
+            runner.run.side_effect = run
+            rows = adapter.fresh_replays(root, ["A", "B"])
+            self.assertEqual([c.args[0] for c in runner.run.call_args_list], ["combine-targets", "lean-path", "kernel-replay"])
+            self.assertEqual((rows[0]["module"], rows[0]["combines"]), (COMBINED, ["A", "B"]))
+            self.assertTrue(rows[0]["replay"]["argv"][3].endswith(":/project/lib"))
+            gate = dict(statements={"t": {"module": "A"}, "s": {"module": "B"}}, kernel_replay=rows)
+            require_fresh_coverage(gate, PIN434, ["t", "s"])
+            # The closure that Lean reported decides, not the list of names.
+            _, rows[0]["closure_json"], rows[0]["closure_receipt"] = closure(COMBINED, "A")
+            with self.assertRaisesRegex(ValueError, "missing stock fresh replay for B"):
+                require_fresh_coverage(gate, PIN434, ["t", "s"])
+            # A module of another name can't use the extra search path.
+            self.assertFalse(fresh_command(rows[0]["replay"]["argv"][:-1] + ["A"], "A", ["A"]))
+            self.assertFalse(fresh_command(rows[0]["replay"]["argv"], COMBINED))
+            names[COMBINED] = ["Init", "A", COMBINED]
+            with self.assertRaisesRegex(ValueError, "omitted an import"):
+                adapter.fresh_replays(root, ["A", "B"])
+            def clash(label, argv, cwd, output=None):
+                if label == "combine-targets":
+                    raise CommandFailed(dict(step=label, log="x", exit_code=1))
+                module = argv[-1]
+                log.write_text(f"replaying {module} with --fresh\n")
+                (root / (module + ".log")).write_text(log.read_text())
+                return dict(exit_code=0, log=module + ".log", log_sha256=sha(log), argv=argv)
+            runner.run.side_effect = clash
+            self.assertEqual([r["module"] for r in adapter.fresh_replays(root, ["A", "B"])], ["A", "B"])
 
     def test_one_export_when_a_target_module_imports_another(self):
         with TemporaryDirectory() as tmp:

@@ -1,10 +1,10 @@
 """Let attributes and instances go when the code they are about goes.
 
-A simp lemma or an instance can affect a proof without being named in it, so the
-planner used to keep all of them. But a lemma about an unused type can only affect
-code that mentions the type. Such a declaration is removable if it mentions a
-definition or type that is itself removable. Used instances appear in compiled
-terms, so the reference graph still keeps those.
+A proof names the lemmas and instances that tactics used in it, so the reference
+graph already keeps those. A few leave no trace: simp rewrites with a lemma proved
+by `rfl` without recording it, and Lean unfolds coercions. One of those is removable
+if it mentions a definition or type that is itself removable, because it can only
+affect code that mentions the same thing.
 
 This widens proposals only. A wrong proposal fails the build and is restored, and
 every final check still applies.
@@ -120,6 +120,22 @@ def certify(c, source, row):
     return heads[0] if heads else None
 
 
+def traceless(kind, raw):
+    """Whether Lean can use this declaration in a proof without naming it there."""
+    ts = [v for v, _, _ in tokens(raw)]
+    if kind == 'instance':
+        return any(v.rpartition('.')[2].startswith('Coe') for v in ts)
+    if kind not in ('theorem', 'lemma'):
+        return True
+    depth = 0
+    for i, v in enumerate(ts):
+        depth += (v in '([{⦃') - (v in ')]}⦄') if len(v) == 1 else 0
+        if v == ':=' and depth == 0:
+            proof = ts[i + 1:]
+            return (len(proof) < 3 and proof[:1] != ['by']) or any(p.rpartition('.')[2] in ('rfl', 'refl') for p in proof)
+    return True
+
+
 def promote(mapping, sources, syntax, shortlisted):
     """Make certified declarations eligible. Return those that need a removable subject."""
     conditional, promoted = set(), []
@@ -129,9 +145,10 @@ def promote(mapping, sources, syntax, shortlisted):
         kind = certify(c, sources[c['module']], syntax.get(c['id']))
         if kind is None:
             continue
-        # A type and its derived instances stand or fall together. The reference
-        # graph alone decides. Everything else needs a removable subject.
-        if kind not in ('structure', 'inductive', 'class'):
+        # A type and its derived instances stand or fall together, and the
+        # reference graph alone decides.
+        if (kind not in ('structure', 'inductive', 'class')
+                and traceless(kind, sources[c['module']][c['declaration_start']:c['end']])):
             conditional.add(c['id'])
         c.update(prior_analysis_bucket=c['bucket'], prior_analysis_reason=c['reason'], bucket='deletable',
                  kind=kind, reason='registered declaration; removable with the code it is about')

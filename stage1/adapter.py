@@ -146,6 +146,18 @@ def target_spec(raw, project):
     return names, spec
 
 
+COMBINED = "ProofReducerTargets"
+
+
+def fresh_command(argv, module, combines=None):
+    """A stock fresh replay of one module: the project's own, or one that only imports the targets."""
+    stock = ["leanchecker", "-v", "--fresh", module]
+    if not combines:
+        return argv == ["lake", "env", *stock]
+    return (module == COMBINED and argv[:3] == ["lake", "env", "env"] and argv[3].startswith("LEAN_PATH=")
+            and argv[4:] == stock)
+
+
 def require_fresh_coverage(gate, pin, targets):
     if not replays_fresh(pin):
         return
@@ -158,7 +170,7 @@ def require_fresh_coverage(gate, pin, targets):
             continue
         module, receipt = row["module"], row["replay"]
         if (receipt["exit_code"] == 0 and not receipt.get("stopped")
-                and receipt["argv"] == ["lake", "env", "leanchecker", "-v", "--fresh", module]
+                and fresh_command(receipt["argv"], module, row.get("combines"))
                 and row.get("marker") == f"replaying {module} with --fresh"):
             # The compiled closure is the output of Lean importing this
             # single module. Keep its exact bytes with promoted baselines.
@@ -174,6 +186,11 @@ def require_fresh_coverage(gate, pin, targets):
     if pending:
         raise ValueError("missing stock fresh replay for " + ", ".join(sorted(pending))
                          + ". Run a new baseline with the current gate.")
+
+
+def quote_module(name):
+    """Spell a module name as Lean source, with guillemets where a part needs them."""
+    return ".".join(p if re.fullmatch(r"[^\W\d][\w'!?]*", p) else f"«{p}»" for p in name.split("."))
 
 
 def covering_modules(wanted, paths):
@@ -251,8 +268,8 @@ class Lean435:
         self.run(root, "comparator-help", "help", "comparator")
         self.run(root, "check-help", "help", "check")
 
-    def native_run(self, root, label, *args):
-        return self.run(root, label, "env", "lean", "--run", str(HELPER), *args)
+    def native_run(self, root, label, *args, path=()):
+        return self.run(root, label, "env", *path, "lean", "--run", str(HELPER), *args)
 
     def compile_stream_reader(self, root):
         import hashlib
@@ -303,13 +320,13 @@ class Lean435:
             if not path.exists():
                 return path
 
-    def native(self, root, label, args, payload=None):
+    def native(self, root, label, args, payload=None, path=()):
         output = self.new_path(label)
         if payload is not None:
             request = self.new_path(label + "-request")
             atomic(request, payload)
             args = [*args, str(request)]
-        receipt = self.native_run(root, label, *args, str(output))
+        receipt = self.native_run(root, label, *args, str(output), **({"path": path} if path else {}))
         return json.loads(output.read_text()), {**receipt, "evidence": output.name,
                                                "evidence_sha256": sha(output)}
 
@@ -399,14 +416,28 @@ class Lean435:
         covers = {}
         if self.tier == "kernel" and not self.nanoda and not self.config:
             covers = covering_modules(by_module, modules)
-        for mod, names in sorted(by_module.items()):
-            if mod in covers:
-                continue
-            names = names + [n for m, over in sorted(covers.items()) if over == mod for n in by_module[m]]
-            export = self.new_path("solution-export", ".jsonl")
+        tops = [m for m in sorted(by_module) if m not in covers]
+        groups = {mod: by_module[mod] + [n for m, over in sorted(covers.items()) if over == mod for n in by_module[m]]
+                  for mod in tops}
+        combined = None
+        if len(tops) > 1 and self.tier == "kernel" and not self.nanoda and not self.config:
+            # One export of all targets checks their shared dependencies once.
+            # Lean refuses modules that it can't import together. Then export each.
+            combined = self.new_path("solution-export", ".jsonl")
+            try:
+                receipt = self.run(root, "kernel-export", "env", "leanexport", *tops, "--",
+                                   *export_targets(sorted(owners)), output=combined)
+                groups, covers = {tops[0]: sorted(owners)}, {m: tops[0] for m in by_module if m != tops[0]}
+            except CommandFailed as exc:
+                if exc.receipt["exit_code"] < 0:
+                    raise
+                combined = None
+        for mod, names in sorted(groups.items()):
+            export = combined or self.new_path("solution-export", ".jsonl")
             definitions = self.config.get("definition_names", []) if self.config else []
-            export_receipt = self.run(root, "kernel-export", "env", "leanexport", mod, "--",
-                                      *export_targets(names, definitions), output=export)
+            export_receipt = receipt if combined else self.run(
+                root, "kernel-export", "env", "leanexport", mod, "--",
+                *export_targets(names, definitions), output=export)
             replay = self.run(root, "kernel-replay", "env", "leanchecker", "--silent",
                               "--from-export", str(export))
             exports[mod] = {"path": export.name, "sha256": sha(export)}
@@ -500,12 +531,12 @@ class Lean434(Lean435):
         if self.nanoda:
             raise ValueError("standalone Nanoda is only supported by the 4.35 adapter")
 
-    def compiled_closure(self, root, module):
+    def compiled_closure(self, root, module, path=()):
         # Use the same compiled input and Lake search path as the checker.
         # Importing a union here could attribute one target's imports to another.
         request = self.new_path("fresh-root", ".txt")
         request.write_text(module)
-        names, receipt = self.native(root, "fresh-closure", ["closure", str(request)])
+        names, receipt = self.native(root, "fresh-closure", ["closure", str(request)], path=path)
         raw = (self.evidence / receipt["evidence"]).read_bytes()
         if (module not in names or json.loads(raw) != names
                 or hashlib.sha256(raw).hexdigest() != receipt["evidence_sha256"]):
@@ -528,10 +559,14 @@ class Lean434(Lean435):
         roots = set(closures)
         for module, (imports, _, _) in closures.items():
             roots.difference_update(imports - {module})
+        combined = self.combine_roots(root, sorted(roots), closures) if len(roots) > 1 else None
+        if combined:
+            roots, closures = {COMBINED}, {COMBINED: combined["closure"]}
         rows = []
         for module in sorted(roots):
             try:
-                replay = self.run(root, "kernel-replay", "env", "leanchecker", "-v", "--fresh", module)
+                replay = self.run(root, "kernel-replay", "env", *(combined["path"] if combined else ()),
+                                  "leanchecker", "-v", "--fresh", module)
             except BudgetExceeded as exc:
                 reason = str(exc)
                 if "budget exhausted" in reason and ("wall" in reason or "time" in reason):
@@ -552,8 +587,37 @@ class Lean434(Lean435):
             _, raw, witness = closures[module]
             rows.append(dict(module=module, replay=replay, marker=marker,
                              closure_json=raw, closure_receipt=witness,
+                             **({"combines": combined["roots"], "source_sha256": combined["source_sha256"]}
+                                if combined else {}),
                              protocol="stock leanchecker --fresh"))
         return rows
+
+    def combine_roots(self, root, roots, closures):
+        """Compile a module that only imports the targets, so one replay checks shared dependencies once.
+
+        It lives outside the project. Lean reports its import closure, which must
+        hold every separate closure. If Lean can't import the targets together,
+        each one keeps its own replay.
+        """
+        if any(COMBINED in names for names, _, _ in closures.values()):
+            return None
+        folder = self.new_path("combined-targets", "")
+        folder.mkdir()
+        source = folder / (COMBINED + ".lean")
+        source.write_text("".join(f"import {quote_module(m)}\n" for m in roots))
+        try:
+            self.run(root, "combine-targets", "env", "lean", "--root=" + str(folder), "-o", str(source.with_suffix(".olean")), str(source))
+        except CommandFailed as exc:
+            if exc.receipt["exit_code"] < 0:
+                raise
+            return None
+        search = self.new_path("lean-path", ".txt")
+        self.run(root, "lean-path", "env", "printenv", "LEAN_PATH", output=search)
+        path = ("env", f"LEAN_PATH={folder}:{search.read_text().strip()}")
+        closure = self.compiled_closure(root, COMBINED, path)
+        if not set().union(*(names for names, _, _ in closures.values())) <= closure[0]:
+            raise ValueError("combined target module omitted an import")
+        return dict(roots=list(roots), path=path, closure=closure, source_sha256=sha(source))
 
     def kernel_replay(self, root, owners, modules):
         if self.fresh_kernel_replay:

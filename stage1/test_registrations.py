@@ -9,7 +9,7 @@ import unittest
 
 from .core import original_offsets
 from .references import opened_namespaces, tokens, typed_name
-from .registrations import certify, removable
+from .registrations import certify, removable, traceless
 
 
 def command(text, nodes=()):
@@ -31,6 +31,15 @@ class RegistrationTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(certify(*command(text)), kind)
         self.assertIsNone(certify(*command('def a := 1', [dict(kind='Lean.Parser.Command.declaration', start=3, end=9)])))
+
+    def test_declarations_that_leave_no_trace_in_a_proof(self):
+        for kind, text, expected in (('theorem', 'theorem a (h : x = y := rfl) : p := by simp [h]', False), ('theorem', '@[simp] theorem a : f 0 = 1 := rfl', True),
+                                     ('lemma', 'lemma a : p ↔ q := Iff.rfl', True), ('theorem', 'theorem a : p := by\n  intro x; rfl', True),
+                                     ('theorem', 'theorem a : p := b', True), ('theorem', 'theorem a : p := by omega', False), ('theorem', 'theorem a : Nat → p\n  | 0 => h', True),
+                                     ('instance', 'instance : Inhabited T := ⟨x⟩', False), ('instance', 'instance : CoeFun T F := ⟨x⟩', True),
+                                     ('def', '@[simp] def a := f x y', True)):
+            with self.subTest(text=text):
+                self.assertEqual(traceless(kind, text.encode()), expected)
 
     def test_a_lemma_needs_a_removable_subject(self):
         mapping = dict(commands=[dict(id=0, kind='structure'), dict(id=1, kind='theorem'), dict(id=2, kind='def'),
@@ -112,9 +121,11 @@ theorem main (u : Used) : used u = u.n + 1 := by simp
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '900'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         text = (root/'out/Fixture.lean').read_text()
-        self.assertEqual([line for line in text.split('\n') if 'Tau' in line], ['namespace Tau', 'end Tau'])
-        self.assertNotIn('foo', text)
-        for name in ('Used', 'used_eq', 'nat_fact', 'main'):
+        for name in ('Tau', 'foo'):
+            self.assertNotIn(name, text)
+        # `simp` would name `nat_fact` in the proof. It can use `used_eq` silently.
+        self.assertNotIn('nat_fact', text)
+        for name in ('Used', 'used_eq', 'main'):
             self.assertIn(name, text)
 
 

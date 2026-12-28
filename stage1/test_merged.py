@@ -751,21 +751,34 @@ class NativeMergedTests(unittest.TestCase):
                 # The challenge repeats definitions that the solution can lose.
                 'Challenge.lean': spare + 'theorem target : 1 + 1 = 2 := by sorry\n',
                 'App/Main.lean': 'theorem unused : True := .intro\n' + spare + 'theorem target : 1 + 1 = 2 := rfl\n',
+                'App/Side.lean': 'theorem side : True := .intro\ntheorem spareSide : True := .intro\n',
                 # Nothing imports these two together, so Lean accepts both.
                 'App/X.lean': 'def reused : Nat := 1\n',
                 'App/Y.lean': 'def reused : Nat := 2\n'}.items():
             (source/path).write_text(text)
         subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
-        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--target','side',
             '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         for name in ('unused', 'spare'):
             self.assertNotIn(name, (out/'App/Main.lean').read_text())
         self.assertIn('spare', (out/'Challenge.lean').read_text())
+        self.assertNotIn('spareSide', (out/'App/Side.lean').read_text())
+        # Neither target imports the other. Each gate still checks them once, together.
+        from .adapter import replays_fresh
+        passes = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())['passes']
+        for phase in ('baseline', 'merged-candidate'):
+            gate = json.loads((Path(passes[phase]['path'])/'gate.json').read_text())
+            if replays_fresh(gate['versions']['pin']):
+                row, = [r for r in gate['kernel_replay'] if r.get('protocol') == 'stock leanchecker --fresh']
+                self.assertEqual(row['combines'], ['App.Main', 'App.Side'])
+            else:
+                row, = gate['kernel_replay']
+                self.assertEqual(row['targets'], ['side', 'target'])
 
     def assert_fresh_gates(self, out, patches=False, expected_roots=None):
-        from .adapter import replays_fresh
+        from .adapter import COMBINED, replays_fresh
         checkpoint = json.loads((out.parent/(out.name+'.proof-reducer')/'checkpoint.json').read_text())
         phases = ['baseline', 'merged-candidate'] + (['patches'] if patches else [])
         for phase in phases:
@@ -777,7 +790,8 @@ class NativeMergedTests(unittest.TestCase):
                 continue
             self.assertGreater(len(gate['kernel_replay']), len(rows))
             owners = {r['module'] for r in gate['statements'].values()}
-            self.assertEqual([r['module'] for r in rows], expected_roots or sorted(owners))
+            # Targets that Lean can import together share one replay.
+            self.assertIn([r['module'] for r in rows], [expected_roots] if expected_roots else [sorted(owners), [COMBINED]])
             self.assertTrue(owners <= set().union(*(json.loads(r['closure_json']) for r in rows)))
             for row in rows:
                 self.assertEqual(row['marker'], 'replaying '+row['module']+' with --fresh')
