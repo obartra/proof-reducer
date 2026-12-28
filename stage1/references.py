@@ -625,8 +625,11 @@ def graph(
                     # A bare name means `Foo.name` only where Foo is open. Keep
                     # every match after a dot or before `:=`, as in `(f x).name`
                     # and `{ name := 0 }`, whose namespace comes from a type.
-                    loose = (k and file_tokens[k - 1][0] == "." or
-                             k + 1 < len(file_tokens) and file_tokens[k + 1][0] == ":=")
+                    # `let name := 0` and `(name := 0)` only name a variable.
+                    previous = file_tokens[k - 1][0] if k else ""
+                    loose = previous == "." or (
+                        k + 1 < len(file_tokens) and file_tokens[k + 1][0] == ":="
+                        and previous not in ("let", "have", "set", "mut", "letI", "haveI", "("))
                     owner = commands.get(consumer_at(start, end), {})
                     inside = opened | {p for a in owner.get("anchors", ()) for p in a.split(".")}
                     producers = {cid for cid, parent in short[value]

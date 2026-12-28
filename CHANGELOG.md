@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `trim` removes much more unused code:
+  - Lemmas and instances with attributes such as `@[simp]` go when the type or definition they are about goes. They used to keep it alive.
+  - Types with a `deriving` clause can be removed.
+  - A variable called `n` no longer keeps every declaration whose name ends in `.n`. A short name only counts where its namespace is open.
+  - Helpers that Lean stores under a private name are linked to their declaration, so they no longer hold it back.
+- Fixed a false rejection when removing one proof made another create its own equation lemma for a function that Lean generated, such as `Foo.ctorIdx.eq_1`.
 - Supports Lean 4.35.0-rc2 and 4.35.0-rc3.
 - `trim` now uses the whole machine by default: every core that has 4 GiB of memory, and 80% of physical memory. Use `--jobs` and `--memory-gib` to limit it. The defaults used to stop at four jobs and 36 GiB.
 - `--target` accepts definitions, structures and other types, not only theorems. The final checks compare the whole definition.

@@ -312,6 +312,14 @@ def classify(index, cone, sources, paths, root, fixed=(), runner=None, *, refere
         cid = longest_ancestor(name, lookups.get(module, {}))
         if cid is not None:
             return cid
+        # Lean stores some helpers under its private prefix even for a public
+        # declaration, as in `_private.M.0.foo.match_1.eq_2` for `foo`.
+        prefix = f"_private.{module}.0."
+        if name.startswith(prefix):
+            from .generated_inventory import FAMILY
+            parts = name[len(prefix):].split(".")
+            helper = next((i for i, part in enumerate(parts) if i and FAMILY.fullmatch(part)), None)
+            return locate(module, ".".join(parts[:helper])) if helper else None
         # Imported equation/simp theorems can be realized and recorded in a
         # different module. Resolve only a unique longest source ancestor in
         # the entire root closure; ambiguity stays unmapped.
