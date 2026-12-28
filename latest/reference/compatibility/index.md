@@ -10,7 +10,7 @@ Run this in the root of your Lean project.
 cat lean-toolchain
 ```
 
-For example, `leanprover/lean4:v[4.36.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands)` selects the exact version after the `v`. If your version isn’t listed below, the tool stops before copying or building the project.
+For example, `leanprover/lean4:v[4.36.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands)` selects the exact version after the `v`. If your version isn’t listed below, the tool stops before copying or building the project.
 
 ## Version table
 
@@ -18,14 +18,20 @@ For example, `leanprover/lean4:v[4.36.0](https://github.com/obartra/proof-reduce
 
 | Lean | Channel | Stock replay | Comparator test |
 | --- | --- | --- | --- |
-| [4.33.0-rc2](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Candidate | Root modules and fresh replay | None listed |
-| [4.33.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Root modules and fresh replay | None listed |
-| [4.33.1](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Root modules and fresh replay | None listed |
-| [4.34.0-rc2](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Candidate | Root modules and fresh replay | None listed |
-| [4.34.1](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Root modules and fresh replay | [Passes](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/GATE.md) |
-| [4.35.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/GATE.md) |
-| [4.36.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Target export | None listed |
-| [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Candidate | Target export | None listed |
+| [4.32.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Target export | None listed |
+| [4.33.0-rc1](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Root modules and fresh replay | None listed |
+| [4.33.0-rc2](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Root modules and fresh replay | None listed |
+| [4.33.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Root modules and fresh replay | None listed |
+| [4.33.1](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Root modules and fresh replay | None listed |
+| [4.34.0-rc1](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Root modules and fresh replay | None listed |
+| [4.34.0-rc2](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Root modules and fresh replay | None listed |
+| [4.34.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Root modules and fresh replay | None listed |
+| [4.34.1](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Root modules and fresh replay | [Passes](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/GATE.md) |
+| [4.35.0-rc2](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Target export | None listed |
+| [4.35.0-rc3](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Target export | None listed |
+| [4.35.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/GATE.md) |
+| [4.36.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Target export | None listed |
+| [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Target export | None listed |
 
 Root modules and fresh replay.  Lean checks declarations in the selected project modules. A separate `leanchecker --fresh` run then rechecks each target module and everything it imports, including Lean’s core library.
 
@@ -33,7 +39,7 @@ Target export.  Lean checks the exported target declarations and the dependencie
 
 On versions that use target exports, [run a separate fresh replay](https://obartra.github.io/proof-reducer/latest/verification/) of each target module to check its full import closure.
 
-[Compiler specifications ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/stage1/adapter.py) · [Gate tiers ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/GATE.md)
+[Compiler specifications ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/stage1/adapter.py) · [Gate tiers ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/GATE.md)
 
 ## What to include with a proof
 

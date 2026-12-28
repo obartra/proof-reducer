@@ -32,7 +32,7 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./ke
 
 ## Time, memory and disk
 
-The time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/stage1/v01.py) unless you change it. The number of jobs and the memory limit depend on your machine.
+The time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/stage1/v01.py) unless you change it. The number of jobs and the memory limit depend on your machine.
 
 To leave room for other work, or if a run stops because it needs too much memory, lower them.
 

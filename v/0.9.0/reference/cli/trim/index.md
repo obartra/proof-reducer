@@ -1,0 +1,284 @@
+# trim
+
+Removes what your theorems don’t use and has Lean check the result. Your own project never changes.
+
+## Start here
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed
+```
+
+When it prints kernel tier passed , open the new folder. It’s an ordinary Lake project. Keep the `.proof-reducer` folder beside it, because the result depends on it.
+
+## Common tasks
+
+### Keep several theorems
+
+Repeat `--target`.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --target Namespace.other
+```
+
+### Keep other names too
+
+List them in a text file, one per line.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --keep ./keep.txt
+```
+
+### Get patches for your own project
+
+Use this to clean up a project that you maintain. By default, patches remove only generated families of names. Add `--profile extract` to remove everything unused.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --emit-patches ./patches
+```
+
+### Leave public names alone
+
+Remove only private declarations.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --only internal
+```
+
+### Remove unneeded imports as well
+
+This adds a rebuild.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --trim-imports
+```
+
+### Continue a run that stopped
+
+Repeat the same command and add `--resume`.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --resume
+```
+
+### Leave room for other work
+
+Limit the cores and memory it uses.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --jobs 2 --memory-gib 8
+```
+
+## What to keep
+
+### project
+
+The folder of your Lake project, or a Git URL followed by @ and a commit hash.
+
+Required
+
+### --target
+
+`NAME`
+
+The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
+
+Required
+
+### --keep
+
+`FILE`
+
+A text file of other names to keep, one full name per line. Everything they depend on stays too.
+
+### --only
+
+`internal`
+
+Remove only private declarations. Public names and all files stay.
+
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#slow) or [--trim-imports](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#trim-imports)
+
+## What to remove
+
+### --profile
+
+`extract | cleanup`
+
+How much to remove. `extract` removes everything it can that your targets don’t use. `cleanup` removes only unused families of numbered names, which are usually generated.
+
+Default: extract, or cleanup with --emit-patches
+
+### --include
+
+`NAME`
+
+With `cleanup`, also consider this declaration or module. Repeat it to add more.
+
+Needs [--profile](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#profile)
+
+### --trim-imports
+
+Also remove imports that another import already provides. This adds a rebuild.
+
+Can’t be used with [--only](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#only) or [--slow](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#slow)
+
+## Output
+
+### --out
+
+`FOLDER`
+
+A new folder for the result. It must not exist yet.
+
+Required
+
+### --emit-patches
+
+`FOLDER`
+
+Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.
+
+### --resume
+
+Continue a run that stopped. Repeat the original command and add this option.
+
+## Speed and limits
+
+### --jobs
+
+`N`
+
+How many jobs to run at once. Use fewer to leave room for other work or to save memory.
+
+Default: one for each core with 4 GiB of memory
+
+### --memory-gib
+
+`N`
+
+How much memory the run may use, in GiB. The run stops if it needs more.
+
+Default: 80% of the machine’s memory
+
+### --min-free-gib
+
+`N`
+
+How much disk space to leave free, in GiB. The run stops before it uses more.
+
+Default: 5
+
+### --max-seconds
+
+`N`
+
+Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result.
+
+Default: 43,200 (12 hours)
+
+### --baseline-seconds
+
+`N`
+
+Time limit for building and checking the original project, in seconds. Raise it with `--max-seconds` for a large project. A stopped run can resume with a higher value.
+
+Default: 21,600 (6 hours)
+
+## Project setup
+
+### --subdir
+
+`FOLDER`
+
+Folder of the Lean package, if it isn’t at the top of the repository.
+
+### --lake-update
+
+Run `lake update` in the copy before building. Use it if the project changes its dependencies during `lake update`.
+
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#slow)
+
+### --cache-dir
+
+`FOLDER`
+
+Folder for downloads and saved analysis. Share it between runs to save time.
+
+Default: .proof-reducer-cache next to the output folder
+
+### --toolchain-dir
+
+`FOLDER`
+
+Use the Lean compiler in this folder. It has to match the version your project asks for.
+
+Default: an installed compiler, or a download
+
+## Rarely needed
+
+### Show 9 options
+
+### --max-run-bytes
+
+`N`
+
+Stop if free disk space drops by more than this many bytes. Files written by other programs count too.
+
+Default: 100,000,000,000 (100 GB)
+
+### --build-growth-bytes
+
+`N`
+
+How much disk space you expect the build to add, in bytes. The run won’t start without that much room.
+
+Default: 4,000,000,000 (4 GB)
+
+### --erase-finished-scratch
+
+Delete temporary build files when the run finishes. Your result and its records stay.
+
+### --baseline-from
+
+`FOLDER`
+
+Reuse the checked original from an earlier run. The project, commit, compiler and targets must be the same.
+
+### --stream-threshold
+
+`N`
+
+Projects with more modules than this are analyzed in parts to save memory.
+
+Default: 64
+
+### --timings
+
+Record how much time and memory each step takes.
+
+### --merged
+
+The standard method. You don’t need to set it for trim.
+
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#slow)
+
+### --slow
+
+Use the first version of the removal method. It takes longer.
+
+Can’t be used with [--merged](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#merged) or [--only](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#only) or [--lake-update](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#lake-update) or [--trim-imports](https://obartra.github.io/proof-reducer/v/0.9.0/reference/cli/trim/#trim-imports)
+
+### --no-root-analysis
+
+Use the earlier analysis with `--fast`.
+
+## See also
+
+[What’s in the output](https://obartra.github.io/proof-reducer/v/0.9.0/reference/outputs/) · [Exit codes](https://obartra.github.io/proof-reducer/v/0.9.0/reference/exit-codes/) · [Supported Lean versions](https://obartra.github.io/proof-reducer/v/0.9.0/reference/compatibility/) · [Troubleshooting](https://obartra.github.io/proof-reducer/v/0.9.0/docs/troubleshooting/)

@@ -1,10 +1,12 @@
 # Changelog
 
-Current release · [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+Current release · [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0) · [Full changelog ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/CHANGELOG.md)
 
 ## [v0.9.0](https://github.com/obartra/proof-reducer/tree/v0.9.0)
 
-2026-12-28 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0)
+Cuts much more unused code, supports six more Lean versions, uses the whole machine by default, and needs far less memory and disk space.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0)
 
 ## [v0.8.1](https://github.com/obartra/proof-reducer/tree/v0.8.1)
 
@@ -88,4 +90,4 @@ Corrected spacing in the documentation and split the test suite into separate jo
 
 Introduced `trim` with checkpoints for interrupted runs.
 
-[Changelog ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/CHANGELOG.md)
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/CHANGELOG.md)
