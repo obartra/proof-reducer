@@ -493,12 +493,12 @@ def target_owners(index, targets, challenge=None):
         if row["module"] in excluded:
             continue
         for decl in row["declarations"]:
-            if decl["name"] in targets and decl["theorem"]:
+            if decl["name"] in targets:
                 if decl["name"] in owners:
                     raise ValueError(f"ambiguous target owner for {decl['name']}")
                 owners[decl["name"]] = row["module"]
     if set(owners) != set(targets):
-        raise ValueError("target theorem missing from the Lake module index")
+        raise ValueError("target missing from the Lake module index: " + ", ".join(sorted(set(targets) - set(owners))))
     return owners
 
 

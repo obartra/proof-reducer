@@ -230,7 +230,7 @@ def target_candidates(paths, targets, config=None):
         # build hints only. Compiled ownership still uses the entire target.
         parts=target.split('.')
         spellings={'.'.join(parts[i:]): '.'.join(parts[:i]) for i in range(len(parts))}
-        head=re.compile(r"\b(?:theorem|lemma)\s+(" +
+        head=re.compile(r"\b(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque)\s+(" +
                         '|'.join(map(re.escape, spellings)) + r")(?![\w'.])")
         matches=[]; qualified=[]
         for mod,path in paths.items():
@@ -257,7 +257,7 @@ def target_candidates(paths, targets, config=None):
             if not re.search(r'\bsorry\b',body):proved.append(mod)
         chosen=proved or chosen
         if not chosen:
-            raise ValueError('Cannot locate source theorem '+target)
+            raise ValueError(f'Cannot find {target} in the project. Use its full name, including the namespace')
         result.update(chosen)
     if not result <= paths.keys():
         raise ValueError('Target module is absent from the Lake source roots')

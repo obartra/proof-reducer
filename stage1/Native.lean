@@ -142,7 +142,8 @@ unsafe def analyze (input output : String) : IO Unit := do
   for target in targets do
     let n := target.toName
     let some ci := env.find? n | throw (IO.userError s!"missing target {target}")
-    unless ci.isTheorem do throw (IO.userError s!"target is not a theorem: {target}")
+    -- The dependency audit compares a definition's whole body, not only its type.
+    if let .axiomInfo _ := ci then throw (IO.userError s!"target is an axiom: {target}")
     let ((statement, axioms), _) ← (do
       let expression ← Meta.ppExpr ci.type
       let axioms ← collectAxioms n

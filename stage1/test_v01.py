@@ -627,8 +627,10 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
             paths['Challenge'].write_text('namespace A.B\nlemma C.t : True := sorry\nend A.B\n')
             paths['Other'].write_text('-- theorem B.C.t : True := .intro\ntheorem B.C.t.more : True := .intro\n')
             self.assertEqual(target_candidates(paths,['A.B.C.t']),{'Proof'})
-            with self.assertRaisesRegex(ValueError,'Cannot locate'):
+            with self.assertRaisesRegex(ValueError,'Cannot find'):
                 target_candidates({'Other':paths['Other']},['A.B.C.t'])
+            paths['Other'].write_text('namespace A\n@[simp] noncomputable def IsNice : Prop := True\nstructure Shape where\n  n : Nat\nend A\n')
+            self.assertEqual(target_candidates({'Other':paths['Other']},['A.IsNice','A.Shape']),{'Other'})
     def test_report_order_and_per_pass_deltas_after_resume(self):
         rows=[{'pass':name,'scopes':{'closure':{'before':{'lines':100},'after':{'lines':after}},
                                   'whole_package':{'before':{'lines':100},'after':{'lines':after}}}}
