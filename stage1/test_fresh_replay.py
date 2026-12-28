@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call
 
-from .adapter import Lean433, Lean434, PIN434, fresh_replay_cost, require_fresh_coverage
+from .adapter import Lean433, Lean434, PIN434, covering_modules, fresh_replay_cost, require_fresh_coverage
 from .runtime import BudgetExceeded, sha
 
 
@@ -109,3 +109,14 @@ class FreshReplayTests(unittest.TestCase):
             _, rows[0]["closure_json"], rows[0]["closure_receipt"] = closure("C", "B")
             with self.assertRaisesRegex(ValueError, "missing stock fresh replay for A"):
                 require_fresh_coverage(gate, PIN434, ["t", "s"])
+
+    def test_one_export_when_a_target_module_imports_another(self):
+        with TemporaryDirectory() as tmp:
+            paths = {}
+            for module, text in (('A', '/- import C -/\ntheorem a : True := .intro'), ('B', 'module\npublic import A'),
+                                 ('Top', 'import B -- last\nimport «A»'), ('C', 'import Mathlib')):
+                paths[module] = Path(tmp)/(module + '.lean')
+                paths[module].write_text(text)
+            self.assertEqual(covering_modules({'A', 'Top', 'C'}, paths), {'A': 'Top'})
+            self.assertEqual(covering_modules({'A', 'C'}, paths), {})
+            self.assertEqual(covering_modules({'A', 'B', 'Top'}, paths), {'A': 'Top', 'B': 'Top'})

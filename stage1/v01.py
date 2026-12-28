@@ -546,8 +546,7 @@ class Pipeline:
                      'compiled-inventory.json.gz','compiled-inventory-cache.json',
                      'generated-inventory-expected.json','source-build-trials.json',
                      'syntax-request.json','syntax-output.json',
-                     'initial-subtraction-request.json','initial-subtraction-output.json','initial-subtraction-receipt.json',
-                     'final-subtraction-request.json','final-subtraction-output.json','final-subtraction-receipt.json'):
+                     'root-analysis-skipped.json'):
             if (result/artifact_name).is_file():artifacts[str(result/artifact_name)]=sha(result/artifact_name)
         if (result/'emitted-artifacts.json').is_file():
             artifacts[str(result/'emitted-artifacts.json')]=sha(result/'emitted-artifacts.json')

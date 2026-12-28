@@ -494,7 +494,12 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
     # to export that absent helper would fail before the authority check.
     # Protected target dependencies stay in `required` and still fail missing.
     absent_after={tuple(key) for key in (inventory_audit or {}).get('actually_removed_keys',[])}
-    after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,splitters=splitters['appearance'],inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
+    if inventory_audit is None and Path(root).resolve()==Path(baseline_root).resolve():
+        # The first check of the original project compares it with itself. The
+        # fingerprint of the same compiled files is the same, so take it once.
+        after,other=before,dict(binding,same_input_as='baseline')
+    else:
+        after,other=snapshot(adapter,root,modules['after'],role='candidate',required=required,splitters=splitters['appearance'],inspect=sorted(requested['after']-absent_after,key=repr),values=sorted(values-absent_after,key=repr),targets=sorted(owners))
     renumbered=renumbered_proof_changes(before,after)
     # This raises unless Lean certified every private splitter change.
     proof_only={key for key,w in splitter_authority(before,after,inventory_audit or {}).items()

@@ -1255,7 +1255,6 @@ class NativeMergedTests(unittest.TestCase):
             self.assertEqual(measured['requested_maximum_workers'],1)
             self.assertEqual(measured['workers'],1)
         self.assertEqual(len(json.loads((final/'source-build-trials.json').read_text())),1)
-        self.assertTrue(json.loads((final/'initial-subtraction-output.json').read_text())['passed'])
         inventory=json.loads((final/'emitted-artifacts.json').read_text())
         self.assertTrue(inventory['passed']);self.assertTrue(inventory['before_gate'])
         for row in inventory['modules']:
@@ -1285,10 +1284,6 @@ class NativeMergedTests(unittest.TestCase):
         self.assertNotIn('target', original_report['unused_theorems'])
         self.assertEqual(original_report['unused_theorem_count'], len(original_report['unused_theorems']))
         self.assertIn(original_report['result_warning'], (before_trim/'report.md').read_text())
-        # A bad subtraction cannot prove a target whose type uses the deleted name.
-        request=root/'bad-plan.json';request.write_text(json.dumps(dict(modules=['Fixture.A','Fixture'],removed=[['needed']])))
-        p=subprocess.run(['lake','env','lean','--run',str(Path(__file__).with_name('FilteredReplay.lean')),str(request),str(root/'bad-output.json')],cwd=baseline/'work',capture_output=True,text=True)
-        self.assertNotEqual(p.returncode,0);self.assertFalse((root/'bad-output.json').exists())
 
 
 if __name__=='__main__':unittest.main()

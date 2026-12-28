@@ -116,6 +116,31 @@ def require_fresh_coverage(gate, pin, targets):
                          + ". Run a new baseline with the current gate.")
 
 
+def covering_modules(wanted, paths):
+    """Map each wanted module to another wanted one that imports it, if any.
+
+    A wrong answer can't hide a target: the export fails if a name is missing.
+    """
+    from .references import remove_lean_comments
+    header = re.compile(r"^[ \t]*(?:public[ \t]+)?(?:meta[ \t]+)?import[ \t]+(?:all[ \t]+)?([^\s]+)", re.M)
+    imports = {}
+    def closure(module):
+        seen, pending = set(), [module]
+        while pending:
+            name = pending.pop()
+            if name not in imports:
+                path = paths.get(name)
+                text = remove_lean_comments(path.read_text()) if path and path.is_file() else ""
+                imports[name] = [m.replace("«", "").replace("»", "") for m in header.findall(text)]
+            new = set(imports[name]) - seen
+            seen |= new
+            pending += new
+        return seen
+    reach = {module: closure(module) for module in wanted}
+    top = {m for m in wanted if not any(m in reach[n] for n in wanted if n != m)}
+    return {m: min(n for n in top if m in reach[n]) for m in wanted if m not in top}
+
+
 def fresh_replay_cost(rows):
     """Serial wall times add. Process-tree peaks do not."""
     receipts = [r["replay"] for r in rows if r.get("protocol") == "stock leanchecker --fresh"]
@@ -308,7 +333,15 @@ class Lean435:
         by_module = defaultdict(list)
         for name, mod in owners.items():
             by_module[mod].append(name)
+        # A module that imports another target's module can export both, so shared
+        # dependencies are checked once. Comparator needs one export per module.
+        covers = {}
+        if self.tier == "kernel" and not self.nanoda and not self.config:
+            covers = covering_modules(by_module, modules)
         for mod, names in sorted(by_module.items()):
+            if mod in covers:
+                continue
+            names = names + [n for m, over in sorted(covers.items()) if over == mod for n in by_module[m]]
             export = self.new_path("solution-export", ".jsonl")
             definitions = self.config.get("definition_names", []) if self.config else []
             export_receipt = self.run(root, "kernel-export", "env", "leanexport", mod, "--",
@@ -326,7 +359,11 @@ class Lean435:
                 independent = self.runner.run("nanoda", [str(self.nanoda), str(config)], root)
                 replay["nanoda"] = {**independent, "checker_sha256": sha(self.nanoda)}
             replays.append({"module": mod, "export": exports[mod], "export_receipt": export_receipt,
-                            "replay": replay})
+                            "replay": replay, "targets": sorted(names)})
+        checked = {name for row in replays for name in row["targets"]}
+        if checked != set(owners):
+            raise ValueError("kernel replay omitted a target")
+        exports.update({mod: exports[over] for mod, over in covers.items()})
         return exports, replays
 
     def compare(self, root, baseline_root, owners, baseline, result):

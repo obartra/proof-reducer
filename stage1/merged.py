@@ -1,7 +1,6 @@
 """One source/reference-closed proposal, one build, unchanged final gates.
 
-Analysis is not proof evidence. The subtraction replay is an additional
-planning check; it never replaces the stock checker on the emitted project.
+Analysis is not proof evidence. The stock checker decides on the emitted project.
 """
 from __future__ import annotations
 
@@ -136,6 +135,26 @@ def reference_clusters(ids, edges):
     return result
 
 
+def read_roots(adapter, root, paths, index, out):
+    """Read the project's own compiled files once for the whole plan.
+
+    The other collectors import every dependency and walk it too, which can take
+    minutes with Mathlib. This changes planning only. It must list exactly the
+    declarations of the checked original project. Otherwise use the old way.
+    """
+    from .root_analysis import collect
+    try:
+        data = collect(adapter, root, paths, out, targets=adapter.targets)
+        listed = {(r['module'], tuple(d['key'])) for r in data.index() for d in r['declarations']}
+        if listed == {(r['module'], tuple(d['key'])) for r in index for d in r['declarations']}:
+            return data
+        reason = 'its declarations differ from the checked original project'
+    except (ValueError, CommandFailed) as error:
+        reason = str(error)
+    atomic(out/'root-analysis-skipped.json', dict(reason=reason))
+    return None
+
+
 def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fast_report=False):
     from .adapter import adapter_for, target_spec, challenge_modules
     from .__main__ import target_owners
@@ -190,6 +209,8 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     adapter.targets = list(dict.fromkeys([*targets, *pipeline.keep_names]))
     threshold=getattr(pipeline.args,'stream_threshold',64)
     mode='import' if len(live_index)<=threshold and not pipeline.keep_names else 'stream'
+    if root_data is None:
+        root_data = read_roots(adapter, root, live_paths, live_index, out)
     if root_data is not None:
         mode = 'root-compiled'
         reach = root_data.cone(sorted(live_paths), adapter.targets)
@@ -315,26 +336,6 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     return out
 
 
-def subtraction_replay(pipeline, root, modules, selected, out, label, mapping):
-    helper = Path(__file__).with_name('FilteredReplay.lean')
-    request = out/(label+'-request.json'); output = out/(label+'-output.json')
-    keys = sorted({k for e in selected for k in e.keys}, key=repr)
-    names={n for c in mapping['commands'] for n in c['anchors']}
-    anchors={tuple(r['key']) for r in mapping['records'] if r['name'] in names}
-    atomic(request, dict(modules=sorted(modules), removed=[list(k) for k in keys],
-                         source_anchors=[list(k) for k in sorted(anchors,key=repr)]))
-    receipt = pipeline.runner.run('compiled-subtraction-replay',
-              ['lake','env','lean','--run',str(helper),str(request),str(output)],root)
-    value = load(output)
-    if not value.get('passed') or not value.get('planning_only'):
-        raise ValueError('compiled subtraction replay did not pass')
-    binding = dict(receipt=receipt, helper_sha256=sha(helper), request_sha256=sha(request),
-                   output_sha256=sha(output), declarations=len(value['declarations']),
-                   planning_only=True, replaces_no_final_gate=True)
-    atomic(out/(label+'-receipt.json'), binding)
-    return binding
-
-
 def check_trial_inventory(row, optional, runner, candidate, audit):
     """Only an optional extension may roll back to a verified selection."""
     started = time.monotonic()
@@ -440,7 +441,6 @@ def execute(pipeline, baseline, analysis, out):
     universe = set(plan['command_ids']); edges = [*refs['references'],*extra]
     validate_selection(mapping, universe, only, cuts)
     selected = edits_for(mapping, universe)
-    subtraction = subtraction_replay(pipeline,root,modules,selected,out,'initial-subtraction',mapping)
     candidate = out/'candidate'
     clone_baseline(root,candidate,runner,root/plan['packages_dir'],isolate_shared=True)
     candidate_paths = {m:candidate/p.relative_to(root) for m,p in paths.items()}
@@ -589,8 +589,6 @@ def execute(pipeline, baseline, analysis, out):
     expected_source.update(config_edits)
     if manifest(candidate)!=expected_source:
         raise ValueError('merged candidate source differs from the exact frozen edit/config plan')
-    if accepted!=universe:
-        subtraction=subtraction_replay(pipeline,root,modules,selected,out,'final-subtraction',mapping)
     expected=inventory_expected
     if expected!=freeze(before,all_edits,mapping,dependencies):
         raise ValueError('final inventory plan was not frozen before its successful build')
@@ -622,7 +620,7 @@ def execute(pipeline, baseline, analysis, out):
             explicit_before=import_batch['explicit_before'],explicit_after=import_batch['explicit_after'],
             plan_sha256=sha(out/'import-plan.json'))
     atomic(out/'batch-recovery.json',batch_stats)
-    gate.update(merged_strategy=dict(planning_only_subtraction=subtraction,source_rebuilds=len(trials),
+    gate.update(merged_strategy=dict(source_rebuilds=len(trials),
                 failure_aware_batching=batch_stats,
                 generated_inventory_passed=True,source_plan_sha256=tree_sha(expected_source)),emitted_artifacts=dict(passed=True,before_gate=True,
                 modules=len(artifacts['modules']),sha256=sha(out/'emitted-artifacts.json')))
@@ -655,7 +653,7 @@ def execute(pipeline, baseline, analysis, out):
                           intermediate_scopes='source accounting only; one final candidate is gated')
     atomic(out/'size.json',size)
     prov=load(out/'provenance.json');prov.update(generated_inventory_audit=audit,
-              compiled_subtraction=subtraction,source_build_trials=trials)
+              source_build_trials=trials)
     atomic(out/'provenance.json',prov)
     if getattr(pipeline.args,'emit_patches',None):
         from .compiled_cache import save as save_compiled_inventory
@@ -677,7 +675,7 @@ def execute(pipeline, baseline, analysis, out):
 
 
 def write_review(pipeline, analysis, *, baseline_verified, empty_cleanup=False, empty_imports=None):
-    """No source edit/rebuild/subtraction replay/stock gate in --fast mode."""
+    """No source edit/rebuild/stock gate in --fast mode."""
     mapping=load(analysis/'mapping.json.gz'); plan=load(analysis/'plan.json')
     root=Path(plan['root']); ids=set(plan['command_ids']);rows=[]
     from .core import metrics

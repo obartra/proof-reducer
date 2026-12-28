@@ -93,7 +93,7 @@ and reads only local compiled records for other surviving-command dependencies;
 larger projects stream the cone (`--stream-threshold`, default 64 root modules).
 
 `report --fast` uses the compiled/source analysis without a baseline build,
-dependency-cache fetch, source deletion, subtraction replay or candidate gate.
+dependency-cache fetch, source deletion or candidate gate.
 It requires local compiled data, reports candidates rather than accepted
 removals, and does not authenticate whether those artifacts are fresh. Precision
 must be measured against gated results, including the original path's bounded
