@@ -94,12 +94,12 @@ def local_compiled_edges(adapter, root, index, mapping, out):
               modules=len(modules),external_data_read=False)
 
 
-def candidate_ids(mapping, references, extra_edges=()):
+def candidate_ids(mapping, references, extra_edges=(), conditional=()):
     eligible = {c['id'] for c in mapping['commands'] if c['bucket'] == 'deletable'
                 and c['records'] and not c['cone_keys']}
     edges = [*references['references'], *extra_edges]
-    classes = fixed_point(eligible, edges)
-    return {cid for cid, value in classes.items() if value == 'A'}, edges
+    from .registrations import removable
+    return removable(mapping, eligible, edges, set(conditional)), edges
 
 
 def edits_for(mapping, ids):
@@ -221,6 +221,10 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     from . import wrappers
     wrapper_ids = wrappers.potential(mapping, live_sources)
     wanted.update(wrapper_ids)
+    from . import registrations
+    registrations.adopt_derived(mapping, live_sources)
+    registration_ids = registrations.potential(mapping)
+    wanted.update(registration_ids)
     wanted.update(e['consumer'] for e in refs['references'] if
                   e['kind']=='unresolved_lexical_reference' and e['consumer'] is not None)
     from . import mutual
@@ -237,6 +241,8 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     if set(syntax)!=wanted:raise ValueError('merged parser command coverage differs')
     wrapper_result = wrappers.promote(mapping, live_sources, syntax, wrapper_ids)
     compiler_attributes = promote_decorated(mapping, live_sources, syntax, decorated_ids)
+    done = {c['id'] for c in mapping['commands'] if c['bucket'] == 'deletable'}
+    conditional, registered = registrations.promote(mapping, live_sources, syntax, registration_ids - done)
     refs=graph(mapping,live_sources,live_paths,root,runner=runner,
         imports={r['module']:r['imports'] for r in live_index},generation_guard=False,syntax=syntax)
     if root_data is not None:
@@ -250,7 +256,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         local_receipt=None
     else:
         extra,local_receipt=local_compiled_edges(adapter,root,live_index,mapping,out)
-    ids, edges = candidate_ids(mapping, refs, extra)
+    ids, edges = candidate_ids(mapping, refs, extra, conditional)
     unparsed={cid for cid in ids if not syntax[cid]['parsed']}
     if unparsed:
         ids=closed_removals(ids-unparsed,ids,edges)
@@ -291,7 +297,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            owners=owners, challenges=sorted(challenges), config=config, packages_dir=str(packages), closure=sorted(closure),
            module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
            command_ids=sorted(ids), module_guards=guards, compiled_reference_edges=len(extra),
-           compiler_attributes=compiler_attributes, wrappers=wrapper_result,
+           compiler_attributes=compiler_attributes, wrappers=wrapper_result, registrations=registered,
            only=only, category_policy=CATEGORY_POLICY,
            category_counts=counts(mapping, ids), mapped_category_counts=counts(mapping),
            category_scope='authenticated mapped source commands; counts do not inventory unmapped examples or diagnostic commands',

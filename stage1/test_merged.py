@@ -682,7 +682,7 @@ class MergedTests(unittest.TestCase):
             value=graph(mapping,dict(M=text),dict(M=root/'M.lean'),root)
             self.assertEqual(value['classes']['A']['commands'],1)
             # Unknown macro/elaboration spelling is still a surviving anchor.
-            value=graph(mapping,dict(M=text+b'macro_use go\n'),dict(M=root/'M.lean'),root)
+            value=graph(mapping,dict(M=text+b'macro_use (x).go\n'),dict(M=root/'M.lean'),root)
             self.assertEqual(value['classes']['C']['commands'],1)
             # A forged enclosing-owner name does not authorize a binder exemption.
             next(iter(raw['references'].values()))['definition'][4]='different'

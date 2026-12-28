@@ -52,6 +52,23 @@ def named_family(key, anchors):
                 family=str(name[len(parent)]), private_copy=public != key)
 
 
+def nested_equation(key, anchors):
+    """Resolve an equation lemma of a function that Lean generated for a type.
+
+    Lean creates these lemmas only when a proof first needs them. Removing one
+    proof can make another create its own, such as `Foo.ctorIdx.eq_1` for the
+    structure `Foo`. named_family covers `Foo.eq_1`, one level up. The identity
+    audit still requires Lean's kernel to check that the helper is a proposition.
+    """
+    if key in anchors or not isinstance(key[-1], str) or not DEPENDENCY_FAMILY.fullmatch(key[-1]):
+        return None
+    parent = next((key[:n] for n in range(len(key) - 1, 0, -1) if key[:n] in anchors), None)
+    if parent is None:
+        return None
+    return dict(key=list(key), source_key=list(parent), command_id=anchors[parent][0],
+                family=str(key[-1]), private_copy=False)
+
+
 SPLITTER = re.compile(r"_sparseCasesOn_\d+")
 
 
@@ -253,7 +270,16 @@ def check(baseline, candidate, selected, expected):
             return None
         if key in known:
             return known[key]
-        return named_family(key, anchors)
+        info = named_family(key, anchors)
+        if info is None and key in theorems:
+            info = nested_equation(key, anchors)
+        return info
+    # Equation lemmas are theorems in every module, before and after the change.
+    kinds_of = defaultdict(set)
+    for declarations in (*before.values(), *after.values()):
+        for key, (_, theorem) in declarations.items():
+            kinds_of[key].add(theorem is True)
+    theorems = {key for key, flags in kinds_of.items() if flags == {True}}
     wanted_modules = set(before) - whole
     if set(after) != wanted_modules:
         raise ValueError("candidate compiled inventory has unexpected modules")

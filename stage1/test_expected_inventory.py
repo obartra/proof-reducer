@@ -235,6 +235,25 @@ class GeneratedAudit(unittest.TestCase):
         self.assertEqual({x['command_id'] for x in receipt['generated_changes']}, {0})
         self.assertEqual(before[0]['declarations'][0], after[0]['declarations'][0])
 
+    def test_equation_lemma_of_a_generated_function_may_appear(self):
+        # Removing one proof made another create `RamanujanTau.ctorIdx.eq_1`.
+        from .generated_inventory import prepare, check
+        before, selected, mapping = fixture()
+        selected = [Edit('Base', 6, 10, (('proof',),))]
+        expected = prepare(before, selected, mapping)
+        for key, theorem, accepted in ((['foo', 'ctorIdx', 'eq_1'], True, True), (['foo', 'ctorIdx', 'eq_1'], False, False),
+                                       (['foo', 'ctorIdx', 'other'], True, False), (['bar', 'ctorIdx', 'eq_1'], True, False)):
+            after = deepcopy(before)
+            after[0]['declarations'].pop()
+            after[0]['declarations'].append(dict(key=key, name='.'.join(key), canonical_module='Base', theorem=theorem))
+            with self.subTest(key=key, theorem=theorem):
+                if accepted:
+                    change, = check(before, after, selected, expected)['generated_changes']
+                    self.assertEqual((change['kind'], change['source_key']), ('appearance', ['foo']))
+                else:
+                    with self.assertRaisesRegex(ValueError, 'inventory differs'):
+                        check(before, after, selected, expected)
+
     def test_unplanned_source_and_unknown_changes_fail(self):
         from .generated_inventory import prepare, check
         before, selected, mapping = fixture()

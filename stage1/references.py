@@ -380,6 +380,23 @@ def observed_barriers(previous):
     return list(result.values())
 
 
+SCOPE = re.compile(r"(?m)^[ \t]*(?:(?:local|scoped)[ \t]+)?(namespace|open|export)\b([^\n]*(?:\n[ \t]+[^\n]*)*)")
+
+
+def opened_namespaces(data):
+    """Every namespace part that a file opens, and those it exports to its importers."""
+    masked = remove_lean_comments(data.decode(), mask_strings=True)
+    # Also match `open Foo in` in the middle of a command.
+    text = re.sub(r"\b(open|export)\b", r"\n\1", masked)
+    opened, exported = set(), set()
+    for match in SCOPE.finditer(text):
+        parts = {p for name in re.findall(IDENT + r"(?:\." + IDENT + r")*", match[2]) for p in name.split(".")}
+        opened |= parts
+        if match[1] == "export":
+            exported |= parts
+    return opened, exported
+
+
 def graph(
     mapping,
     sources,
@@ -427,11 +444,14 @@ def graph(
     for r in mapping["records"]:
         if r["command_id"] in eligible:
             names[r["name"]].add(r["command_id"])
-            short[r["name"].rsplit(".", 1)[-1]].add(r["command_id"])
+            parent, _, last = r["name"].rpartition(".")
+            short[last].add((r["command_id"], parent.rpartition(".")[2]))
             parts = r["name"].split(".")
             for i in range(len(parts)):
                 suffixes[".".join(parts[i:])].add(r["command_id"])
     lists, edges, evidence, unknown = {}, [], {}, []
+    scopes = {m: opened_namespaces(d) for m, d in sources.items()} if lexical_backstop else {}
+    exported = set().union(*(e for _, e in scopes.values()))
     for module, data in sources.items():
         if runner:
             runner.check(root)
@@ -596,10 +616,23 @@ def graph(
         if lexical_backstop:
             # .ilean is elaboration reference data, not a lossless syntax tree.
             # Unrecorded spelling in a macro/hint must never masquerade as A.
-            for value, start, end in tokens(data):
-                producers = (
-                    suffixes.get(value, ()) if "." in value else short.get(value, ())
-                )
+            file_tokens = tokens(data)
+            opened = scopes[module][0] | exported
+            for k, (value, start, end) in enumerate(file_tokens):
+                if "." in value:
+                    producers = suffixes.get(value, ())
+                elif value in short:
+                    # A bare name means `Foo.name` only where Foo is open. Keep
+                    # every match after a dot or before `:=`, as in `(f x).name`
+                    # and `{ name := 0 }`, whose namespace comes from a type.
+                    loose = (k and file_tokens[k - 1][0] == "." or
+                             k + 1 < len(file_tokens) and file_tokens[k + 1][0] == ":=")
+                    owner = commands.get(consumer_at(start, end), {})
+                    inside = opened | {p for a in owner.get("anchors", ()) for p in a.split(".")}
+                    producers = {cid for cid, parent in short[value]
+                                 if loose or not parent or parent in inside}
+                else:
+                    continue
                 if imports is not None:
                     producers = [
                         p for p in producers if set(commands[p]["aliases"]) & visible
