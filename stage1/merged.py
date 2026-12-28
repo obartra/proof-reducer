@@ -300,6 +300,13 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     extra.extend(group_edges)
     guards = module_guards(mapping, live_sources)
     ids = preserve_exports(ids, ids, [*edges, *group_edges], guards)
+    optional = set()
+    if profile == 'extract' and not only and conditional:
+        # Nothing shows whether a proof uses these silently. A build can tell.
+        more, _ = candidate_ids(mapping, refs, extra, (), lines)
+        more = closed_removals(more - unparsed, more, edges)
+        more, _ = mutual.protect(blocks, outer, more, edges)
+        optional = preserve_exports(more, more, [*edges, *group_edges], guards) - ids
     by_id = {c['id']: c for c in mapping['commands']}
     for row in review:
         c = by_id[row['command_id']]
@@ -325,7 +332,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            paths={m:p.relative_to(root).as_posix() for m,p in paths.items()},
            owners=owners, challenges=sorted(challenges), config=config, packages_dir=str(packages), closure=sorted(closure),
            module_edits=[asdict(e) for e in module_edits], edits=[asdict(e) for e in selected],
-           command_ids=sorted(ids), module_guards=guards, compiled_reference_edges=len(extra),
+           command_ids=sorted(ids), optional_ids=sorted(optional), module_guards=guards, compiled_reference_edges=len(extra),
            compiler_attributes=compiler_attributes, wrappers=wrapper_result, registrations=registered,
            only=only, category_policy=CATEGORY_POLICY,
            category_counts=counts(mapping, ids), mapped_category_counts=counts(mapping),
@@ -412,6 +419,19 @@ def recover_failed_batches(groups, universe, attempt, ids_for, normalize, refine
     return accepted,stats
 
 
+def read_headers(runner, files, out, label):
+    """Let Lean parse the import lines of these files, without loading anything."""
+    request=out/f'{label}-request.json'; output=out/f'{label}-headers.json'
+    names=[str(p) for p in files.values()]
+    atomic(request,names)
+    runner.run('parse-import-headers',['lake','env','lean','--run',
+        str(Path(__file__).with_name('ImportHeaders.lean')),str(request),str(output)],out/'candidate')
+    rows=load(output)
+    if [r['file'] for r in rows]!=names:
+        raise ValueError('import parser file coverage differs')
+    return {m:original_offsets(row,files[m].read_bytes()) for m,row in zip(files,rows,strict=True)}
+
+
 def execute(pipeline, baseline, analysis, out):
     from .__main__ import clone_baseline, edit_state, report, target_owners
     from .adapter import adapter_for
@@ -476,8 +496,32 @@ def execute(pipeline, baseline, analysis, out):
                           for r in trusted.get('kernel_replay',[]))*1.5 + 120)
     import_edits=[]; import_batch=None
     from .build_recovery import build_errors, recover, import_graph, restoration_rows, restoration_markdown
+    # A patch must apply on its own, so patches keep to the proposed removals.
+    optional = set() if getattr(pipeline.args,'emit_patches',None) else set(plan.get('optional_ids', ()))
+    everything = universe | optional
     def normalize(ids):
-        return preserve_exports(ids, universe, edges, plan.get('module_guards', ()))
+        return preserve_exports(ids, everything, edges, plan.get('module_guards', ()))
+
+    from . import empty_files
+    headers, movable = {}, {}
+    if not only and make_library and plan.get('profile','extract')=='extract' and not getattr(pipeline.args,'trim_imports',False):
+        from .adapter import solution_modules
+        fixed = {*plan['owners'].values(), *solution_modules(root, pipeline.args.target), *empty_files.roots(adapter.resolved_config),
+                 *(m for r in index if r['module'] in challenges for m in r['imports'])}
+        movable = {m: rows for m, rows in empty_files.candidates(mapping, modules - fixed).items()
+                   if all(c['id'] in everything for c in rows)}
+    if movable:
+        try:
+            headers = read_headers(runner, {m:root/plan['paths'][m] for m in sorted(modules)}, out, 'original-import')
+        except CommandFailed as exc:
+            if exc.receipt['exit_code'] < 0: raise
+            headers, movable = {}, {}
+        movable = {m: rows for m, rows in movable.items() if m in empty_files.simple(headers)}
+    def edits_with_files(ids):
+        """Commands to cut, files left empty by that, and imports to reconnect."""
+        whole, moves = empty_files.plan(movable, ids, sources, headers, index)
+        gone = {e.module for e in whole}
+        return [*cuts,*whole], [e for e in edits_for(mapping,ids) if e.module not in gone], moves
 
     def attempt(ids, optional=False):
         nonlocal builds,inventory_expected
@@ -487,12 +531,13 @@ def execute(pipeline, baseline, analysis, out):
             raise BudgetExceeded('merged final kernel gate reserve reached')
         started=time.monotonic(); row=dict(number=len(trials)+1,command_ids=sorted(ids),passed=False)
         try:
-            es = [*cuts,*edits_for(mapping,ids)]
+            files, commands, moves = edits_with_files(ids)
+            es = [*files,*commands]
             expected = freeze(before,es,mapping,dependencies)
             atomic(out/'evidence'/f'inventory-plan-{len(trials)+1:04d}.json',expected)
             atomic(out/'checkpoint.json',dict(complete=False,phase='source-build',rebuild=len(trials)+1,
                    command_ids=sorted(ids),last_verified_result=str(baseline/'result')))
-            edit_state(candidate,candidate_paths,sources,[*es,*import_edits],out/'held')
+            edit_state(candidate,candidate_paths,sources,[*es,*moves,*import_edits],out/'held')
             _,current,_,_=adapter.discover(candidate)
             # Optional builds already have a tighter outer deadline. Keep its
             # name so only that deadline can end refinement normally.
@@ -523,7 +568,12 @@ def execute(pipeline, baseline, analysis, out):
     batch_stats=dict(avoided_identical_parent_rebuilds=0,passing_batches=0,
                      refined_failed_leaves=0)
     reasons = {}
-    if not attempt(accepted):
+    # With only a few doubtful lemmas, try everything at once first.
+    bold = 0 < len(optional) <= 10 and attempt(everything)
+    if bold:
+        accepted = everything
+        batch_stats['optional'] = dict(tried=len(optional), builds=1, removed=len(optional))
+    elif not attempt(accepted):
         from .leanlean_tokens import remove_lean_comments
         from .sweep import leaves_first
         commands = [c for c in mapping['commands'] if c['id'] in universe]
@@ -555,20 +605,19 @@ def execute(pipeline, baseline, analysis, out):
         for e in edits_for(mapping,universe-accepted):
             restored[e] = reasons[owners_by_span[e.module,e.start,e.end]]
         ensure_final_build(trials, accepted, attempt)
-    selected=edits_for(mapping,accepted);all_edits=[*cuts,*selected]
+    if optional and not bold:
+        from .build_recovery import try_optional
+        baseline_seconds = pipeline.checkpoint['passes']['baseline']['wall_seconds']
+        accepted, tried = try_optional(mapping['commands'], optional, accepted, normalize, trials, attempt,
+            seconds=max(300., .1*baseline_seconds), gate_seconds=max(reserve, baseline_seconds), runner=runner)
+        batch_stats['optional'] = tried
     validate_selection(mapping, accepted, only, cuts)
+    cuts, selected, import_edits = edits_with_files(accepted)
+    all_edits=[*cuts,*selected]
     if getattr(pipeline.args,'trim_imports',False):
         from .import_trim import plan_batch, verify_batch
-        files={m:str(candidate_paths[m]) for m in sorted(modules)}
-        request=out/'import-request.json'; output=out/'import-headers.json'
-        atomic(request,list(files.values()))
-        inputs={m:candidate_paths[m].read_bytes() for m in files}
-        runner.run('parse-import-headers',['lake','env','lean','--run',
-            str(Path(__file__).with_name('ImportHeaders.lean')),str(request),str(output)],candidate)
-        rows=load(output)
-        if [r['file'] for r in rows]!=list(files.values()):
-            raise ValueError('import parser file coverage differs')
-        headers={m:original_offsets(row,inputs[m]) for m,row in zip(files,rows,strict=True)}
+        inputs={m:candidate_paths[m].read_bytes() for m in sorted(modules)}
+        headers=read_headers(runner,{m:candidate_paths[m] for m in inputs},out,'import')
         by_module=defaultdict(list)
         for edit in selected:by_module[edit.module].append(edit)
         for m,h in headers.items():

@@ -176,6 +176,42 @@ def last_failure(trials, i):
                 if not t['passed'] and i in t['command_ids'])
 
 
+def try_optional(commands, optional, accepted, normalize, trials, attempt, *, seconds, gate_seconds, runner):
+    """Try removals that nothing can confirm, and put back what the build misses.
+
+    Halve a group that fails until the needed ones are alone. Stop when the
+    builds have taken `seconds` in all, because each finds only a few lines.
+    """
+    from .merged import ensure_final_build
+    order = [c['id'] for c in sorted(commands, key=lambda c: (c['path'], c['start'])) if c['id'] in optional]
+    failed = [set(t['command_ids']) for t in trials if not t['passed']]
+    stats = dict(tried=len(order), builds=0, removed=0, wall_seconds=0)
+    slowest = max(t['wall_seconds'] for t in trials if t['passed'])
+    groups, stopped = [order], False
+    while groups and not stopped:
+        group = groups.pop()
+        trial = normalize(accepted | set(group))
+        if not accepted < trial:
+            continue
+        if trial not in failed:
+            if stats['wall_seconds'] + slowest > seconds:
+                break
+            stats['builds'] += 1
+            result = refine_with_budget(runner, trials, gate_seconds, False, lambda: attempt(trial, optional=True))
+            stats['wall_seconds'] += trials[-1]['wall_seconds']
+            if result:
+                accepted = trial
+                continue
+            stopped = result is None
+            failed.append(trial)
+        if len(group) > 1:
+            middle = len(group) // 2
+            groups += [group[middle:], group[:middle]]
+    stats['removed'] = len(accepted & set(order))
+    ensure_final_build(trials, accepted, attempt)
+    return accepted, stats
+
+
 def restoration_rows(commands, accepted, reasons):
     return [dict(command_id=c['id'], path=c['path'], names=c['anchors'],
                  status='removed after retry' if c['id'] in accepted else 'kept',

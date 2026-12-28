@@ -22,6 +22,7 @@ class Edit:
     end: int
     keys: tuple
     whole: bool = False
+    text: str = ""  # What to write instead. Only import lines use it.
 
 
 def import_closure(index, roots):
@@ -202,10 +203,15 @@ def original_offsets(value, data):
 
 
 def overlay(original, edits):
+    edits = list(edits)
+    spans = [(a, b, b"") for a, b in deletion_ranges(original, [e for e in edits if not e.text])]
+    spans += [(e.start, e.end, e.text.encode()) for e in edits if e.text]
     pieces = []
     cursor = 0
-    for start, end in deletion_ranges(original, edits):
-        pieces.append(original[cursor:start])
+    for start, end, text in sorted(spans):
+        if not cursor <= start < end <= len(original):
+            raise ValueError("overlapping source edits")
+        pieces += [original[cursor:start], text]
         cursor = end
     pieces.append(original[cursor:])
     return b"".join(pieces)
