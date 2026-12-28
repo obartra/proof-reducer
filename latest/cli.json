@@ -1,5 +1,5 @@
 {
-  "version": "v0.8.1",
+  "version": "v0.9.0",
   "program": "proof-reducer",
   "commands": {
     "trim": {
@@ -14,7 +14,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
         "required": true,
         "repeatable": true,
         "type": "string",
@@ -103,7 +103,7 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "up to 4, depending on cores and memory",
+        "default_text": "one for each core with 4 GiB of memory",
         "minimum": 1,
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --jobs 2"
       },
@@ -116,9 +116,8 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "65% of the machine’s memory, up to 36",
+        "default_text": "80% of the machine’s memory",
         "minimum": 1,
-        "maximum": 36,
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --memory-gib 2"
       },
       "--max-seconds": {
@@ -156,6 +155,18 @@
         "value": "N",
         "minimum": 1,
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000"
+      },
+      "--min-free-gib": {
+        "description": "How much disk space to leave free, in GiB. The run stops before it uses more.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 5,
+        "requires": [],
+        "conflicts": [],
+        "value": "N",
+        "minimum": 5,
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --min-free-gib 5"
       },
       "--max-run-bytes": {
         "description": "Stop if free disk space drops by more than this many bytes. Files written by other programs count too.",
@@ -346,7 +357,7 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
         "required": true,
         "repeatable": true,
         "type": "string",
@@ -483,7 +494,7 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "up to 4, depending on cores and memory",
+        "default_text": "one for each core with 4 GiB of memory",
         "minimum": 1,
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --jobs 2"
       },
@@ -496,9 +507,8 @@
         "requires": [],
         "conflicts": [],
         "value": "N",
-        "default_text": "65% of the machine’s memory, up to 36",
+        "default_text": "80% of the machine’s memory",
         "minimum": 1,
-        "maximum": 36,
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --memory-gib 2"
       },
       "--max-seconds": {
@@ -536,6 +546,18 @@
         "value": "N",
         "minimum": 1,
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000"
+      },
+      "--min-free-gib": {
+        "description": "How much disk space to leave free, in GiB. The run stops before it uses more.",
+        "required": false,
+        "repeatable": false,
+        "type": "integer",
+        "default": 5,
+        "requires": [],
+        "conflicts": [],
+        "value": "N",
+        "minimum": 5,
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --min-free-gib 5"
       },
       "--max-run-bytes": {
         "description": "Stop if free disk space drops by more than this many bytes. Files written by other programs count too.",
@@ -780,5 +802,5 @@
   ],
   "artifact_version": 1,
   "evidence_revision": "b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671",
-  "source": "https://github.com/obartra/proof-reducer/blob/v0.8.1/stage1/v01.py"
+  "source": "https://github.com/obartra/proof-reducer/blob/v0.9.0/stage1/v01.py"
 }

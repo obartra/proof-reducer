@@ -1,4 +1,4 @@
-# proof-reducer v0.8.1
+# proof-reducer v0.9.0
 
 Source: https://obartra.github.io/proof-reducer/index.md
 
@@ -73,12 +73,12 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 
 ## Install in a virtual environment
 
-In the parent directory of your Lean project, install [v0.8.1](https://github.com/obartra/proof-reducer/releases/tag/v0.8.1). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+In the parent directory of your Lean project, install [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --depth 1 --branch v0.8.1 https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch v0.9.0 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -635,7 +635,7 @@ Required
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
 
 Required
 
@@ -705,7 +705,7 @@ Continue a run that stopped. Repeat the original command and add this option.
 
 How many jobs to run at once. Use fewer to leave room for other work or to save memory.
 
-Default: up to 4, depending on cores and memory
+Default: one for each core with 4 GiB of memory
 
 ### --memory-gib
 
@@ -713,7 +713,15 @@ Default: up to 4, depending on cores and memory
 
 How much memory the run may use, in GiB. The run stops if it needs more.
 
-Default: 65% of the machine’s memory, up to 36
+Default: 80% of the machine’s memory
+
+### --min-free-gib
+
+`N`
+
+How much disk space to leave free, in GiB. The run stops before it uses more.
+
+Default: 5
 
 ### --max-seconds
 
@@ -886,7 +894,7 @@ Required
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
 
 Required
 
@@ -950,7 +958,7 @@ Can’t be used with [--slow](https://obartra.github.io/proof-reducer/reference/
 
 How many jobs to run at once. Use fewer to leave room for other work or to save memory.
 
-Default: up to 4, depending on cores and memory
+Default: one for each core with 4 GiB of memory
 
 ### --memory-gib
 
@@ -958,7 +966,15 @@ Default: up to 4, depending on cores and memory
 
 How much memory the run may use, in GiB. The run stops if it needs more.
 
-Default: 65% of the machine’s memory, up to 36
+Default: 80% of the machine’s memory
+
+### --min-free-gib
+
+`N`
+
+How much disk space to leave free, in GiB. The run stops before it uses more.
+
+Default: 5
 
 ### --max-seconds
 
@@ -1820,7 +1836,11 @@ Source: https://obartra.github.io/proof-reducer/project/changelog/index.md
 
 # Changelog
 
-Current release · [v0.8.1](https://github.com/obartra/proof-reducer/releases/tag/v0.8.1) · [Full changelog ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/CHANGELOG.md)
+Current release · [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.9.0](https://github.com/obartra/proof-reducer/tree/v0.9.0)
+
+2026-12-28 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0)
 
 ## [v0.8.1](https://github.com/obartra/proof-reducer/tree/v0.8.1)
 

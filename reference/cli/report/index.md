@@ -58,7 +58,7 @@ Required
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
 
 Required
 
@@ -122,7 +122,7 @@ Can’t be used with [--slow](https://obartra.github.io/proof-reducer/reference/
 
 How many jobs to run at once. Use fewer to leave room for other work or to save memory.
 
-Default: up to 4, depending on cores and memory
+Default: one for each core with 4 GiB of memory
 
 ### --memory-gib
 
@@ -130,7 +130,15 @@ Default: up to 4, depending on cores and memory
 
 How much memory the run may use, in GiB. The run stops if it needs more.
 
-Default: 65% of the machine’s memory, up to 36
+Default: 80% of the machine’s memory
+
+### --min-free-gib
+
+`N`
+
+How much disk space to leave free, in GiB. The run stops before it uses more.
+
+Default: 5
 
 ### --max-seconds
 

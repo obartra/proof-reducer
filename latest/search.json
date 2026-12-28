@@ -43,7 +43,7 @@
   },
   {
     "title": "Install in a virtual environment",
-    "text": "In the parent directory of your Lean project, install v0.8.1. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
+    "text": "In the parent directory of your Lean project, install v0.9.0. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
     "url": "/proof-reducer/latest/docs/#install-in-a-virtual-environment",
     "group": "Quickstart"
   },
@@ -451,7 +451,7 @@
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --trim-imports",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declaratio",
     "url": "/proof-reducer/latest/reference/cli/trim/#what-to-keep",
     "group": "trim"
   },
@@ -469,7 +469,7 @@
   },
   {
     "title": "Speed and limits",
-    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: up to 4, depending on cores and memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 65% of the machine’s memory, up to 36 Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result. Default: 43,200 (12 hours) Time limit for",
+    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 80% of the machine’s memory How much disk space to leave free, in GiB. The run stops before it uses more. Default: 5 Time limit for the whole run, in seconds. If time runs short, som",
     "url": "/proof-reducer/latest/reference/cli/trim/#speed-and-limits",
     "group": "trim"
   },
@@ -499,7 +499,7 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
     "url": "/proof-reducer/latest/reference/cli/trim/#target",
     "group": "trim"
   },
@@ -561,6 +561,12 @@
     "title": "--memory-gib",
     "text": "How much memory the run may use, in GiB. The run stops if it needs more.",
     "url": "/proof-reducer/latest/reference/cli/trim/#memory-gib",
+    "group": "trim"
+  },
+  {
+    "title": "--min-free-gib",
+    "text": "How much disk space to leave free, in GiB. The run stops before it uses more.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#min-free-gib",
     "group": "trim"
   },
   {
@@ -673,7 +679,7 @@
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --aggressive",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declaratio",
     "url": "/proof-reducer/latest/reference/cli/report/#what-to-keep",
     "group": "report"
   },
@@ -691,7 +697,7 @@
   },
   {
     "title": "Speed and limits",
-    "text": "Skip the build and read the files that your last lake build left. This takes seconds or minutes, but the list may be out of date if you changed the code since. Can’t be used with --slow or --baseline-from or --lake-update How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: up to 4, depending on cores and memory How much memory the run may use, in GiB. T",
+    "text": "Skip the build and read the files that your last lake build left. This takes seconds or minutes, but the list may be out of date if you changed the code since. Can’t be used with --slow or --baseline-from or --lake-update How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. T",
     "url": "/proof-reducer/latest/reference/cli/report/#speed-and-limits",
     "group": "report"
   },
@@ -721,7 +727,7 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
     "url": "/proof-reducer/latest/reference/cli/report/#target",
     "group": "report"
   },
@@ -777,6 +783,12 @@
     "title": "--memory-gib",
     "text": "How much memory the run may use, in GiB. The run stops if it needs more.",
     "url": "/proof-reducer/latest/reference/cli/report/#memory-gib",
+    "group": "report"
+  },
+  {
+    "title": "--min-free-gib",
+    "text": "How much disk space to leave free, in GiB. The run stops before it uses more.",
+    "url": "/proof-reducer/latest/reference/cli/report/#min-free-gib",
     "group": "report"
   },
   {
@@ -1453,9 +1465,15 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.8.1 · Full changelog ↗",
+    "text": "Current release · v0.9.0 · All releases ↗",
     "url": "/proof-reducer/latest/project/changelog/",
     "group": "Project"
+  },
+  {
+    "title": "v0.9.0",
+    "text": "2026-12-28 · Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-9-0",
+    "group": "Changelog"
   },
   {
     "title": "v0.8.1",
