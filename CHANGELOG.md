@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.1
 
 - Fixed a false rejection after removing a proof that unfolds a definition from a dependency such as Mathlib. Lean stores equation lemmas for that definition, such as `Polynomial.cauchyBound.eq_1`, in the module that used it, and they disappear with the proof. The inventory check now accepts this under the same conditions as `congr_simp` helpers: a pinned dependency must define the parent, and Lean must confirm the lemma in the original project.
 - Fixed a false rejection in the final audit after removing a proof that unfolds a definition by cases. Lean stores a private matcher splitter, such as `word.match_1.splitter`, in the module that unfolded it. It can now disappear, or move to another module, if Lean confirms that only proofs refer to it.
