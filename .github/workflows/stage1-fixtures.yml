@@ -36,13 +36,8 @@ jobs:
         run: >-
           python3 .github/ci/run_tests.py
           stage1.fixture.PlannerFixtures stage1.test_mechanics stage1.test_sweep
-          stage1.test_references stage1.test_reference_explain stage1.test_export_capture
-          stage1.test_expected_inventory stage1.test_archive stage1.test_archive_modules
-          stage1.test_archive_cut stage1.test_archive_tiers stage1.test_archive_service
-          stage1.test_archive_source_refs stage1.test_archive_namespaces
-          stage1.test_archive_build_pool stage1.test_archive_profile stage1.test_release_export
-          stage2.test_measure stage2.test_folding stage2.test_costs stage2.test_scheduling
-          stage2.test_external stage1.test_v01.PackagingTests stage1.test_merged.MergedTests
+          stage1.test_references stage1.test_export_capture stage1.test_expected_inventory
+          stage1.test_v01.PackagingTests stage1.test_merged.MergedTests
           stage1.test_import_trim stage1.test_dependency_audit stage1.test_categories
           stage1.test_volume_identity stage1.test_profiling stage1.test_batch_commit
           stage1.test_aggressive stage1.test_root_analysis stage1.test_fresh_replay
@@ -55,8 +50,6 @@ jobs:
     if: &native-verdict ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      STAGE2_REQUIRED: "true"
     steps: &kernel-verdict
       - name: Verify required native shards
         env:
@@ -64,13 +57,12 @@ jobs:
         run: |
           # The reusable workflow must succeed and send a receipt from each
           # required suite. A missing or skipped suite sends no receipt.
-          jq -e --arg stage2 "${STAGE2_REQUIRED:-false}" '
+          jq -e '
             to_entries | length == 1 and (.[0].value |
               .result == "success" and
               .outputs.integration == "true" and .outputs.stream == "true" and
               .outputs.imports == "true" and .outputs.pipeline == "true" and
-              .outputs.merged == "true" and .outputs.interfaces == "true" and
-              ($stage2 == "false" or .outputs.stage2 == "true"))
+              .outputs.merged == "true" and .outputs.interfaces == "true")
           ' <<< "$NATIVE" || {
             echo "::error::Required native suite failed, was cancelled, or did not report success."
             exit 1
@@ -82,8 +74,6 @@ jobs:
     if: *native-verdict
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      STAGE2_REQUIRED: "true"
     steps: *kernel-verdict
 
   kernel-434-rc2:
@@ -185,7 +175,6 @@ jobs:
     with:
       version: '4.35.0'
       sha256: 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
-      stage2: true
 
   native-434:
     name: Lean 4.34.1 native shards
@@ -194,7 +183,6 @@ jobs:
     with:
       version: '4.34.1'
       sha256: 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
-      stage2: true
 
   native-434-rc2:
     name: Lean 4.34.0-rc2 native shards

@@ -1,14 +1,6 @@
 Proof Reducer
 Copyright 2026 Oscar Bartra
 
-This distribution contains the Stage 1 and Stage 2 proof reduction tools,
-measurement reports, and sanitized evidence derived from their recorded runs.
-
-stage2/vendor/ProofReducer/Normalize.lean and stage2/vendor/alpha.py originate
-in the earlier Proof Reducer revision ac026f495ec39e641236beb3bb7f59249e8d7194.
-Their source hashes and provenance are recorded in
-stage2/vendor/provenance.json.
-
 Lean, Mathlib, Comparator, project archives, compiled baselines and dependency
 caches are not bundled. Their own licenses and notices apply separately.
 

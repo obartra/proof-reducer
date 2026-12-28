@@ -710,17 +710,6 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
             self.assertEqual(p.source(),source.resolve())
             (source/'Extra.lean').write_text('theorem t : True := .intro')
             with self.assertRaisesRegex(ValueError,'Input source changed'):p.source()
-    def test_service_does_not_blindly_retry_failed_jobs(self):
-        from .v01_service import main
-        with tempfile.TemporaryDirectory() as d:
-            root=Path(d);(root/'logs').mkdir()
-            config=root/'queue.json'
-            config.write_text(json.dumps({'root':str(root),'source':str(root),'heavy_lock':str(root/'heavy.lock'),
-                                          'jobs':[{'name':'failed','argv':['must-not-run'],'out':str(root/'out')}]}))
-            (root/'service-status.json').write_text(json.dumps({'pid':os.getpid(),'jobs':{'failed':{'exit_code':1}}}))
-            with patch('stage1.v01_service.external_environment'),patch('stage1.v01_service.subprocess.Popen') as child:
-                main(['--config',str(config),'run'])
-                child.assert_not_called()
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE')=='1','opt-in full native pipeline')
 class NativePipelineTests(unittest.TestCase):

@@ -12,8 +12,7 @@ dependencies = []
 proof-reducer = "stage1.cli:main"
 
 [tool.setuptools]
-packages = ["stage1", "stage2"]
+packages = ["stage1"]
 
 [tool.setuptools.package-data]
 stage1 = ["*.lean", "*.sh"]
-stage2 = ["*.lean"]

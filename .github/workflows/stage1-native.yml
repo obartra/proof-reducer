@@ -9,9 +9,6 @@ on:
       sha256:
         type: string
         required: true
-      stage2:
-        type: boolean
-        default: false
     outputs:
       integration:
         value: ${{ jobs.fixtures.outputs.integration == 'true' && jobs.fixtures-rest.outputs.integration == 'true' }}
@@ -25,8 +22,6 @@ on:
         value: ${{ jobs.merged.outputs.passed == 'true' && jobs.merged-second.outputs.passed == 'true' && jobs.merged-third.outputs.passed == 'true' }}
       interfaces:
         value: ${{ jobs.interfaces.outputs.passed }}
-      stage2:
-        value: ${{ jobs.interfaces.outputs.stage2 }}
 
 permissions:
   contents: read
@@ -158,7 +153,6 @@ jobs:
     timeout-minutes: 60
     outputs:
       passed: ${{ steps.interfaces.outputs.passed }}
-      stage2: ${{ steps.stage2.outputs.passed }}
     steps:
       - *checkout
       - *setup-lean
@@ -167,9 +161,3 @@ jobs:
         env:
           PROOF_REDUCER_TEST_NATIVE: "1"
         run: python3 .github/ci/run_tests.py --required stage1.test_dependency_audit.NativeDependencyIdentityTests
-      - name: Stage 2 native folding and interface controls
-        id: stage2
-        if: ${{ inputs.stage2 }}
-        env:
-          STAGE2_TEST_NATIVE: "1"
-        run: python3 .github/ci/run_tests.py --required stage2.test_native
