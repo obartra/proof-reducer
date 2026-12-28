@@ -7,7 +7,8 @@ import sys
 import tempfile
 import unittest
 
-from .references import opened_namespaces
+from .core import original_offsets
+from .references import opened_namespaces, tokens, typed_name
 from .registrations import certify, removable
 
 
@@ -41,10 +42,45 @@ class RegistrationTests(unittest.TestCase):
         # Kept code that uses the instance keeps the structure too.
         self.assertEqual(removable(mapping, range(6), [*edges, dict(producer=5, consumer=99)], {1, 3, 4, 5}), set())
 
+    def test_names_whose_namespace_comes_from_a_type(self):
+        for text, expected in ((b'(f x).y', True), (b'{ y := 0 }', True), (b'{ a with y := 0 }', True), (b'where\n  x := 1\n  y := 0', True),
+                               (b'{ x := 1, y := 0 }', True), (b'let y := 0', False), (b'f (y := 0)', False),
+                               (b'have h : 0 < 2 * y := by', False), (b'theorem t : y := h', False), (b'f y', False)):
+            with self.subTest(text=text):
+                found = tokens(text)
+                k = max(i for i, t in enumerate(found) if t[0] == 'y')
+                self.assertEqual(typed_name(text, found, k), expected)
+
+    def test_parser_offsets_with_windows_line_endings(self):
+        raw = 'omit [T] in\r\ntheorem é :\r\n  P := h\r\n-- end'.encode()
+        lean = raw.replace(b'\r\n', b'\n')
+        for word in (b'omit', b'theorem', b'P', b'h\r'):
+            found = lean.index(word.strip(b'\r')) if word != b'h\r' else lean.index(b'h\n')
+            row = original_offsets(dict(id=7, nodes=[dict(kind='x', start=found, end=found + 1)], mutual_members=[[0, len(lean)]]), raw)
+            self.assertEqual(row['nodes'][0]['start'], raw.index(word))
+            self.assertEqual((row['id'], row['mutual_members']), (7, [[0, len(raw)]]))
+        self.assertEqual(original_offsets(dict(start=3), b'a\nbcd'), dict(start=3))
+
     def test_namespaces_that_a_file_opens(self):
-        opened, exported = opened_namespaces(b'namespace A.B\nopen C (x)\n-- open D\ntheorem t : True := by\n  open E in trivial\nexport F (y)\n')
-        self.assertTrue({'A', 'B', 'C', 'E', 'F'} <= opened)
-        self.assertNotIn('D', opened)
+        text = b"""namespace A.B
+open C (x)
+-- open D
+theorem t : True := by
+  open E in trivial
+end A.B
+export F (y)
+section S
+open G
+end S
+namespace H
+end H
+"""
+        opened, exported = opened_namespaces(text)
+        at = lambda word: opened(text.index(word))
+        self.assertEqual(at(b'trivial'), {'A', 'B', 'C', 'E', 'x', 'in', 'trivial'})
+        self.assertFalse({'A', 'B', 'C', 'E'} & at(b'section'))
+        self.assertTrue('G' in at(b'\nend S') and 'G' not in at(b'namespace H'))
+        self.assertIn('F', at(b'\nend H'))
         self.assertTrue('F' in exported and 'A' not in exported)
 
 
@@ -61,8 +97,12 @@ structure Tau where
   n : Nat
   deriving DecidableEq, Repr
 def foo (t : Tau) : Nat := t.n
+variable (z : Nat) in
 @[simp] theorem foo_eq (t : Tau) : foo t = t.n := rfl
 instance : Inhabited Tau := ⟨⟨0⟩⟩
+namespace Tau
+theorem small : True := .intro
+end Tau
 def used (u : Used) : Nat := u.n + 1
 @[simp] theorem used_eq (u : Used) : used u = u.n + 1 := rfl
 @[simp] theorem nat_fact (n : Nat) : n - n = 0 := by omega
@@ -72,8 +112,8 @@ theorem main (u : Used) : used u = u.n + 1 := by simp
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '900'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         text = (root/'out/Fixture.lean').read_text()
-        for name in ('Tau', 'foo'):
-            self.assertNotIn(name, text)
+        self.assertEqual([line for line in text.split('\n') if 'Tau' in line], ['namespace Tau', 'end Tau'])
+        self.assertNotIn('foo', text)
         for name in ('Used', 'used_eq', 'nat_fact', 'main'):
             self.assertIn(name, text)
 

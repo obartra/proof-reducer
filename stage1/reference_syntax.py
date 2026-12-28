@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from .core import original_offsets
 from .runtime import atomic, sha
 
 HELPER = Path(__file__).with_name("ReferenceSyntax.lean")
@@ -83,7 +84,8 @@ def parse_consumers(ctx, mapping, tentative, runner, out):
         commands
     ):
         raise ValueError("parser omitted or duplicated a command")
-    result = {r["id"]: r for r in rows}
+    texts = {c["id"]: c["text"].encode() for c in commands}
+    result = {r["id"]: original_offsets(r, texts[r["id"]]) for r in rows}
     evidence = dict(
         helper_sha256=sha(HELPER),
         request=str(request),
@@ -118,9 +120,11 @@ def load_syntax(evidence, ctx=None, mapping=None):
                 != ctx["sources"][c["module"]][c["start"] : c["end"]]
             ):
                 raise ValueError("parser source differs from immutable baseline")
-    lengths = {c["id"]: len(c["text"].encode()) for c in request["commands"]}
+    texts = {c["id"]: c["text"].encode() for c in request["commands"]}
+    lengths = {i: len(text) for i, text in texts.items()}
     if set(lengths) != {r["id"] for r in rows} or len(rows) != len(lengths):
         raise ValueError("parser command coverage changed")
+    rows = [original_offsets(r, texts[r["id"]]) for r in rows]
     for row in rows:
         for node in row.get("nodes", []):
             if not 0 <= node["start"] <= node["end"] <= lengths[row["id"]]:

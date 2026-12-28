@@ -86,7 +86,7 @@ end
             wanted = wrappers.potential(mapping, sources)
             request = [dict(id=c['id'], text=src.read_bytes()[c['start']:c['end']].decode())
                        for c in commands.values() if c['id'] in wanted]
-            request.append(dict(id=10000, text='include x in theorem other : True := by trivial'))
+            request.append(dict(id=10000, text='attribute [local simp] x in theorem other : True := by trivial'))
             (root / 'input.json').write_text(json.dumps(dict(modules=['Init'], commands=request)))
             subprocess.run(['lean', '--run', str(HELPER.resolve()), 'input.json', 'out.json'],
                            cwd=root, check=True)

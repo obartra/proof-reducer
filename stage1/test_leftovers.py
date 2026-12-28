@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from .leftovers import add, binders, masked, together
+from .references import fixed_point
 
 SOURCE = b'''namespace N
 structure Net (S : Type) where
@@ -43,14 +44,31 @@ class LeftoverTests(unittest.TestCase):
         mapping = dict(edits=[], records=[], commands=[dict(id=i, module='M', aliases=['M'], path='M.lean', start=a, end=b, records=[],
                        cone_keys=[], source_sha256=digest) for i, (a, b) in enumerate(spans)])
         edges, lines = add(mapping, {'M': SOURCE})
-        added = {c['id']: SOURCE[c['start']:c['end']] for c in mapping['commands'] if c['id'] in lines}
-        self.assertEqual(list(added.values()), [b'variable {S : Type} [Inhabited S] (q : Net S)', b'attribute [simp] gone'])
-        first = next(iter(added))
-        # The section ends before `kept`, which has its own S. `include k` keeps the other line.
-        self.assertEqual({e['consumer'] for e in edges if e['producer'] == first}, {first, 1} & {e['consumer'] for e in edges})
+        text = {c['id']: SOURCE[c['start']:c['end']] for c in mapping['commands'] if c['id'] in lines}
+        # `Net` and `gone` are unused. `kept` is used.
+        gone = {i for i, value in fixed_point({0, 1} | lines, edges).items() if value == 'A'}
+        self.assertEqual([text[i] for i in sorted(gone & lines)], [b'variable {S : Type} [Inhabited S] (q : Net S)',
+                                                                  b'attribute [simp] gone', b'section', b'end'])
+        self.assertEqual({text[i] for i in lines - gone}, {b'variable (k : Nat)', b'include k', b'namespace N', b'end N'})
+        # Text that belongs to no command keeps its scope.
+        mapping['commands'] = mapping['commands'][:3]
+        source = SOURCE.replace(b'-- variable (x : Nat)', b'#check (1 : Nat)     ')
+        _, lines = add(mapping, {'M': source})
+        self.assertNotIn(b'section', {source[c['start']:c['end']] for c in mapping['commands'] if c['id'] in lines})
+
+    def test_a_namespace_stays_while_kept_code_opens_it(self):
+        source = b'namespace A.B\ndef x := 1\nend A.B\nopen A in\ndef y := 2\n'
+        spans = [(source.index(b'def x'), source.index(b'end')), (source.index(b'open'), len(source))]
+        mapping = dict(edits=[], records=[], commands=[dict(id=i, module='M', aliases=['M'], path='M.lean', start=a, end=b, records=[],
+                       cone_keys=[], source_sha256='') for i, (a, b) in enumerate(spans)])
+        edges, lines = add(mapping, {'M': source})
+        self.assertEqual(len(lines), 2)
+        removed = lambda eligible: {i for i, value in fixed_point(eligible | lines, edges).items() if value == 'A'}
+        self.assertEqual(removed({0}), {0})
+        self.assertEqual(removed({0, 1}), {0, 1} | lines)
 
     def test_an_attribute_line_needs_all_its_names_gone(self):
-        edges = [dict(producer=0, consumer=9), dict(producer=1, consumer=9)]
+        edges = [dict(producer=0, consumer=9, kind='term'), dict(producer=1, consumer=9, kind='term'), dict(producer=5, consumer=9, kind='open')]
         self.assertEqual(together({0, 9}, edges, {9}), {9})
         self.assertEqual(together({0, 1, 9}, edges, {9}), set())
         self.assertEqual(together({9}, [], {9}), {9})
@@ -63,7 +81,8 @@ class NativeLeftoverTests(unittest.TestCase):
         root = Path(tempfile.mkdtemp(prefix='leftovers-')).resolve(); source = root/'input'; source.mkdir()
         (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN', PIN) + '\n')
         (source/'lakefile.toml').write_text('name = "Fixture"\ndefaultTargets = ["Fixture"]\n[[lean_lib]]\nname = "Fixture"\n')
-        (source/'Fixture.lean').write_text('''structure Gone (S : Type) where
+        (source/'Fixture.lean').write_text('''universe u
+structure Gone (S : Type) where
   n : S
 section
 variable {S : Type} (g : Gone S)
@@ -74,8 +93,15 @@ attribute [simp] goneFact
 def useful (n : Nat) : Nat := n + 1
 theorem useful_eq (n : Nat) : useful n = n + 1 := rfl
 attribute [simp] useful_eq
+namespace Spare
+def spare : Nat := 3
+end Spare
+namespace Opened
+def spare : Nat := 3
+end Opened
 section
 variable (n : Nat) [Inhabited Nat]
+open Opened in
 theorem main : useful n = n + 1 := by simp
 end
 ''')
@@ -83,7 +109,9 @@ end
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '900'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         text = (root/'out/Fixture.lean').read_text()
-        self.assertNotIn('one', text.replace('none', ''))
+        for name in ('one', 'pare', 'universe'):
+            self.assertNotIn(name, text)
+        self.assertEqual((text.count('section'), text.count('namespace Opened')), (1, 1))
         for line in ('attribute [simp] useful_eq', 'variable (n : Nat) [Inhabited Nat]'):
             self.assertIn(line, text)
 

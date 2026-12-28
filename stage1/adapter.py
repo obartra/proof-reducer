@@ -10,7 +10,7 @@ import re
 import shutil
 import tomllib
 
-from .core import read_sources
+from .core import original_offsets, read_sources
 from .runtime import BudgetExceeded, CommandFailed, atomic, sha
 from .stream import build_cone
 
@@ -83,6 +83,24 @@ def comparator_files(project):
         names[:] = sorted(n for n in names if not n.startswith(".") and n != "lake-packages")
         found += [Path(folder)/n for n in sorted(files)
                   if n == "comparator.json" or n.startswith("comparator-") and n.endswith(".json")]
+    return found
+
+
+def solution_modules(project, targets):
+    """Solution modules of the Comparator files whose results are all targets.
+
+    The module may only import the files that prove the results. Without it,
+    the project's own Comparator file would stop working.
+    """
+    found = set()
+    for path in comparator_files(project):
+        try:
+            spec = json.loads(path.read_text())
+            names = {*spec.get("theorem_names", []), *spec.get("definition_names", [])}
+            if names and names <= set(targets) and isinstance(spec["solution_module"], str):
+                found.add(spec["solution_module"])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
     return found
 
 
@@ -331,7 +349,8 @@ class Lean435:
     def inspect(self, root, module, source):
         setup = self.new_path("setup")
         self.run(root, "setup", "setup-file", str(source), output=setup)
-        return self.native(root, "commands", ["commands", str(source), module, str(setup)])[0]
+        rows = self.native(root, "commands", ["commands", str(source), module, str(setup)])[0]
+        return original_offsets(rows, Path(source).read_bytes())
 
     def inspect_targets(self, root, modules, *, cone=False):
         return self.native(root, "cone" if cone else "target-audit", ["analyze"], {

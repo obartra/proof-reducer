@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call
 
-from .adapter import Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage
+from .adapter import Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
 from .runtime import BudgetExceeded, sha
 
 
@@ -133,6 +133,8 @@ class FreshReplayTests(unittest.TestCase):
             write('entries/C/comparator.json', 'not JSON')
             write('.lake/packages/x/comparator.json', dict(challenge_module='X', solution_module='Y', theorem_names=['e']))
             self.assertEqual(challenge_modules(root), {'A.Challenge'})
+            self.assertEqual(solution_modules(root, ['a.b', 'c']), {'A.Solution'})
+            self.assertEqual(solution_modules(root, ['a.b']), set())
             self.assertEqual(named_targets('entries/A/comparator.json', root), ['a.b', 'c'])
             self.assertEqual(named_targets('Name.json', root), ['Name.json'])
             for path in ('entries/C/comparator.json', 'missing/comparator.json'):

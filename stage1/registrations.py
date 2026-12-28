@@ -15,6 +15,7 @@ import re
 
 from .core import Edit
 from .references import fixed_point, tokens
+from .wrappers import nested
 
 POLICY = 'registrations-follow-their-subject-v1'
 # Attributes that only register or describe the declaration itself. Others can
@@ -85,8 +86,14 @@ def certify(c, source, row):
         return None
     nodes = row.get('nodes', [])
     whole = [n for n in nodes if n['kind'] in (COMMAND + 'declaration', 'lemma') and not n.get('in_value')]
-    if len(whole) != 1 or whole[0]['end'] != ts[-1][2] or tokens(raw[:whole[0]['start']]):
+    if len(whole) != 1 or whole[0]['end'] != ts[-1][2]:
         return None
+    first = whole[0]['start']
+    if tokens(raw[:first]):
+        # `omit [Fintype α] in @[simp] theorem ...` is one command too.
+        chain = row.get('wrapper_chain') or []
+        if len(chain) < 2 or chain[-1]['start'] != first or not nested(raw, chain):
+            return None
     depth, attributes, i = 0, [], 0
     spans = sorted({(n['start'], n['end']) for n in nodes if n['kind'] == 'Lean.Parser.Term.attributes'})
     openers = [ts[k][1] for k in range(len(ts) - 1) if ts[k][0] == '@' and ts[k + 1][0] == '[']
@@ -109,7 +116,7 @@ def certify(c, source, row):
         if depth or not names or not set(names) <= ATTRIBUTES:
             return None
     inside = lambda a: any(x <= a < y for x, y in spans)
-    heads = [v for v, a, _ in ts if HEAD.match(v) and not inside(a)]
+    heads = [v for v, a, _ in ts if a >= first and HEAD.match(v) and not inside(a)]
     return heads[0] if heads else None
 
 

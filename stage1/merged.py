@@ -17,7 +17,7 @@ import time
 import zlib
 
 from .build_recovery import module_guards, preserve_exports
-from .core import Edit, import_closure, module_plan, overlay
+from .core import Edit, import_closure, module_plan, original_offsets, overlay
 from .fastmap import classify
 from .references import graph, fixed_point, closed_removals
 from .runtime import atomic, sha, manifest, tree_sha, CommandFailed, BudgetExceeded
@@ -156,7 +156,7 @@ def read_roots(adapter, root, paths, index, out):
 
 
 def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fast_report=False):
-    from .adapter import adapter_for, target_spec, challenge_modules
+    from .adapter import adapter_for, target_spec, challenge_modules, solution_modules
     from .__main__ import target_owners
     from .retained import load_retained
     out.mkdir(); (out/'evidence').mkdir()
@@ -192,6 +192,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     from .review import keep_owners
     protected = set(keep_owners(index, pipeline.keep_names).values())
     protected.update(challenges)
+    protected.update(solution_modules(root, targets) & {r['module'] for r in index})
     sources = {m:p.read_bytes() for m,p in paths.items()}
     module_edits, closure = module_plan(index, sources, owners.values(), protected)
     retained_paths={paths[m].resolve() for m in set(paths)-{e.module for e in module_edits}}
@@ -262,7 +263,8 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         for c in mapping['commands'] if c['id'] in wanted] + queries))
     syntax_argv = ['lake','env','lean','--run',str(syntax_helper),str(request),str(output)]
     syntax_receipt=runner.run('parse-merged-source',syntax_argv,root)
-    syntax={r['id']:r for r in load(output)}
+    texts={c['id']:c['text'].encode() for c in load(request)['commands']}
+    syntax={r['id']:original_offsets(r,texts[r['id']]) for r in load(output)}
     outer = {q['id']: syntax.pop(q['id']) for q in queries}
     if set(syntax)!=wanted:raise ValueError('merged parser command coverage differs')
     wrapper_result = wrappers.promote(mapping, live_sources, syntax, wrapper_ids)
@@ -566,7 +568,7 @@ def execute(pipeline, baseline, analysis, out):
         rows=load(output)
         if [r['file'] for r in rows]!=list(files.values()):
             raise ValueError('import parser file coverage differs')
-        headers=dict(zip(files,rows,strict=True))
+        headers={m:original_offsets(row,inputs[m]) for m,row in zip(files,rows,strict=True)}
         by_module=defaultdict(list)
         for edit in selected:by_module[edit.module].append(edit)
         for m,h in headers.items():

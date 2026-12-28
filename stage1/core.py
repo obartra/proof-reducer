@@ -1,5 +1,6 @@
 """Planning and recovery independent of Lean's release-specific interfaces."""
 
+from bisect import bisect_left
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -171,6 +172,33 @@ def deletion_ranges(source, edits):
                 elif end > line_end:
                     end = source.rfind(b"\n", line_end - 1, end - 1) + 1
         yield start, end
+
+
+OFFSETS = {"start", "end", "head_end", "in_start", "in_end"}
+
+
+def original_offsets(value, data):
+    """Move parser offsets to the bytes on disk.
+
+    Lean reads each Windows line ending as one character, so its offsets fall
+    behind by one byte a line.
+    """
+    if b"\r\n" not in data:
+        return value
+    ends, at = [], data.find(b"\r\n")
+    while at >= 0:
+        ends.append(at - len(ends))  # Offset of this line's end in Lean's copy.
+        at = data.find(b"\r\n", at + 2)
+    move = lambda offset: offset + bisect_left(ends, offset)
+    def convert(item):
+        if isinstance(item, list):
+            return [convert(x) for x in item]
+        if isinstance(item, dict):
+            return {k: move(v) if k in OFFSETS and type(v) is int
+                    else [[move(a), move(b)] for a, b in v] if k == "mutual_members"
+                    else convert(v) for k, v in item.items()}
+        return item
+    return convert(value)
 
 
 def overlay(original, edits):

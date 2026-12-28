@@ -7,11 +7,16 @@
   - Types with a `deriving` clause can be removed.
   - A variable called `n` no longer keeps every declaration whose name ends in `.n`. A short name only counts where its namespace is open.
   - `variable` lines and separate `attribute [...] name` lines go when only removed code needs them. They used to keep the types and lemmas they mention.
+  - Empty `namespace ... end` and `section ... end` pairs go too, with the `open`, `universe`, `set_option`, `include` and `omit` lines that nothing uses any more.
+  - Declarations after `omit ... in`, `include ... in` or `variable ... in` can go too, with or without attributes.
+  - A variable name just before `:=`, as in `have h : 0 < y := ...`, no longer keeps an unused field with that name.
   - Helpers that Lean stores under a private name are linked to their declaration, so they no longer hold it back.
 - Fixed a false rejection when removing one proof made another create its own equation lemma for a function that Lean generated, such as `Foo.ctorIdx.eq_1`.
+- Fixed files with Windows line endings. `trim` kept some unused declarations there, because Lean's positions skip one byte a line.
 - Supports Lean 4.32.0, 4.33.0-rc1, 4.34.0-rc1, 4.34.0, 4.35.0-rc2 and 4.35.0-rc3.
 - `trim` now uses the whole machine by default: every core that has 4 GiB of memory, and 80% of physical memory. Use `--jobs` and `--memory-gib` to limit it. The defaults used to stop at four jobs and 36 GiB.
 - `trim` is faster and needs less memory. It no longer checks the original project against itself twice, runs an extra proof check that only helped with planning, or checks shared proofs again when one target's file imports another's. It reads only your project's compiled files to plan, not every dependency.
+- Keeps the solution module that a Comparator file names when all its results are targets, even if that module only has imports. The project's own Comparator check still works on the result.
 - Fixed a false rejection when a Comparator challenge repeats a definition that `trim` removes from the solution. The check treated the challenge's own copy as removed too.
 - `--target` accepts a Comparator file, such as `--target entries/A/comparator.json`, and keeps every result it lists. Comparator files in subfolders are now found, so a file that states the same results again no longer stops the analysis.
 - `--target` accepts definitions, structures and other types, not only theorems. The final checks compare the whole definition.

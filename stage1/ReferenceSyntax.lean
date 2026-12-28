@@ -54,8 +54,8 @@ partial def wrapperChain (cmd : Syntax) : Option (Array Json) := do
     return #[span]
   let #[head, sep, body] := cmd.getArgs | none
   guard (sep.isAtom && sep.getAtomVal == "in")
-  guard ([`Lean.Parser.Command.open, `Lean.Parser.Command.omit,
-          `Lean.Parser.Command.set_option].contains head.getKind)
+  guard ([`Lean.Parser.Command.open, `Lean.Parser.Command.omit, `Lean.Parser.Command.include,
+          `Lean.Parser.Command.variable, `Lean.Parser.Command.set_option].contains head.getKind)
   let headStart ← head.getPos?
   let headStop ← head.getTailPos?
   let sepStart ← sep.getPos?

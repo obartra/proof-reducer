@@ -380,21 +380,56 @@ def observed_barriers(previous):
     return list(result.values())
 
 
-SCOPE = re.compile(r"(?m)^[ \t]*(?:(?:local|scoped)[ \t]+)?(namespace|open|export)\b([^\n]*(?:\n[ \t]+[^\n]*)*)")
+SCOPE = re.compile(r"(?m)(?:^[ \t]*(?:@\[[^\]\n]*\][ \t]*)?(?:(?:public|private|noncomputable|meta)[ \t]+)*(namespace|section|mutual|end)"
+                   r"|\b(open|export))\b(?=([^\n]*(?:\n[ \t]+[^\n]*)*))".encode())
+NAMES = re.compile(IDENT + r"(?:\." + IDENT + r")*")
+
+
+def masked(data):
+    """Blank out comments and strings without moving any byte."""
+    text = data.decode()
+    clean = remove_lean_comments(text, mask_strings=True)
+    return b"".join(new.encode() if new == old else b"\n" if old == "\n" else b" " * len(old.encode())
+                    for old, new in zip(text, clean, strict=True))
 
 
 def opened_namespaces(data):
-    """Every namespace part that a file opens, and those it exports to its importers."""
-    masked = remove_lean_comments(data.decode(), mask_strings=True)
-    # Also match `open Foo in` in the middle of a command.
-    text = re.sub(r"\b(open|export)\b", r"\n\1", masked)
-    opened, exported = set(), set()
-    for match in SCOPE.finditer(text):
-        parts = {p for name in re.findall(IDENT + r"(?:\." + IDENT + r")*", match[2]) for p in name.split(".")}
-        opened |= parts
-        if match[1] == "export":
-            exported |= parts
-    return opened, exported
+    """Return the namespace parts open at an offset, and those the file exports to its importers."""
+    starts, opened, exported, stack = [0], [frozenset()], set(), [set()]
+    for match in SCOPE.finditer(masked(data)):
+        rest = match[3].decode()
+        if match[1]:
+            # `namespace A.B` can be closed by `end A.B`, or by `end B` and `end A`.
+            name = NAMES.match(rest.split("\n")[0].strip())
+            parts = name[0].split(".") if name and match[1] != b"mutual" else [None]
+            if match[1] == b"end":
+                del stack[max(1, len(stack) - len(parts)):]
+            else:
+                stack += [{p} if match[1] == b"namespace" else set() for p in parts]
+        else:
+            parts = {p for name in NAMES.findall(rest) for p in name.split(".")}
+            stack[-1] = stack[-1] | parts
+            if match[2] == b"export":
+                exported |= parts
+        starts.append(match.start())
+        opened.append(frozenset().union(*stack))
+    return lambda offset: opened[bisect_right(starts, offset) - 1], exported
+
+
+def typed_name(data, file_tokens, k):
+    """Whether a type gives this name its namespace, as in `(f x).name` and `{ name := 0 }`.
+
+    `let name := 0` and `(name := 0)` only name a variable. In `have : 0 < name := h`
+    the name ends an expression.
+    """
+    previous, _, end = file_tokens[k - 1] if k else ("", 0, 0)
+    if previous == ".":
+        return True
+    if k + 1 == len(file_tokens) or file_tokens[k + 1][0] != ":=":
+        return False
+    if previous in ("let", "have", "set", "mut", "letI", "haveI", "("):
+        return False
+    return previous in ("{", ",", ";", "with", "where", "rec", "") or b"\n" in data[end:file_tokens[k][1]]
 
 
 def graph(
@@ -617,21 +652,16 @@ def graph(
             # .ilean is elaboration reference data, not a lossless syntax tree.
             # Unrecorded spelling in a macro/hint must never masquerade as A.
             file_tokens = tokens(data)
-            opened = scopes[module][0] | exported
+            opened_at = scopes[module][0]
             for k, (value, start, end) in enumerate(file_tokens):
                 if "." in value:
                     producers = suffixes.get(value, ())
                 elif value in short:
                     # A bare name means `Foo.name` only where Foo is open. Keep
-                    # every match after a dot or before `:=`, as in `(f x).name`
-                    # and `{ name := 0 }`, whose namespace comes from a type.
-                    # `let name := 0` and `(name := 0)` only name a variable.
-                    previous = file_tokens[k - 1][0] if k else ""
-                    loose = previous == "." or (
-                        k + 1 < len(file_tokens) and file_tokens[k + 1][0] == ":="
-                        and previous not in ("let", "have", "set", "mut", "letI", "haveI", "("))
+                    # every match that takes its namespace from a type.
+                    loose = typed_name(data, file_tokens, k)
                     owner = commands.get(consumer_at(start, end), {})
-                    inside = opened | {p for a in owner.get("anchors", ()) for p in a.split(".")}
+                    inside = opened_at(start) | exported | {p for a in owner.get("anchors", ()) for p in a.split(".")}
                     producers = {cid for cid, parent in short[value]
                                  if loose or not parent or parent in inside}
                 else:
@@ -654,6 +684,8 @@ def graph(
                 if (*coordinate(start), *coordinate(end)) in resolved_ranges:
                     continue
                 cid = consumer_at(start, end)
+                if cid is None and k and file_tokens[k - 1][0] in ("namespace", "end", "section"):
+                    continue  # The line makes this namespace itself. It doesn't need a type with that name.
                 parsed = (syntax or {}).get(cid, {})
                 if parsed.get('parsed') and any(
                         b.get('kind') == 'Lean.Parser.Term.letId' and

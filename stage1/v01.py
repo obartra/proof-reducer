@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from .adapter import challenge_modules, covering_modules, named_targets, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .adapter import challenge_modules, covering_modules, named_targets, solution_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
@@ -730,6 +730,7 @@ class Pipeline:
                 atomic(ev/'cache-fallback.json', {'reason':str(exc), 'automatic':True})
         build_paths = {m:p for m,p in paths.items() if m not in challenges}
         candidates=target_candidates(build_paths, targets, config)
+        candidates|=solution_modules(root,targets)&build_paths.keys()
         if self.keep_names or self.review_scope:
             # Review complete source ownership; keep names may belong to otherwise
             # unimported modules, including definitions rather than theorems.

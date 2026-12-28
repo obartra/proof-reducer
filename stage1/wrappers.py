@@ -8,7 +8,7 @@ from .references import tokens
 
 POLICY = 'nested-command-ranges-v1'
 COMMAND = 'Lean.Parser.Command.'
-HEADS = {'open', 'omit', 'set_option'}
+HEADS = {'open', 'omit', 'include', 'variable', 'set_option'}
 
 
 def potential(mapping, sources):
@@ -32,6 +32,17 @@ def potential(mapping, sources):
     return result
 
 
+def nested(raw, chain):
+    """Whether Lean parsed `raw` as `<head> in ... <command>` with only known heads."""
+    stop = len(raw)
+    if raw[:chain[0]['start']].strip() or any(n['end'] != stop for n in chain):
+        return False
+    return all(head['kind'] in {COMMAND + h for h in HEADS} and
+               0 <= head['start'] < head['head_end'] <= head['in_start'] < head['in_end'] <= child['start'] < stop and
+               raw[head['in_start']:head['in_end']] == b'in'
+               for head, child in zip(chain, chain[1:]))
+
+
 def certify(c, source, row):
     if hashlib.sha256(source).hexdigest() != c['source_sha256']:
         raise ValueError('wrapper source changed after mapping')
@@ -46,14 +57,8 @@ def certify(c, source, row):
         return None
     raw = source[c['start']:c['end']]
     stop = len(raw)
-    if raw[:chain[0]['start']].strip() or any(n['end'] != stop for n in chain):
+    if not nested(raw, chain):
         return None
-    for head, child in zip(chain, chain[1:]):
-        if (head['kind'] not in {COMMAND + h for h in HEADS} or
-                not 0 <= head['start'] < head['head_end'] <= head['in_start']
-                < head['in_end'] <= child['start'] < stop or
-                raw[head['in_start']:head['in_end']] != b'in'):
-            return None
     leaf = chain[-1]
     start = leaf['start']
     if c['declaration_start'] != c['start'] + start:
