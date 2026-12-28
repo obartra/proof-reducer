@@ -475,12 +475,12 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
                for kind in ('disappearance','appearance')}
     if removed_owners or splitters['disappearance']:
         modules['before'].update(inventory_audit['reference_modules'])
+    for witness in removed_owners:
+        requested['before'].update([tuple(witness['key']),tuple(witness['source_key'])])
     if splitters['appearance']:
         # Every module that could refer to a new splitter must be in the replay.
         _,candidate_modules,_,_=adapter.discover(root)
         modules['after'].update(set(inventory_audit['reference_modules']) & set(candidate_modules))
-        for witness in removed_owners:
-            requested['before'].update([tuple(witness['key']),tuple(witness['source_key'])])
     before,binding=snapshot(adapter,baseline_root,modules['before'],inspect=sorted(requested['before'],key=repr),values=sorted(values,key=repr),removed_owners=removed_owners,splitters=splitters['disappearance'],removed=(inventory_audit or {}).get('actually_removed_keys',[]),targets=sorted(owners))
     required=[list(key) for key,row in before['declarations'].items() if row['protected'] and not kernel_proposition(row)]
     # The exact compiled inventory can certify a helper's disappearance.
