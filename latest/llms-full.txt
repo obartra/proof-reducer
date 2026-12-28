@@ -1,4 +1,4 @@
-# proof-reducer v0.8.0
+# proof-reducer v0.8.1
 
 Source: https://obartra.github.io/proof-reducer/latest/index.md
 
@@ -77,12 +77,12 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 
 ## Install in a virtual environment
 
-In the parent directory of your Lean project, install [v0.8.0](https://github.com/obartra/proof-reducer/releases/tag/v0.8.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+In the parent directory of your Lean project, install [v0.8.1](https://github.com/obartra/proof-reducer/releases/tag/v0.8.1). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --branch v0.8.0 https://github.com/obartra/proof-reducer.git &&
+git clone --branch v0.8.1 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -2785,7 +2785,11 @@ Source: https://obartra.github.io/proof-reducer/latest/project/changelog/index.m
 
 # Changelog
 
-Current release · [v0.8.0](https://github.com/obartra/proof-reducer/releases/tag/v0.8.0) · [Full changelog ↗](https://github.com/obartra/proof-reducer/blob/7d216a49c4dabd4d222ffa144685b8dc9e0b4b78/CHANGELOG.md)
+Current release · [v0.8.1](https://github.com/obartra/proof-reducer/releases/tag/v0.8.1) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.8.1](https://github.com/obartra/proof-reducer/tree/v0.8.1)
+
+2026-12-28 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.8.1)
 
 ## [v0.8.0](https://github.com/obartra/proof-reducer/tree/v0.8.0)
 
