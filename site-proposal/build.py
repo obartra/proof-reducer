@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "mockup"
-REV = "b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671"
+REV = "e0d2ad8b608129045ba154bd98482eba8bde98a7"
 REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
@@ -242,6 +242,7 @@ entries = re.findall(r"^## (\d+\.\d+\.\d+)\b", changes, re.M)
 if reviewed not in entries:
     entries.insert(0, reviewed)
 summaries = {
+    "0.9.0": "Cuts much more unused code, supports six more Lean versions, uses the whole machine by default, and needs far less memory and disk space.",
     "0.8.1": "Fixes two false rejections in <code>trim</code> on projects that unfold definitions from other modules.",
     "0.8.0": "Adds <code>split</code>, which cuts the files that one module imports without building the project.",
     "0.7.1": "Adds <code>--lake-update</code> for projects whose <code>lake update</code> hook patches their dependencies.",
