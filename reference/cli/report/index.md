@@ -1,501 +1,263 @@
 # report
 
-List candidate deletions. A successful report does not establish that a deletion is safe.
+Lists what looks unused, with the file and line of each item. It removes nothing.
 
-## Usage
+## Start here
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./review
 ```
 
-Use a fresh output path. [Locate the output](https://obartra.github.io/proof-reducer/reference/outputs/) · [Interpret exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Supported toolchains](https://obartra.github.io/proof-reducer/reference/compatibility/)
+Open `report.md` in the new folder. These are suggestions. Only `trim` checks that the theorems still hold without them.
 
-## Analysis modes
+## Common tasks
 
-The default report builds and checks the baseline. Use `--fast` on a local build to skip those checks. Neither mode verifies proposed deletions.
+### Get a quick list
 
-```sh
-proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast
-```
-
-## project
-
-Required · string
-
-Local Lake checkout or Git URL with @ and a hexadecimal revision.
+If you’ve already run `lake build`, skip the build and the checks.
 
 ```sh
-proof-reducer report ./project --target Namespace.main --out ./result
+proof-reducer report ./project --target Namespace.main --out ./review \
+  --fast
 ```
 
-## --target
+### See what patches would remove
 
-Required · string · repeatable
-
-Fully qualified declaration to preserve. Repeat for multiple targets.
+`cleanup` is the setting that patches use.
 
 ```sh
-proof-reducer report ./project --target Namespace.main --out ./result
+proof-reducer report ./project --target Namespace.main --out ./review \
+  --profile cleanup
 ```
 
-## --out
-
-Optional · path
-
-Fresh destination. For report the default is a sibling named -report, or ./proof-reducer-report for Git inputs.
-
-Default
-
-unset
+### Look at private names only
 
 ```sh
-proof-reducer report ./project --target Namespace.main --out ./result
+proof-reducer report ./project --target Namespace.main --out ./review \
+  --only internal
 ```
 
-## --resume
+### Keep other names too
 
-Optional · boolean
-
-Continue the same run with the same inputs, options and checkpoint.
-
-Default
-
-off
+List them in a text file, one per line.
 
 ```sh
-proof-reducer report ./project --target Namespace.main --out ./result --resume
+proof-reducer report ./project --target Namespace.main --out ./review \
+  --keep ./keep.txt
 ```
 
-## --profile
+## What to keep
 
-Optional · extract | cleanup
+### project
 
-Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
+The folder of your Lake project, or a Git URL followed by @ and a commit hash.
 
-Default
+Required
 
-extract
+### --target
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup
-```
+`NAME`
 
-## --include
+The full name of a theorem to keep. Repeat it to keep more than one.
 
-Optional · string · repeatable
+Required
 
-Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
+### --keep
 
-Default
+`FILE`
 
-none
+A text file of other names to keep, one full name per line. Everything they depend on stays too.
 
-Requires
+### --only
 
-[--profile](https://obartra.github.io/proof-reducer/reference/cli/report/#profile)
+`internal`
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
-```
+Remove only private declarations. Public names and all files stay.
 
-## --timings
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow) or [--aggressive](https://obartra.github.io/proof-reducer/reference/cli/report/#aggressive)
 
-Optional · boolean
+## What to remove
 
-Record CPU and sampled memory use by phase.
+### --profile
 
-Default
+`extract | cleanup`
 
-off
+How much to remove. `extract` removes everything it can that your targets don’t use. `cleanup` removes only unused families of numbered names, which are usually generated.
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --timings
-```
+Default: extract
 
-## --aggressive
+### --include
 
-Optional · boolean · experimental
+`NAME`
 
-Experimental public API proposals for fast reports only.
+With `cleanup`, also consider this declaration or module. Repeat it to add more.
 
-Default
+Needs [--profile](https://obartra.github.io/proof-reducer/reference/cli/report/#profile)
 
-off
+## Output
 
-Requires
+### --out
 
-[--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)
+`FOLDER`
 
-Conflicts
+A new folder for the result. It must not exist yet.
 
-[--only](https://obartra.github.io/proof-reducer/reference/cli/report/#only)
+Default: <project>-report next to the project
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --fast --aggressive
-```
+### --resume
 
-## --analysis-batch-commit
+Continue a run that stopped. Repeat the original command and add this option.
 
-Optional · boolean · experimental
+## Speed and limits
 
-Experimental ingestion in complete batches during fast analysis.
+### --fast
 
-Default
+Skip the build and read the files that your last `lake build` left. This takes seconds or minutes, but the list may be out of date if you changed the code since.
 
-off
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow) or [--baseline-from](https://obartra.github.io/proof-reducer/reference/cli/report/#baseline-from) or [--lake-update](https://obartra.github.io/proof-reducer/reference/cli/report/#lake-update)
 
-Requires
+### --jobs
 
-[--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)
+`N`
 
-Conflicts
+How many jobs to run at once. Use fewer to leave room for other work or to save memory.
 
-[--root-analysis](https://obartra.github.io/proof-reducer/reference/cli/report/#root-analysis)
+Default: up to 4, depending on cores and memory
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --fast --analysis-batch-commit
-```
+### --memory-gib
 
-## --root-analysis
+`N`
 
-Optional · boolean · since v0.4.0
+How much memory the run may use, in GiB. The run stops if it needs more.
 
-Analyze root-package metadata. Enabled for fast reports unless batch commit is selected.
+Default: 65% of the machine’s memory, up to 36
 
-Default
+### --max-seconds
 
-automatic
+`N`
 
-Requires
+Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result.
 
-[--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)
+Default: 43,200 (12 hours)
 
-Conflicts
+### --baseline-seconds
 
-[--no-root-analysis](https://obartra.github.io/proof-reducer/reference/cli/report/#no-root-analysis), [--analysis-batch-commit](https://obartra.github.io/proof-reducer/reference/cli/report/#analysis-batch-commit)
+`N`
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --fast --root-analysis
-```
+Time limit for building and checking the original project, in seconds. Raise it with `--max-seconds` for a large project. A stopped run can resume with a higher value.
 
-## --no-root-analysis
+Default: 21,600 (6 hours)
 
-Optional · boolean
+## Project setup
 
-Disable the root collector for fast reports.
+### --subdir
 
-Default
+`FOLDER`
 
-off
+Folder of the Lean package, if it isn’t at the top of the repository.
 
-Conflicts
+### --lake-update
 
-[--root-analysis](https://obartra.github.io/proof-reducer/reference/cli/report/#root-analysis)
+Run `lake update` in the copy before building. Use it if the project changes its dependencies during `lake update`.
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --no-root-analysis
-```
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow) or [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)
 
-## --jobs
+### --cache-dir
 
-Optional · integer
+`FOLDER`
 
-Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.
+Folder for downloads and saved analysis. Share it between runs to save time.
 
-Default
+Default: .proof-reducer-cache next to the output folder
 
-machine-dependent
+### --toolchain-dir
 
-Range
+`FOLDER`
 
-1 to unbounded
+Use the Lean compiler in this folder. It has to match the version your project asks for.
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --jobs 2
-```
+Default: an installed compiler, or a download
 
-## --memory-gib
+## Rarely needed
 
-Optional · integer
+### Show 12 options
 
-Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.
+### --max-run-bytes
 
-Default
+`N`
 
-machine-dependent
+Stop if free disk space drops by more than this many bytes. Files written by other programs count too.
 
-Range
+Default: 100,000,000,000 (100 GB)
 
-1 to 36
+### --build-growth-bytes
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --memory-gib 2
-```
+`N`
 
-## --max-seconds
+How much disk space you expect the build to add, in bytes. The run won’t start without that much room.
 
-Optional · integer
+Default: 4,000,000,000 (4 GB)
 
-Total wall time budget in seconds. Short runs can withdraw untested proposals.
+### --erase-finished-scratch
 
-Default
+Delete temporary build files when the run finishes. Your result and its records stay.
 
-43,200
+### --baseline-from
 
-Range
+`FOLDER`
 
-1 to unbounded
+Reuse the checked original from an earlier run. The project, commit, compiler and targets must be the same.
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --max-seconds 43200
-```
+Can’t be used with [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)
 
-## --baseline-seconds
+### --stream-threshold
 
-Optional · integer
+`N`
 
-Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.
+Projects with more modules than this are analyzed in parts to save memory.
 
-Default
+Default: 64
 
-21,600
+### --timings
 
-Range
+Record how much time and memory each step takes.
 
-1 to unbounded
+### --merged
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --baseline-seconds 21600
-```
+The standard method. You don’t need to set it for trim.
 
-## --build-growth-bytes
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow)
 
-Optional · integer
+### --slow
 
-Estimated additional space for the build, in bytes.
+Use the first version of the removal method. It takes longer.
 
-Default
+Can’t be used with [--merged](https://obartra.github.io/proof-reducer/reference/cli/report/#merged) or [--only](https://obartra.github.io/proof-reducer/reference/cli/report/#only) or [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast) or [--lake-update](https://obartra.github.io/proof-reducer/reference/cli/report/#lake-update)
 
-4,000,000,000
+### --root-analysis
 
-Range
+Read only your project’s own compiled files. This is already the default with `--fast`.
 
-1 to unbounded
+Needs [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast) · Can’t be used with [--no-root-analysis](https://obartra.github.io/proof-reducer/reference/cli/report/#no-root-analysis) or [--analysis-batch-commit](https://obartra.github.io/proof-reducer/reference/cli/report/#analysis-batch-commit)
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000
-```
+### --no-root-analysis
 
-## --max-run-bytes
+Use the earlier analysis with `--fast`.
 
-Optional · integer
+Can’t be used with [--root-analysis](https://obartra.github.io/proof-reducer/reference/cli/report/#root-analysis)
 
-Limit the observed loss of free space on the volume, including concurrent writers.
+### --aggressive
 
-Default
+With `--fast`, also suggest unused public lemmas and instances that carry attributes. Nothing checks these suggestions.
 
-100,000,000,000
+Needs [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast) · Can’t be used with [--only](https://obartra.github.io/proof-reducer/reference/cli/report/#only) · Experimental
 
-Range
+### --analysis-batch-commit
 
-1 to unbounded
+With `--fast`, save the analysis in batches.
 
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --max-run-bytes 100000000000
-```
+Needs [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast) · Can’t be used with [--root-analysis](https://obartra.github.io/proof-reducer/reference/cli/report/#root-analysis) · Experimental
 
-## --cache-dir
+## See also
 
-Optional · path
-
-Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.
-
-Default
-
-unset
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --cache-dir ./cache
-```
-
-## --erase-finished-scratch
-
-Optional · boolean
-
-Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.
-
-Default
-
-off
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --erase-finished-scratch
-```
-
-## --subdir
-
-Optional · string
-
-Path to the Lean package within the repository.
-
-Default
-
-package root
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --subdir lean
-```
-
-## --toolchain-dir
-
-Optional · path
-
-Directory for compiler installations.
-
-Default
-
-unset
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains
-```
-
-## --keep
-
-Optional · path · since v0.2.0
-
-UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.
-
-Default
-
-unset
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --keep ./keep.txt
-```
-
-## --only
-
-Optional · internal
-
-Restrict removal to private commands. Preserve the module layout and public declarations.
-
-Default
-
-unset
-
-Conflicts
-
-[--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow), [--aggressive](https://obartra.github.io/proof-reducer/reference/cli/report/#aggressive)
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --only internal
-```
-
-## --merged
-
-Optional · boolean · since v0.3.0
-
-Combine compiled and source references in one plan. The default for trim.
-
-Default
-
-off
-
-Conflicts
-
-[--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow)
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --merged
-```
-
-## --slow
-
-Optional · boolean
-
-Use the earlier sweep and source-reference passes.
-
-Default
-
-off
-
-Conflicts
-
-[--merged](https://obartra.github.io/proof-reducer/reference/cli/report/#merged), [--only](https://obartra.github.io/proof-reducer/reference/cli/report/#only), [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast), [--lake-update](https://obartra.github.io/proof-reducer/reference/cli/report/#lake-update)
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --slow
-```
-
-## --baseline-from
-
-Optional · path
-
-Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.
-
-Default
-
-unset
-
-Conflicts
-
-[--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
-```
-
-## --lake-update
-
-Optional · boolean
-
-Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.
-
-Default
-
-off
-
-Conflicts
-
-[--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow), [--fast](https://obartra.github.io/proof-reducer/reference/cli/report/#fast)
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --lake-update
-```
-
-## --stream-threshold
-
-Optional · integer
-
-Root-package module count above which analysis streams the dependency cone.
-
-Default
-
-64
-
-Range
-
-0 to unbounded
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --stream-threshold 64
-```
-
-## --fast
-
-Optional · boolean · since v0.3.0
-
-Analyze an already compiled local checkout. Skips source build, freshness checks and kernel replay.
-
-Default
-
-off
-
-Conflicts
-
-[--slow](https://obartra.github.io/proof-reducer/reference/cli/report/#slow), [--baseline-from](https://obartra.github.io/proof-reducer/reference/cli/report/#baseline-from), [--lake-update](https://obartra.github.io/proof-reducer/reference/cli/report/#lake-update)
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./result --fast
-```
+[What’s in the output](https://obartra.github.io/proof-reducer/reference/outputs/) · [Exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/) · [Troubleshooting](https://obartra.github.io/proof-reducer/docs/troubleshooting/)

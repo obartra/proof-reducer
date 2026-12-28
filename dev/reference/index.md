@@ -1,31 +1,35 @@
 # CLI reference
 
-The supported integration surface is the command line and its output files. Python implementation modules are internal.
+There are three commands. None of them changes your project.
 
-## Commands
+## Which command?
 
-[trim](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/) builds and checks a reduced project or a full patch series.
+[Get a smaller project that keeps your theorems `trim`→](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/)[See what looks unused before removing anything `report`→](https://obartra.github.io/proof-reducer/dev/reference/cli/report/)[Make a very large project small enough to build `split`→](https://obartra.github.io/proof-reducer/dev/reference/cli/split/)
+
+## trim
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed
 ```
 
-[report](https://obartra.github.io/proof-reducer/dev/reference/cli/report/) proposes deletions for inspection. No proposal has passed a deletion check.
+[Common tasks and options](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/)
+
+## report
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./review
 ```
 
-[split](https://obartra.github.io/proof-reducer/dev/reference/cli/split/) cuts the files a module imports before the first build. The patch is unchecked until you build it.
+[Common tasks and options](https://obartra.github.io/proof-reducer/dev/reference/cli/report/)
+
+## split
 
 ```sh
 proof-reducer split ./project --module Foo.Main
 ```
 
-## Common options
+[Common tasks and options](https://obartra.github.io/proof-reducer/dev/reference/cli/split/)
 
-[--target](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#target) · [--keep](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#keep) · [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only) · [--resume](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#resume) · [--jobs](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#jobs) · [--memory-gib](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#memory-gib) · [--emit-patches](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#emit-patches) · [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports) · [--fast](https://obartra.github.io/proof-reducer/dev/reference/cli/report/#fast)
+## For scripts and CI
 
-## Automation
-
-[Files and directories](https://obartra.github.io/proof-reducer/dev/reference/outputs/) · [report.json](https://obartra.github.io/proof-reducer/dev/reference/outputs/report-json/) · [Exit codes](https://obartra.github.io/proof-reducer/dev/reference/exit-codes/) · [Machine-readable docs](https://obartra.github.io/proof-reducer/dev/reference/machine/) · [CI and agents](https://obartra.github.io/proof-reducer/dev/docs/automation/)
+[Exit codes](https://obartra.github.io/proof-reducer/dev/reference/exit-codes/) · [Files and directories](https://obartra.github.io/proof-reducer/dev/reference/outputs/) · [report.json](https://obartra.github.io/proof-reducer/dev/reference/outputs/report-json/) · [Machine-readable docs](https://obartra.github.io/proof-reducer/dev/reference/machine/) · [CI and agents](https://obartra.github.io/proof-reducer/dev/docs/automation/)

@@ -15,7 +15,7 @@ In the parent directory of your Lean project, install [v0.8.1](https://github.co
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --branch main https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch main https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -53,4 +53,4 @@ This [example from the README](https://github.com/obartra/proof-reducer/blob/b50
 proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed
 ```
 
-[Command reference →](https://obartra.github.io/proof-reducer/dev/reference/)
+[All commands →](https://obartra.github.io/proof-reducer/dev/reference/)

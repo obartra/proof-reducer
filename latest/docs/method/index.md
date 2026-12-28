@@ -1,35 +1,33 @@
 # How trim works
 
-Start with the target’s transitive imports. Remove declarations in batches, restore failed edits and check the resulting project.
+It starts from the theorems you name, finds everything they depend on, removes the rest and has Lean check what’s left.
 
 ## The original project
 
-Start with the [Batteries commit](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/RESULTS.md#pins-and-targets) and the fully qualified theorem name. Before deleting anything, `trim` builds a private copy of the library and records the theorem’s elaborated type and defining module.
+`trim` works on its own copy. It builds that copy and records the exact statement of each theorem before it removes anything.
 
-Review the pinned source before running this command. Lake hooks can execute code.
+Look over a project before you run this on it. Building a Lean project can run its code.
 
 ```sh
 proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed
 ```
 
-## Following imports
+## Files
 
-Starting from the module that defines the theorem, `trim` follows imports recursively. The modules it reaches, including the starting module, form the import closure .
+Starting from the file that holds the theorem, `trim` follows every import. Files that it never reaches are left out. Patches keep the original files in place.
 
-By default, `trim` drops the package’s source files outside that closure. The Batteries example kept 1 of 270 package modules. Patch mode keeps the original file layout.
+## Declarations
 
-## Deleting declarations
+Inside the remaining files, it removes the definitions and lemmas that neither the theorems nor the remaining code use. One Lean definition can create several hidden helpers, so `trim` looks for uses of those too.
 
-A single Lean definition can generate several declarations. Before deleting the definition, `trim` checks for references to those declarations in the code it intends to keep.
-
-Those references don’t capture every use of notation or an open namespace. If a batch of deletions breaks the build, `trim` splits the batch and retries smaller groups.
+Some uses are hard to see, such as notation. If a group of removals breaks the build, `trim` splits the group and tries smaller ones.
 
 ## Checking the result
 
-The reduced project must build with exactly the planned edits. Lean’s kernel checks the [replay scope for the selected compiler](https://obartra.github.io/proof-reducer/latest/reference/compatibility/). The tool checks the axioms, compares the targets with the original statements and modules, and checks the data definitions they depend on.
+The result has to build with exactly the planned removals. Lean’s kernel then [checks the proofs again](https://obartra.github.io/proof-reducer/latest/reference/compatibility/). The tool also confirms that the statements haven’t changed and that no new axioms appear.
 
-In patch mode, `trim` also applies the full series to a clean checkout and checks that copy.
+For patches, it applies the whole set to a clean copy of your project and checks that.
 
-[Method ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/METHOD.md)
+[Technical details ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/METHOD.md)
 
 [Checks and exceptions →](https://obartra.github.io/proof-reducer/latest/verification/checks/)

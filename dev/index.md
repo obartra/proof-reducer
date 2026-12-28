@@ -1,50 +1,46 @@
 # Trim a Lean project
 
-Keep the theorems you name. Extract a smaller project or generate patches against the original source. Lean checks root modules or a target export, depending on the [compiler version](https://obartra.github.io/proof-reducer/dev/reference/compatibility/).
+Name the theorems you want to keep, and remove the code they don’t use. You get a smaller project, or patches for your own. Lean checks the result.
 
 [Quickstart →](https://obartra.github.io/proof-reducer/dev/docs/)
 
 [CLI reference](https://obartra.github.io/proof-reducer/dev/reference/)
 
-● Retained ◌ Removed ◆ Target [SardMoreira example →](https://obartra.github.io/proof-reducer/dev/benchmarks/sardmoreira/)
+● Retained ◌ Removed ◆ Target
 
-## Choose a workflow
+## What you can do
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed
 ```
 
-Use a fresh output path. Your checkout stays unchanged.
+The result goes in a new folder. Your own project never changes.
 
-- [Extract one or more theorems `trim`→](https://obartra.github.io/proof-reducer/dev/docs/extract/)
-- [Review candidate deletions `report`→](https://obartra.github.io/proof-reducer/dev/docs/review/)
-- [Split a project that is too large to build `split`→](https://obartra.github.io/proof-reducer/dev/docs/large-projects/)
-- [Inspect an existing build `report --fast`→](https://obartra.github.io/proof-reducer/dev/docs/review/)
-- [Prepare a patch series `trim --emit-patches`→](https://obartra.github.io/proof-reducer/dev/docs/patches/)
-- [Remove redundant imports `trim --trim-imports`→](https://obartra.github.io/proof-reducer/dev/docs/imports/)
+- [Get a smaller project that keeps your theorems `trim`→](https://obartra.github.io/proof-reducer/dev/docs/extract/)
+- [See what looks unused `report`→](https://obartra.github.io/proof-reducer/dev/docs/review/)
+- [Make a very large project small enough to build `split`→](https://obartra.github.io/proof-reducer/dev/docs/large-projects/)
+- [Get a quick list from an existing build `report --fast`→](https://obartra.github.io/proof-reducer/dev/docs/review/)
+- [Get patches for your own project `trim --emit-patches`→](https://obartra.github.io/proof-reducer/dev/docs/patches/)
+- [Remove unneeded imports as well `trim --trim-imports`→](https://obartra.github.io/proof-reducer/dev/docs/imports/)
 
-## What changed?
+## What it saves
 
-`List.headD_eq_head?` in Batteries (`extract`, for this theorem only)
+[More results →](https://obartra.github.io/proof-reducer/dev/benchmarks/)
 
-[Reproduce this example →](https://obartra.github.io/proof-reducer/dev/docs/method/)
-
-| Batteries | Before | After |
+| Four exponentials | Before | After |
 | --- | --- | --- |
-| Package modules | 270 | 1 |
-| Tokens in retained files | 7,719 | 5,019 |
+| Files | 4,808 | 690 |
+| Lines of code | 885,399 | 127,507 |
 
-Module extraction and declaration removal are separate steps. Counts exclude dependencies and generated entry points.
+One theorem taken out of a library of more than 200,000 files. The first column counts only the files that the theorem imports.
 
-[Compare projects →](https://obartra.github.io/proof-reducer/dev/benchmarks/)
-
-## What gets checked?
+## What Lean checks
 
 [Verify a result →](https://obartra.github.io/proof-reducer/dev/verification/)
 
-A successful `trim` builds the output, replays proofs, audits axioms and checks target statements and computational definitions.
+When `trim` succeeds, the smaller project builds, Lean’s kernel has checked its proofs again, and your theorems say exactly what they did before with no new axioms.
 
-Proofs are not rewritten. Unused declarations can remain. Downstream clients may need names outside your targets.
+It only deletes code, so proofs stay as they were. Some unused code can remain. If other projects use yours, list the names they need in a keep file.
 
 [Exact checks](https://obartra.github.io/proof-reducer/dev/verification/checks/) · [Limits and trust](https://obartra.github.io/proof-reducer/dev/verification/limits/)
 
@@ -54,6 +50,6 @@ Proofs are not rewritten. Unused declarations can remain. Downstream clients may
 
 macOS or Linux, Python 3.11+, Git, curl and tar with zstd. [Check your Lean version](https://obartra.github.io/proof-reducer/dev/reference/compatibility/).
 
-Allow tens of minutes to hours. Free-space floors start at 15 GB internally or 60 GB externally, plus reserves. Memory is capped at 36 GiB. Lake hooks can execute code. Only build trusted inputs.
+A small project takes minutes and a large one takes hours. Keep at least 15 GB free on an internal disk, or 60 GB on an external one. You can [limit the cores and memory](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#speed-and-limits) it uses.
 
-[Resource settings](https://obartra.github.io/proof-reducer/dev/docs/configuration/) · [Measured runtimes](https://obartra.github.io/proof-reducer/dev/benchmarks/performance/)
+Building a Lean project can run its code, so only use projects you trust.

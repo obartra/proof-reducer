@@ -1,37 +1,33 @@
 # Limits
 
-A proof by `simp` can depend on a lemma whose name never appears in the source. `trim` follows the elaborated proof term. It won’t rewrite the proof to avoid a dependency, and it can leave unused declarations behind.
+`trim` only deletes. It never rewrites a proof to need less, and it can leave some unused code behind.
 
-## Protected declarations
+## What it always keeps
 
-`trim` keeps the theorems you name, the declarations in your keep file and their compiled dependencies. It also keeps unfamiliar syntax and commands it can’t trace to source. It treats instances, scoped commands and initialization conservatively.
-
-An attribute alone doesn’t always protect a definition. For example, `trim` can remove an unused definition marked `inline`. It leaves unfamiliar wrappers intact.
+The theorems you name, the names in your keep file and everything they depend on. It also keeps syntax it doesn’t recognize, and it’s cautious with instances, attributes and code that runs at startup.
 
 [How to write a keep file →](https://obartra.github.io/proof-reducer/docs/configuration/)
 
-## Definitions in other packages
+## Other packages
 
-The definition check covers data and computational helpers in your own package that the theorem depends on. If your project imports Mathlib, for example, the check relies on the pinned Mathlib revision. It doesn’t hash the bodies of Mathlib definitions. The axiom audit follows references into other packages. [Replay coverage](https://obartra.github.io/proof-reducer/reference/compatibility/) depends on the Lean version.
+The check on definitions covers your own project. For Mathlib and other dependencies, it relies on the exact version your project pins. The axiom check does follow proofs into other packages.
 
 [Definition and proof checks →](https://obartra.github.io/proof-reducer/verification/checks/)
 
-## Compiler support
+## Lean versions
 
-The supported Lean versions are [4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands). If the version in `lean-toolchain` differs, the run stops before copying any source.
+It works with Lean 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.36.0 and 4.37.0-rc1. If your `lean-toolchain` file names another version, it stops before it copies anything.
 
-[Lean versions and Comparator support →](https://obartra.github.io/proof-reducer/reference/compatibility/)
+[Supported Lean versions →](https://obartra.github.io/proof-reducer/reference/compatibility/)
 
-## Time, memory and storage
+## Time, memory and disk
 
-The memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/stage1/v01.py). Cache misses can trigger large builds.
+Expect minutes for a small project and hours for a large one. Keep at least 15 GB free on an internal disk, or 60 GB on an external one. See the [disk rules](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/METHOD.md#bounded-disk-use) before a long run.
 
-Keep at least 15 GB free on internal storage or 60 GB on external storage, plus room to shut down safely. Check the [disk policy](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/METHOD.md#bounded-disk-use) before a long run.
+If time runs short, `trim` may leave out some removals so that it can finish the final checks. You could end up with no changes at all.
 
-If time runs short, `trim` may skip a deletion to leave enough time for the final build and checks. That can leave you with an empty diff.
+## Code you don’t trust
 
-## Untrusted submissions
-
-Lake hooks and project files can execute code. Only run `trim` on projects you trust. For an unfamiliar submission, get the statement independently and set up an isolated environment before running anything.
+Building a Lean project can run its code. Only use `trim` on projects you trust. For anything else, set up an isolated machine first and get the statement from a separate source.
 
 [Review a submission →](https://obartra.github.io/proof-reducer/verification/)

@@ -30,7 +30,7 @@ kbd{border:1px solid var(--line);padding:0 5px;border-radius:3px;font-size:12px}
 h2:hover .permalink,.permalink:focus-visible,:target .permalink{opacity:1}
 .article section:target h2{color:var(--accent)}
 .meta{font:14px/1.5 Index,sans-serif;color:var(--accent);margin:4px 0 10px}
-[data-route^="reference/cli/"] .reading h2,[data-route="reference/outputs/report-json/"] .reading h2{font:600 20px/1.3 ui-monospace,monospace;letter-spacing:-.035em}
+[data-route="reference/outputs/report-json/"] .reading h2{font:600 20px/1.3 ui-monospace,monospace;letter-spacing:-.035em}
 .article dl{margin:12px 0;grid-template-columns:110px minmax(0,1fr);gap:5px 14px}
 .article dt{color:var(--muted);font:14px/1.6 Index,sans-serif}
 .article dd{color:var(--ink);font-size:15px}
@@ -61,6 +61,26 @@ h2:hover .permalink,.permalink:focus-visible,:target .permalink{opacity:1}
 #matches span{grid-column:1/-1;font-size:14px;color:var(--muted)}
 #matches a:hover,#matches a:focus-visible{background:var(--tint);outline-offset:-2px}
 #feedback:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:6px;color:var(--bg);background:var(--ink);z-index:6}
+/* Command pages. Recipes first, then a compact list of options. */
+.recipes,.options{display:grid}
+.recipes{gap:26px;margin-top:6px}
+.recipe h3{font-size:17px;margin:0 0 4px}
+.recipe p{margin-bottom:8px}
+.recipe .block{margin:0}
+[data-route^="reference/cli/"] .block{position:relative}
+[data-route^="reference/cli/"] .bar{position:absolute;right:6px;top:6px;padding:0;border:0;font-size:0;background:var(--tint)}
+[data-route^="reference/cli/"] .bar button{font-size:13px;padding:5px 10px}
+[data-route^="reference/cli/"] .block pre{padding-right:84px;min-height:46px}
+.option{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.option:first-child{border-top:0;padding-top:4px}
+.option h3,.option .value{font:600 14.5px/1.6 "DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:-.02em}
+.option h3{display:inline;margin:0}
+.option .value{font-weight:400;color:var(--muted)}
+.option p{margin:0;color:var(--ink)}
+.option .meta{color:var(--muted);margin-top:3px}
+.option:target{background:var(--tint);box-shadow:0 0 0 10px var(--tint);border-radius:2px}
+.more summary{cursor:pointer;color:var(--accent);padding:4px 0}
+.more .options{margin-top:10px}
 @media(prefers-reduced-motion:no-preference){
  #search[open]{animation:arrive 120ms ease-out}
  .permalink{transition:opacity 120ms}
@@ -82,6 +102,7 @@ h2:hover .permalink,.permalink:focus-visible,:target .permalink{opacity:1}
  .permalink{opacity:.65}
 }
 @media(max-width:680px){
+ .option{grid-template-columns:1fr}
  .home .hero{padding:28px 0}
  .tasks a{grid-template-columns:1fr auto;gap:3px}
  .tasks code{grid-column:1}
@@ -107,3 +128,21 @@ h2:hover .permalink,.permalink:focus-visible,:target .permalink{opacity:1}
  .brand{gap:4px;font-size:16px}
  #open-search,#theme{width:36px;height:36px}
 }
+/* Results and tool choice */
+.result{grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;text-align:left;padding:18px 0}
+.result h3{font-size:18px}
+.result p{margin:0}
+.result strong{font-size:22px;justify-self:end;align-self:start}
+.result .track{grid-column:1/-1;grid-row:auto;margin:6px 0}
+.result .lines{color:var(--ink)}
+.result .lines,.result .meta{grid-column:1/-1}
+.result .meta{color:var(--muted);margin:0}
+.results .result:last-child{border-bottom:0}
+.choose th,.choose td{text-align:left;vertical-align:top;font:inherit;font-size:16px;color:var(--ink);text-transform:none;letter-spacing:0}
+.choose thead th{color:var(--muted);font-size:14px}
+.choose th{width:44%;padding-right:20px}
+@media(max-width:680px){
+ .result{grid-template-columns:minmax(0,1fr) auto}
+ .result .track{grid-row:auto}
+}
+.tools a{display:inline-flex}

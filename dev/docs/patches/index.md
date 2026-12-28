@@ -16,7 +16,7 @@ The complete series is applied to a private checkout and checked. A subset requi
 
 ## Next step
 
-Share the actual patch files behind the link. [See the SardMoreira example.](https://obartra.github.io/proof-reducer/dev/benchmarks/sardmoreira/)
+Share the actual patch files behind the link. [See an example with 10,874 removals.](https://obartra.github.io/proof-reducer/dev/benchmarks/nfweakpartition/)
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./review --profile cleanup

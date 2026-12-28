@@ -1,429 +1,276 @@
 # trim
 
-Build a reduced project or a checked patch series. The source checkout stays unchanged.
+Removes what your theorems don’t use and has Lean check the result. Your own project never changes.
 
-## Usage
+## Start here
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed
 ```
 
-Use a fresh output path. [Locate the output](https://obartra.github.io/proof-reducer/latest/reference/outputs/) · [Interpret exit codes](https://obartra.github.io/proof-reducer/latest/reference/exit-codes/) · [Supported toolchains](https://obartra.github.io/proof-reducer/latest/reference/compatibility/)
+When it prints kernel tier passed , open the new folder. It’s an ordinary Lake project. Keep the `.proof-reducer` folder beside it, because the result depends on it.
 
-## project
+## Common tasks
 
-Required · string
+### Keep several theorems
 
-Local Lake checkout or Git URL with @ and a hexadecimal revision.
-
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result
-```
-
-## --target
-
-Required · string · repeatable
-
-Fully qualified declaration to preserve. Repeat for multiple targets.
+Repeat `--target`.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --target Namespace.other
 ```
 
-## --out
+### Keep other names too
 
-Required · path
-
-Fresh destination. For report the default is a sibling named -report, or ./proof-reducer-report for Git inputs.
+List them in a text file, one per line.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --keep ./keep.txt
 ```
 
-## --resume
+### Get patches for your own project
 
-Optional · boolean
-
-Continue the same run with the same inputs, options and checkpoint.
-
-Default
-
-off
+Use this to clean up a project that you maintain. By default, patches remove only generated families of names. Add `--profile extract` to remove everything unused.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --resume
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --emit-patches ./patches
 ```
 
-## --profile
+### Leave public names alone
 
-Optional · extract | cleanup
-
-Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.
-
-Default
-
-cleanup for patches, extract otherwise
+Remove only private declarations.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --only internal
 ```
 
-## --include
+### Remove unneeded imports as well
 
-Optional · string · repeatable
-
-Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.
-
-Default
-
-none
-
-Requires
-
-[--profile](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#profile)
+This adds a rebuild.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --trim-imports
 ```
 
-## --timings
+### Continue a run that stopped
 
-Optional · boolean
-
-Record CPU and sampled memory use by phase.
-
-Default
-
-off
+Repeat the same command and add `--resume`.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --timings
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --resume
 ```
 
-## --no-root-analysis
+### Leave room for other work
 
-Optional · boolean
-
-Disable the root collector for fast reports.
-
-Default
-
-off
+Limit the cores and memory it uses.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --no-root-analysis
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --jobs 2 --memory-gib 8
 ```
 
-## --jobs
+## What to keep
 
-Optional · integer
+### project
 
-Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.
+The folder of your Lake project, or a Git URL followed by @ and a commit hash.
 
-Default
+Required
 
-machine-dependent
+### --target
 
-Range
+`NAME`
 
-1 to unbounded
+The full name of a theorem to keep. Repeat it to keep more than one.
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --jobs 2
-```
+Required
 
-## --memory-gib
+### --keep
 
-Optional · integer
+`FILE`
 
-Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.
+A text file of other names to keep, one full name per line. Everything they depend on stays too.
 
-Default
+### --only
 
-machine-dependent
+`internal`
 
-Range
+Remove only private declarations. Public names and all files stay.
 
-1 to 36
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow) or [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --memory-gib 2
-```
+## What to remove
 
-## --max-seconds
+### --profile
 
-Optional · integer
+`extract | cleanup`
 
-Total wall time budget in seconds. Short runs can withdraw untested proposals.
+How much to remove. `extract` removes everything it can that your targets don’t use. `cleanup` removes only unused families of numbered names, which are usually generated.
 
-Default
+Default: extract, or cleanup with --emit-patches
 
-43,200
+### --include
 
-Range
+`NAME`
 
-1 to unbounded
+With `cleanup`, also consider this declaration or module. Repeat it to add more.
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --max-seconds 43200
-```
+Needs [--profile](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#profile)
 
-## --baseline-seconds
+### --trim-imports
 
-Optional · integer
+Also remove imports that another import already provides. This adds a rebuild.
 
-Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.
+Can’t be used with [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only) or [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
 
-Default
+## Output
 
-21,600
+### --out
 
-Range
+`FOLDER`
 
-1 to unbounded
+A new folder for the result. It must not exist yet.
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --baseline-seconds 21600
-```
+Required
 
-## --build-growth-bytes
+### --emit-patches
 
-Optional · integer
+`FOLDER`
 
-Estimated additional space for the build, in bytes.
+Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.
 
-Default
+### --resume
 
-4,000,000,000
+Continue a run that stopped. Repeat the original command and add this option.
 
-Range
+## Speed and limits
 
-1 to unbounded
+### --jobs
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000
-```
+`N`
 
-## --max-run-bytes
+How many jobs to run at once. Use fewer to leave room for other work or to save memory.
 
-Optional · integer
+Default: up to 4, depending on cores and memory
 
-Limit the observed loss of free space on the volume, including concurrent writers.
+### --memory-gib
 
-Default
+`N`
 
-100,000,000,000
+How much memory the run may use, in GiB. The run stops if it needs more.
 
-Range
+Default: 65% of the machine’s memory, up to 36
 
-1 to unbounded
+### --max-seconds
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --max-run-bytes 100000000000
-```
+`N`
 
-## --cache-dir
+Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result.
 
-Optional · path
+Default: 43,200 (12 hours)
 
-Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.
+### --baseline-seconds
 
-Default
+`N`
 
-unset
+Time limit for building and checking the original project, in seconds. Raise it with `--max-seconds` for a large project. A stopped run can resume with a higher value.
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --cache-dir ./cache
-```
+Default: 21,600 (6 hours)
 
-## --erase-finished-scratch
+## Project setup
 
-Optional · boolean
+### --subdir
 
-Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.
+`FOLDER`
 
-Default
+Folder of the Lean package, if it isn’t at the top of the repository.
 
-off
+### --lake-update
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --erase-finished-scratch
-```
+Run `lake update` in the copy before building. Use it if the project changes its dependencies during `lake update`.
 
-## --subdir
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
 
-Optional · string
+### --cache-dir
 
-Path to the Lean package within the repository.
+`FOLDER`
 
-Default
+Folder for downloads and saved analysis. Share it between runs to save time.
 
-package root
+Default: .proof-reducer-cache next to the output folder
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --subdir lean
-```
+### --toolchain-dir
 
-## --toolchain-dir
+`FOLDER`
 
-Optional · path
+Use the Lean compiler in this folder. It has to match the version your project asks for.
 
-Directory for compiler installations.
+Default: an installed compiler, or a download
 
-Default
+## Rarely needed
 
-unset
+### Show 9 options
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains
-```
+### --max-run-bytes
 
-## --keep
+`N`
 
-Optional · path · since v0.2.0
+Stop if free disk space drops by more than this many bytes. Files written by other programs count too.
 
-UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.
+Default: 100,000,000,000 (100 GB)
 
-Default
+### --build-growth-bytes
 
-unset
+`N`
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --keep ./keep.txt
-```
+How much disk space you expect the build to add, in bytes. The run won’t start without that much room.
 
-## --only
+Default: 4,000,000,000 (4 GB)
 
-Optional · internal
+### --erase-finished-scratch
 
-Restrict removal to private commands. Preserve the module layout and public declarations.
+Delete temporary build files when the run finishes. Your result and its records stay.
 
-Default
+### --baseline-from
 
-unset
+`FOLDER`
 
-Conflicts
+Reuse the checked original from an earlier run. The project, commit, compiler and targets must be the same.
 
-[--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow), [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
+### --stream-threshold
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --only internal
-```
+`N`
 
-## --merged
+Projects with more modules than this are analyzed in parts to save memory.
 
-Optional · boolean · since v0.3.0
+Default: 64
 
-Combine compiled and source references in one plan. The default for trim.
+### --timings
 
-Default
+Record how much time and memory each step takes.
 
-on
+### --merged
 
-Conflicts
+The standard method. You don’t need to set it for trim.
 
-[--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
 
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --merged
-```
+### --slow
 
-## --slow
+Use the first version of the removal method. It takes longer.
 
-Optional · boolean
+Can’t be used with [--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#merged) or [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only) or [--lake-update](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#lake-update) or [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
 
-Use the earlier sweep and source-reference passes.
+### --no-root-analysis
 
-Default
+Use the earlier analysis with `--fast`.
 
-off
+## See also
 
-Conflicts
-
-[--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#merged), [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only), [--lake-update](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#lake-update), [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
-
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --slow
-```
-
-## --baseline-from
-
-Optional · path
-
-Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.
-
-Default
-
-unset
-
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01
-```
-
-## --lake-update
-
-Optional · boolean
-
-Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.
-
-Default
-
-off
-
-Conflicts
-
-[--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
-
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --lake-update
-```
-
-## --stream-threshold
-
-Optional · integer
-
-Root-package module count above which analysis streams the dependency cone.
-
-Default
-
-64
-
-Range
-
-0 to unbounded
-
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --stream-threshold 64
-```
-
-## --trim-imports
-
-Optional · boolean · since v0.5.1
-
-Remove redundant ordinary imports after declaration selection. Recheck import order and run the kernel checks.
-
-Default
-
-off
-
-Conflicts
-
-[--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only), [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
-
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --trim-imports
-```
-
-## --emit-patches
-
-Optional · path · since v0.2.0
-
-Write patches for a clean Git checkout. The complete applied series is checked. Individual subsets carry no such guarantee.
-
-Default
-
-unset
-
-```sh
-proof-reducer trim ./project --target Namespace.main --out ./result --emit-patches ./patches
-```
+[What’s in the output](https://obartra.github.io/proof-reducer/latest/reference/outputs/) · [Exit codes](https://obartra.github.io/proof-reducer/latest/reference/exit-codes/) · [Supported Lean versions](https://obartra.github.io/proof-reducer/latest/reference/compatibility/) · [Troubleshooting](https://obartra.github.io/proof-reducer/latest/docs/troubleshooting/)

@@ -261,6 +261,23 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/docs/configuration/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed --jobs 2 --memory-gib 8",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./trimmed",
+        "--jobs",
+        "2",
+        "--memory-gib",
+        "8"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/docs/configuration/",
       "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt --resume",
       "argv": [
         "proof-reducer",
@@ -381,7 +398,7 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --target Namespace.other",
       "argv": [
         "proof-reducer",
         "trim",
@@ -389,12 +406,14 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result"
+        "./trimmed",
+        "--target",
+        "Namespace.other"
       ]
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --keep ./keep.txt",
       "argv": [
         "proof-reducer",
         "trim",
@@ -402,263 +421,14 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --resume",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--resume"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--profile",
-        "cleanup"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--profile",
-        "cleanup",
-        "--include",
-        "Namespace.extra"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --timings",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--timings"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --no-root-analysis",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--no-root-analysis"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --jobs 2",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--jobs",
-        "2"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --memory-gib 2",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--memory-gib",
-        "2"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --max-seconds 43200",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--max-seconds",
-        "43200"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --baseline-seconds 21600",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--baseline-seconds",
-        "21600"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--build-growth-bytes",
-        "4000000000"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --max-run-bytes 100000000000",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--max-run-bytes",
-        "100000000000"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --cache-dir ./cache",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--cache-dir",
-        "./cache"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --erase-finished-scratch",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--erase-finished-scratch"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --subdir lean",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--subdir",
-        "lean"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--toolchain-dir",
-        "./toolchains"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --keep ./keep.txt",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
+        "./trimmed",
         "--keep",
         "./keep.txt"
       ]
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --only internal",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --emit-patches ./patches",
       "argv": [
         "proof-reducer",
         "trim",
@@ -666,14 +436,29 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result",
+        "./trimmed",
+        "--emit-patches",
+        "./patches"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --only internal",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./trimmed",
         "--only",
         "internal"
       ]
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --merged",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --trim-imports",
       "argv": [
         "proof-reducer",
         "trim",
@@ -681,85 +466,13 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result",
-        "--merged"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --slow",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--slow"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--baseline-from",
-        "./previous.proof-reducer/passes/baseline-01"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --lake-update",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--lake-update"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --stream-threshold 64",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--stream-threshold",
-        "64"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --trim-imports",
-      "argv": [
-        "proof-reducer",
-        "trim",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
+        "./trimmed",
         "--trim-imports"
       ]
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
-      "command": "proof-reducer trim ./project --target Namespace.main --out ./result --emit-patches ./patches",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --resume",
       "argv": [
         "proof-reducer",
         "trim",
@@ -767,9 +480,25 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result",
-        "--emit-patches",
-        "./patches"
+        "./trimmed",
+        "--resume"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/trim/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --jobs 2 --memory-gib 8",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./trimmed",
+        "--jobs",
+        "2",
+        "--memory-gib",
+        "8"
       ]
     },
     {
@@ -787,11 +516,11 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./already-built-project --target Namespace.main --out ./review --fast",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./review    --fast",
       "argv": [
         "proof-reducer",
         "report",
-        "./already-built-project",
+        "./project",
         "--target",
         "Namespace.main",
         "--out",
@@ -801,7 +530,7 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./review    --profile cleanup",
       "argv": [
         "proof-reducer",
         "report",
@@ -809,67 +538,14 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --resume",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--resume"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
+        "./review",
         "--profile",
         "cleanup"
       ]
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --profile cleanup --include Namespace.extra",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./review    --only internal",
       "argv": [
         "proof-reducer",
         "report",
@@ -877,268 +553,14 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result",
-        "--profile",
-        "cleanup",
-        "--include",
-        "Namespace.extra"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --timings",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--timings"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --fast --aggressive",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--fast",
-        "--aggressive"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --fast --analysis-batch-commit",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--fast",
-        "--analysis-batch-commit"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --fast --root-analysis",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--fast",
-        "--root-analysis"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --no-root-analysis",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--no-root-analysis"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --jobs 2",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--jobs",
-        "2"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --memory-gib 2",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--memory-gib",
-        "2"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --max-seconds 43200",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--max-seconds",
-        "43200"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --baseline-seconds 21600",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--baseline-seconds",
-        "21600"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --build-growth-bytes 4000000000",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--build-growth-bytes",
-        "4000000000"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --max-run-bytes 100000000000",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--max-run-bytes",
-        "100000000000"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --cache-dir ./cache",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--cache-dir",
-        "./cache"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --erase-finished-scratch",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--erase-finished-scratch"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --subdir lean",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--subdir",
-        "lean"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --toolchain-dir ./toolchains",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--toolchain-dir",
-        "./toolchains"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --keep ./keep.txt",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--keep",
-        "./keep.txt"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --only internal",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
+        "./review",
         "--only",
         "internal"
       ]
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --merged",
+      "command": "proof-reducer report ./project --target Namespace.main --out ./review    --keep ./keep.txt",
       "argv": [
         "proof-reducer",
         "report",
@@ -1146,93 +568,9 @@
         "--target",
         "Namespace.main",
         "--out",
-        "./result",
-        "--merged"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --slow",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--slow"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --baseline-from ./previous.proof-reducer/passes/baseline-01",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--baseline-from",
-        "./previous.proof-reducer/passes/baseline-01"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --lake-update",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--lake-update"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --stream-threshold 64",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--stream-threshold",
-        "64"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/report/",
-      "command": "proof-reducer report ./project --target Namespace.main --out ./result --fast",
-      "argv": [
-        "proof-reducer",
-        "report",
-        "./project",
-        "--target",
-        "Namespace.main",
-        "--out",
-        "./result",
-        "--fast"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
-      "command": "proof-reducer split ./project --module Foo.Main --patch ./split.patch",
-      "argv": [
-        "proof-reducer",
-        "split",
-        "./project",
-        "--module",
-        "Foo.Main",
-        "--patch",
-        "./split.patch"
+        "./review",
+        "--keep",
+        "./keep.txt"
       ]
     },
     {
@@ -1248,18 +586,7 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
-      "command": "proof-reducer split ./project --module Foo.Main",
-      "argv": [
-        "proof-reducer",
-        "split",
-        "./project",
-        "--module",
-        "Foo.Main"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
-      "command": "proof-reducer split ./project --module Foo.Main --patch ./split.patch",
+      "command": "proof-reducer split ./project --module Foo.Main    --patch ./split.patch",
       "argv": [
         "proof-reducer",
         "split",
@@ -1268,21 +595,6 @@
         "Foo.Main",
         "--patch",
         "./split.patch"
-      ]
-    },
-    {
-      "page": "https://obartra.github.io/proof-reducer/dev/reference/cli/split/",
-      "command": "proof-reducer split ./project --module Foo.Main --patch ./split.patch --name Small",
-      "argv": [
-        "proof-reducer",
-        "split",
-        "./project",
-        "--module",
-        "Foo.Main",
-        "--patch",
-        "./split.patch",
-        "--name",
-        "Small"
       ]
     }
   ],

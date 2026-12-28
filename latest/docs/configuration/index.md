@@ -4,7 +4,7 @@ Pass options on the command line. If you need to preserve additional declaration
 
 ## Redundant imports
 
-Add `--trim-imports` to the default trim command to check redundant direct imports. The full project is checked after deletion. See the [command and restrictions](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports).
+Add `--trim-imports` to remove imports that another import already provides. The whole project is checked afterwards. See the [option](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports).
 
 ## Multiple theorems
 
@@ -32,29 +32,15 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./ke
 
 ## Time, memory and disk
 
-The default time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/stage1/v01.py). The worker count and memory budget depend on your machine. The hard memory limit is [36 GiB](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/stage1/v01.py).
+The time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/stage1/v01.py) unless you change it. The number of jobs and the memory limit depend on your machine.
 
---jobs
+To leave room for other work, or if a run stops because it needs too much memory, lower them.
 
-Limit concurrent workers.
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed --jobs 2 --memory-gib 8
+```
 
---memory-gib
-
-Set the memory budget in GiB.
-
---max-seconds
-
-Bound the run time in seconds.
-
---cache-dir
-
-Share a stable cache directory across runs.
-
---max-run-bytes
-
-Limit the drop in free disk space, including writes by other processes.
-
-[Storage and shutdown rules ↗](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/METHOD.md#bounded-disk-use)
+To save time across runs, give each one the same `--cache-dir`. See [all the limits](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#speed-and-limits) and their defaults.
 
 ## Interrupted runs
 
