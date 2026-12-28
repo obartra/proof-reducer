@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `trim` now uses the whole machine by default: every core that has 4 GiB of memory, and 80% of physical memory. Use `--jobs` and `--memory-gib` to limit it. The defaults used to stop at four jobs and 36 GiB.
+- `--memory-gib` no longer has a 36 GiB maximum.
+- A stopped run can resume with different `--jobs` and `--memory-gib` values. This helps if it ran out of memory.
+- Fixed a slow final proof check. It used one worker on Linux, and on a Mac in use, whatever `--jobs` said, and never more than five. It now uses as many workers as `--jobs` and the memory budget allow. To keep one worker while you use a Mac, set `PROOF_REDUCER_IDLE_AWARE=1`.
+
 ## 0.8.1
 
 - Fixed a false rejection after removing a proof that unfolds a definition from a dependency such as Mathlib. Lean stores equation lemmas for that definition, such as `Polynomial.cauchyBound.eq_1`, in the module that used it, and they disappear with the proof. The inventory check now accepts this under the same conditions as `congr_simp` helpers: a pinned dependency must define the parent, and Lean must confirm the lemma in the original project.

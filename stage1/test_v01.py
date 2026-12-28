@@ -248,6 +248,11 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
         check_resume_identity(dict(expected),expected)
         with self.assertRaisesRegex(ValueError,'arguments differ'):
             check_resume_identity({**expected,'input':'other'},expected)
+        # Fewer jobs or more memory can finish the same run.
+        limits={**expected,'jobs':12,'memory_gib':51}
+        check_resume_identity(limits,{**limits,'jobs':3,'memory_gib':60})
+        with self.assertRaisesRegex(ValueError,'arguments differ'):
+            check_resume_identity({**limits,'input':'other'},limits)
 
     def test_cli_default_volume_growth_cap_is_100_gb(self):
         from .v01 import main
@@ -598,9 +603,15 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
                 self.assertEqual(p.toolchain(PIN),cached)
                 self.assertEqual(version.call_args.args[0][0],str(cached/'bin/lean'))
                 self.assertEqual(version.call_count,1)
-    def test_machine_defaults_and_hard_memory_cap(self):
-        self.assertEqual(defaults(64*2**30,12),(4,36))
-        self.assertEqual(defaults(8*2**30,2),(1,5))
+    def test_machine_defaults_scale_with_the_machine(self):
+        self.assertEqual(defaults(8*2**30,2),(1,6))
+        self.assertEqual(defaults(16*2**30,8),(3,12))
+        self.assertEqual(defaults(64*2**30,12),(12,51))
+        self.assertEqual(defaults(256*2**30,64),(51,204))
+    def test_runner_uses_the_requested_memory_budget(self):
+        from .runtime import Runner
+        with tempfile.TemporaryDirectory() as d,patch.dict(os.environ,{'PROOF_REDUCER_RSS_KIB':str(100*2**20)}):
+            self.assertEqual(Runner(Path(d),60,minimum_free=1).footprint_limit_bytes,100*2**30)
     def test_local_dependency_must_stay_in_copy(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

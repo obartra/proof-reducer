@@ -21,6 +21,7 @@ MIN_FREE = max(HARD_FREE, int(os.environ.get("STAGE1_MIN_FREE_BYTES", str(HARD_F
 # Stop before the hard floor so a child has room to checkpoint after SIGTERM.
 # The previous Mac run lost almost 10 GB to swap *after* its children stopped.
 STOP_RESERVE = 11_000_000_000 if sys.platform == "darwin" else 512 * 1024 * 1024
+# Default for direct module use. The CLI passes its --memory-gib value.
 RSS_KIB = 36 * 1024 * 1024
 
 
@@ -178,7 +179,7 @@ class Runner:
         self.deadline = time.monotonic() + wall_seconds
         self.interrupted = False
         self.peak = 0
-        self.rss_limit_kib = min(RSS_KIB, int(os.environ.get("PROOF_REDUCER_RSS_KIB", RSS_KIB)))
+        self.rss_limit_kib = int(os.environ.get("PROOF_REDUCER_RSS_KIB", RSS_KIB))
         self.peak_footprint_bytes=0
         self.footprint_limit_bytes=self.rss_limit_kib*1024
         self.minimum_free_bytes = shutil.disk_usage(evidence).free
@@ -281,13 +282,13 @@ class Runner:
         self.peak = max(self.peak, resident)
         rss_limit=getattr(self,'rss_limit_kib',RSS_KIB)
         if resident > rss_limit:
-            raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded")
+            raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded. Resume with a lower --jobs or a higher --memory-gib")
         if sys.platform=='darwin':
             footprint=darwin_footprint(os.getpid())
             self.current_footprint_bytes=footprint
             self.peak_footprint_bytes=max(self.peak_footprint_bytes,footprint)
             if footprint>self.footprint_limit_bytes:
-                raise BudgetExceeded(f'{self.footprint_limit_bytes/2**30:g} GiB aggregate memory footprint exceeded (includes paged memory)')
+                raise BudgetExceeded(f'{self.footprint_limit_bytes/2**30:g} GiB aggregate memory footprint exceeded (includes paged memory). Resume with a lower --jobs or a higher --memory-gib')
 
     def run(self, step, argv, cwd, *, output=None):
         from .profiling import snapshot, elapsed
@@ -320,7 +321,7 @@ class Runner:
                         peak = max(peak, process_tree_rss(os.getpid()))
                         rss_limit=getattr(self,'rss_limit_kib',RSS_KIB)
                         if peak > rss_limit:
-                            raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded")
+                            raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded. Resume with a lower --jobs or a higher --memory-gib")
                         # Wake when the child exits or the next resource check is due.
                         try:
                             process.wait(timeout=0.2)

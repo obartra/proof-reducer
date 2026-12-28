@@ -205,8 +205,10 @@ def defaults(memory=None, cpus=None):
             memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize']))
         else:
             memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
-    gib = min(36, max(1, int(memory / 2**30 * .65)))
-    return min(4, cpus or os.cpu_count() or 1, max(1, gib // 8)), gib
+    # Use the whole machine, less a margin for the system. Allow 4 GiB for each
+    # job, because a build that runs out of memory loses more time than it saves.
+    gib = max(1, int(memory / 2**30 * .8))
+    return min(cpus or os.cpu_count() or 1, max(1, gib // 4)), gib
 
 
 def json_read(p):
@@ -331,7 +333,10 @@ def external_environment(path):
 def check_resume_identity(stored, expected):
     if stored.get('gate_policy') != expected.get('gate_policy'):
         raise ValueError('--resume gate policy differs from the original run; use its frozen runtime or a fresh output, never upgrade an old receipt')
-    if stored != expected:
+    # Resource limits don't change the result, so a run that ran out of memory
+    # can resume with fewer jobs or on a larger budget.
+    same = lambda identity: {k: v for k, v in identity.items() if k not in ('jobs', 'memory_gib')}
+    if same(stored) != same(expected):
         raise ValueError('--resume arguments differ from the original run')
 
 
@@ -1278,8 +1283,8 @@ def main(argv=None):
         p.error('--lake-update cannot use --slow or --fast')
     if getattr(args,'fast',False) and not Path(args.project).expanduser().is_dir():
         p.error('report --fast requires a local compiled checkout; git URLs need a full run first')
-    if args.jobs<1 or not 0<args.memory_gib<=36 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.stream_threshold<0 or args.baseline_seconds<=0:
-        p.error('positive budgets required; memory must be at most 36 GiB')
+    if args.jobs<1 or args.memory_gib<=0 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.stream_threshold<0 or args.baseline_seconds<=0:
+        p.error('positive budgets required')
     pipeline=None
     try:
         pipeline=Pipeline(args);pipeline.run()

@@ -148,19 +148,14 @@ and local declarations are replayed before proposition certification. Unsafe or
 partial declarations cannot gain proposition authority from skipped replay.
 
 For module-based stock replay, one-worker pilot modules measure committed
-footprint before the complete replay. Admission uses the largest current replay
-measurement, adds a 25% margin, and sizes the worker pool so its projected
-footprint stays below 24 GiB. Each sample includes the owned driver tree; the
+footprint before the complete replay. Admission takes the largest measurement,
+adds a 25% margin, and uses as many workers as fit in two thirds of
+`--memory-gib`, up to `--jobs`. Each sample includes the owned driver tree; the
 earlier build/index high-water mark is recorded as telemetry rather than treated
-as the footprint of a replay worker after that memory has been released. The
-active-use or idle cap is sampled again immediately before admission. The child
-checker receives an explicit thread limit, bounded by the CLI worker request as
-well as the fresh idle cap and measured projection. Candidate and patched-input
-gates receive the same maximum.
+as the footprint of a replay worker after that memory has been released.
 The module replay must cover every required root module. Sampling cannot
-predict every later module, so the existing 30 GiB requested RSS and committed
-footprint guards and 36 GiB hard limit remain in force. This adds no kernel
-result cache and raises no resource limit.
+predict every later module, so the live guard still stops the run at
+`--memory-gib`. The worker count changes no check and adds no kernel result cache.
 
 For compatibility, duplicate compiled constants are compared field by field.
 There is no derived `BEq` dependency for `ConstantInfo`, any of its eight payload
@@ -170,7 +165,7 @@ against the five SDK definitions; native fixtures mutate each field independentl
 
 ## Execution limits
 
-Production copy, build and export admissions enforce 15 GB internal / 60 GB external floors, plus an 11 GB shutdown reserve and estimated writes. External jobs verify volume identity, ownership and fail closed on disconnect. Aggregate RSS is limited to 36 GiB, with earlier watchdog thresholds. Failure and restore receipts remain durable; only finished scratch may be cleaned under its applicable authorization. Hosted public fixtures use bounded disposable runners with a separately explicit 8 GB test floor.
+Production copy, build and export admissions enforce 15 GB internal / 60 GB external floors, plus an 11 GB shutdown reserve and estimated writes. External jobs verify volume identity, ownership and fail closed on disconnect. Aggregate memory is limited to `--memory-gib`. Failure and restore receipts remain durable; only finished scratch may be cleaned under its applicable authorization. Hosted public fixtures use bounded disposable runners with a separately explicit 8 GB test floor.
 
 Fixtures cover unplanned source edits, mapped generated ownership changes, missing output artifacts, keep protection, report/patch behavior, failed/resumed output and artifact tampering.
 

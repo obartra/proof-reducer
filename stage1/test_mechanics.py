@@ -56,18 +56,19 @@ class MechanicsFixtures(unittest.TestCase):
             self.assertNotIn('gate_policy',saved)
             self.assertIn('Comparator: not run (retained baseline; no new candidate comparison)',(out/'REPORT.md').read_text())
 
-    def test_idle_aware_workers_use_madrid_night_and_conservative_unknown_state(self):
-        import datetime
-        from .worker_policy import choose
-        day=datetime.datetime(2026,12,12,12,tzinfo=datetime.timezone.utc)
-        self.assertEqual(choose(idle_seconds=599,now=day,maximum=5,cpu_count=8)['workers'],1)
-        self.assertEqual(choose(idle_seconds=600,now=day,maximum=5,cpu_count=8)['workers'],5)
-        self.assertEqual(choose(idle_seconds=None,now=day,maximum=5,cpu_count=8)['workers'],1)
-        night=datetime.datetime(2026,12,12,0,tzinfo=datetime.timezone.utc)
-        self.assertEqual(choose(idle_seconds=0,now=night,maximum=5,cpu_count=8)['workers'],5)
-        end=datetime.datetime(2026,12,12,7,tzinfo=datetime.timezone.utc)
-        self.assertEqual(choose(idle_seconds=0,now=end,maximum=5,cpu_count=8)['workers'],1)
-        self.assertEqual(choose(idle_seconds=600,now=day,maximum=5,cpu_count=2)['workers'],2)
+    def test_idle_aware_workers_are_opt_in_and_conservative_for_unknown_state(self):
+        import os
+        from unittest.mock import patch
+        from .worker_policy import apply, choose
+        self.assertEqual(choose(idle_seconds=599,maximum=5,cpu_count=8)['workers'],1)
+        self.assertEqual(choose(idle_seconds=600,maximum=5,cpu_count=8)['workers'],5)
+        self.assertEqual(choose(idle_seconds=None,maximum=5,cpu_count=8)['workers'],1)
+        self.assertEqual(choose(idle_seconds=600,maximum=5,cpu_count=2)['workers'],2)
+        with patch.dict(os.environ,{'LEAN_NUM_THREADS':'7'}),patch('stage1.worker_policy.sample_idle',return_value=0):
+            os.environ.pop('PROOF_REDUCER_IDLE_AWARE',None)
+            self.assertIsNone(apply());self.assertEqual(os.environ['LEAN_NUM_THREADS'],'7')
+            os.environ['PROOF_REDUCER_IDLE_AWARE']='1'
+            self.assertEqual(apply()['workers'],1);self.assertEqual(os.environ['LEAN_NUM_THREADS'],'1')
 
     def test_probe_cli_preserves_configured_floor_and_fifteen_gb_default(self):
         import contextlib

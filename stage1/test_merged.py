@@ -503,7 +503,7 @@ class MergedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);paths={m:root/(m+'.lean') for m in ['A','A.B']}
             for p in paths.values():p.write_text('')
-            runner=Mock(evidence=root,peak_footprint_bytes=11*2**30);adapter=Lean434(runner,None,['t'],'kernel')
+            runner=Mock(evidence=root,peak_footprint_bytes=11*2**30,rss_limit_kib=36*2**20);adapter=Lean434(runner,None,['t'],'kernel')
             adapter.kernel_batch=True
             (root/'replay.log').write_text('replaying A\nreplaying A.B\n')
             adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
@@ -519,27 +519,34 @@ class MergedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'omitted required module'):
                 adapter.kernel_replay(root,dict(t='A.B'),paths)
 
-    def test_replay_honors_requested_cap_even_when_idle_allows_five(self):
+    def test_replay_workers_follow_jobs_unless_idle_awareness_is_on(self):
         from .adapter import Lean433
         from unittest.mock import Mock, patch
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/'A.lean').write_text('')
             adapter=Lean433.__new__(Lean433);adapter.kernel_batch=True;adapter.fresh_kernel_replay=False
-            adapter.kernel_max_workers=1;adapter.evidence=root;adapter.serial=0
-            adapter.runner=Mock(peak_footprint_bytes=2**30)
+            adapter.evidence=root;adapter.serial=0
+            adapter.runner=Mock(peak_footprint_bytes=2**30,rss_limit_kib=96*2**20)
             (root/'replay.log').write_text('replaying A\n')
             adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
                 peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
-            with patch('stage1.worker_policy.choose',return_value={'workers':5}), patch('stage1.worker_policy.sample_idle',return_value=1000):
-                _,rows=adapter.kernel_replay(root,dict(t='A'),{'A':root/'A.lean'})
-            self.assertEqual(rows[0]['parallelism']['workers'],1)
-            self.assertEqual(rows[0]['parallelism']['requested_maximum_workers'],1)
-            self.assertIn('LEAN_NUM_THREADS=1',adapter.run.call_args.args)
+            for jobs,idle_aware,idle,expected in [(12,'',0,12),(1,'',0,1),(12,'1',1000,5),(12,'1',0,1),(1,'1',1000,1)]:
+                with self.subTest(jobs=jobs,idle_aware=idle_aware,idle=idle):
+                    adapter.kernel_max_workers=jobs
+                    with patch.dict(os.environ,{'PROOF_REDUCER_IDLE_AWARE':idle_aware}), \
+                            patch('stage1.worker_policy.os.cpu_count',return_value=16), \
+                            patch('stage1.worker_policy.sample_idle',return_value=idle):
+                        _,rows=adapter.kernel_replay(root,dict(t='A'),{'A':root/'A.lean'})
+                    self.assertEqual(rows[0]['parallelism']['workers'],expected)
+                    self.assertEqual(rows[0]['parallelism']['requested_maximum_workers'],jobs)
+                    self.assertIn(f'LEAN_NUM_THREADS={expected}',adapter.run.call_args.args)
 
     def test_replay_worker_admission_refuses_unmeasured_or_oversized_worker(self):
         from .replay_budget import choose_workers
-        for samples in [[],[0],[25*2**30]]:
+        for samples in [[],[0],[36*2**30]]:
             with self.assertRaises(ValueError):choose_workers(samples,0,5)
+        # One large worker that still fits the budget runs alone.
+        self.assertEqual(choose_workers([25*2**30],0,5)['workers'],1)
         self.assertEqual(choose_workers([10*2**30],11*2**30,5)['workers'],1)
         self.assertEqual(choose_workers([2**30],2**30,1)['workers'],1)
 
@@ -553,6 +560,10 @@ class MergedTests(unittest.TestCase):
         self.assertEqual(choose_workers(samples,11*2**30,1)['workers'],1)
         # A larger actual replay sample still reduces concurrency.
         self.assertEqual(choose_workers([8*2**30],0,5)['workers'],2)
+        # The worker count follows the memory budget in both directions.
+        self.assertEqual(choose_workers([2*2**30],0,32,166*2**30)['workers'],32)
+        self.assertEqual(choose_workers([8*2**30],0,32,166*2**30)['workers'],11)
+        self.assertEqual(choose_workers([2*2**30],0,5,10*2**30)['workers'],2)
 
     def test_artifact_hashing_preserves_the_requested_checkpoint_phase_name(self):
         from .v01 import Pipeline
