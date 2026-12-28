@@ -635,7 +635,7 @@ Required
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
 
 Required
 
@@ -894,7 +894,7 @@ Required
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
 
 Required
 
@@ -1511,6 +1511,10 @@ For example, `leanprover/lean4:v[4.36.0](https://github.com/obartra/proof-reduce
 | [4.35.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/GATE.md) |
 | [4.36.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Target export | None listed |
 | [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Candidate | Target export | None listed |
+| [4.32.0](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Stable | Root modules | None listed |
+| [4.33.0-rc1](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Root modules | None listed |
+| [4.34.0](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Stable | Root modules | None listed |
+| [4.34.0-rc1](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Root modules | None listed |
 | [4.35.0-rc2](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
 | [4.35.0-rc3](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
 
@@ -1798,7 +1802,7 @@ The check on definitions covers your own project. For Mathlib and other dependen
 
 ## Lean versions
 
-It works with Lean 4.33.0, 4.33.0-rc2, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.35.0-rc2, 4.35.0-rc3, 4.36.0, 4.37.0-rc1. If your `lean-toolchain` file names another version, it stops before it copies anything.
+It works with Lean 4.32.0, 4.33.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.1, 4.34.0, 4.34.0-rc1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.35.0-rc2, 4.35.0-rc3, 4.36.0, 4.37.0-rc1. If your `lean-toolchain` file names another version, it stops before it copies anything.
 
 [Supported Lean versions →](https://obartra.github.io/proof-reducer/dev/reference/compatibility/)
 

@@ -14,7 +14,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
         "required": true,
         "repeatable": true,
         "type": "string",
@@ -357,7 +357,7 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
         "required": true,
         "repeatable": true,
         "type": "string",
@@ -785,9 +785,13 @@
   },
   "base_url": "https://obartra.github.io/proof-reducer/dev/",
   "lean_versions": [
+    "4.32.0",
     "4.33.0",
+    "4.33.0-rc1",
     "4.33.0-rc2",
     "4.33.1",
+    "4.34.0",
+    "4.34.0-rc1",
     "4.34.0-rc2",
     "4.34.1",
     "4.35.0",

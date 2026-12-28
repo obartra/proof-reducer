@@ -87,7 +87,7 @@ Required
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
 
 Required
 

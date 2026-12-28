@@ -451,7 +451,7 @@
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --trim-imports",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declaratio",
     "url": "/proof-reducer/dev/reference/cli/trim/#what-to-keep",
     "group": "trim"
   },
@@ -499,7 +499,7 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
     "url": "/proof-reducer/dev/reference/cli/trim/#target",
     "group": "trim"
   },
@@ -679,7 +679,7 @@
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --aggressive",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declaratio",
     "url": "/proof-reducer/dev/reference/cli/report/#what-to-keep",
     "group": "report"
   },
@@ -727,7 +727,7 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
     "url": "/proof-reducer/dev/reference/cli/report/#target",
     "group": "report"
   },
@@ -1423,7 +1423,7 @@
   },
   {
     "title": "Lean versions",
-    "text": "It works with Lean 4.33.0, 4.33.0-rc2, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.35.0-rc2, 4.35.0-rc3, 4.36.0, 4.37.0-rc1. If your lean-toolchain file names another version, it stops before it copies anything.",
+    "text": "It works with Lean 4.32.0, 4.33.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.1, 4.34.0, 4.34.0-rc1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.35.0-rc2, 4.35.0-rc3, 4.36.0, 4.37.0-rc1. If your lean-toolchain file names another version, it stops before it copies anything.",
     "url": "/proof-reducer/dev/verification/limits/#lean-versions",
     "group": "Limits and trust"
   },
