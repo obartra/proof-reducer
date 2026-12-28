@@ -10,35 +10,51 @@ import shlex
 
 # Semantics that argparse cannot express. Keep in sync with main's validation.
 HELP = {
-    'project': 'Local Lake checkout or Git URL with @ and a hexadecimal revision.',
-    '--target': 'Fully qualified declaration to preserve. Repeat for multiple targets.',
-    '--out': 'Fresh destination. For report the default is a sibling named <project>-report, or ./proof-reducer-report for Git inputs.',
-    '--keep': 'UTF-8 file of fully qualified names, one per line. Protects their compiled dependencies too.',
-    '--resume': 'Continue the same run with the same inputs, options and checkpoint.',
-    '--jobs': 'Maximum parallel jobs. Derived from CPU count and memory, capped at four by default.',
-    '--memory-gib': 'Memory budget in GiB. Defaults to 65% of physical memory rounded down, bounded to 1–36.',
-    '--max-seconds': 'Total wall time budget in seconds. Short runs can withdraw untested proposals.',
-    '--baseline-seconds': 'Cumulative baseline budget in seconds, up to six hours.',
-    '--build-growth-bytes': 'Estimated additional space for the build, in bytes.',
-    '--max-run-bytes': 'Limit the observed loss of free space on the volume, including concurrent writers.',
-    '--cache-dir': 'Shared download and analysis cache. Defaults to .proof-reducer-cache beside the output.',
-    '--erase-finished-scratch': 'Allow cleanup of unpublished scratch payload after completion. Keep source, records and caches.',
-    '--toolchain-dir': 'Directory for compiler installations.',
-    '--subdir': 'Path to the Lean package within the repository.',
-    '--only': 'Restrict removal to private commands. Preserve the module layout and public declarations.',
-    '--merged': 'Combine compiled and source references in one plan. The default for trim.',
-    '--slow': 'Use the earlier sweep and source-reference passes.',
-    '--baseline-from': 'Reuse a matching, retained kernel-checked baseline directory. Input, manifest, compiler and targets must agree.',
-    '--stream-threshold': 'Root-package module count above which analysis streams the dependency cone.',
-    '--fast': 'Analyze an already compiled local checkout. Skips source build, freshness checks and kernel replay.',
-    '--trim-imports': 'Remove redundant ordinary imports after declaration selection. Recheck import order and run the kernel checks.',
-    '--emit-patches': 'Write patches for a clean Git checkout. The complete applied series is checked. Individual subsets carry no such guarantee.',
-    '--profile': 'Record CPU and sampled memory use by phase.',
-    '--root-analysis': 'Analyze root-package metadata. Enabled for fast reports unless batch commit is selected.',
-    '--no-root-analysis': 'Disable the root collector for fast reports.',
-    '--aggressive': 'Experimental public API proposals for fast reports only.',
-    '--analysis-batch-commit': 'Experimental ingestion in complete batches during fast analysis.',
+    'project': 'The folder of your Lake project, or a Git URL followed by @ and a commit hash.',
+    '--target': 'The full name of a theorem to keep. Repeat it to keep more than one.',
+    '--out': 'A new folder for the result. It must not exist yet.',
+    '--keep': 'A text file of other names to keep, one full name per line. Everything they depend on stays too.',
+    '--resume': 'Continue a run that stopped. Repeat the original command and add this option.',
+    '--jobs': 'How many jobs to run at once. Use fewer to leave room for other work or to save memory.',
+    '--memory-gib': 'How much memory the run may use, in GiB. The run stops if it needs more.',
+    '--max-seconds': 'Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result.',
+    '--baseline-seconds': 'Time limit for building and checking the original project, in seconds.',
+    '--build-growth-bytes': 'How much disk space you expect the build to add, in bytes. The run won’t start without that much room.',
+    '--max-run-bytes': 'Stop if free disk space drops by more than this many bytes. Files written by other programs count too.',
+    '--cache-dir': 'Folder for downloads and saved analysis. Share it between runs to save time.',
+    '--erase-finished-scratch': 'Delete temporary build files when the run finishes. Your result and its records stay.',
+    '--toolchain-dir': 'Use the Lean compiler in this folder. It has to match the version your project asks for.',
+    '--subdir': 'Folder of the Lean package, if it isn’t at the top of the repository.',
+    '--only': 'Remove only private declarations. Public names and all files stay.',
+    '--merged': 'The standard method. You don’t need to set it for trim.',
+    '--slow': 'Use the first version of the removal method. It takes longer.',
+    '--baseline-from': 'Reuse the checked original from an earlier run. The project, commit, compiler and targets must be the same.',
+    '--stream-threshold': 'Projects with more modules than this are analyzed in parts to save memory.',
+    '--fast': 'Skip the build and read the files that your last lake build left. This takes seconds or minutes, but the list may be out of date if you changed the code since.',
+    '--trim-imports': 'Also remove imports that another import already provides. This adds a rebuild.',
+    '--emit-patches': 'Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.',
+    '--profile': 'Record how much time and memory each step takes.',
+    '--root-analysis': 'Read only your project’s own compiled files. This is already the default with --fast.',
+    '--no-root-analysis': 'Use the earlier analysis with --fast.',
+    '--aggressive': 'With --fast, also suggest unused public lemmas and instances that carry attributes. Nothing checks these suggestions.',
+    '--analysis-batch-commit': 'With --fast, save the analysis in batches.',
 }
+# What the reader types after the option, and defaults that need words.
+VALUES = {'--target':'NAME','--out':'FOLDER','--keep':'FILE','--profile':'extract | cleanup','--include':'NAME','--only':'internal',
+          '--jobs':'N','--memory-gib':'N','--max-seconds':'N','--baseline-seconds':'N','--build-growth-bytes':'N','--max-run-bytes':'N',
+          '--stream-threshold':'N','--cache-dir':'FOLDER','--toolchain-dir':'FOLDER','--subdir':'FOLDER','--emit-patches':'FOLDER',
+          '--baseline-from':'FOLDER','--module':'NAME','--patch':'FILE','--name':'NAME'}
+DEFAULT_TEXT = {'--out':{'report':'<project>-report next to the project'},'--cache-dir':'.proof-reducer-cache next to the output folder',
+                '--toolchain-dir':'an installed compiler, or a download','--profile':{'trim':'extract, or cleanup with --emit-patches'}}
+GROUPS = [
+    ('What to keep',['project','--target','--keep','--only']),
+    ('What to remove',['--profile','--include','--trim-imports']),
+    ('Output',['--out','--emit-patches','--resume']),
+    ('Speed and limits',['--fast','--jobs','--memory-gib','--max-seconds','--baseline-seconds']),
+    ('Project setup',['--subdir','--lake-update','--cache-dir','--toolchain-dir']),
+    ('Rarely needed',['--max-run-bytes','--build-growth-bytes','--erase-finished-scratch','--baseline-from','--stream-threshold','--timings',
+                      '--merged','--slow','--root-analysis','--no-root-analysis','--aggressive','--analysis-batch-commit']),
+]
 requires = {'--analysis-batch-commit':['--fast'], '--root-analysis':['--fast'], '--aggressive':['--fast']}
 pairs = [('merged','slow'),('slow','only'),('fast','slow'),('fast','baseline-from'),
          ('lake-update','slow'),('lake-update','fast'),('trim-imports','only'),('trim-imports','slow'),('aggressive','only'),
@@ -74,10 +90,10 @@ def parser_from(source):
 
 
 SPLIT_HELP = {
-    'project': 'Local Lake checkout. Git URLs are not supported.',
-    '--module': 'Module that holds the theorem you want.',
-    '--patch': 'Write a Git patch to a new file. Without it, the command only shows the savings.',
-    '--name': 'Name of the new file under each connector. Change it if that file already exists.',
+    'project': 'The folder of your Lake project. Git URLs don’t work here.',
+    '--module': 'The module that holds the theorem you want.',
+    '--patch': 'Write the change to this new file as a Git patch. Without it, the command only shows what it would save.',
+    '--name': 'Name for the new files that the patch adds. Change it if a file with that name already exists.',
 }
 
 
@@ -100,6 +116,7 @@ def split_options(source):
         opts[key] = dict(description=SPLIT_HELP[key],required=a.required,repeatable=False,
                          type='path' if a.type is Path else 'string',default=a.default,requires=[],conflicts=[],
                          since='0.8.0',example='proof-reducer '+' '.join(argv))
+        if key in VALUES: opts[key]['value']=VALUES[key]
     assert set(opts)==set(SPLIT_HELP)
     return opts, parser.parse_args
 
@@ -115,15 +132,21 @@ def specification(source,version,split_source):
     profiles = '--include' in parsers['trim']._option_string_actions
     if profiles:
         help_text['--timings'] = help_text['--profile']
-        help_text['--profile'] = 'Choose cleanup for numbered families or extract for all eligible declarations. Patches default to cleanup. Other outputs default to extract.'
-        help_text['--include'] = 'Opt a declaration or module into cleanup by exact name. Keep rules and reference protections still apply.'
+        help_text['--profile'] = 'How much to remove. extract removes everything it can that your targets don’t use. cleanup removes only unused families of numbered names, which are usually generated.'
+        help_text['--include'] = 'With cleanup, also consider this declaration or module. Repeat it to add more.'
     if '--lake-update' in parsers['trim']._option_string_actions:
-        help_text['--lake-update'] = 'Run lake update in the private copy before building. Use it when the project’s update hook patches its dependencies. Locked revisions and project files must stay the same.'
+        help_text['--lake-update'] = 'Run lake update in the copy before building. Use it if the project changes its dependencies during lake update.'
     limits = bounds.copy()
     if 'args.baseline_seconds<=21600' not in source:
         # Later versions limit the baseline only by the overall time budget.
         limits['baseline-seconds'] = (1, None)
-        help_text['--baseline-seconds'] = 'Cumulative baseline budget in seconds. Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.'
+        help_text['--baseline-seconds'] += ' Raise it with --max-seconds for a large project. A stopped run can resume with a higher value.'
+    machine = {'--jobs':'one for each core with 4 GiB of memory','--memory-gib':'80% of the machine’s memory'}
+    if 'min(36' in source:
+        # Released versions keep their own defaults and limit.
+        machine = {'--jobs':'up to 4, depending on cores and memory','--memory-gib':'65% of the machine’s memory, up to 36'}
+    else:
+        limits['memory-gib'] = (1, None)
     commands={}
     seen=set()
     for cmd,parser in parsers.items():
@@ -146,6 +169,10 @@ def specification(source,version,split_source):
             if key=='--emit-patches': item['input']='clean committed Git checkout'
             if a.choices: item['choices']=list(a.choices)
             if key in DATES:item['since']=DATES[key]
+            if key in VALUES:item['value']=VALUES[key]
+            words=machine.get(key) or DEFAULT_TEXT.get(key)
+            if isinstance(words,dict):words=words.get(cmd)
+            if words:item['default_text']=words
             if key in requires and key!='--root-analysis':item['experimental']=True
             if key[2:] in limits:
                 lo,hi=limits[key[2:]]

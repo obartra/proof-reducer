@@ -10,9 +10,9 @@ A proposed deletion is accepted only after build and mandatory proof gates. Fail
 
 Review mode retains the full root-package module layout. `report` stops with a diagnostic list; `trim --emit-patches` applies the existing declaration passes, exports per-directory diffs against the input commit, then reapplies the complete series in a private copy and gates it. A keep file seeds additional protected declarations and dependencies. The input is never edited. See [gate policy](GATE.md) for the assurance boundary.
 
-Source-constant reference data is incomplete for elaboration: namespace-only `open` commands, notation and tactic behavior may depend on imports without recorded constant uses. The RH archive canary demonstrated this. Reference closure is an upper bound on eligibility, not a substitute for rebuilding. A target-statement check does not promise that all non-target API clients still compile.
+Source-constant reference data is incomplete for elaboration: namespace-only `open` commands, notation and tactic behavior may depend on imports without recorded constant uses. Reference closure is an upper bound on eligibility, not a substitute for rebuilding. A target-statement check does not promise that all non-target API clients still compile.
 
-Lines exclude blank lines and comments. LeanLean tokens use the repository counter consistently before and after a pass. Compiled records may include repeated copies of a constant in module environments; their count differs from source commands. Whole-package extraction and within-closure declaration savings have separate denominators. Measurements and historical experimental Stage 2 folding are in [RESULTS](RESULTS.md); folding is not part of this command.
+Lines exclude blank lines and comments. LeanLean tokens use the repository counter consistently before and after a pass. Compiled records may include repeated copies of a constant in module environments; their count differs from source commands. Whole-package extraction and within-closure declaration savings have separate denominators. See the [results](https://obartra.github.io/proof-reducer/benchmarks/).
 
 ## Bounded disk use
 
@@ -52,9 +52,7 @@ On macOS, `--memory-gib` now bounds both owned resident memory and the process
 tree's physical footprint (`ri_phys_footprint`), including paged memory. A
 checker can have low RSS while macOS pages its heap to internal swap; either
 limit stops the owned job. External TMPDIR/cache placement does not redirect
-that swap. Both peaks are reported, and the internal free-space guard still applies. The
-[cleanup audit](history/ERASE-2026-12-11.md#internal-writes) measured this on
-the community-RH stock replay.
+that swap. Both peaks are reported, and the internal free-space guard still applies.
 
 ## Merged-candidate experiment
 
@@ -101,11 +99,6 @@ removals, and does not authenticate whether those artifacts are fresh. Precision
 must be measured against gated results, including the original path's bounded
 withdrawals rather than treating every withdrawal as necessary.
 
-[Historical per-pass and command-receipt timings](evidence/v03-historical-performance.json)
-separate original wall time, completed-pass time and failed attempts. In
-particular, 542 of zeta23's 543 recorded restorations were recovery withdrawals;
-they do not prove that those declarations were individually needed.
-
 The merged parser restores imported scoped notation named in the immutable
 source prefix, without elaborating commands or expanding macros. A parse
 failure remains a conservative retention, not proof that a declaration is
@@ -141,8 +134,6 @@ closure; dependency-package source is excluded. Whole-package scope counts
 every root-package source module. Patch mode preserves that layout and
 reports both scopes. Synthetic output-library files are identified
 separately. A whole-package reduction must not be divided by closure tokens.
-The [SardMoreira reconciliation](RESULTS.md#sardmoreira-scope-reconciliation)
-shows both denominators for the same patched outputs.
 
 ## Policy-bound resume
 
@@ -176,9 +167,6 @@ policy and resume arguments are bound before editing. The same full final build,
 source/unknown inventory, stock replay, axiom and statement gates remain required.
 Generated co-removals are audited separately from source-command category counts.
 
-[The analysis-only Lean4.35 fixture](evidence/unattended-C1-internal-report-native-435.json)
-checks the filter on real compiled input. It is not a trim acceptance or a
-validation of the blocked dependency-identity gate. No current internal-only
-patch series is presented as accepted. Diff hygiene that would remove comments,
+Diff hygiene that would remove comments,
 blocks, `open` or `variable` commands remains deferred; guessed extents and
 unverified elaboration dependencies are not exempted from the gate.

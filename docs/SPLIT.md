@@ -39,6 +39,8 @@ Both examples are from [openai/math](https://github.com/openai/math) at commit `
 
 The smaller four exponentials version built in 23 minutes on a 2-core machine with 8 GB of memory. The largest process used 2.9 GiB. Its statements matched the published ones, and it used only the standard axioms.
 
+`trim` then took four exponentials down further. Counting lines of code without blank lines or comments, the project went from 885,399 lines to 148,398 with `split` and to 127,507 with `trim`. The result passed every [check](GATE.md). The `trim` run took 3 hours and 20 minutes and used 20.6 GiB of memory, with v0.8.1.
+
 Most projects have no connector files, and for those the command changes nothing. Out of 226 larger proofs in openai/math, an early version cut more than 20% of the files in 5. All 5 were closely related.
 
 ## Limits

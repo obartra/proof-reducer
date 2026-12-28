@@ -11,7 +11,7 @@ On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --branch v0.8.1 https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch v0.8.1 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -78,9 +78,13 @@ If you're reviewing someone else's result, start with a trusted copy of the orig
 
 ## Results
 
-For the Batteries `extract` run targeting `List.headD_eq_head?` (for this theorem only), declaration removal saved 2,700 of 7,719 tokens within the target’s import closure. Module extraction kept one of 270 project modules. Those are separate steps. Other targets may need every declaration in the files they use.
+| Project | Kept | Lines of code before | After | Removed |
+|---|---|---:|---:|---:|
+| [Four exponentials](docs/SPLIT.md) | 1 theorem | 885,399 | 127,507 | 85.6% |
+| [MarkoffModP](docs/MARKOFFMODP.md) | 14 theorems | 144,466 | 109,577 | 24.2% |
+| [zeta23](docs/ZETA23.md) | 50 theorems | 80,911 | 68,418 | 15.4% |
 
-[Reproduction pins and results](docs/RESULTS.md) · [Declaration counts](docs/releases/v0.5.0.md) · [Import counts](docs/releases/v0.5.1.md) · [Timings](docs/PERFORMANCE.md) · [Missed candidates](docs/RECALL.md)
+Every result passed the checks above. [More results](https://obartra.github.io/proof-reducer/benchmarks/)
 
 ## Status and limits
 
@@ -88,11 +92,11 @@ A reduced package may omit public declarations used by downstream clients. Test 
 
 Lean syntax, attributes, instances and initialization can make apparently unused code necessary. The tool keeps uncertain cases and restores changes that fail checks. A short time budget can also leave candidates untested. Zero removals alone tells you little about whether the code is necessary.
 
-[Method](docs/METHOD.md) · [Comparison with other tools](docs/COMPARISON.md) · [Technical report](docs/REPORT.md) · [Experimental modes](docs/EFFECTIVENESS.md)
+[Method](docs/METHOD.md) · [Which tool should I use?](https://obartra.github.io/proof-reducer/docs/choose/)
 
 ## Cite
 
-Cite the version and result ID you used. See [CITATION.cff](CITATION.cff) and the [evidence guide](https://obartra.github.io/proof-reducer/benchmarks/sardmoreira/#cite-a-result).
+Name the version you used. See [CITATION.cff](CITATION.cff).
 
 ## Author
 

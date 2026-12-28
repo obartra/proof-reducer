@@ -24,8 +24,6 @@ Both projects also passed separate stock fresh replays on Lean 4.34.0-rc2. The f
 | Original | 771,245 | 970.16 s | 10.68 GiB | 0 |
 | Reduced project | 771,242 | 970.83 s | 10.68 GiB | 0 |
 
-The [measurement record](evidence/axiommath-extract.json) includes the replay markers, counts and receipt hashes.
-
 ## Reproduction
 
 From a checkout of proof-reducer at `5aa46cfe7409b92d3301a37fe6feeda241a83816`, set `LEAN_SDK` to the absolute path of the Lean 4.34.0-rc2 installation. Use fresh input, output and cache directories.

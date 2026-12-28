@@ -84,27 +84,27 @@
 
 ## 0.5.1
 
-[Optional import trimming](docs/releases/v0.5.1.md) adds `--trim-imports` after declaration selection.
+[Optional import trimming](https://github.com/obartra/proof-reducer/releases/tag/v0.5.1) adds `--trim-imports` after declaration selection.
 
 ## 0.5.0 (2026-12-17)
 
-Support parser-checked contextual declarations. See the [three corpus results](docs/releases/v0.5.0.md).
+Support parser-checked contextual declarations. See the [three corpus results](https://github.com/obartra/proof-reducer/releases/tag/v0.5.0).
 
 ## 0.4.1 (2026-12-17)
 
-Fast reports use root-package analysis. Trim avoids duplicate failed builds and shares dependency loading within each definition audit. See the [release notes](docs/releases/v0.4.1.md).
+Fast reports use root-package analysis. Trim avoids duplicate failed builds and shares dependency loading within each definition audit. See the [release notes](https://github.com/obartra/proof-reducer/releases/tag/v0.4.1).
 
 ## 0.4.0 (2026-12-16)
 
 Added opt-in root-package analysis for `report --fast --root-analysis`. It reads existing compiled inputs. The default planner and verification requirements stayed unchanged. Fresh kernel checks reproduced the accepted edits on Batteries, SardMoreira and zeta23, including the complete SardMoreira patch series.
 
-See the [release notes](docs/releases/v0.4.0.md) for timing conditions and limits.
+See the [release notes](https://github.com/obartra/proof-reducer/releases/tag/v0.4.0) for timing conditions and limits.
 
 ## 0.3.1 — 2026-12-15
 
 Parser-certified compiler attributes no longer blanket-protect unused definitions. Batteries accepts 46 commands; SardMoreira 69 and zeta23 502 pass the same implementation, including Sard patches. Scoped miss-set recall is 28/28 Batteries names and 0/47 Zeta names; protections and context-dependent failures are explicit. Cold timing remains incomplete.
 
-See [release notes](docs/releases/v0.3.1.md) and [recall evidence](docs/RECALL.md).
+See [release notes](https://github.com/obartra/proof-reducer/releases/tag/v0.3.1).
 
 ## 0.3.0 — 2026-12-15
 
@@ -115,7 +115,7 @@ See [release notes](docs/releases/v0.3.1.md) and [recall evidence](docs/RECALL.m
 - Accept Batteries 13 and SardMoreira 69 command removals, including both Sard patches. Mark Zeta23 resource-incomplete, and recall/cold measurements partial.
 - Add source-command categories, report-only internal filtering and public API proposals. Leave SQLite batching off by default; no end-to-end benefit was established.
 
-See [release notes](docs/releases/v0.3.0.md) for scopes, limits and validation.
+See [release notes](https://github.com/obartra/proof-reducer/releases/tag/v0.3.0) for scopes, limits and validation.
 
 ## Earlier unreleased work included in 0.3.0
 

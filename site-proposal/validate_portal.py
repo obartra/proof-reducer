@@ -37,7 +37,7 @@ for prefix in ['', 'latest/', *versions['editions'].values()]:
     for cmd,options in read(folder/'cli.json')['commands'].items():
         text=(folder/'reference/cli'/cmd/'index.md').read_text()
         for key,item in options.items():
-            assert ('## '+key+'\n') in text and item['example'] in text
+            assert ('### '+key+'\n') in text and item['description'].split('.')[0].split('--')[0].strip()[:30] in text.replace('`',''),(cmd,key)
     assert (folder/'pagefind/pagefind.js').is_file()
 
 for path in re.findall(r'https://obartra.github.io/proof-reducer/([^)]*)',Path('README.md').read_text()):
@@ -82,12 +82,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
                 if width <= 390:
                     assert table.evaluate("el => {el.scrollLeft = el.scrollWidth; return el.scrollLeft > 0}")
             if route=='benchmarks/':
-                assert page.locator('.result').count()==5
-                first=page.locator('.result').first
-                assert 'NFWeakPartition' in first.inner_text() and 'cleanup' in first.inner_text()
-                assert first.locator('li').count()==6
-                page.locator('.record summary').first.click()
-                assert page.locator('.record[open]').count()==1
+                assert page.locator('.result').count()==len(read(Path('site-proposal/results.json')))
             if route=='verification/' and width>980:
                 assert page.locator('#build-and-replay h2').bounding_box()['y']<650
             md=(root/route/'index.md').read_text()
@@ -108,6 +103,10 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
         page.wait_for_selector('#matches a[href$="/trim/#trim-imports"]')
         page.keyboard.press('Enter')
         page.wait_for_url('**/trim/#trim-imports')
+        # A link to a folded option shows it.
+        page.goto(site+'reference/cli/trim/#stream-threshold')
+        page.locator('#stream-threshold').wait_for(state='visible')
+        page.goto(site+'reference/cli/trim/#trim-imports')
         page.select_option('#edition','dev')
         page.wait_for_url('**/dev/reference/cli/trim/#trim-imports')
         page.locator('#theme').click()
@@ -131,6 +130,8 @@ with TemporaryDirectory() as tmp,sync_playwright() as api:
     page=browser.new_page(java_script_enabled=False)
     page.goto(site+'reference/cli/trim/')
     assert page.locator('#trim-imports').is_visible()
+    page.locator('.more summary').click()
+    assert page.locator('#slow').is_visible()
     assert page.locator('.siblings').is_visible()
     browser.close()
     server.shutdown()

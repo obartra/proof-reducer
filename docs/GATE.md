@@ -167,29 +167,12 @@ There is no derived `BEq` dependency for `ConstantInfo`, any of its eight payloa
 records, or recursor rules. Name, level and expression equality and primitive
 fields are available on every supported pin. All payload fields were checked
 against the five SDK definitions; native fixtures mutate each field independently.
-All five native compiler pins and all seven public CI jobs pass on the release code.
-Batteries and SardMoreira have current revision-6 corpus gates; Zeta23 is resource-incomplete
-and has no current corpus acceptance. See the [release validation record](evidence/unattended-takeover-v030-readiness.json).
-
-Historical revision 4 failed to compile on Lean 4.34 because record equality was
-unavailable ([first failure](evidence/unattended-A6-policy-v4-native-434-compatibility-failure.json),
-[second failure](evidence/unattended-A6-policy-v4-native-434-blocked-final.json)).
-This was classified as an infrastructure failure, which permits general
-corrections and retries within the phase budget. Those old failures
-remain recorded; their attempt count does not prohibit the new validation. Prior
-component passes and prior-policy corpus outcomes retain their original scope.
-
-## Archive exception: rebuilt-kernel
-
-For the RH archive, the required unchanged-module coverage is the proof-owner cone (146,440 modules) plus anything a candidate rebuilds. Removed modules need no replay receipt. Every rebuilt module must have a fresh stock replay receipt. Axiom audit, exact target statement diff, compiled/source inventory and source edit checks remain mandatory. Unchanged modules use pinned upstream artifacts, with baseline replay pending. This tier is labelled **rebuilt-kernel**, not kernel. It upgrades only when receipts cover all required unchanged modules with zero mismatches. The full rule is retained in [the historical archive gate](history/STAGE1-ARCHIVE-GATE.md).
-
-Replay was paused at 8,171/146,440 proof-owner modules, observed 2026-12-10T14:36:27.777617+00:00. No paused progress is silently counted as verification. The published Nonvanishing and readable GRH reductions are at kernel tier; they do not use this archive exception.
 
 ## Execution limits
 
 Production copy, build and export admissions enforce 15 GB internal / 60 GB external floors, plus an 11 GB shutdown reserve and estimated writes. External jobs verify volume identity, ownership and fail closed on disconnect. Aggregate RSS is limited to 36 GiB, with earlier watchdog thresholds. Failure and restore receipts remain durable; only finished scratch may be cleaned under its applicable authorization. Hosted public fixtures use bounded disposable runners with a separately explicit 8 GB test floor.
 
-Fixtures cover unplanned source edits, mapped generated ownership changes, missing output artifacts, keep protection, report/patch behavior, failed/resumed output and artifact tampering. No fixture justifies waiving a failed corpus gate. [Reproduction and result IDs](RESULTS.md).
+Fixtures cover unplanned source edits, mapped generated ownership changes, missing output artifacts, keep protection, report/patch behavior, failed/resumed output and artifact tampering.
 
 
 Independent modules can legitimately declare the same public names, as a trusted

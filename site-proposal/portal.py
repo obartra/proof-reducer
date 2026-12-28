@@ -10,13 +10,14 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from lxml import html
 import build as b
-from content import groups,labels,routes,make
+from content import MOVED,groups,labels,routes,make
 from contract import contracts,specification
 
 SITE='https://obartra.github.io/proof-reducer/'
 PUBLIC=Path('public')
-BRAND=b.pages['index'].split('<header>')[1].split('</a>')[0]+'</a>'
-THEME=b.pages['index'].split('</header>')[0].split('<button id="theme"')[1]
+LAYOUT=b.template('header')
+BRAND=LAYOUT.split('</a>')[0]+'</a>'
+THEME=LAYOUT.split('<button id="theme"')[1].rstrip()
 SECTIONS={k:name for name,items in groups.items() for k,_,_ in items}
 
 
@@ -51,6 +52,8 @@ def markdown(el,url):
     value=clean(el.text)+''.join(markdown(child,url)+clean(child.tail) for child in el)
     if tag=='a':return '['+value.strip()+']('+urljoin(url,el.get('href'))+')'
     if tag=='code':return '`'+value+'`'
+    if cls=='value':return '`'+value+'`'
+    if cls=='name':return '\n\n'+value.strip()+'\n\n'
     if tag in ['h1','h2','h3','summary']:
         return '\n\n'+'#'*(int(tag[1]) if tag!='summary' else 3)+' '+value.strip()+'\n\n'
     if tag in ['p','li','aside','div','dt','dd','blockquote','figcaption','section']:
@@ -70,7 +73,7 @@ def decorate(key,body,base,version,choices):
     body=re.sub(r'href="([a-z]+)\.html',resolve,body)
     body=body.replace('href=\'trim.html','href=\''+href('trim'))
     if version=='dev':
-        body=body.replace('git clone --branch v'+b.version,'git clone --branch main')
+        body=body.replace('--branch v'+b.version,'--branch main')
     headings=[]
     # Preserve grid children and give template sections stable link targets.
     def heading(m):
@@ -91,6 +94,8 @@ def decorate(key,body,base,version,choices):
         name=plain(h)
         text=' '.join(plain(n) for n in sec.iter('p'))
         entries.append(dict(title=name,text=text[:400],url=href(key)+'#'+sec.get('id'),group=labels[key]))
+    for row in doc.xpath('.//div[@class="option"]'):
+        entries.append(dict(title=plain(row.find('.//h3')),text=plain(row.find('.//p')),url=href(key)+'#'+row.get('id'),group=labels[key]))
     md=markdown(doc,base+routes[key])
     md=re.sub(r'\n[ \t]*(?:\n[ \t]*)+','\n\n',md).strip()+'\n'
     if key=='index':md=md.replace(')[',')\n\n[')
@@ -128,7 +133,7 @@ def decorate(key,body,base,version,choices):
     footer+='</footer>'
     notice=''
     if version=='dev' or b.version!=b.reviewed:
-        notice=f'<aside class="notice">{"Development build. " if version=="dev" else ""}Examples and evidence reviewed for v{b.reviewed}. {link(href("changelog"),"Check changes.")}</aside>'
+        notice=f'<aside class="notice">{"Development build. " if version=="dev" else ""}Examples are for v{b.reviewed}. {link(href("changelog"),"Check changes.")}</aside>'
     canonical=SITE+routes[key] if path.endswith('/latest/') else base+routes[key]
     markup=f'''<!doctype html>
 <html lang="en" data-base="{path}" data-route="{routes[key]}" data-version="{version}"><head>
@@ -197,13 +202,17 @@ def generate(prefix,version,source,split_source,choices):
         for pre in doc.iter('pre'):
             cmd=pre.text_content()
             if not cmd.startswith('proof-reducer '):continue
-            first=cmd.split('&&')[0].strip()
+            first=cmd.split('&&')[0].replace('\\\n',' ').strip()
             argv=shlex.split(first)[1:]
             if '--help' in argv:continue
             validate(argv)
             examples.append(dict(page=base+path,command=first,argv=['proof-reducer',*argv]))
         for span in doc.iter('h2'):
             if plain(span) not in md and not span.xpath('.//a'):raise ValueError((key,plain(span)))
+    for old,key in MOVED.items():
+        new=urlsplit(base).path+routes[key]
+        (root/old).mkdir(exist_ok=True,parents=True)
+        (root/old/'index.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Page moved</title><link rel="canonical" href="{base+routes[key]}"><meta http-equiv="refresh" content="0;url={new}"><a href="{new}">This page moved</a></html>\n')
     for path,audit in audits.items():
         for ref in audit.refs:
             url=urlsplit(urljoin(base+path,ref))

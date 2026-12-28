@@ -1,0 +1,14 @@
+[
+  {"name": "Four exponentials", "source": "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2",
+   "kept": "One theorem from a very large library", "how": "split, then trim", "files": [4808, 690], "lines": [885399, 127507],
+   "time": "3 h 20 min", "memory": "20.6 GiB", "version": "0.8.1", "details": "docs/SPLIT.md"},
+  {"name": "MarkoffModP", "source": "https://github.com/LeanPool/lean-pool/tree/29f0f1ef24a2f179d87623622d46b81804752e74",
+   "kept": "14 theorems", "how": "trim", "files": [622, 622], "lines": [144466, 109577],
+   "time": "3 h", "memory": "12.2 GiB", "version": "0.7.0", "details": "docs/MARKOFFMODP.md"},
+  {"name": "zeta23", "source": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23",
+   "kept": "50 theorems, including every result the project lists", "how": "trim", "files": [323, 319], "lines": [80911, 68418],
+   "time": "5 h 47 min", "memory": "30.9 GiB", "version": "0.7.0", "details": "docs/ZETA23.md"},
+  {"name": "NFWeakPartition", "source": "https://github.com/LeanPool/lean-pool/tree/29f0f1ef24a2f179d87623622d46b81804752e74",
+   "kept": "Six theorems, removing only generated families of lemmas", "how": "trim --emit-patches", "files": null, "lines": [1806858, 1708178],
+   "time": null, "memory": null, "version": "0.6.0", "details": "nf"}
+]

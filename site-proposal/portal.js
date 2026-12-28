@@ -108,6 +108,16 @@
     search()
   }
   $('#open-search').onclick = open
+  // A link to a folded option opens its list first.
+  function reveal() {
+    const target = location.hash && document.getElementById(location.hash.slice(1))
+    const folded = target && target.closest('details:not([open])')
+    if (!folded) return
+    folded.open = true
+    target.scrollIntoView()
+  }
+  addEventListener('hashchange', reveal)
+  reveal()
   modal.addEventListener('click',e=>{
     const box = modal.getBoundingClientRect()
     if (e.target.closest('a') || e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) modal.close()

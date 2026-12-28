@@ -1,6 +1,6 @@
 # Publishing the documentation
 
-The production generator is `portal.py`. The flat `mockup/` is a design fixture and a source of fonts, styles and the diagram. Its HTML is never deployed. `build.py` reads the pinned evidence and exports checked article bodies. `content.py` owns the workflow pages and directory structure.
+`portal.py` writes the site. `build.py` holds the released version, the supported Lean versions and some page text. `content.py` holds the other pages and the navigation. `mockup/` holds fonts, styles and scripts.
 
 Use a full Git checkout with release tags and Python 3.11 or newer. Run from the repository root with an empty build destination named `public`. Only run this on trusted source. The metadata extractor executes the argument parser and preflight of the selected release and checkout, stopping before pipeline creation.
 
@@ -9,7 +9,6 @@ python3 -m venv .docs-env
 . .docs-env/bin/activate
 pip install lxml==6.0.2 jsonschema==4.25.1 playwright==1.56.0
 python -m playwright install chromium
-python site-proposal/build.py --check
 python site-proposal/portal.py
 bash site-proposal/build_search.sh
 python site-proposal/validate_portal.py
