@@ -26,6 +26,8 @@ For example, `leanprover/lean4:v[4.36.0](https://github.com/obartra/proof-reduce
 | [4.35.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/docs/GATE.md) |
 | [4.36.0](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Stable | Target export | None listed |
 | [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/b50ade0a7e9ff461fd4ab65ed7fa9a43eb27b671/README.md#install-and-commands) | Candidate | Target export | None listed |
+| [4.35.0-rc2](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
+| [4.35.0-rc3](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
 
 Root modules and fresh replay.  Lean checks declarations in the selected project modules. A separate `leanchecker --fresh` run then rechecks each target module and everything it imports, including Lean’s core library.
 

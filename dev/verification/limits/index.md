@@ -16,7 +16,7 @@ The check on definitions covers your own project. For Mathlib and other dependen
 
 ## Lean versions
 
-It works with Lean 4.33.0, 4.33.0-rc2, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.36.0, 4.37.0-rc1. If your `lean-toolchain` file names another version, it stops before it copies anything.
+It works with Lean 4.33.0, 4.33.0-rc2, 4.33.1, 4.34.0-rc2, 4.34.1, 4.35.0, 4.35.0-rc2, 4.35.0-rc3, 4.36.0, 4.37.0-rc1. If your `lean-toolchain` file names another version, it stops before it copies anything.
 
 [Supported Lean versions →](https://obartra.github.io/proof-reducer/dev/reference/compatibility/)
 
