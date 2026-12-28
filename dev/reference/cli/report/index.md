@@ -58,7 +58,7 @@ Required
 
 `NAME`
 
-The full name of a theorem to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one.
 
 Required
 
@@ -131,6 +131,14 @@ Default: one for each core with 4 GiB of memory
 How much memory the run may use, in GiB. The run stops if it needs more.
 
 Default: 80% of the machine’s memory
+
+### --min-free-gib
+
+`N`
+
+How much disk space to leave free, in GiB. The run stops before it uses more.
+
+Default: 5
 
 ### --max-seconds
 

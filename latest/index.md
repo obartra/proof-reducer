@@ -50,6 +50,6 @@ It only deletes code, so proofs stay as they were. Some unused code can remain. 
 
 macOS or Linux, Python 3.11+, Git, curl and tar with zstd. [Check your Lean version](https://obartra.github.io/proof-reducer/latest/reference/compatibility/).
 
-A small project takes minutes and a large one takes hours. Keep at least 15 GB free on an internal disk, or 60 GB on an external one. You can [limit the cores and memory](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#speed-and-limits) it uses.
+A small project takes minutes and a large one takes hours. Keep at least 15 GB of disk space free, and more for a large project. You can [limit the cores and memory](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#speed-and-limits) it uses.
 
 Building a Lean project can run its code, so only use projects you trust.

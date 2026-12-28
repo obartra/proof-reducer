@@ -58,7 +58,7 @@ Required
 
 `NAME`
 
-The full name of a theorem to keep. Repeat it to keep more than one.
+The full name of a theorem or definition to keep. Repeat it to keep more than one.
 
 Required
 

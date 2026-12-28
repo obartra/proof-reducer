@@ -14,7 +14,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem to keep. Repeat it to keep more than one.",
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
         "required": true,
         "repeatable": true,
         "type": "string",
@@ -346,7 +346,7 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem to keep. Repeat it to keep more than one.",
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
         "required": true,
         "repeatable": true,
         "type": "string",

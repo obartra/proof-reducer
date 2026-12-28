@@ -25,7 +25,7 @@
   },
   {
     "title": "Before you run",
-    "text": "macOS or Linux, Python 3.11+, Git, curl and tar with zstd. Check your Lean version. A small project takes minutes and a large one takes hours. Keep at least 15 GB free on an internal disk, or 60 GB on an external one. You can limit the cores and memory it uses. Building a Lean project can run its code, so only use projects you trust.",
+    "text": "macOS or Linux, Python 3.11+, Git, curl and tar with zstd. Check your Lean version. A small project takes minutes and a large one takes hours. Keep at least 15 GB of disk space free, and more for a large project. You can limit the cores and memory it uses. Building a Lean project can run its code, so only use projects you trust.",
     "url": "/proof-reducer/dev/#requirements",
     "group": "proof-reducer"
   },
@@ -451,7 +451,7 @@
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --trim-imports",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --trim-imports",
     "url": "/proof-reducer/dev/reference/cli/trim/#what-to-keep",
     "group": "trim"
   },
@@ -469,7 +469,7 @@
   },
   {
     "title": "Speed and limits",
-    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 80% of the machine’s memory Time limit for the whole run, in seconds. If time runs short, some unused code may stay in the result. Default: 43,200 (12 hours) Time limit for building ",
+    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 80% of the machine’s memory How much disk space to leave free, in GiB. The run stops before it uses more. Default: 5 Time limit for the whole run, in seconds. If time runs short, som",
     "url": "/proof-reducer/dev/reference/cli/trim/#speed-and-limits",
     "group": "trim"
   },
@@ -499,7 +499,7 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem to keep. Repeat it to keep more than one.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
     "url": "/proof-reducer/dev/reference/cli/trim/#target",
     "group": "trim"
   },
@@ -561,6 +561,12 @@
     "title": "--memory-gib",
     "text": "How much memory the run may use, in GiB. The run stops if it needs more.",
     "url": "/proof-reducer/dev/reference/cli/trim/#memory-gib",
+    "group": "trim"
+  },
+  {
+    "title": "--min-free-gib",
+    "text": "How much disk space to leave free, in GiB. The run stops before it uses more.",
+    "url": "/proof-reducer/dev/reference/cli/trim/#min-free-gib",
     "group": "trim"
   },
   {
@@ -673,7 +679,7 @@
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --aggressive",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declarations. Public names and all files stay. Can’t be used with --slow or --aggressive",
     "url": "/proof-reducer/dev/reference/cli/report/#what-to-keep",
     "group": "report"
   },
@@ -721,7 +727,7 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem to keep. Repeat it to keep more than one.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one.",
     "url": "/proof-reducer/dev/reference/cli/report/#target",
     "group": "report"
   },
@@ -777,6 +783,12 @@
     "title": "--memory-gib",
     "text": "How much memory the run may use, in GiB. The run stops if it needs more.",
     "url": "/proof-reducer/dev/reference/cli/report/#memory-gib",
+    "group": "report"
+  },
+  {
+    "title": "--min-free-gib",
+    "text": "How much disk space to leave free, in GiB. The run stops before it uses more.",
+    "url": "/proof-reducer/dev/reference/cli/report/#min-free-gib",
     "group": "report"
   },
   {
@@ -1417,7 +1429,7 @@
   },
   {
     "title": "Time, memory and disk",
-    "text": "Expect minutes for a small project and hours for a large one. Keep at least 15 GB free on an internal disk, or 60 GB on an external one. See the disk rules before a long run.",
+    "text": "Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the disk rules before a long run.",
     "url": "/proof-reducer/dev/verification/limits/#time-memory-and-disk",
     "group": "Limits and trust"
   },
