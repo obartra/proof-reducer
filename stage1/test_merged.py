@@ -624,7 +624,7 @@ class MergedTests(unittest.TestCase):
                 peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=10*2**30))
             _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
             self.assertEqual(adapter.run.call_args.args,
-                (root,'kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A','A.B'))
+                (root,'kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A'))
             self.assertEqual(adapter.run.call_args_list[0].args,
                 (root,'kernel-replay-pilot','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A.B'))
             self.assertLess(rows[0]['parallelism']['projected_footprint_bytes'],24*2**30)
@@ -632,6 +632,11 @@ class MergedTests(unittest.TestCase):
             (root/'replay.log').write_text('replaying A\n')
             with self.assertRaisesRegex(ValueError,'omitted required module'):
                 adapter.kernel_replay(root,dict(t='A.B'),paths)
+
+    def test_replay_names_each_module_once(self):
+        from .adapter import covering_prefixes
+        self.assertEqual(covering_prefixes(['A','A.B','A.B.C','AB','D.E','D.E.F','D.G']),['A','AB','D.E','D.G'])
+        self.assertEqual(covering_prefixes(['A.B']),['A.B'])
 
     def test_replay_checks_one_large_module_once(self):
         from .adapter import Lean434
@@ -649,7 +654,7 @@ class MergedTests(unittest.TestCase):
                 peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
             _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
             self.assertEqual([c.args[1:] for c in adapter.run.call_args_list],
-                [('kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A','A.B','A.C')])
+                [('kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A')])
             self.assertEqual((rows[0]['parallelism']['workers'],rows[0]['pilots']),(1,[]))
             # Two halves are worth more workers, so their memory is measured.
             (compiled/'A/C.olean').write_bytes(b'x'*700);(compiled/'A/B.olean').write_bytes(b'x'*690);(compiled/'A.olean').write_bytes(b'x'*30)

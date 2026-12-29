@@ -208,6 +208,18 @@ def require_fresh_coverage(gate, pin, targets):
                          + ". Run a new baseline with the current gate.")
 
 
+def covering_prefixes(modules):
+    """Leave out each module that another one covers by name: leanchecker A also replays A.B.
+
+    It searches every compiled file again for each name, Mathlib's included.
+    """
+    names = set(modules)
+    def covered(module):
+        parts = module.split(".")
+        return any(".".join(parts[:n]) in names for n in range(1, len(parts)))
+    return sorted(m for m in names if not covered(m))
+
+
 def quote_module(name):
     """Spell a module name as Lean source, with guillemets where a part needs them."""
     return ".".join(p if re.fullmatch(r"[^\W\d][\w'!?]*", p) else f"«{p}»" for p in name.split("."))
@@ -859,7 +871,7 @@ class Lean434(Lean435):
             decision['requested_maximum_workers']=maximum
             decision['idle_admission']=idle_cap
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
-            receipt=self.run(root,'kernel-replay','env','env',f"LEAN_NUM_THREADS={decision['workers']}",'leanchecker','-v',*required)
+            receipt=self.run(root,'kernel-replay','env','env',f"LEAN_NUM_THREADS={decision['workers']}",'leanchecker','-v',*covering_prefixes(required))
             log=(self.evidence/receipt['log']).read_text()
             observed=sorted({line.removeprefix('replaying ').strip() for line in log.splitlines()
                              if line.startswith('replaying ')})
