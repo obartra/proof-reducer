@@ -7,6 +7,7 @@ import time
 from .runtime import BudgetExceeded, sha
 
 _LOCATION = re.compile(r"^error:\s+(.+?\.lean):\d+:\d+:")
+_GENERATED_PART = re.compile(r"_|eq_|match_\d|congr_|splitter$|proof_")
 _COLOR = re.compile(r"\x1b\[[0-9;]*m")
 
 
@@ -35,6 +36,71 @@ def build_errors(evidence, receipt, candidate, paths):
             if path.as_posix() in known:
                 failed.setdefault(path.as_posix(), text)
     return failed or ({'': first} if first else {})
+
+
+def behind_helpers(keys, mapping, ids, lines, text, database=None):
+    """Removed commands that made Lean create these hidden declarations.
+
+    Lean stores some helpers without saying which command they came from. The
+    name can say so, as in `foo._sparseCasesOn_1`. Otherwise it is a command in
+    the same module that uses the helper, and putting back one is enough. If no
+    compiled term uses it, look for source that mentions what it unfolds.
+
+    Returns the commands found, and the rest of a module where nothing was.
+    """
+    import json, sqlite3, zlib
+    from contextlib import closing
+    owners, found, unclear = defaultdict(set), set(), {}
+    for record in mapping['records']:
+        if record.get('command_id') in ids:
+            owners[tuple(record['key'])].add(record['command_id'])
+    for command in mapping['commands']:
+        if command['id'] in ids:
+            for name in command['anchors']:
+                owners[tuple(name.split('.'))].add(command['id'])
+    for module, names in keys.items():
+        for key in names:
+            marker = next((i for i, part in enumerate(key) if type(part) is int), None) if key[0] == '_private' else None
+            spellings = [key] if marker is None else [key, key[marker + 1:]]
+            named = next((owners[s[:n]] for n in range(len(key) - 1, 0, -1) for s in spellings if s[:n] in owners), None)
+            if named:
+                found |= named
+            else:
+                unclear[module, key] = set()
+    modules = {module for module, _ in unclear}
+    if database and unclear:
+        with closing(sqlite3.connect(f'file:{database}?mode=ro', uri=True)) as db:
+            for module in modules:
+                uses = {}
+                for name, raw in db.execute('SELECT id, edges FROM declarations WHERE owner=?', (module,)):
+                    if isinstance(raw, bytes): raw = zlib.decompress(raw)
+                    uses[tuple(json.loads(name))] = {tuple(e) for e in json.loads(raw)}
+                for (m, key), users in unclear.items():
+                    # A helper can be used through another helper.
+                    todo, seen = [key], set()
+                    while m == module and todo:
+                        wanted = todo.pop()
+                        for name, edges in uses.items():
+                            if wanted in edges and name not in seen:
+                                seen.add(name)
+                                users.update(owners.get(name, ()))
+                                if name not in owners: todo.append(name)
+    unknown = set()
+    for (module, key), users in unclear.items():
+        if users:
+            continue
+        here = {c['id'] for c in mapping['commands'] if c['id'] in ids and c['module'] == module}
+        words = [p for p in key[1 if key[0] == '_private' else 0:] if isinstance(p, str)]
+        words = [w for w in words if not _GENERATED_PART.match(w)][-1:]
+        mentions = {i for i in here for w in words
+                    if re.search(rf"(?<![\w'?!]){re.escape(w)}(?![\w'?!])", text(i))}
+        (found if mentions else unknown).update(mentions or here)
+    left = [users for users in unclear.values() if users and not users & found]
+    while left:
+        best = min(set().union(*left), key=lambda i: (-sum(i in users for users in left), lines[i], i))
+        found.add(best)
+        left = [users for users in left if best not in users]
+    return found, unknown - found
 
 
 def import_graph(index, paths):
@@ -96,8 +162,22 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
     current, seen, reasons = set(universe), set(), {}
     stats = dict(file_guided_rebuilds=0, refinement_builds=0, guided_stop='eight builds')
     passed = False
+    settled = set()  # The check named these, so trying them again would fail again.
     for _ in range(8):
         row = trials[-1]
+        behind = set(row.get('restore', ())) & current
+        if behind:
+            narrowed = normalize(current - behind)
+            settled |= current - normalize(current - set(row.get('certain', ())))
+            for i in current - narrowed:
+                reasons[i] = f"Build {row['number']} — Lean keeps a hidden declaration for it"
+            current = narrowed
+            stats['helper_restores'] = stats.get('helper_restores', 0) + 1
+            if attempt(current):
+                stats['guided_stop'] = 'passed'
+                passed = True
+                break
+            continue
         files = set(row.get('failed_files', ()))
         if not files or files <= seen:
             stats['guided_stop'] = 'repeated files' if files else 'no project location'
@@ -138,7 +218,7 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
                  guided_restored_commands=len(restored))
     if restored and weight * 100 >= total:
         # The passing selection is a floor. A trial may only add removals.
-        units = [group & restored for group in clusters if group & restored]
+        units = [group & restored - settled for group in clusters if group & restored - settled]
         def visit(groups):
             nonlocal accepted
             if not groups or 'refinement_stop' in stats:
@@ -147,7 +227,9 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
             trial = normalize(accepted | additions)
             if not accepted < trial:
                 return
-            if trial != universe:  # the initial full batch already failed
+            # The same removals would fail in the same way.
+            known = next((t for t in trials if not t['passed'] and set(t['command_ids']) == trial), None)
+            if known is None:
                 previous = len(trials)
                 result = (refine_attempt or attempt)(trial)
                 stats['refinement_builds'] += len(trials) - previous
@@ -159,9 +241,10 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
                 if result:
                     accepted = trial
                     return
-                if len(groups) == 1:
-                    for i in trial - accepted:
-                        reasons[i] = diagnostic(trials[-1])
+                known = trials[-1]
+            if len(groups) == 1:
+                for i in trial - accepted:
+                    reasons[i] = diagnostic(known)
             if len(groups) > 1:
                 mid = len(groups) // 2
                 visit(groups[:mid])

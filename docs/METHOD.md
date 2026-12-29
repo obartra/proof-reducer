@@ -75,7 +75,9 @@ Unsafe/partial handling matches the stock replay operation and is recorded.
 
 The source build combines module extraction and declaration edits with output
 configuration. On a source-build failure, restoration splits by modules and
-strongly connected reference clusters; every trial is dependency closed. No
+strongly connected reference clusters; every trial is dependency closed. An
+inventory rejection is handled in the same way. Lean's name for a hidden helper,
+or the compiled code that uses it, usually shows which removal to undo. No
 inventory/gate rejection is reinterpreted as a successful source trial. The
 final generated-inventory plan is frozen before its successful build. Source
 anchors and unknown records remain exact; generated changes are recorded.
@@ -110,6 +112,11 @@ Numbered `_abel` helpers use the same generated-family audit as numbered
 `_simp` helpers. Mathlib's [Abel tactic at the measured pin](https://github.com/leanprover-community/mathlib4/blob/51e6992efd06126df61a496bebf8f49482a4e129/Mathlib/Tactic/Abel.lean#L446)
 creates these with `mkAuxTheorem`; a unique mapped source parent is required.
 Authored anchors take precedence, and unrecognized records remain exact.
+
+Definitions by cases can share a hidden `_sparseCasesOn` helper, which Lean
+names after the first one in the file. Removing that definition moves the helper
+to the next one that uses it. The same audit covers these helpers. A target's
+statement and the definitions it uses must still match exactly.
 
 Patch verification can reuse a native inventory only when source, every
 root/dependency compiled artifact, the native helper and the successful gate

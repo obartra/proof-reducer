@@ -361,8 +361,13 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, known=None, fast_
     return out
 
 
-def check_trial_inventory(row, optional, runner, candidate, audit):
-    """Only an optional extension may roll back to a verified selection."""
+def check_trial_inventory(row, optional, runner, candidate, audit, restore=None):
+    """Only an optional extension may roll back to a verified selection.
+
+    A required build can also continue if `restore` finds the removed commands
+    behind every rejected change. The check then runs again on the next build.
+    """
+    from .generated_inventory import UnexplainedChanges
     started = time.monotonic()
     row.update(passed=False, inventory_passed=False, optional=optional)
     try:
@@ -374,7 +379,10 @@ def check_trial_inventory(row, optional, runner, candidate, audit):
         raise  # Only refine_with_budget handles the local phase deadline.
     except (ValueError, CommandFailed) as exc:
         row.update(reason=f'inventory rejected: {exc}')
-        if not optional:
+        if isinstance(exc, UnexplainedChanges) and restore:
+            certain, unknown = restore(exc.keys)
+            row.update(certain=sorted(certain), restore=sorted(certain | unknown))
+        if not optional and not row.get('restore'):
             raise
         runner.check(candidate)
         return False
@@ -538,7 +546,12 @@ def candidate_steps(pipeline, baseline, analysis, out):
     # Leave enough wall budget for the complete final stock gate and reporting.
     reserve = pipeline.reserved_seconds(baseline)
     import_edits=[]; import_batch=None
-    from .build_recovery import build_errors, recover, import_graph, restoration_rows, restoration_markdown
+    from .build_recovery import behind_helpers, build_errors, recover, import_graph, restoration_rows, restoration_markdown
+    from .leanlean_tokens import remove_lean_comments
+    removable = {*plan['command_ids'], *plan.get('optional_ids', ())}
+    command_text = {c['id']: remove_lean_comments(sources[c['module']][c['start']:c['end']].decode())
+                    for c in mapping['commands'] if c['id'] in removable}
+    command_lines = {i: sum(bool(line.strip()) for line in text.splitlines()) for i, text in command_text.items()}
     # A patch must apply on its own, so patches keep to the proposed removals.
     optional = set() if getattr(pipeline.args,'emit_patches',None) else set(plan.get('optional_ids', ()))
     everything = universe | optional
@@ -616,8 +629,12 @@ def candidate_steps(pipeline, baseline, analysis, out):
             def audit_trial():
                 verify_copy(root, candidate, expected)
                 return check(before, listed(current), es, expected)
-            if not check_trial_inventory(row, optional, runner, candidate, audit_trial):
-                return None
+            def restore(keys):
+                return behind_helpers(keys, mapping, ids, command_lines, command_text.__getitem__,
+                                      (plan.get('local_compiled_data') or {}).get('database'))
+            if not check_trial_inventory(row, optional, runner, candidate, audit_trial, restore):
+                # Without a known cause, an optional search stops.
+                return False if row.get('restore') else None
             inventory_expected = expected
             return True
         finally:
@@ -633,12 +650,9 @@ def candidate_steps(pipeline, baseline, analysis, out):
         accepted = everything
         batch_stats['optional'] = dict(tried=len(optional), builds=1, removed=len(optional))
     elif not attempt(accepted):
-        from .leanlean_tokens import remove_lean_comments
         from .sweep import leaves_first
         commands = [c for c in mapping['commands'] if c['id'] in universe]
-        lines = {c['id']: sum(bool(line.strip()) for line in remove_lean_comments(
-                    sources[c['module']][c['start']:c['end']].decode()).splitlines())
-                 for c in commands}
+        lines = {c['id']: command_lines[c['id']] for c in commands}
         owners_by_span = {(m,c['start'],c['end']):c['id'] for c in commands for m in c['aliases']}
         def ids_for(es):
             return {owners_by_span[e.module,e.start,e.end] for e in es}
@@ -653,7 +667,13 @@ def candidate_steps(pipeline, baseline, analysis, out):
         final_seconds = max(reserve, baseline_time)
         if getattr(pipeline.args, 'emit_patches', None):
             final_seconds *= 2  # the applied patches receive their own full gate
+        # Each of these builds adds back a few removals at most.
+        refine_until = []
         def refine_attempt(ids):
+            if not refine_until:
+                refine_until.append(time.monotonic() + max(120., .1*baseline_time))
+            if time.monotonic() > refine_until[0]:
+                return None
             return refine_with_budget(runner, trials, final_seconds,
                                       bool(getattr(pipeline.args,'trim_imports',False)),
                                       lambda: attempt(ids, optional=True))

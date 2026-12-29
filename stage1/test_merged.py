@@ -129,6 +129,69 @@ class MergedTests(unittest.TestCase):
             with self.assertRaises(type(exc)):
                 check_trial_inventory({}, False, Mock(), Path.cwd(), Mock(side_effect=exc))
 
+    def test_unexplained_helpers_put_code_back(self):
+        """The check itself never changes. Only the selection does."""
+        from .build_recovery import recover
+        from .generated_inventory import UnexplainedChanges
+        from .merged import check_trial_inventory
+        from unittest.mock import Mock
+        def run(needed, certain):
+            commands = [dict(id=i, path='A') for i in range(8)]
+            trials = []
+            def attempt(ids):
+                row = dict(command_ids=sorted(ids), number=len(trials)+1, passed=False, wall_seconds=1)
+                trials.append(row)
+                def audit():
+                    if needed in ids:
+                        raise UnexplainedChanges({'A': 'missing'}, {'A': {('f', '_helper')}})
+                    return dict(candidate_sha256='ok')
+                row['passed'] = check_trial_inventory(row, False, Mock(), Path.cwd(), audit,
+                    lambda keys: ({needed}, set()) if certain else (set(), set(ids)))
+                return row['passed']
+            universe = set(range(8))
+            self.assertFalse(attempt(universe))
+            accepted, stats, reasons = recover(commands, universe, set, trials, attempt, {}, [1]*8, self.fail,
+                                               [{i} for i in universe])
+            self.assertEqual(accepted, universe - {needed})
+            self.assertIn('hidden declaration' if certain else 'inventory', reasons[needed])
+            self.assertEqual(len(trials), len({tuple(t['command_ids']) for t in trials}))
+            return len(trials)
+        self.assertEqual(run(5, True), 2)
+        self.assertLess(run(5, False), 12)
+
+    def test_unexplained_change_without_a_cause_still_stops(self):
+        from .generated_inventory import UnexplainedChanges
+        from .merged import check_trial_inventory
+        from unittest.mock import Mock
+        error = UnexplainedChanges({}, {'A': {('f',)}})
+        with self.assertRaises(UnexplainedChanges):
+            check_trial_inventory({}, False, Mock(), Path.cwd(), Mock(side_effect=error), lambda keys: (set(), set()))
+
+    def test_finding_the_code_behind_a_helper(self):
+        import json, sqlite3, zlib
+        from contextlib import closing
+        from .build_recovery import behind_helpers
+        text = {1: 'def foo := 1', 2: 'theorem uses : True := x', 3: 'theorem big : True := y',
+                4: 'theorem simp1 : a := by simp [isOdd?]', 5: 'theorem other : isOdd = 1 := z'}
+        names = {1: 'foo', 2: 'uses', 3: 'big', 4: 'simp1', 5: 'other'}
+        mapping = dict(records=[], commands=[dict(id=i, module='M', anchors=[n]) for i, n in names.items()])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'edges'
+            with closing(sqlite3.connect(path)) as db, db:
+                db.execute('CREATE TABLE declarations(id, owner, edges)')
+                for name, edges in ((['big'], [['h', 'match_1']]), (['uses'], [['h', '_aux']]),
+                                    (['h', '_aux'], [['h', 'match_1']])):
+                    db.execute('INSERT INTO declarations VALUES (?,?,?)',
+                               (json.dumps(name), 'M', zlib.compress(json.dumps(edges).encode())))
+            def find(*key):
+                return behind_helpers({'M': {key}}, mapping, set(names), {1: 1, 2: 1, 3: 9, 4: 1, 5: 1},
+                                      text.__getitem__, path)
+            self.assertEqual(find('foo', '_sparseCasesOn_1'), ({1}, set()))
+            self.assertEqual(find('_private', 'M', 0, 'foo', 'match_1'), ({1}, set()))
+            self.assertEqual(find('h', 'match_1'), ({2}, set()))  # through h._aux, and shorter than big
+            self.assertEqual(find('List', 'isOdd?', 'eq_1'), ({4}, set()))
+            self.assertEqual(find('Nat', 'gone', 'eq_1'), (set(), set(names)))
+
     def test_optional_refinement_reserves_rebuild_and_final_gate(self):
         self.assertEqual(self.refinement_fixture(260),[[0,1,2],[2]])
 

@@ -56,7 +56,9 @@ changes of kind get no exception. Each successful build is checked before refine
 Inventory time counts toward the optional refinement budget. If that check
 rejects a refinement or exceeds its local deadline, the report records why.
 The tool rebuilds the last passing selection and runs the full gate on it.
-A required inventory failure stops the run.
+If the check rejects a required build, `trim` puts back the removed code behind
+each unexplained change, builds again, and repeats the same check. The run stops
+if it can't find that code. The check itself accepts nothing more than before.
 The final gate still requires kernel proof evidence and lists every accepted
 dependency helper with its original module and the parent's module.
 

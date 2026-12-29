@@ -45,6 +45,20 @@ jobs:
           stage1.test_registrations.RegistrationTests stage1.test_leftovers.LeftoverTests
           stage1.test_empty_files.EmptyFileTests
 
+  readme:
+    name: README example
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup-lean
+        with:
+          version: 4.35.0
+          sha256: 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
+      - name: Run the example as written
+        run: python3 .github/ci/readme_example.py
+
   # These jobs provide the public required check names.
   kernel-435:
     name: Lean 4.35.0 kernel
