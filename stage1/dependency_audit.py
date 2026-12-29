@@ -308,8 +308,8 @@ def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),value
         key,paths=compiled_key(root,root_modules)
         payload['fingerprint_mode']=role
     atomic(request,payload)
-    from .native_helpers import command
-    receipt=adapter.run(root,'dependency-audit','env',*command(adapter,root,HELPER),str(request),str(output))
+    from .native_helpers import run
+    receipt=run(adapter,root,HELPER,lambda program:adapter.run(root,'dependency-audit','env',*program,str(request),str(output)))
     cache=None
     if mode!='ordinary' and role=='original':
         # Adapter lifetime is one run. A changed compiled tree gets a new map.

@@ -270,9 +270,9 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, known=None, fast_
         text=live_sources[c['module']][c['start']:c['end']].decode(),
         parser_scopes=parser_scopes(live_sources[c['module']],c['start']))
         for c in mapping['commands'] if c['id'] in wanted] + queries))
-    from .native_helpers import command as native_command
-    syntax_argv = ['lake','env',*native_command(adapter,root,syntax_helper),str(request),str(output)]
-    syntax_receipt=runner.run('parse-merged-source',syntax_argv,root)
+    from .native_helpers import run as run_helper
+    syntax_receipt=run_helper(adapter,root,syntax_helper,lambda program:
+        runner.run('parse-merged-source',['lake','env',*program,str(request),str(output)],root))
     texts={c['id']:c['text'].encode() for c in load(request)['commands']}
     syntax={r['id']:original_offsets(r,texts[r['id']]) for r in load(output)}
     outer = {q['id']: syntax.pop(q['id']) for q in queries}
