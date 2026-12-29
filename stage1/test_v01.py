@@ -3,6 +3,7 @@ import json
 from contextlib import nullcontext
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,17 @@ from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_cand
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
 
 class PackagingTests(unittest.TestCase):
+    def test_ci_parts_split_one_list_of_tests(self):
+        """A part with a list of its own shifts the split, and some tests then never run."""
+        workflow=Path(__file__).resolve().parent.parent/'.github/workflows/stage1-native.yml'
+        groups={}
+        for part,total,names in re.findall(r'--shard (\d+)/(\d+)((?:\s+stage1\.\S+)+)',workflow.read_text()):
+            groups.setdefault(names.split()[0],[]).append((int(part),int(total),names.split()))
+        self.assertIn('stage1.test_merged.NativeMergedTests',groups)
+        for rows in groups.values():
+            self.assertEqual([part for part,_,_ in rows],list(range(1,rows[0][1]+1)))
+            for row in rows:self.assertEqual(row[1:],rows[0][1:])
+
     def test_profile_defaults_and_flags(self):
         from .v01 import main
         for command, flags, expected in [
