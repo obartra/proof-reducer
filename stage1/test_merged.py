@@ -723,7 +723,7 @@ class NativeMergedTests(unittest.TestCase):
             '--profile','extract','--emit-patches',str(patches),'--jobs','1','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
-        self.assert_fresh_gates(out, patches=True, expected_roots=["Fixture"])
+        self.assert_fresh_gates(out, patches=True)
         self.assertNotIn('unusedRoot', (out/'Fixture.lean').read_text())
         for path in ['Challenge.lean','Challenge/XiPrime.lean']:
             self.assertEqual((source/path).read_bytes(), (out/path).read_bytes())
@@ -771,31 +771,49 @@ class NativeMergedTests(unittest.TestCase):
         for phase in ('baseline', 'merged-candidate'):
             gate = json.loads((Path(passes[phase]['path'])/'gate.json').read_text())
             if replays_fresh(gate['versions']['pin']):
-                row, = [r for r in gate['kernel_replay'] if r.get('protocol') == 'stock leanchecker --fresh']
-                self.assertEqual(row['combines'], ['App.Main', 'App.Side'])
+                row = gate['kernel_replay'][-1]
+                self.assertEqual([t['module'] for t in row['targets']], ['App.Main', 'App.Side'])
             else:
                 row, = gate['kernel_replay']
                 self.assertEqual(row['targets'], ['side', 'target'])
 
-    def assert_fresh_gates(self, out, patches=False, expected_roots=None):
-        from .adapter import COMBINED, replays_fresh
+    def assert_fresh_gates(self, out, patches=False, earlier_run=False):
+        from .adapter import DEPENDENCIES, RECORDED, replays_fresh, require_fresh_coverage
         checkpoint = json.loads((out.parent/(out.name+'.proof-reducer')/'checkpoint.json').read_text())
         phases = ['baseline', 'merged-candidate'] + (['patches'] if patches else [])
         for phase in phases:
             gate = json.loads((Path(checkpoint['passes'][phase]['path'])/'gate.json').read_text())
-            self.assertTrue(gate['passed'] and gate['dependency_identity']['passed'])
-            rows = [r for r in gate['kernel_replay'] if r.get('protocol') == 'stock leanchecker --fresh']
+            self.assertTrue(gate['passed'])
+            identity = gate.get('dependency_identity')
+            if phase == 'baseline' and not patches:
+                # The comparison with the result covers the original too.
+                self.assertIsNone(identity)
+            else:
+                self.assertTrue(identity['passed'])
+            if phase == 'merged-candidate':
+                listed = [{(r['name'], r['module']) for r in identity['statements'][side]} for side in ('before', 'after')]
+                self.assertEqual(listed, [{(n, r['module']) for n, r in gate['statements'].items()}]*2)
+            rows = [r for r in gate['kernel_replay'] if r.get('protocol') in ('stock leanchecker --fresh', RECORDED)]
             if not replays_fresh(gate['versions']['pin']):
                 self.assertEqual(rows, [])
                 continue
-            self.assertGreater(len(gate['kernel_replay']), len(rows))
+            require_fresh_coverage(gate, gate['versions']['pin'], list(gate['statements']))
             owners = {r['module'] for r in gate['statements'].values()}
-            # Targets that Lean can import together share one replay.
-            self.assertIn([r['module'] for r in rows], [expected_roots] if expected_roots else [sorted(owners), [COMBINED]])
-            self.assertTrue(owners <= set().union(*(json.loads(r['closure_json']) for r in rows)))
-            for row in rows:
-                self.assertEqual(row['marker'], 'replaying '+row['module']+' with --fresh')
-                self.assertEqual(row['replay']['exit_code'], 0)
+            row, = rows
+            self.assertEqual(row['module'], DEPENDENCIES)
+            self.assertEqual({t['module'] for t in row['targets']}, owners)
+            # The original replays the dependencies. The rest use that record.
+            if phase != 'baseline':
+                self.assertEqual((row['protocol'], row['files_sha256']), (RECORDED, original))
+                self.assertNotIn('fresh_replay_cost', gate)
+                continue
+            original = row['files_sha256']
+            if earlier_run:
+                # A run before this one checked the same dependency files.
+                self.assertEqual(row['protocol'], RECORDED)
+                continue
+            self.assertEqual(row['marker'], 'replaying '+DEPENDENCIES+' with --fresh')
+            self.assertEqual(row['replay']['exit_code'], 0)
             self.assertGreater(gate['fresh_replay_cost']['wall_seconds'], 0)
 
     def dependency_fixture(self):

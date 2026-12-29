@@ -119,8 +119,17 @@ def darwin_rss(pid):
 
 
 def process_tree_rss(pid):
+    return process_tree_memory(pid)[0]
+
+
+def process_tree_memory(pid):
+    """Resident KiB of the process tree, and the part that only it can use.
+
+    Checks that run side by side map the same Mathlib files. On Linux those
+    pages count once, because the system also keeps them only once.
+    """
     if sys.platform == "darwin":
-        return darwin_rss(pid)
+        return darwin_rss(pid), 0
     if sys.platform == "linux":
         rows = []
         for entry in Path("/proc").iterdir():
@@ -132,17 +141,19 @@ def process_tree_rss(pid):
                 continue
             fields = dict(line.split(":", 1) for line in lines if ":" in line)
             if "PPid" in fields:
-                rss = int(fields.get("VmRSS", "0").split()[0])
-                rows.append((int(entry.name), int(fields["PPid"]), rss))
+                size = lambda name: int(fields.get(name, "0").split()[0])
+                files = size("RssFile")
+                rows.append((int(entry.name), int(fields["PPid"]), size("VmRSS") - files, files))
     else:
         output = subprocess.check_output(["ps", "-axo", "pid=,ppid=,rss="], text=True)
-        rows = [tuple(map(int, row.split())) for row in output.splitlines() if row.strip()]
+        rows = [(*map(int, row.split()), 0) for row in output.splitlines() if row.strip()]
     children = {pid}
     while True:
         before = len(children)
-        children.update(p for p, pp, _ in rows if pp in children)
+        children.update(p for p, pp, *_ in rows if pp in children)
         if before == len(children):
-            return sum(rss for p, _, rss in rows if p in children)
+            private = sum(rss for p, _, rss, _ in rows if p in children)
+            return private + max((files for p, *_, files in rows if p in children), default=0), private
 
 
 def darwin_footprint(pid):
@@ -169,6 +180,40 @@ def darwin_footprint(pid):
             count=lib.proc_listchildpids(current,children,ctypes.sizeof(children))
         pending.extend(children[i] for i in range(max(0,count)) if children[i]>0)
     return total
+
+
+class MemoryExceeded(BudgetExceeded):
+    pass
+
+
+def room_beside(limit_kib, bytes_needed):
+    """Whether a build can overlap a check without reading Mathlib from disk again and again.
+
+    The run's own limit isn't enough: the system also has to keep the shared
+    files in memory, or overlapping makes both slower.
+    """
+    try:
+        physical = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+    except (OSError, ValueError):
+        return False
+    return 0 < bytes_needed <= min(.9 * limit_kib * 1024, .7 * physical)
+
+
+def together(*jobs):
+    """Run independent checks at the same time. Every one of them must pass.
+
+    If memory runs out, the checks that were stopped run again one by one.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(len(jobs)) as pool:
+        pending = [pool.submit(job) for job in jobs]
+    results = []
+    for job, future in zip(jobs, pending):
+        try:
+            results.append(future.result())
+        except MemoryExceeded:
+            results.append(job())
+    return results
 
 
 class Runner:
@@ -281,13 +326,13 @@ class Runner:
         self.peak = max(self.peak, resident)
         rss_limit=getattr(self,'rss_limit_kib',RSS_KIB)
         if resident > rss_limit:
-            raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded. Resume with a lower --jobs or a higher --memory-gib")
+            raise MemoryExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded. Resume with a lower --jobs or a higher --memory-gib")
         if sys.platform=='darwin':
             footprint=darwin_footprint(os.getpid())
             self.current_footprint_bytes=footprint
             self.peak_footprint_bytes=max(self.peak_footprint_bytes,footprint)
             if footprint>self.footprint_limit_bytes:
-                raise BudgetExceeded(f'{self.footprint_limit_bytes/2**30:g} GiB aggregate memory footprint exceeded (includes paged memory). Resume with a lower --jobs or a higher --memory-gib')
+                raise MemoryExceeded(f'{self.footprint_limit_bytes/2**30:g} GiB aggregate memory footprint exceeded (includes paged memory). Resume with a lower --jobs or a higher --memory-gib')
 
     def run(self, step, argv, cwd, *, output=None):
         from .profiling import snapshot, elapsed
@@ -302,7 +347,7 @@ class Runner:
         log = prefix.with_suffix(".log")
         began = time.monotonic()
         cpu_began = snapshot()
-        peak = 0
+        peak = peak_private = 0
         command_footprint = 0
         reason = None
         failure = None
@@ -317,10 +362,11 @@ class Runner:
                         command_footprint=max(command_footprint,getattr(self,'current_footprint_bytes',0))
                         # Include the Python driver and its in-memory source/index
                         # data, as well as the owned child process group.
-                        peak = max(peak, process_tree_rss(os.getpid()))
+                        total, private = process_tree_memory(os.getpid())
+                        peak, peak_private = max(peak, total), max(peak_private, private)
                         rss_limit=getattr(self,'rss_limit_kib',RSS_KIB)
                         if peak > rss_limit:
-                            raise BudgetExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded. Resume with a lower --jobs or a higher --memory-gib")
+                            raise MemoryExceeded(f"{rss_limit / 1024**2:g} GiB aggregate RSS exceeded. Resume with a lower --jobs or a higher --memory-gib")
                         # Wake when the child exits or the next resource check is due.
                         try:
                             process.wait(timeout=0.2)
@@ -352,7 +398,7 @@ class Runner:
             os.fsync(stream.fileno())
         self.peak = max(self.peak, peak)
         receipt = dict(step=step, argv=argv, exit_code=process.returncode,
-                       log=log.name, log_sha256=sha(log), peak_rss_bytes=peak * 1024,
+                       log=log.name, log_sha256=sha(log), peak_rss_bytes=peak * 1024, peak_private_bytes=peak_private * 1024,
                        minimum_free_bytes=self.minimum_free_bytes,
                        wall_seconds=time.monotonic() - began, stopped=reason)
         receipt['process_cpu'] = elapsed(cpu_began)
@@ -372,7 +418,7 @@ class Runner:
         return receipt
 
 
-def copy_budget(source, *, clone=False):
+def copy_budget(source, *, clone=False, skip=None):
     """Budget real writes: clone metadata, or full logical data for a real copy.
 
     cp -c failure never silently falls back under the metadata budget.
@@ -381,6 +427,7 @@ def copy_budget(source, *, clone=False):
     size, entries = 0, 0
     if source.is_dir():
         for folder, dirs, files in os.walk(source, followlinks=False):
+            dirs[:] = [d for d in dirs if Path(folder) / d != skip]
             entries += 1 + len(files)
             if not clone:
                 for name in files:

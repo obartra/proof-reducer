@@ -154,7 +154,8 @@ unsafe def analyze (input output : String) : IO Unit := do
     let owner ← ownModule env n
     statements := statements.push <| Json.mkObj [("name", toJson target),
       ("module", toJson owner.toString), ("type", toJson statement),
-      ("axioms", toJson (axioms.map Name.toString))]
+      ("axioms", toJson (axioms.map Name.toString)),
+      ("kind", toJson (if ci.isTheorem then "theorem" else "other"))]
   let mut seen : Std.HashSet Name := {}
   let mut owners := #[]
   let mut pending := if walk then targets.map String.toName else #[]

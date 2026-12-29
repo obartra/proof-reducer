@@ -191,7 +191,7 @@ def check_inventory(baseline, candidate, selected):
 
 def clone_baseline(baseline, candidate, runner, shared, *, omitted=(), isolate_shared=False):
     """Clone local artifacts while linking the one read-only package tree."""
-    need, basis = copy_budget(baseline, clone=sys.platform == "darwin")
+    need, basis = copy_budget(baseline, clone=sys.platform == "darwin", skip=None if isolate_shared else shared)
     runner.admit("copy-candidate-workspace", candidate.parent, need, basis=basis)
     for position, (folder, dirs, files) in enumerate(os.walk(baseline, followlinks=False)):
         if position % 64 == 0:

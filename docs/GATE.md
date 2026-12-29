@@ -60,11 +60,15 @@ A required inventory failure stops the run.
 The final gate still requires kernel proof evidence and lists every accepted
 dependency helper with its original module and the parent's module.
 
-The target axiom audit allows `propext`, `Classical.choice` and `Quot.sound`, and rejects `sorryAx` or any other unapproved axiom. The final exact statement comparison is against the trusted baseline's elaborated types, not a textual approximation. It hashes each target's complete compiled type and universe parameters. Printed statements in the receipts are for reading only: Lean shortens deep terms when it prints them. `.olean`/`.ilean` artifacts for every emitted registered module, including the synthetic default root, must exist before gating. The emitted bare `lake build` must pass.
+The target axiom audit allows `propext`, `Classical.choice` and `Quot.sound`, and rejects `sorryAx` or any other unapproved axiom. The final exact statement comparison is against the trusted baseline's elaborated types, not a textual approximation. It hashes each target's complete compiled type and universe parameters. Printed statements in the receipts are for reading only: Lean shortens deep terms when it prints them. A universe parameter that Lean named itself, with a counter at the end, is compared by its position. `trim` reads the statements and axioms of both projects during that comparison. Before it, the original's axioms come from its compiled files, so a `sorry` stops the run early. `.olean`/`.ilean` artifacts for every emitted registered module, including the synthetic default root, must exist before gating. The emitted bare `lake build` must pass.
 
 Patch mode adds checks that each patch applies independently to the original input commit, that the complete series reproduces the gated source manifest exactly, and that the fully patched original project passes the same mandatory gates. It preserves the input Lake configuration. Subsets of the series have no gate claim. Report mode gates its baseline only; listed removals are proposals.
 
 Full tier additionally uses the independent Comparator with a configured trusted challenge and compatible pin. Public fixtures exercise full tier on 4.35.0 and 4.34.1. The CLI and corpus table do not claim full tier merely because those fixtures pass.
+
+## Quick runs
+
+`trim --quick` uses a smaller gate, recorded as tier `quick`. On Lean 4.35 and later, Lean's own Comparator reads an export of the original and one of the result. It checks that every target states the same thing, that every definition the statements use is unchanged, and that only `propext`, `Classical.choice` and `Quot.sound` are used. The kernel then checks every proof in the result's export. The original's proofs aren't checked, and removed or renamed helpers aren't listed. A target that is a definition, and any project on Lean 4.34 or earlier, gets the full comparison of the result instead. A quick run can't stand in for a checked original with `--baseline-from`.
 
 ## Stock replay scope by Lean version
 
@@ -72,10 +76,21 @@ The table lists the supported Lean pins. Lean 4.34.0-rc2 requires v0.7.0 or late
 
 | Lean pin | What the stock checker replays |
 | --- | --- |
-| 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4.34.0-rc2, 4.34.0, 4.34.1 | The ordinary root checks plus stock `--fresh` replay of target modules and their transitive imports. |
+| 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4.34.0-rc2, 4.34.0, 4.34.1 | Every module of the project, plus a stock `--fresh` replay of all the modules they import. One replay of the same dependency files can serve several gates and runs. |
 | 4.35.0-rc2, 4.35.0-rc3, 4.35.0, 4.36.0, 4.37.0-rc1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
 
-On 4.32 to 4.34 the original, reduced and applied-patch gates each require a zero exit and a matching verbose replay marker for each replay root. Lean reads the compiled import closure of each target module separately. If another target module imports it directly or transitively, the importing module’s replay covers both. Unrelated roots share one replay when Lean can import them together: the tool compiles a module outside the project that only imports them, `ProofReducerTargets`, and replays that. Lean reports its import closure, which must hold every separate closure. If Lean refuses the import, each root runs separately. The gate checks the union of the recorded closures against all target owners. The `fresh_replay_cost` field in `gate.json` gives total wall seconds, maximum sampled RSS and maximum measured footprint where available. A resource stop leaves verification incomplete. Baselines without the required receipts need a new run. Earlier releases retain their original scope. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.
+On 4.32 to 4.34 the original, reduced and applied-patch gates each replay all of the project's own modules. The modules they import, such as Mathlib, get one stock `--fresh` replay:
+
+1. Lean reports the import closure of each target module, read separately. The modules that this gate didn't replay itself are the dependencies.
+2. The tool compiles a module outside the project that only imports them, `ProofReducerDependencies`, and replays that with `leanchecker -v --fresh`. The gate requires a zero exit and the matching verbose marker.
+3. It hashes every compiled file that Lean loads for those modules (`.olean`, `.olean.server` and `.olean.private`), before and after the replay. Both must match. It saves the hashes in the shared cache folder with the Lean version, commit and platform.
+4. A later gate hashes its own dependency files. If a record holds every one with the same hash, the gate uses that replay and names the record. One different byte means a new replay.
+
+Lean can store the same helper theorem in two modules, and a replay checks the copy it keeps. So a gate with fewer dependencies can use a record only if it has all copies of such a theorem or none.
+
+The gate then requires that the dependencies and its own replayed modules hold the whole import closure of every target. The record is only as trustworthy as the cache folder. Use `--recheck-dependencies` to replay everything in every gate. If Lean can't import the dependencies together, each target module gets its own `--fresh` replay, or one combined replay if the targets import together.
+
+The `fresh_replay_cost` field in `gate.json` gives wall seconds, maximum sampled RSS and maximum measured footprint for replays that this gate ran. A resource stop leaves verification incomplete. Baselines without the required receipts need a new run. Earlier releases retain their original scope. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.
 
 To repeat the fresh check manually or add it to an export-based run, run the following in the built project for **each distinct module defining a target**. Replace `MyProject.Main` with its actual name.
 

@@ -245,6 +245,30 @@ class DependencyAuditTests(unittest.TestCase):
             with self.subTest(name), self.assertRaisesRegex(ValueError,'target statement changed'):
                 self.compare_streams(before,after)
 
+    def universe_rows(self, *names, used=0, sort='Sort'):
+        """A definition whose value mentions one of its universe parameters."""
+        parts=lambda n:[int(p) if p.isdigit() else p for p in n.split('.')]
+        return [self.rows()[0],
+            {'node':0,'tag':'sort','payload':['succ',['param',parts(names[used])]],'children':[]},
+            {'node':1,'tag':'const','payload':[[sort],[['param',parts(names[used])]]],'children':[]},
+            {'declaration':['target'],'name':'target','kind':'definition','owner':'M','protected':True,'type_node':0,
+             'value_nodes':[1],'extra':[],'level_params':list(names),'kernel_proposition_checked':True,'kernel_proposition':False},
+            {'complete':True,'nodes':2,'declarations':1,'axioms':[]}]
+
+    def test_made_up_universe_names_may_change(self):
+        name='v._@.M.12._hygCtx._hyg.'
+        before=self.universe_rows(name+'9','w')
+        self.assertEqual(self.compare_streams(before,self.universe_rows(name+'5','w'))['renumbered_generated_proofs'],['target'])
+        two=self.universe_rows(name+'9',name+'10')
+        self.assertEqual(self.compare_streams(two,self.universe_rows(name+'10',name+'9'))['renumbered_generated_proofs'],['target'])
+        for case,old,new in (('other parameter',two,self.universe_rows(name+'9',name+'10',used=1)),
+                             ('authored name',before,self.universe_rows(name+'5','x')),
+                             ('authored name in its place',before,self.universe_rows('v','w')),
+                             ('order',before,self.universe_rows('w',name+'5',used=1)),
+                             ('value',before,self.universe_rows(name+'5','w',sort='Other'))):
+            with self.subTest(case), self.assertRaisesRegex(ValueError,'target statement changed|identity changed'):
+                self.compare_streams(old,new)
+
     def test_generated_proofs_that_refer_to_each_other_are_rejected(self):
         before=self.proof_rows('_proof_1','_proof_2')
         after=self.proof_rows('_proof_2','_proof_1',nested='second')

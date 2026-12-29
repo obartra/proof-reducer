@@ -8,10 +8,11 @@ import os
 import platform
 import re
 import shutil
+import threading
 import tomllib
 
 from .core import original_offsets, read_sources
-from .runtime import BudgetExceeded, CommandFailed, atomic, sha
+from .runtime import BudgetExceeded, CommandFailed, atomic, sha, together
 from .stream import build_cone
 
 
@@ -23,6 +24,7 @@ PIN433RC2 = "leanprover/lean4:v4.33.0-rc2"
 PIN4330 = "leanprover/lean4:v4.33.0"
 COMPARATOR434_REV = "d03acab154d269c06e60e4de7e4cc85deebff94b"
 EXPORT434_REV = "076e8e57707e813375e8f9da8bf989799ace9680"
+PATHS = threading.Lock()
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 HELPER = Path(__file__).with_name("Native.lean")
 NAME = re.compile(r"[\w'!?]+(?:\.[\w'!?]+)*")
@@ -147,6 +149,9 @@ def target_spec(raw, project):
 
 
 COMBINED = "ProofReducerTargets"
+DEPENDENCIES = "ProofReducerDependencies"
+RECORDED = "recorded stock leanchecker --fresh"
+QUICK = "quick"
 
 
 def fresh_command(argv, module, combines=None):
@@ -154,8 +159,21 @@ def fresh_command(argv, module, combines=None):
     stock = ["leanchecker", "-v", "--fresh", module]
     if not combines:
         return argv == ["lake", "env", *stock]
-    return (module == COMBINED and argv[:3] == ["lake", "env", "env"] and argv[3].startswith("LEAN_PATH=")
+    return (module in (COMBINED, DEPENDENCIES) and argv[:3] == ["lake", "env", "env"] and argv[3].startswith("LEAN_PATH=")
             and argv[4:] == stock)
+
+
+def recorded_closure(row, module):
+    """The import closure that Lean reported for a single module, with its exact bytes."""
+    raw = row.get("closure_json", "")
+    witness = row.get("closure_receipt", {})
+    if (witness.get("exit_code") != 0 or witness.get("module") != module
+            or witness.get("evidence_sha256") != hashlib.sha256(raw.encode()).hexdigest()):
+        raise ValueError(f"invalid compiled closure receipt for {module}")
+    closure = json.loads(raw)
+    if not isinstance(closure, list) or module not in closure:
+        raise ValueError(f"compiled closure omitted replay root {module}")
+    return set(closure)
 
 
 def require_fresh_coverage(gate, pin, targets):
@@ -165,24 +183,26 @@ def require_fresh_coverage(gate, pin, targets):
     if set(statements) != set(targets) or not statements:
         raise ValueError("fresh replay target list differs")
     pending = {row["module"] for row in statements.values()}
+    dependencies, own = set(), set()
     for row in gate["kernel_replay"]:
-        if row.get("protocol") != "stock leanchecker --fresh":
+        if row["replay"]["exit_code"] == 0 and not row["replay"].get("stopped"):
+            own.update(row.get("checked_modules", ()))
+        if row.get("protocol") not in ("stock leanchecker --fresh", RECORDED):
             continue
         module, receipt = row["module"], row["replay"]
         if (receipt["exit_code"] == 0 and not receipt.get("stopped")
                 and fresh_command(receipt["argv"], module, row.get("combines"))
                 and row.get("marker") == f"replaying {module} with --fresh"):
-            # The compiled closure is the output of Lean importing this
-            # single module. Keep its exact bytes with promoted baselines.
-            raw = row.get("closure_json", "")
-            witness = row.get("closure_receipt", {})
-            if (witness.get("exit_code") != 0 or witness.get("module") != module
-                    or witness.get("evidence_sha256") != hashlib.sha256(raw.encode()).hexdigest()):
-                raise ValueError(f"invalid compiled closure receipt for {module}")
-            closure = json.loads(raw)
-            if not isinstance(closure, list) or module not in closure:
-                raise ValueError(f"compiled closure omitted replay root {module}")
+            closure = recorded_closure(row, module)
             pending.difference_update(closure)
+            if module == DEPENDENCIES:
+                dependencies.update(closure)
+    # A target is also covered if its dependencies had a fresh replay and this
+    # gate replayed every other module that it imports.
+    for row in gate["kernel_replay"]:
+        for target in row.get("targets", ()) if row.get("module") == DEPENDENCIES else ():
+            if recorded_closure(target, target["module"]) <= dependencies | own:
+                pending.discard(target["module"])
     if pending:
         raise ValueError("missing stock fresh replay for " + ", ".join(sorted(pending))
                          + ". Run a new baseline with the current gate.")
@@ -193,11 +213,8 @@ def quote_module(name):
     return ".".join(p if re.fullmatch(r"[^\W\d][\w'!?]*", p) else f"«{p}»" for p in name.split("."))
 
 
-def covering_modules(wanted, paths):
-    """Map each wanted module to another wanted one that imports it, if any.
-
-    A wrong answer can't hide a target: the export fails if a name is missing.
-    """
+def import_reader(paths):
+    """Follow import lines in the project's own sources, reading each file once."""
     from .references import remove_lean_comments
     header = re.compile(r"^[ \t]*(?:public[ \t]+)?(?:meta[ \t]+)?import[ \t]+(?:all[ \t]+)?([^\s]+)", re.M)
     imports = {}
@@ -213,6 +230,20 @@ def covering_modules(wanted, paths):
             seen |= new
             pending += new
         return seen
+    return closure
+
+
+def source_closure(modules, paths):
+    closure = import_reader(paths)
+    return set().union(*(closure(m) for m in modules))
+
+
+def covering_modules(wanted, paths):
+    """Map each wanted module to another wanted one that imports it, if any.
+
+    A wrong answer can't hide a target: the export fails if a name is missing.
+    """
+    closure = import_reader(paths)
     reach = {module: closure(module) for module in wanted}
     top = {m for m in wanted if not any(m in reach[n] for n in wanted if n != m)}
     return {m: min(n for n in top if m in reach[n]) for m in wanted if m not in top}
@@ -233,6 +264,7 @@ class Lean435:
     pin = PIN
     version = "4.35.0"
     commit = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+    bundled_comparator = True  # Lake has shipped it since 4.35.
 
     def __init__(self, runner, config, targets, tier="auto", comparator_reason=None, nanoda=None):
         self.runner = runner
@@ -269,7 +301,8 @@ class Lean435:
         self.run(root, "check-help", "help", "check")
 
     def native_run(self, root, label, *args, path=()):
-        return self.run(root, label, "env", *path, "lean", "--run", str(HELPER), *args)
+        from .native_helpers import command
+        return self.run(root, label, "env", *path, *command(self, root, HELPER), *args)
 
     def compile_stream_reader(self, root):
         import hashlib
@@ -315,8 +348,9 @@ class Lean435:
 
     def new_path(self, label, extension=".json"):
         while True:
-            self.serial += 1
-            path = self.evidence / f"{self.serial:06d}-{label}{extension}"
+            with PATHS:
+                self.serial += 1
+                path = self.evidence / f"{self.serial:06d}-{label}{extension}"
             if not path.exists():
                 return path
 
@@ -374,8 +408,82 @@ class Lean435:
             "modules": sorted(modules), "targets": self.targets, "walk": cone,
         })
 
-    def gate(self, root, modules, owners, versions, baseline=None, builds=None, inventory_audit=None):
+    def dependency_identity(self, root, baseline_root, owners, inventory_audit):
+        """Compare the statements and data of both projects, once for each pair."""
+        from .dependency_audit import audit_pair
+        done, self.compared = getattr(self, "compared", None), None
+        if done and done[0] == (root, baseline_root, owners) and done[1] is inventory_audit:
+            return done[2]
+        return audit_pair(self, root, baseline_root, owners, inventory_audit)
+
+    def gate(self, root, modules, owners, versions, baseline=None, builds=None, inventory_audit=None, baseline_root=None, axioms=None):
+        """Check the proofs. With a baseline root, compare the two projects too.
+
+        The comparison reads the statements and axioms of both projects from the
+        files that it loads anyway. An original that gets this comparison later
+        gives only the axioms that its compiled files list.
+        """
         builds = self.build(root, modules) if builds is None else list(builds)
+        if axioms is not None:
+            if set(axioms) - AXIOMS:
+                raise ValueError(f"forbidden axioms on the targets: {sorted(axioms)}")
+            statements = {name: dict(name=name, module=module) for name, module in owners.items()}
+            audit = dict(axioms=sorted(axioms), scope="compiled files; the comparison with the result repeats it in Lean")
+        elif baseline_root is None:
+            statements, audit = self.audit_statements(root, owners, baseline)
+        if baseline_root is None:
+            exports, replays = self.kernel_replay(root, owners, modules)
+        else:
+            def replay():
+                return self.kernel_replay(root, owners, modules)
+            def identity():
+                return self.dependency_identity(root, baseline_root, owners, inventory_audit)
+            beside = self.fits_beside(baseline)
+            (exports, replays), compared = together(replay, identity) if beside else (replay(), identity())
+            self.compared = (root, baseline_root, dict(owners)), inventory_audit, compared
+            statements = self.compared_statements(compared, owners)
+            audit = compared.get("candidate") or compared["contexts"][0]["candidate"]
+            audit = audit["receipt"]
+        result = dict(passed=True, tier="kernel", versions=versions, build=builds,
+                    kernel_replay=replays, statements=statements, axiom_audit=audit,
+                    exact_statement_diff="pass" if baseline else "trusted baseline",
+                    solution_exports=exports, inventory_audit=inventory_audit)
+        if isinstance(self, Lean434):
+            if not self.fresh_kernel_replay:
+                own = {m for row in replays for m in row.get("checked_modules", ())}
+                replays.extend(self.fresh_replays(root, {r["module"] for r in statements.values()}, own))
+            require_fresh_coverage(result, self.pin, self.targets)
+        costs = fresh_replay_cost(replays)
+        if costs is not None:
+            result["fresh_replay_cost"] = costs
+        return result
+
+    def compared_statements(self, compared, owners):
+        """The targets as Lean printed them in the comparison, for both projects."""
+        sides = {side: {row["name"]: row for row in rows} for side, rows in compared["statements"].items()}
+        for rows in sides.values():
+            if {name: row["module"] for name, row in rows.items()} != dict(owners):
+                raise ValueError("the comparison omitted a target or changed its module")
+            for row in rows.values():
+                if set(row["axioms"]) - AXIOMS:
+                    raise ValueError(f"forbidden axioms on {row['name']}: {row['axioms']}")
+        return sides["after"]
+
+    def fits_beside(self, baseline):
+        """Whether two checks fit in memory, going by what the original needed.
+
+        Both load the same dependency files. The comparison also holds about
+        as much of its own data as an export does.
+        """
+        receipts = [r for row in baseline["kernel_replay"] for r in (row.get("export_receipt"), row.get("replay")) if r]
+        if not receipts or any("peak_private_bytes" not in r for r in receipts):
+            return False
+        largest = max(r["peak_rss_bytes"] for r in receipts)
+        own = max(r["peak_private_bytes"] or r["peak_rss_bytes"] for r in receipts)
+        return largest + own <= .9 * self.runner.rss_limit_kib * 1024
+
+    def audit_statements(self, root, owners, baseline=None):
+        """Read each target's printed type and axioms from the compiled files."""
         evidence, audit = self.inspect_targets(root, set(owners.values()))
         statements = {row["name"]: row for row in evidence["targets"]}
         if set(statements) != set(self.targets):
@@ -389,22 +497,69 @@ class Lean435:
             return re.sub(r"\b_proof_\d+\b", "_proof_", row["type"]), row["module"]
         if baseline and any(
             printed(row) != printed(baseline["statements"][name])
-            for name, row in statements.items()
+            for name, row in statements.items() if "type" in baseline["statements"][name]
         ):
             raise ValueError("exact elaborated target statement or owner changed")
-        exports, replays = self.kernel_replay(root, owners, modules)
-        result = dict(passed=True, tier="kernel", versions=versions, build=builds,
-                    kernel_replay=replays, statements=statements, axiom_audit=audit,
-                    exact_statement_diff="pass" if baseline else "trusted baseline",
-                    solution_exports=exports, inventory_audit=inventory_audit)
-        if isinstance(self, Lean434):
-            if not self.fresh_kernel_replay:
-                replays.extend(self.fresh_replays(root, {r["module"] for r in statements.values()}))
-            require_fresh_coverage(result, self.pin, self.targets)
-        costs = fresh_replay_cost(replays)
-        if costs is not None:
-            result["fresh_replay_cost"] = costs
-        return result
+        return statements, audit
+
+    def quick_exports(self, root, statements):
+        """Export every theorem target with everything it needs. Lean refuses clashing modules."""
+        groups = defaultdict(list)
+        for name, row in statements.items():
+            groups[row["module"]].append(name)
+        def export(modules, names):
+            path = self.new_path("solution-export", ".jsonl")
+            self.run(root, "kernel-export", "env", "leanexport", *modules, "--", *export_targets(sorted(names)), output=path)
+            return dict(modules=modules, names=sorted(names), path=path.name, sha256=sha(path))
+        if len(groups) > 1:
+            try:
+                return [export(sorted(groups), list(statements))]
+            except CommandFailed as exc:
+                if exc.receipt["exit_code"] < 0:
+                    raise
+        return [export([module], names) for module, names in sorted(groups.items())]
+
+    def quick_original(self, root, owners, versions, builds, index):
+        """Read what the result must match. This doesn't check the original's proofs."""
+        kinds = {d["name"]: d.get("theorem") is True for r in index for d in r["declarations"] if owners.get(d["name"]) == r["module"]}
+        result = dict(passed=True, tier=QUICK, versions=versions, build=list(builds), kernel_replay=[], solution_exports={},
+                      original_proofs_checked=False, exact_statement_diff="not compared; original project")
+        # Comparator treats a definition's body as free, so definition targets
+        # need the full comparison. Older versions of Lean don't ship it.
+        if not self.bundled_comparator or not all(kinds[name] for name in owners):
+            statements, audit = self.audit_statements(root, owners)
+            return dict(result, statements=statements, axiom_audit=audit, quick_exports=None)
+        statements = {name: dict(name=name, module=module) for name, module in owners.items()}
+        return dict(result, statements=statements, axiom_audit="Comparator checks the result",
+                    quick_exports=self.quick_exports(root, statements))
+
+    def quick_result(self, root, owners, versions, baseline, builds, original):
+        """Let Lean's Comparator judge the result against the original's statements.
+
+        It compares each statement and every definition it uses, rejects other
+        axioms, and has the kernel check all proofs in the export.
+        """
+        references = baseline["quick_exports"]
+        statements = baseline["statements"]
+        if {name: row["module"] for name, row in statements.items()} != owners:
+            raise ValueError("target owners changed")
+        mine = self.quick_exports(root, statements)
+        if [r["names"] for r in references] != [r["names"] for r in mine]:
+            raise ValueError("the original and the result export different target groups")
+        receipts = []
+        for reference, result in zip(references, mine):
+            challenge, solution = original / reference["path"], self.evidence / result["path"]
+            if sha(challenge) != reference["sha256"]:
+                raise ValueError("the original's export changed")
+            config = self.new_path("comparator")
+            module = result["modules"][0]
+            atomic(config, dict(challenge_module=module, solution_module=module, theorem_names=result["names"],
+                                permitted_axioms=sorted(AXIOMS)))
+            receipts.append(self.run(root, "comparator", "comparator", "--config", str(config), "--inadvisably-no-sandbox",
+                                     "--challenge-from-export", str(challenge), "--solution-from-export", str(solution)))
+        return dict(passed=True, tier=QUICK, versions=versions, build=list(builds), kernel_replay=[],
+                    statements=statements, axiom_audit="Comparator", exact_statement_diff="pass", original_proofs_checked=False,
+                    comparator=dict(status="pass", receipts=receipts, sandbox=False), quick_exports=mine)
 
     def kernel_replay(self, root, owners, modules):
         exports, replays = {}, []
@@ -459,8 +614,8 @@ class Lean435:
         return exports, replays
 
     def compare(self, root, baseline_root, owners, baseline, result):
-        from .dependency_audit import audit_pair, POLICY
-        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        from .dependency_audit import POLICY
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         """Add Comparator only to an already verified kernel result."""
         reason = self.comparator_reason
         if reason is None and self.tier == "kernel":
@@ -526,6 +681,7 @@ class Lean434(Lean435):
     pin = PIN434
     version = "4.34.1"
     commit = "5045d0056413266e57c625dcd7c365b10e377c52"
+    bundled_comparator = False
 
     def gate_preflight(self, root):
         if self.nanoda:
@@ -543,7 +699,7 @@ class Lean434(Lean435):
             raise ValueError(f"invalid compiled import closure for {module}")
         return set(names), raw.decode(), dict(receipt, module=module)
 
-    def fresh_replays(self, root, modules):
+    def fresh_replays(self, root, modules, own=()):
         """Run serially so overlapping closures never occupy memory together."""
         closures = {}
         for module in sorted(set(modules)):
@@ -556,6 +712,10 @@ class Lean434(Lean435):
                     f"Fresh replay planning for {module} incomplete: {exc}. "
                     "Allow more time for the complete import closure."
                 ) from exc
+        if own and getattr(self, "checked_folder", None):
+            row = self.check_dependencies(root, closures, set(own))
+            if row:
+                return [row]
         roots = set(closures)
         for module, (imports, _, _) in closures.items():
             roots.difference_update(imports - {module})
@@ -564,46 +724,88 @@ class Lean434(Lean435):
             roots, closures = {COMBINED}, {COMBINED: combined["closure"]}
         rows = []
         for module in sorted(roots):
-            try:
-                replay = self.run(root, "kernel-replay", "env", *(combined["path"] if combined else ()),
-                                  "leanchecker", "-v", "--fresh", module)
-            except BudgetExceeded as exc:
-                reason = str(exc)
-                if "budget exhausted" in reason and ("wall" in reason or "time" in reason):
-                    advice = "Allow more time for the complete import closure."
-                elif "RSS" in reason or "footprint" in reason:
-                    advice = "Use a machine with enough available memory for the complete import closure."
-                else:
-                    raise
-                raise BudgetExceeded(
-                    f"Fresh replay of {module} incomplete after {len(rows)} completed modules: "
-                    f"{reason}. {advice} No verification result was issued."
-                ) from exc
-            marker = f"replaying {module} with --fresh"
-            log = self.evidence / replay["log"]
-            if (sha(log) != replay["log_sha256"] or
-                    [line for line in log.read_text().splitlines() if line.startswith("replaying ")] != [marker]):
-                raise ValueError(f"missing or ambiguous fresh replay marker for {module}")
-            _, raw, witness = closures[module]
-            rows.append(dict(module=module, replay=replay, marker=marker,
-                             closure_json=raw, closure_receipt=witness,
-                             **({"combines": combined["roots"], "source_sha256": combined["source_sha256"]}
-                                if combined else {}),
-                             protocol="stock leanchecker --fresh"))
+            rows.append(self.fresh_replay(root, module, closures[module], combined, len(rows)))
         return rows
 
-    def combine_roots(self, root, roots, closures):
+    def fresh_replay(self, root, module, closure, combined=None, completed=0):
+        try:
+            replay = self.run(root, "kernel-replay", "env", *(combined["path"] if combined else ()),
+                              "leanchecker", "-v", "--fresh", module)
+        except BudgetExceeded as exc:
+            reason = str(exc)
+            if "budget exhausted" in reason and ("wall" in reason or "time" in reason):
+                advice = "Allow more time for the complete import closure."
+            elif "RSS" in reason or "footprint" in reason:
+                advice = "Use a machine with enough available memory for the complete import closure."
+            else:
+                raise
+            raise BudgetExceeded(
+                f"Fresh replay of {module} incomplete after {completed} completed modules: "
+                f"{reason}. {advice} No verification result was issued."
+            ) from exc
+        marker = f"replaying {module} with --fresh"
+        log = self.evidence / replay["log"]
+        if (sha(log) != replay["log_sha256"] or
+                [line for line in log.read_text().splitlines() if line.startswith("replaying ")] != [marker]):
+            raise ValueError(f"missing or ambiguous fresh replay marker for {module}")
+        _, raw, witness = closure
+        return dict(module=module, replay=replay, marker=marker,
+                    closure_json=raw, closure_receipt=witness,
+                    **({"combines": combined["roots"], "source_sha256": combined["source_sha256"]}
+                       if combined else {}),
+                    protocol="stock leanchecker --fresh")
+
+    def check_dependencies(self, root, closures, own):
+        """Replay the imported dependencies once, or use the record of the same files.
+
+        This gate already replayed the project's own modules. Return None to use
+        separate replays, for example if Lean can't import the dependencies together.
+        """
+        from .checked_modules import find, fingerprint, inspect, store
+        names = set().union(*(found for found, _, _ in closures.values()))
+        outside = names - own
+        if not outside or COMBINED in names or DEPENDENCIES in names:
+            return None
+        combined = self.combine_roots(root, sorted(outside), {"": (outside, None, None)}, DEPENDENCIES)
+        if not combined or combined["closure"][0] != outside | {DEPENDENCIES}:
+            return None
+        files, shared = inspect(self, root, DEPENDENCIES, combined["path"])
+        files.pop(DEPENDENCIES)
+        if files.keys() != outside:
+            raise ValueError("dependency file list differs from the import closure")
+        compiler = f"{self.pin} {self.commit}"
+        digests = fingerprint(files)
+        path, record = (None, None) if self.recheck_dependencies else find(self.checked_folder, compiler, digests)
+        if record:
+            _, raw, witness = combined["closure"]
+            row = dict(module=DEPENDENCIES, replay=record["replay"], marker=record["marker"], closure_json=raw,
+                       closure_receipt=witness, combines=combined["roots"], source_sha256=combined["source_sha256"],
+                       record=path.name, record_sha256=record["sha256"], protocol=RECORDED)
+        else:
+            row = self.fresh_replay(root, DEPENDENCIES, combined["closure"], combined)
+            if fingerprint(files) != digests:
+                raise ValueError("a dependency file changed during its replay")
+            store(self.checked_folder, compiler, digests, shared, row)
+        row["combines"] = len(outside)  # The closure lists them by name.
+        row["files_sha256"] = hashlib.sha256(json.dumps(digests, sort_keys=True).encode()).hexdigest()
+        row["targets"] = [dict(module=m, closure_json=raw, closure_receipt=witness)
+                          for m, (_, raw, witness) in sorted(closures.items())]
+        return row
+
+    recheck_dependencies = False
+
+    def combine_roots(self, root, roots, closures, name=COMBINED):
         """Compile a module that only imports the targets, so one replay checks shared dependencies once.
 
         It lives outside the project. Lean reports its import closure, which must
         hold every separate closure. If Lean can't import the targets together,
         each one keeps its own replay.
         """
-        if any(COMBINED in names for names, _, _ in closures.values()):
+        if any(name in names for names, _, _ in closures.values()):
             return None
         folder = self.new_path("combined-targets", "")
         folder.mkdir()
-        source = folder / (COMBINED + ".lean")
+        source = folder / (name + ".lean")
         source.write_text("".join(f"import {quote_module(m)}\n" for m in roots))
         try:
             self.run(root, "combine-targets", "env", "lean", "--root=" + str(folder), "-o", str(source.with_suffix(".olean")), str(source))
@@ -614,7 +816,7 @@ class Lean434(Lean435):
         search = self.new_path("lean-path", ".txt")
         self.run(root, "lean-path", "env", "printenv", "LEAN_PATH", output=search)
         path = ("env", f"LEAN_PATH={folder}:{search.read_text().strip()}")
-        closure = self.compiled_closure(root, COMBINED, path)
+        closure = self.compiled_closure(root, name, path)
         if not set().union(*(names for names, _, _ in closures.values())) <= closure[0]:
             raise ValueError("combined target module omitted an import")
         return dict(roots=list(roots), path=path, closure=closure, source_sha256=sha(source))
@@ -662,8 +864,8 @@ class Lean434(Lean435):
         ]
 
     def compare(self, root, baseline_root, owners, baseline, result):
-        from .dependency_audit import audit_pair, POLICY
-        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        from .dependency_audit import POLICY
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         reason = self.comparator_reason
         if reason is None and self.tier == "kernel":
             reason = "kernel tier explicitly selected"
@@ -712,8 +914,8 @@ class Lean433(Lean434):
             raise ValueError(f"{self.version} adapter supports kernel tier only; no pinned Comparator")
 
     def compare(self, root, baseline_root, owners, baseline, result):
-        from .dependency_audit import audit_pair, POLICY
-        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        from .dependency_audit import POLICY
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         return {**result, "comparator": {"status": "not run", "reason":
                 f"{self.version} kernel tier; no pinned Comparator adapter"}}
 
@@ -737,8 +939,8 @@ class ExportKernelAdapter(Lean435):
         self.run(root, "check-help", "help", "check")
 
     def compare(self, root, baseline_root, owners, baseline, result):
-        from .dependency_audit import audit_pair, POLICY
-        result = {**result, "dependency_identity": audit_pair(self, root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        from .dependency_audit import POLICY
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
         return {**result, "comparator": {"status": "not run", "reason":
                 f"{self.version} kernel tier; Comparator not validated for this pin"}}
 

@@ -115,15 +115,21 @@ unsafe def collect (input output : String) : IO Unit := do
   let request ← IO.ofExcept <| Json.parse (← IO.FS.readFile input)
   let roots ← IO.ofExcept <| request.getObjValAs? (Array String) "modules"
   let targets ← IO.ofExcept <| request.getObjValAs? (Array String) "targets"
+  -- Modules that can repeat names of the roots, such as a Comparator challenge.
+  -- They share the dependency files that are read here, and nothing else.
+  let separate := (request.getObjValAs? (Array String) "separate").toOption.getD #[]
   let rootSet : Std.HashSet Name := roots.foldl (fun s n => s.insert n.toName) {}
+  let separateSet : Std.HashSet Name := separate.foldl (fun s n => s.insert n.toName) {}
+  let mut mainModules : Option Nat := none
   let mut loaded : Std.HashMap Name ModuleData := {}
   let mut regions : Array CompactedRegion := #[]
   let mut order : Array Name := #[]
   let mut done : Std.HashSet Name := {}
   let mut visiting : Std.HashSet Name := {}
-  let mut pending := roots.reverse.map fun n => (n.toName, false)
+  let mut pending := (separate.reverse ++ roots.reverse).map fun n => (n.toName, false)
   let mut bytes := 0
   while !pending.isEmpty do
+    if mainModules.isNone && pending.size == separate.size then mainModules := some order.size
     let (module, finished) := pending.back!
     pending := pending.pop
     if done.contains module then continue
@@ -152,8 +158,11 @@ unsafe def collect (input output : String) : IO Unit := do
     visiting := visiting.insert module
     pending := pending.push (module, true)
     for imp in md.imports.reverse do pending := pending.push (imp.module, false)
+  let mainSize := mainModules.getD order.size
+  if (order.extract 0 mainSize).any separateSet.contains then
+    throw (IO.userError "a separate module is imported by a root module")
   let mut table : Std.HashMap Name (Name × ConstantInfo) := {}
-  for module in order do
+  for module in order.extract 0 mainSize do
     let md := loaded[module]!
     if !rootSet.contains module && md.imports.any (fun i => rootSet.contains i.module) then
       throw (IO.userError "dependency module imports root package; boundary unsupported")
@@ -173,6 +182,12 @@ unsafe def collect (input output : String) : IO Unit := do
     for info in loaded[module.toName]!.constants do
       for name in dependencies info.type ++ ((info.value? (allowOpaque := true)).map dependencies).getD #[] ++ family info do
         wanted := wanted.insert name
+  for module in separate do
+    let md := loaded[module.toName]!
+    for name in md.constNames, info in md.constants do
+      wanted := wanted.insert name
+      for name in dependencies info.type ++ ((info.value? (allowOpaque := true)).map dependencies).getD #[] ++ family info do
+        wanted := wanted.insert name
   let mut seen : Std.HashSet Name := {}
   let mut frontier := targets.map String.toName
   while !frontier.isEmpty do
@@ -185,9 +200,9 @@ unsafe def collect (input output : String) : IO Unit := do
       ((info.value? (allowOpaque := true)).map dependencies).getD #[] ++ family info
   let handle ← if output == "-" then IO.getStdout else
     IO.FS.Stream.ofHandle <$> IO.FS.Handle.mk output .write
-  for module in order do
+  for module in order, position in [0:order.size] do
     let md := loaded[module]!
-    let isRoot := rootSet.contains module
+    let isRoot := rootSet.contains module || separateSet.contains module
     let mut records := #[]
     for name in md.constNames, info in md.constants do
       unless isRoot || wanted.contains name do continue
@@ -199,13 +214,14 @@ unsafe def collect (input output : String) : IO Unit := do
         ("theorem", toJson info.isTheorem), ("kind", toJson kind),
         ("typeHash", toJson (hash info.type).toNat), ("edges", .arr (edges.map encodeName))]
     handle.putStrLn (Json.mkObj [("module", toJson module.toString),
-      ("root", toJson isRoot), ("imports", toJson (md.imports.map (·.module.toString))),
+      ("root", toJson isRoot), ("separate", toJson (decide (mainSize ≤ position))), ("imports", toJson (md.imports.map (·.module.toString))),
       ("total", toJson md.constNames.size), ("records", .arr records)]).compress
   let cone := seen.toArray.filter rootNames.contains
+  let axioms := (seen.toArray.filter fun name => table[name]!.2.isAxiom).map Name.toString
   let owners := cone.map fun name => Json.mkObj [("key", encodeName name),
     ("module", toJson table[name]!.1.toString)]
   handle.putStrLn (Json.mkObj [("root_cone", .arr (cone.map encodeName)),
-    ("owners", .arr owners), ("targets", toJson targets), ("roots", toJson roots)]).compress
+    ("owners", .arr owners), ("axioms", toJson axioms), ("targets", toJson targets), ("roots", toJson roots)]).compress
   handle.putStrLn (Json.mkObj [("complete", toJson true), ("modules", toJson order.size),
     ("input_bytes", toJson bytes), ("regions", toJson regions.size)]).compress
 

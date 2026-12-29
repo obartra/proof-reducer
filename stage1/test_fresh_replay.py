@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call
 
-from .adapter import COMBINED, fresh_command, Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
+from .adapter import COMBINED, DEPENDENCIES, RECORDED, fresh_command, Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
 from .runtime import BudgetExceeded, CommandFailed, sha
 
 
@@ -187,3 +187,53 @@ class FreshReplayTests(unittest.TestCase):
             for path in ('entries/C/comparator.json', 'missing/comparator.json'):
                 with self.assertRaises(ValueError):
                     named_targets(path, root)
+
+    def test_recorded_dependencies_need_the_same_files_and_the_projects_own_replay(self):
+        from .checked_modules import find, fingerprint, store
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ("Init", "Dep"):
+                (root / (name + ".olean")).write_text(name)
+            files = {name: root / (name + ".olean") for name in ("Init", "Dep")}
+            digests = fingerprint(files)
+            row = dict(marker=f"replaying {DEPENDENCIES} with --fresh",
+                       replay=dict(exit_code=0, argv=["lake", "env", "env", "LEAN_PATH=/x", "leanchecker", "-v", "--fresh", DEPENDENCIES]))
+            store(root / "records", "Lean A", digests, [["Dep", "Init"]], row)
+            self.assertEqual(find(root / "records", "Lean A", digests)[1]["replay"], row["replay"])
+            self.assertIsNone(find(root / "records", "Lean B", digests)[1])
+            # A replay checks one copy of a shared theorem, so half of a pair isn't covered.
+            self.assertIsNone(find(root / "records", "Lean A", {"Init": digests["Init"]})[1])
+            (root / "Dep.olean.private").write_text("more")
+            self.assertNotEqual(fingerprint(files)["Dep"], digests["Dep"])
+            self.assertIsNone(find(root / "records", "Lean A", fingerprint(files))[1])
+            record, = (root / "records").iterdir()
+            record.write_text(record.read_text().replace("Lean A", "Lean B"))
+            self.assertIsNone(find(root / "records", "Lean B", digests)[1])
+
+            _, raw, witness = closure(DEPENDENCIES, "Init", "Dep")
+            _, target, target_witness = closure("App.Main", "Init", "Dep", "App.Lib")
+            fresh = dict(row, module=DEPENDENCIES, combines=2, closure_json=raw, closure_receipt=witness, protocol=RECORDED,
+                         targets=[dict(module="App.Main", closure_json=target, closure_receipt=target_witness)])
+            own = dict(replay=dict(exit_code=0), checked_modules=["App.Main", "App.Lib"])
+            gate = dict(statements={"t": {"module": "App.Main"}}, kernel_replay=[own, fresh])
+            require_fresh_coverage(gate, PIN434, ["t"])
+            for change in (dict(checked_modules=["App.Main"]), dict(replay=dict(exit_code=1)), dict(replay=dict(exit_code=0, stopped="memory"))):
+                with self.subTest(change=change), self.assertRaisesRegex(ValueError, "missing stock fresh replay for App.Main"):
+                    require_fresh_coverage(dict(gate, kernel_replay=[{**own, **change}, fresh]), PIN434, ["t"])
+            _, short, short_witness = closure(DEPENDENCIES, "Init")
+            with self.assertRaisesRegex(ValueError, "missing stock fresh replay"):
+                require_fresh_coverage(dict(gate, kernel_replay=[own, dict(fresh, closure_json=short, closure_receipt=short_witness)]), PIN434, ["t"])
+
+    def test_a_deferred_original_and_its_comparison_reject_bad_axioms(self):
+        gate = self.adapter(Lean434, Mock())
+        with self.assertRaisesRegex(ValueError, "forbidden axioms on the targets"):
+            gate.gate("root", {}, {"t": "App"}, {}, builds=[], axioms=["propext", "sorryAx"])
+        row = dict(name="t", module="App", type="True", axioms=["propext"])
+        self.assertEqual(gate.compared_statements(dict(statements=dict(before=[row], after=[row])), {"t": "App"}), {"t": row})
+        for bad, problem in ((dict(row, axioms=["sorryAx"]), "forbidden axioms on t"),
+                             (dict(row, module="Other"), "omitted a target or changed its module")):
+            for sides in (dict(before=[bad], after=[row]), dict(before=[row], after=[bad])):
+                with self.subTest(problem), self.assertRaisesRegex(ValueError, problem):
+                    gate.compared_statements(dict(statements=sides), {"t": "App"})
+        with self.assertRaisesRegex(ValueError, "omitted a target"):
+            gate.compared_statements(dict(statements=dict(before=[row], after=[])), {"t": "App"})

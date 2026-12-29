@@ -44,7 +44,7 @@ def load_cone(previous, identity, root, mode, versions):
                    "original_receipt": receipt, "identity_sha256": sha(previous / "identity.json")}
 
 
-def load_retained(previous, targets):
+def load_retained(previous, targets, *, quick=False):
     previous = previous.resolve()
     state = json.loads((previous / "checkpoint.json").read_text())
     gate = json.loads((previous / "evidence/baseline.json").read_text())
@@ -54,7 +54,11 @@ def load_retained(previous, targets):
         raise ValueError("retained run has no completed verified baseline")
     if identity["targets"] != targets:
         raise ValueError("retained baseline targets differ")
-    require_fresh_coverage(gate, identity["toolchain"], targets)
+    if gate.get("tier") == "quick":
+        if not quick:
+            raise ValueError("a quick run didn't check this original project; run it without --baseline-from")
+    else:
+        require_fresh_coverage(gate, identity["toolchain"], targets)
     versions = gate["versions"]
     if (versions["native_helper_sha256"] != sha(HELPER) or
             versions["leanlean_counter_sha256"] != sha(HELPER.with_name("leanlean_tokens.py"))):

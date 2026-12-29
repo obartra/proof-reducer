@@ -15,8 +15,8 @@ import sys
 import time
 import urllib.request
 
-from .adapter import challenge_modules, covering_modules, named_targets, solution_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
-from .runtime import Runner, BudgetExceeded, CommandFailed, atomic, manifest, sha, tree_sha
+from .adapter import challenge_modules, covering_modules, named_targets, solution_modules, source_closure, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .runtime import Runner, BudgetExceeded, MemoryExceeded, CommandFailed, atomic, copy_budget, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
 PASS_ORDER=('baseline','compiled-plan','merged-candidate','module-closure','closure-baseline','cone','inventories',
@@ -96,6 +96,55 @@ def preserve_git_context(source, root, state, runner):
     runner.admit('private-git-context-export',root,65536,basis='rename private Git metadata')
     (context/'.git').rename(root/'.git')
     runner.run('private-git-index',['git','reset','--mixed','--quiet','HEAD'],root)
+
+
+def reuse_project_build(source, root, runner, *, own_build=False):
+    """Start from a copy of the project's own dependencies. Lake rebuilds what is out of date.
+
+    Only quick runs also copy the project's own compiled files. The copy keeps
+    file times and never writes to the input.
+    """
+    origin,place_at=source/'.lake',root/'.lake'
+    if not origin.is_dir() or place_at.exists():return
+    if origin.is_symlink() or (origin/'packages').is_symlink():return
+    if not own_build:
+        origin,place_at=origin/'packages',place_at/'packages'
+        if not origin.is_dir():return
+        place_at.parent.mkdir()
+    dependencies=source/'.lake/packages'
+    if sys.platform=='darwin':
+        need,basis=copy_budget(origin,clone=True)
+        runner.admit('copy-project-build',root,need,basis=basis)
+        try:runner.run('copy-project-build',['/bin/cp','-c','-R','-P','-p',str(origin),str(place_at)],root)
+        except CommandFailed as exc:
+            if exc.receipt['exit_code']<0:raise
+            shutil.rmtree(place_at,ignore_errors=True)
+        return
+    # Lean writes a new .olean and renames it over the old one. It never changes
+    # one in place, so the copy can share those of the dependencies.
+    prefix=str(dependencies)+os.sep
+    tree=[]
+    need=0
+    for folder,dirs,names in os.walk(origin):
+        inside=(folder+os.sep).startswith(prefix)
+        files=[(name,inside and '.olean' in name) for name in names]
+        links=[name for name in dirs if os.path.islink(os.path.join(folder,name))]
+        need+=sum(os.lstat(os.path.join(folder,name)).st_size for name,linked in files if not linked)
+        tree.append((folder,files,links))
+    runner.admit('copy-project-build',root,need+2**28,basis='logical bytes of files that are not shared')
+    for folder,files,links in tree:
+        target=os.path.join(place_at,os.path.relpath(folder,origin))
+        os.makedirs(target,exist_ok=True)
+        for name in links:
+            os.symlink(os.readlink(os.path.join(folder,name)),os.path.join(target,name))
+        for name,linked in files:
+            here,there=os.path.join(folder,name),os.path.join(target,name)
+            if linked and not os.path.islink(here):
+                try:
+                    os.link(here,there)
+                    continue
+                except OSError:pass
+            shutil.copy2(here,there,follow_symlinks=False)
 
 
 def compiled_module_paths(adapter, root, paths, candidates):
@@ -359,6 +408,8 @@ def reuse_cached_build(seed, root, identity, runner, out, evidence):
 
 
 class Pipeline:
+    compiled_data=None  # What the baseline read from the compiled files, for planning.
+    ahead={}  # Work on the result that was done while the original was checked.
     def __init__(self, args):
         self.args = args
         requested=args.out.expanduser().absolute()
@@ -479,6 +530,7 @@ class Pipeline:
             identity['root_analysis_planner_sha256'] = sha(Path(__file__).with_name('root_analysis.py'))
         if getattr(args,'baseline_from',None):
             identity['baseline_from']=str(args.baseline_from.resolve())
+        if getattr(args,'quick',False):identity['quick']=True
         if getattr(args,'lake_update',False):
             from .dependency_setup import POLICY as SETUP_POLICY
             identity['lake_update']=SETUP_POLICY
@@ -674,6 +726,12 @@ class Pipeline:
         for key in ('ELAN_TOOLCHAIN','LEAN_PATH'):
             os.environ.pop(key, None)
 
+    def use_checked_modules(self, adapter):
+        """Let gates share one replay of the same dependency files."""
+        if getattr(self,'shared_cache',None):
+            adapter.checked_folder=self.shared_cache/'checked-modules'
+        adapter.recheck_dependencies=bool(getattr(self.args,'recheck_dependencies',False))
+
     def baseline(self, source, out):
         from .__main__ import copy_source, git_rev, report, target_owners
         # Baseline is uniquely owned by this run. An interrupted build resumes
@@ -682,6 +740,8 @@ class Pipeline:
         files = manifest(source,allow_internal_file_links=True)
         if not root.exists():
             copy_source(source, root, files, self.runner,allow_internal_file_links=True)
+        quick=getattr(self.args,'quick',False)
+        reuse_project_build(source,root,self.runner,own_build=quick)
         for rel, digest in files.items():
             if rel != 'lake-manifest.json' and sha(root/rel) != digest:
                 raise ValueError('Baseline source changed: '+rel)
@@ -695,6 +755,7 @@ class Pipeline:
         adapter = adapter_for(root, runner, config, targets, 'kernel', 'v0.1 kernel-tier command')
         adapter.kernel_batch=getattr(self.args,'merged',False)
         adapter.kernel_max_workers=self.args.jobs
+        self.use_checked_modules(adapter)
         setup=None
         if getattr(self.args,'lake_update',False):
             from .dependency_setup import prepare, verify
@@ -723,7 +784,8 @@ class Pipeline:
             self.runner.check(seed)
             if (seed/'work/.lake').stat().st_dev==root.stat().st_dev:
                 reuse_cached_build(seed, root, seed_identity, runner, out, ev)
-        if any(p['name'] == 'mathlib' for p in resolved.get('packages', [])):
+        if any(p['name'] == 'mathlib' for p in resolved.get('packages', [])) and not (
+                (root/packages_dir/'mathlib/.lake/build/lib/lean/Mathlib.olean').is_file()):
             try:
                 adapter.run(root, 'mathlib-cache', 'exe', 'cache', 'get')
             except CommandFailed as exc:
@@ -737,28 +799,61 @@ class Pipeline:
             candidates=set(build_paths)
         adapter.closure_build=True
         builds = adapter.build(root, {m:build_paths[m] for m in candidates})
-        compiled_paths=compiled_module_paths(adapter,root,build_paths,candidates)
+        merged=getattr(self.args,'merged',False) and not self.review_scope
+        challenge_builds=sorted(challenges.intersection(paths)) if not quick else []
+        for challenge in challenge_builds:
+            adapter.run(root, 'challenge-build', 'build', '+'+challenge)
+        # Planning needs the same compiled data, so read it once for both.
+        self.compiled_data=None
+        if merged or quick:
+            from .root_analysis import collect
+            compiled_paths={m:p for m,p in build_paths.items() if m in candidates|source_closure(candidates,build_paths)}
+            try:
+                self.compiled_data=collect(adapter,root,compiled_paths,out,separate=challenge_builds,
+                    targets=list(dict.fromkeys([*targets,*self.keep_names])))
+                if self.compiled_data.rows.keys() & build_paths.keys() != compiled_paths.keys():
+                    raise ValueError('the compiled imports differ from the source imports')
+            except (ValueError,CommandFailed) as exc:
+                self.compiled_data=None
+                atomic(out/'root-analysis-skipped.json',dict(reason=str(exc)))
+        if self.compiled_data is None:
+            compiled_paths=compiled_module_paths(adapter,root,build_paths,candidates)
         atomic(ev/'baseline-root-scope.json',dict(
             explicitly_built_modules=sorted(candidates),indexed_modules=sorted(compiled_paths),
             repeated_imports_skipped=set(candidates)==set(build_paths),
             reason='Every registered root-package module was explicitly built' if set(candidates)==set(build_paths) else 'Native import closure of the selected roots'))
-        index = adapter.index(root, compiled_paths)
+        index = self.compiled_data.index() if self.compiled_data else adapter.index(root, compiled_paths)
         owners = target_owners(index, targets, challenges)
         from .review import keep_owners
         keep_owners(index,self.keep_names)
-        gate = adapter.gate(root, compiled_paths, owners, versions, builds=builds)
-        gate = adapter.compare(root, root, owners, gate, gate)
-        # Include challenge inventories for the historical retained format only.
-        for challenge in sorted(challenges.intersection(paths)):
-            adapter.run(root, 'challenge-build', 'build', '+'+challenge)
-            index.extend(adapter.index(root, [challenge]))
         identity_files = manifest(root)
         identity = dict(files=identity_files, source_tree_sha256=tree_sha(identity_files),
                         git_revision=git_rev(root), toolchain=compiler_pin(root),
                         manifest_sha256=identity_files.get('lake-manifest.json'), targets=targets)
         if setup:
             identity['dependency_setup']=setup['sha256']
-            gate['dependency_setup']=verify(root,identity)
+        # Include challenge inventories for the historical retained format only.
+        for challenge in challenge_builds:
+            index.extend(self.compiled_data.separate[challenge].index() if self.compiled_data else adapter.index(root, [challenge]))
+        if quick:
+            gate = adapter.quick_original(root, owners, versions, builds, index)
+        else:
+            axioms = self.compiled_data.certificate['axioms'] if self.compiled_data and merged else None
+            check = lambda: adapter.gate(root, compiled_paths, owners, versions, builds=builds, axioms=axioms)
+            if self.can_start_result(runner):
+                from .runtime import together
+                atomic(out/'identity.json', identity)
+                gate, _ = together(check, lambda: self.start_result(out, root, identity, index))
+            else:
+                gate = check()
+            if self.review_scope or not getattr(self.args,'merged',False):
+                gate = adapter.compare(root, root, owners, gate, gate)
+            else:
+                # The final comparison reads the same facts from these files again.
+                gate = dict(gate, comparator=dict(status='not run',reason='the result is compared with the original at the end'))
+        if manifest(root)!=identity_files:
+            raise ValueError('the copy of the original changed while it was checked')
+        if setup:gate['dependency_setup']=verify(root,identity)
         atomic(out/'identity.json', identity)
         atomic(ev/'baseline.json', gate)
         (out/'work').symlink_to(os.path.relpath(root, out), target_is_directory=True)
@@ -770,9 +865,78 @@ class Pipeline:
         atomic(out/'checkpoint.json', {'complete':True,'baseline_passed':True,'phase':'done'})
         (out/'result').symlink_to('work', target_is_directory=True)
         from .storage import remember_baseline
-        remember_baseline(self.shared_cache,out,check=lambda:runner.check(root))
+        if not getattr(self.args,'quick',False):
+            remember_baseline(self.shared_cache,out,check=lambda:runner.check(root))
         self.active_runner = self.runner
         return out
+
+    def can_start_result(self, runner):
+        """Whether to plan and build the result while Lean checks the original."""
+        if self.compiled_data is None or self.review_scope or getattr(self.args,'trim_imports',False) or (os.cpu_count() or 1)<2:
+            return False
+        largest=own=0
+        for path in runner.evidence.glob('*.json'):
+            if path.name[0]!='1':continue
+            receipt=json_read(path)
+            if isinstance(receipt,dict) and 'peak_rss_bytes' in receipt:
+                largest=max(largest,receipt['peak_rss_bytes'])
+                own=max(own,receipt['peak_private_bytes'] or receipt['peak_rss_bytes'])
+        from .runtime import room_beside
+        return room_beside(self.runner.rss_limit_kib,largest+own)
+
+    def start_result(self, baseline, root, identity, index):
+        """Plan and build the result. Nothing accepts it before the original passes.
+
+        A problem here waits for its own phase, so the original's result comes first.
+        """
+        from .merged import analyze, candidate_steps
+        def folder(name):
+            number=self.checkpoint['attempts'].get(name,0)+1
+            self.checkpoint['attempts'][name]=number
+            self.save('baseline')
+            return self.state/'passes'/f'{name}-{number:02d}'
+        self.ahead={}
+        try:
+            plan=folder('compiled-plan')
+            analyze(self,baseline,plan,known=(root,identity,index))
+            self.ahead['plan']=plan
+            out=folder('merged-candidate')
+            steps=candidate_steps(self,baseline,plan,out)
+            next(steps)
+            self.ahead['result']=(steps,out)
+        except MemoryExceeded:
+            raise
+        except Exception as exc:
+            self.ahead['error']=exc
+
+    def started_plan(self, make):
+        """The plan made during the baseline, or a new one."""
+        if 'plan' in self.ahead:return self.ahead['plan']
+        if 'error' in self.ahead:raise self.ahead.pop('error')
+        return make()
+
+    def started_result(self, analysis):
+        if self.ahead.get('plan')!=analysis:return None
+        if 'error' in self.ahead:raise self.ahead.pop('error')
+        return self.ahead.pop('result',None)
+
+    def baseline_seconds(self):
+        known=self.checkpoint['passes'].get('baseline')
+        return known['wall_seconds'] if known else time.time()-self.checkpoint['baseline_started_at']
+
+    def reserved_seconds(self, baseline):
+        """Time to keep for the final checks and the report."""
+        if (baseline/'gate.json').is_file():
+            replays=json_read(baseline/'gate.json').get('kernel_replay',[])
+            seconds=sum(r.get('replay',{}).get('wall_seconds',0) for r in replays)
+        else:seconds=self.baseline_seconds()
+        return max(120,seconds*1.5+120)
+
+    @property
+    def comparator_judges(self):
+        if not getattr(self.args,'quick',False):return False
+        baseline=Path(self.checkpoint['passes']['baseline']['path'])
+        return json_read(baseline/'gate.json').get('quick_exports') is not None
 
     def legacy_trim(self, baseline, out, flag):
         self.command(flag, 'stage1', ['trim','--project',baseline/'work', '--targets',','.join(self.args.target),
@@ -866,7 +1030,7 @@ class Pipeline:
             baseline=self.phase('baseline',lambda out:self.baseline(source,out))
         if getattr(self.args,'merged',False):
             from .merged import analyze,execute,write_review
-            analysis=self.phase('compiled-plan',lambda out:analyze(self,baseline,out))
+            analysis=self.phase('compiled-plan',lambda out:self.started_plan(lambda:analyze(self,baseline,out)))
             if getattr(self.args,'command','trim')=='report':
                 return write_review(self,analysis,baseline_verified=True)
             cleanup=getattr(self.args,'selection',None)=='cleanup'
@@ -945,7 +1109,7 @@ class Pipeline:
     def reuse_baseline(self, source, previous):
         """Explicit warm run from an unchanged, already kernel-gated baseline."""
         from .retained import load_retained
-        root,identity,_,trusted=load_retained(previous,self.args.target)
+        root,identity,_,trusted=load_retained(previous,self.args.target,quick=getattr(self.args,'quick',False))
         original=manifest(source,allow_internal_file_links=True)
         if original!=identity['files']:
             raise ValueError('--baseline-from requires the exact source and dependency manifest of its verified baseline')
@@ -976,15 +1140,18 @@ class Pipeline:
             raise ValueError('Emitted source changed after its kernel gate')
         from .dependency_audit import POLICY
         final_gate=json_read(emitted/'gate.json')
-        if final_gate.get('gate_policy')!=POLICY or not final_gate.get('dependency_identity',{}).get('passed'):
+        quick=getattr(self.args,'quick',False)
+        judged=final_gate.get('comparator',{}).get('status')=='pass' if final_gate.get('tier')=='quick' else (
+            final_gate.get('gate_policy')==POLICY and final_gate.get('dependency_identity',{}).get('passed'))
+        if not judged or final_gate.get('tier')=='quick' and not quick:
             raise ValueError('Emitted result lacks the current dependency identity gate; no old receipt upgrade')
-        self.save('done',complete=True,result=str(self.out),gate_tier='kernel',gate_policy=POLICY)
+        self.save('done',complete=True,result=str(self.out),gate_tier='quick' if quick else 'kernel',gate_policy=None if quick else POLICY)
         from .storage import finished_scratch
         finished_scratch(self.state,erase=getattr(self.args,'erase_finished_scratch',False))
         self.report()
         for name in ('report.md','report.json'):
             shutil.copy2(self.state/name,self.out/name)
-        print(f'kernel tier passed: {self.out}\nReport: {self.state / "report.md"}')
+        print(('Quick checks passed. The original project’s own proofs were not checked' if quick else 'kernel tier passed')+f': {self.out}\nReport: {self.state / "report.md"}')
 
     def run_review(self, baseline):
         from .review import write_review
@@ -1161,6 +1328,9 @@ class Pipeline:
         text += ['',f'Peak RSS: {peak} bytes. Restored commands: {len(restores)}.',
                  f'Provenance: {value["provenance_map_path"]}',f'Error: {value["error"] or "none"}','',
                  '```sh',value['resume_command'],'```','']
+        if value['gate_tier']=='quick':
+            text.extend(['This was a quick run. Lean checked that the result proves the same statements, with no new axioms. '
+                         'It didn’t check the original project’s proofs or compare everything else that stayed.',''])
         from .dependency_helpers import helper_lines
         text.extend(helper_lines(value.get('dependency_helpers', [])))
         text.insert(1, f"Profile `{value['profile']}`")
@@ -1197,6 +1367,8 @@ class Pipeline:
         if getattr(self.args,'merged',False):argv+=['--merged']
         if getattr(self.args,'trim_imports',False):argv+=['--trim-imports']
         if getattr(self.args,'lake_update',False):argv+=['--lake-update']
+        if getattr(self.args,'recheck_dependencies',False):argv+=['--recheck-dependencies']
+        if getattr(self.args,'quick',False):argv+=['--quick']
         if getattr(self.args,'slow',False):argv+=['--slow']
         if getattr(self.args,'fast',False):argv+=['--fast']
         if getattr(self.args,'baseline_from',None):argv+=['--baseline-from',str(self.args.baseline_from)]
@@ -1241,10 +1413,12 @@ def main(argv=None):
         strategy.add_argument('--slow',action='store_true',help='original sweep then reference-A pipeline')
         parser.add_argument('--baseline-from',type=Path,help='explicit warm reuse of the identical retained kernel-gated baseline')
         parser.add_argument('--lake-update',action='store_true',help='run lake update in the private copy before building, for projects whose update hook changes dependencies; locked revisions must stay the same')
+        parser.add_argument('--recheck-dependencies',action='store_true',help='replay every imported module for the original and for the result, without using saved records')
         parser.add_argument('--stream-threshold',type=int,default=64,help='merged/fast analysis streams the cone above this root-package module count')
         if command=='report':parser.add_argument('--fast',action='store_true',help='compiled-data analysis only; no project build, cache fetch or gate; candidates not verified')
         if command=='trim':parser.add_argument('--trim-imports',action='store_true',
             help='remove redundant direct imports after declaration selection under the full gate')
+        if command=='trim':parser.add_argument('--quick',action='store_true',help='check only the result: same statements, no new axioms, proofs accepted by the kernel; skips checking the original project')
         if command=='trim':parser.add_argument('--emit-patches',type=Path,help='kernel-gated patches against the clean input commit')
     # Preserve the original bare --profile timing switch, even before PROJECT.
     raw = list(sys.argv[1:] if argv is None else argv)
@@ -1267,6 +1441,8 @@ def main(argv=None):
         args.root_analysis=bool(args.command=='report' and args.fast and not args.analysis_batch_commit)
     if getattr(args,'trim_imports',False) and (args.slow or args.only):
         p.error('--trim-imports cannot use --slow or --only')
+    if getattr(args,'quick',False) and (args.slow or args.emit_patches or args.trim_imports or args.only or args.selection=='cleanup'):
+        p.error('--quick cannot use --slow, --emit-patches, --trim-imports, --only or --profile cleanup')
     if args.command=='trim' and not args.slow:
         args.merged=True
     if args.aggressive and (not (args.command=='report' and args.fast) or args.only):

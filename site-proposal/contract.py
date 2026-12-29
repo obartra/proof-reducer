@@ -50,13 +50,13 @@ GROUPS = [
     ('What to keep',['project','--target','--keep','--only']),
     ('What to remove',['--profile','--include','--trim-imports']),
     ('Output',['--out','--emit-patches','--resume']),
-    ('Speed and limits',['--fast','--jobs','--memory-gib','--min-free-gib','--max-seconds','--baseline-seconds']),
+    ('Speed and limits',['--quick','--fast','--jobs','--memory-gib','--min-free-gib','--max-seconds','--baseline-seconds']),
     ('Project setup',['--subdir','--lake-update','--cache-dir','--toolchain-dir']),
-    ('Rarely needed',['--max-run-bytes','--build-growth-bytes','--erase-finished-scratch','--baseline-from','--stream-threshold','--timings',
+    ('Rarely needed',['--recheck-dependencies','--max-run-bytes','--build-growth-bytes','--erase-finished-scratch','--baseline-from','--stream-threshold','--timings',
                       '--merged','--slow','--root-analysis','--no-root-analysis','--aggressive','--analysis-batch-commit']),
 ]
 requires = {'--analysis-batch-commit':['--fast'], '--root-analysis':['--fast'], '--aggressive':['--fast']}
-pairs = [('merged','slow'),('slow','only'),('fast','slow'),('fast','baseline-from'),
+pairs = [('quick','slow'),('quick','only'),('quick','trim-imports'),('quick','emit-patches'),('merged','slow'),('slow','only'),('fast','slow'),('fast','baseline-from'),
          ('lake-update','slow'),('lake-update','fast'),('trim-imports','only'),('trim-imports','slow'),('aggressive','only'),
          ('root-analysis','no-root-analysis'),('root-analysis','analysis-batch-commit')]
 bounds = {'jobs':(1,None),'memory-gib':(1,36),'max-seconds':(1,None),'baseline-seconds':(1,21600),
@@ -136,6 +136,10 @@ def specification(source,version,split_source):
         help_text['--include'] = 'With cleanup, also consider this declaration or module. Repeat it to add more.'
     if '--min-free-gib' in parsers['trim']._option_string_actions:
         help_text['--min-free-gib'] = 'How much disk space to leave free, in GiB. The run stops before it uses more.'
+    if '--recheck-dependencies' in parsers['trim']._option_string_actions:
+        help_text['--recheck-dependencies'] = 'Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.'
+    if '--quick' in parsers['trim']._option_string_actions:
+        help_text['--quick'] = 'Check only the result: the same statements, no new axioms, and proofs that Lean accepts. The original’s own proofs aren’t checked.'
     if '--lake-update' in parsers['trim']._option_string_actions:
         help_text['--lake-update'] = 'Run lake update in the copy before building. Use it if the project changes its dependencies during lake update.'
     if 'named_targets' in source:

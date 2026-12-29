@@ -151,7 +151,8 @@ def verify_copy(root, candidate, expected):
     for spec in expected.get('dependency_artifacts', []):
         for key, digest in spec['hashes'].items():
             path = candidate/Path(spec[key]).relative_to(root)
-            if path.resolve() != path.absolute() or sha(path) != digest:
+            # A quick run links the original's own dependency folder.
+            if path.resolve() not in (path.absolute(), Path(spec[key]).resolve()) or sha(path) != digest:
                 raise ValueError('candidate dependency artifact changed')
     if expected.get('dependency_artifacts') and sha(root/'lake-manifest.json') != sha(candidate/'lake-manifest.json'):
         raise ValueError('candidate dependency manifest changed')

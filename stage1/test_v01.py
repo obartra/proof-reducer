@@ -200,7 +200,7 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
                 self.assertEqual(before,after)
                 return {'passed':True,'generated_changes':[]}
             pipeline=SimpleNamespace(args=SimpleNamespace(emit_patches=destination,target=['target'],merged=True,jobs=1),
-                                     runner=Runner(),out=root/'trim-output',state=root/'trim-state')
+                                     runner=Runner(),out=root/'trim-output',state=root/'trim-state',use_checked_modules=lambda adapter:None)
             with patch('stage1.review.validate_patch_input',return_value=(source,'','commit')), \
                  patch('stage1.__main__.clone_baseline',side_effect=clone), \
                  patch('stage1.__main__.target_owners',return_value={'target':'M'}), \

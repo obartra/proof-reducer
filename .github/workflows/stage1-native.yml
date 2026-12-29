@@ -147,7 +147,7 @@ jobs:
           PROOF_REDUCER_TEST_NATIVE: "1"
         run: python3 .github/ci/run_tests.py --required --shard 3/3 stage1.test_merged.NativeMergedTests
           stage1.test_registrations.NativeRegistrationTests stage1.test_leftovers.NativeLeftoverTests
-          stage1.test_empty_files.NativeEmptyFileTests
+          stage1.test_empty_files.NativeEmptyFileTests stage1.test_quick.NativeQuickTests
 
   interfaces:
     name: Native dependency and interface controls

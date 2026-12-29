@@ -39,6 +39,7 @@ Replace `./project` with the Lake project directory and `Namespace.main` with a 
 | --- | --- | --- |
 | Review possible deletions | `report` | A checked baseline and a list of candidates in `review/report.md` and `review/report.json`. Individual deletions are unverified. |
 | Make a large proof buildable | `split` | A patch that cuts the files one module imports. It takes seconds and doesn't build anything. Build the module to check it. |
+| Get a result sooner | `trim --quick` | A smaller project. Lean checks the result's statements and proofs, not the original's proofs. |
 | Inspect an existing build | `report --fast` | Candidates from compiled artifacts. No build, freshness check or kernel replay. |
 | Share a proof | `trim` | A separate project containing the modules needed for the targets, with checked deletions. |
 | Propose changes upstream | `trim --emit-patches` | Patches against a clean Git commit. The original module layout and Lake configuration stay intact. Only the complete applied series is checked. |

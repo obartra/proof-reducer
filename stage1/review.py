@@ -225,6 +225,7 @@ def emit_patches(pipeline,source,baseline,final,out):
         adapter=adapter_for(candidate,pipeline.runner,config,targets,'kernel')
         adapter.kernel_batch=getattr(pipeline.args,'merged',False)
         adapter.kernel_max_workers=pipeline.args.jobs
+        pipeline.use_checked_modules(adapter)
         _,paths,_,_=adapter.discover(candidate)
         builds=adapter.build(candidate,paths)
         from .v01 import emitted_artifacts

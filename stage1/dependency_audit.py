@@ -20,7 +20,7 @@ def kernel_proposition(row):
     return row is not None and row.get('kernel_proposition_checked') is True and row.get('kernel_proposition') is True
 
 def read_snapshot(path, *, fingerprints=None):
-    nodes=[];decls={};header=None;complete=None;removed_owners=None
+    nodes=[];decls={};header=None;complete=None;removed_owners=None;statements=None
     with Path(path).open() as stream:
         for line in stream:
             row=json.loads(line)
@@ -29,6 +29,9 @@ def read_snapshot(path, *, fingerprints=None):
                 if header is not None or nodes or decls or row['schema']!=1:raise ValueError('invalid dependency audit header')
                 header=row;continue
             if header is None:raise ValueError('dependency audit omitted header')
+            if 'statements' in row:
+                if statements is not None:raise ValueError('duplicate target statements')
+                statements=row['statements'];continue
             if 'removed_owner_certificate' in row:
                 if removed_owners is not None:raise ValueError('duplicate removed-owner certificate')
                 removed_owners=row['removed_owner_certificate'];continue
@@ -67,7 +70,7 @@ def read_snapshot(path, *, fingerprints=None):
         raise ValueError('dependency audit omitted requested declaration')
     keys={tuple(key) for key in header.get('required_keys',[])+header.get('inspect_keys',[])+header.get('value_keys',[])}
     if not keys<=decls.keys():raise ValueError('dependency audit omitted requested encoded name')
-    return {'header':header,'declarations':decls,'axioms':complete['axioms'],'nodes':len(nodes),'removed_owner_certificate':removed_owners,'external_declarations_traversed':complete.get('external_declarations_traversed',0)}
+    return {'header':header,'declarations':decls,'axioms':complete['axioms'],'nodes':len(nodes),'removed_owner_certificate':removed_owners,'statements':statements or [],'external_declarations_traversed':complete.get('external_declarations_traversed',0)}
 
 # Lean stores a proof found inside a definition as a separate theorem, named
 # after the declaration being compiled and numbered in creation order.
@@ -81,6 +84,46 @@ def generated_proofs(data):
                 and isinstance(key[-1], str) and GENERATED_PROOF.fullmatch(key[-1]))}
 
 
+class Hashes:
+    """Hashes for one set of parameter names over the ones that don't need them."""
+    def __init__(self, own, shared):
+        self.own, self.shared = own, shared
+
+    def __getitem__(self, node):
+        known = self.shared[node]
+        return self.own.get(node) if known is None else known
+
+    def __setitem__(self, node, value):
+        self.own[node] = value
+
+
+def generated_universes(row):
+    """Position of each universe parameter whose name Lean made up.
+
+    Such a name ends in a counter that depends on the commands before it. Every
+    use of the declaration gives its universes by position, never by name.
+    """
+    return {name: i for i, name in enumerate(row['level_params']) if '._@.' in name}
+
+
+def rename_universes(payload, names):
+    if isinstance(payload, list):
+        if len(payload) == 2 and payload[0] == 'param' and isinstance(payload[1], list):
+            position = names.get('.'.join(map(str, payload[1])))
+            if position is not None:
+                return ['generated-universe', position]
+        return [rename_universes(part, names) for part in payload]
+    return payload
+
+
+def has_generated_universe(level):
+    if not isinstance(level, list) or not level:
+        return False
+    if level[0] == 'param':
+        return '_@' in level[1]
+    return any(has_generated_universe(part) for part in level)
+
+
 def proof_blind_identities(data, keys):
     """Rehash declarations with generated proofs named by what they prove.
 
@@ -88,13 +131,14 @@ def proof_blind_identities(data, keys):
     and the universe arguments supplied. Two such references are definitionally
     equal by proof irrelevance. Types can mention other generated proofs, so
     they are resolved the same way. Every other constant keeps its exact name.
+    Universe parameters that Lean named become their position.
     """
     from .runtime import sha
     path, expected = data['stream']
     if sha(path) != expected:
         raise ValueError('dependency audit stream changed after it was read')
     proofs = generated_proofs(data)
-    hashes, pending = [], {}
+    hashes, pending, local = [], {}, {}
     with Path(path).open() as stream:
         for line in stream:
             row = json.loads(line)
@@ -102,13 +146,21 @@ def proof_blind_identities(data, keys):
                 continue
             tag, payload, children = row['tag'], row['payload'], row['children']
             proof = proofs.get(tuple(payload[0])) if tag == 'const' else None
-            if proof is None and all(hashes[i] is not None for i in children):
+            made_up = tag in ('sort', 'const') and has_generated_universe(payload[1] if tag == 'const' else payload)
+            if proof is None and not made_up and all(hashes[i] is not None for i in children):
                 hashes.append(digest(['expression-v1', tag, payload, [hashes[i] for i in children]]))
             else:
                 pending[len(hashes)] = tag, payload, children, proof
                 hashes.append(None)
 
-    def resolve(root):
+    shared = hashes
+
+    def resolve(root, row):
+        # The same expression means something else under other parameter names,
+        # so a declaration with made-up names gets its own hashes.
+        names = generated_universes(row)
+        own = local.setdefault(tuple(sorted(names.items())), {})
+        hashes = Hashes(own, shared)
         stack, active = [root], set()
         while stack:
             node = stack[-1]
@@ -125,17 +177,21 @@ def proof_blind_identities(data, keys):
                 stack.extend(missing)
             elif proof:
                 hashes[node] = digest(['generated-proof-v1', proof['level_params'],
-                                       hashes[proof['type_node']], payload[1]])
+                                       hashes[proof['type_node']], rename_universes(payload[1], names)])
             else:
-                hashes[node] = digest(['expression-v1', tag, payload, [hashes[i] for i in children]])
+                renamed = (rename_universes(payload, names) if tag == 'sort' else
+                           [payload[0], rename_universes(payload[1], names)] if tag == 'const' else payload)
+                hashes[node] = digest(['expression-v1', tag, renamed, [hashes[i] for i in children]])
         return hashes[root]
 
     result = {}
     for key in keys:
         row = data['declarations'][key]
-        statement = [row['kind'], row['level_params'], resolve(row['type_node'])]
+        names = generated_universes(row)
+        parameters = [['generated-universe', names[n]] if n in names else n for n in row['level_params']]
+        statement = [row['kind'], parameters, resolve(row['type_node'], row)]
         result[key] = (digest(statement), digest([
-            *statement, [resolve(i) for i in row['value_nodes']], row['extra']]))
+            *statement, [resolve(i, row) for i in row['value_nodes']], row['extra']]))
     return result
 
 
@@ -251,7 +307,8 @@ def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),value
         key,paths=compiled_key(root,root_modules)
         payload['fingerprint_mode']=role
     atomic(request,payload)
-    receipt=adapter.run(root,'dependency-audit','env','lean','--run',str(HELPER),str(request),str(output))
+    from .native_helpers import command
+    receipt=adapter.run(root,'dependency-audit','env',*command(adapter,root,HELPER),str(request),str(output))
     cache=None
     if mode!='ordinary' and role=='original':
         # Adapter lifetime is one run. A changed compiled tree gets a new map.
@@ -355,7 +412,7 @@ def audit_auxiliary_changes(before, after, inventory_audit, renumbered=()):
             return 'identical compiled type/body and owner; no proof certification needed'
         if (key in renumbered and old.get('owner')==new.get('owner')
                 and kind not in {'owner_change','kind_change'}):
-            return 'identical except for the numbers of generated proofs with the same types'
+            return 'identical except for names that Lean generated'
         present=[row for row in [old,new] if row is not None]
         if present and all(kernel_proposition(row) for row in present):
             return 'proof-irrelevant: each present type checked as Prop in the replayed kernel environment'
@@ -509,7 +566,8 @@ def _audit_pair_single(adapter,root,baseline_root,owners,inventory_audit=None):
         result["dependency_copy_checks"] = copies
     if inventory_audit is None and Path(root).resolve()!=Path(baseline_root).resolve():
         raise ValueError("new kernel policy requires an explicit source/unknown inventory certificate for a candidate")
-    result.update(auxiliary_changes=audit_auxiliary_changes(before,after,inventory_audit,renumbered),baseline=binding,candidate=other)
+    result.update(auxiliary_changes=audit_auxiliary_changes(before,after,inventory_audit,renumbered),baseline=binding,candidate=other,
+                  statements=dict(before=before.get('statements',[]),after=after.get('statements',[])))
     return result
 
 
@@ -625,6 +683,7 @@ def audit_pair(adapter,root,baseline_root,owners,inventory_audit=None):
     if len(results)==1:
         return results[0]
     return dict(rule=RULE,identity_scope=SCOPE,passed=True,
+        statements={side:[row for r in results for row in r.get('statements',{}).get(side,[])] for side in ('before','after')},
         protected_declarations=sum(r['protected_declarations'] for r in results),
         declaration_count_scope='sum of isolated compiled contexts; shared declarations can occur in multiple contexts',
         axioms=sorted({a for r in results for a in r['axioms']}),contexts=results,

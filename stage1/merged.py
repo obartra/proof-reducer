@@ -6,10 +6,12 @@ from __future__ import annotations
 
 from collections import defaultdict
 from contextlib import closing, nullcontext
+import copy
 from dataclasses import asdict
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import sqlite3
@@ -155,14 +157,16 @@ def read_roots(adapter, root, paths, index, out):
     return None
 
 
-def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fast_report=False):
+def analyze(pipeline, baseline, out, *, root=None, index=None, known=None, fast_report=False):
     from .adapter import adapter_for, target_spec, challenge_modules, solution_modules
     from .__main__ import target_owners
     from .retained import load_retained
     out.mkdir(); (out/'evidence').mkdir()
     runner = pipeline.runner
-    if root is None:
-        root, identity, index, trusted = load_retained(baseline, pipeline.args.target)
+    if known:
+        root, identity, index = known
+    elif root is None:
+        root, identity, index, _ = load_retained(baseline, pipeline.args.target, quick=getattr(pipeline.args,'quick',False))
     else:
         identity = dict(files=manifest(root), targets=pipeline.args.target)
     targets, config = target_spec(','.join(pipeline.args.target), root)
@@ -210,6 +214,11 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
     adapter.targets = list(dict.fromkeys([*targets, *pipeline.keep_names]))
     threshold=getattr(pipeline.args,'stream_threshold',64)
     mode='import' if len(live_index)<=threshold and not pipeline.keep_names else 'stream'
+    known = getattr(pipeline,'compiled_data',None)
+    if root_data is None and known is not None and known.roots == set(live_paths):
+        root_data = known
+        for name in ('root-analysis-receipt.json','root-analysis-data.json.gz'):
+            shutil.copy2(baseline/name,out/name)
     if root_data is None:
         root_data = read_roots(adapter, root, live_paths, live_index, out)
     if root_data is not None:
@@ -261,7 +270,8 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
         text=live_sources[c['module']][c['start']:c['end']].decode(),
         parser_scopes=parser_scopes(live_sources[c['module']],c['start']))
         for c in mapping['commands'] if c['id'] in wanted] + queries))
-    syntax_argv = ['lake','env','lean','--run',str(syntax_helper),str(request),str(output)]
+    from .native_helpers import command as native_command
+    syntax_argv = ['lake','env',*native_command(adapter,root,syntax_helper),str(request),str(output)]
     syntax_receipt=runner.run('parse-merged-source',syntax_argv,root)
     texts={c['id']:c['text'].encode() for c in load(request)['commands']}
     syntax={r['id']:original_offsets(r,texts[r['id']]) for r in load(output)}
@@ -342,7 +352,7 @@ def analyze(pipeline, baseline, out, *, root=None, index=None, trusted=None, fas
            source_syntax=dict(receipt=syntax_receipt,helper_sha256=sha(syntax_helper),
                              request_sha256=sha(request),output_sha256=sha(output),
                              unparsed_retained=sorted(unparsed)),
-           fast_report=fast_report, trusted_gate_sha256=sha(baseline/'gate.json') if baseline else None,
+           fast_report=fast_report, baseline_identity_sha256=sha(baseline/'identity.json') if baseline else None,
            aggressive_proposals=aggressive_proposals,
            analysis_batch_commit=adapter.analysis_batch_commit,
            root_analysis=bool(root_data is not None),
@@ -432,7 +442,34 @@ def read_headers(runner, files, out, label):
     return {m:original_offsets(row,files[m].read_bytes()) for m,row in zip(files,rows,strict=True)}
 
 
+def compiled_file_state(folder):
+    """Identity of every compiled dependency file, without reading its bytes."""
+    state={}
+    for parent,_,files in os.walk(folder):
+        for name in files:
+            if '.olean' in name:
+                s=os.stat(os.path.join(parent,name))
+                state[os.path.join(parent,name)]=(s.st_ino,s.st_size,s.st_mtime_ns)
+    return state
+
+
 def execute(pipeline, baseline, analysis, out):
+    """Build the result, then check it against the checked original."""
+    started = pipeline.started_result(analysis)
+    try:
+        if started:
+            steps, out = started
+        else:
+            steps = candidate_steps(pipeline, baseline, analysis, out)
+            next(steps)
+        steps.send(load(baseline/'gate.json'))
+    except StopIteration as done:
+        return done.value
+    raise AssertionError('the result was not finished')
+
+
+def candidate_steps(pipeline, baseline, analysis, out):
+    """Stop once before the final checks, to receive the checks of the original."""
     from .__main__ import clone_baseline, edit_state, report, target_owners
     from .adapter import adapter_for
     from .generated_inventory import check
@@ -443,8 +480,8 @@ def execute(pipeline, baseline, analysis, out):
     plan = load(analysis/'plan.json'); mapping = load(analysis/'mapping.json.gz')
     index = load(analysis/'index.json.gz'); refs = load(analysis/'references.json.gz')
     extra = load(analysis/'compiled-edges.json.gz')
-    root = Path(plan['root']); trusted = load(baseline/'gate.json')
-    if sha(baseline/'gate.json') != plan['trusted_gate_sha256'] or manifest(root) != plan['source_manifest']:
+    root = Path(plan['root'])
+    if sha(baseline/'identity.json') != plan['baseline_identity_sha256'] or manifest(root) != plan['source_manifest']:
         raise ValueError('merged plan baseline changed')
     paths = {m:root/p for m,p in plan['paths'].items()}
     sources = {m:p.read_bytes() for m,p in paths.items()}
@@ -470,11 +507,16 @@ def execute(pipeline, baseline, analysis, out):
     validate_selection(mapping, universe, only, cuts)
     selected = edits_for(mapping, universe)
     candidate = out/'candidate'
-    clone_baseline(root,candidate,runner,root/plan['packages_dir'],isolate_shared=True)
+    # Link this run's one copy of the dependencies instead of copying it again.
+    packages=root/plan['packages_dir']
+    own=root.is_relative_to(pipeline.state.resolve())
+    clone_baseline(root,candidate,runner,packages if packages.is_dir() else None,isolate_shared=not own)
+    shared_files=compiled_file_state(packages) if own else None
     candidate_paths = {m:candidate/p.relative_to(root) for m,p in paths.items()}
     adapter = adapter_for(candidate,runner,plan['config'],pipeline.args.target,'kernel')
     adapter.kernel_batch=True
     adapter.kernel_max_workers=pipeline.args.jobs
+    pipeline.use_checked_modules(adapter)
     make_library=not getattr(pipeline.args,'emit_patches',None)
     name=None;before=list(index)
     config_edits={}
@@ -491,9 +533,10 @@ def execute(pipeline, baseline, analysis, out):
     dependencies = discover(root, root/plan['packages_dir'], mapping, runner,
                             setup=load(baseline/'identity.json').get('dependency_setup'))
     trials=[]; builds=None; inventory_expected=None
+    # Quick runs let Comparator judge the result when this version of Lean ships it.
+    comparator = pipeline.comparator_judges
     # Leave enough wall budget for the complete final stock gate and reporting.
-    reserve = max(120, sum(r.get('replay',{}).get('wall_seconds',0)
-                          for r in trusted.get('kernel_replay',[]))*1.5 + 120)
+    reserve = pipeline.reserved_seconds(baseline)
     import_edits=[]; import_batch=None
     from .build_recovery import build_errors, recover, import_graph, restoration_rows, restoration_markdown
     # A patch must apply on its own, so patches keep to the proposed removals.
@@ -522,6 +565,17 @@ def execute(pipeline, baseline, analysis, out):
         whole, moves = empty_files.plan(movable, ids, sources, headers, index)
         gone = {e.module for e in whole}
         return [*cuts,*whole], [e for e in edits_for(mapping,ids) if e.module not in gone], moves
+
+    latest={}
+    def listed(current):
+        """List what the build made. The same compiled files give the same list."""
+        from .dependency_audit import compiled_key
+        from .root_analysis import inventory
+        separate=sorted(challenges.intersection(current))
+        files=compiled_key(candidate,current)[0]
+        if latest.get('files')!=files:
+            latest.update(files=files,rows=inventory(adapter,candidate,current,out/f'inventory-{len(trials):02d}',separate=separate))
+        return copy.deepcopy(latest['rows'])
 
     def attempt(ids, optional=False):
         nonlocal builds,inventory_expected
@@ -554,9 +608,14 @@ def execute(pipeline, baseline, analysis, out):
             if exc.receipt['exit_code']<0:raise BudgetExceeded('source build terminated by signal; no bisection restart')
             return False
         else:
+            if comparator:
+                # Comparator judges the finished result. It doesn't need our inventory.
+                row.update(passed=True, inventory_passed=None)
+                inventory_expected = expected
+                return True
             def audit_trial():
                 verify_copy(root, candidate, expected)
-                return check(before, adapter.index(candidate, current), es, expected)
+                return check(before, listed(current), es, expected)
             if not check_trial_inventory(row, optional, runner, candidate, audit_trial):
                 return None
             inventory_expected = expected
@@ -590,7 +649,7 @@ def execute(pipeline, baseline, analysis, out):
                 groups,narrowed,attempt,ids_for,normalize,
                 lambda proposed:[edits_for(mapping,c & narrowed) for c in clusters if c & proposed])
         from .build_recovery import refine_with_budget
-        baseline_time = pipeline.checkpoint['passes']['baseline']['wall_seconds']
+        baseline_time = pipeline.baseline_seconds()
         final_seconds = max(reserve, baseline_time)
         if getattr(pipeline.args, 'emit_patches', None):
             final_seconds *= 2  # the applied patches receive their own full gate
@@ -607,7 +666,7 @@ def execute(pipeline, baseline, analysis, out):
         ensure_final_build(trials, accepted, attempt)
     if optional and not bold:
         from .build_recovery import try_optional
-        baseline_seconds = pipeline.checkpoint['passes']['baseline']['wall_seconds']
+        baseline_seconds = pipeline.baseline_seconds()
         accepted, tried = try_optional(mapping['commands'], optional, accepted, normalize, trials, attempt,
             seconds=max(300., .1*baseline_seconds), gate_seconds=max(reserve, baseline_seconds), runner=runner)
         batch_stats['optional'] = tried
@@ -652,14 +711,30 @@ def execute(pipeline, baseline, analysis, out):
     atomic(out/'generated-inventory-expected.json',expected)
     _,current,_,_=adapter.discover(candidate)
     artifacts=emitted_artifacts(candidate,current,out/'emitted-artifacts.json')
-    actual=adapter.index(candidate,current)
-    if import_batch is not None:verify_batch(import_batch,actual)
+    trusted=yield
+    if comparator:
+        gone={e.module for e in cuts}
+        keys={(e.module,k) for e in selected for k in e.keys}
+        # Planned counts. A quick run doesn't list the result's compiled declarations again.
+        links={r['module']:r['imports'] for r in before}
+        def through(names, seen=()):
+            return [x for n in names for x in (through(links[n],(*seen,n)) if n in gone and n not in seen else [n]) if x not in gone]
+        actual=[dict(r,imports=through(r['imports']),declarations=[d for d in r['declarations'] if (r['module'],tuple(d['key'])) not in keys])
+                for r in before if r['module'] not in gone]
+        audit=dict(generated_changes=[],not_run='quick run')
+        owners=dict(plan['owners'])
+        gate=adapter.quick_result(candidate,owners,trusted['versions'],trusted,builds,(baseline/'evidence').resolve())
+    else:
+        actual=listed(current)
+        if import_batch is not None:verify_batch(import_batch,actual)
+        verify_copy(root, candidate, expected)
+        audit=check(before,actual,all_edits,expected)
+        owners=target_owners(actual,pipeline.args.target,challenges)
+        gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit,baseline_root=root)
+        gate=adapter.compare(candidate,root,owners,trusted,gate)
     verify_copy(root, candidate, expected)
-    audit=check(before,actual,all_edits,expected)
-    owners=target_owners(actual,pipeline.args.target,challenges)
-    gate=adapter.gate(candidate,current,owners,trusted['versions'],baseline=trusted,builds=builds,inventory_audit=audit)
-    gate=adapter.compare(candidate,root,owners,trusted,gate)
-    verify_copy(root, candidate, expected)
+    if shared_files is not None and compiled_file_state(packages)!=shared_files:
+        raise ValueError('a compiled dependency changed while the result was built or checked')
     gate['dependency_helpers'] = [e for e in audit['generated_changes'] if 'dependency_module' in e]
     if manifest(candidate)!=expected_source:
         raise ValueError('merged source changed during its final gate')
@@ -679,7 +754,7 @@ def execute(pipeline, baseline, analysis, out):
     atomic(out/'batch-recovery.json',batch_stats)
     gate.update(merged_strategy=dict(source_rebuilds=len(trials),
                 failure_aware_batching=batch_stats,
-                generated_inventory_passed=True,source_plan_sha256=tree_sha(expected_source)),emitted_artifacts=dict(passed=True,before_gate=True,
+                generated_inventory_passed=None if comparator else True,source_plan_sha256=tree_sha(expected_source)),emitted_artifacts=dict(passed=True,before_gate=True,
                 modules=len(artifacts['modules']),sha256=sha(out/'emitted-artifacts.json')))
     atomic(out/'identity.json',load(baseline/'identity.json'))
     report(out,plan['package'],index,sources,all_edits,restored,{},gate,None,[],

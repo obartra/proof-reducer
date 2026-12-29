@@ -304,6 +304,27 @@ unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name Con
     ("affected_modules", toJson (affected.toArray.map Name.toString)),
     ("kept_references", .arr references), ("complete", toJson true)]
 
+/-- Printed statement and axioms of each target, as the target audit reports them. -/
+unsafe def statements (env : Environment) (targets : Array String) : IO (Array Json) := do
+  let mut rows := #[]
+  for target in targets do
+    let n := target.toName
+    let some ci := env.find? n | throw (IO.userError s!"missing target {target}")
+    if let .axiomInfo _ := ci then throw (IO.userError s!"target is an axiom: {target}")
+    let some owner := env.getModuleIdxFor? n | throw (IO.userError s!"no owner for {target}")
+    let ((statement, axioms), _) ← (do
+      let expression ← Meta.ppExpr ci.type
+      let axioms ← collectAxioms n
+      pure (expression.pretty, axioms)).run' |>.toIO
+        {fileName := "<dependency-audit>", fileMap := default,
+          options := ({} : Options).setBool `pp.fullNames true |>.setBool `pp.universes true |>.setBool `pp.explicit true
+            |>.setBool `pp.notation false} {env := env}
+    rows := rows.push <| Json.mkObj [("name", toJson target),
+      ("module", toJson env.header.moduleNames[owner.toNat]!.toString), ("type", toJson statement),
+      ("axioms", toJson (axioms.map Name.toString)),
+      ("kind", toJson (if ci.isTheorem then "theorem" else "other"))]
+  return rows
+
 unsafe def inspect (input output : String) : IO Unit := do
   let request ← IO.ofExcept (Json.parse (← IO.FS.readFile input))
   let modules ← IO.ofExcept (request.getObjValAs? (Array String) "modules")
@@ -338,6 +359,7 @@ unsafe def inspect (input output : String) : IO Unit := do
     ("targets", toJson targets), ("root_modules", toJson rootModules),
     ("identity_scope", toJson "root-package-target-dependencies-v1"),
     ("replayed_root_modules", toJson (replayModules.map Name.toString)), ("helper_certification", toJson "stock replay + Kernel.check/whnf type : Prop"), ("required_keys", .arr requiredKeys), ("inspect_keys", .arr inspectKeys), ("value_keys", .arr valueKeys)]).compress
+  out.putStrLn (Json.mkObj [("statements", .arr (← statements env targets))]).compress
   out.putStrLn (Json.mkObj [("removed_owner_certificate", ← removedOwners env checked raw request)]).compress
   let mut seen : Std.HashSet Name := {}
   -- Target/required work is popped before metadata-only requests.

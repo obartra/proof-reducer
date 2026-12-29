@@ -9,15 +9,13 @@ unchanged; the authentic source parser still imports syntax dependencies.
 from collections import defaultdict
 import gzip
 import json
-import os
 from pathlib import Path
-import platform
-import shutil
 import sqlite3
 import sys
 import zlib
 
-from .runtime import atomic, sha
+from .native_helpers import command
+from .runtime import atomic, sha, CommandFailed
 from .stream import choose_owner, key
 
 HELPER = Path(__file__).with_name('RootAnalysis.lean')
@@ -141,42 +139,20 @@ class CompiledRootData:
         return path
 
 
-def compile_reader(adapter, root):
-    source_hash = sha(HELPER)
-    cache = os.getenv('STAGE1_STREAM_CACHE')
-    cached = (Path(cache) / f'root-{adapter.commit}-{platform.system()}-{platform.machine()}-{source_hash}') if cache else None
-    if cached and cached.is_file():
-        return cached
-    source = adapter.new_path('root-reader', '.c')
-    binary = source.with_suffix('.bin')
-    adapter.run(root, 'compile-root-reader-lean', 'env', 'lean', '--root='+str(HELPER.parent),
-                '--c='+str(source), str(HELPER))
-    adapter.run(root, 'compile-root-reader-native', 'env', 'leanc', '-O2', str(source), '-o', str(binary))
-    if cached:
-        cached.parent.mkdir(parents=True, exist_ok=True)
-        adapter.runner.admit('copy-root-reader', cached.parent, binary.stat().st_size+65536,
-                             basis='compiled root metadata reader and metadata')
-        staging = cached.with_name(cached.name+'-'+str(os.getpid()))
-        shutil.copy2(binary, staging)
-        try:
-            os.link(staging, cached)
-        except FileExistsError:
-            pass
-        return cached
-    return binary
+def collect(adapter, root, modules, out, *, targets=None, separate=()):
+    """Read roots fully and only required dependency name/owner metadata.
 
-
-def collect(adapter, root, modules, out, *, targets=None):
-    """Read roots fully and only required dependency name/owner metadata."""
+    Each separate module gets its own inventory, because it can repeat names of
+    the roots. It shares the dependency files that are read for them.
+    """
     roots = set(modules)
-    binary = compile_reader(adapter, root)
     request = adapter.new_path('root-analysis-request')
     output = adapter.new_path('root-analysis-data', '.jsonl.gz')
     targets = list(adapter.targets if targets is None else targets)
-    atomic(request, dict(modules=sorted(roots), targets=targets, closure=True))
+    atomic(request, dict(modules=sorted(roots), targets=targets, closure=True, separate=sorted(separate)))
     capture = Path(__file__).with_name('stream_capture.py')
     receipt = adapter.runner.run('root-compiled-closure',
-        [sys.executable, str(capture), str(output), 'lake', 'env', str(binary), str(request), '-'], root)
+        [sys.executable, str(capture), str(output), 'lake', 'env', *command(adapter, root, HELPER), str(request), '-'], root)
     with gzip.open(output, 'rt') as handle:
         records = [json.loads(line) for line in handle]
     if len(records) < 3 or records[-1].get('complete') is not True or 'root_cone' not in records[-2]:
@@ -184,7 +160,13 @@ def collect(adapter, root, modules, out, *, targets=None):
     footer, certificate, rows = records[-1], records[-2], records[:-2]
     if footer['modules'] != len(rows) or certificate['roots'] != sorted(roots) or certificate['targets'] != targets:
         raise ValueError('compiled closure coverage/context differs')
+    everything = {r['module']: r for r in rows}
+    rows = [r for r in rows if not r.pop('separate')]
     data = CompiledRootData(rows, roots, certificate)
+    data.separate = {}
+    for module in sorted(separate):
+        closure = import_order({m: r['imports'] for m, r in everything.items()}, [module])
+        data.separate[module] = CompiledRootData([dict(everything[m], root=m == module) for m in closure], [module])
     path = out/'root-analysis-data.json.gz'
     with gzip.open(path, 'wt') as handle:
         json.dump(rows, handle, sort_keys=True)
@@ -197,3 +179,16 @@ def collect(adapter, root, modules, out, *, targets=None):
         shared_foreign_realizations=len(data.foreign_root_keys),
         caveat='Compiled parts and transient constant pointers supply exact shared-proof reachability. Dependency bodies are not indexed or serialized; this is not proof evidence.'))
     return data
+
+
+def inventory(adapter, root, modules, out, separate=()):
+    """List compiled declarations, like `adapter.index`, without importing Mathlib."""
+    out.mkdir(exist_ok=True)
+    try:
+        data = collect(adapter, root, set(modules) - set(separate), out, targets=[], separate=separate)
+        return [*data.index(), *(r for m in sorted(separate) for r in data.separate[m].index())]
+    except (ValueError, CommandFailed) as exc:
+        if isinstance(exc, CommandFailed) and exc.receipt['exit_code'] < 0:
+            raise
+        atomic(out/'root-analysis-skipped.json', dict(reason=str(exc)))
+        return adapter.index(root, modules)

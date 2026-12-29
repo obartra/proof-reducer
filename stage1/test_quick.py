@@ -1,0 +1,62 @@
+"""Quick runs check only the result, and say so."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+@unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'opt-in native pipeline')
+class NativeQuickTests(unittest.TestCase):
+    def setUp(self):
+        from .adapter import PIN
+        self.root = Path(tempfile.mkdtemp(prefix='quick-')).resolve(); self.source = self.root/'input'; (self.source/'App').mkdir(parents=True)
+        for path, text in {
+                'lean-toolchain': os.getenv('STAGE1_FIXTURE_PIN', PIN) + '\n',
+                'lakefile.toml': 'name = "app"\ndefaultTargets = ["App"]\n[[lean_lib]]\nname = "App"\nglobs = ["App.+"]\n',
+                'App/Base.lean': 'def f (n : Nat) : Nat := n + 1\ntheorem unused : f 1 = 2 := rfl\n',
+                'App/Left.lean': 'import App.Base\ntheorem left (n : Nat) : f n = n + 1 := rfl\ntheorem spareLeft : True := .intro\n',
+                'App/Right.lean': 'import App.Base\ntheorem right : ∃ n, f n = 3 := ⟨2, rfl⟩\n'}.items():
+            (self.source/path).write_text(text)
+
+    def trim(self, out, *extra, targets=('left', 'right'), code=0):
+        run = subprocess.run([sys.executable, '-B', '-m', 'stage1.v01', 'trim', str(self.source), *(x for t in targets for x in ('--target', t)),
+                              '--out', str(self.root/out), '--jobs', '1', '--memory-gib', '6', '--max-seconds', '1500', *extra],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, code, run.stdout + run.stderr)
+        return run.stdout + run.stderr
+
+    def gate(self, out, phase):
+        state = self.root/(out + '.proof-reducer')
+        return json.loads((Path(json.loads((state/'checkpoint.json').read_text())['passes'][phase]['path'])/'gate.json').read_text())
+
+    def test_quick_checks_the_result_and_is_not_a_full_baseline(self):
+        from .adapter import replays_fresh
+        out = self.trim('quick', '--quick')
+        self.assertIn('own proofs were not checked', out)
+        for name in ('unused', 'spareLeft'):
+            self.assertNotIn(name, ''.join(p.read_text() for p in (self.root/'quick/App').iterdir()))
+        original, result = self.gate('quick', 'baseline'), self.gate('quick', 'merged-candidate')
+        self.assertEqual((original['tier'], original['kernel_replay'], original['original_proofs_checked']), ('quick', [], False))
+        report = json.loads((self.root/'quick/report.json').read_text())
+        self.assertEqual(report['gate_tier'], 'quick')
+        self.assertIn('quick run', (self.root/'quick/report.md').read_text())
+        if replays_fresh(result['versions']['pin']):
+            self.assertTrue(result['kernel_replay'] and result['dependency_identity']['passed'])
+        else:
+            self.assertEqual((result['tier'], result['comparator']['status'], len(result['comparator']['receipts'])), ('quick', 'pass', 1))
+        # A full run can't build on an original that nobody checked.
+        baseline = json.loads((self.root/'quick.proof-reducer/checkpoint.json').read_text())['passes']['baseline']['path']
+        self.assertIn("didn't check this original project", self.trim('full', '--baseline-from', baseline, code=1))
+
+    def test_a_definition_target_keeps_the_full_comparison(self):
+        self.trim('definition', '--quick', targets=('f', 'left'))
+        result = self.gate('definition', 'merged-candidate')
+        self.assertEqual(result['tier'], 'kernel')
+        self.assertTrue(result['dependency_identity']['passed'] and result['kernel_replay'])
+
+
+if __name__ == '__main__':
+    unittest.main()

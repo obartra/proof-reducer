@@ -173,7 +173,7 @@ class NativeDependencySetupTests(unittest.TestCase):
         self.assertFalse((root/'plain').exists())
         run = self.hook_trim(root, source, 'out', '--lake-update', '--emit-patches', str(root/'patches'))
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
-        NativeMergedTests.assert_fresh_gates(self, root/'out', patches=True)
+        NativeMergedTests.assert_fresh_gates(self, root/'out', patches=True, earlier_run=True)
         self.assertNotIn('unused', (root/'out/App.lean').read_text())
         self.assertEqual((root/'out/lake-manifest.json').read_bytes(), (source/'lake-manifest.json').read_bytes())
         passes = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())['passes']
