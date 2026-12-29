@@ -1,9 +1,12 @@
+import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from stage1.certificate import digest, verify_patch_output, verify_source
-from stage1.statement import audit_target, render
+from stage1.statement import audit_target, emit, render
 
 
 class CertificateTests(unittest.TestCase):
@@ -55,3 +58,16 @@ class CertificateTests(unittest.TestCase):
         self.assertEqual(render(row), "theorem Demo.t : True := by sorry\n")
         with self.assertRaises(ValueError):
             render(dict(row, target="Demo.t\naxiom x : False"))
+
+
+@unittest.skipUnless(os.getenv("PROOF_REDUCER_TEST_NATIVE") == "1", "requires Lean 4.36.0")
+class NativeStatementTests(unittest.TestCase):
+    def test_challenge_matches_the_stored_certificate(self):
+        certificates = Path(__file__).resolve().parent.parent / "certificates"
+        with tempfile.TemporaryDirectory() as tmp:
+            project, out = Path(tmp) / "input", Path(tmp) / "statement"
+            shutil.copytree(certificates / "fixture", project)
+            subprocess.run(["lake", "build"], cwd=project, check=True)
+            emit(project, "Original", "Demo.t", out)
+            self.assertEqual((out / "Challenge.lean").read_bytes(),
+                             (certificates / "lean436" / "Challenge.lean").read_bytes())

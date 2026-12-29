@@ -9,6 +9,7 @@
 - Fixed a failure on projects that contain a number with more than 4,300 digits.
 - `trim` deletes a file when nothing is left in it. Each file that imported it gets the imports that it passed on. `--trim-imports`, `--only internal` and patches keep such files.
 - `trim` tries to remove unused lemmas that Lean can use without naming them in a proof, such as `@[simp]` lemmas proved by `rfl`. If the build breaks, it puts back the ones that it needs. It stops trying after five minutes, or a tenth of the time that the original took, whichever is longer.
+- Fixed the experimental `stage1.statement` and `stage1.certify` commands. They stopped with a Lean error in every version since 0.7.0.
 
 ## 0.9.0
 
