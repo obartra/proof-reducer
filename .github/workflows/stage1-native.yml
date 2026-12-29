@@ -17,6 +17,10 @@ on:
         description: How many tests to run at the same time
         type: number
         required: true
+      smoke:
+        description: Run only the short list of tests
+        type: boolean
+        default: false
     outputs:
       parts:
         value: ${{ inputs.parts }}
@@ -63,5 +67,5 @@ jobs:
       - name: Native tests
         id: tests
         run: >-
-          python3 .github/ci/run_tests.py --required --native --jobs ${{ inputs.jobs }}
+          python3 .github/ci/run_tests.py --required ${{ inputs.smoke && '--smoke' || '--native' }} --jobs ${{ inputs.jobs }}
           --shard ${{ matrix.part }}/${{ strategy.job-total }}
