@@ -159,6 +159,56 @@ class MergedTests(unittest.TestCase):
         self.assertEqual(run(5, True), 2)
         self.assertLess(run(5, False), 12)
 
+    def test_one_build_tests_an_edit_in_every_file(self):
+        from .build_recovery import recover
+        # Ten files with three edits each. The first edit of each file is needed there.
+        commands = [dict(id=3*f+k, path=f'F{f}') for f in range(10) for k in range(3)]
+        universe, needed = {c['id'] for c in commands}, {3*f for f in range(10)}
+        def run(graph):
+            trials = []
+            def attempt(ids):
+                broken = {f'F{i//3}' for i in needed & set(ids)}
+                # Lake doesn't build a file when one that it imports failed.
+                failed = sorted(f for f in broken if not graph.get(f, set()) & broken)
+                trials.append(dict(command_ids=sorted(ids), number=len(trials)+1, passed=not failed,
+                                   wall_seconds=1, failed_files=failed, errors={f: f'bad {f}' for f in failed}))
+                return not failed
+            self.assertFalse(attempt(universe))
+            accepted, stats, reasons = recover(commands, universe, set, trials, attempt, graph, [1]*30, self.fail,
+                                               [{i} for i in sorted(universe)])
+            self.assertEqual(accepted, universe - needed)
+            self.assertIn('bad F4', reasons[12])
+            return stats['refinement_builds']
+        self.assertLessEqual(run({}), 4)
+        self.assertLessEqual(run({f'F{i}': {'F0'} for i in range(1, 10)}), 8)
+
+    def test_optional_removals_stop_at_the_time_limit(self):
+        from contextlib import nullcontext
+        from types import SimpleNamespace
+        from .build_recovery import try_optional
+        commands = [dict(id=i, path=f'F{i//4}', start=i) for i in range(12)]
+        optional, needed = set(range(1, 12)), {2, 5, 9}
+        runner = SimpleNamespace(deadline=float('inf'), phase_deadline=float('inf'), phase=lambda *a: nullcontext())
+        def run(seconds):
+            # The first build failed on an edit that isn't optional, so it says nothing about the others.
+            trials = [dict(command_ids=[0, 99], number=1, passed=False, wall_seconds=10, failed_files=['F0']),
+                      dict(command_ids=[0], number=2, passed=True, wall_seconds=10)]
+            def attempt(ids, optional=False):
+                failed = sorted({f'F{i//4}' for i in needed & ids})
+                trials.append(dict(command_ids=sorted(ids), number=len(trials)+1, passed=not failed, wall_seconds=10,
+                                   failed_files=failed, errors={}))
+                return not failed
+            accepted, stats = try_optional(commands, optional, {0}, set, trials, attempt, seconds=seconds,
+                                           gate_seconds=0, runner=runner, graph={})
+            self.assertTrue(trials[-1]['passed'])
+            self.assertEqual(trials[-1]['command_ids'], sorted(accepted))
+            self.assertLessEqual(stats['wall_seconds'], seconds)
+            return accepted, stats['builds']
+        accepted, builds = run(300)
+        self.assertEqual(accepted, set(range(12)) - needed)
+        self.assertLessEqual(builds, 6)
+        self.assertEqual(run(20)[1], 2)
+
     def test_unexplained_change_without_a_cause_still_stops(self):
         from .generated_inventory import UnexplainedChanges
         from .merged import check_trial_inventory

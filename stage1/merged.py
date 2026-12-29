@@ -688,7 +688,8 @@ def candidate_steps(pipeline, baseline, analysis, out):
         from .build_recovery import try_optional
         baseline_seconds = pipeline.baseline_seconds()
         accepted, tried = try_optional(mapping['commands'], optional, accepted, normalize, trials, attempt,
-            seconds=max(300., .1*baseline_seconds), gate_seconds=max(reserve, baseline_seconds), runner=runner)
+            seconds=max(300., .1*baseline_seconds), gate_seconds=max(reserve, baseline_seconds), runner=runner,
+            graph=import_graph(index, plan['paths']))
         batch_stats['optional'] = tried
     validate_selection(mapping, accepted, only, cuts)
     cuts, selected, import_edits = edits_with_files(accepted)
