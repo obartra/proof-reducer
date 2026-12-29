@@ -53,12 +53,13 @@ def interpreted(helper):
 
 def build(adapter, root, helper):
     cache = os.getenv('STAGE1_STREAM_CACHE')
-    # On macOS two of the compiled helpers crashed on bad memory addresses, for a reason
-    # not known yet. Such a program must not take part in a check, so Lean interprets them.
-    unsafe = platform.system() == 'Darwin' and os.getenv('PROOF_REDUCER_COMPILE_HELPERS') != '1'
-    if not cache or unsafe or os.getenv('PROOF_REDUCER_INTERPRET') == '1':
+    if not cache or os.getenv('PROOF_REDUCER_INTERPRET') == '1':
         return interpreted(helper)
-    cached = Path(cache)/f'helper-{helper.stem}-{adapter.commit}-{platform.system()}-{platform.machine()}-{sha(helper)}'
+    # On macOS, helpers that used Lean's shared libraries crashed on bad memory addresses.
+    # A static program is what Lake builds, and it didn't crash with the same input. The
+    # name keeps the two apart, because an earlier version may have left a shared one here.
+    static = platform.system() == 'Darwin'
+    cached = Path(cache)/f'helper-{"static-" if static else ""}{helper.stem}-{adapter.commit}-{platform.system()}-{platform.machine()}-{sha(helper)}'
     if works(adapter, root, cached):
         return [str(cached)]
     source = adapter.new_path('native-helper', '.c')
@@ -68,9 +69,9 @@ def build(adapter, root, helper):
     except CommandFailed as exc:
         return unless_stopped(exc, interpreted(helper))
     # Lean's shared libraries keep the program under a megabyte. The static one
-    # is over 200 MB. Project extensions can run interpreted code, which looks up
+    # is over 100 MB. Project extensions can run interpreted code, which looks up
     # symbols in the program, so that one has to export them.
-    for flags in (shared_libraries(adapter, root), ['-rdynamic']):
+    for flags in ([] if static else shared_libraries(adapter, root), ['-rdynamic']):
         if not flags:
             continue
         try:
