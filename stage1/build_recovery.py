@@ -153,6 +153,79 @@ def refine_with_budget(runner, trials, gate_seconds, imports, build):
         return None
 
 
+def refine(units, accepted, normalize, trials, build, graph, by_file):
+    """Try the restored edits again, and learn from every file that fails.
+
+    One build can fail in several files at once. Each points at its own edits,
+    so one build can rule out an edit in every one of them. A file depends only
+    on itself and the files it imports. If those have the same edits as in an
+    earlier build where the file failed, it would fail again.
+    """
+    reach = {}
+    def imports(path):
+        if path not in reach:
+            found, todo = set(), [path]
+            while todo:
+                f = todo.pop()
+                if f not in found:
+                    found.add(f)
+                    todo.extend(graph.get(f, ()))
+            reach[path] = {i for f in found for i in by_file.get(f, ())}
+        return reach[path]
+    edits = set().union(*by_file.values())
+    reasons, waiting = {}, [list(units)]
+    while waiting:
+        group = waiting.pop()
+        while group:
+            trial = normalize(accepted | set().union(*group))
+            if not accepted < trial:
+                break
+            row = next((t for t in trials if not t['passed'] and set(t['command_ids']) == trial), None)
+            failed = {}
+            if row is None:
+                for old in trials:
+                    if not old['passed'] and edits.issuperset(old['command_ids']):
+                        for f in old.get('failed_files', ()):
+                            if f not in failed and imports(f) & trial == imports(f) & set(old['command_ids']):
+                                failed[f] = old
+            if row is None and not failed:
+                result = build(trial)
+                if result is None:
+                    return accepted, reasons
+                if result:
+                    accepted = trial
+                    break
+                row = trials[-1]
+            if row:
+                failed = dict.fromkeys(row.get('failed_files', ()), row)
+            tried = trial - accepted
+            group = [unit for unit in group if unit & tried]
+            needed, held = [], []
+            for f in sorted(failed):
+                near = nearest(f, graph, by_file, tried)
+                suspects = [unit for unit in group if unit & near]
+                if len(suspects) > 1:
+                    held += suspects[len(suspects) // 2:]
+                elif suspects and tried & imports(f) <= suspects[0]:
+                    needed += suspects
+                    message = failed[f].get('errors', {}).get(f)
+                    reasons.update((i, f"Build {failed[f]['number']} — {message}" if message else diagnostic(failed[f]))
+                                   for i in suspects[0] & tried)
+                else:
+                    held += suspects  # An edit in a file it imports may be the cause.
+            if not needed and not held:
+                # The failure names no edited file, so halve the group.
+                if len(group) == 1:
+                    reasons.update((i, diagnostic(row or next(iter(failed.values())))) for i in tried)
+                    break
+                held = group[len(group) // 2:]
+            held = [unit for unit in group if unit in held and unit not in needed]
+            if held:
+                waiting.append(held)
+            group = [unit for unit in group if unit not in needed and unit not in held]
+    return accepted, reasons
+
+
 def recover(commands, universe, normalize, trials, attempt, graph, lines, split, clusters, *, refine_attempt=None):
     """Narrow by location. Split unresolved edits separately from restored edits."""
     by_file = defaultdict(set)
@@ -219,37 +292,17 @@ def recover(commands, universe, normalize, trials, attempt, graph, lines, split,
     if restored and weight * 100 >= total:
         # The passing selection is a floor. A trial may only add removals.
         units = [group & restored - settled for group in clusters if group & restored - settled]
-        def visit(groups):
-            nonlocal accepted
-            if not groups or 'refinement_stop' in stats:
-                return
-            additions = set().union(*groups)
-            trial = normalize(accepted | additions)
-            if not accepted < trial:
-                return
-            # The same removals would fail in the same way.
-            known = next((t for t in trials if not t['passed'] and set(t['command_ids']) == trial), None)
-            if known is None:
-                previous = len(trials)
-                result = (refine_attempt or attempt)(trial)
-                stats['refinement_builds'] += len(trials) - previous
-                if result is None:
-                    last = trials[-1] if len(trials) > previous else {}
-                    stats['refinement_stop'] = last.get('reason', 'insufficient refinement budget')
-                    stats['refinement_budget_exhausted'] = not stats['refinement_stop'].startswith('inventory rejected:')
-                    return
-                if result:
-                    accepted = trial
-                    return
-                known = trials[-1]
-            if len(groups) == 1:
-                for i in trial - accepted:
-                    reasons[i] = diagnostic(known)
-            if len(groups) > 1:
-                mid = len(groups) // 2
-                visit(groups[:mid])
-                visit(groups[mid:])
-        visit(units)
+        def build(trial):
+            previous = len(trials)
+            result = (refine_attempt or attempt)(trial)
+            stats['refinement_builds'] += len(trials) - previous
+            if result is None:
+                last = trials[-1] if len(trials) > previous else {}
+                stats['refinement_stop'] = last.get('reason', 'insufficient refinement budget')
+                stats['refinement_budget_exhausted'] = not stats['refinement_stop'].startswith('inventory rejected:')
+            return result
+        accepted, kept = refine(units, accepted, normalize, trials, build, graph, by_file)
+        reasons.update(kept)
     stats['recovered_commands'] = len(restored & accepted)
     return accepted, stats, reasons
 
@@ -259,37 +312,27 @@ def last_failure(trials, i):
                 if not t['passed'] and i in t['command_ids'])
 
 
-def try_optional(commands, optional, accepted, normalize, trials, attempt, *, seconds, gate_seconds, runner):
+def try_optional(commands, optional, accepted, normalize, trials, attempt, *, seconds, gate_seconds, runner, graph):
     """Try removals that nothing can confirm, and put back what the build misses.
 
-    Halve a group that fails until the needed ones are alone. Stop when the
-    builds have taken `seconds` in all, because each finds only a few lines.
+    Stop when the builds have taken `seconds` in all, because each finds only a
+    few lines.
     """
     from .merged import ensure_final_build
     order = [c['id'] for c in sorted(commands, key=lambda c: (c['path'], c['start'])) if c['id'] in optional]
-    failed = [set(t['command_ids']) for t in trials if not t['passed']]
+    by_file = defaultdict(set)
+    for c in commands:
+        by_file[c['path']].add(c['id'])
     stats = dict(tried=len(order), builds=0, removed=0, wall_seconds=0)
     slowest = max(t['wall_seconds'] for t in trials if t['passed'])
-    groups, stopped = [order], False
-    while groups and not stopped:
-        group = groups.pop()
-        trial = normalize(accepted | set(group))
-        if not accepted < trial:
-            continue
-        if trial not in failed:
-            if stats['wall_seconds'] + slowest > seconds:
-                break
-            stats['builds'] += 1
-            result = refine_with_budget(runner, trials, gate_seconds, False, lambda: attempt(trial, optional=True))
-            stats['wall_seconds'] += trials[-1]['wall_seconds']
-            if result:
-                accepted = trial
-                continue
-            stopped = result is None
-            failed.append(trial)
-        if len(group) > 1:
-            middle = len(group) // 2
-            groups += [group[middle:], group[:middle]]
+    def build(trial):
+        if stats['wall_seconds'] + slowest > seconds:
+            return None
+        stats['builds'] += 1
+        result = refine_with_budget(runner, trials, gate_seconds, False, lambda: attempt(trial, optional=True))
+        stats['wall_seconds'] += trials[-1]['wall_seconds']
+        return result
+    accepted, _ = refine([{i} for i in order], accepted, normalize, trials, build, graph, by_file)
     stats['removed'] = len(accepted & set(order))
     ensure_final_build(trials, accepted, attempt)
     return accepted, stats
