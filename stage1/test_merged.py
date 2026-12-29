@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 from .merged import candidate_ids, compiled_edges, reference_clusters, local_compiled_edges
+from .shared_replay import V01, is_shared
 
 
 class MergedTests(unittest.TestCase):
@@ -857,7 +858,7 @@ class NativeMergedTests(unittest.TestCase):
         for cmd in (['lake','update'], ['git','init','-q'], ['git','add','.'],
                     ['git','-c','user.name=Fixture','-c','user.email=test@example.org','commit','-qm','input']):
             subprocess.run(cmd, cwd=source, check=True)
-        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+        run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),
             '--target','resultA','--target','resultB','--target','extra','--merged',
             '--profile','extract','--emit-patches',str(patches),'--jobs','1','--out',str(out)],
             capture_output=True, text=True)
@@ -896,7 +897,7 @@ class NativeMergedTests(unittest.TestCase):
                 'App/Y.lean': 'def reused : Nat := 2\n'}.items():
             (source/path).write_text(text)
         subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
-        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--target','side',
+        run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target','--target','side',
             '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
@@ -947,7 +948,7 @@ class NativeMergedTests(unittest.TestCase):
                 self.assertNotIn('fresh_replay_cost', gate)
                 continue
             original = row['files_sha256']
-            if earlier_run:
+            if earlier_run or is_shared(row):
                 # A run before this one checked the same dependency files.
                 self.assertEqual(row['protocol'], RECORDED)
                 continue
@@ -990,7 +991,7 @@ class NativeMergedTests(unittest.TestCase):
                 git(source,'add','-A')
                 git(source,'commit','-qm','Input')
                 out = root/'out'
-                run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+                run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),
                     '--target','target','--target','other','--profile','extract',
                     '--emit-patches',str(root/'patches'),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
                     capture_output=True, text=True)
@@ -1032,7 +1033,7 @@ class NativeMergedTests(unittest.TestCase):
         # is indexed first and then cut as a file.
         keep, out = root/'keep.txt', root/'out'
         keep.write_text('target\n')
-        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+        run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target',
             '--keep',str(keep),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
             capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
@@ -1070,7 +1071,7 @@ class NativeMergedTests(unittest.TestCase):
                 # A keep file makes the inventory cover the whole package.
                 keep, out = root/'keep.txt', root/'out'
                 keep.write_text('target\n')
-                run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target',
                     '--keep',str(keep),'--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
                     capture_output=True, text=True)
                 self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
@@ -1117,7 +1118,7 @@ class NativeMergedTests(unittest.TestCase):
             with self.subTest(case=case):
                 root, source = self.splitter_fixture(defs, main)
                 out = root/'out'
-                run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target',
                     '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
                     capture_output=True, text=True)
                 self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
@@ -1179,7 +1180,7 @@ class NativeMergedTests(unittest.TestCase):
                     + public + 'theorem target : 1 + 1 = 2 := rfl\n')
                 subprocess.run(['lake','update'], cwd=source, check=True, stdout=subprocess.DEVNULL)
                 out = root/'out'
-                run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target',
                     '--merged','--jobs','1','--memory-gib','8','--max-seconds','900','--out',str(out)],
                     capture_output=True, text=True)
                 self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
@@ -1213,7 +1214,7 @@ class NativeMergedTests(unittest.TestCase):
                 git(source,'add','-A')
                 git(source,'commit','-qm','Input')
                 out = root/'out'
-                argv = [sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                argv = [sys.executable,'-B','-m',V01,'trim',str(source),'--target','target',
                         '--merged','--profile','extract','--jobs','1','--memory-gib','8',
                         '--max-seconds','900','--out',str(out)]
                 if patches:
@@ -1266,7 +1267,7 @@ class NativeMergedTests(unittest.TestCase):
         git(source, 'add', '-A')
         git(source, 'commit', '-qm', 'Input')
         out = root/'out'
-        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+        run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),
             '--target','target','--target','other','--target','kept','--profile','extract',
             '--emit-patches',str(root/'patches'),'--merged','--jobs','1','--memory-gib','8',
             '--max-seconds','900','--out',str(out)], capture_output=True, text=True)
@@ -1312,7 +1313,7 @@ class NativeMergedTests(unittest.TestCase):
                 git(source, 'commit', '-qm', 'Input')
                 out, keep = root/'out', root/'keep.txt'
                 keep.write_text('target\n')
-                argv = [sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+                argv = [sys.executable,'-B','-m',V01,'trim',str(source),'--target','target',
                         '--merged','--profile','extract','--jobs','1','--memory-gib','8',
                         '--max-seconds','900','--out',str(out)]
                 argv += ['--keep',str(keep)] if case == 'revealed' else ['--emit-patches',str(root/'patches')]
@@ -1345,7 +1346,7 @@ class NativeMergedTests(unittest.TestCase):
         (source/'.gitignore').write_text('.lake/\n')
         subprocess.run(['lake','update'],cwd=source,check=True,stdout=subprocess.DEVNULL)
         git(source,'init','-q');git(source,'add','-A');git(source,'commit','-qm','Input')
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(root/'out'),
+        run=subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target','--out',str(root/'out'),
                             '--merged','--profile','extract','--emit-patches',str(root/'patches'),
                             '--jobs','1','--memory-gib','8','--max-seconds','900'],capture_output=True,text=True)
         return root, run
@@ -1383,7 +1384,7 @@ class NativeMergedTests(unittest.TestCase):
             '    Dep.f a ha = Dep.f b hb := by\n  simp [h]\n\ntheorem target (a : Nat) : a + 0 = a := by\n  simp\n')
         subprocess.run(['lake','update'],cwd=source,check=True,stdout=subprocess.DEVNULL)
         out=root/'out'
-        p=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(out),
+        p=subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target','--out',str(out),
                           '--merged','--jobs','1','--memory-gib','8','--max-seconds','900'],capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
         self.assert_fresh_gates(out)
@@ -1413,7 +1414,7 @@ class NativeMergedTests(unittest.TestCase):
         before=manifest(source)
         common=[str(source),'--target','target','--jobs','1','--memory-gib','8','--max-seconds','900']
         def run(*argv):
-            p=subprocess.run([sys.executable,'-B','-m','stage1.v01',*argv],capture_output=True,text=True)
+            p=subprocess.run([sys.executable,'-B','-m',V01,*argv],capture_output=True,text=True)
             self.assertEqual(p.returncode,0,p.stdout+p.stderr)
         slow=root/'slow';run('trim',*common,'--out',str(slow),'--slow')
         state=slow.with_name(slow.name+'.proof-reducer')

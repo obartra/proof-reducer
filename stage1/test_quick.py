@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from .shared_replay import V01
 
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'opt-in native pipeline')
@@ -22,7 +23,7 @@ class NativeQuickTests(unittest.TestCase):
             (self.source/path).write_text(text)
 
     def trim(self, out, *extra, targets=('left', 'right'), code=0):
-        run = subprocess.run([sys.executable, '-B', '-m', 'stage1.v01', 'trim', str(self.source), *(x for t in targets for x in ('--target', t)),
+        run = subprocess.run([sys.executable, '-B', '-m', V01, 'trim', str(self.source), *(x for t in targets for x in ('--target', t)),
                               '--out', str(self.root/out), '--jobs', '1', '--memory-gib', '6', '--max-seconds', '1500', *extra],
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, code, run.stdout + run.stderr)

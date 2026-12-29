@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from .dependency_audit import compare_snapshots,read_snapshot
+from .shared_replay import V01, shared
 
 class CrashedHelperTests(unittest.TestCase):
     def start(self, script):
@@ -555,6 +556,9 @@ class PrivateRemovedOwnerTests(RemovedSourceOwnerTests):
 import os,shutil
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE')=='1' and shutil.which('lake'),'requires native Lean fixture pin')
 class NativeDependencyIdentityTests(unittest.TestCase):
+    def setUp(self):
+        shared(self)
+
     def test_all_compiled_payload_fields_compare_without_record_beq(self):
         from .dependency_audit import HELPER
         from .runtime import Runner
@@ -691,7 +695,7 @@ unsafe def main (args : List String) : IO Unit := do
         (source/'lakefile.toml').write_text('name="App"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\n')
         number='7'*4855
         (source/'App.lean').write_text(f'theorem unused : True := .intro\ndef long : Nat := {number}\ntheorem target : long = {number} := rfl\n')
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(root/'out'),
+        run=subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target','--out',str(root/'out'),
             '--jobs','1','--memory-gib','6','--max-seconds','1500'],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         text=(root/'out/App.lean').read_text()

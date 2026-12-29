@@ -9,6 +9,7 @@ import unittest
 
 from .leftovers import add, binders, masked, together
 from .references import fixed_point
+from .shared_replay import V01
 
 SOURCE = b'''namespace N
 structure Net (S : Type) where
@@ -105,7 +106,7 @@ open Opened in
 theorem main : useful n = n + 1 := by simp
 end
 ''')
-        run = subprocess.run([sys.executable, '-B', '-m', 'stage1.v01', 'trim', str(source), '--target', 'main', '--out', str(root/'out'),
+        run = subprocess.run([sys.executable, '-B', '-m', V01, 'trim', str(source), '--target', 'main', '--out', str(root/'out'),
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '900'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         text = (root/'out/Fixture.lean').read_text()

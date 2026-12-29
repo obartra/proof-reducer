@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from .adapter import PIN
+from .shared_replay import V01
 
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'requires pinned Lean')
@@ -29,7 +30,7 @@ class NativeImportPatch(unittest.TestCase):
         for args in [('init','-q'), ('add','.'), ('-c','user.name=Fixture','-c',
                      'user.email=fixture@example.invalid','commit','-qm','Fixture')]:
             subprocess.run(['git',*args], cwd=source, check=True)
-        empty = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+        empty = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),
             '--target','target','--jobs','1','--memory-gib','8','--max-seconds','900',
             '--out',str(root/'empty'),'--emit-patches',str(root/'none')],
             capture_output=True, text=True)
@@ -39,7 +40,7 @@ class NativeImportPatch(unittest.TestCase):
         self.assertFalse((root/'none').exists())
         self.assertTrue(json.loads((root/'empty/report.json').read_text())['empty_cleanup'])
         self.assertNotIn('merged-candidate',json.loads((root/'empty.proof-reducer/checkpoint.json').read_text())['passes'])
-        run = subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+        run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),
             '--target','target','--jobs','1','--memory-gib','8','--max-seconds','900',
             '--profile','cleanup','--trim-imports','--out',str(root/'out'),'--emit-patches',str(root/'series')],
             capture_output=True, text=True)
@@ -58,7 +59,7 @@ class NativeImportPatch(unittest.TestCase):
         (source/'Fixture.lean').write_text(expected)
         subprocess.run(['git','-c','user.name=Fixture','-c','user.email=fixture@example.invalid',
                         'commit','-qam','Keep required edges'], cwd=source,check=True)
-        neither=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),
+        neither=subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),
             '--target','target','--jobs','1','--memory-gib','8','--max-seconds','900',
             '--trim-imports','--out',str(root/'review'),'--emit-patches',str(root/'no-series')],
             capture_output=True,text=True)

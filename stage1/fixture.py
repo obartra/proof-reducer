@@ -15,6 +15,7 @@ from .__main__ import clone_baseline, freeze_packages
 from .adapter import PIN, adapter_for, replays_fresh
 from .core import Edit, import_closure, metrics, module_plan, plan, recover
 from .runtime import MIN_FREE, Runner
+from .shared_replay import FOLDER, V01, shared
 
 
 def native_fixture_argv(argv):
@@ -48,8 +49,13 @@ def native_fixture_argv(argv):
     return args
 
 
-def fixture_run(argv, **kwargs):
-    return subprocess.run(native_fixture_argv(argv), **kwargs)
+def fixture_run(argv, fresh=False, **kwargs):
+    """Run a low-level command. With `fresh`, it replays the core library itself."""
+    args = native_fixture_argv(argv)
+    if FOLDER and not fresh and '-m' in args and args[args.index('-m') + 1] == 'stage1':
+        i = args.index('-m') + 1
+        args[i:i+1] = [V01, '--stage1']
+    return subprocess.run(args, **kwargs)
 
 
 SOURCES = {
@@ -510,6 +516,7 @@ class IntegrationFixtures(unittest.TestCase):
             shutil.copy2(audited/n,warm/n)
         atomic(warm/'checkpoint.json',dict(complete=True,result=str((audited/'result').resolve())))
         (warm/'result').symlink_to((audited/'result').resolve(),target_is_directory=True)
+        shared(self)
         aa=adapter_for(cache,rr,None,['proof'],'kernel')
         mods={m:cache/(m+'.lean') for m in ('Left','Right','Solution')}
         aa.build(cache,mods)
@@ -808,7 +815,8 @@ class IntegrationFixtures(unittest.TestCase):
                 "demo a = demo b := demo.congr_simp a b h\n")
         (root / "Probe/Main.lean").write_text(
             "import Probe.Left\nimport Probe.Right\ntheorem proof : True := True.intro\n")
-        # Both gates replay the core library from an empty environment.
+        # Both gates may replay the core library from an empty environment.
+        shared(self)
         runner = Runner(root / "evidence", 480)
         # This dependency-free four-module fixture writes under 1 MiB. Explicit
         # 128/64 MiB budgets still preserve the production floor/shutdown reserve.
@@ -874,7 +882,8 @@ class IntegrationFixtures(unittest.TestCase):
                 "demo a = demo b := demo.congr_simp a b h\n")
         (root / "Probe/Main.lean").write_text(
             "import Probe.Left\nimport Probe.Right\ntheorem proof : True := True.intro\n")
-        # Both gates replay the core library from an empty environment.
+        # Both gates may replay the core library from an empty environment.
+        shared(self)
         runner = Runner(root / "evidence", 480)
         # This dependency-free four-module fixture writes under 1 MiB. Explicit
         # 128/64 MiB budgets still preserve the production floor/shutdown reserve.
@@ -941,7 +950,7 @@ class IntegrationFixtures(unittest.TestCase):
             "--targets", "used", "--out", str(root / "out"), "--max-seconds", "120",
             "--tier", os.environ.get("STAGE1_FIXTURE_TIER", "auto"),
             *extra,
-        ], capture_output=True, text=True, check=False)
+        ], fresh=True, capture_output=True, text=True, check=False)
         print(f"{name}: {time.monotonic()-start:.3f} s, evidence in {root}")
         self.assertFalse((original / ".lake").exists())
         self.assertTrue(all((original / name).read_text().startswith(text)

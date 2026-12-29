@@ -10,6 +10,7 @@ import unittest
 from .core import original_offsets
 from .references import opened_namespaces, tokens, typed_name
 from .registrations import certify, removable, traceless
+from .shared_replay import V01
 
 
 def command(text, nodes=()):
@@ -117,7 +118,7 @@ def used (u : Used) : Nat := u.n + 1
 @[simp] theorem nat_fact (n : Nat) : n - n = 0 := by omega
 theorem main (u : Used) : used u = u.n + 1 := by simp
 ''')
-        run = subprocess.run([sys.executable, '-B', '-m', 'stage1.v01', 'trim', str(source), '--target', 'main', '--out', str(root/'out'),
+        run = subprocess.run([sys.executable, '-B', '-m', V01, 'trim', str(source), '--target', 'main', '--out', str(root/'out'),
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '900'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         text = (root/'out/Fixture.lean').read_text()
