@@ -49,7 +49,7 @@ DEFAULT_TEXT = {'--out':{'report':'<project>-report next to the project'},'--cac
 GROUPS = [
     ('What to keep',['project','--target','--keep','--only']),
     ('What to remove',['--profile','--include','--trim-imports']),
-    ('Output',['--out','--emit-patches','--resume']),
+    ('Output',['--out','--emit-patches','--resume','--quiet']),
     ('Speed and limits',['--quick','--fast','--jobs','--memory-gib','--min-free-gib','--max-seconds','--baseline-seconds']),
     ('Project setup',['--subdir','--lake-update','--cache-dir','--toolchain-dir']),
     ('Rarely needed',['--recheck-dependencies','--max-run-bytes','--build-growth-bytes','--erase-finished-scratch','--baseline-from','--stream-threshold','--timings',
@@ -67,6 +67,11 @@ EXAMPLES = {'--profile':'cleanup','--include':'Namespace.extra','--only':'intern
             '--toolchain-dir':'./toolchains','--baseline-from':'./previous.proof-reducer/passes/baseline-01'}
 
 
+def argparse_namespace():
+    from types import SimpleNamespace
+    return SimpleNamespace(Parser=argparse.ArgumentParser)
+
+
 def parser_from(source):
     # Run only the parser declaration and preflight from the release, never Pipeline.
     body = next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='main').body
@@ -75,7 +80,7 @@ def parser_from(source):
     # Profile-aware versions normalize argv immediately before parsing.
     if isinstance(body[parse-1],ast.Assign) and ast.unparse(body[parse-1]).startswith('raw ='):
         parse -= 1
-    env = dict(defaults=lambda:(2,8),Path=Path,argparse=argparse,named_targets=lambda raw,project:[raw])
+    env = dict(defaults=lambda:(2,8),Path=Path,argparse=argparse,messages=argparse_namespace(),named_targets=lambda raw,project:[raw])
     exec(compile(ast.Module(body[:parse],[]),'cli-parser','exec'),env)
     check = compile(ast.Module(body[parse:stop],[]),'cli-preflight','exec')
 
@@ -101,7 +106,7 @@ def split_options(source):
     """Read the split parser without running the command."""
     body = next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='main').body
     stop = next(i for i,n in enumerate(body) if ast.unparse(n)=='args = parser.parse_args(argv)')
-    env = dict(Path=Path,argparse=argparse)
+    env = dict(Path=Path,argparse=argparse,messages=argparse_namespace())
     exec(compile(ast.Module(body[:stop],[]),'split-parser','exec'),env)
     parser = env['parser']
     examples = {'--patch':'./split.patch','--name':'Small'}
@@ -129,6 +134,8 @@ def specification(source,version,split_source):
         if argv[:1]==['split']: parse_split(argv[1:])
         else: validate_run(argv)
     help_text = HELP.copy()
+    if '--quiet' in parsers['trim']._option_string_actions:
+        help_text['--quiet'] = 'Hide progress on stderr. Errors still appear.'
     profiles = '--include' in parsers['trim']._option_string_actions
     if profiles:
         help_text['--timings'] = help_text['--profile']
@@ -218,6 +225,11 @@ FIELDS={
 'schema':('integer','Format revision. Reject unknown revisions before consuming fields.'),
 'complete':('boolean','Completion of the requested mode. A completed report still contains proposals.'),
 'status':('string','Last recorded phase. A finished run records done. A handled pipeline failure records stopped.'),
+'error_kind':('string','Optional failure category. One of input, resource, verification or bug.'),
+'error_code':('string','Optional stable failure identifier for scripts.'),
+'error_hint':('string','Optional advice for the next attempt.'),
+'error_log':('string','Optional log path relative to the run records folder.'),
+'error_prompt':('string','Optional name of a prompt file for a coding agent, in the run folder.'),
 'error':('string null','Failure detail if available. A failure before pipeline creation may leave no receipt.'),
 'target':('array','Requested declaration names. Match these to the intended input.'),
 'toolchain':('string null','Compiler pin, if resolved.'),
