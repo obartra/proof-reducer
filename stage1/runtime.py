@@ -431,9 +431,12 @@ class Runner:
             receipt["space_admission"] = admission
         atomic(prefix.with_suffix(".json"), receipt)
         if failure is not None:
+            failure.log_path = log
             raise failure
         if process.returncode:
-            raise CommandFailed(receipt)
+            error = CommandFailed(receipt)
+            error.log_path = log
+            raise error
         return receipt
 
 

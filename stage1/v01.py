@@ -1,6 +1,6 @@
 """Unattended orchestration of the existing Stage 1 passes (kernel tier)."""
 from __future__ import annotations
-import argparse
+from . import messages
 import copy
 import gzip
 import json
@@ -89,6 +89,13 @@ def preserve_git_context(source, root, state, runner):
     """
     if (root/'.git').exists() or not (source/'.git').exists():
         return
+    # An unborn branch has no commit or tracked tree to reproduce.
+    head = subprocess.run(['git','rev-parse','--verify','HEAD'],cwd=source,capture_output=True)
+    if head.returncode and subprocess.run(['git','symbolic-ref','-q','HEAD'],cwd=source,
+                                         capture_output=True).returncode == 0:
+        refs = subprocess.run(['git','show-ref','--head'],cwd=source,capture_output=True)
+        if refs.returncode == 1:
+            return
     context=state/'baseline-git-context'
     if not (context/'.git').exists():
         runner.run('private-git-context',['git','clone','--no-checkout','--no-hardlinks',
@@ -186,7 +193,8 @@ def python_shims(state, runner):
 def compiler_pin(project):
     pin = (project / 'lean-toolchain').read_text().strip()
     if pin not in SUPPORTED:
-        raise ValueError(f'Unsupported Lean toolchain {pin}. Supported: ' + ', '.join(SUPPORTED))
+        raise messages.Problem(messages.Message('unsupported-lean',f'Lean {pin.split(":v")[-1]} isn’t supported.',
+            messages.version_hint(pin,SUPPORTED)),f'Unsupported Lean toolchain {pin}. Supported: ' + ', '.join(SUPPORTED))
     return pin
 
 
@@ -246,7 +254,11 @@ def validate_local_dependencies(project):
     for filename in ('lake-manifest.json','lakefile.toml'):
         path=project/filename
         if not path.exists():continue
-        data=json_read(path) if filename.endswith('.json') else tomllib.loads(path.read_text())
+        try:
+            data=json_read(path) if filename.endswith('.json') else tomllib.loads(path.read_text())
+        except (tomllib.TOMLDecodeError,json.JSONDecodeError) as exc:
+            raise messages.Problem(messages.Message('lake-setup',f'Lake can’t read {filename}.',
+                f'Correct the syntax in {filename} and retry.',str(exc)),str(exc)) from exc
         for dependency in data.get('packages',[]) if filename.endswith('.json') else data.get('require',[]):
             value=dependency.get('dir') or dependency.get('path')
             if value and not (project/value).resolve().is_relative_to(project.resolve()):
@@ -256,7 +268,10 @@ def validate_local_dependencies(project):
 def defaults(memory=None, cpus=None):
     if memory is None:
         if sys.platform == 'darwin':
-            memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize']))
+            try:
+                memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'],stderr=subprocess.DEVNULL))
+            except (OSError, subprocess.CalledProcessError):
+                memory = 5 * 2**30  # One worker when the OS hides the physical memory size.
         else:
             memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
     # Use the whole machine, less a margin for the system. Allow 4 GiB for each
@@ -414,6 +429,7 @@ class Pipeline:
     ahead={}  # Work on the result that was done while the original was checked.
     def __init__(self, args):
         self.args = args
+        self.progress = getattr(args, 'progress', messages.Progress(True))
         requested=args.out.expanduser().absolute()
         # Resolve parent aliases such as ~/stage1-runs, but preserve our output
         # leaf symlink so --resume still finds its original sibling checkpoint.
@@ -422,6 +438,8 @@ class Pipeline:
         local=Path(args.project).expanduser()
         if local.is_dir():
             local=local.resolve()
+            if getattr(args,'cache_dir',None) and args.cache_dir.expanduser().resolve().is_relative_to(local):
+                raise ValueError('Shared cache must stay outside the input project')
             for destination in (self.out.resolve(),self.state.resolve()):
                 if local==destination or destination.is_relative_to(local) or local.is_relative_to(destination):
                     raise ValueError('Input and output/state must be disjoint')
@@ -433,13 +451,16 @@ class Pipeline:
                             protected.is_relative_to(destination)):
                         raise ValueError('Retained baseline and output/state must be disjoint')
         external_environment(self.state)
-        if self.out.exists() and not args.resume:
-            raise ValueError('--out must not exist; use --resume for this exact run')
-        if self.state.exists() and not args.resume:
-            raise ValueError('run state exists; use --resume (old evidence is preserved)')
-        if args.resume and not (self.state / 'checkpoint.json').is_file():
-            raise ValueError('--resume requires the original checkpoint')
-        self.state.mkdir(parents=True, exist_ok=True)
+        if not args.resume and (os.path.lexists(self.out) or os.path.lexists(self.state)):
+            raise messages.Problem(messages.occupied(args,self.state,self.out))
+        if args.resume and (self.state.is_symlink() or not (self.state / 'checkpoint.json').is_file()):
+            raise messages.Problem(messages.Message('nothing-to-resume',
+                f'There’s no run to resume at {self.state}.',
+                'Start a new run:\n' + (messages.fresh(args) if os.path.lexists(self.out) or os.path.lexists(self.state)
+                                      else messages.command(args,args.out))))
+        from .review import read_keep
+        self.keep_names = read_keep(getattr(args, 'keep', None))
+        self.state.mkdir(parents=True, exist_ok=args.resume)
         for name in ('evidence', 'tmp', 'cache', 'passes'):
             (self.state / name).mkdir(exist_ok=True)
         os.environ['TMPDIR'] = str(self.state / 'tmp')
@@ -490,8 +511,6 @@ class Pipeline:
             self.active_runner.stop()
         signal.signal(signal.SIGTERM, stop)
         signal.signal(signal.SIGINT, stop)
-        from .review import read_keep
-        self.keep_names = read_keep(getattr(args, 'keep', None))
         keep_path=self.state/'keep.json'
         self.review_scope=(getattr(args,'selection','extract')=='cleanup' or getattr(args,'command','trim')=='report' or
                            bool(getattr(args,'emit_patches',None)) or bool(getattr(args,'only',None)))
@@ -544,6 +563,13 @@ class Pipeline:
             self.checkpoint['free_before']={'internal':shutil.disk_usage(Path.home()).free,
                                            'workspace':shutil.disk_usage(self.state).free}
         check_resume_identity(self.checkpoint['identity'], identity)
+        if args.resume:
+            # Keep the previous summaries before updating the live records.
+            import tempfile
+            backup = Path(tempfile.mkdtemp(prefix='previous-',dir=self.state))
+            for name in ('checkpoint.json','status.json','report.json','report.md','keep.json','provenance-map.json'):
+                if (self.state/name).is_file():
+                    shutil.copy2(self.state/name,backup/name)
         atomic(keep_path,self.keep_names)
         os.environ['PROOF_REDUCER_KEEP_FILE']=str(keep_path)
         self.save('starting',error=None)
@@ -574,6 +600,13 @@ class Pipeline:
         number = self.checkpoint['attempts'].get(name, 0) + 1
         self.checkpoint['attempts'][name] = number
         out = self.state / 'passes' / f'{name}-{number:02d}'
+        label = {'compiled-plan':'Finding unused declarations', 'merged-candidate':'Building the trimmed project',
+                 'patches':'Checking the patches', 'emit':'Preparing the result', 'module-closure':'Finding required files',
+                 'closure-baseline':'Checking required files', 'cone':'Finding dependencies', 'inventories':'Listing declarations',
+                 'classify':'Classifying declarations', 'sweep':'Removing unused declarations',
+                 'references':'Checking references','reference-A-generated-audit':'Checking generated declarations'}.get(name)
+        if label and not (name=='compiled-plan' and 'plan' in self.ahead or name=='merged-candidate' and 'result' in self.ahead):
+            getattr(self,'progress',lambda _:None)(label)
         self.save(name)
         began = time.time()
         if name=='baseline' and 'baseline_started_at' not in self.checkpoint:
@@ -640,7 +673,12 @@ class Pipeline:
         else:
             match = re.fullmatch(r'(https://[^\s]+|git@[^\s]+)@([0-9a-fA-F]{7,40})', self.args.project)
             if not match:
-                raise ValueError('Input must be a local project or a git URL@commit (7–40 hexadecimal characters)')
+                if self.args.project.startswith(('https://','git@')):
+                    raise messages.Problem(messages.Message('git-source','The Git address needs a commit.',
+                        'Append @ followed by 7 to 40 hexadecimal characters.'))
+                raise messages.Problem(messages.Message('project-not-found',
+                    f'The project folder {self.args.project} doesn’t exist or isn’t a directory.',
+                    'Check the folder path and try again.'))
             url, rev = match.groups()
             source = self.state / 'checkout'
             if not source.exists():
@@ -657,6 +695,10 @@ class Pipeline:
             source=selected
         if source == self.out or self.out.is_relative_to(source) or source.is_relative_to(self.out):
             raise ValueError('Input and output must be disjoint')
+        if not source.is_dir():
+            raise messages.Problem(messages.Message('project-not-found',f'Cannot find {source}.','Check --subdir.'))
+        if not (source/'lean-toolchain').is_file():
+            raise messages.Problem(messages.missing_lake(source))
         pin=compiler_pin(source)
         files = manifest(source,allow_internal_file_links=True)
         validate_local_dependencies(source)
@@ -673,6 +715,7 @@ class Pipeline:
         commit=rev.stdout.strip() if rev.returncode==0 else None
         if self.checkpoint.get('input_commit') and commit!=self.checkpoint['input_commit']:
             raise ValueError('Input git revision changed since the checkpoint')
+        self.input_files = files
         self.save('source', source_manifest_sha256=digest, source=str(source),
                   pin=pin,input_commit=commit)
         return source
@@ -741,6 +784,7 @@ class Pipeline:
         root = self.state/'baseline-work'
         files = manifest(source,allow_internal_file_links=True)
         if not root.exists():
+            self.progress('Copying the project')
             copy_source(source, root, files, self.runner,allow_internal_file_links=True)
         quick=getattr(self.args,'quick',False)
         reuse_project_build(source,root,self.runner,own_build=quick)
@@ -800,6 +844,7 @@ class Pipeline:
             # unimported modules, including definitions rather than theorems.
             candidates=set(build_paths)
         adapter.closure_build=True
+        self.progress('Building the original')
         builds = adapter.build(root, {m:build_paths[m] for m in candidates})
         merged=getattr(self.args,'merged',False) and not self.review_scope
         challenge_builds=sorted(challenges.intersection(paths)) if not quick else []
@@ -837,6 +882,7 @@ class Pipeline:
         # Include challenge inventories for the historical retained format only.
         for challenge in challenge_builds:
             index.extend(self.compiled_data.separate[challenge].index() if self.compiled_data else adapter.index(root, [challenge]))
+        self.progress('Reading the original statements' if quick else 'Checking the original with Lean')
         if quick:
             gate = adapter.quick_original(root, owners, versions, builds, index)
         else:
@@ -899,9 +945,11 @@ class Pipeline:
             return self.state/'passes'/f'{name}-{number:02d}'
         self.ahead={}
         try:
+            self.progress('Finding unused declarations')
             plan=folder('compiled-plan')
             analyze(self,baseline,plan,known=(root,identity,index))
             self.ahead['plan']=plan
+            self.progress('Building the trimmed project')
             out=folder('merged-candidate')
             steps=candidate_steps(self,baseline,plan,out)
             next(steps)
@@ -1002,7 +1050,11 @@ class Pipeline:
                 '--targets',','.join(self.args.target),'--out',out,'--max-seconds',self.remaining()]
 
     def run(self):
+        self.preparing = not self.args.resume and not re.match(r'^(https://|git@)',self.args.project)
+        self.progress('Checking the project')
         source=self.source()
+        if not any((source/f).is_file() for f in ('lakefile.toml','lakefile.lean')):
+            raise messages.Problem(messages.missing_lake(source))
         from .profiles import project_keep
         self.keep_names=project_keep(source,self.keep_names)
         atomic(self.state/'keep.json',self.keep_names)
@@ -1010,6 +1062,17 @@ class Pipeline:
         if getattr(self.args,'emit_patches',None):
             from .review import validate_patch_input
             validate_patch_input(source)
+            if not self.args.resume and os.path.lexists(self.args.emit_patches):
+                raise messages.Problem(messages.Message('patch-exists',
+                    f'{self.args.emit_patches} already exists.', 'Choose a new --emit-patches path.'))
+        # Source spellings are advisory. Lake can generate files and declarations.
+        paths = [source/name for name in self.input_files if name.endswith('.lean')]
+        targets, config = target_spec(','.join(self.args.target), source)
+        self.names = messages.check_names(source, paths, targets, self.keep_names, self.progress,
+            advisory=bool(config or self.args.baseline_from or getattr(self.args,'fast',False)))
+        if not (getattr(self.args,'fast',False) or self.args.baseline_from or self.args.resume):
+            self.overall_remaining()
+        self.progress('Preparing Lean')
         from .storage import cache_layout
         pin=compiler_pin(source)
         cache_base=getattr(self.args,'cache_dir',None) or self.state.parent/'.proof-reducer-cache'
@@ -1021,6 +1084,7 @@ class Pipeline:
         self.shared_cache,cache_paths=cache_layout(cache_base,pin,SUPPORTED[pin])
         os.environ.update({key:str(path) for key,path in cache_paths.items()})
         atomic(self.state/'cache-layout.json',dict(root=str(self.shared_cache),pin=pin,paths={key:str(path) for key,path in cache_paths.items()},mutable_build_trees_shared=False))
+        self.preparing = False
         self.toolchain(pin)
         if getattr(self.args,'fast',False):
             from .merged import analyze, write_review
@@ -1156,10 +1220,12 @@ class Pipeline:
         self.save('done',complete=True,result=str(self.out),gate_tier='quick' if quick else 'kernel',gate_policy=None if quick else POLICY)
         from .storage import finished_scratch
         finished_scratch(self.state,erase=getattr(self.args,'erase_finished_scratch',False))
-        self.report()
+        rows = self.report()
         for name in ('report.md','report.json'):
             shutil.copy2(self.state/name,self.out/name)
-        print(('Quick checks passed. The original project’s own proofs were not checked' if quick else 'kernel tier passed')+f': {self.out}\nReport: {self.state / "report.md"}')
+        print(messages.display(('Quick checks passed. The original project’s own proofs were not checked' if quick else 'kernel tier passed')+f': {self.out}\nReport: {self.state / "report.md"}'))
+        if rows:
+            print(messages.size_summary(rows))
 
     def run_review(self, baseline):
         from .review import write_review
@@ -1326,6 +1392,9 @@ class Pipeline:
                 gate_path=summary.with_name('gate.json')
                 if gate_path.is_file():
                     value['import_trimming']=json_read(gate_path)['import_trimming']
+        failure = getattr(self,'failure',None)
+        if failure:
+            value.update(failure.fields(self.state))
         atomic(self.state/'report.json',value)
         text=['# proof-reducer trim report','',f'Status: {value["status"]}; gate tier: {value["gate_tier"] or "pending"}.','',
               '| Pass | Files before → after | Lines before → after | Tokens before → after | Wall seconds | Tier |',
@@ -1335,7 +1404,11 @@ class Pipeline:
             text.append(f'| {row["pass"]} | {b["files"]} → {a["files"]} | {b["lines"]} → {a["lines"]} | {b["leanlean_tokens"]} → {a["leanlean_tokens"]} | {row["wall_seconds"]:.2f} | {row["gate_tier"]} |')
         text += ['',f'Peak RSS: {peak} bytes. Restored commands: {len(restores)}.',
                  f'Provenance: {value["provenance_map_path"]}',f'Error: {value["error"] or "none"}','',
-                 '```sh',value['resume_command'],'```','']
+                 ]
+        if failure:
+            text.extend([failure.render(),''])
+            if failure.code in ('network','interrupted','disk-space') and not getattr(self,'preparing',False):
+                text.extend(['```sh',messages.command(self.args,self.args.out,True),'```',''])
         if value['gate_tier']=='quick':
             text.extend(['This was a quick run. Lean checked that the result proves the same statements, with no new axioms. '
                          'It didn’t check the original project’s proofs or compare everything else that stayed.',''])
@@ -1348,7 +1421,8 @@ class Pipeline:
         if value.get('build_restorations'):
             from .build_recovery import restoration_markdown
             text.extend(restoration_markdown(value['build_restorations']))
-        (self.state/'report.md').write_text('\n'.join(text))
+        (self.state/'report.md').write_text(messages.display('\n'.join(text)))
+        return rows
 
     def resume_command(self):
         import shlex
@@ -1385,8 +1459,9 @@ class Pipeline:
         return shlex.join(argv)
 
 
+@messages.boundary
 def main(argv=None):
-    p=argparse.ArgumentParser(prog='proof-reducer')
+    p=messages.Parser(prog='proof-reducer')
     sub=p.add_subparsers(dest='command',required=True)
     jobs,memory=defaults()
     for command in ('trim','report'):
@@ -1394,6 +1469,7 @@ def main(argv=None):
         parser.add_argument('project')
         parser.add_argument('--target',action='append',required=True,help='full name of a result to keep, or a Comparator file that lists them')
         parser.add_argument('--out',type=Path,required=command=='trim')
+        parser.add_argument('--quiet',action='store_true',help='hide progress on stderr')
         parser.add_argument('--resume',action='store_true')
         parser.add_argument('--profile', dest='selection', choices=['extract','cleanup'],
                             help='select unused declarations (default cleanup for patches, extract otherwise)')
@@ -1479,19 +1555,41 @@ def main(argv=None):
         p.error('--lake-update cannot use --slow or --fast')
     if getattr(args,'fast',False) and not Path(args.project).expanduser().is_dir():
         p.error('report --fast requires a local compiled checkout; git URLs need a full run first')
-    if args.jobs<1 or args.memory_gib<=0 or args.max_seconds<=0 or args.build_growth_bytes<=0 or args.max_run_bytes<=0 or args.min_free_gib<5 or args.stream_threshold<0 or args.baseline_seconds<=0:
-        p.error('Limits must be positive, and --min-free-gib at least 5')
+    for option in ('jobs','memory-gib','max-seconds','build-growth-bytes','max-run-bytes',
+                   'min-free-gib','stream-threshold','baseline-seconds'):
+        minimum={'min-free-gib':5,'stream-threshold':0}.get(option,1)
+        value=getattr(args,option.replace('-','_'))
+        if value < minimum:
+            p.error(f'--{option} {value} is too small. Use --{option} {minimum} or higher.')
     pipeline=None
-    try:
-        pipeline=Pipeline(args);pipeline.run()
-    except (ValueError,OSError,BudgetExceeded,CommandFailed,RuntimeError,subprocess.SubprocessError) as exc:
-        if pipeline:
-            pipeline.save('stopped',error=str(exc),complete=False,gate_tier=None)
-            from .storage import finished_scratch
-            finished_scratch(pipeline.state,erase=getattr(args,'erase_finished_scratch',False))
-            pipeline.report()
-        print(f'proof-reducer: {exc}',file=sys.stderr)
-        return 1
+    args.invocation = raw
+    with messages.Progress(args.quiet) as args.progress:
+        try:
+            pipeline=Pipeline(args)
+            pipeline.run()
+        except Exception as exc:
+            failure = messages.diagnose(exc,args,pipeline)
+            if pipeline:
+                try:
+                    pipeline.failure = failure
+                    if failure.code not in messages.SELF_EXPLANATORY:
+                        failure.prompt = messages.agent_prompt(failure,args)
+                    pipeline.save('stopped',error=str(exc),complete=False,gate_tier=None)
+                    from .storage import finished_scratch
+                    finished_scratch(pipeline.state,erase=getattr(args,'erase_finished_scratch',False))
+                    pipeline.report()
+                    if getattr(pipeline,'preparing',False) and failure.kind!='bug' and not failure.log:
+                        # Only this process's fresh local preflight, before any copy or build.
+                        import tempfile
+                        archive = Path(tempfile.mkdtemp(prefix=pipeline.state.name+'.attempt-',dir=pipeline.state.parent))
+                        pipeline.state.rename(archive/'records')
+                except Exception as reporting:
+                    print(messages.bug(reporting,'saving the report',pipeline.state).render(),file=sys.stderr)
+            print(failure.render(),file=sys.stderr)
+            return 1
+        finally:
+            if pipeline:
+                pipeline.heavy_lock.close()
     return 0
 
 if __name__=='__main__':raise SystemExit(main())

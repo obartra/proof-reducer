@@ -7,7 +7,7 @@ files import the new ones.
 
 It reads source text and builds nothing. The result is a proposal for Lean to check.
 """
-import argparse
+from . import messages
 import collections
 import re
 import subprocess
@@ -281,7 +281,7 @@ def git_patch(project, suffix):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(
+    parser = messages.Parser(
         prog="proof-reducer split",
         description="Cut the files that one module needs, without building the project.",
         epilog="The result is a proposal. Apply the patch, build the module and check "
@@ -318,7 +318,10 @@ def main(argv=None):
                   f"Apply it, then run: lake build {args.module}")
     except (OSError, UnicodeError, ValueError, subprocess.CalledProcessError) as error:
         detail = getattr(error, "stderr", None) or error
-        parser.exit(1, f"proof-reducer split: {str(detail).strip()}\n")
+        hint = "Check the project folder and --module name, or choose an unused --name."
+        parser.exit(1, messages.Message("split-input", str(detail).strip(), hint).render()+"\n")
+    except Exception as error:
+        parser.exit(1, messages.bug(error,"splitting files").render()+"\n")
     return 0
 
 
