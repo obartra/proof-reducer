@@ -519,6 +519,32 @@ class MergedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'omitted required module'):
                 adapter.kernel_replay(root,dict(t='A.B'),paths)
 
+    def test_replay_checks_one_large_module_once(self):
+        from .adapter import Lean434
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);paths={m:root/(m+'.lean') for m in ['A','A.B','A.C']}
+            for p in paths.values():p.write_text('')
+            compiled=root/'.lake/build/lib/lean';(compiled/'A').mkdir(parents=True)
+            sizes={'A':10,'A/B':600,'A/C':500}
+            for name,size in sizes.items():(compiled/(name+'.olean')).write_bytes(b'x'*size)
+            runner=Mock(evidence=root,peak_footprint_bytes=0,rss_limit_kib=36*2**20)
+            adapter=Lean434(runner,None,['t'],'kernel');adapter.kernel_batch=True;adapter.kernel_max_workers=4
+            (root/'replay.log').write_text('replaying A\nreplaying A.B\nreplaying A.C\n')
+            adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
+                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
+            _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
+            self.assertEqual([c.args[1:] for c in adapter.run.call_args_list],
+                [('kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A','A.B','A.C')])
+            self.assertEqual((rows[0]['parallelism']['workers'],rows[0]['pilots']),(1,[]))
+            # Two halves are worth more workers, so their memory is measured.
+            (compiled/'A/C.olean').write_bytes(b'x'*700);(compiled/'A/B.olean').write_bytes(b'x'*690);(compiled/'A.olean').write_bytes(b'x'*30)
+            adapter.run.reset_mock();adapter.kernel_replay(root,dict(t='A.B'),paths)
+            self.assertIn('kernel-replay-pilot',[c.args[1] for c in adapter.run.call_args_list])
+            (compiled/'A/B.olean').write_bytes(b'x'*9000);(root/'replay.log').write_text('replaying A\n')
+            with self.assertRaisesRegex(ValueError,'omitted required module'):
+                adapter.kernel_replay(root,dict(t='A.B'),paths)
+
     def test_replay_workers_follow_jobs_unless_idle_awareness_is_on(self):
         from .adapter import Lean433
         from unittest.mock import Mock, patch

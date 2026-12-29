@@ -130,6 +130,31 @@ class DependencySetupTests(unittest.TestCase):
         self.assertIsNone(verify(self.root, {}))
 
 
+class ReusedBuildTests(unittest.TestCase):
+    def test_linked_packages_are_copied_and_the_input_stays_as_it_is(self):
+        from .runtime import Runner
+        from .v01 import reuse_project_build
+        base = Path(tempfile.mkdtemp(prefix='reused-build-')).resolve()
+        shared = base/'shared'; (shared/'dep/.lake/build').mkdir(parents=True)
+        (shared/'dep/.lake/build/Dep.olean').write_text('compiled'); (shared/'dep/.lake/build/Dep.trace').write_text('trace')
+        (shared/'dep/again').symlink_to('.lake')
+        source = base/'source'; (source/'.lake/build').mkdir(parents=True); (source/'.lake/build/App.olean').write_text('own')
+        (source/'.lake/packages').symlink_to(shared, target_is_directory=True)
+        for own in (False, True):
+            with self.subTest(own_build=own):
+                root = base/f'copy-{own}'; root.mkdir(); (base/f'evidence-{own}').mkdir()
+                reuse_project_build(source, root, Runner(base/f'evidence-{own}', 60), own_build=own)
+                self.assertFalse((root/'.lake/packages').is_symlink())
+                self.assertEqual((root/'.lake/packages/dep/again/build/Dep.olean').read_text(), 'compiled')
+                self.assertEqual((root/'.lake/build/App.olean').exists(), own)
+                # Lake can write the trace in place, so the copy needs its own.
+                (root/'.lake/packages/dep/.lake/build/Dep.trace').write_text('changed')
+                self.assertEqual((shared/'dep/.lake/build/Dep.trace').read_text(), 'trace')
+                if own:
+                    (root/'.lake/build/App.olean').write_text('changed')
+                    self.assertEqual((source/'.lake/build/App.olean').read_text(), 'own')
+
+
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'opt-in native dependency setup')
 class NativeDependencySetupTests(unittest.TestCase):
     def update_hook_fixture(self, hook):
@@ -175,6 +200,9 @@ class NativeDependencySetupTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         NativeMergedTests.assert_fresh_gates(self, root/'out', patches=True, earlier_run=True)
         self.assertNotIn('unused', (root/'out/App.lean').read_text())
+        # A copy of the result still finds the dependencies of this run.
+        subprocess.run(['cp', '-R', str(root/'out')+'/.', str(root/'copied')], check=True)
+        self.assertTrue((root/'copied/.lake/packages/dep/lakefile.toml').is_file() or (root/'copied/.lake/packages/dep/lakefile.lean').is_file())
         self.assertEqual((root/'out/lake-manifest.json').read_bytes(), (source/'lake-manifest.json').read_bytes())
         passes = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())['passes']
         receipts = [json.loads((Path(passes[p]['path'])/'gate.json').read_text())['dependency_setup']

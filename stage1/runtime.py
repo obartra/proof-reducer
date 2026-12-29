@@ -182,6 +182,25 @@ def darwin_footprint(pid):
     return total
 
 
+def clone_folder(source, target):
+    """Clone a folder in one APFS operation. False if this system can't do that.
+
+    `cp -c` makes one clone for every file, and Mathlib has 150,000.
+    """
+    if sys.platform != "darwin" or os.path.lexists(target):
+        return False
+    try:
+        clone = ctypes.CDLL(None, use_errno=True).clonefile
+    except (AttributeError, OSError):
+        return False
+    clone.argtypes, clone.restype = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32], ctypes.c_int
+    without_following_links = 1
+    if clone(os.fsencode(source), os.fsencode(target), without_following_links) == 0:
+        return True
+    shutil.rmtree(target, ignore_errors=True)
+    return False
+
+
 class MemoryExceeded(BudgetExceeded):
     pass
 

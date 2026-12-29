@@ -1,5 +1,6 @@
 """Conservative measured admission for stock replay tasks; no kernel cache."""
 import math
+from pathlib import Path
 
 def choose_workers(samples, observed_pipeline_peak, requested, limit_bytes=36*2**30):
     if not samples or any(type(x) is not int or x<=0 for x in samples):
@@ -20,3 +21,19 @@ def choose_workers(samples, observed_pipeline_peak, requested, limit_bytes=36*2*
                 one_worker_samples_bytes=samples,observed_pipeline_peak_bytes=observed_pipeline_peak,
                 per_worker_projection_bytes=per_worker,projected_footprint_bytes=workers*per_worker,
                 margin=1.25,scope='current sampled one-worker owned tree; historical pipeline peak is telemetry only')
+
+
+def mostly_one_module(root, modules):
+    """Whether one module holds at least half of the compiled code to replay.
+
+    More workers then save little time, and a pilot would replay that module
+    twice only to measure its memory. One worker needs no measurement.
+    """
+    base=Path(root)/'.lake/build/lib/lean'
+    sizes=[]
+    for module in modules:
+        file=base.joinpath(*module.split('.'))
+        parts=[Path(str(file)+suffix) for suffix in ('.olean','.olean.server','.olean.private')]
+        if not parts[0].is_file():return False
+        sizes.append(sum(p.stat().st_size for p in parts if p.is_file()))
+    return bool(sizes) and max(sizes)*2>=sum(sizes)
