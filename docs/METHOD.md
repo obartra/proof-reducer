@@ -111,6 +111,11 @@ Numbered `_abel` helpers use the same generated-family audit as numbered
 creates these with `mkAuxTheorem`; a unique mapped source parent is required.
 Authored anchors take precedence, and unrecognized records remain exact.
 
+Definitions by cases can share a hidden `_sparseCasesOn` helper, which Lean
+names after the first one in the file. Removing that definition moves the helper
+to the next one that uses it. The same audit covers these helpers. A target's
+statement and the definitions it uses must still match exactly.
+
 Patch verification can reuse a native inventory only when source, every
 root/dependency compiled artifact, the native helper and the successful gate
 binding match cryptographic hashes. Changed or unbound contexts use the native

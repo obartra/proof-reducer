@@ -188,6 +188,28 @@ class GeneratedAudit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'source/unknown'):
             check(before,after,selected,prepare(before,selected,mapping))
 
+    def test_shared_case_helper_moves_to_the_next_definition_that_uses_it(self):
+        # Two definitions by cases can share one helper. The first in the file owns it,
+        # so removing that definition gives the helper a name under the next one.
+        from .generated_inventory import prepare,check
+        before,_,mapping=fixture()
+        private=['_private','Base',0]
+        def helper(owner):
+            return [dict(key=[*private,owner,'_sparseCasesOn_1',*tail],name='_private.Base.0.'+'.'.join([owner,'_sparseCasesOn_1',*tail]),
+                         canonical_module='Base',theorem=bool(tail)) for tail in ([],['else_eq'])]
+        before[0]['declarations'] += helper('proof')
+        mapping['records'] += [dict(module='Base',key=d['key'],name=d['name'],command_id=None,in_cone=False) for d in helper('proof')]
+        selected=[Edit('Base',6,10,(('proof',),))]
+        expected=prepare(before,selected,mapping)
+        gone=[['proof'],*(d['key'] for d in helper('proof'))]
+        after=deepcopy(before);after[0]['declarations']=[d for d in after[0]['declarations'] if d['key'] not in gone]
+        moved=deepcopy(after);moved[0]['declarations'] += helper('foo')
+        self.assertEqual(check(before,moved,selected,expected)['change_counts'],dict(disappearance=2,appearance=2))
+        # Only a helper of a source definition can move, and only in its own module.
+        for key in (['unknown','_sparseCasesOn_1'],['foo','_sparseCasesOn_user']):
+            bad=deepcopy(moved);bad[0]['declarations'].append(dict(key=key,name='.'.join(key),canonical_module='Base',theorem=False))
+            with self.assertRaisesRegex(ValueError,'source/unknown'):check(before,bad,selected,expected)
+
     def test_dependency_helpers_are_bound_to_cached_source_anchors(self):
         from .generated_inventory import prepare, check, DEPENDENCY_RULE
         before, selected, mapping = fixture()
