@@ -102,38 +102,39 @@ def reuse_project_build(source, root, runner, *, own_build=False):
     """Start from a copy of the project's own dependencies. Lake rebuilds what is out of date.
 
     Only quick runs also copy the project's own compiled files. The copy keeps
-    file times and never writes to the input.
+    file times and never writes to the input. The packages folder can be a link,
+    as it is in a project that `trim` made.
     """
-    origin,place_at=source/'.lake',root/'.lake'
-    if not origin.is_dir() or place_at.exists():return
-    if origin.is_symlink() or (origin/'packages').is_symlink():return
-    if not own_build:
-        origin,place_at=origin/'packages',place_at/'packages'
-        if not origin.is_dir():return
-        place_at.parent.mkdir()
-    dependencies=source/'.lake/packages'
+    origin,place=source/'.lake',root/'.lake'
+    if not origin.is_dir() or origin.is_symlink() or place.exists():return
+    copies=[]
+    if own_build:
+        copies=[(p,place/p.name) for p in sorted(origin.iterdir()) if p.name!='packages' and p.is_dir() and not p.is_symlink()]
+    packages=origin/'packages'
+    if packages.is_dir():copies.append((packages.resolve(),place/'packages'))
+    if not copies:return
+    place.mkdir()
     if sys.platform=='darwin':
-        need,basis=copy_budget(origin,clone=True)
-        runner.admit('copy-project-build',root,need,basis=basis)
-        try:runner.run('copy-project-build',['/bin/cp','-c','-R','-P','-p',str(origin),str(place_at)],root)
-        except CommandFailed as exc:
-            if exc.receipt['exit_code']<0:raise
-            shutil.rmtree(place_at,ignore_errors=True)
+        for here,there in copies:
+            need,basis=copy_budget(here,clone=True)
+            runner.admit('copy-project-build',root,need,basis=basis)
+            try:runner.run('copy-project-build',['/bin/cp','-c','-R','-P','-p',str(here),str(there)],root)
+            except CommandFailed as exc:
+                if exc.receipt['exit_code']<0:raise
+                shutil.rmtree(there,ignore_errors=True)
         return
     # Lean writes a new .olean and renames it over the old one. It never changes
     # one in place, so the copy can share those of the dependencies.
-    prefix=str(dependencies)+os.sep
     tree=[]
     need=0
-    for folder,dirs,names in os.walk(origin):
-        inside=(folder+os.sep).startswith(prefix)
-        files=[(name,inside and '.olean' in name) for name in names]
-        links=[name for name in dirs if os.path.islink(os.path.join(folder,name))]
-        need+=sum(os.lstat(os.path.join(folder,name)).st_size for name,linked in files if not linked)
-        tree.append((folder,files,links))
+    for origin,place_at in copies:
+        for folder,dirs,names in os.walk(origin):
+            files=[(name,place_at.name=='packages' and '.olean' in name) for name in names]
+            links=[name for name in dirs if os.path.islink(os.path.join(folder,name))]
+            need+=sum(os.lstat(os.path.join(folder,name)).st_size for name,linked in files if not linked)
+            tree.append((folder,os.path.join(place_at,os.path.relpath(folder,origin)),files,links))
     runner.admit('copy-project-build',root,need+2**28,basis='logical bytes of files that are not shared')
-    for folder,files,links in tree:
-        target=os.path.join(place_at,os.path.relpath(folder,origin))
+    for folder,target,files,links in tree:
         os.makedirs(target,exist_ok=True)
         for name in links:
             os.symlink(os.readlink(os.path.join(folder,name)),os.path.join(target,name))
@@ -1145,6 +1146,12 @@ class Pipeline:
             final_gate.get('gate_policy')==POLICY and final_gate.get('dependency_identity',{}).get('passed'))
         if not judged or final_gate.get('tier')=='quick' and not quick:
             raise ValueError('Emitted result lacks the current dependency identity gate; no old receipt upgrade')
+        # The result links this run's dependencies. A full path still works in a copy of the result.
+        packages=destination/'.lake/packages'
+        if packages.is_symlink() and not os.path.isabs(os.readlink(packages)):
+            shared=packages.resolve()
+            packages.unlink()
+            packages.symlink_to(shared,target_is_directory=True)
         self.save('done',complete=True,result=str(self.out),gate_tier='quick' if quick else 'kernel',gate_policy=None if quick else POLICY)
         from .storage import finished_scratch
         finished_scratch(self.state,erase=getattr(self.args,'erase_finished_scratch',False))
