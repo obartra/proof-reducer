@@ -238,6 +238,12 @@ def source_closure(modules, paths):
     return set().union(*(closure(m) for m in modules))
 
 
+def needed_paths(modules, paths):
+    """The files of these modules and of every project module that they import."""
+    needed = set(modules) | source_closure(modules, paths)
+    return {m: p for m, p in paths.items() if m in needed}
+
+
 def covering_modules(wanted, paths):
     """Map each wanted module to another wanted one that imports it, if any.
 

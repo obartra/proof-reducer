@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from .adapter import challenge_modules, covering_modules, named_targets, solution_modules, source_closure, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .adapter import challenge_modules, covering_modules, named_targets, needed_paths, solution_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import clone_folder, Runner, BudgetExceeded, MemoryExceeded, CommandFailed, atomic, copy_budget, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
@@ -809,7 +809,7 @@ class Pipeline:
         self.compiled_data=None
         if merged or quick:
             from .root_analysis import collect
-            compiled_paths={m:p for m,p in build_paths.items() if m in candidates|source_closure(candidates,build_paths)}
+            compiled_paths=needed_paths(candidates,build_paths)
             try:
                 self.compiled_data=collect(adapter,root,compiled_paths,out,separate=challenge_builds,
                     targets=list(dict.fromkeys([*targets,*self.keep_names])))
