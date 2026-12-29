@@ -61,7 +61,8 @@ def read_snapshot(path, *, fingerprints=None):
     if complete is None or complete['nodes']!=len(nodes) or complete['declarations']!=len(decls):raise ValueError('dependency audit is incomplete')
     if header.get('identity_scope')!=SCOPE or not header.get('root_modules') or not set(header['modules'])<=set(header['root_modules']):
         raise ValueError('dependency audit root-package identity scope is absent or invalid')
-    if any(row.get('owner') not in set(header['root_modules']) for row in decls.values()):
+    root_modules=set(header['root_modules'])
+    if any(row.get('owner') not in root_modules for row in decls.values()):
         raise ValueError('dependency audit hashed a declaration outside its root-package scope')
     if set(complete['axioms'])-ALLOWED_AXIOMS:raise ValueError('forbidden axiom in complete target dependency environment: '+repr(sorted(set(complete['axioms'])-ALLOWED_AXIOMS)))
     if header.get('required'):

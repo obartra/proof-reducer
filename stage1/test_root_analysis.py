@@ -8,6 +8,7 @@ from unittest.mock import patch
 import contextlib
 import io
 
+from .adapter import needed_paths
 from .root_analysis import CompiledRootData, import_order
 
 
@@ -95,6 +96,19 @@ class RootAnalysisTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'ambiguous compiled declaration'):
             CompiledRootData([module('A',[declaration('x')]),
                               module('B',[declaration('x',type_hash=2)],['A'])],['A','B'])
+
+    def test_needed_files_are_read_once(self):
+        # Once, a large project spent 39 minutes reading the same imports again for each of its files.
+        with tempfile.TemporaryDirectory() as tmp:
+            paths={}
+            for i in range(60):
+                paths[f'M{i}']=Path(tmp,f'M{i}.lean')
+                paths[f'M{i}'].write_text(f'import M{i-1}\n' if 0<i<40 else '')
+            read=[];original=Path.read_text
+            with patch.object(Path,'read_text',lambda p,*a,**k:(read.append(p),original(p,*a,**k))[1]):
+                needed=needed_paths({'M39','M50'},paths)
+        self.assertEqual(set(needed),{*(f'M{i}' for i in range(40)),'M50'})
+        self.assertEqual(len(read),41)
 
     def test_cone_import_context_cannot_resolve_unreachable_root(self):
         data=CompiledRootData([module('A',[declaration('target',['x'])]),
