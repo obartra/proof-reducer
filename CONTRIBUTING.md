@@ -12,7 +12,7 @@ PROOF_REDUCER_TEST_NATIVE=1 python3 -m unittest -v stage1.test_v01
 STAGE1_TEST_STREAM=1 python3 -m unittest -v stage1.fixture.StreamFixture
 ```
 
-The public workflow covers five compiler pins and independent full-tier fixtures on Linux. See the [CI verdict contract](docs/ci/v1.md) for shard coverage, check names and timing. Record skipped or unavailable checks honestly. Do not replace a failed gate with a weaker claim. Fixture profiles are for disposable scratch, not retained corpus workspaces. Preserve source exactness, unknown-record exactness, generated audit provenance, axiom limits and exact target statements.
+The public workflow covers every supported version of Lean and independent full-tier fixtures on Linux. To run every native test like the workflow does, use `python3 .github/ci/run_tests.py --required --native --jobs 3` with the variables from `.github/workflows/stage1-native.yml`. See the [CI verdict contract](docs/ci/v1.md) for coverage, check names and timing. Record skipped or unavailable checks honestly. Do not replace a failed gate with a weaker claim. Fixture profiles are for disposable scratch, not retained corpus workspaces. Preserve source exactness, unknown-record exactness, generated audit provenance, axiom limits and exact target statements.
 
 For a new corpus result provide repository/commit, toolchain, dependency pins, exact targets/command, scope before/after, gate tier, report, time/RSS and every manual intervention. Distinguish candidates, withdrawals, failed runs and accepted removals. Do not commit compiled artifacts, caches, secrets, personal paths or large corpus archives. Corpus projects and their hooks are trusted executable inputs; run unfamiliar inputs in an appropriate isolated environment.
 

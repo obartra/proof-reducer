@@ -850,7 +850,7 @@ unsafe def main (args : List String) : IO Unit := do
         baseline=root/'baseline';baseline.mkdir();evidence=root/'evidence';evidence.mkdir()
         (baseline/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
         (baseline/'lakefile.toml').write_text('name="PrivateProof"\ndefaultTargets=["PrivateProof"]\n[[lean_lib]]\nname="PrivateProof"\n')
-        source='import Lean\nprivate theorem hidden : True := by\n  as_aux_lemma => exact True.intro\ntheorem target : True := True.intro\n'
+        source='private theorem hidden : True := by\n  as_aux_lemma => exact True.intro\ntheorem target : True := True.intro\n'
         (baseline/'PrivateProof.lean').write_text(source)
         runner=Runner(evidence,1200);runner.run('update',['lake','update'],baseline)
         adapter=adapter_for(baseline,runner,None,['target'],'kernel');versions=adapter.preflight(baseline)
@@ -926,12 +926,18 @@ unsafe def main (args : List String) : IO Unit := do
             adapter.compare(candidate,baseline,{'target':'InstanceIdentity'},trusted,gate)
         atomic(evidence/'changed-data-instance-negative.json',{'passed':True,'meaning':'same target statement and stock replay; changed data instance rejected'})
 
-    def test_kernel_proposition_owner_change_passes_nonprop_owner_change_fails(self):
+    def test_kernel_proposition_owner_change_passes(self):
+        self.move_helper(proposition=True)
+
+    def test_nonprop_owner_change_fails(self):
+        self.move_helper(proposition=False)
+
+    def move_helper(self,proposition):
         from .adapter import PIN,adapter_for
         from .runtime import Runner,atomic
         from .fastmap import classify
         from .generated_inventory import prepare,check
-        support='''import Lean
+        support='''import Lean.Elab.Command
 open Lean Elab Command
 elab "emit_proof_helper" : command => do
   let helper : TheoremVal := {
@@ -952,35 +958,34 @@ elab "emit_data_helper" : command => do
   }
   liftCoreM <| addDecl (.defnDecl helper)
 '''
-        for proposition in [True,False]:
-            root=Path(tempfile.mkdtemp(prefix='stage1-helper-owner-prop-' if proposition else 'stage1-helper-owner-data-')).resolve()
-            baseline=root/'baseline';baseline.mkdir();evidence=root/'evidence';evidence.mkdir()
-            (baseline/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
-            (baseline/'lakefile.toml').write_text('name="B"\ndefaultTargets=["B"]\n[[lean_lib]]\nname="Support"\n[[lean_lib]]\nname="A"\n[[lean_lib]]\nname="B"\n')
-            command='emit_proof_helper' if proposition else 'emit_data_helper'
-            sources={'Support':support,'A':'import Support\ndef d : Nat := 7\n'+command+'\n','B':'import A\ntheorem target : True := True.intro\n'}
-            for module,source in sources.items():(baseline/(module+'.lean')).write_text(source)
-            runner=Runner(evidence,1200);runner.run('update',['lake','update'],baseline)
-            adapter=adapter_for(baseline,runner,None,['target'],'kernel');versions=adapter.preflight(baseline)
-            modules={m:baseline/(m+'.lean')for m in sources};trusted=adapter.gate(baseline,modules,{'target':'B'},versions)
-            before=adapter.index(baseline,modules)
-            mapping=classify(before,set(),{m:v.encode()for m,v in sources.items()},modules,baseline,runner=runner,reference_definitions=True)
-            expected=prepare(before,[],mapping)
-            candidate=root/'moved';shutil.copytree(baseline,candidate)
-            (candidate/'A.lean').write_text('import Support\ndef d : Nat := 7\n')
-            (candidate/'B.lean').write_text('import A\n'+command+'\ntheorem target : True := True.intro\n')
-            modules={m:candidate/(m+'.lean')for m in sources};adapter.build(candidate,modules)
-            actual=adapter.index(candidate,modules);inventory=check(before,actual,[],expected)
-            helper=['d','_proof_1' if proposition else 'match_1']
-            old_owners={d['canonical_module'] for row in before for d in row['declarations'] if d['key']==helper}
-            new_owners={d['canonical_module'] for row in actual for d in row['declarations'] if d['key']==helper}
-            self.assertEqual(old_owners,{'A'});self.assertEqual(new_owners,{'B'})
-            self.assertTrue(any(e['key']==helper for e in inventory['generated_changes']))
-            gate=adapter.gate(candidate,modules,{'target':'B'},versions,baseline=trusted,inventory_audit=inventory)
-            if proposition:
-                gate=adapter.compare(candidate,baseline,{'target':'B'},trusted,gate)
-                self.assertTrue(gate['dependency_identity']['passed']);atomic(evidence/'kernel-prop-owner-positive-gate.json',gate)
-            else:
-                with self.assertRaisesRegex(ValueError,'kernel proposition'):
-                    adapter.compare(candidate,baseline,{'target':'B'},trusted,gate)
-                atomic(evidence/'nonprop-owner-negative.json',{'passed':True,'meaning':'same body non-Prop helper reowned; stock subgate passes, new kernel-proposition gate rejects'})
+        root=Path(tempfile.mkdtemp(prefix='stage1-helper-owner-prop-' if proposition else 'stage1-helper-owner-data-')).resolve()
+        baseline=root/'baseline';baseline.mkdir();evidence=root/'evidence';evidence.mkdir()
+        (baseline/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
+        (baseline/'lakefile.toml').write_text('name="B"\ndefaultTargets=["B"]\n[[lean_lib]]\nname="Support"\n[[lean_lib]]\nname="A"\n[[lean_lib]]\nname="B"\n')
+        command='emit_proof_helper' if proposition else 'emit_data_helper'
+        sources={'Support':support,'A':'import Support\ndef d : Nat := 7\n'+command+'\n','B':'import A\ntheorem target : True := True.intro\n'}
+        for module,source in sources.items():(baseline/(module+'.lean')).write_text(source)
+        runner=Runner(evidence,1200);runner.run('update',['lake','update'],baseline)
+        adapter=adapter_for(baseline,runner,None,['target'],'kernel');versions=adapter.preflight(baseline)
+        modules={m:baseline/(m+'.lean')for m in sources};trusted=adapter.gate(baseline,modules,{'target':'B'},versions)
+        before=adapter.index(baseline,modules)
+        mapping=classify(before,set(),{m:v.encode()for m,v in sources.items()},modules,baseline,runner=runner,reference_definitions=True)
+        expected=prepare(before,[],mapping)
+        candidate=root/'moved';shutil.copytree(baseline,candidate)
+        (candidate/'A.lean').write_text('import Support\ndef d : Nat := 7\n')
+        (candidate/'B.lean').write_text('import A\n'+command+'\ntheorem target : True := True.intro\n')
+        modules={m:candidate/(m+'.lean')for m in sources};adapter.build(candidate,modules)
+        actual=adapter.index(candidate,modules);inventory=check(before,actual,[],expected)
+        helper=['d','_proof_1' if proposition else 'match_1']
+        old_owners={d['canonical_module'] for row in before for d in row['declarations'] if d['key']==helper}
+        new_owners={d['canonical_module'] for row in actual for d in row['declarations'] if d['key']==helper}
+        self.assertEqual(old_owners,{'A'});self.assertEqual(new_owners,{'B'})
+        self.assertTrue(any(e['key']==helper for e in inventory['generated_changes']))
+        gate=adapter.gate(candidate,modules,{'target':'B'},versions,baseline=trusted,inventory_audit=inventory)
+        if proposition:
+            gate=adapter.compare(candidate,baseline,{'target':'B'},trusted,gate)
+            self.assertTrue(gate['dependency_identity']['passed']);atomic(evidence/'kernel-prop-owner-positive-gate.json',gate)
+        else:
+            with self.assertRaisesRegex(ValueError,'kernel proposition'):
+                adapter.compare(candidate,baseline,{'target':'B'},trusted,gate)
+            atomic(evidence/'nonprop-owner-negative.json',{'passed':True,'meaning':'same body non-Prop helper reowned; stock subgate passes, new kernel-proposition gate rejects'})

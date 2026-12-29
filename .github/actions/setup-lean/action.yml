@@ -39,7 +39,7 @@ runs:
         path: |
           ${{ runner.temp }}/proof-reducer-cache/mathlib/${{ inputs.version }}
           ${{ runner.temp }}/proof-reducer-cache/readers/${{ inputs.version }}
-        key: lean-dependencies-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}-${{ hashFiles('**/lake-manifest.json', '**/lean-toolchain', 'stage1/*.lean') }}
+        key: lean-dependencies-v2-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}-${{ hashFiles('**/lake-manifest.json', '**/lean-toolchain', 'stage1/*.lean') }}
     - name: Configure dependency cache locations
       shell: bash
       env:
@@ -51,3 +51,9 @@ runs:
         mkdir -p "$mathlib" "$readers"
         echo "MATHLIB_CACHE_DIR=$mathlib" >> "$GITHUB_ENV"
         echo "STAGE1_STREAM_CACHE=$readers" >> "$GITHUB_ENV"
+    # The first job to finish saves the cache for all others, so it must be complete.
+    - name: Compile missing Lean helpers
+      shell: bash
+      env:
+        LEAN_VERSION: ${{ inputs.version }}
+      run: python3 .github/ci/build_helpers.py "$LEAN_VERSION"
