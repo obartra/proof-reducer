@@ -821,7 +821,7 @@ class NativePipelineTests(unittest.TestCase):
             (source/'README.md').write_text('control fixture\n');(source/'docs').mkdir()
             (source/'docs/README.md').symlink_to('../README.md')
             before=manifest(source,allow_internal_file_links=True);out=root/'out'
-            argv=[sys.executable,'-B','-m','stage1.v01','trim',str(source),
+            argv=[sys.executable,'-B','-m',V01,'trim',str(source),
                   '--target','used','--out',str(out),'--slow','--jobs','1','--max-seconds','43200']
             result=subprocess.run(argv,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)

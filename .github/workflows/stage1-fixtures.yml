@@ -318,7 +318,7 @@ jobs:
     with:
       version: '4.34.1'
       sha256: 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-434-rc2:
@@ -329,7 +329,7 @@ jobs:
     with:
       version: '4.34.0-rc2'
       sha256: 3d011041203acacf300d343a39673f7d233743397993797c941346ae9e5df1a8
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-433:
@@ -340,7 +340,7 @@ jobs:
     with:
       version: '4.33.0-rc2'
       sha256: 48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-435-rc2:
@@ -417,7 +417,7 @@ jobs:
     with:
       version: '4.34.0'
       sha256: caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-340-rc1:
@@ -428,7 +428,7 @@ jobs:
     with:
       version: '4.34.0-rc1'
       sha256: 41dc6a6ec143ece8ed4ba4c4c6978c91f21ad5cbe3c4e7728ad31b869961dc17
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-330-rc1:
@@ -439,7 +439,7 @@ jobs:
     with:
       version: '4.33.0-rc1'
       sha256: 25e7b3e18ec75a4e2529fc23194be8e3cc3183df99b553f870d8a111c7488210
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-320:
@@ -450,7 +450,7 @@ jobs:
     with:
       version: '4.32.0'
       sha256: fca846f3588724a38ad19ee40292c67cb7438d7555903372e3308eef795ba516
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-330:
@@ -461,7 +461,7 @@ jobs:
     with:
       version: '4.33.0'
       sha256: 4b3fb03c29a1e0a253fb1d11f9bae3725f19a0dc6fc09b3ea16d2c9df3349e2c
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4
 
   native-331:
@@ -472,5 +472,5 @@ jobs:
     with:
       version: '4.33.1'
       sha256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
-      parts: '[1, 2, 3]'
+      parts: '[1, 2, 3, 4]'
       jobs: 4

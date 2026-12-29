@@ -756,7 +756,7 @@ class IntegrationFixtures(unittest.TestCase):
             sys.executable, "-m", "stage1", "trim", "--project", str(source), "--targets", "proof",
             "--out", str(out), "--tier", os.environ.get("STAGE1_FIXTURE_TIER", "kernel"),
             "--max-seconds", "60",
-        ], capture_output=True, text=True, check=False)
+        ], fresh=True, capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         gate = json.loads((out / "gate.json").read_text())
         self.assertEqual(gate["tier"], os.environ.get("STAGE1_FIXTURE_TIER", "kernel"), gate)
@@ -950,7 +950,7 @@ class IntegrationFixtures(unittest.TestCase):
             "--targets", "used", "--out", str(root / "out"), "--max-seconds", "120",
             "--tier", os.environ.get("STAGE1_FIXTURE_TIER", "auto"),
             *extra,
-        ], fresh=True, capture_output=True, text=True, check=False)
+        ], capture_output=True, text=True, check=False)
         print(f"{name}: {time.monotonic()-start:.3f} s, evidence in {root}")
         self.assertFalse((original / ".lake").exists())
         self.assertTrue(all((original / name).read_text().startswith(text)

@@ -30,11 +30,13 @@ def shared(testcase=None):
 
     if FOLDER:
         scratch = tempfile.mkdtemp(prefix='stage1-checked-modules-')
+        # Without this, `--slow` and the low-level commands check each project
+        # module in a separate process, and then can't use a record.
+        batch = property(lambda adapter: True, lambda adapter, value: None)
         for change in (patch.object(checked_modules, 'find', find),
-                       # The low-level commands have no folder of their own, and
-                       # check each project module in a separate process.
+                       # The low-level commands have no folder of their own.
                        patch.object(adapter.Lean434, 'checked_folder', Path(scratch), create=True),
-                       patch.object(adapter.Lean434, 'kernel_batch', True, create=True)):
+                       patch.object(adapter.Lean434, 'kernel_batch', batch, create=True)):
             change.start()
             if testcase:
                 testcase.addCleanup(change.stop)
@@ -45,8 +47,23 @@ def is_shared(row):
     return bool(FOLDER) and 'record' in row and (Path(FOLDER)/row['record']).is_file()
 
 
+def share_with_children():
+    """`--slow` runs the low-level commands as separate processes. Share there too."""
+    from .runtime import Runner
+    run = Runner.run
+
+    def shared_run(runner, step, argv, *args, **options):
+        argv = list(argv)
+        if argv[1:4] == ['-B', '-m', 'stage1']:
+            argv[3:4] = ['stage1.shared_replay', '--stage1']
+        return run(runner, step, argv, *args, **options)
+
+    Runner.run = shared_run
+
+
 if __name__ == '__main__':
     shared()
+    share_with_children()
     if sys.argv[1:2] == ['--stage1']:
         from .__main__ import main
         del sys.argv[1]
