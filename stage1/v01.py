@@ -1572,6 +1572,9 @@ def main(argv=None):
             if pipeline:
                 try:
                     pipeline.failure = failure
+                    if failure.code not in messages.SELF_EXPLANATORY:
+                        failure.prompt = pipeline.state/'fix-prompt.md'
+                        failure.prompt.write_text(messages.agent_prompt(failure,args))
                     pipeline.save('stopped',error=str(exc),complete=False,gate_tier=None)
                     from .storage import finished_scratch
                     finished_scratch(pipeline.state,erase=getattr(args,'erase_finished_scratch',False))
@@ -1581,6 +1584,7 @@ def main(argv=None):
                         import tempfile
                         archive = Path(tempfile.mkdtemp(prefix=pipeline.state.name+'.attempt-',dir=pipeline.state.parent))
                         pipeline.state.rename(archive/'records')
+                        if failure.prompt:failure.prompt = archive/'records'/failure.prompt.name
                 except Exception as reporting:
                     print(messages.bug(reporting,'saving the report',pipeline.state).render(),file=sys.stderr)
             print(failure.render(),file=sys.stderr)
