@@ -2,6 +2,7 @@
 import copy,json,signal,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 from .dependency_audit import compare_snapshots,read_snapshot
 
 class CrashedHelperTests(unittest.TestCase):
@@ -27,6 +28,13 @@ class CrashedHelperTests(unittest.TestCase):
             self.assertEqual(programs,['sh','lean'])
             run()
             self.assertEqual(programs,['sh','lean','lean'])  # The rest of the run doesn't try it again.
+
+    def test_macos_does_not_use_compiled_helpers(self):
+        from . import native_helpers
+        helper=Path('Helper.lean')
+        with patch.dict('os.environ',STAGE1_STREAM_CACHE='/cache'), patch('platform.system',return_value='Darwin'):
+            # The adapter has no commands, so trying to compile would fail.
+            self.assertEqual(native_helpers.build(SimpleNamespace(),None,helper),['lean','--run','Helper.lean'])
 
     def test_a_failed_or_stopped_helper_does_not_run_again(self):
         from .runtime import CommandFailed

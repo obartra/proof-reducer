@@ -53,7 +53,10 @@ def interpreted(helper):
 
 def build(adapter, root, helper):
     cache = os.getenv('STAGE1_STREAM_CACHE')
-    if not cache or os.getenv('PROOF_REDUCER_INTERPRET') == '1':
+    # On macOS two of the compiled helpers crashed on bad memory addresses, for a reason
+    # not known yet. Such a program must not take part in a check, so Lean interprets them.
+    unsafe = platform.system() == 'Darwin' and os.getenv('PROOF_REDUCER_COMPILE_HELPERS') != '1'
+    if not cache or unsafe or os.getenv('PROOF_REDUCER_INTERPRET') == '1':
         return interpreted(helper)
     cached = Path(cache)/f'helper-{helper.stem}-{adapter.commit}-{platform.system()}-{platform.machine()}-{sha(helper)}'
     if works(adapter, root, cached):
