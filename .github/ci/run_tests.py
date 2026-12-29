@@ -17,6 +17,7 @@ FULL_TIER_SKIPS = {
         "test_expected_generated_inventory_cross_module_disappearance",
         "test_full_sweep_ilean_mapping_and_required_instance_restore",
         "test_generated_audit_retained_owner_changes",
+        "test_generated_audit_retry_reuses_a_stopped_warm_workspace",
         "test_module_pass_removes_unrelated_unbuilt_modules",
         "test_opt_in_probe_reuses_build_and_restores_a_required_instance",
         "test_reference_class_a_affected_batches_share_one_warm_workspace",

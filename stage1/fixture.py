@@ -358,15 +358,15 @@ class IntegrationFixtures(unittest.TestCase):
         resumed=prepare(args,Runner(mapping/'evidence',120,minimum_free=MIN_FREE))
         self.assertEqual(resumed['current'],(pruned/'result').resolve())
 
-    @unittest.skipUnless(os.getenv("STAGE1_FIXTURE_TIER") == "kernel", "sweep reuses a kernel-tier retained input")
-    def test_reference_class_a_affected_batches_share_one_warm_workspace(self):
+    def reference_batches(self):
+        """A classified three-module project, and the command that retries one of its lemmas."""
         from argparse import Namespace
         import gzip
         from .accounting import retained_commands
         from .classify import prepare
         from .fastmap import classify,validate_sample,write_classification
         from .reference_classify import run as reference_classify
-        from .runtime import atomic,manifest
+        from .runtime import atomic,manifest,sha
         root=Path(tempfile.mkdtemp(prefix='stage1-reference-batches-')).resolve()
         source=root/'input';source.mkdir()
         (source/'lean-toolchain').write_text(os.environ.get('STAGE1_FIXTURE_PIN',PIN)+'\n')
@@ -403,8 +403,29 @@ class IntegrationFixtures(unittest.TestCase):
         inventories,_=retained_commands(first,ctx['identity'],ctx['versions'])
         atomic(mapping/'sample-validation.json',validate_sample(data,inventories,size=1))
         reference_classify(args)
-        result=root/'finished'
         fingerprint=manifest(first/'work')
+        relaxed=root/'generated-relaxation-retry'
+        proposal_ids=root/'proposal-ids.json'
+        bound=json.load(gzip.open(refs/'references.json.gz','rt'))
+        one=bound['commands'][0]['command_id']
+        atomic(proposal_ids,dict(schema=1,frozen_reference_sha256=sha(refs/'references.json.gz'),command_ids=[one]))
+        argv=[sys.executable,'-m','stage1','reference-prune','--resume-verified',str(first),
+            '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--references',str(refs),
+            '--targets','proof','--out',str(relaxed),'--finish-class-a','--only-class','A',
+            '--relax-generated-family','--expected-generated-inventory','--retry-retained-a','--proposal-ids',str(proposal_ids),
+            '--a-affected-module-limit','3','--build-growth-bytes',str(256*1024**2),
+            '--max-seconds','180','--rebuild-seconds','20','--final-rebuild-seconds','20',
+            '--gate-seconds','20','--inventory-seconds','20','--max-rebuilds','4',
+            '--minimum-free-bytes',str(MIN_FREE)]
+        return root,first,refs,mapping,args,fingerprint,bound,one,proposal_ids,argv
+
+    @unittest.skipUnless(os.getenv("STAGE1_FIXTURE_TIER") == "kernel", "sweep reuses a kernel-tier retained input")
+    def test_reference_class_a_affected_batches_share_one_warm_workspace(self):
+        from .classify import prepare
+        from .runtime import atomic,manifest,sha
+        root,first,refs,mapping,args,fingerprint,bound,one,proposal_ids,argv=self.reference_batches()
+        accepted,relaxed=root/'accepted',root/'generated-relaxation-retry'
+        result=root/'finished'
         proc=fixture_run([sys.executable,'-m','stage1','reference-prune','--resume-verified',str(first),
             '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--references',str(refs),
             '--targets','proof','--out',str(result),'--finish-class-a','--only-class','A',
@@ -423,20 +444,6 @@ class IntegrationFixtures(unittest.TestCase):
         self.assertEqual(manifest(first/'work'),fingerprint)
         trials=json.loads((result/'trial-summary.json').read_text())
         self.assertEqual([t['verify'] for t in trials],[False,False,True])
-        relaxed=root/'generated-relaxation-retry'
-        from .runtime import sha
-        proposal_ids=root/'proposal-ids.json'
-        bound=json.load(gzip.open(refs/'references.json.gz','rt'))
-        one=bound['commands'][0]['command_id']
-        atomic(proposal_ids,dict(schema=1,frozen_reference_sha256=sha(refs/'references.json.gz'),command_ids=[one]))
-        argv=[sys.executable,'-m','stage1','reference-prune','--resume-verified',str(first),
-            '--accepted-run',str(accepted),'--reuse-cone-from',str(first),'--references',str(refs),
-            '--targets','proof','--out',str(relaxed),'--finish-class-a','--only-class','A',
-            '--relax-generated-family','--expected-generated-inventory','--retry-retained-a','--proposal-ids',str(proposal_ids),
-            '--a-affected-module-limit','3','--build-growth-bytes',str(256*1024**2),
-            '--max-seconds','180','--rebuild-seconds','20','--final-rebuild-seconds','20',
-            '--gate-seconds','20','--inventory-seconds','20','--max-rebuilds','4',
-            '--minimum-free-bytes',str(MIN_FREE)]
         wrong_ids=root/'wrong-proposal-ids.json'
         atomic(wrong_ids,dict(schema=1,frozen_reference_sha256='0'*64,command_ids=[one]))
         wrong=list(argv);rejected=root/'wrong-proposal-input';wrong[wrong.index('--out')+1]=str(rejected)
@@ -455,6 +462,27 @@ class IntegrationFixtures(unittest.TestCase):
         args.accepted_run=relaxed
         reloaded=prepare(args,Runner(mapping/'evidence',120,minimum_free=MIN_FREE))
         self.assertEqual(reloaded['current'],(relaxed/'result').resolve())
+        shadow=next(c['command_id'] for c in bound['commands'] if c['names']==['shadowDead'])
+        self.assertEqual(next(c['classification'] for c in bound['commands'] if c['command_id']==shadow),'C')
+        lexical_ids=root/'lexical-proposal-ids.json'
+        atomic(lexical_ids,dict(schema=1,frozen_reference_sha256=sha(refs/'references.json.gz'),command_ids=[shadow]))
+        lexical=root/'lexical-probe';probe=list(argv);probe.remove('--retry-retained-a')
+        probe[probe.index('--out')+1]=str(lexical);probe.append('--retry-lexical')
+        probe[probe.index('--proposal-ids')+1]=str(lexical_ids)
+        proc=fixture_run(probe,capture_output=True,text=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        self.assertEqual(json.loads((lexical/'reference-results.json').read_text())['removed_commands'],1)
+        self.assertTrue(json.loads((lexical/'gate.json').read_text())['passed'])
+        self.assertEqual(manifest(first/'work'),fingerprint)
+
+        self.assertNotIn('theorem leftDead',(result/'result/Left.lean').read_text())
+        self.assertNotIn('theorem rightDead',(result/'result/Right.lean').read_text())
+
+    @unittest.skipUnless(os.getenv("STAGE1_FIXTURE_TIER") == "kernel", "sweep reuses a kernel-tier retained input")
+    def test_generated_audit_retry_reuses_a_stopped_warm_workspace(self):
+        from .classify import prepare
+        from .runtime import atomic,manifest
+        root,first,refs,mapping,args,fingerprint,bound,one,proposal_ids,argv=self.reference_batches()
         audited=root/'generated-audit-retry'
         audit_argv=list(argv)
         audit_argv[audit_argv.index('--expected-generated-inventory')]='--audit-generated-inventory'
@@ -513,21 +541,6 @@ class IntegrationFixtures(unittest.TestCase):
         reload_dir=root/'warm-reload-evidence';reload_dir.mkdir()
         self.assertEqual(prepare(args,Runner(reload_dir,120,minimum_free=MIN_FREE))['current'],cache)
         self.assertEqual(manifest(first/'work'),fingerprint)
-        shadow=next(c['command_id'] for c in bound['commands'] if c['names']==['shadowDead'])
-        self.assertEqual(next(c['classification'] for c in bound['commands'] if c['command_id']==shadow),'C')
-        lexical_ids=root/'lexical-proposal-ids.json'
-        atomic(lexical_ids,dict(schema=1,frozen_reference_sha256=sha(refs/'references.json.gz'),command_ids=[shadow]))
-        lexical=root/'lexical-probe';probe=list(argv);probe.remove('--retry-retained-a')
-        probe[probe.index('--out')+1]=str(lexical);probe.append('--retry-lexical')
-        probe[probe.index('--proposal-ids')+1]=str(lexical_ids)
-        proc=fixture_run(probe,capture_output=True,text=True)
-        self.assertEqual(proc.returncode,0,proc.stderr)
-        self.assertEqual(json.loads((lexical/'reference-results.json').read_text())['removed_commands'],1)
-        self.assertTrue(json.loads((lexical/'gate.json').read_text())['passed'])
-        self.assertEqual(manifest(first/'work'),fingerprint)
-
-        self.assertNotIn('theorem leftDead',(result/'result/Left.lean').read_text())
-        self.assertNotIn('theorem rightDead',(result/'result/Right.lean').read_text())
 
     @unittest.skipUnless(os.getenv("STAGE1_FIXTURE_TIER") == "kernel", "sweep reuses a kernel-tier retained input")
     def test_full_sweep_ilean_mapping_and_required_instance_restore(self):
@@ -787,7 +800,7 @@ class IntegrationFixtures(unittest.TestCase):
         (root / "lakefile.toml").write_text(
             'name = "probe"\ndefaultTargets = ["Probe"]\n'
             '[[lean_lib]]\nname = "Probe"\nglobs = ["Probe.+"]\n')
-        base = "import Lean\ndef demo (n : Nat) : Nat := n\n"
+        base = "import Init\ndef demo (n : Nat) : Nat := n\n"
         (root / "Probe/Base.lean").write_text(base)
         for side in ("Left", "Right"):
             (root / f"Probe/{side}.lean").write_text(
@@ -822,7 +835,7 @@ class IntegrationFixtures(unittest.TestCase):
         self.assertEqual([x['key'] for x in expected['helpers']], [['demo', 'congr_simp']])
         # The allowance is frozen before editing or rebuilding any source.
         (root / 'expected-before-build.json').write_text(json.dumps(expected, sort_keys=True))
-        (root / 'Probe/Base.lean').write_text('import Lean\n')
+        (root / 'Probe/Base.lean').write_text('import Init\n')
         for side in ('Left', 'Right'):
             (root / f'Probe/{side}.lean').write_text('import Probe.Base\n')
         builds = adapter.build(root, modules)
@@ -853,7 +866,7 @@ class IntegrationFixtures(unittest.TestCase):
         (root / "lakefile.toml").write_text(
             'name = "probe"\ndefaultTargets = ["Probe"]\n'
             '[[lean_lib]]\nname = "Probe"\nglobs = ["Probe.+"]\n')
-        base = "import Lean\ndef demo (n : Nat) : Nat := n\n"
+        base = "import Init\ndef demo (n : Nat) : Nat := n\n"
         (root / "Probe/Base.lean").write_text(base)
         for side in ("Left", "Right"):
             (root / f"Probe/{side}.lean").write_text(
