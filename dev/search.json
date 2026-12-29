@@ -463,13 +463,13 @@
   },
   {
     "title": "Output",
-    "text": "A new folder for the result. It must not exist yet. Required Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone. Continue a run that stopped. Repeat the original command and add this option.",
+    "text": "A new folder for the result. It must not exist yet. Required Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone. Can’t be used with --quick Continue a run that stopped. Repeat the original command and add this option.",
     "url": "/proof-reducer/dev/reference/cli/trim/#output",
     "group": "trim"
   },
   {
     "title": "Speed and limits",
-    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 80% of the machine’s memory How much disk space to leave free, in GiB. The run stops before it uses more. Default: 5 Time limit for the whole run, in seconds. If time runs short, som",
+    "text": "Check only the result: the same statements, no new axioms, and proofs that Lean accepts. The original’s own proofs aren’t checked. Can’t be used with --slow or --only or --trim-imports or --emit-patches How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run stops if it ",
     "url": "/proof-reducer/dev/reference/cli/trim/#speed-and-limits",
     "group": "trim"
   },
@@ -481,7 +481,7 @@
   },
   {
     "title": "Rarely needed",
-    "text": "Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,000,000 (4 GB) Delete temporary build files when the run finishes. Your result and its records stay. Reuse the checked original from an earlier r",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier. Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,",
     "url": "/proof-reducer/dev/reference/cli/trim/#rarely-needed",
     "group": "trim"
   },
@@ -552,6 +552,12 @@
     "group": "trim"
   },
   {
+    "title": "--quick",
+    "text": "Check only the result: the same statements, no new axioms, and proofs that Lean accepts. The original’s own proofs aren’t checked.",
+    "url": "/proof-reducer/dev/reference/cli/trim/#quick",
+    "group": "trim"
+  },
+  {
     "title": "--jobs",
     "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory.",
     "url": "/proof-reducer/dev/reference/cli/trim/#jobs",
@@ -603,6 +609,12 @@
     "title": "--toolchain-dir",
     "text": "Use the Lean compiler in this folder. It has to match the version your project asks for.",
     "url": "/proof-reducer/dev/reference/cli/trim/#toolchain-dir",
+    "group": "trim"
+  },
+  {
+    "title": "--recheck-dependencies",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+    "url": "/proof-reducer/dev/reference/cli/trim/#recheck-dependencies",
     "group": "trim"
   },
   {
@@ -709,7 +721,7 @@
   },
   {
     "title": "Rarely needed",
-    "text": "Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,000,000 (4 GB) Delete temporary build files when the run finishes. Your result and its records stay. Reuse the checked original from an earlier r",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier. Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,",
     "url": "/proof-reducer/dev/reference/cli/report/#rarely-needed",
     "group": "report"
   },
@@ -825,6 +837,12 @@
     "title": "--toolchain-dir",
     "text": "Use the Lean compiler in this folder. It has to match the version your project asks for.",
     "url": "/proof-reducer/dev/reference/cli/report/#toolchain-dir",
+    "group": "report"
+  },
+  {
+    "title": "--recheck-dependencies",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+    "url": "/proof-reducer/dev/reference/cli/report/#recheck-dependencies",
     "group": "report"
   },
   {

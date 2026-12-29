@@ -188,7 +188,11 @@ Default: an installed compiler, or a download
 
 ## Rarely needed
 
-### Show 12 options
+### Show 13 options
+
+### --recheck-dependencies
+
+Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.
 
 ### --max-run-bytes
 

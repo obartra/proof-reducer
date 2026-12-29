@@ -245,6 +245,7 @@
         "default": null,
         "requires": [],
         "conflicts": [
+          "--quick",
           "--slow",
           "--trim-imports"
         ],
@@ -275,6 +276,7 @@
         "default": false,
         "requires": [],
         "conflicts": [
+          "--quick",
           "--merged",
           "--only",
           "--lake-update",
@@ -305,6 +307,16 @@
         ],
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --lake-update"
       },
+      "--recheck-dependencies": {
+        "description": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --recheck-dependencies"
+      },
       "--stream-threshold": {
         "description": "Projects with more modules than this are analyzed in parts to save memory.",
         "required": false,
@@ -325,11 +337,27 @@
         "default": false,
         "requires": [],
         "conflicts": [
+          "--quick",
           "--only",
           "--slow"
         ],
         "since": "0.5.1",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --trim-imports"
+      },
+      "--quick": {
+        "description": "Check only the result: the same statements, no new axioms, and proofs that Lean accepts. The original’s own proofs aren’t checked.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--slow",
+          "--only",
+          "--trim-imports",
+          "--emit-patches"
+        ],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --quick"
       },
       "--emit-patches": {
         "description": "Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.",
@@ -338,7 +366,9 @@
         "type": "path",
         "default": null,
         "requires": [],
-        "conflicts": [],
+        "conflicts": [
+          "--quick"
+        ],
         "input": "clean committed Git checkout",
         "since": "0.2.0",
         "value": "FOLDER",
@@ -698,6 +728,16 @@
           "--fast"
         ],
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --lake-update"
+      },
+      "--recheck-dependencies": {
+        "description": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --recheck-dependencies"
       },
       "--stream-threshold": {
         "description": "Projects with more modules than this are analyzed in parts to save memory.",

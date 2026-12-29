@@ -103,7 +103,7 @@ A text file of other names to keep, one full name per line. Everything they depe
 
 Remove only private declarations. Public names and all files stay.
 
-Can’t be used with [--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#slow) or [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports)
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#quick) or [--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#slow) or [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports)
 
 ## What to remove
 
@@ -127,7 +127,7 @@ Needs [--profile](https://obartra.github.io/proof-reducer/dev/reference/cli/trim
 
 Also remove imports that another import already provides. This adds a rebuild.
 
-Can’t be used with [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only) or [--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#slow)
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#quick) or [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only) or [--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#slow)
 
 ## Output
 
@@ -145,11 +145,19 @@ Required
 
 Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.
 
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#quick)
+
 ### --resume
 
 Continue a run that stopped. Repeat the original command and add this option.
 
 ## Speed and limits
+
+### --quick
+
+Check only the result: the same statements, no new axioms, and proofs that Lean accepts. The original’s own proofs aren’t checked.
+
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#slow) or [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only) or [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports) or [--emit-patches](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#emit-patches)
 
 ### --jobs
 
@@ -223,7 +231,11 @@ Default: an installed compiler, or a download
 
 ## Rarely needed
 
-### Show 9 options
+### Show 10 options
+
+### --recheck-dependencies
+
+Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.
 
 ### --max-run-bytes
 
@@ -273,7 +285,7 @@ Can’t be used with [--slow](https://obartra.github.io/proof-reducer/dev/refere
 
 Use the first version of the removal method. It takes longer.
 
-Can’t be used with [--merged](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#merged) or [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only) or [--lake-update](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#lake-update) or [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports)
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#quick) or [--merged](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#merged) or [--only](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#only) or [--lake-update](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#lake-update) or [--trim-imports](https://obartra.github.io/proof-reducer/dev/reference/cli/trim/#trim-imports)
 
 ### --no-root-analysis
 
