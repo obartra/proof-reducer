@@ -175,6 +175,15 @@ class FreshReplayTests(unittest.TestCase):
         with patch("stage1.checked_modules.inspect", return_value=found):
             return adapter.one_replay(root, ["A", "B"]), ran
 
+    def test_one_replay_is_for_projects_with_many_modules(self):
+        from .replay_budget import one_replay_is_faster
+        def pilots(*rows):
+            return [dict(wall_seconds=s, peak_rss_bytes=int(gib * 2**30)) for s, gib in rows]
+        large, small = pilots((21.31, 5.6), (9.81, 3.22)), pilots((22.7, 5.42), (21.62, 5.42))
+        self.assertTrue(one_replay_is_faster(large, 190))   # Took 2,608 s apart. The dependencies alone took 870 s.
+        self.assertFalse(one_replay_is_faster(small, 12))   # Took 299 s apart. The dependencies alone took 898 s.
+        self.assertFalse(one_replay_is_faster([], 500))
+
     def test_one_replay_covers_every_project_module(self):
         self.answer = lambda asked: asked
         with TemporaryDirectory() as folder:

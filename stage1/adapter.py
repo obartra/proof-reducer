@@ -914,7 +914,7 @@ class Lean434(Lean435):
                 decision=choose_workers(samples,measured,requested,self.runner.rss_limit_kib*1024)
             decision['requested_maximum_workers']=maximum
             decision['idle_admission']=idle_cap
-            decision['together']=one_replay_is_faster([p['replay']['wall_seconds'] for p in pilot_receipts],len(required))
+            decision['together']=one_replay_is_faster([p['replay'] for p in pilot_receipts],len(required))
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
             if decision['together'] and (rows:=self.one_replay(root,required)):
                 return {},[dict(rows[0],parallelism=decision,pilots=pilot_receipts),*rows[1:]]

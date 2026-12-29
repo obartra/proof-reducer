@@ -940,7 +940,7 @@ class NativeMergedTests(unittest.TestCase):
         for cmd in (['lake','update'], ['git','init','-q'], ['git','add','.'],
                     ['git','-c','user.name=Fixture','-c','user.email=test@example.org','commit','-qm','input']):
             subprocess.run(cmd, cwd=source, check=True)
-        start = ('import runpy; from stage1 import replay_budget; replay_budget.LOADS_PER_CHECK = 0; '
+        start = ('import runpy; from stage1 import replay_budget; replay_budget.MARGIN = 0; '
                  'runpy.run_module("stage1.v01", run_name="__main__")')
         run = subprocess.run([sys.executable,'-B','-c',start,'trim',str(source),'--target','target','--jobs','1','--out',str(out)],
                              capture_output=True, text=True)
