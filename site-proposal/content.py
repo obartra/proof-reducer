@@ -12,7 +12,7 @@ groups = {
       ("review","docs/review","Find unused declarations"),("patches","docs/patches","Prepare patches"),
       ("protect","docs/protect","Protect public names"),("imports","docs/imports","Trim imports"),
       ("configuration","docs/configuration","Resources and caching"),("trouble","docs/troubleshooting","Troubleshooting"),
-      ("ci","docs/automation","CI and agents"),("how","docs/method","How trim works")],
+      ("ci","docs/automation","CI and automation"),("how","docs/method","How trim works")],
     "Reference":[("reference","reference","Overview"),("trim","reference/cli/trim","trim"),
       ("report","reference/cli/report","report"),("split","reference/cli/split","split"),("outputs","reference/outputs","Files and directories"),
       ("fields","reference/outputs/report-json","report.json"),("exit","reference/exit-codes","Exit codes"),
@@ -56,15 +56,16 @@ SPLIT='proof-reducer split ./project --module Foo.Main'
 
 
 INTRO={
-    'trim':'Removes what your theorems don’t use and has Lean check the result. Your own project never changes.',
+    'trim':'Tries to remove code your theorems don’t use and has Lean check the result. Your own project never changes.',
     'report':'Lists what looks unused, with the file and line of each item. It removes nothing.',
-    'split':'Cuts the files that one module imports, so that a very large project becomes small enough to build. It takes seconds and builds nothing.'}
+    'split':'Looks for imports you can cut to make a large module easier to build. It takes seconds and builds nothing.'}
 # Heading, explanation, command and the part of it to point out.
 RECIPES={
     'trim':[
+        ('Get a result sooner','Lean checks the result, but not the proofs in the original project.','{} --quick','--quick'),
         ('Keep several theorems','Repeat <code>--target</code>.','{} --target Namespace.other','--target Namespace.other'),
         ('Keep other names too','List them in a text file, one per line.','{} --keep ./keep.txt','--keep ./keep.txt'),
-        ('Get patches for your own project','Use this to clean up a project that you maintain. By default, patches remove only generated families of names. Add <code>--profile extract</code> to remove everything unused.','{} --emit-patches ./patches','--emit-patches ./patches'),
+        ('Get patches for your own project','Use this to clean up a project that you maintain. By default, patches focus on groups of numbered names. Add <code>--profile extract</code> to consider other unused declarations too.','{} --emit-patches ./patches','--emit-patches ./patches'),
         ('Leave public names alone','Remove only private declarations.','{} --only internal','--only internal'),
         ('Remove unneeded imports as well','This adds a rebuild.','{} --trim-imports','--trim-imports'),
         ('Continue a run that stopped','Repeat the same command and add <code>--resume</code>.','{} --resume','--resume'),
@@ -77,7 +78,7 @@ RECIPES={
     'split':[
         ('Save the change as a patch','Apply it with <code>git apply</code>, then build the module as usual. '+'Lean checks the proof when you build it.','{} --patch ./split.patch','--patch ./split.patch')]}
 AFTER={
-    'trim':'When it prints <strong>kernel tier passed</strong>, open the new folder. It’s an ordinary Lake project. Keep the <code>.proof-reducer</code> folder beside it, because the result depends on it.',
+    'trim':'<strong>kernel tier passed</strong> means Lean rechecked the proofs and the tool confirmed that the target statements match. Open <code>./trimmed</code> to see the Lake project. Deleting <code>./trimmed.proof-reducer</code> breaks that link.',
     'report':'Open <code>report.md</code> in the new folder. These are suggestions. Only <code>trim</code> checks that the theorems still hold without them.',
     'split':'It prints how many files the module imports now and how many it would import after the change.'}
 
@@ -115,7 +116,8 @@ def command_page(cmd,options):
     base={'trim':b.trim,'report':b.report,'split':SPLIT}[cmd]
     parts=[('usage','Start here',b.code(base)+p(AFTER[cmd]))]
     if cmd=='split':parts[0]=('usage','Start here',b.code(base)+p(AFTER[cmd]+' '+a('large','Read the full guide.')))
-    recipes=''.join('<div class="recipe"><h3>'+title+'</h3>'+(p(text) if text else '')+example(line.format(base),point)+'</div>' for title,text,line,point in RECIPES[cmd])
+    recipes=''.join('<div class="recipe"><h3>'+title+'</h3>'+(p(text) if text else '')+example(line.format(base),point)+'</div>' for title,text,line,point in RECIPES[cmd]
+                    if point.split()[0] in options)
     parts.append(('tasks','Common tasks','<div class="recipes">'+recipes+'</div>'))
     listed=set()
     groups_here=GROUPS if cmd!='split' else [('Options',list(options))]
@@ -142,18 +144,26 @@ def make(spec,samples,base,version):
             scope='Target export' if [int(n) for n in pin.split('-')[0].split('.')]>=[4,35] else 'Root modules'
             rows.append([b.link(b.REPO+'/blob/main/stage1/adapter.py',pin),
                          'Candidate' if '-rc' in pin else 'Stable',scope,'None listed'])
-        label='Supported compiler pins'
+        label='Supported Lean versions'
         headings=['Lean','Channel','Stock replay','Comparator test']
         out['pins']=out['pins'].replace(b.table(label,headings,b.pin_rows),
                                          b.table(label,headings,rows))
         out['limits']=out['limits'].replace(b.pin_list,', '.join(spec['lean_versions']))
-    out['docs']=out['docs'].replace('See what could be removed','Optional review').replace('Build the reduced project','Build the reduced project').replace('Use the same theorem name as above.', 'You can run trim directly. Replace the path and target with your own.')
+        out['docs']=out['docs'].replace(b.link(b.REPO+'/releases/tag/v'+b.version,'v'+b.version),
+                                         b.link(b.REPO+'/tree/main','the development version'))
+        if '--quick' in spec['commands']['trim']:
+            out['how'] += p('With <code>--quick</code>, Lean checks the reduced proofs but skips checking the original proofs. Use the default run if you need both checked.')
+        if '--quiet' in spec['commands']['trim']:
+            out['how'] += p('Removing code can also remove a hidden helper that Lean made for something else. Then <code>trim</code> puts that code back and builds again. Files with nothing left in them go too.')
+        if '--recheck-dependencies' in spec['commands']['trim']:
+            out['pins']=out['pins'].replace(b.fresh_scope,
+                'Lean checks each project module and can reuse a fresh check of unchanged imports. Use <code>--recheck-dependencies</code> to check those imports again.')
     for key in list(out):
         out[key]=out[key].replace('commands.html','reference.html')
     figure=b.template('figure').strip()
     hero=f'''<div class="hero"><div><div class="tag">Lean 4 &nbsp; {a('changelog',version)}</div>
     <h1>Trim a<br><span>Lean project</span></h1>
-    <p class="lead">Name the theorems you want to keep, and remove the code they don’t use. You get a smaller project, or patches for your own. Lean checks the result.</p>
+    <p class="lead">Choose the theorems you want to keep. <code>trim</code> tries removing code they don’t need. Lean checks the result before you get a separate project or patches.</p>
     <div class="actions"><a class="btn" href="docs.html">Quickstart →</a>{a('reference','CLI reference')}</div></div>{figure}</div>'''
     jobs=[('Get a smaller project that keeps your theorems','trim','extract'),('See what looks unused','report','review'),
           ('Make a very large project small enough to build','split','large'),
@@ -165,22 +175,25 @@ def make(spec,samples,base,version):
         ('Files',*[f'{n:,}' for n in best['files']]),('Lines of code',*[f'{n:,}' for n in best['lines']])])
     out['index']=hero+f'''
     <section id="workflows" class="split"><div><h2>What you can do</h2>
-    {b.code(b.trim)}<p>The result goes in a new folder. Your own project never changes.</p></div><div class="tasks">{tasks}</div></section>
+    {b.code(b.trim)}<p>Use a trusted project. Lake can run its code. Replace the path and theorem name. Your checkout stays unchanged.</p></div><div class="tasks">{tasks}</div></section>
     <section id="results" class="split"><div><h2>What it saves</h2>{a('benchmarks','More results →')}</div>
-    <div>{table}<p>One theorem taken out of a library of more than 200,000 files. The first column counts only the files that the theorem imports.</p></div></section>
+    <div>{table}<p>For this theorem, <code>split</code> first reduced the number of imported files. Then <code>trim</code> removed more code. The file counts show the effect of <code>split</code>. The line counts cover both steps.</p></div></section>
     <section id="checks" class="split"><div><h2>What Lean checks</h2>{a('verify','Verify a result →')}</div>
     <div><p>When <code>trim</code> succeeds, the smaller project builds, Lean’s kernel has checked its proofs again, and your theorems say exactly what they did before with no new axioms.</p>
-    <p>It only deletes code, so proofs stay as they were. Some unused code can remain. If other projects use yours, list the names they need in a keep file.</p>
+    <p>The result may still contain unused code. Projects that import yours may need names that were removed. {a('protect','Protect those names')} and test those projects separately.</p>
     {a('guarantees','Exact checks')} · {a('limits','Limits and trust')}</div></section>
     <section id="requirements" class="split"><div><h2>Before you run</h2>{a('docs','Install proof-reducer →')}</div>
     <div><p>macOS or Linux, Python 3.11+, Git, curl and tar with zstd. {a('pins','Check your Lean version')}.</p>
     <p>A small project takes minutes and a large one takes hours. Keep at least 15 GB of disk space free, and more for a large project. You can {a('trim','limit the cores and memory','#speed-and-limits')} it uses.</p>
     <p>Building a Lean project can run its code, so only use projects you trust.</p></div></section>'''
-    out['extract']=workflow('Extract a proof','Pass one or more fully qualified theorem names. Each target adds its dependencies to the result.',
-        b.trim.replace(' --out',' --target Namespace.other --out'),
-        'Replace the path and names. Omit the second target for a single theorem. For a monorepo, add <code>--subdir lean</code> if the package is under <code>lean/</code>.',
-        'Look for <code>kernel tier passed</code>. Inspect <code>./trimmed.proof-reducer/report.json</code>. Keep the state directory and the output symlink together.',
-        'To share the project, copy the files behind the symlink to a clean directory and build there. '+a('verify','Check a submission.'))
+    out['extract']=page('Extract a proof','Choose every theorem you want to keep before you run the command. The tool also keeps what those theorems depend on.',[
+        ('targets','Which results should I keep?',p(
+            'List every result the project claims. Read the README and the paper, then match each claim to a declaration in the statement files. A theorem can be an important result even if no other proof uses it.')+p(
+            'In one project, choosing only theorems named <code>paper_...</code> made 46 of 109 files look unnecessary. When we included every result listed in the project’s notes, all 109 files were needed.')+p(
+            'Repeat <code>--target</code> for each result or pass <code>--target ./comparator.json</code> if that file lists them all. Use '+a('protect','a keep file')+' for other names that callers need.')),
+        ('run','Run',p('Replace the path and names. Omit the second target for a single theorem. For a monorepo, add <code>--subdir lean</code> if the package is under <code>lean/</code>.')+b.code(b.trim.replace(' --out',' --target Namespace.other --out'))),
+        ('check','Check the result',p('<code>kernel tier passed</code> means Lean rechecked the proofs and the tool confirmed the target statements match. Check the <code>target</code> list in <code>./trimmed.proof-reducer/report.json</code> for missing results. The same folder holds the project that <code>./trimmed</code> links to. Deleting it removes the project.')),
+        ('next','Share the project',p('Copy the files that the link points to into a clean directory and build there. '+a('verify','Check a submission.')))])
     out['large']=page('Split a large project','Some proofs need a lot of memory only because they import files they barely use. <code>split</code> cuts those imports before the first build.',[
         ('preview','See the savings',b.code(SPLIT)+p('The command reads source text, so it takes seconds and builds nothing. <code>--module</code> is the module that holds the theorem you want.')),
         ('apply','Apply the patch',b.code(SPLIT+' --patch ./split.patch')+p('Then run these from the root of the Git repository. If the Lake project is in a subdirectory, run <code>lake build</code> there.')+
@@ -192,19 +205,19 @@ def make(spec,samples,base,version):
          p('The smaller four exponentials version built in 23 minutes on a 2-core machine with 8 GB of memory. The largest process used 2.9 GiB. '+b.link(b.REPO+'/blob/main/docs/SPLIT.md','Details'))),
         ('limits','Limits',p('Most projects have no files of this kind, and for those the command changes nothing. In openai/math it cut more than 20% of the files for 5 of 226 larger proofs. It reports names that it couldn’t find, and you may need to add an import by hand. One large file that your proof uses will stay.'))])
     out['review']=workflow('Find unused declarations','Start with a report if you want to inspect candidates before changing any files.',b.report,
-        'A full report builds the baseline. Add <code>--fast</code> only after building the local checkout. Fast mode trusts existing compiled data.',
-        'Open <code>review/report.md</code> for names and source spans. Use <code>review/report.json</code> for automation. A candidate may still be needed by elaboration.',
+        'A regular report builds and checks your original project. Add <code>--fast</code> only after building the local checkout. Fast mode trusts existing compiled data.',
+        'Open <code>review/report.md</code> for names and source spans. Use <code>review/report.json</code> for automation. Lean may still need a name to understand notation or infer a type.',
         a('patches','Test deletions in patch mode')+' or '+a('protect','restrict the search to private commands.'))
     out['patches']=workflow('Prepare patches','Keep the original Lake configuration and package layout.',b.trim+' --emit-patches ./patches',
         'Start from a clean, committed checkout. Add a keep file if clients depend on other public declarations.',
-        'The complete series is applied to a private checkout and checked. A subset requires a fresh check. Review the diff and test downstream consumers before merging.',
+        'The complete series is applied to a private checkout and checked. A subset requires a fresh check. Read the changes and test projects that import yours before merging.',
         'Share the actual patch files behind the link. '+a('nf','See an example with 10,874 removals.'))
     if '--include' in spec['commands']['trim']:
         out['patches'] += b.code(b.report+' --profile cleanup') + b.code(b.trim+' --emit-patches ./patches --include Namespace.helper')
         out['patches'] += p('Patch output defaults to <code>cleanup</code>. Preview it with <code>report --profile cleanup</code>. '
             'Cleanup considers unused names in families of at least 20 project declarations with the same pattern after replacing runs of digits. '
-            'Cleanup sets aside names whose last component contains a statement word such as theorem, lemma or claim, and names with at most two letters. This is a naming pattern, not proof that code was generated, so skim each patch before applying it. Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
-            'Use <code>--trim-imports</code> to check imports even when cleanup selects no declarations. Import changes must pass the full gate. If neither check finds a change, cleanup writes only a report.')
+            'Cleanup sets aside names whose last component contains a statement word such as theorem, lemma or claim, and names with at most two letters. A handwritten name can match this pattern too. Review each patch before applying it. Use <code>--include</code> with an exact name or module for other choices, or <code>--profile extract</code> for all eligible declarations. '
+            'Use <code>--trim-imports</code> to check imports even when cleanup selects no declarations. Import changes must pass the final checks. If neither check finds a change, cleanup writes only a report.')
         out['review'] += p('Reports default to <code>extract</code>. Full names can appear in prose. Short declaration names and unique module suffixes need backticks. Cleanup leaves documented declarations and modules for review. Extract uses mentions as labels only.')
         out['review'] += p('Commit <code>.proof-reducer-keep</code> at the project root to protect names across runs. These entries combine with <code>--keep</code> and override includes.')
     out['protect']=workflow('Protect public names','Use a keep file for named entry points, or limit changes to private commands.',
@@ -212,23 +225,51 @@ def make(spec,samples,base,version):
         'The listed names and their compiled dependencies are protected. For a wider restriction, replace the keep option with <code>--only internal</code>. This preserves public commands and the module layout.',
         a('limits','Review what the checks cover')+' and build dependent packages separately.')
     out['imports']=workflow('Trim imports','Check direct imports after selecting declarations.',b.trim+' --trim-imports',
-        'Use the default planner. This option conflicts with <code>--slow</code> and <code>--only internal</code>.',
-        'Inspect <code>import_trimming</code> in the run report. The extra rebuild checks import order. The counts cover retained project files and exclude generated entry points.',
+        'You can’t combine this option with <code>--slow</code> or <code>--only internal</code>.',
+        'Read <code>import_trimming</code> in the report to see which imports changed. The extra rebuild checks import order. The counts cover retained project files and exclude generated entry points.',
         a('trim','Option details','#trim-imports')+' · '+a('patches','Combine with patch mode'))
-    out['trouble']=page('Troubleshooting','Check stderr first. A failure before initialization may leave no report.',[
-        ('resume','Resume an interrupted run',p('Keep the sibling state directory and checkpoint.json. Use the original command and version with the same arguments and output path, even if the symlink is missing.')+b.code(b.trim+' --resume')),
-        ('out','Output already exists',p('If you are starting a different run, choose a new --out and a fresh patch path. Do not overwrite the original evidence.')),
-        ('compiled','Missing compiled targets',p('Run lake build on a trusted local checkout before report --fast. For Git URLs, use a full report.')),
-        ('disk','Disk or memory limit',p('If the original project is too large to build, try '+a('large','split')+' first. Check free space on both volumes. Other writers count toward the free-space budget. If a run needs too much memory, use a lower <code>--jobs</code>. ' +a('configuration','Review budgets.'))),
-        ('pin','Unsupported Lean version',p('Compare lean-toolchain with the '+a('pins','supported pins')+'. Changing the pin changes the input you are checking.')),
-        ('empty','No removals',p('Inspect the time budget, protected declarations and restored edits. An empty diff does not establish minimality.'))])
+    out['trouble']=page('Troubleshooting','Start with the message in your terminal. If it names a log file, open that file for the first error. A run that stops early may have no report.',[
+        ('build','My project won’t build',p('If you see <code>build-modules failed, see</code> followed by a path, open that log. For a project you trust, run <code>lake build</code> in the original project with its own Lean version. Lake can run project code. Fix the first error there before trying again. If the original builds, compare the failing module and dependency versions in the log.')),
+        ('target','Cannot find my theorem',p('<code>Cannot find Namespace.main in the project. Use its full name, including the namespace</code> means the name didn’t resolve. Replace the example with your theorem’s '+a('docs','full name','#find-the-name-lean-uses')+'. Check that the project path points to the right Lake package.')),
+        ('sorry','My theorem uses sorry',p('If <code>forbidden axioms on</code> lists <code>sorryAx</code>, the proof depends on an unfinished proof. In Lean, run <code>#print axioms Namespace.main</code> with your theorem’s name. Check the lemmas it uses too. Complete the missing proof before retrying.')),
+        ('slow','The run seems stuck',p('A build or a proof check can take a long time. Look at the latest log for progress. A failed group of deletions can trigger several smaller builds. See '+a('how','what happens during a run')+' and check your '+a('configuration','time limits','#time-memory-and-disk')+'.')),
+        ('memory','Lean stopped for lack of memory',p('If the message says <code>GiB aggregate RSS exceeded</code> or <code>GiB aggregate memory footprint exceeded</code>, fewer simultaneous jobs can help. Resume with <code>--jobs 1</code>. If the original project is too large to build, try '+a('large','split')+'.')),
+        ('download','A download failed',p('For <code>git-clone failed, see</code>, check the URL and your access to the repository. For <code>download-toolchain failed, see</code>, check the network error in the log before retrying. If you see <code>Lean archive SHA-256 mismatch</code>, don’t use the archive. Check the download source and retry with a fresh output path.')),
+        ('rejected','The final checks rejected the result',p('<code>Final result has no passing mandatory kernel gate</code> means the tool couldn’t confirm the result. Don’t share it as checked. Read <code>error</code> in the run’s <code>report.json</code> and the last failed log. Keep the original project and report the failure with the target name and Lean version. Remove private details first.')),
+        ('resume','Resume an interrupted run',p('Keep the folder beside the output. It holds <code>checkpoint.json</code>, which records where to continue. If you see <code>--resume requires the original checkpoint</code>, restore that folder or start again with a fresh output path. For the Quickstart example with your own project, use the same version and repeat the original command with <code>--resume</code>, even if the output link hasn’t appeared.')+b.code(b.trim+' --resume')),
+        ('out','Output already exists',p('If you see <code>--out must not exist</code> or <code>run state exists</code>, resume the previous run or choose an unused <code>--out</code> path. For patches, choose a fresh patch path too.')),
+        ('compiled','Missing compiled targets',p('<code>report --fast requires a locally compiled project</code> means you need to run <code>lake build</code> first in a trusted checkout. For Git URLs, omit <code>--fast</code>.')),
+        ('disk','Not enough disk space',p('For <code>insufficient free working space at</code>, free space on the drive named in the message. Check the cache drive too. Other programs can use up space during a run. For <code>run workspace allocation cap reached</code>, check '+a('configuration','your disk limits','#time-memory-and-disk')+'.')),
+        ('pin','Unsupported Lean toolchain',p('Compare <code>lean-toolchain</code> with the '+a('pins','supported Lean versions')+'. A release candidate and a final release are different. If you upgrade Lean, rebuild and check the original project with that version first.')),
+        ('empty','Nothing was removed',p('Check the report for names you protected, changes the tool had to undo and time limits. Some unused code may remain even if the tool found no safe changes.'))])
+    if '--quiet' in spec['commands']['trim']:
+        out['trouble']=page('Troubleshooting','Every error says what went wrong and what to do next. Search this page for the first line of yours.',[
+            ('agent','Ask a coding agent to fix it',p('Most errors end with a short prompt. Copy the whole message, from <code>proof-reducer:</code> to the end, and paste it into a coding agent. It works in a web chat too, because the message includes the error and your command.')+
+             p('The prompt tells the agent not to change your theorems or use <code>sorry</code>, and to show you any bug report before you post it. The message contains your paths, so read it before you share it.')),
+            ('build','Your project doesn’t build, so nothing was trimmed',p('The message shows Lean’s first error. Run <code>lake build</code> in the original project and fix it there. If the project builds on its own, compare its Lean version and dependencies with the ones in the log.')),
+            ('target','Cannot find my theorem',p('<code>Cannot find Namespace.main in the project.</code> Use the '+a('docs','full name','#find-the-name-lean-uses')+'. If a similar name exists, the message suggests it. Check that the project path points to the right Lake package.')),
+            ('sorry','A requested proof depends on sorry',p('A proof that your theorem uses is unfinished. In Lean, run <code>#print axioms Namespace.main</code> with your theorem’s name. Check the lemmas it uses too. Complete the missing proof, then start a new run.')),
+            ('slow','The run seems stuck',p('The run prints each step as it starts. A build or a proof check can take a long time, and after a minute without news it prints <code>Still working</code>. Use <code>--quiet</code> to hide these lines. A failed group of deletions can trigger several smaller builds. See '+a('how','what happens during a run')+' and your '+a('configuration','time limits','#time-memory-and-disk')+'.')),
+            ('memory','The run ran out of memory',p('Use a smaller <code>--jobs</code>, or a larger <code>--memory-gib</code> if the machine has more to give. If you see <code>The system stopped the build</code>, other programs may have needed the memory. If the original project is too large to build, try '+a('large','split')+'.')),
+            ('time','There isn’t enough time left',p('The tool stops early if the final checks wouldn’t fit in the time limit. Start again with a larger <code>--max-seconds</code>. If the message names <code>--baseline-seconds</code>, raise that too.')),
+            ('download','A download failed',p('Check your connection, the address and your access to the repository. If you see <code>Lean archive SHA-256 mismatch</code>, don’t use the archive. Check the download source and start a new run.')),
+            ('rejected','The trimmed project failed a final check',p('Your project is unchanged and no result was published. This is usually a problem in proof-reducer. '+b.link(b.REPO+'/issues','Report it')+' with the target name, the Lean version and the failed check. Remove private details first.')),
+            ('bug','This looks like a bug in proof-reducer',p('Please '+b.link(b.REPO+'/issues','report it')+'. The log has the details. Check it for private paths before you share it.')),
+            ('resume','Resume an interrupted run',p('Repeat the same command with <code>--resume</code>. Keep the folder beside the output, because it records where to continue. If the project changed since then, start a new run. The message gives you the command.')+b.code(b.trim+' --resume')),
+            ('out','This output path already has files',p('Use the command in the message. It continues the previous run if that’s possible, or starts a new one in an unused folder. For patches, choose a fresh patch path too.')),
+            ('compiled','The compiled project is unavailable',p('<code>report --fast</code> reads a finished build. Run <code>lake build</code> in the project first, or omit <code>--fast</code>.')),
+            ('disk','The run needs more available disk space',p('The message shows how much is free. Check the drive with the output and the one with the cache. Other programs can use up space during a run. If you see <code>The run reached its disk usage limit</code>, raise <code>--max-run-bytes</code>.')),
+            ('pin','Lean isn’t supported',p('Compare <code>lean-toolchain</code> with the '+a('pins','supported Lean versions')+'. The message names the closest one. A release candidate and a final release are different. If you upgrade Lean, build the original project with that version first.')),
+            ('empty','Nothing was removed',p('Check the report for names you protected, changes the tool had to undo and time limits. Some unused code may remain even if the tool found no safe changes.'))])
     if '--lake-update' in spec['commands']['trim']:
-        out['trouble'] += '<section id="dependency-setup"><div><h2>Imports missing from a patched dependency</h2>'+p('A project can patch its dependencies in a hook that runs only with <code>lake update</code>. A fresh copy then misses those changes, and the baseline fails with errors such as unknown module prefix or bad import. Add <code>--lake-update</code> to a new run.')+b.code(b.trim+' --lake-update')+p('Locked revisions and project files must stay the same. The final checks require identical dependency changes.')+'</div></section>'
+        out['trouble'] += '<section id="dependency-setup"><div><h2>Imports missing from a patched dependency</h2>'+p('A project can patch its dependencies in a hook that runs only with <code>lake update</code>. A fresh copy then misses those changes, and the original project fails to build with errors such as unknown module prefix or bad import. Add <code>--lake-update</code> to a new run.')+b.code(b.trim+' --lake-update')+p('Locked revisions and project files must stay the same. The final checks require identical dependency changes.')+'</div></section>'
     out['project']=page('Project','proof-reducer is an open-source Lean 4 tool by Oscar Bartra.',[
         ('cite','Citation',p('Name the version you used. '+b.cite('Citation metadata','CITATION.cff'))),
-        ('contribute','Contributing',p('Include the tool version, compiler pin, target, minimal reproducer and relevant error. Redact local paths and private inputs. '+b.link(b.REPO+'/issues','Open an issue')+' · '+b.link(b.REPO+'/pulls','Pull requests'))),
+        ('contribute','Contributing',p('Include the tool version, Lean version, target, minimal reproducer and relevant error. Redact local paths and private inputs. '+b.link(b.REPO+'/issues','Open an issue')+' · '+b.link(b.REPO+'/pulls','Pull requests'))),
         ('license','License',p(b.cite('Apache 2.0','LICENSE')+' · '+b.link(b.REPO+'/blob/main/NOTICE','Attributions')))])
     out.update(reference_pages(spec,samples,base))
+    if '--quiet' in spec['commands']['trim']:
+        out['exit']=out['exit'].replace('look for <code>error</code>.','<code>error_code</code> and <code>error_hint</code> say what went wrong and what to try. <code>error_prompt</code> is a '+a('trouble','prompt for a coding agent','#agent')+'.')
     NF_LIST=r"""<ul style="overflow-wrap:anywhere">
 <li><code>LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP</code></li>
 <li><code>NFChoice.Foundation.NFStandard.NF_proves_not_WPP</code></li>
@@ -302,18 +343,18 @@ def benchmarks():
 def choose():
     strip=b.link('https://github.com/eth-sri/lean-strip','lean-strip')
     rows=[
-        ('Your project has a Comparator configuration',strip+'. It’s been tested on far more projects and works with more Lean versions.'),
-        ('Your project doesn’t have one',a('extract','proof-reducer trim')+'. You only need the theorem’s name.'),
+        ('You want to edit in place with a backup and use Comparator',strip+'. It’s been tested on far more projects and works with more Lean versions.'),
+        ('You want a separate project',a('extract','proof-reducer trim')+'. Give theorem names or a Comparator file.'),
         ('Your project is too large to build',a('large','proof-reducer split')+'. The other tools have to build it first.'),
         ('You maintain the project and want patches to review',a('patches','proof-reducer trim --emit-patches')),
         ('You want to choose which other names stay',a('protect','proof-reducer trim --keep')),
         ('You want a quick look at one file','<code>#show_unused</code>, which comes with Mathlib'),
         ('You need one of OpenAI’s results','First see if '+b.link('https://github.com/b-mehta/OpenAIproofs','OpenAIproofs')+' has it. It holds smaller versions of the Riemann hypothesis, Schanuel, Beal, Fermat’s Last Theorem, abc and Vojta.')]
-    return page('Choose a tool','Several tools remove unused Lean code. Pick the one that fits your project.',[
+    return page('Choose a tool','Both lean-strip and <code>trim</code> read Comparator files. Choose based on where you want the changes and how you want to check them.',[
         ('which','Which one to use','<table class="choose" aria-label="Which tool to use"><thead><tr><th scope="col">If</th><th scope="col">Use</th></tr></thead><tbody>'+
          ''.join(f'<tr><th scope="row">{x}</th><td>{y}</td></tr>' for x,y in rows)+'</tbody></table>'),
         ('lean-strip','lean-strip',p('This is the closest tool to <code>trim</code>. It removes what a project’s main theorems don’t need, then has '+b.link('https://github.com/leanprover/comparator','Comparator')+' check the result. Its authors ran it on '+b.link('https://github.com/eth-sri/lean-strip/blob/main/RESULTS.md','739 published results')+'. Comparator accepted 735, and the other 4 had nothing to remove. Overall it removed 36% of the code.')+
-         p('It reads the theorems from a Comparator configuration and edits the project in place, with a backup. <code>trim</code> takes theorem names on the command line and writes a separate copy or patches.')),
+         p('It reads the theorems from a Comparator configuration and edits the project in place, with a backup. <code>trim</code> accepts <code>--target ./comparator.json</code> or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator.')),
         ('unused','Tools for unused code in general',p(b.link('https://leanprover-community.github.io/mathlib4_docs/Batteries/Tactic/ShowUnused.html','#show_unused')+' lists what the current file doesn’t use. '+b.link('https://github.com/gmntl/leaner','leaner')+' looks through a whole project and can delete what it finds.'))])
 
 
@@ -326,26 +367,26 @@ def reference_pages(spec,samples,base):
         ('report','report',b.code(b.report)+p(a('report','Common tasks and options'))),
         ('split','split',b.code(SPLIT)+p(a('split','Common tasks and options'))),
         ('scripts','For scripts and CI',p(' · '.join(a(k,labels[k]) for k in ['exit','outputs','fields','machine','ci'])))])
-    out['outputs']=page('Files and directories','Choose a new output path. Preserve its sibling state directory when moving or resuming a run.',[
-        ('trim','trim --out ./trimmed',p('<code>./trimmed</code> points into <code>./trimmed.proof-reducer/</code>. The sibling directory holds checkpoint.json, report.md, report.json and provenance-map.json. It can contain private inputs, caches and absolute paths.')),
-        ('report','report --out ./review',p('Read <code>./review/report.json</code> for candidate details or <code>./review/report.md</code> for the human-readable list. The internal state receipt may lack these review fields.')),
+    out['outputs']=page('Files and directories','Choose a fresh output path. The folder beside it holds the files you need to resume the run.',[
+        ('trim','trim --out ./trimmed',p('<code>./trimmed</code> points into <code>./trimmed.proof-reducer/</code>. Deleting that folder breaks the link. It holds checkpoint.json, report.md, report.json and provenance-map.json. It can contain private inputs, caches and absolute paths.')),
+        ('report','report --out ./review',p('Read <code>./review/report.json</code> for candidate details or <code>./review/report.md</code> for the human-readable list. The copy kept for resuming the run may omit these details.')),
         ('patches','--emit-patches ./patches',p('The patch path links into run state. Distribute the patch files and summary together. Check the complete series against the original commit.')),
         ('share','Publishing',p('Copy the reduced project behind its link and rebuild it in isolation. Inspect records before sharing. '+a('fields','Report field reference')+' · '+a('trouble','Resume a run','#resume')))])
-    out['exit']=page('Exit codes','Interpret the process result together with the requested command and its receipt.',[
-        ('success','0 · Completed',p('For trim, check the target list, status, completion and gate tier in the fresh receipt. For report, success means the candidate list was written.')),
-        ('failure','1 · Run failure',p('Handled build, resource and validation failures print details on stderr. If the pipeline initialized, inspect the stopped receipt.')),
+    out['exit']=page('Exit codes','Check the exit code and the report from the same run.',[
+        ('success','0 · Completed',p('For <code>trim</code>, check the target list and confirm that <code>complete</code> is true, <code>status</code> is <code>done</code> and <code>gate_tier</code> is <code>kernel</code>. For report, success means the candidate list was written.')),
+        ('failure','1 · Run failure',p('Read the error in the terminal. If the run wrote <code>report.json</code>, look for <code>error</code>.')),
         ('usage','2 · Invalid invocation',p('Check required arguments, numeric ranges and conflicting flags. '+a('reference','Review command syntax.'))),
-        ('unknown','Other termination',p('Treat any other exit, signal, missing receipt or malformed JSON as unknown. Never reuse an earlier success.'))])
-    out['fields']=page('report.json','Schema 1 · Use the receipt for the requested mode. The examples below show selected fields from synthetic runs.',[
-        ('examples','Example receipts', ''.join(p(b.link(base+'schemas/'+k+'.json',k+' schema'))+b.code(json.dumps(row,indent=2),'JSON · '+k) for k,row in samples.items()))]+[
+        ('unknown','Other termination',p('Treat any other exit, signal, missing report or malformed JSON as unknown. Never reuse an earlier success.'))])
+    out['fields']=page('report.json','Schema 1 · Use the report for the command you ran. The examples below show selected fields from synthetic runs.',[
+        ('examples','Example reports', ''.join(p(b.link(base+'schemas/'+k+'.json',k+' schema'))+b.code(json.dumps(row,indent=2),'JSON · '+k) for k,row in samples.items()))]+[
         (k,k,'<div class="meta">'+t.replace(' ',' or ')+'</div>'+p(desc)) for k,(t,desc) in FIELDS.items()])
     out['machine']=page('Machine-readable docs','Fetch a versioned manifest for reproducible integrations. Each page also has a Markdown sibling at index.md.',[
         ('discovery','Discovery',p(' · '.join(b.link(base+x,x) for x in ['llms.txt','llms-full.txt','versions.json','sitemap.xml']))),
         ('interface','CLI metadata',p(b.link(base+'cli.json','cli.json')+' lists supported options by command, effective defaults, types, requirements, conflicts and examples. '+b.link(base+'examples.json','examples.json')+' contains invocations checked by the parser.')),
         ('schemas','JSON Schema',p(' · '.join(b.link(base+'schemas/'+k+'.json',k) for k in samples))+p('These schemas validate the core fields of schema 1. Additional fields are allowed. Passing validation alone proves nothing about the input or the proof. '+a('fields','Field definitions.')))])
-    out['ci']=page('CI and agents','Pin the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.',[
-        ('plan','Choose a mode',p('Use '+a('machine','cli.json','#interface')+' for the argument contract. A fast report needs fresh compiled input. Use trim when acceptance matters. Reserve disk space and choose a new destination for each job.')),
-        ('check','Check a trim receipt',p('Example for a fresh checkout. Replace the path and target in both commands. Require a zero exit and a matching receipt. This checks local job status only.')+b.code(b.trim+""" &&
+    out['ci']=page('CI and automation','Match the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.',[
+        ('plan','Choose a mode',p('Use '+a('machine','cli.json','#interface')+' for the argument contract. Use <code>report --fast</code> only if the compiled files are up to date. Run <code>trim</code> to check the reduced project. Reserve disk space and choose a new destination for each job.')),
+        ('check','Check a trim report',p('Example for a fresh checkout. Replace the path and target in both commands. Require a zero exit and a matching report. This checks local job status only.')+b.code(b.trim+""" &&
 python3 - <<'PYTHON'
 import json
 from pathlib import Path
@@ -355,6 +396,6 @@ ok = (r.get("schema") == 1 and r.get("complete") is True
       and r.get("status") == "done" and r.get("gate_tier") == "kernel")
 raise SystemExit(0 if ok else 1)
 PYTHON""")),
-        ('handling','Handle partial output',p('Fail closed on missing files, unknown schema revisions and incomplete runs. Preserve stderr and the checkpoint. Never execute commands drawn from untrusted reports. '+a('exit','Exit codes')+' · '+a('trouble','Resume safely'))),
-        ('trust','Review external work',p('A JSON receipt is a claim by its producer. '+a('verify','Verify submissions independently.')))])
+        ('handling','Handle partial output',p('Stop the job if files are missing, the report format is unfamiliar or the run is incomplete. Save the terminal errors and checkpoint. Never execute commands drawn from untrusted reports. '+a('exit','Exit codes')+' · '+a('trouble','Resume safely'))),
+        ('trust','Review external work',p('Anyone can edit a JSON report. '+a('verify','Verify submissions independently.')))])
     return out

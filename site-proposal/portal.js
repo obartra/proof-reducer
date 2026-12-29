@@ -60,7 +60,7 @@
   function rank(row,q) {
     const name = row.title.toLowerCase(), text = row.text.toLowerCase()
     const title = name.replace(/^--/,'')
-    const aliases = {'--resume':'--resume','permission denied':'disk or memory limit','disk space':'disk or memory limit','out of space':'disk or memory limit','resume':'resume an interrupted run','report.json':'report.json','exit code':'exit codes','out must not exist':'output already exists','unsupported compiler':'unsupported lean version','unused declarations':'find unused declarations','--out must not exist':'output already exists','missing compiled targets':'missing compiled targets','agent':'ci and agents'}
+    const aliases = {'--resume':'--resume','permission denied':'not enough disk space','disk space':'not enough disk space','out of space':'not enough disk space','resume':'resume an interrupted run','report.json':'report.json','exit code':'exit codes','out must not exist':'output already exists','unsupported compiler':'unsupported lean toolchain','unused declarations':'find unused declarations','--out must not exist':'output already exists','missing compiled targets':'missing compiled targets','automation':'ci and automation','out of memory':'lean stopped for lack of memory','theorem not found':'cannot find my theorem'}
     if (aliases[q]===name) return 110
     if (name === q || title === q) return row.url.includes('#') ? 99 : 100
     if (name.startsWith(q) || title.startsWith(q)) return 80

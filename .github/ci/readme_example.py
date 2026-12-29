@@ -1,6 +1,6 @@
 """Run the first `trim` command in the README, exactly as a reader would copy it.
 
-Then run it for a theorem whose first attempt removes a hidden helper too many.
+Then run it for two theorems whose removals move or drop a hidden helper.
 """
 from pathlib import Path
 import re
@@ -25,6 +25,6 @@ def trim(command):
 text = Path('README.md').read_text().replace('\\\n', ' ')
 command = shlex.split(re.search(r'^proof-reducer trim https://.+$', text, re.M)[0])
 trim(command)
-command[command.index('--target') + 1] = 'Batteries.UnionFind.equiv_union'
-command[command.index('--out') + 1] += '-union'
-trim(command)
+target, out = command.index('--target') + 1, command.index('--out') + 1
+for number, name in enumerate(('List.headD_eq_head?', 'Batteries.UnionFind.equiv_union'), 2):
+    trim([name if i == target else f'{part}-{number}' if i == out else part for i, part in enumerate(command)])

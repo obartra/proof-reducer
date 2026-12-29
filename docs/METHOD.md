@@ -1,10 +1,14 @@
 # Method
 
+If you’re reviewing a proposed deletion, this guide explains how the tool chose it and why it may have kept other code that looks unused. For the checks on the finished project, see the [verification policy](GATE.md).
+
 The unit of reduction is a source command, not an arbitrary compiled constant. A declaration can generate equation lemmas, match helpers and copied compiler families; deleting just one compiled name does not necessarily correspond to a valid source edit.
 
 The command copies a pinned input, resolves Lake dependencies, tries available caches and builds a baseline. It streams compiled module data to compute the target's proof-owner cone. The normal module pass retains the target's import closure and removes root-package modules outside it. Dependency packages are excluded from reported source counts. Emission adds an import-only default library; that synthetic file is reported separately from source savings.
 
-Within the closure, compiled records are mapped to source commands using `.ilean` declaration ranges and source inventories. The sweep proposes eligible out-of-cone commands with all their generated constants outside the protected cone. Instances, syntax, attributes, scoped commands, initialization and unmapped commands are conservatively retained. Source references from surviving commands are added transitively to reach a fixpoint. References from other deletable commands do not alone make a command necessary. Mapped generated-family references do not protect an otherwise eligible authored command; their changes are recorded separately.
+Within the closure, compiled records are mapped to source commands using `.ilean` declaration ranges and source inventories. The sweep proposes eligible out-of-cone commands with all their generated constants outside the protected cone. Syntax, initialization and unmapped commands always stay. A lemma or an instance with attributes can go when a proof that used it would name it, or when the definition it's about goes. Source references from surviving commands are added transitively to reach a fixpoint. References from other deletable commands do not alone make a command necessary. Mapped generated-family references do not protect an otherwise eligible authored command; their changes are recorded separately.
+
+`trim` then tries unused lemmas that Lean can use without naming them, such as `@[simp]` lemmas proved by `rfl`. Only a build can show that nothing needs them, so it puts back any that the build misses. It stops after five minutes, or a tenth of the time that the original took, whichever is longer. A file with nothing left in it goes too, and the files that imported it get the imports that it passed on.
 
 A proposed deletion is accepted only after build and mandatory proof gates. Failed batches are bisected and culprits restored. A failed source build is not a kernel unsoundness finding, and a time-admission withdrawal is not proof of necessity. The source plan remains exact for authored anchors and unknown records. Mapped non-source generated appearances, disappearances and ownership changes are audit events.
 
@@ -36,8 +40,8 @@ before the limit. The starting sample and high-water mark survive `--resume`.
 The run also stops before it leaves less than `--min-free-gib` free, 5 GiB by default. On macOS it keeps 5 GB more in reserve, because the system may grow its swap files.
 `report.json` records the cap, samples, accounting rule and cache locations.
 
-The baseline phase has its own cumulative six-hour limit (`--baseline-seconds`,
-which may only reduce that limit), within the overall command budget. An
+The baseline phase has its own cumulative limit, six hours unless you change it
+with `--baseline-seconds`, within the overall command budget. An
 interruption does not reset the baseline clock.
 
 Finished scratch is preserved by default. Each terminal run writes
@@ -54,12 +58,12 @@ checker can have low RSS while macOS pages its heap to internal swap; either
 limit stops the owned job. External TMPDIR/cache placement does not redirect
 that swap. Both peaks are reported, and the internal free-space guard still applies.
 
-## Merged-candidate experiment
+## The merged candidate
 
-The original pipeline remains available with `--slow` and is still the default.
-`--merged` computes one greatest removable fixpoint from the target cone, every
-root-package compiled term, and surviving source-command references. Instances,
-attributes, syntax, initialization, unmapped consumers and in-cone source owners
+This has been the default since 0.3.0. The first version of the method remains
+available with `--slow`. `trim` computes one greatest removable fixpoint from the
+target cone, every root-package compiled term, and surviving source-command
+references. Syntax, initialization, unmapped consumers and in-cone source owners
 remain anchors. Definition-name selectors and parser-attested local binders are
 distinguished from uses; unknown macro/elaboration spellings remain protected.
 One parser context validates candidate command spans without elaborating them.
@@ -82,14 +86,12 @@ inventory/gate rejection is reinterpreted as a successful source trial. The
 final generated-inventory plan is frozen before its successful build. Source
 anchors and unknown records remain exact; generated changes are recorded.
 The emitted artifacts, complete stock replay, axiom audit and exact target
-statement comparison remain mandatory. No experimental result becomes the
-default until its removals match the original path or form a gated superset on
-zeta23, SardMoreira and Batteries.
+statement comparison remain mandatory.
 
-For Lean 4.33/4.34, the merged path invokes the stock checker once with all
+For Lean 4.32 to 4.34, the merged path invokes the stock checker once with all
 required module prefixes. The checker deduplicates overlapping prefixes;
 its successful verbose receipt must name every required module. This removes
-redundant replays without omitting any module from the final gate. The original
+redundant replays without omitting any module from the final gate. The `--slow`
 path retains separate invocations. Small-project analysis uses an imported cone
 and reads only local compiled records for other surviving-command dependencies;
 larger projects stream the cone (`--stream-threshold`, default 64 root modules).

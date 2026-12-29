@@ -91,13 +91,18 @@ h2:hover .permalink,.permalink:focus-visible,:target .permalink{opacity:1}
  #open-search{height:40px;width:40px;justify-content:center}
  .primary{gap:18px}
 }
+.section-menu{display:none}
+.rail .siblings+.section-menu+.outline{margin-top:22px}
 @media(max-width:980px){
+ .rail>.siblings{display:none}
+ .section-menu{display:block;border-bottom:1px solid var(--line)}
+ .section-menu summary{padding:12px 0;color:var(--accent);cursor:pointer;font-weight:600}
+ .section-menu nav{padding-bottom:12px}
+ .section-menu nav a{padding:10px 12px}
  header:has(.primary){flex-wrap:wrap;gap:2px 16px;padding:10px 0 0}
  .primary{order:3;width:100%;min-height:46px;justify-content:space-between}
  header .repo{margin-left:auto}
  .tools{gap:4px 14px}
- .rail .siblings{gap:0 18px}
- .rail .siblings a{font-size:14px;padding:8px 0}
  .home #workflows{grid-template-columns:1fr}
  .permalink{opacity:.65}
 }
@@ -117,8 +122,6 @@ h2:hover .permalink,.permalink:focus-visible,:target .permalink{opacity:1}
  .primary a{font-size:13px}
  .article .tools{gap:2px 12px}
  .tools a,.tools button,.tools select{font-size:13px;min-height:36px}
- .rail .siblings{column-gap:14px}
- .rail .siblings a{padding:7px 0}
  .repo{font-size:13px}
 }
 @media(max-width:370px){

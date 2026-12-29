@@ -1,5 +1,7 @@
 # Gate policy
 
+If you’re reviewing a reduced proof, start here to see what a successful run establishes. This policy describes how the tool compares the result with the original and which checks depend on the Lean version.
+
 The canonical tier name is **kernel**. Historical “accepted kernel” used the
 same checks and is an alias, not a stronger tier. Published historical
 receipts retain their original labels. Gate-policy revisions are recorded
@@ -141,7 +143,7 @@ the candidate proof no longer reaches it. Missing compiled values, unavailable h
 and unclassified inventory records fail closed. Requests, outputs and resume
 identities bind the policy and root module scope; older receipts are not upgraded.
 
-the maintainer decided the proof-irrelevance refinement on 14 December: exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For each declaration examined by the root identity check, local replay followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. The version-specific replay and complete target axiom audit remain mandatory. Target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. This policy and its validation receipts are new; historical failures and earlier-policy passes are preserved without upgrade.
+Exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For each declaration examined by the root identity check, local replay followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. The version-specific replay and complete target axiom audit remain mandatory. Target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. Results of earlier policies keep their original labels.
 
 A helper may disappear with its accepted removed source command only when the
 source range/hash, compiled owner and canonical module agree and no kept compiled
@@ -177,8 +179,8 @@ predict every later module, so the live guard still stops the run at
 For compatibility, duplicate compiled constants are compared field by field.
 There is no derived `BEq` dependency for `ConstantInfo`, any of its eight payload
 records, or recursor rules. Name, level and expression equality and primitive
-fields are available on every supported pin. All payload fields were checked
-against the five SDK definitions; native fixtures mutate each field independently.
+fields are available on every supported pin. Native fixtures mutate each field
+independently.
 
 ## Execution limits
 
@@ -195,9 +197,6 @@ must be covered; removed-owner certificates must collectively cover all required
 downstream reference modules. Targets are checked only in their actual solution
 owner contexts, with the complete target axiom walk. Data and helper comparisons
 remain exact within each context; a collision never authorizes a changed value.
-Nine component methods, including the isolated-context and data-change
-controls, pass on all five pins. Final entrypoint and public CI validation pass.
-Zeta23 remains resource-incomplete; these fixture passes do not certify its corpus.
 
 ## Comparator challenges in patch mode
 

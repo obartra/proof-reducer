@@ -112,7 +112,7 @@ def decorate(key,body,base,version,choices):
         outline=''.join(link('#'+ident,t) for ident,t in headings)
         if len(headings)>12:
             outline='<details><summary>All '+str(len(headings))+' sections</summary>'+outline+'</details>'
-        rail=f'<div class="rail" data-pagefind-ignore><nav class="siblings" aria-label="{group}">{siblings}</nav><nav class="outline" aria-label="On this page"><strong>On this page</strong>{outline}</nav></div>'
+        rail=f'<div class="rail" data-pagefind-ignore><nav class="siblings" aria-label="{group}">{siblings}</nav><details class="section-menu"><summary>{group}</summary><nav aria-label="{group}">{siblings}</nav></details><nav class="outline" aria-label="On this page"><strong>On this page</strong>{outline}</nav></div>'
         intro,rest=body.split('</p></div>',1)
         ids=[k for k,_,_ in groups[group]]
         pos=ids.index(key)
