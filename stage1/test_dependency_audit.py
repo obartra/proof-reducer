@@ -30,12 +30,30 @@ class CrashedHelperTests(unittest.TestCase):
             run()
             self.assertEqual(programs,['sh','lean','lean'])  # The rest of the run doesn't try it again.
 
-    def test_macos_does_not_use_compiled_helpers(self):
+    def test_macos_links_helpers_without_shared_libraries(self):
         from . import native_helpers
-        helper=Path('Helper.lean')
-        with patch.dict('os.environ',STAGE1_STREAM_CACHE='/cache'), patch('platform.system',return_value='Darwin'):
-            # The adapter has no commands, so trying to compile would fail.
-            self.assertEqual(native_helpers.build(SimpleNamespace(),None,helper),['lean','--run','Helper.lean'])
+        for system in ('Darwin','Linux'):
+            with self.subTest(system), tempfile.TemporaryDirectory() as d:
+                root=Path(d);cache=root/'cache';cache.mkdir();helper=root/'Helper.lean';helper.write_text('')
+                links=[];tried=[]
+                def run(_,label,*args,**kw):
+                    if label=='link-helper':links.append(args);Path(args[args.index('-o')+1]).write_text('program')
+                adapter=SimpleNamespace(commit='abc',run=run,new_path=lambda name,suffix='':root/(name+suffix),
+                                        runner=SimpleNamespace(admit=lambda *a,**kw:None))
+                # A program that an earlier version linked to Lean's shared libraries.
+                old=cache/f'helper-Helper-abc-{system}-{native_helpers.platform.machine()}-{native_helpers.sha(helper)}'
+                old.write_text('shared')
+                def works(_,__,binary):tried.append(binary);return binary.is_file()
+                with patch.dict('os.environ',STAGE1_STREAM_CACHE=str(cache),PROOF_REDUCER_INTERPRET=''), \
+                        patch('platform.system',return_value=system), patch.object(native_helpers,'works',works), \
+                        patch.object(native_helpers,'shared_libraries',return_value=['-lleanshared']):
+                    program,=native_helpers.build(adapter,root,helper)
+                if system=='Linux':
+                    self.assertEqual((program,links),(str(old),[]));continue
+                self.assertNotIn(old,tried)
+                self.assertIn('helper-static-Helper',program)
+                self.assertEqual([a[-1] for a in links],['-rdynamic'])
+                self.assertFalse(any('-lleanshared' in a for a in links))
 
     def test_a_failed_or_stopped_helper_does_not_run_again(self):
         from .runtime import CommandFailed
