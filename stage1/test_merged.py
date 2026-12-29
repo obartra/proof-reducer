@@ -925,8 +925,6 @@ class NativeMergedTests(unittest.TestCase):
     def test_one_replay_of_a_whole_project(self):
         from .adapter import COMBINED, PIN, replays_fresh, require_fresh_coverage
         pin = os.getenv('STAGE1_FIXTURE_PIN', PIN)
-        if not replays_fresh(pin):
-            self.skipTest('this version checks an export')
         root = Path(tempfile.mkdtemp(prefix='one-replay-')).resolve()
         source, out = root/'input', root/'out'
         (source/'App').mkdir(parents=True)
@@ -949,6 +947,9 @@ class NativeMergedTests(unittest.TestCase):
         passes = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())['passes']
         for phase in ('baseline', 'merged-candidate'):
             gate = json.loads((Path(passes[phase]['path'])/'gate.json').read_text())
+            if not replays_fresh(pin):  # These versions check an export of the target.
+                self.assertEqual([row['targets'] for row in gate['kernel_replay']], [['target']])
+                continue
             require_fresh_coverage(gate, pin, ['target'])
             together, apart = gate['kernel_replay']
             self.assertEqual(together['module'], COMBINED)
