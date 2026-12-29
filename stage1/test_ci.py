@@ -84,3 +84,14 @@ class ParallelRunTests(unittest.TestCase):
         good = '    def test_a(self): pass\n'
         for bad in ('    def test_b(self): self.fail()\n', '    def test_b(self): os._exit(0)\n', ''):
             self.assertFalse(self.run_module(good + bad, 'test_a', 'test_b')['passed'], bad)
+
+
+class ChangedFilesTests(unittest.TestCase):
+    def test_only_documents_skip_the_native_tests(self):
+        needed = script('changes').needed
+        self.assertEqual(needed(['docs/GATE.md', 'CHANGELOG.md', 'site-proposal/portal.py']), dict(native=False, readme=False))
+        self.assertEqual(needed(['README.md']), dict(native=False, readme=True))
+        for files in ([], ['README.md', 'stage1/v01.py'], ['stage1/Native.lean'], ['pyproject.toml'], ['proof-reducer'],
+                      ['.github/ci/run_tests.py'], ['.github/ci/changes.py'], ['.github/workflows/stage1-native.yml'],
+                      ['certificates/cases.py'], ['new-file.txt']):
+            self.assertEqual(needed(files), dict(native=True, readme=True), files)
