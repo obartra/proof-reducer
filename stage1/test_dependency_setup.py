@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .dependency_helpers import source_check
 from .dependency_setup import package_state, prepare, verify
+from .shared_replay import V01
 
 
 class DependencySetupTests(unittest.TestCase):
@@ -183,7 +184,7 @@ class NativeDependencySetupTests(unittest.TestCase):
         return root, source
 
     def hook_trim(self, root, source, name, *options):
-        return subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target',
+        return subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target',
             '--profile','extract','--merged','--jobs','1','--memory-gib','8','--max-seconds','900',
             '--cache-dir',str(root/'cache'),'--out',str(root/name),*options], capture_output=True, text=True)
 

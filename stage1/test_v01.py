@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_candidates, measured_rows, validate_local_dependencies, external_environment
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
+from .shared_replay import V01
 
 class PackagingTests(unittest.TestCase):
     def test_profile_defaults_and_flags(self):
@@ -758,7 +759,7 @@ class NativePipelineTests(unittest.TestCase):
         before=manifest(source);keep=root/'keep.txt';keep.write_text('maintainerKept\n')
         common=[str(source),'--target','used','--jobs','1','--keep',str(keep)]
         report=root/'review'
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','report',*common,'--out',str(report)],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m',V01,'report',*common,'--out',str(report)],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         review=json.loads((report/'report.json').read_text())
         names={n for r in review['removable_declarations'] for n in r['names']}
@@ -766,7 +767,7 @@ class NativePipelineTests(unittest.TestCase):
         self.assertFalse(review['input_edited']);self.assertIsNone(review['proposal_gate_tier'])
         self.assertEqual(before,manifest(source))
         out=root/'trimmed';patches=root/'patches'
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches)],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m',V01,'trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches)],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         if sys.platform=='darwin':
             warm=out.with_name(out.name+'.proof-reducer')/'passes/baseline-01/evidence/warm-baseline.json'
@@ -791,15 +792,15 @@ class NativePipelineTests(unittest.TestCase):
         self.assertIn('maintainerKept',(out/'Fixture/Extra.lean').read_text())
         self.assertIn('keepDependency',(out/'Fixture/Extra.lean').read_text())
         self.assertEqual(before,manifest(source))
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m',V01,'trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         row=summary['patches'][0];patch_file=patches/row['file'];saved=patch_file.read_bytes()
         patch_file.write_bytes(saved+b'\n# tampered\n')
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m',V01,'trim',*common,'--out',str(out),'--include','spare','--include','Fixture.Extra','--emit-patches',str(patches),'--resume'],capture_output=True,text=True)
         self.assertNotEqual(run.returncode,0);self.assertIn('patch bytes changed',run.stderr)
         patch_file.write_bytes(saved)
         ordinary=root/'ordinary'
-        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',*common,'--out',str(ordinary)],capture_output=True,text=True)
+        run=subprocess.run([sys.executable,'-B','-m',V01,'trim',*common,'--out',str(ordinary)],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         self.assertIn('maintainerKept',(ordinary/'Fixture/Extra.lean').read_text())
         self.assertIn('keepDependency',(ordinary/'Fixture/Extra.lean').read_text())
@@ -820,7 +821,7 @@ class NativePipelineTests(unittest.TestCase):
             (source/'README.md').write_text('control fixture\n');(source/'docs').mkdir()
             (source/'docs/README.md').symlink_to('../README.md')
             before=manifest(source,allow_internal_file_links=True);out=root/'out'
-            argv=[sys.executable,'-B','-m','stage1.v01','trim',str(source),
+            argv=[sys.executable,'-B','-m',V01,'trim',str(source),
                   '--target','used','--out',str(out),'--slow','--jobs','1','--max-seconds','43200']
             result=subprocess.run(argv,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
@@ -866,7 +867,7 @@ class NativePipelineTests(unittest.TestCase):
         config.write_text('enableArtifactCache = true\n'+config.read_text())
         for number in (1,2):
             out=root/f'out{number}'
-            argv=[sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','used',
+            argv=[sys.executable,'-B','-m',V01,'trim',str(source),'--target','used',
                   '--out',str(out),'--slow','--jobs','1','--max-seconds','43200']
             state=root/(out.name+'.proof-reducer')
             if number==2:

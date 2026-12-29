@@ -40,6 +40,13 @@ runs:
           ${{ runner.temp }}/proof-reducer-cache/mathlib/${{ inputs.version }}
           ${{ runner.temp }}/proof-reducer-cache/readers/${{ inputs.version }}
         key: lean-dependencies-v2-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}-${{ hashFiles('**/lake-manifest.json', '**/lean-toolchain', 'stage1/*.lean') }}
+    # Tests on Lean 4.34 and earlier share one check of the core library. A test uses
+    # it only if each compiled file still has the same hash. See stage1/shared_replay.py.
+    - name: Cache the check of Lean's core library
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      with:
+        path: ${{ runner.temp }}/proof-reducer-cache/core/${{ inputs.version }}
+        key: lean-core-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.sha256 }}-${{ hashFiles('.github/ci/check_core.py', 'stage1/checked_modules.py', 'stage1/CheckedModules.lean') }}
     - name: Configure dependency cache locations
       shell: bash
       env:
@@ -48,12 +55,19 @@ runs:
         set -euo pipefail
         mathlib="$RUNNER_TEMP/proof-reducer-cache/mathlib/$LEAN_VERSION"
         readers="$RUNNER_TEMP/proof-reducer-cache/readers/$LEAN_VERSION"
-        mkdir -p "$mathlib" "$readers"
+        core="$RUNNER_TEMP/proof-reducer-cache/core/$LEAN_VERSION"
+        mkdir -p "$mathlib" "$readers" "$core"
         echo "MATHLIB_CACHE_DIR=$mathlib" >> "$GITHUB_ENV"
         echo "STAGE1_STREAM_CACHE=$readers" >> "$GITHUB_ENV"
+        echo "STAGE1_SHARED_REPLAY=$core" >> "$GITHUB_ENV"
     # The first job to finish saves the cache for all others, so it must be complete.
     - name: Compile missing Lean helpers
       shell: bash
       env:
         LEAN_VERSION: ${{ inputs.version }}
       run: python3 .github/ci/build_helpers.py "$LEAN_VERSION"
+    - name: Check Lean's core library once
+      shell: bash
+      env:
+        LEAN_VERSION: ${{ inputs.version }}
+      run: python3 .github/ci/check_core.py "$LEAN_VERSION" "$STAGE1_SHARED_REPLAY"

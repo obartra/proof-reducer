@@ -11,6 +11,7 @@ from .core import overlay
 from .merged import edits_for
 from .reference_syntax import HELPER
 from .references import closed_removals
+from .shared_replay import V01
 
 
 def fixture():
@@ -85,7 +86,7 @@ class MutualTests(unittest.TestCase):
                 subprocess.run(['lake', action], cwd=source, check=True)
             for mode, flag in [('report', '--fast'), ('trim', '--merged')]:
                 dest = root/mode
-                subprocess.run([sys.executable, '-B', '-m', 'stage1.v01', mode, str(source),
+                subprocess.run([sys.executable, '-B', '-m', V01, mode, str(source),
                                 '--target', 'target', '--out', str(dest), flag, '--jobs', '1',
                                 '--memory-gib', '8', '--max-seconds', '900'], check=True)
                 result = json.loads((dest/'report.json').read_text())

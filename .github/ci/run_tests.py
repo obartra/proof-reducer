@@ -34,30 +34,6 @@ NATIVE = [
     "stage1.test_quick.NativeQuickTests",
     "stage1.test_dependency_audit.NativeDependencyIdentityTests",
 ]
-# A short selection for versions of Lean that share their code path with a fully tested one.
-# It has a normal, a quick and a low-level trim, a rejected change, and tests that read compiled files.
-SMOKE = [
-    "stage1.fixture.IntegrationFixtures.test_exact_trim_and_restore",
-    "stage1.fixture.IntegrationFixtures.test_compiled_index_retains_both_generated_theorem_copies",
-    "stage1.fixture.StreamFixture",
-    "stage1.test_wrappers.NativeWrappers",
-    "stage1.test_mutual",
-    "stage1.test_import_headers",
-    "stage1.test_v01.NativePackageDirectoryTests",
-    "stage1.test_categories.NativeCategoryReportTests",
-    "stage1.test_aggressive.NativeAggressiveReportTests",
-    "stage1.test_root_analysis.NativeRootAnalysisTests",
-    "stage1.test_split.NativeSplitTests",
-    "stage1.test_merged.NativeMergedTests.test_removal_that_renumbers_generated_proofs_passes_the_whole_gate",
-    "stage1.test_merged.NativeMergedTests.test_lean_reports_a_definition_that_uses_a_private_splitter",
-    "stage1.test_quick.NativeQuickTests.test_quick_checks_the_result_and_is_not_a_full_baseline",
-    "stage1.test_dependency_audit.NativeDependencyIdentityTests.test_all_compiled_payload_fields_compare_without_record_beq",
-    "stage1.test_dependency_audit.NativeDependencyIdentityTests.test_changed_kept_data_instance_fails_real_gate",
-    "stage1.test_dependency_audit.NativeDependencyIdentityTests.test_independent_modules_with_duplicate_names_keep_separate_kernel_contexts",
-    "stage1.test_dependency_audit.NativeDependencyIdentityTests.test_large_shared_expression_dag_preserves_hash_and_reuses_nodes",
-    "stage1.test_dependency_audit.NativeDependencyIdentityTests.test_root_scope_excludes_core_hashes_but_keeps_full_axiom_walk",
-]
-
 # The full-tier invocation has always discovered these kernel-only cases.
 FULL_TIER_SKIPS = {
     f"stage1.fixture.IntegrationFixtures.{name}"
@@ -100,7 +76,7 @@ def cases(suite):
 
 
 def expected_seconds():
-    """Usual time of each native test. Lean 4.34 and earlier replay the core library in every gate."""
+    """Usual time of each native test, first on Lean 4.34 and earlier, then on later versions."""
     from stage1.adapter import PIN, replays_fresh
 
     column = 0 if replays_fresh(os.getenv("STAGE1_FIXTURE_PIN", PIN)) else 1
@@ -168,17 +144,15 @@ def main():
     skip_policy.add_argument(
         "--full-tier", action="store_true", help="Allow the existing kernel-only exclusions"
     )
-    suites = parser.add_mutually_exclusive_group()
-    suites.add_argument("--native", action="store_true", help="Select every native test")
-    suites.add_argument("--smoke", action="store_true", help="Select the short list of native tests")
+    parser.add_argument("--native", action="store_true", help="Select every native test")
     parser.add_argument("--shard", metavar="K/N", help="Run one deterministic part of the selected cases")
     parser.add_argument("--jobs", type=int, default=1, help="Run this many tests at the same time")
     parser.add_argument("--report", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("selectors", nargs="*")
     args = parser.parse_args()
-    selectors = [*(NATIVE if args.native else SMOKE if args.smoke else ()), *args.selectors]
+    selectors = [*(NATIVE if args.native else ()), *args.selectors]
     if not selectors:
-        parser.error("name a test, or use --native or --smoke")
+        parser.error("name a test, or use --native")
 
     sys.path.insert(0, str(ROOT))
     suite = unittest.defaultTestLoader.loadTestsFromNames(selectors)
@@ -212,8 +186,8 @@ def main():
     for problem in problems:
         print(problem, file=sys.stderr)
     title = ", ".join(selectors)
-    if args.native or args.smoke:
-        title = f"{'Native' if args.native else 'Smoke'} tests, part {args.shard or '1/1'}"
+    if args.native:
+        title = f"Native tests, part {args.shard or '1/1'}"
     print(f"{'Passed' if passed else 'Failed'}: {title}. {result['run']} cases in {elapsed:.0f} s", flush=True)
 
     if summary_path := os.getenv("GITHUB_STEP_SUMMARY"):

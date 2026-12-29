@@ -9,6 +9,7 @@ import unittest
 
 from .core import Edit, overlay
 from .empty_files import empty, plan, reconnect, simple
+from .shared_replay import V01
 
 
 def header(*imports, module=True):
@@ -67,7 +68,7 @@ class NativeEmptyFileTests(unittest.TestCase):
                                    + '/-! Nothing here is used. -/\n',
                 'App/Main.lean': 'import App.Middle\ntheorem main (n : Nat) (h : g n = 4) : f n = n + 1 ∧ g n = 4 := by\n  constructor\n  · simp\n  · exact h\n'}.items():
             (source/path).write_text(text)
-        run = subprocess.run([sys.executable, '-B', '-m', 'stage1.v01', 'trim', str(source), '--target', 'main', '--out', str(root/'out'),
+        run = subprocess.run([sys.executable, '-B', '-m', V01, 'trim', str(source), '--target', 'main', '--out', str(root/'out'),
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '1500'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual({p.name for p in (root/'out/App').iterdir()}, {'Base.lean', 'Needed.lean', 'Main.lean'})

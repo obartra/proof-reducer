@@ -43,7 +43,7 @@ class CoverageTests(unittest.TestCase):
     def test_ci_parts_split_one_list_of_tests(self):
         """A test that no part selects would never run."""
         shared = (WORKFLOWS / 'stage1-native.yml').read_text()
-        self.assertIn("--required ${{ inputs.smoke && '--smoke' || '--native' }} --jobs ${{ inputs.jobs }}\n"
+        self.assertIn("--required --native --jobs ${{ inputs.jobs }}\n"
                       '          --shard ${{ matrix.part }}/${{ strategy.job-total }}', shared)
         self.assertIn('stage1.test_merged.NativeMergedTests', self.runner.NATIVE)
         lists = [json.loads(row) for row in re.findall(r"parts: .*'(\[.*?\])'", self.workflow)]
@@ -60,22 +60,18 @@ class CoverageTests(unittest.TestCase):
                 self.assertEqual(sorted(name for part in split for name in part), sorted(self.native))
                 self.assertTrue(all(split))
 
-    def test_pull_requests_run_every_test_on_each_adapter(self):
+    def test_every_supported_version_runs_every_test(self):
         from .adapter import COMPILERS
-        rows = re.findall(r"version: '([\w.-]+)'\n +sha256: \w+\n +parts: (.*)\n +jobs: \d\n(?: +smoke: (.*)\n)?", self.workflow)
-        self.assertEqual({v for v, _, _ in rows} - {spec.version for spec in COMPILERS.values()}, set())
-        full = {v for v, _, smoke in rows if not smoke}
-        for version, parts, smoke in rows:
-            if smoke:
-                self.assertEqual(smoke, "${{ github.event_name == 'pull_request' }}")
-                self.assertTrue(parts.startswith("${{ github.event_name == 'pull_request' && '[1]' || '["), parts)
-        # Some adapters only change the version of their parent.
-        protocols = {spec.version: next(c for c in spec.protocol.__mro__ if any(map(callable, vars(c).values())))
-                     for spec in COMPILERS.values()}
-        self.assertEqual({protocols[v] for v in full}, {protocols[v] for v, _, _ in rows})
-        smoke = names(self.runner.SMOKE, self.runner)
-        self.assertEqual(smoke - self.native, set())
-        self.assertGreater(len(smoke), 15)
+        rows = re.findall(r"version: '([\w.-]+)'\n +sha256: \w{64}\n +parts: '\[[\d, ]+\]'\n +jobs: \d\n", self.workflow)
+        self.assertEqual(sorted(rows), sorted(spec.version for spec in COMPILERS.values()))
+        for version in rows:
+            self.assertIn(f'name: Lean {version} kernel\n', self.workflow)
+
+    def test_only_the_tests_share_a_check_of_the_core_library(self):
+        files = [p.name for p in (ROOT / 'stage1').glob('*.py') if 'STAGE1_SHARED_REPLAY' in p.read_text()]
+        self.assertEqual(sorted(files), ['shared_replay.py', 'test_ci.py'])
+        for name in ('v01', 'cli', 'adapter', 'checked_modules', '__main__'):
+            self.assertNotIn('shared_replay', (ROOT / f'stage1/{name}.py').read_text())
 
     def test_known_times_belong_to_existing_tests(self):
         rows = json.loads((ROOT / '.github/ci/timings.json').read_text())
