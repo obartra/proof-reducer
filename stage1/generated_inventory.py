@@ -14,6 +14,13 @@ from .ilean import read as read_ilean
 
 from .expected_inventory import digest, inventory
 
+class UnexplainedChanges(ValueError):
+    """Compiled declarations that changed without a planned reason, by module."""
+    def __init__(self, differences, keys):
+        super().__init__("candidate source/unknown inventory differs from plan: " + repr(differences))
+        self.keys = keys
+
+
 RULE = "source-exact-generated-audit-v1"
 DEPENDENCY_RULE = "source-exact-generated-audit-v2"
 RULES = {RULE, DEPENDENCY_RULE}
@@ -306,7 +313,7 @@ def check(baseline, candidate, selected, expected):
     wanted_modules = set(before) - whole
     if set(after) != wanted_modules:
         raise ValueError("candidate compiled inventory has unexpected modules")
-    differences, changes = {}, []
+    differences, unexplained, changes = {}, {}, []
     separate = separate_modules(before)
     for module in sorted(wanted_modules):
         gone = {key for e in selected if not e.whole and e.module not in separate.get(module, ()) for key in e.keys}
@@ -346,6 +353,7 @@ def check(baseline, candidate, selected, expected):
             differences[module] = dict(missing=sorted(repr(k) for k in wanted.keys() - actual.keys()),
                 extra=sorted(repr(k) for k in actual.keys() - wanted.keys()),
                 changed=sorted(repr(k) for k in wanted.keys() & actual.keys() if wanted[k] != actual[k]))
+            unexplained[module] = {k for k in wanted.keys() | actual.keys() if wanted.get(k) != actual.get(k)}
         for key in sorted(before[module].keys() | after[module].keys(), key=repr):
             info = helper(key)
             if info is None:
@@ -359,7 +367,7 @@ def check(baseline, candidate, selected, expected):
                                     before=list(old) if old is not None else None,
                                     after=list(new) if new is not None else None))
     if differences:
-        raise ValueError("candidate source/unknown inventory differs from plan: " + repr(differences))
+        raise UnexplainedChanges(differences, unexplained)
     present_keys = {key for declarations in after.values() for key in declarations}
     gone = {key for e in selected if not e.whole for key in e.keys}
     def present_with(module):

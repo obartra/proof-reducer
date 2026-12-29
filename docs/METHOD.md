@@ -75,7 +75,9 @@ Unsafe/partial handling matches the stock replay operation and is recorded.
 
 The source build combines module extraction and declaration edits with output
 configuration. On a source-build failure, restoration splits by modules and
-strongly connected reference clusters; every trial is dependency closed. No
+strongly connected reference clusters; every trial is dependency closed. An
+inventory rejection is handled in the same way. Lean's name for a hidden helper,
+or the compiled code that uses it, usually shows which removal to undo. No
 inventory/gate rejection is reinterpreted as a successful source trial. The
 final generated-inventory plan is frozen before its successful build. Source
 anchors and unknown records remain exact; generated changes are recorded.
