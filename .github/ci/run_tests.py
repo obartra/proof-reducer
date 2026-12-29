@@ -1,13 +1,39 @@
 """Run the fixture selectors with per-test timings and a receipt on success."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 from time import perf_counter
 import unittest
 
+
+ROOT = Path(__file__).resolve().parents[2]
+# Every test that needs Lean, for each supported version. The parts of a run split this list.
+NATIVE = [
+    "stage1.fixture.IntegrationFixtures",
+    "stage1.fixture.StreamFixture",
+    "stage1.test_wrappers.NativeWrappers",
+    "stage1.test_mutual",
+    "stage1.test_import_headers",
+    "stage1.test_import_patch",
+    "stage1.test_v01",
+    "stage1.test_categories.NativeCategoryReportTests",
+    "stage1.test_aggressive.NativeAggressiveReportTests",
+    "stage1.test_root_analysis.NativeRootAnalysisTests",
+    "stage1.test_dependency_setup.NativeDependencySetupTests",
+    "stage1.test_split.NativeSplitTests",
+    "stage1.test_merged.NativeMergedTests",
+    "stage1.test_registrations.NativeRegistrationTests",
+    "stage1.test_leftovers.NativeLeftoverTests",
+    "stage1.test_empty_files.NativeEmptyFileTests",
+    "stage1.test_quick.NativeQuickTests",
+    "stage1.test_dependency_audit.NativeDependencyIdentityTests",
+]
 
 # The full-tier invocation has always discovered these kernel-only cases.
 FULL_TIER_SKIPS = {
@@ -50,12 +76,66 @@ def cases(suite):
             yield item
 
 
-def shard(suite, spec):
-    """Take every Nth discovered case, so shards 1/N to N/N cover each case once."""
+def expected_seconds():
+    """Usual time of each native test. Lean 4.34 and earlier replay the core library in every gate."""
+    from stage1.adapter import PIN, replays_fresh
+
+    column = 0 if replays_fresh(os.getenv("STAGE1_FIXTURE_PIN", PIN)) else 1
+    rows = json.loads(Path(__file__).with_name("timings.json").read_text())
+    # A new test has no time yet. Assume a minute, unless it is one of the many small packaging tests.
+    return lambda name: rows[name][column] if name in rows else (0 if ".PackagingTests." in name else 60)
+
+
+def shard(names, spec, seconds):
+    """Give each test, longest first, to the part with the least work. Every test goes to one part."""
     part, total = map(int, spec.split("/"))
     if not 1 <= part <= total:
         raise ValueError(f"invalid shard {spec}")
-    return unittest.TestSuite(sorted(cases(suite), key=lambda case: case.id())[part - 1 :: total])
+    parts = [[0, index, []] for index in range(total)]
+    for name in sorted(set(names), key=lambda name: (-seconds(name), name)):
+        lightest = min(parts, key=lambda row: row[:2])
+        lightest[0] += seconds(name)
+        lightest[2].append(name)
+    return parts[part - 1][2]
+
+
+def run_here(suite):
+    result = unittest.TextTestRunner(verbosity=2, resultclass=TimedResult).run(suite)
+    return dict(
+        run=result.testsRun,
+        passed=result.wasSuccessful(),
+        skipped=[[test.id(), reason] for test, reason in result.skipped],
+        timings=result.timings,
+    )
+
+
+def run_apart(names, jobs, seconds):
+    """Run each test in its own process, several at a time. The quick ones share a process."""
+    order = sorted(names, key=lambda name: (-seconds(name), name))
+    quick = [name for name in order if seconds(name) < 2]
+    groups = [[name] for name in order if seconds(name) >= 2] + ([quick] if quick else [])
+    total = dict(run=0, passed=True, skipped=[], timings=[])
+    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(jobs) as pool:
+
+        def start(index, group):
+            report = Path(folder, f"{index}.json")
+            command = [sys.executable, __file__, "--report", str(report), *group]
+            done = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+            row = json.loads(report.read_text()) if report.is_file() else {}
+            return group, done, row
+
+        for future in as_completed([pool.submit(start, *item) for item in enumerate(groups)]):
+            group, done, row = future.result()
+            print(done.stdout, end="", flush=True)
+            # A process that stops early, or runs another number of tests, is a failure.
+            complete = row.get("run") == len(group) == len(row["timings"])
+            if not complete:
+                print(f"No complete result for {', '.join(group)} (exit code {done.returncode})", flush=True)
+            total["passed"] &= complete and row["passed"] and done.returncode == 0
+            total["run"] += row.get("run", 0)
+            total["skipped"] += row.get("skipped", [])
+            total["timings"] += row.get("timings", [])
+    return total
 
 
 def main():
@@ -65,44 +145,61 @@ def main():
     skip_policy.add_argument(
         "--full-tier", action="store_true", help="Allow the existing kernel-only exclusions"
     )
+    parser.add_argument("--native", action="store_true", help="Select every native test")
     parser.add_argument("--shard", metavar="K/N", help="Run one deterministic part of the selected cases")
-    parser.add_argument("selectors", nargs="+")
+    parser.add_argument("--jobs", type=int, default=1, help="Run this many tests at the same time")
+    parser.add_argument("--report", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("selectors", nargs="*")
     args = parser.parse_args()
+    selectors = [*(NATIVE if args.native else ()), *args.selectors]
+    if not selectors:
+        parser.error("name a test, or use --native")
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    suite = unittest.defaultTestLoader.loadTestsFromNames(args.selectors)
-    if args.shard:
-        suite = shard(suite, args.shard)
+    sys.path.insert(0, str(ROOT))
+    suite = unittest.defaultTestLoader.loadTestsFromNames(selectors)
+    if args.report:
+        result = run_here(suite)
+        args.report.write_text(json.dumps(result))
+        return 0 if result["passed"] else 1
     started = perf_counter()
-    result = unittest.TextTestRunner(verbosity=2, resultclass=TimedResult).run(suite)
+    if args.shard or args.jobs > 1:
+        # A selector that can't load must fail here, before the names go to other processes.
+        if unittest.defaultTestLoader.errors:
+            sys.exit("\n".join(unittest.defaultTestLoader.errors))
+        seconds = expected_seconds()
+        names = [case.id() for case in cases(suite)]
+        names = shard(names, args.shard or "1/1", seconds)
+        result = run_apart(names, args.jobs, seconds)
+    else:
+        result = run_here(suite)
     elapsed = perf_counter() - started
 
     problems = []
-    skipped = {test.id() for test, _ in result.skipped}
-    if not any(timing["test"] not in skipped for timing in result.timings):
+    skipped = {name for name, _ in result["skipped"]}
+    if not any(timing["test"] not in skipped for timing in result["timings"]):
         problems.append("No test cases completed without skipping.")
     if args.required or args.full_tier:
         allowed = FULL_TIER_SKIPS if args.full_tier else set()
         problems.extend(
-            f"Required case skipped: {test.id()} ({reason})"
-            for test, reason in result.skipped
-            if test.id() not in allowed
+            f"Required case skipped: {name} ({reason})" for name, reason in result["skipped"] if name not in allowed
         )
-    passed = result.wasSuccessful() and not problems
+    passed = result["passed"] and not problems
     for problem in problems:
         print(problem, file=sys.stderr)
+    title = f"Native tests, part {args.shard}" if args.native and args.shard else ", ".join(selectors)
+    print(f"{'Passed' if passed else 'Failed'}: {title}. {result['run']} cases in {elapsed:.0f} s", flush=True)
 
     if summary_path := os.getenv("GITHUB_STEP_SUMMARY"):
         with open(summary_path, "a", encoding="utf-8") as summary:
             state = "passed" if passed else "failed"
-            print(f"### {', '.join(args.selectors)}", file=summary)
+            print(f"### {title}", file=summary)
             print(
-                f"\n**{state.capitalize()}** · {result.testsRun} cases · "
-                f"{len(result.skipped)} skipped · {elapsed:.1f} s including suite setup and teardown\n",
+                f"\n**{state.capitalize()}** · {result['run']} cases · "
+                f"{len(result['skipped'])} skipped · {elapsed:.1f} s including suite setup and teardown\n",
                 file=summary,
             )
             print("| Slowest cases | Seconds |\n| --- | ---: |", file=summary)
-            for timing in sorted(result.timings, key=lambda row: row["seconds"], reverse=True)[:10]:
+            for timing in sorted(result["timings"], key=lambda row: row["seconds"], reverse=True)[:10]:
                 print(f"| `{timing['test']}` | {timing['seconds']:.3f} |", file=summary)
             for problem in problems:
                 print(f"\n{problem}", file=summary)

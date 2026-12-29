@@ -43,7 +43,8 @@ jobs:
           stage1.test_aggressive stage1.test_root_analysis stage1.test_fresh_replay
           stage1.test_dependency_setup.DependencySetupTests stage1.test_dependency_setup.ReusedBuildTests stage1.test_split.SplitTests
           stage1.test_registrations.RegistrationTests stage1.test_leftovers.LeftoverTests
-          stage1.test_empty_files.EmptyFileTests
+          stage1.test_empty_files.EmptyFileTests stage1.test_certificate.CertificateTests
+          stage1.test_result_warning stage1.test_ci
 
   readme:
     name: README example
@@ -69,18 +70,18 @@ jobs:
     steps: &kernel-verdict
       - name: Verify required native shards
         env:
-          NATIVE: ${{ toJSON(needs) }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          # The reusable workflow must succeed and send a receipt from each
-          # required suite. A missing or skipped suite sends no receipt.
+          # The reusable workflow must succeed, and each of its parts must send
+          # a receipt. A missing or skipped part sends no receipt.
           jq -e '
             to_entries | length == 1 and (.[0].value |
-              .result == "success" and
-              .outputs.integration == "true" and .outputs.stream == "true" and
-              .outputs.imports == "true" and .outputs.pipeline == "true" and
-              .outputs.merged == "true" and .outputs.interfaces == "true")
-          ' <<< "$NATIVE" || {
-            echo "::error::Required native suite failed, was cancelled, or did not report success."
+              (.outputs.receipts // "{}" | fromjson) as $receipts |
+              (.outputs.parts // "[]" | fromjson) as $parts |
+              .result == "success" and ($parts | length > 0) and
+              all($parts[]; $receipts["part-\(.)"] == "true"))
+          ' <<< "$NEEDS" || {
+            echo "::error::Required native tests failed, were cancelled, or did not report success."
             exit 1
           }
 
@@ -190,9 +191,31 @@ jobs:
 
   full:
     name: Full tier
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    needs: full-fixtures
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify required full-tier suites
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '
+            .["full-fixtures"] | .result == "success" and
+              .outputs.integration == "true" and .outputs.standalone == "true"
+          ' <<< "$NEEDS" || {
+            echo "::error::Required full-tier suite failed, was cancelled, or did not report success."
+            exit 1
+          }
+
+  full-fixtures:
+    name: Full tier fixtures
+    if: &native ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      integration: ${{ steps.integration.outputs.passed }}
+      standalone: ${{ steps.standalone.outputs.passed }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: ./.github/actions/setup-lean
@@ -237,125 +260,145 @@ jobs:
           if [[ -f "$RUNNER_TEMP/stage1-apparmor-changed" ]]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
           fi
-      - name: Verify required full-tier suites
-        if: always()
-        env:
-          INTEGRATION: ${{ steps.integration.outputs.passed }}
-          STANDALONE: ${{ steps.standalone.outputs.passed }}
-        run: |
-          if [[ "$INTEGRATION" != true || "$STANDALONE" != true ]]; then
-            echo "::error::Required full-tier suite failed, was cancelled, or did not report success."
-            exit 1
-          fi
 
+  # Lean 4.34 and earlier need more parts, because each check replays the core library
+  # on one core. More than three of those at the same time slow each other down.
   native-435:
     name: Lean 4.35.0 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.35.0'
       sha256: 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
+      parts: '[1, 2]'
+      jobs: 4
 
   native-434:
     name: Lean 4.34.1 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.34.1'
       sha256: 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
+      parts: '[1, 2, 3, 4, 5]'
+      jobs: 3
 
   native-434-rc2:
     name: Lean 4.34.0-rc2 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.34.0-rc2'
       sha256: 3d011041203acacf300d343a39673f7d233743397993797c941346ae9e5df1a8
+      parts: '[1, 2, 3, 4, 5]'
+      jobs: 3
 
   native-433:
     name: Lean 4.33.0-rc2 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.33.0-rc2'
       sha256: 48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c
+      parts: '[1, 2, 3, 4, 5]'
+      jobs: 3
 
   native-435-rc2:
     name: Lean 4.35.0-rc2 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.35.0-rc2'
       sha256: b67d0e0ba959fc74e186f1b44aebca32d6ecb6a28f8e9a029fc4e9f73398a049
+      parts: '[1, 2]'
+      jobs: 4
 
   native-435-rc3:
     name: Lean 4.35.0-rc3 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.35.0-rc3'
       sha256: 1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997
+      parts: '[1, 2]'
+      jobs: 4
 
   native-436:
     name: Lean 4.36.0 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.36.0'
       sha256: 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+      parts: '[1, 2]'
+      jobs: 4
 
   native-437:
     name: Lean 4.37.0-rc1 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.37.0-rc1'
       sha256: 2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d
+      parts: '[1, 2]'
+      jobs: 4
 
   native-370:
     name: Lean 4.37.0 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.37.0'
       sha256: 7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43
+      parts: '[1, 2]'
+      jobs: 4
 
   native-371:
     name: Lean 4.37.1 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.37.1'
       sha256: dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
+      parts: '[1, 2]'
+      jobs: 4
 
   native-340:
     name: Lean 4.34.0 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.34.0'
       sha256: caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b
+      parts: '[1, 2, 3, 4, 5]'
+      jobs: 3
 
   native-340-rc1:
     name: Lean 4.34.0-rc1 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.34.0-rc1'
       sha256: 41dc6a6ec143ece8ed4ba4c4c6978c91f21ad5cbe3c4e7728ad31b869961dc17
+      parts: '[1, 2, 3, 4, 5]'
+      jobs: 3
 
   native-330-rc1:
     name: Lean 4.33.0-rc1 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.33.0-rc1'
       sha256: 25e7b3e18ec75a4e2529fc23194be8e3cc3183df99b553f870d8a111c7488210
+      parts: '[1, 2, 3, 4, 5]'
+      jobs: 3
 
   native-320:
     name: Lean 4.32.0 native shards
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    if: *native
     uses: ./.github/workflows/stage1-native.yml
     with:
       version: '4.32.0'
       sha256: fca846f3588724a38ad19ee40292c67cb7438d7555903372e3308eef795ba516
+      parts: '[1, 2, 3, 4, 5]'
+      jobs: 3
