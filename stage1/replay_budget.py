@@ -37,3 +37,25 @@ def mostly_one_module(root, modules):
         if not parts[0].is_file():return False
         sizes.append(sum(p.stat().st_size for p in parts if p.is_file()))
     return bool(sizes) and max(sizes)*2>=sum(sizes)
+
+
+def one_replay_is_faster(pilots, modules):
+    """Whether to replay a project together with its dependencies, not module by module.
+
+    A separate replay of a small module is mostly the time to load what it
+    imports, and more workers hardly shorten that. One replay of everything
+    takes time in proportion to what it loads, which a pilot's resident memory
+    shows. The project's own proofs aren't in that estimate, so ask for a margin.
+
+    Measured: 870 s for the 10,489 dependency modules of a project whose pilot
+    used 5.6 GiB, and 152 s for the core library, where one used 1.3 GiB.
+    """
+    if not pilots:
+        return False
+    separate = modules * sum(p['wall_seconds'] for p in pilots) / len(pilots)
+    together = SECONDS_PER_GIB * max(p['peak_rss_bytes'] for p in pilots) / 2**30
+    return separate > MARGIN * together
+
+
+SECONDS_PER_GIB = 150
+MARGIN = 1.5

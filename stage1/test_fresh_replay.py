@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import Mock, call
+from unittest.mock import Mock, call, patch
 
 from .adapter import COMBINED, DEPENDENCIES, RECORDED, fresh_command, Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
 from .runtime import BudgetExceeded, CommandFailed, sha
@@ -156,6 +156,55 @@ class FreshReplayTests(unittest.TestCase):
                 return dict(exit_code=0, log=module + ".log", log_sha256=sha(log), argv=argv)
             runner.run.side_effect = clash
             self.assertEqual([r["module"] for r in adapter.fresh_replays(root, ["A", "B"])], ["A", "B"])
+
+    def one_replay(self, root, different, names=("Init", "Dep", "Dep.Sub", "A", "B")):
+        adapter = Lean434(Mock(evidence=root), None, [])
+        _, raw, witness = closure(COMBINED, *names)
+        adapter.combine_roots = lambda root, roots, closures: dict(
+            roots=roots, path=("env", "LEAN_PATH=/x"), closure=({*names, COMBINED}, raw, witness), source_sha256="0")
+        ran = []
+        def run(root_, label, *args, output=None):
+            log = root / f"{label}-{len(ran)}.log"
+            fresh = "--fresh" in args
+            asked = args[args.index("-v") + 1:]
+            ran.append(list(asked))
+            log.write_text(f"replaying {COMBINED} with --fresh\n" if fresh else "".join(f"replaying {m}\n" for m in self.answer(asked)))
+            return dict(exit_code=0, log=log.name, log_sha256=sha(log), argv=["lake", *args], wall_seconds=1)
+        adapter.run = run
+        found = ({name: name for name in [*names, COMBINED]}, [], different)
+        with patch("stage1.checked_modules.inspect", return_value=found):
+            return adapter.one_replay(root, ["A", "B"]), ran
+
+    def test_one_replay_is_for_projects_with_many_modules(self):
+        from .replay_budget import one_replay_is_faster
+        def pilots(*rows):
+            return [dict(wall_seconds=s, peak_rss_bytes=int(gib * 2**30)) for s, gib in rows]
+        large, small = pilots((21.31, 5.6), (9.81, 3.22)), pilots((22.7, 5.42), (21.62, 5.42))
+        self.assertTrue(one_replay_is_faster(large, 190))   # Took 2,608 s apart. The dependencies alone took 870 s.
+        self.assertFalse(one_replay_is_faster(small, 12))   # Took 299 s apart. The dependencies alone took 898 s.
+        self.assertFalse(one_replay_is_faster([], 500))
+
+    def test_one_replay_covers_every_project_module(self):
+        self.answer = lambda asked: asked
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            rows, ran = self.one_replay(root, [])
+            self.assertEqual(ran, [["--fresh", COMBINED]])
+            gate = dict(statements={"t": {"module": "A"}, "s": {"module": "B"}}, kernel_replay=rows)
+            require_fresh_coverage(gate, PIN434, ["t", "s"])
+            # Lean keeps one copy of a theorem. Another proof of it needs its own check.
+            rows, ran = self.one_replay(root, [(["A", "B"], ["A"])])
+            self.assertEqual(ran, [["--fresh", COMBINED], ["A"]])
+            self.assertEqual(rows[1]["checked_modules"], ["A"])
+            rows, ran = self.one_replay(root, [(["Dep", "B"], ["Dep"])])
+            self.assertEqual(ran[1:], [["Dep"]])
+            # The separate way doesn't check these copies in a dependency either.
+            self.assertEqual(self.one_replay(root, [(["Init", "Dep"], ["Init"])])[1], [["--fresh", COMBINED]])
+            self.answer = lambda asked: []
+            with self.assertRaisesRegex(ValueError, "omitted a module"):
+                self.one_replay(root, [(["A", "B"], ["A"])])
+            many = ["Dep", "A", "B", *(f"Dep.M{i}" for i in range(60))]
+            self.assertEqual(self.one_replay(root, [(["Dep", "B"], ["Dep"])], many), (None, []))
 
     def test_one_export_when_a_target_module_imports_another(self):
         with TemporaryDirectory() as tmp:
