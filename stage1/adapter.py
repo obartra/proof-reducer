@@ -971,6 +971,8 @@ COMPILERS.update({
     "leanprover/lean4:v4.35.0-rc3": CompilerSpec("4.35.0-rc3", "470d5ce1400764999581fd26d5d72b00d990b0f4", ExportKernelAdapter, True),
     "leanprover/lean4:v4.36.0": CompilerSpec("4.36.0", "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", ExportKernelAdapter),
     "leanprover/lean4:v4.37.0-rc1": CompilerSpec("4.37.0-rc1", "0b77e12952ad39077d80d8bd6b66d601f225c321", ExportKernelAdapter, True),
+    "leanprover/lean4:v4.37.0": CompilerSpec("4.37.0", "8ace68f13a4e75a6379035dc8cb6366221ca8c1d", ExportKernelAdapter),
+    "leanprover/lean4:v4.37.1": CompilerSpec("4.37.1", "6be762c4573d467cf3159beda61a8e74cc269a36", ExportKernelAdapter),
 })
 
 

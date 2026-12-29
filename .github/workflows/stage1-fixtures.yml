@@ -126,6 +126,22 @@ jobs:
     timeout-minutes: 5
     steps: *kernel-verdict
 
+  kernel-370:
+    name: Lean 4.37.0 kernel
+    needs: native-370
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-371:
+    name: Lean 4.37.1 kernel
+    needs: native-371
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
   kernel-340:
     name: Lean 4.34.0 kernel
     needs: native-340
@@ -281,6 +297,22 @@ jobs:
     with:
       version: '4.37.0-rc1'
       sha256: 2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d
+
+  native-370:
+    name: Lean 4.37.0 native shards
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.37.0'
+      sha256: 7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43
+
+  native-371:
+    name: Lean 4.37.1 native shards
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.checks_only) }}
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.37.1'
+      sha256: dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
 
   native-340:
     name: Lean 4.34.0 native shards
