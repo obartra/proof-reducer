@@ -1,33 +1,45 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
-- Long runs show their progress on stderr. Use `--quiet` to hide it. A successful `trim` ends with the number of files and lines before and after.
-- Errors say what went wrong and what to do next. They show Lean's first error, suggest the theorem name you may have meant, and give the command to try again. Most end with a short prompt, so you can paste the whole message into a coding agent.
-- Fixed a failure on a new Lake project with no Git commits yet.
-- On Lean 4.34 and earlier, `trim` checks dependencies such as Mathlib once, not once for the original and again for the result. It saves a hash of every compiled dependency file, and later runs with the same files skip that check. It still checks all of your project's own modules every time. Use `--recheck-dependencies` to check everything again. See [Stock replay scope](docs/GATE.md#stock-replay-scope-by-lean-version).
+Thanks to Carlo Perassi (@carlok) for adding Lean 4.37.0 and 4.37.1 ([#98](https://github.com/obartra/proof-reducer/pull/98)), fixing two commands ([#97](https://github.com/obartra/proof-reducer/pull/97)) and finding nine tests that CI never ran ([#100](https://github.com/obartra/proof-reducer/pull/100)).
+
+**Faster**
+
 - `trim` runs every check it did before in much less time. It uses the Mathlib files that your project already has, reads your compiled files once, compiles its Lean helpers, and no longer compares the original with itself. With memory to spare, it also plans and builds the result while Lean checks the original.
+- On Lean 4.34 and earlier:
+  - `trim` checks dependencies such as Mathlib once, not once for the original and again for the result. It saves a hash of every compiled dependency file, and later runs with the same files skip that check. It still checks all of your project's own modules every time. Use `--recheck-dependencies` to check everything again. See [Stock replay scope](docs/GATE.md#stock-replay-scope-by-lean-version).
+  - `trim` checks a project's own files in several processes at once. On a project with 12 files, that took 89 seconds instead of 241 on a Mac, and used a fifth of the memory.
+  - A project with many files can get one check of everything. Lean then loads Mathlib once, not again for each file.
+- The final comparison no longer checks proofs that Lean's own checker already checks in the same run. On a project with large computed proofs, that step took 4 seconds instead of 465. It still checks any other proof itself.
+- A project with a `comparator.json` file gets one check of all its results together, not one for each file.
+- On Lean 4.35 and later, Lean starts checking the result while it still checks the original, if there is enough memory.
+- `trim` asks Lake for a project's settings once, not before every step. With Mathlib, each time takes about a second, and a small project has about 20 steps.
+- When a build breaks, `trim` needs fewer builds to find what to put back. It learns from every file that failed, not from one group at a time.
 - New option `trim --quick`. Lean's Comparator checks only the result: the same statements, no new axioms, and proofs that the kernel accepts. The original's own proofs aren't checked, and neither is the list of removed helpers. The report says so.
-- Fixed a false rejection when removing lines changed a universe name that Lean made up, such as the one in `Foo.noConfusion`. Such names end in a counter, and are now compared by position. Names that people wrote must still match.
-- Fixed a false rejection when removing a definition by cases moved its hidden helper to another definition. The Batteries example in the README failed this way in 0.9.0.
-- `trim` no longer stops when removing code also removes a hidden helper that it can't explain. It puts back the code behind that helper and tries again. The check is as strict as before.
-- Fixed a failure on projects that contain a number with more than 4,300 digits.
-- Fixed the experimental `stage1.statement` and `stage1.certify` commands. They stopped with a Lean error in every version since 0.7.0.
+
+**Removes more**
+
 - `trim` deletes a file when nothing is left in it. Each file that imported it gets the imports that it passed on. `--trim-imports`, `--only internal` and patches keep such files.
-- `trim` can use dependencies from a `.lake/packages` folder that is a link. A copy of a result still finds the run's dependencies.
 - `trim` tries to remove unused lemmas that Lean can use without naming them in a proof, such as `@[simp]` lemmas proved by `rfl`. If the build breaks, it puts back the ones that it needs. It stops trying after five minutes, or a tenth of the time that the original took, whichever is longer.
 - `trim` removes `#print` and `#check` lines, which only show a message. A theorem no longer stays because such a line mentions it.
-- The final comparison no longer checks proofs that Lean's own checker already checks in the same run. On a project with large computed proofs, that step took 4 seconds instead of 465. It still checks any other proof itself.
-- `trim` asks Lake for a project's settings once, not before every step. With Mathlib, each time takes about a second, and a small project has about 20 steps.
-- On Lean 4.35 and later, Lean starts checking the result while it still checks the original, if there is enough memory.
-- A project with a `comparator.json` file now gets one check of all its results together, not one for each file.
-- When a build breaks, `trim` needs fewer builds to find what to put back. It learns from every file that failed, not from one group at a time.
-- Fixed a failure when Git is set to use SSH for GitHub addresses. Lake then changed a Git setting every time it started, and two checks at the same time could fail on Git's lock.
-- Fixed a failure on macOS after deleting part of an earlier run. `trim` can reuse that run's build to save time. If any of it is missing or changed, `trim` now builds from scratch.
-- On Lean 4.34 and earlier, the replay of a project's own files starts faster. Lean searches every compiled file for each module name that it gets, so `trim` no longer names a module that another name already covers.
-- On the same versions, `trim` replays a project's own files in several processes at once. On a project with 12 files, that took 89 seconds instead of 241 on a Mac, and used a fifth of the memory.
-- On the same versions, a project with many files can get one replay of everything. Lean then loads Mathlib once, not again for each file.
+
+**Easier to use**
+
 - Supports Lean 4.35.0-rc4, 4.36.0-rc1, 4.36.0-rc2, 4.37.0-rc2, 4.37.0 and 4.37.1.
+- Long runs show their progress on stderr. Use `--quiet` to hide it. A successful `trim` ends with the number of files and lines before and after.
+- Errors say what went wrong and what to do next. They show Lean's first error, suggest the theorem name you may have meant, and give the command to try again. Most end with a short prompt, so you can paste the whole message into a coding agent.
+- `trim` can use dependencies from a `.lake/packages` folder that is a link. A copy of a result still finds the run's dependencies.
+
+**Fixed**
+
+- Removing lines could change a universe name that Lean made up, such as the one in `Foo.noConfusion`, and `trim` then rejected a correct result. Such names end in a counter, and are now compared by position. Names that people wrote must still match.
+- Removing a definition by cases could move its hidden helper to another definition, and `trim` then rejected a correct result. The Batteries example in the README failed this way in 0.9.0.
+- `trim` no longer stops when removing code also removes a hidden helper that it can't explain. It puts back the code behind that helper and tries again. The check is as strict as before.
+- On macOS, `trim` stopped if part of an earlier run was deleted. It can reuse that run's build to save time. If any of it is missing or changed, `trim` now builds from scratch.
+- `trim` could fail when Git is set to use SSH for GitHub addresses. Lake then changed a Git setting every time it started, and two checks at the same time could fail on Git's lock.
+- `trim` failed on a new Lake project with no Git commits yet, and on projects that contain a number with more than 4,300 digits.
+- The experimental `stage1.statement` and `stage1.certify` commands stopped with a Lean error in every version since 0.7.0.
 
 ## 0.9.0
 
