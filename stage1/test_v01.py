@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from .v01 import compiler_pin, defaults, Pipeline, configure_output, target_candidates, measured_rows, validate_local_dependencies, external_environment
 from .adapter import PIN433RC2, adapter_for, Lean433RC2
 from .shared_replay import V01
@@ -326,6 +326,21 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
             self.assertIsNone(cached_baseline(cache,{**identity,'targets':['other']}))
             art.write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError,'compiled artifact changed'):cached_baseline(cache,identity)
+            # A run doesn't need the earlier build. It continues without it, and says why.
+            from .v01 import earlier_build
+            evidence=root/'evidence';evidence.mkdir();note=evidence/'baseline-cache-miss.json'
+            self.assertIsNone(earlier_build(cache,identity,lambda:None,evidence))
+            self.assertIn('compiled artifact changed',json.loads(note.read_text())['reason'])
+            art.unlink();self.assertIsNone(earlier_build(cache,identity,lambda:None,evidence))
+            self.assertIn('artifact set changed',json.loads(note.read_text())['reason'])
+            art.write_bytes(b'compiled');self.assertEqual(earlier_build(cache,identity,lambda:None,evidence),seed)
+            for name in ('checkpoint','identity'):
+                text=(seed/(name+'.json')).read_text();(seed/(name+'.json')).unlink()
+                self.assertIsNone(earlier_build(cache,identity,lambda:None,evidence))
+                (seed/(name+'.json')).write_text(text)
+            # Limits still stop the run.
+            from .runtime import BudgetExceeded
+            with self.assertRaises(BudgetExceeded):earlier_build(cache,identity,Mock(side_effect=BudgetExceeded('time')),evidence)
             (seed/'gate.json').write_text(json.dumps(dict(passed=False,tier='kernel')))
             with self.assertRaisesRegex(ValueError,'completed kernel baseline'):remember_baseline(cache,seed)
 
