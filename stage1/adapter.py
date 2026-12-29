@@ -307,8 +307,8 @@ class Lean435:
         self.run(root, "check-help", "help", "check")
 
     def native_run(self, root, label, *args, path=()):
-        from .native_helpers import command
-        return self.run(root, label, "env", *path, *command(self, root, HELPER), *args)
+        from .native_helpers import run
+        return run(self, root, HELPER, lambda program: self.run(root, label, "env", *path, *program, *args))
 
     def compile_stream_reader(self, root):
         import hashlib

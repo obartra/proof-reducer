@@ -12,7 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .native_helpers import command
+from .native_helpers import run
 from .runtime import atomic, sha
 
 HELPER = Path(__file__).with_name('CheckedModules.lean')
@@ -23,7 +23,8 @@ PARTS = ('.olean', '.olean.server', '.olean.private')
 def inspect(adapter, root, module, path):
     """Let Lean list the compiled file of each imported module, and constants with several copies."""
     output = adapter.new_path('dependency-files')
-    adapter.run(root, 'dependency-files', 'env', *path, *command(adapter, root, HELPER), module, str(output))
+    run(adapter, root, HELPER, lambda program:
+        adapter.run(root, 'dependency-files', 'env', *path, *program, module, str(output)))
     data = json.loads(output.read_text())
     names = [name for name, _ in data['modules']]
     if len(set(names)) != len(names):

@@ -14,7 +14,7 @@ import sqlite3
 import sys
 import zlib
 
-from .native_helpers import command
+from .native_helpers import run
 from .runtime import atomic, sha, CommandFailed
 from .stream import choose_owner, key
 
@@ -147,12 +147,14 @@ def collect(adapter, root, modules, out, *, targets=None, separate=()):
     """
     roots = set(modules)
     request = adapter.new_path('root-analysis-request')
-    output = adapter.new_path('root-analysis-data', '.jsonl.gz')
     targets = list(adapter.targets if targets is None else targets)
     atomic(request, dict(modules=sorted(roots), targets=targets, closure=True, separate=sorted(separate)))
     capture = Path(__file__).with_name('stream_capture.py')
-    receipt = adapter.runner.run('root-compiled-closure',
-        [sys.executable, str(capture), str(output), 'lake', 'env', *command(adapter, root, HELPER), str(request), '-'], root)
+    def start(program):
+        output = adapter.new_path('root-analysis-data', '.jsonl.gz')
+        return adapter.runner.run('root-compiled-closure',
+            [sys.executable, str(capture), str(output), 'lake', 'env', *program, str(request), '-'], root), output
+    receipt, output = run(adapter, root, HELPER, start)
     with gzip.open(output, 'rt') as handle:
         records = [json.loads(line) for line in handle]
     if len(records) < 3 or records[-1].get('complete') is not True or 'root_cone' not in records[-2]:

@@ -1,7 +1,40 @@
 """Pure fail-closed controls for dependency identity snapshots."""
-import copy,json,subprocess,sys,tempfile,unittest
+import copy,json,signal,subprocess,sys,tempfile,unittest
 from pathlib import Path
+from types import SimpleNamespace
 from .dependency_audit import compare_snapshots,read_snapshot
+
+class CrashedHelperTests(unittest.TestCase):
+    def start(self, script):
+        """Run a helper whose compiled program is this shell script."""
+        from . import native_helpers
+        from .runtime import CommandFailed
+        helper=Path('Helper.lean');programs=[]
+        adapter=SimpleNamespace(_native_helpers={helper:['sh','-c',script]})
+        def start(program):
+            programs.append(program[0])
+            code=0 if program[0]=='lean' else subprocess.run(program).returncode
+            if code:raise CommandFailed(dict(step='audit',log='audit.log',exit_code=code))
+            return 'passed'
+        def run():
+            return native_helpers.run(adapter,None,helper,start)
+        return run,programs
+
+    def test_lean_interprets_a_helper_that_crashes(self):
+        for script in ('kill -BUS $$','kill -SEGV $$','exit $((128+%d))'%signal.SIGBUS):
+            run,programs=self.start(script)
+            self.assertEqual(run(),'passed')
+            self.assertEqual(programs,['sh','lean'])
+            run()
+            self.assertEqual(programs,['sh','lean','lean'])  # The rest of the run doesn't try it again.
+
+    def test_a_failed_or_stopped_helper_does_not_run_again(self):
+        from .runtime import CommandFailed
+        for script in ('exit 1','kill -KILL $$','kill -TERM $$','exit 137'):
+            run,programs=self.start(script)
+            with self.assertRaises(CommandFailed):run()
+            self.assertEqual(programs,['sh'])
+
 
 class AuditContextPlanningTests(unittest.TestCase):
     def row(self,module,imports=(),names=()):
