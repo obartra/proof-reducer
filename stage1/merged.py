@@ -712,6 +712,8 @@ def candidate_steps(pipeline, baseline, analysis, out):
     _,current,_,_=adapter.discover(candidate)
     artifacts=emitted_artifacts(candidate,current,out/'emitted-artifacts.json')
     trusted=yield
+    if hasattr(pipeline,'progress'):
+        pipeline.progress('Checking the trimmed project with Lean')
     if comparator:
         gone={e.module for e in cuts}
         keys={(e.module,k) for e in selected for k in e.keys}
@@ -893,4 +895,5 @@ def write_review(pipeline, analysis, *, baseline_verified, empty_cleanup=False, 
     if empty_cleanup:
         print(message)
         return
-    print(f'Candidates, not verified: {pipeline.out / "report.md"}')
+    from .messages import display
+    print(display(f'Candidates, not verified: {pipeline.out / "report.md"}'))
