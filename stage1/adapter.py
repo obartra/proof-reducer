@@ -1,6 +1,7 @@
 """Version-pinned Lean and Comparator adapters."""
 
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
 import hashlib
 import json
@@ -224,6 +225,20 @@ def replayed_modules(log):
     """The modules that `leanchecker -v` reports in this log."""
     return sorted({line.removeprefix("replaying ").strip() for line in Path(log).read_text().splitlines()
                    if line.startswith("replaying ")})
+
+
+def compiled_parts(search_path, module, suffixes):
+    """The compiled files of a module, in the first folder of the path that has its package, as Lean looks."""
+    package, *_ = module.split(".")
+    for folder in filter(None, search_path.split(":")):
+        folder = Path(folder)
+        if (folder/package).is_dir() or (folder/(package + ".olean")).is_file():
+            base = folder.joinpath(*module.split("."))
+            parts = {s: p for s in suffixes if (p := base.with_name(base.name + s)).is_file()}
+            if ".olean" in parts:
+                return parts
+            break
+    raise ValueError(f"compiled module missing: {module}")
 
 
 def quote_module(name):
@@ -883,6 +898,53 @@ class Lean434(Lean435):
             raise ValueError("combined target module omitted an import")
         return dict(roots=list(roots), path=path, closure=closure, source_sha256=sha(source))
 
+    def separate_replays(self, root, required, processes):
+        """Replay each project module once, in several stock checkers at the same time.
+
+        More threads in one checker barely help. Each process replays its own
+        modules, and together they must cover every required one.
+        """
+        from .checked_modules import PARTS
+        from .replay_budget import split
+        search = self.new_path("lean-path", ".txt")
+        self.run(root, "lean-path", "env", "printenv", "LEAN_PATH", output=search)
+        paths = search.read_text().strip()
+        files = {m: compiled_parts(paths, m, PARTS) for m in required}
+        # leanchecker A also replays A.B. So A gets a copy with a name of its own.
+        folder = self.new_path("renamed-modules", "")
+        folder.mkdir()
+        renamed = {}
+        for module in required:
+            if not any(other.startswith(module + ".") for other in required):
+                continue
+            name = f"ProofReducerModule{len(renamed)}"
+            digests = {}
+            for part, path in files[module].items():
+                copy = folder / (name + part)
+                shutil.copyfile(path, copy)
+                digests[part] = sha(copy)
+                if digests[part] != sha(path):
+                    raise ValueError(f"compiled file changed while copying: {path}")
+            renamed[module] = dict(name=name, files_sha256=digests)
+        sizes = {m: sum(p.stat().st_size for p in files[m].values()) for m in required}
+        groups = split(sizes, processes)
+
+        def job(number, group):
+            names = [renamed[m]["name"] if m in renamed else m for m in group]
+            receipt = self.run(root, f"kernel-replay-part-{number}", "env", "env", "LEAN_NUM_THREADS=1",
+                               f"LEAN_PATH={folder}:{paths}", "leanchecker", "-v", *names)
+            real = {r["name"]: m for m, r in renamed.items()}
+            observed = sorted(real.get(m, m) for m in replayed_modules(self.evidence/receipt["log"]))
+            if not set(group) <= set(observed):
+                raise ValueError("stock checker omitted a required module")
+            return dict(modules=group, checked_modules=observed, replay=receipt, processes=len(groups),
+                        renamed={m: renamed[m] for m in group if m in renamed},
+                        protocol="stock leanchecker verbose, one of several processes")
+        rows = together(*(partial(job, i, group) for i, group in enumerate(groups, 1)))
+        if {m for row in rows for m in row["modules"]} != set(required):
+            raise ValueError("separate replays omitted a required module")
+        return rows
+
     def kernel_replay(self, root, owners, modules):
         if self.fresh_kernel_replay:
             return {}, self.fresh_replays(root, {self.scope_module, *owners.values()})
@@ -892,7 +954,7 @@ class Lean434(Lean435):
             # Stock leanchecker already accepts multiple module prefixes and
             # deduplicates their overlap. One invocation checks the same union
             # instead of rechecking descendants for every prefix separately.
-            from .replay_budget import choose_workers, mostly_one_module, one_replay_is_faster
+            from .replay_budget import choose_workers, mostly_one_module, one_replay_is_faster, replay_processes
             from .worker_policy import current
             maximum=getattr(self,'kernel_max_workers',5)
             idle_cap=current()
@@ -914,9 +976,15 @@ class Lean434(Lean435):
                 decision=choose_workers(samples,measured,requested,self.runner.rss_limit_kib*1024)
             decision['requested_maximum_workers']=maximum
             decision['idle_admission']=idle_cap
-            decision['together']=one_replay_is_faster([p['replay'] for p in pilot_receipts],len(required))
+            measured=[p['replay'] for p in pilot_receipts]
+            processes=min(len(required),replay_processes(measured,decision['workers'],self.runner.rss_limit_kib*1024)) if measured else 1
+            decision['processes']=processes
+            decision['together']=one_replay_is_faster(measured,len(required),processes)
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
             if decision['together'] and (rows:=self.one_replay(root,required)):
+                return {},[dict(rows[0],parallelism=decision,pilots=pilot_receipts),*rows[1:]]
+            if processes>1:
+                rows=self.separate_replays(root,required,processes)
                 return {},[dict(rows[0],parallelism=decision,pilots=pilot_receipts),*rows[1:]]
             receipt=self.run(root,'kernel-replay','env','env',f"LEAN_NUM_THREADS={decision['workers']}",'leanchecker','-v',*covering_prefixes(required))
             observed=replayed_modules(self.evidence/receipt['log'])

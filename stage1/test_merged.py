@@ -658,8 +658,10 @@ class MergedTests(unittest.TestCase):
             self.assertEqual((rows[0]['parallelism']['workers'],rows[0]['pilots']),(1,[]))
             # Two halves are worth more workers, so their memory is measured.
             (compiled/'A/C.olean').write_bytes(b'x'*700);(compiled/'A/B.olean').write_bytes(b'x'*690);(compiled/'A.olean').write_bytes(b'x'*30)
-            adapter.run.reset_mock();adapter.kernel_replay(root,dict(t='A.B'),paths)
+            adapter.run.reset_mock();adapter.separate_replays=Mock(return_value=[{}])
+            adapter.kernel_replay(root,dict(t='A.B'),paths)
             self.assertIn('kernel-replay-pilot',[c.args[1] for c in adapter.run.call_args_list])
+            adapter.separate_replays.assert_called_once_with(root,['A','A.B','A.C'],3)
             (compiled/'A/B.olean').write_bytes(b'x'*9000);(root/'replay.log').write_text('replaying A\n')
             with self.assertRaisesRegex(ValueError,'omitted required module'):
                 adapter.kernel_replay(root,dict(t='A.B'),paths)
@@ -922,13 +924,12 @@ class NativeMergedTests(unittest.TestCase):
                 row, = gate['kernel_replay']
                 self.assertEqual(row['targets'], ['side', 'target'])
 
-    def test_one_replay_of_a_whole_project(self):
-        from .adapter import COMBINED, PIN, replays_fresh, require_fresh_coverage
-        pin = os.getenv('STAGE1_FIXTURE_PIN', PIN)
-        root = Path(tempfile.mkdtemp(prefix='one-replay-')).resolve()
-        source, out = root/'input', root/'out'
+    def app_with_shared_theorem(self):
+        from .adapter import PIN
+        root = Path(tempfile.mkdtemp(prefix='replay-ways-')).resolve()
+        source = root/'input'
         (source/'App').mkdir(parents=True)
-        (source/'lean-toolchain').write_text(pin+'\n')
+        (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN', PIN)+'\n')
         (source/'lakefile.toml').write_text('name="App"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\n')
         # Both files declare the same theorem with a different proof. Lean keeps one.
         (source/'App/A.lean').write_text('theorem twice : True := trivial\ntheorem a : True := twice\n')
@@ -938,25 +939,51 @@ class NativeMergedTests(unittest.TestCase):
         for cmd in (['lake','update'], ['git','init','-q'], ['git','add','.'],
                     ['git','-c','user.name=Fixture','-c','user.email=test@example.org','commit','-qm','input']):
             subprocess.run(cmd, cwd=source, check=True)
-        start = ('import runpy; from stage1 import replay_budget; replay_budget.MARGIN = 0; '
-                 'runpy.run_module("stage1.v01", run_name="__main__")')
-        run = subprocess.run([sys.executable,'-B','-c',start,'trim',str(source),'--target','target','--jobs','1','--out',str(out)],
+        return root, source
+
+    def trimmed_app_replays(self, root, source, *start, jobs):
+        """Trim the project and return the replays of the original and the result."""
+        from .adapter import require_fresh_coverage
+        out = root/'out'
+        run = subprocess.run([sys.executable,'-B',*start,'trim',str(source),'--target','target','--jobs',jobs,'--out',str(out)],
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         self.assertNotIn('spare', (out/'App/B.lean').read_text())
         passes = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())['passes']
         for phase in ('baseline', 'merged-candidate'):
             gate = json.loads((Path(passes[phase]['path'])/'gate.json').read_text())
-            if not replays_fresh(pin):  # These versions check an export of the target.
-                self.assertEqual([row['targets'] for row in gate['kernel_replay']], [['target']])
+            require_fresh_coverage(gate, gate['versions']['pin'], ['target'])
+            yield gate['kernel_replay']
+
+    def exports_only(self):
+        from .adapter import PIN, replays_fresh
+        return not replays_fresh(os.getenv('STAGE1_FIXTURE_PIN', PIN))
+
+    def test_one_replay_of_a_whole_project(self):
+        from .adapter import COMBINED
+        start = ('import runpy; from stage1 import replay_budget; replay_budget.SHARE = 0; '
+                 'runpy.run_module("stage1.v01", run_name="__main__")')
+        for rows in self.trimmed_app_replays(*self.app_with_shared_theorem(), '-c', start, jobs='1'):
+            if self.exports_only():  # These versions check an export of the target.
+                self.assertEqual([row['targets'] for row in rows], [['target']])
                 continue
-            require_fresh_coverage(gate, pin, ['target'])
-            together, apart = gate['kernel_replay']
+            together, apart = rows
             self.assertEqual(together['module'], COMBINED)
             self.assertLessEqual({'App', 'App.A', 'App.B'}, set(together['combines']))
             self.assertEqual(len(apart['modules']), 1)
             self.assertIn(apart['modules'][0], ('App.A', 'App.B'))
             self.assertEqual(apart['checked_modules'], apart['modules'])
+
+    def test_project_modules_replay_in_several_processes(self):
+        for rows in self.trimmed_app_replays(*self.app_with_shared_theorem(), '-m', V01, jobs='2'):
+            if self.exports_only():
+                self.assertEqual([row['targets'] for row in rows], [['target']])
+                continue
+            own = [row for row in rows if 'processes' in row]
+            self.assertEqual(len(own), 2)
+            self.assertLessEqual({'App', 'App.A', 'App.B'}, {m for row in own for m in row['checked_modules']})
+            # `leanchecker App` would also replay App.A and App.B.
+            self.assertIn('App', {m for row in own for m in row['renamed']})
 
     def assert_fresh_gates(self, out, patches=False, earlier_run=False):
         from .adapter import DEPENDENCIES, RECORDED, replays_fresh, require_fresh_coverage

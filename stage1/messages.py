@@ -702,7 +702,7 @@ def diagnose(exc, args, pipeline=None):
                 "kernel-replay": "Lean proof check",
                 "kernel-export": "Exporting the proofs",
                 "compare": "Comparing statements (compare)",
-            }.get(step, step.replace("-", " "))
+            }.get(re.sub(r"-part-\d+$", "", step), step.replace("-", " "))
             return Message(
                 "result-rejected",
                 "The trimmed project failed a final check.",
