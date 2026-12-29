@@ -229,7 +229,7 @@ FIELDS={
 'error_code':('string','Optional stable failure identifier for scripts.'),
 'error_hint':('string','Optional advice for the next attempt.'),
 'error_log':('string','Optional log path relative to the run records folder.'),
-'error_prompt':('string','Optional name of a prompt file for a coding agent, in the run folder.'),
+'error_prompt':('string','Optional prompt for a coding agent. Pass it on together with the error.'),
 'error':('string null','Failure detail if available. If the run stops before setup finishes, there may be no report.'),
 'target':('array','Requested declaration names. Match these to the intended input.'),
 'toolchain':('string null','Exact Lean version, when known.'),

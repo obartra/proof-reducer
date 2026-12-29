@@ -228,28 +228,27 @@ class Messages(unittest.TestCase):
         self.assertNotIn("[0:", msg)
 
     def test_agent_prompt(self):
-        msg = self.cli(failure=ConnectionError("offline"))
-        prompt = self.state / "fix-prompt.md"
-        self.assertIn(f"Prompt for a coding agent: {messages.display(prompt)}", msg)
-        self.assertEqual(json.loads((self.state / "report.json").read_text())["error_prompt"], prompt.name)
-        text = prompt.read_text()
-        for part in ("Demo.main", str(self.project), "offline", "result with spaces-2", "don't add sorry"):
-            self.assertIn(part, text)
-        # A typo is fixed before anything is copied, so its records move aside.
-        moved = self.cli("--out", str(self.root / "typo"), target="Demo.mian").split("coding agent: ")[1].strip()
-        self.assertIn("Demo.main?", Path(moved).expanduser().read_text())
+        msg = " ".join(self.cli(failure=ConnectionError("offline")).split())
+        self.assertIn("copy this message from the top", msg)
+        prompt = json.loads((self.state / "report.json").read_text())["error_prompt"]
+        self.assertTrue(msg.endswith(" ".join(prompt.split())), msg)
+        for part in ("offline", "Demo.main", messages.display(self.project), "result with spaces-2"):
+            self.assertIn(part, msg)
+        self.assertLess(len(prompt), 900)
         self.assertNotIn("coding agent", self.cli())  # the output folder is taken
 
     def test_agent_prompt_fits_the_error(self):
         args = argparse.Namespace(
             project=str(self.project), subdir=".", target=["Demo.main"], out=self.out, invocation=self.arguments
         )
-        bug = messages.agent_prompt(messages.bug(ValueError("lost"), "starting"), args)
-        self.assertIn("Don't post the bug report", bug)
-        self.assertNotIn("bug report", messages.agent_prompt(messages.Message("network", "a", "b"), args))
-        for code in messages.TASKS:
-            self.assertIn(messages.TASKS[code], messages.agent_prompt(
-                messages.Message(code, "a", "b", kind=code if code in ("input", "resource", "verification", "bug") else "input"), args))
+        kinds = ("input", "resource", "verification", "bug")
+        for code, task in messages.TASKS.items():
+            kind = code if code in kinds else "resource" if code == "network" else "input"
+            text = messages.agent_prompt(messages.Message(code, "a", "b", kind=kind), args)
+            self.assertIn(task, text)
+            self.assertEqual("don't add sorry" in text, kind == "input" and "not-found" not in code)
+            self.assertEqual("before you post it" in text, kind in ("bug", "verification"))
+            self.assertEqual("exit code is 0" in text, kind != "bug")
 
     def test_progress(self):
         err = io.StringIO()

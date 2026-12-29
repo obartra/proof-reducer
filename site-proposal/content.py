@@ -244,9 +244,8 @@ def make(spec,samples,base,version):
         ('empty','Nothing was removed',p('Check the report for names you protected, changes the tool had to undo and time limits. Some unused code may remain even if the tool found no safe changes.'))])
     if '--quiet' in spec['commands']['trim']:
         out['trouble']=page('Troubleshooting','Every error says what went wrong and what to do next. Search this page for the first line of yours.',[
-            ('agent','Ask a coding agent to fix it',p('A failed run saves a prompt with your command, the error and what to try. The last line of the error shows where it is. Give that file to a coding agent.')+
-             b.code('Prompt for a coding agent: ~/trimmed.proof-reducer/fix-prompt.md','Output')+
-             p('It tells the agent not to change your theorems or use <code>sorry</code>, and to show you any bug report before you post it. It contains your paths and part of Lean’s output, so read it before you share it.')),
+            ('agent','Ask a coding agent to fix it',p('Most errors end with a short prompt. Copy the whole message, from <code>proof-reducer:</code> to the end, and paste it into a coding agent. It works in a web chat too, because the message includes the error and your command.')+
+             p('The prompt tells the agent not to change your theorems or use <code>sorry</code>, and to show you any bug report before you post it. The message contains your paths, so read it before you share it.')),
             ('build','Your project doesn’t build, so nothing was trimmed',p('The message shows Lean’s first error. Run <code>lake build</code> in the original project and fix it there. If the project builds on its own, compare its Lean version and dependencies with the ones in the log.')),
             ('target','Cannot find my theorem',p('<code>Cannot find Namespace.main in the project.</code> Use the '+a('docs','full name','#find-the-name-lean-uses')+'. If a similar name exists, the message suggests it. Check that the project path points to the right Lake package.')),
             ('sorry','A requested proof depends on sorry',p('A proof that your theorem uses is unfinished. In Lean, run <code>#print axioms Namespace.main</code> with your theorem’s name. Check the lemmas it uses too. Complete the missing proof, then start a new run.')),
@@ -270,8 +269,7 @@ def make(spec,samples,base,version):
         ('license','License',p(b.cite('Apache 2.0','LICENSE')+' · '+b.link(b.REPO+'/blob/main/NOTICE','Attributions')))])
     out.update(reference_pages(spec,samples,base))
     if '--quiet' in spec['commands']['trim']:
-        out['outputs']=out['outputs'].replace('report.json and provenance-map.json.','report.json and provenance-map.json. After most failures it also holds fix-prompt.md, a '+a('trouble','prompt for a coding agent','#agent')+'.')
-        out['exit']=out['exit'].replace('look for <code>error</code>.','<code>error_code</code> and <code>error_hint</code> say what went wrong and what to try.')
+        out['exit']=out['exit'].replace('look for <code>error</code>.','<code>error_code</code> and <code>error_hint</code> say what went wrong and what to try. <code>error_prompt</code> is a '+a('trouble','prompt for a coding agent','#agent')+'.')
     NF_LIST=r"""<ul style="overflow-wrap:anywhere">
 <li><code>LeanPool.NFWeakPartition.Submission.problem_NF_proves_not_WPP</code></li>
 <li><code>NFChoice.Foundation.NFStandard.NF_proves_not_WPP</code></li>
