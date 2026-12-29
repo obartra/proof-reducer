@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- See progress during long runs, or use `--quiet` to hide it. Successful trims show the change in files and lines.
-- Errors now show Lean’s first diagnostic, possible theorem names and how to retry. You can trim a new Lake project before its first Git commit.
-
+- Long runs show their progress on stderr. Use `--quiet` to hide it. A successful `trim` ends with the number of files and lines before and after.
+- Errors say what went wrong and what to do next. They show Lean's first error, suggest the theorem name you may have meant, and give the command to try again.
+- Fixed a failure on a new Lake project with no Git commits yet.
 - On Lean 4.34 and earlier, `trim` checks dependencies such as Mathlib once, not once for the original and again for the result. It saves a hash of every compiled dependency file, and later runs with the same files skip that check. It still checks all of your project's own modules every time. Use `--recheck-dependencies` to check everything again. See [Stock replay scope](docs/GATE.md#stock-replay-scope-by-lean-version).
 - `trim` runs every check it did before in much less time. It uses the Mathlib files that your project already has, reads your compiled files once, compiles its Lean helpers on Linux, and no longer compares the original with itself. With memory to spare, it also plans and builds the result while Lean checks the original.
 - New option `trim --quick`. Lean's Comparator checks only the result: the same statements, no new axioms, and proofs that the kernel accepts. The original's own proofs aren't checked, and neither is the list of removed helpers. The report says so.

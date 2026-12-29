@@ -193,7 +193,7 @@ def python_shims(state, runner):
 def compiler_pin(project):
     pin = (project / 'lean-toolchain').read_text().strip()
     if pin not in SUPPORTED:
-        raise messages.Problem(messages.Message('unsupported-lean',f'Unsupported Lean version {pin}.',
+        raise messages.Problem(messages.Message('unsupported-lean',f'Lean {pin.split(":v")[-1]} isn’t supported.',
             messages.version_hint(pin,SUPPORTED)),f'Unsupported Lean toolchain {pin}. Supported: ' + ', '.join(SUPPORTED))
     return pin
 
@@ -844,7 +844,7 @@ class Pipeline:
             # unimported modules, including definitions rather than theorems.
             candidates=set(build_paths)
         adapter.closure_build=True
-        self.progress(f'Building the original ({len(candidates):,} selected files)')
+        self.progress('Building the original')
         builds = adapter.build(root, {m:build_paths[m] for m in candidates})
         merged=getattr(self.args,'merged',False) and not self.review_scope
         challenge_builds=sorted(challenges.intersection(paths)) if not quick else []

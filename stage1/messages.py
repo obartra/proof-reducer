@@ -19,6 +19,7 @@ from functools import wraps
 from pathlib import Path
 from urllib.error import URLError
 
+from .native_helpers import crashed
 from .runtime import BudgetExceeded, CommandFailed, MemoryExceeded, manifest, tree_sha
 from .volume_guard import VolumeUnavailable
 
@@ -93,8 +94,8 @@ def version_hint(pin, supported):
     else:
         nearest = max(stable, key=numbers)
     return (
-        f"Check whether the project builds with {nearest}, or use a release of "
-        "proof-reducer that supports your Lean version."
+        f"The closest version it supports is {nearest.split(':v')[-1]}. See all of them at\n"
+        "https://obartra.github.io/proof-reducer/reference/compatibility/"
     )
 
 
@@ -220,7 +221,7 @@ def source_names(paths):
 
 def suggestions(name, names):
     suffix = sorted(s for s in names if s.endswith("." + name))
-    close = difflib.get_close_matches(name, sorted(names), n=3, cutoff=0.55)
+    close = difflib.get_close_matches(name, sorted(names), n=3, cutoff=0.75)
     choices = list(dict.fromkeys(suffix + close))[:3]
     return "Did you mean " + ", ".join(choices) + "?" if choices else ""
 
@@ -282,7 +283,7 @@ def excerpt(path):
             for raw in stream:
                 line = re.sub(r"\x1b\[[\d;]*m", "", raw.rstrip())
                 if not line or line.startswith(
-                    ("trace:", "✔", "⚠", "✖", "warning:", "info:", "[", "Build completed")
+                    ("trace:", "✔", "⚠", "✖", "warning:", "info:", "[", "Build completed", "Some required targets")
                 ):
                     collecting = False
                     continue
@@ -455,9 +456,14 @@ def diagnose(exc, args, pipeline=None):
                 "resource",
                 log,
             )
+        if crashed(status):
+            # Neither the project nor the result failed a check.
+            result = bug(exc, step, state, log)
+            result.detail += f"\nA program that Lean runs crashed (exit code {status})."
+            return result
         if (
             re.search(
-                "could not resolve|unable to access|failed to connect|timed out|network is unreachable|connection reset",
+                "could not resolve|could not read username|repository not found|unable to access|failed to connect|timed out|network is unreachable|connection reset",
                 detail,
                 re.IGNORECASE,
             )
@@ -650,8 +656,10 @@ def diagnose(exc, args, pipeline=None):
         if isinstance(exc, CommandFailed) and (phase == "baseline" or step.startswith("build-")):
             return Message(
                 "original-build",
-                "The original project failed its Lean checks.",
-                "Fix the error and start a new run with a new --out folder.",
+                "Your project doesn’t build, so nothing was trimmed."
+                if step.startswith(("build", "challenge"))
+                else "Your original project didn’t pass Lean’s checks, so nothing was trimmed.",
+                "Fix the error, then start a new run:\n" + fresh(args),
                 detail,
                 log=log,
             )

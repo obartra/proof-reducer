@@ -73,7 +73,15 @@ class Messages(unittest.TestCase):
     def diagnose(self, error, phase="baseline"):
         from types import SimpleNamespace
 
-        args = SimpleNamespace(target=["Demo.main"], jobs=1, memory_gib=8, max_seconds=5, baseline_seconds=90)
+        args = SimpleNamespace(
+            target=["Demo.main"],
+            jobs=1,
+            memory_gib=8,
+            max_seconds=5,
+            baseline_seconds=90,
+            out=self.out,
+            invocation=self.arguments,
+        )
         pipeline = SimpleNamespace(checkpoint={"phase": phase}, state=self.root)
         return messages.diagnose(error, args, pipeline)
 
@@ -81,13 +89,15 @@ class Messages(unittest.TestCase):
         message = self.command(
             "⚠ [2/4] Building Demo\nwarning: Demo.lean:1:0: unused\ntrace: .> LEAN_PATH=foo\n"
             "error: Demo.lean:2:33: Tactic decide proved that\n  1 + 1 = 3\nis false\n"
-            "error: Other.lean:4:5: missing\nerror: Lean exited with code 1"
+            "error: Other.lean:4:5: missing\nerror: Lean exited with code 1\n"
+            "Some required targets logged failures:\n- Demo\nerror: build failed"
         )
         self.assertIn("Demo.lean:2:33", message.detail)
         self.assertIn("is false", message.detail)
         self.assertIn("1 more", message.detail)
         self.assertNotIn("LEAN_PATH", message.detail)
         self.assertNotIn("warning", message.detail)
+        self.assertNotIn("required targets", message.detail)
         self.assertIn("--out", message.hint)
         self.assertIn(str(self.root / "lake.log"), message.render())
 
@@ -114,6 +124,13 @@ class Messages(unittest.TestCase):
         self.assertIn("memory", msg.title)
         self.assertEqual(len(messages.excerpt(msg.log).splitlines()), 10)
 
+    def test_crash_is_not_a_failed_check(self):
+        for phase in ("baseline", "merged-candidate"):
+            message = self.command("", step="dependency-audit", status=139, phase=phase)
+            self.assertEqual(message.kind, "bug")
+            self.assertIn("crashed (exit code 139)", message.detail)
+            self.assertEqual(message.log, self.root / "lake.log")
+
     def test_missing_folder(self):
         self.arguments[1] = "absent-project-folder"
         self.assertIn("absent-project-folder doesn’t exist", self.cli())
@@ -125,7 +142,7 @@ class Messages(unittest.TestCase):
     def test_version_and_retry(self):
         pin = self.project / "lean-toolchain"
         pin.write_text("leanprover/lean4:v4.36.1")
-        self.assertIn("v4.36.0", self.cli())
+        self.assertIn("closest version it supports is 4.36.0", self.cli())
         old = next(self.root.glob("*.attempt-*/records/report.json"))
         saved = old.read_bytes()
         self.assertNotIn("--resume", old.with_suffix(".md").read_text())
