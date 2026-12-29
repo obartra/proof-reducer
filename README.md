@@ -1,12 +1,12 @@
 # proof-reducer
 
-Extract a Lean 4 project for selected theorems or generate patches against the original checkout. `trim` checks the result with Lean’s kernel. `report` lists possible deletions. `split` makes a patch for projects that are too large to build. All three leave your checkout unchanged.
+Choose the Lean 4 theorems you want to keep. `trim` makes a separate project, removes code it can do without and asks Lean to check the result. Your checkout stays unchanged.
 
-[Quickstart](https://obartra.github.io/proof-reducer/docs/) · [CLI reference](https://obartra.github.io/proof-reducer/reference/) · [Benchmarks](https://obartra.github.io/proof-reducer/benchmarks/) · [Verification](https://obartra.github.io/proof-reducer/verification/) · [Changelog](CHANGELOG.md)
+[Quickstart](https://obartra.github.io/proof-reducer/docs/) · [CLI reference](https://obartra.github.io/proof-reducer/reference/) · [Results](https://obartra.github.io/proof-reducer/benchmarks/) · [Changelog](CHANGELOG.md)
 
 ## Install and commands
 
-On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check your project's `lean-toolchain` against the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash. Lean 4.34.0-rc2 supports the [kernel tier](docs/GATE.md#stock-replay-scope-by-lean-version) only.
+On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash.
 
 ```sh
 python3 -m venv .venv &&
@@ -18,82 +18,51 @@ proof-reducer --help
 
 Only run this on projects you trust. Lake can execute project code. Allow tens of minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project.
 
-Choose targets from the project's README, paper summary and statement files. Repeat `--target` for each result to preserve. An unreferenced theorem may itself be a deliverable. The `extract` report counts proposed theorems with no recorded callers and lists their names in `unused_theorems` in `report.json`.
-
 ### Try it on Batteries
 
-This example keeps the theorem `List.headD_eq_head?` at a specific Batteries commit. Use a fresh output path.
+This keeps `Nat.bisect_true` from a fixed revision of Batteries. It says that a bisection search ends at a number that passes the test. Review the source first and use a fresh output path.
 
 ```sh
 proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 \
-  --target 'List.headD_eq_head?' --out ./batteries-trimmed
+  --target Nat.bisect_true --out ./batteries-trimmed
 ```
 
-After **kernel tier passed**, open `./batteries-trimmed` to inspect the Lean project. Keep the sibling directory `./batteries-trimmed.proof-reducer` alongside it. It contains the run record, including `report.md` and `report.json`. With Lake installed, you can rebuild the result with `(cd ./batteries-trimmed && lake build)`.
+The result has 3 files and 78 lines of code. The original has 270 files and 20,548 lines.
 
-### Work on your own project
+When you see **kernel tier passed**, Lean has rechecked the proof and the tool has confirmed that the theorem’s statement matches the original. Open `./batteries-trimmed` to see the project. It points into `./batteries-trimmed.proof-reducer`, which also holds `report.md`. Deleting that folder breaks the link.
 
-Replace `./project` with the Lake project directory and `Namespace.main` with a fully qualified declaration name. Repeat `--target` for each theorem you want to keep.
+### Trim your project
 
-| Goal | Command | What you get |
-| --- | --- | --- |
-| Review possible deletions | `report` | A checked baseline and a list of candidates in `review/report.md` and `review/report.json`. Individual deletions are unverified. |
-| Make a large proof buildable | `split` | A patch that cuts the files one module imports. It takes seconds and doesn't build anything. Build the module to check it. |
-| Get a result sooner | `trim --quick` | A smaller project. Lean checks the result's statements and proofs, not the original's proofs. |
-| Inspect an existing build | `report --fast` | Candidates from compiled artifacts. No build, freshness check or kernel replay. |
-| Share a proof | `trim` | A separate project containing the modules needed for the targets, with checked deletions. |
-| Propose changes upstream | `trim --emit-patches` | Patches against a clean Git commit. The original module layout and Lake configuration stay intact. Only the complete applied series is checked. |
+Replace `./project` with your Lake directory. For a theorem called `main` inside `namespace Namespace`, use `Namespace.main`. Repeat `--target` for every result you want to keep. You can also pass a Comparator file to `--target`.
+
+Run the first command for an optional preview, the second for a separate project or the last for patches against a clean Git commit. Each works on its own.
 
 ```sh
-proof-reducer split ./project --module Foo.Main --patch ./split.patch
 proof-reducer report ./project --target Namespace.main --out ./review
 proof-reducer trim ./project --target Namespace.main --out ./trimmed
 proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patches ./patches
 ```
 
-Each command runs independently. A report is optional. Only use [`split`](docs/SPLIT.md) if the project is too large to build as it is.
-
-- **Protect additional declarations** with `--keep ./keep.txt`. List one fully qualified name per line. The tool also keeps their dependencies.
-- **Limit changes to private commands** with `--only internal`. This preserves whole modules and public declarations.
-- **Check redundant imports** with `trim --trim-imports`. This adds rebuild work and cannot be combined with `--only internal` or `--slow`.
-- **Run a project's dependency setup** with `--lake-update` when its `lake update` hook patches dependencies. Locked revisions must stay the same.
-- **Resume an interrupted run** by repeating the same command with `--resume`. Keep the original `--out` path and its sibling state directory, even if the output hasn't appeared yet.
-
-See [configuration](https://obartra.github.io/proof-reducer/docs/configuration/) for resource limits, caching and monorepos.
-
-### Choosing what to remove
-
-Project output defaults to `extract` and patches default to `cleanup`. Preview a patch selection with `report --profile cleanup`. See the [v0.9.0 patch guide](https://obartra.github.io/proof-reducer/v/0.9.0/docs/patches/) for examples.
-
-## Automation
-
-Pin the [v0.9.0 CLI metadata](https://obartra.github.io/proof-reducer/v/0.9.0/cli.json) alongside the executable. Read the [CI guide](https://obartra.github.io/proof-reducer/docs/automation/) before relying on a receipt. A completed report can still contain unverified proposals.
-
-[JSON schemas](https://obartra.github.io/proof-reducer/reference/machine/) · [Output fields](https://obartra.github.io/proof-reducer/reference/outputs/report-json/) · [Exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Agent index](https://obartra.github.io/proof-reducer/llms.txt)
-
-## Gate checks
-
-A successful `trim` builds the result, replays it with Lean's stock kernel, audits axioms and compares the target statements exactly. It also checks that the root project's computational definitions and helpers used by the targets retain their types and bodies. Proof terms can differ under the [proof-irrelevance policy](docs/GATE.md). The body comparison excludes pinned dependencies.
-
-If you're reviewing someone else's result, start with a trusted copy of the original statement. The [verification guide](https://obartra.github.io/proof-reducer/verification/) explains how to check it and what the independent Comparator adds.
+A report lists possible deletions. Only `trim` checks the result. For patches, that check covers the complete series applied together. If the project is too large to build, try [split](docs/SPLIT.md) first.
 
 ## Results
 
-| Project | Kept | Lines of code before | After | Removed |
-|---|---|---:|---:|---:|
-| [Four exponentials](docs/SPLIT.md) | 1 theorem | 885,399 | 127,507 | 85.6% |
-| [MarkoffModP](docs/MARKOFFMODP.md) | 14 theorems | 144,466 | 109,577 | 24.2% |
-| [zeta23](docs/ZETA23.md) | 50 theorems | 80,911 | 68,418 | 15.4% |
+| Project | Kept | Lines of code before | After |
+|---|---|---:|---:|
+| [MarkoffModP](docs/MARKOFFMODP.md) | 14 theorems | 144,466 | 109,577 |
+| [zeta23](docs/ZETA23.md) | 50 theorems | 80,911 | 68,418 |
 
-Every result passed the checks above. [More results](https://obartra.github.io/proof-reducer/benchmarks/)
+Every result passed the checks below. The [results page](https://obartra.github.io/proof-reducer/benchmarks/) has the rest. `split` cut the files that one theorem on [four exponentials](docs/SPLIT.md) imports from 4,808 to 690.
 
-## Status and limits
+## What does Lean check?
 
-A reduced package may omit public declarations used by downstream clients. Test those clients separately. The result need not be minimal.
+A successful `trim` builds the result, replays it with Lean's stock kernel, audits axioms and compares the target statements exactly. It also checks that the root project's computational definitions and helpers used by the targets retain their types and bodies. Proof terms can differ under the [proof-irrelevance policy](docs/GATE.md). The body comparison excludes external dependencies.
 
-Lean syntax, attributes, instances and initialization can make apparently unused code necessary. The tool keeps uncertain cases and restores changes that fail checks. A short time budget can also leave candidates untested. Zero removals alone tells you little about whether the code is necessary.
+If you're reviewing someone else's result, start with a trusted copy of the original statement. The [verification guide](https://obartra.github.io/proof-reducer/verification/) explains how to check it and what the independent Comparator adds.
 
-[Method](docs/METHOD.md) · [Which tool should I use?](https://obartra.github.io/proof-reducer/docs/choose/)
+The result may still contain unused code. Projects that import yours may need names that were removed. [Protect those names](https://obartra.github.io/proof-reducer/docs/protect/) and test those projects separately.
+
+[Choose a tool](https://obartra.github.io/proof-reducer/docs/choose/) · [Configuration](https://obartra.github.io/proof-reducer/docs/configuration/) · [Automation](https://obartra.github.io/proof-reducer/docs/automation/)
 
 ## Cite
 
@@ -105,8 +74,8 @@ Created and maintained by [Oscar Bartra](https://github.com/obartra).
 
 ## License
 
-[Apache License 2.0](LICENSE), with [NOTICE](NOTICE) for attributions. Corpus projects and dependencies retain their own licenses; this repository does not relicense them.
+[Apache License 2.0](LICENSE), with [NOTICE](NOTICE) for attributions. Corpus projects and dependencies retain their own licenses. This repository does not relicense them.
 
 ## Acknowledgments
 
-proof-reducer is independent of Anthropic, OpenAI and the Lean FRO. It uses Lean, Mathlib, Batteries, stock kernel replay and independent Comparator tooling, and draws on source-mapping and unused-declaration work including leaner and `#show_unused`. Corpus maintainers supplied the projects measured here; measurement is not their endorsement.
+proof-reducer is independent of Anthropic, OpenAI and the Lean FRO. It uses Lean, Mathlib, Batteries, stock kernel replay and independent Comparator tooling, and draws on source-mapping and unused-declaration work including leaner and `#show_unused`. Corpus maintainers supplied the projects measured here. Measurement is not their endorsement.

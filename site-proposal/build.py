@@ -123,7 +123,10 @@ hours = str(int(match(r"'--max-seconds',type=int,default=(\d+)", cli)) // 3600) 
 python_version = match(r"Linux, use (Python [\d.]+\+)", md)
 examples = md.replace("\\\n", " ")
 report, trim, patch = re.findall(r"^proof-reducer (?:trim|report) \./project .+$", examples, re.M)
-batteries = match(r"^(proof-reducer trim https://github.com/leanprover-community/batteries.git@.+)", examples)
+# The example in the 0.9.0 README fails. This one works in 0.9.0 and later.
+batteries = match(r"^(proof-reducer trim https://github.com/leanprover-community/batteries.git@.+)",
+                  (ROOT / "README.md").read_text(encoding="utf-8").replace("\\\n", " "))
+batteries = re.sub(r" +--target ", lambda _: " \\\n  --target ", batteries, count=1)
 fast = report.replace("./project", "./already-built-project") + " --fast"
 setup = match(r"```sh\n([\s\S]+?) &&\nproof-reducer --help", md)
 setup = re.sub(r"(--depth 1 )?--branch v[\d.]+ ", f"--depth 1 --branch v{version} ", setup)
@@ -154,14 +157,14 @@ register("guarantees", template("guarantees"))
 register("verify", template("verify"))
 
 article("how", "How trim works",
-        "It starts from the theorems you name, finds everything they depend on, removes the rest and has Lean check what’s left.", [
-    ("The original project", f'''<p><code>trim</code> works on its own copy. It builds that copy and records the exact statement of each theorem before it removes anything.</p>
+        "The first build shows what your theorems use. Later builds test which changes Lean will accept.", [
+    ("What happens during a run", f'''<p><code>trim</code> works on its own copy. It builds that copy and records the exact statement of each theorem before it removes anything. Downloading the compiler and building dependencies can take much of the first run.</p>
     <p>Look over a project before you run this on it. Building a Lean project can run its code.</p>
-    {code(batteries.replace("/work/batteries-trimmed", "./batteries-trimmed"))}'''),
-    ("Files", '''<p>Starting from the file that holds the theorem, <code>trim</code> follows every import. Files that it never reaches are left out. Patches keep the original files in place.</p>'''),
-    ("Declarations", '''<p>Inside the remaining files, it removes the definitions and lemmas that neither the theorems nor the remaining code use. One Lean definition can create several hidden helpers, so <code>trim</code> looks for uses of those too.</p>
-    <p>Some uses are hard to see, such as notation. If a group of removals breaks the build, <code>trim</code> splits the group and tries smaller ones.</p>'''),
-    ("Checking the result", f'''<p>The result has to build with exactly the planned removals. Lean’s kernel then <a href="pins.html">checks the proofs again</a>. The tool also confirms that the statements haven’t changed and that no new axioms appear.</p>
+    {code(batteries)}'''),
+    ("Follow imports from your theorems", '''<p>Starting from the file that holds the theorem, <code>trim</code> follows every import. Files that it never reaches are left out. Patches keep the original files in place.</p>'''),
+    ("Try removing unused code", '''<p>Inside the remaining files, it tries removing the definitions and lemmas that neither the theorems nor the remaining code use. One Lean definition can create several hidden helpers, so <code>trim</code> looks for uses of those too.</p>
+    <p>Some uses are hard to see, such as notation. If a group of removals breaks the build, <code>trim</code> splits the group and tries smaller ones. These repeated builds can take time even when few lines change.</p>'''),
+    ("Check the finished project", f'''<p>The result has to build with exactly the planned removals. Lean’s kernel then <a href="pins.html">checks the proofs again</a>. The tool also confirms that each target has the same compiled statement and uses only allowed axioms.</p>
     <p>For patches, it applies the whole set to a clean copy of your project and checks that.</p>
     <p>{cite("Technical details ↗", "docs/METHOD.md")}</p>{action("guarantees", "Checks and exceptions")}''')
 ])
@@ -169,7 +172,7 @@ article("how", "How trim works",
 article("limits", "Limits",
         "<code>trim</code> only deletes. It never rewrites a proof to need less, and it can leave some unused code behind.", [
     ("What it always keeps", '''<p>The theorems you name, the names in your keep file and everything they depend on. It also keeps syntax it doesn’t recognize, and it’s cautious with instances, attributes and code that runs at startup.</p>''' + action("configuration", "How to write a keep file")),
-    ("Other packages", '''<p>The check on definitions covers your own project. For Mathlib and other dependencies, it relies on the exact version your project pins. The axiom check does follow proofs into other packages.</p>''' + action("guarantees", "Definition and proof checks")),
+    ("Other packages", '''<p>The check on definitions covers your own project. For Mathlib and other dependencies, it relies on the exact version your project specifies. The axiom check does follow proofs into other packages.</p>''' + action("guarantees", "Definition and proof checks")),
     ("Lean versions", f'''<p>It works with Lean {pin_list}. If your <code>lean-toolchain</code> file names another version, it stops before it copies anything.</p>''' + action("pins", "Supported Lean versions")),
     ("Time, memory and disk", f'''<p>Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the {cite("disk rules", "docs/METHOD.md#bounded-disk-use")} before a long run.</p>
     <aside>If time runs short, <code>trim</code> may leave out some removals so that it can finish the final checks. You could end up with no changes at all.</aside>'''),
@@ -177,26 +180,28 @@ article("limits", "Limits",
 ])
 
 install_help = setup + " &&\nproof-reducer --help"
-trim_build = trim + " &&\n(cd ./trimmed && lake build)"
 keep_example = "# Replace these examples with existing names\nNamespace.publicLemma\nNamespace.publicDef"
 
 article("docs", "Quickstart",
-        "Run <code>trim</code> on a local Lean project and build the result in <code>./trimmed</code>. The original checkout stays unchanged.", [
+        "Try <code>trim</code> on a theorem from Batteries. Then use it on your own project without changing your checkout.", [
     ("What you’ll need", f'''<p>Use macOS or Linux, {cite(python_version)}, Git, curl and tar with zstd support. Compare your project’s <code>lean-toolchain</code> with the {link("pins.html", "supported versions")}.</p>
     <aside>Only build a project you trust. Lake hooks can execute code on your machine. Check the {link("limits.html", "memory and disk requirements")} before starting.</aside>'''),
-    ("Install in a virtual environment", f'''<p>In the parent directory of your Lean project, install {link(REPO + "/releases/tag/v" + version, "v" + version)}. Choose a directory where <code>.venv</code> and <code>proof-reducer</code> don’t already exist. If installation succeeds, continue in the same shell.</p>
+    ("Install in a virtual environment", f'''<p>Install {link(REPO + "/releases/tag/v" + version, "v" + version)}. Choose a directory where <code>.venv</code> and <code>proof-reducer</code> don’t already exist. If installation succeeds, continue in the same shell.</p>
     {code(install_help)}'''),
-    ("See what could be removed", f'''<p>Replace <code>./project</code> with the path to the project and <code>Namespace.main</code> with the full theorem name. Choose an unused output directory.</p>
-    {code(report)}
-    <p>Open <code>./review/report.md</code> for the file, line range and reason for each proposed deletion. The same data is in <code>./review/report.json</code>. Only the original project has been checked.</p>'''),
-    ("Build the reduced project", f'''<p>Use the same theorem name as above. The second command builds the result again, so you’ll need Lake and the matching Lean toolchain in your shell.</p>
-    {code(trim_build)}
-    <p>Keep <code>./trimmed.proof-reducer</code> on disk. Deleting it breaks the <code>./trimmed</code> symlink.</p>
-    <p>Before publishing, copy the reduced source and project configuration into a clean directory and build it there. Share that copy with the relevant records. The state directory can contain private inputs and caches.</p>
-    {action("verify", "Recheck the result")}'''),
-    ("Example with Batteries", f'''<p>This {cite("example from the README")} uses a fixed revision of Batteries and the theorem <code>List.headD_eq_head?</code>. Check the source before running it.</p>
-    {code(batteries.replace("/work/batteries-trimmed", "./batteries-trimmed"))}
-    {action("reference", "All commands")}''')
+    ("Try it on Batteries", f'''<p>You don’t need a local project. Review the {link("https://github.com/leanprover-community/batteries/tree/" + batteries.split("@")[1].split()[0], "Batteries source")} first. Run this in the same shell with an unused output path.</p>
+    {code(batteries)}
+    <p>This keeps <code>Nat.bisect_true</code>, which says that a bisection search ends at a number that passes the test. It took about a minute on a 2-core machine, after downloading the compiler. At the end you’ll see:</p>
+    {code("kernel tier passed: /home/you/batteries-trimmed\nReport: /home/you/batteries-trimmed.proof-reducer/report.md", "Output")}
+    <p>The original has 270 files and 20,548 lines of code. The result has 3 files and 78 lines.</p>
+    <p><code>kernel tier passed</code> means Lean’s kernel rechecked the proof. The tool also checked that <code>Nat.bisect_true</code> still has exactly the same statement and uses only allowed axioms.</p>
+    <p>Open <code>./batteries-trimmed</code> to see the smaller project. It’s a link into <code>./batteries-trimmed.proof-reducer</code>. That folder holds the project and the run’s report, <code>report.md</code>. Deleting it breaks the link.</p>'''),
+    ("Find the name Lean uses", '''<p>Look for the theorem in its source file. If you see <code>theorem main</code> inside <code>namespace Namespace</code>, the full name is <code>Namespace.main</code>. After the namespace ends, try <code>#check Namespace.main</code> in your Lean editor. If Lean shows the expected statement, use that name.</p>
+    <p>Repeat <code>--target</code> for every result you need. <a href="extract.html#targets">Which results should I keep?</a></p>'''),
+    ("Trim your project", f'''<p>Replace <code>./project</code> with your Lake project directory and <code>Namespace.main</code> with the full name. Choose a fresh output path.</p>
+    {code(trim)}
+    <p>Open <code>./trimmed</code> and keep <code>./trimmed.proof-reducer</code> beside it. Before sharing, copy the source and project configuration into a clean directory and build there. The folder with the report can contain private inputs and caches.</p>
+    <p>See also {link("review.html", "report")} for a list of possible deletions. You can skip that step.</p>
+    {action("verify", "Recheck the result")}''')
 ])
 
 article("configuration", "Configuration",
@@ -209,10 +214,10 @@ article("configuration", "Configuration",
     {code(keep_example, "keep.txt")}
     {code(trim + " --keep ./keep.txt")}'''),
     ("Time, memory and disk", f'''<p>The time limit is {cite(hours, "stage1/v01.py")} unless you change it. The number of jobs and the memory limit depend on your machine.</p>
-    <p>To leave room for other work, or if a run stops because it needs too much memory, lower them.</p>
+    <p>Lower <code>--jobs</code> to run fewer tasks at once. Set <code>--memory-gib</code> to limit how much memory the run may use.</p>
     {code(trim + " --jobs 2 --memory-gib 8")}
     <p>To save time across runs, give each one the same <code>--cache-dir</code>. See <a href="trim.html#speed-and-limits">all the limits</a> and their defaults.</p>'''),
-    ("Interrupted runs", f'''<p>Keep the entire <code>&lt;out&gt;.proof-reducer</code> directory, including <code>checkpoint.json</code>. Repeat the original command with <code>--resume</code> and the same <code>--out</code> path, even if the output symlink doesn’t exist yet. For the keep-file example, run</p>
+    ("Interrupted runs", f'''<p>Keep <code>&lt;out&gt;.proof-reducer</code>. Its <code>checkpoint.json</code> file tells the tool where to continue. Repeat the original command with <code>--resume</code> and the same <code>--out</code> path, even if the output symlink doesn’t exist yet. For the keep-file example, run</p>
     {code(trim + " --keep ./keep.txt --resume")}
     <p>If you’ve changed the source, options or saved files, the checkpoint may no longer match. Start a new run in a different output directory.</p>
     {action("limits", "Resource limits")}''')
@@ -221,20 +226,21 @@ article("configuration", "Configuration",
 gate = read("docs/GATE.md")
 fixtures = re.findall(r"4\.\d+\.\d+", match(r"Public fixtures exercise full tier on (.*)", gate))
 pin_rows = [[cite(pin), "Candidate" if "-rc" in pin else "Stable",
-             "Root modules and fresh replay" if pin.startswith(("4.33.", "4.34.")) else "Target export",
+             "Root modules and fresh replay" if pin.startswith(("4.32.", "4.33.", "4.34.")) else "Target export",
              cite("Passes", "docs/GATE.md") if pin in fixtures else "None listed"] for pin in pins]
+fresh_scope = "Lean checks declarations in the selected project modules. A separate <code>leanchecker --fresh</code> run then rechecks each target module and everything it imports, including Lean’s core library."
 article("pins", "Supported Lean versions",
         "Use the exact version listed in your project’s <code>lean-toolchain</code> file. A release candidate and the final release count as different versions.", [
     ("Finding your version", f'''<p>Run this in the root of your Lean project.</p>
     {code("cat lean-toolchain")}
-    <p>For example, <code>leanprover/lean4:v{cite(pins[-2])}</code> selects the exact version after the <code>v</code>. If your version isn’t listed below, the tool stops before copying or building the project.</p>'''),
-    ("Version table", f'''<p><code>report</code> and <code>trim</code> support every version below. The last column identifies the versions with a passing full-tier Comparator example in this repository.</p>
-    {table("Supported compiler pins", ["Lean", "Channel", "Stock replay", "Comparator test"], pin_rows)}
-    <p><strong>Root modules and fresh replay.</strong> Lean checks declarations in the selected project modules. A separate <code>leanchecker --fresh</code> run then rechecks each target module and everything it imports, including Lean’s core library.</p>
+    <p>For example, <code>leanprover/lean4:v{pins[-2]}</code> selects the exact version after the <code>v</code>. If your version isn’t listed below, the tool stops before copying or building the project.</p>'''),
+    ("Version table", f'''<p><code>report</code> and <code>trim</code> support every version below. The last column identifies the versions with a passing Comparator example in this repository.</p>
+    {table("Supported Lean versions", ["Lean", "Channel", "Stock replay", "Comparator test"], pin_rows)}
+    <p><strong>Root modules and fresh replay.</strong> {fresh_scope}</p>
     <p><strong>Target export.</strong> Lean checks the exported target declarations and the dependencies included in that export. Other declarations in those modules may be absent.</p>
     <p>On versions that use target exports, <a href="verify.html">run a separate fresh replay</a> of each target module to check its full import closure.</p>
-    <p>{cite("Compiler specifications ↗", "stage1/adapter.py")} · {cite("Gate tiers ↗", "docs/GATE.md")}</p>'''),
-    ("What to include with a proof", '''<p>Include the exact compiler and dependency revisions along with the original statements. To claim full tier, include the passing Comparator result for your own challenge.</p>''' + action("verify", "Check the result"))
+    <p>{cite("Compiler specifications ↗", "stage1/adapter.py")} · {cite("Verification policy ↗", "docs/GATE.md")}</p>'''),
+    ("What to include with a proof", '''<p>Include the exact compiler and dependency revisions along with the original statements. If you ran Comparator independently, include its result and the trusted statement you used.</p>''' + action("verify", "Check the result"))
 ])
 
 # Version headings come from the changelog. Write a user-facing summary for each.
@@ -248,7 +254,7 @@ summaries = {
     "0.7.1": "Adds <code>--lake-update</code> for projects whose <code>lake update</code> hook patches their dependencies.",
     "0.7.0": "Corrects the target statement check, which now compares complete compiled types. Lean 4.33 and 4.34 runs also replay every import of the target modules. Use this release or later to check statements.",
     "0.6.0": "Patch output now defaults to <code>cleanup</code>. Use <code>--profile extract</code> for broader removal. Certificate verification is experimental.",
-    "0.5.1": "Use <code>trim --trim-imports</code> to remove redundant direct imports after declaration selection. The full result must pass the kernel gate.",
+    "0.5.1": "Use <code>trim --trim-imports</code> to remove redundant direct imports after declaration selection. The full result must pass the final checks.",
     "0.5.0": "Check declarations inside nested <code>open</code>, <code>omit</code> and <code>set_option</code> commands.",
     "0.4.1": "Made root-package analysis the default for <code>report --fast</code>. Use <code>--no-root-analysis</code> to select the previous implementation.",
     "0.4.0": "Added <code>--root-analysis</code> as an option for fast reports.",

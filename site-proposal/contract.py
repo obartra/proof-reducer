@@ -32,7 +32,7 @@ HELP = {
     '--stream-threshold': 'Projects with more modules than this are analyzed in parts to save memory.',
     '--fast': 'Skip the build and read the files that your last lake build left. This takes seconds or minutes, but the list may be out of date if you changed the code since.',
     '--trim-imports': 'Also remove imports that another import already provides. This adds a rebuild.',
-    '--emit-patches': 'Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.',
+    '--emit-patches': 'Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately.',
     '--profile': 'Record how much time and memory each step takes.',
     '--root-analysis': 'Read only your project’s own compiled files. This is already the default with --fast.',
     '--no-root-analysis': 'Use the earlier analysis with --fast.',
@@ -139,14 +139,14 @@ def specification(source,version,split_source):
     profiles = '--include' in parsers['trim']._option_string_actions
     if profiles:
         help_text['--timings'] = help_text['--profile']
-        help_text['--profile'] = 'How much to remove. extract removes everything it can that your targets don’t use. cleanup removes only unused families of numbered names, which are usually generated.'
+        help_text['--profile'] = 'Which names to consider. extract looks for unused declarations across the project. cleanup focuses on groups of numbered names.'
         help_text['--include'] = 'With cleanup, also consider this declaration or module. Repeat it to add more.'
     if '--min-free-gib' in parsers['trim']._option_string_actions:
         help_text['--min-free-gib'] = 'How much disk space to leave free, in GiB. The run stops before it uses more.'
     if '--recheck-dependencies' in parsers['trim']._option_string_actions:
         help_text['--recheck-dependencies'] = 'Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.'
     if '--quick' in parsers['trim']._option_string_actions:
-        help_text['--quick'] = 'Check only the result: the same statements, no new axioms, and proofs that Lean accepts. The original’s own proofs aren’t checked.'
+        help_text['--quick'] = 'Check the reduced proofs and their axioms against the allowed list. The statements must still match. The original’s own proofs aren’t checked.'
     if '--lake-update' in parsers['trim']._option_string_actions:
         help_text['--lake-update'] = 'Run lake update in the copy before building. Use it if the project changes its dependencies during lake update.'
     if 'named_targets' in source:
@@ -230,14 +230,14 @@ FIELDS={
 'error_hint':('string','Optional advice for the next attempt.'),
 'error_log':('string','Optional log path relative to the run records folder.'),
 'error_prompt':('string','Optional name of a prompt file for a coding agent, in the run folder.'),
-'error':('string null','Failure detail if available. A failure before pipeline creation may leave no receipt.'),
+'error':('string null','Failure detail if available. If the run stops before setup finishes, there may be no report.'),
 'target':('array','Requested declaration names. Match these to the intended input.'),
-'toolchain':('string null','Compiler pin, if resolved.'),
-'gate_tier':('string null','Final output tier. A successful trim records kernel. Reports have no final tier.'),
-'gate_policy':('string null','Identity policy recorded for the result, when available.'),
+'toolchain':('string null','Exact Lean version, when known.'),
+'gate_tier':('string null','Which checks the result passed. A successful trim records kernel. A report leaves this null because it never checks a reduced project.'),
+'gate_policy':('string null','Version of the rules for comparing the result with the original, when recorded.'),
 'baseline_gate_tier':('string null','Checks on the starting project only. Null on fast reports.'),
-'proposal_gate_tier':('null','Proposals are unverified, even after a successful baseline.'),
-'mode':('string','Report variant. A trim receipt need not carry this field.'),
+'proposal_gate_tier':('null','Proposed deletions remain unchecked even if the original project passed.'),
+'mode':('string','Report variant. A trim report need not carry this field.'),
 'removable_commands':('integer','Count of proposed source commands.'),
 'declaration_count':('integer','Names associated with proposed commands. A command may introduce several names.'),
 'removable_declarations':('array','Candidate rows with file, module, line_start, line_end, names, kind, reason and status.'),
@@ -281,6 +281,6 @@ def contracts(base):
             if field in row: attrs[field]=dict(props[field],const=row[field])
         if k=='report': attrs['mode']={'enum':['report','report --merged']}
         schemas[k]={'$schema':'https://json-schema.org/draft/2020-12/schema',
-                    '$id':base+'schemas/'+k+'.json','title':k+' receipt (core fields)',
+                    '$id':base+'schemas/'+k+'.json','title':k+' report (core fields)',
                     'type':'object','properties':attrs,'required':list(row),'additionalProperties':True}
     return schemas,samples
