@@ -1,5 +1,5 @@
 """Pure fail-closed controls for dependency identity snapshots."""
-import copy,json,tempfile,unittest
+import copy,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from .dependency_audit import compare_snapshots,read_snapshot
 
@@ -639,9 +639,22 @@ unsafe def main (args : List String) : IO Unit := do
         parsed=read_snapshot(output)
         self.assertEqual(parsed['nodes'],2*count+1)
         fn=digest(['expression-v1','const',[['Nat','succ'],[]],[]])
-        arg=digest(['expression-v1','nat',count-1,[]])
+        arg=digest(['expression-v1','nat',str(count-1),[]])
         expected=digest(['expression-v1','app',None,[fn,arg]])
         self.assertEqual(parsed['declarations'][('target',)]['value_sha256'],[expected])
+
+    def test_trim_accepts_numbers_with_thousands_of_digits(self):
+        from .adapter import PIN
+        root=Path(tempfile.mkdtemp(prefix='stage1-long-number-')).resolve();source=root/'input';source.mkdir()
+        (source/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
+        (source/'lakefile.toml').write_text('name="App"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\n')
+        number='7'*4855
+        (source/'App.lean').write_text(f'theorem unused : True := .intro\ndef long : Nat := {number}\ntheorem target : long = {number} := rfl\n')
+        run=subprocess.run([sys.executable,'-B','-m','stage1.v01','trim',str(source),'--target','target','--out',str(root/'out'),
+            '--jobs','1','--memory-gib','6','--max-seconds','1500'],capture_output=True,text=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        text=(root/'out/App.lean').read_text()
+        self.assertNotIn('unused',text);self.assertEqual(text.count(number),2)
 
     def test_independent_modules_with_duplicate_names_keep_separate_kernel_contexts(self):
         from .adapter import PIN,adapter_for

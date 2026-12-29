@@ -50,7 +50,8 @@ unsafe def expression (ref : IO.Ref State) (out : IO.FS.Stream) (e : Expr) : IO 
     | .lam _ t b bi => pure ("lam", toJson (reprStr bi), #[← expression ref out t, ← expression ref out b])
     | .forallE _ t b bi => pure ("forall", toJson (reprStr bi), #[← expression ref out t, ← expression ref out b])
     | .letE _ t v b nondep => pure ("let", toJson nondep, #[← expression ref out t, ← expression ref out v, ← expression ref out b])
-    | .lit (.natVal n) => pure ("nat", toJson n, #[])
+    -- As text, because JSON readers limit how long a number can be.
+    | .lit (.natVal n) => pure ("nat", toJson (toString n), #[])
     | .lit (.strVal s) => pure ("string", toJson s, #[])
     | .proj n i b => pure ("proj", .arr #[name n, toJson i], #[← expression ref out b])
     | .fvar _ | .mvar _ => throw (IO.userError "open expression in compiled declaration")
