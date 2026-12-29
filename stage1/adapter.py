@@ -830,22 +830,26 @@ class Lean434(Lean435):
             # Stock leanchecker already accepts multiple module prefixes and
             # deduplicates their overlap. One invocation checks the same union
             # instead of rechecking descendants for every prefix separately.
-            from .replay_budget import choose_workers
-            leaves=[m for m in required if not any(n.startswith(m+'.') for n in required)]
-            pilots=list(dict.fromkeys([m for m in sorted(set(owners.values())) if m in leaves]+leaves[-1:]))[:2]
-            samples=[];pilot_receipts=[]
-            for module in pilots:
-                pilot=self.run(root,'kernel-replay-pilot','env','env','LEAN_NUM_THREADS=1','leanchecker','-v',module)
-                pilot_receipts.append(dict(module=module,replay=pilot))
-                footprint=pilot.get('command_peak_memory_footprint_bytes',0)
-                # Non-macOS CI has no ri_phys_footprint; use sampled RSS there.
-                samples.append(footprint or pilot['peak_rss_bytes'])
-            measured=getattr(self.runner,'peak_footprint_bytes',0)
+            from .replay_budget import choose_workers, mostly_one_module
             from .worker_policy import current
             maximum=getattr(self,'kernel_max_workers',5)
             idle_cap=current()
-            requested=min(idle_cap['workers'],maximum) if idle_cap else maximum
-            decision=choose_workers(samples,measured,requested,self.runner.rss_limit_kib*1024)
+            pilot_receipts=[]
+            if mostly_one_module(root,required):
+                decision=dict(workers=1,scope='one module holds at least half of the compiled code, so nothing ran first to measure memory')
+            else:
+                leaves=[m for m in required if not any(n.startswith(m+'.') for n in required)]
+                pilots=list(dict.fromkeys([m for m in sorted(set(owners.values())) if m in leaves]+leaves[-1:]))[:2]
+                samples=[]
+                for module in pilots:
+                    pilot=self.run(root,'kernel-replay-pilot','env','env','LEAN_NUM_THREADS=1','leanchecker','-v',module)
+                    pilot_receipts.append(dict(module=module,replay=pilot))
+                    footprint=pilot.get('command_peak_memory_footprint_bytes',0)
+                    # Non-macOS CI has no ri_phys_footprint; use sampled RSS there.
+                    samples.append(footprint or pilot['peak_rss_bytes'])
+                measured=getattr(self.runner,'peak_footprint_bytes',0)
+                requested=min(idle_cap['workers'],maximum) if idle_cap else maximum
+                decision=choose_workers(samples,measured,requested,self.runner.rss_limit_kib*1024)
             decision['requested_maximum_workers']=maximum
             decision['idle_admission']=idle_cap
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))

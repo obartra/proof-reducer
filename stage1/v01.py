@@ -16,7 +16,7 @@ import time
 import urllib.request
 
 from .adapter import challenge_modules, covering_modules, named_targets, solution_modules, source_closure, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
-from .runtime import Runner, BudgetExceeded, MemoryExceeded, CommandFailed, atomic, copy_budget, manifest, sha, tree_sha
+from .runtime import clone_folder, Runner, BudgetExceeded, MemoryExceeded, CommandFailed, atomic, copy_budget, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
 PASS_ORDER=('baseline','compiled-plan','merged-candidate','module-closure','closure-baseline','cone','inventories',
@@ -118,6 +118,7 @@ def reuse_project_build(source, root, runner, *, own_build=False):
         for here,there in copies:
             need,basis=copy_budget(here,clone=True)
             runner.admit('copy-project-build',root,need,basis=basis)
+            if clone_folder(here,there):continue
             try:runner.run('copy-project-build',['/bin/cp','-c','-R','-P','-p',str(here),str(there)],root)
             except CommandFailed as exc:
                 if exc.receipt['exit_code']<0:raise
