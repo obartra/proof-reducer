@@ -37,3 +37,16 @@ def mostly_one_module(root, modules):
         if not parts[0].is_file():return False
         sizes.append(sum(p.stat().st_size for p in parts if p.is_file()))
     return bool(sizes) and max(sizes)*2>=sum(sizes)
+
+
+def one_replay_is_faster(load_seconds, modules):
+    """Whether to replay a project together with its dependencies, not module by module.
+
+    A separate replay of a small module is mostly the time to load what it
+    imports. Checking all of that once took about as long as loading it
+    LOADS_PER_CHECK times, on the projects measured so far.
+    """
+    return bool(load_seconds) and modules > LOADS_PER_CHECK
+
+
+LOADS_PER_CHECK = 240

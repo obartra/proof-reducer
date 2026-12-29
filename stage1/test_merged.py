@@ -621,7 +621,7 @@ class MergedTests(unittest.TestCase):
             adapter.kernel_batch=True
             (root/'replay.log').write_text('replaying A\nreplaying A.B\n')
             adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
-                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=10*2**30))
+                wall_seconds=1,peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=10*2**30))
             _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
             self.assertEqual(adapter.run.call_args.args,
                 (root,'kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A'))
@@ -651,7 +651,7 @@ class MergedTests(unittest.TestCase):
             adapter=Lean434(runner,None,['t'],'kernel');adapter.kernel_batch=True;adapter.kernel_max_workers=4
             (root/'replay.log').write_text('replaying A\nreplaying A.B\nreplaying A.C\n')
             adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
-                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
+                wall_seconds=1,peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
             _,rows=adapter.kernel_replay(root,dict(t='A.B'),paths)
             self.assertEqual([c.args[1:] for c in adapter.run.call_args_list],
                 [('kernel-replay','env','env','LEAN_NUM_THREADS=1','leanchecker','-v','A')])
@@ -674,7 +674,7 @@ class MergedTests(unittest.TestCase):
             adapter.runner=Mock(peak_footprint_bytes=2**30,rss_limit_kib=96*2**20)
             (root/'replay.log').write_text('replaying A\n')
             adapter.run=Mock(return_value=dict(log='replay.log',exit_code=0,
-                peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
+                wall_seconds=1,peak_rss_bytes=2**30,command_peak_memory_footprint_bytes=2**30))
             for jobs,idle_aware,idle,expected in [(12,'',0,12),(1,'',0,1),(12,'1',1000,5),(12,'1',0,1),(1,'1',1000,1)]:
                 with self.subTest(jobs=jobs,idle_aware=idle_aware,idle=idle):
                     adapter.kernel_max_workers=jobs
@@ -921,6 +921,41 @@ class NativeMergedTests(unittest.TestCase):
             else:
                 row, = gate['kernel_replay']
                 self.assertEqual(row['targets'], ['side', 'target'])
+
+    def test_one_replay_of_a_whole_project(self):
+        from .adapter import COMBINED, PIN, replays_fresh, require_fresh_coverage
+        pin = os.getenv('STAGE1_FIXTURE_PIN', PIN)
+        if not replays_fresh(pin):
+            self.skipTest('this version checks an export')
+        root = Path(tempfile.mkdtemp(prefix='one-replay-')).resolve()
+        source, out = root/'input', root/'out'
+        (source/'App').mkdir(parents=True)
+        (source/'lean-toolchain').write_text(pin+'\n')
+        (source/'lakefile.toml').write_text('name="App"\ndefaultTargets=["App"]\n[[lean_lib]]\nname="App"\n')
+        # Both files declare the same theorem with a different proof. Lean keeps one.
+        (source/'App/A.lean').write_text('theorem twice : True := trivial\ntheorem a : True := twice\n')
+        (source/'App/B.lean').write_text('theorem twice : True := id trivial\ntheorem b : True := twice\ntheorem spare : True := .intro\n')
+        (source/'App.lean').write_text('import App.A\nimport App.B\ntheorem target : True ∧ True := ⟨a, b⟩\n')
+        (source/'.gitignore').write_text('.lake/\n')
+        for cmd in (['lake','update'], ['git','init','-q'], ['git','add','.'],
+                    ['git','-c','user.name=Fixture','-c','user.email=test@example.org','commit','-qm','input']):
+            subprocess.run(cmd, cwd=source, check=True)
+        start = ('import runpy; from stage1 import replay_budget; replay_budget.LOADS_PER_CHECK = 0; '
+                 'runpy.run_module("stage1.v01", run_name="__main__")')
+        run = subprocess.run([sys.executable,'-B','-c',start,'trim',str(source),'--target','target','--jobs','1','--out',str(out)],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assertNotIn('spare', (out/'App/B.lean').read_text())
+        passes = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())['passes']
+        for phase in ('baseline', 'merged-candidate'):
+            gate = json.loads((Path(passes[phase]['path'])/'gate.json').read_text())
+            require_fresh_coverage(gate, pin, ['target'])
+            together, apart = gate['kernel_replay']
+            self.assertEqual(together['module'], COMBINED)
+            self.assertLessEqual({'App', 'App.A', 'App.B'}, set(together['combines']))
+            self.assertEqual(len(apart['modules']), 1)
+            self.assertIn(apart['modules'][0], ('App.A', 'App.B'))
+            self.assertEqual(apart['checked_modules'], apart['modules'])
 
     def assert_fresh_gates(self, out, patches=False, earlier_run=False):
         from .adapter import DEPENDENCIES, RECORDED, replays_fresh, require_fresh_coverage

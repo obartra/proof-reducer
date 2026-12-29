@@ -220,6 +220,12 @@ def covering_prefixes(modules):
     return sorted(m for m in names if not covered(m))
 
 
+def replayed_modules(log):
+    """The modules that `leanchecker -v` reports in this log."""
+    return sorted({line.removeprefix("replaying ").strip() for line in Path(log).read_text().splitlines()
+                   if line.startswith("replaying ")})
+
+
 def quote_module(name):
     """Spell a module name as Lean source, with guillemets where a part needs them."""
     return ".".join(p if re.fullmatch(r"[^\W\d][\w'!?]*", p) else f"«{p}»" for p in name.split("."))
@@ -467,7 +473,7 @@ class Lean435:
                     exact_statement_diff="pass" if baseline else "trusted baseline",
                     solution_exports=exports, inventory_audit=inventory_audit)
         if isinstance(self, Lean434):
-            if not self.fresh_kernel_replay:
+            if not self.fresh_kernel_replay and not any(row.get("module") == COMBINED for row in replays):
                 own = {m for row in replays for m in row.get("checked_modules", ())}
                 replays.extend(self.fresh_replays(root, {r["module"] for r in statements.values()}, own))
             require_fresh_coverage(result, self.pin, self.targets)
@@ -787,7 +793,7 @@ class Lean434(Lean435):
         combined = self.combine_roots(root, sorted(outside), {"": (outside, None, None)}, DEPENDENCIES)
         if not combined or combined["closure"][0] != outside | {DEPENDENCIES}:
             return None
-        files, shared = inspect(self, root, DEPENDENCIES, combined["path"])
+        files, shared, _ = inspect(self, root, DEPENDENCIES, combined["path"])
         files.pop(DEPENDENCIES)
         if files.keys() != outside:
             raise ValueError("dependency file list differs from the import closure")
@@ -811,6 +817,44 @@ class Lean434(Lean435):
         return row
 
     recheck_dependencies = False
+
+    def one_replay(self, root, required):
+        """Replay the whole project and its dependencies together, from an empty kernel.
+
+        A separate replay of each module loads Mathlib again every time. Return
+        None to use separate replays, for example if Lean can't import every
+        module together.
+
+        Two modules can declare the same theorem, and this checks the copy that
+        Lean keeps. Another copy with the same proof needs no check of its own.
+        A module with a different proof gets a separate replay too.
+        """
+        from .checked_modules import inspect
+        own = set(required)
+        combined = self.combine_roots(root, sorted(own), {"": (own, None, None)})
+        if not combined:
+            return None
+        files, _, different = inspect(self, root, COMBINED, combined["path"])
+        if files.keys() != combined["closure"][0]:
+            raise ValueError("module file list differs from the import closure")
+        apart = set()
+        for modules, others in different:
+            if not own.isdisjoint(modules):
+                apart.update(others)
+        # Separate replays also cover every module below a name. Many of them cost
+        # more than this saves.
+        if sum(any(name == m or name.startswith(m + ".") for m in apart) for name in files) > 50:
+            return None
+        rows = [self.fresh_replay(root, COMBINED, combined["closure"], combined)]
+        if apart:
+            names = covering_prefixes(apart)
+            receipt = self.run(root, "kernel-replay", "env", "env", "LEAN_NUM_THREADS=1", "leanchecker", "-v", *names)
+            observed = replayed_modules(self.evidence/receipt["log"])
+            if not apart <= set(observed):
+                raise ValueError("stock checker omitted a module with its own copy of a theorem")
+            rows.append(dict(modules=sorted(apart), checked_modules=observed, replay=receipt,
+                             protocol="stock leanchecker, modules with a different copy of a theorem"))
+        return rows
 
     def combine_roots(self, root, roots, closures, name=COMBINED):
         """Compile a module that only imports the targets, so one replay checks shared dependencies once.
@@ -848,7 +892,7 @@ class Lean434(Lean435):
             # Stock leanchecker already accepts multiple module prefixes and
             # deduplicates their overlap. One invocation checks the same union
             # instead of rechecking descendants for every prefix separately.
-            from .replay_budget import choose_workers, mostly_one_module
+            from .replay_budget import choose_workers, mostly_one_module, one_replay_is_faster
             from .worker_policy import current
             maximum=getattr(self,'kernel_max_workers',5)
             idle_cap=current()
@@ -870,11 +914,12 @@ class Lean434(Lean435):
                 decision=choose_workers(samples,measured,requested,self.runner.rss_limit_kib*1024)
             decision['requested_maximum_workers']=maximum
             decision['idle_admission']=idle_cap
+            decision['together']=one_replay_is_faster([p['replay']['wall_seconds'] for p in pilot_receipts],len(required))
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
+            if decision['together'] and (rows:=self.one_replay(root,required)):
+                return {},[dict(rows[0],parallelism=decision,pilots=pilot_receipts),*rows[1:]]
             receipt=self.run(root,'kernel-replay','env','env',f"LEAN_NUM_THREADS={decision['workers']}",'leanchecker','-v',*covering_prefixes(required))
-            log=(self.evidence/receipt['log']).read_text()
-            observed=sorted({line.removeprefix('replaying ').strip() for line in log.splitlines()
-                             if line.startswith('replaying ')})
+            observed=replayed_modules(self.evidence/receipt['log'])
             if not set(required)<=set(observed):
                 raise ValueError('stock batched checker omitted required module coverage')
             return {},[dict(modules=required,checked_modules=observed,replay=receipt,

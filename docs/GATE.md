@@ -92,7 +92,13 @@ On 4.32 to 4.34 the original, reduced and applied-patch gates each replay all of
 
 Lean can store the same helper theorem in two modules, and a replay checks the copy it keeps. So a gate with fewer dependencies can use a record only if it has all copies of such a theorem or none.
 
-The gate then requires that the dependencies and its own replayed modules hold the whole import closure of every target. The record is only as trustworthy as the cache folder. Use `--recheck-dependencies` to replay everything in every gate. If Lean can't import the dependencies together, each target module gets its own `--fresh` replay, or one combined replay if the targets import together.
+For a project with many modules, loading Mathlib again for each one takes most of the time. The gate can then use one replay of everything:
+
+1. The tool compiles a module outside the project that imports every module of the project, `ProofReducerTargets`, and replays that with `leanchecker -v --fresh`. Its import closure must hold every module that the gate has to check.
+2. If two modules declare the same theorem, this replay checks the copy that Lean keeps. The tool compares every copy with that one. A module with a different proof gets a separate `leanchecker` replay too.
+3. The gate uses separate replays as before if Lean can't import all the modules together, or if too many modules need a separate replay.
+
+With separate replays, the gate requires that the dependencies and its own replayed modules hold the whole import closure of every target. The record is only as trustworthy as the cache folder. Use `--recheck-dependencies` to replay everything in every gate. If Lean can't import the dependencies together, each target module gets its own `--fresh` replay, or one combined replay if the targets import together.
 
 The `fresh_replay_cost` field in `gate.json` gives wall seconds, maximum sampled RSS and maximum measured footprint for replays that this gate ran. A resource stop leaves verification incomplete. Baselines without the required receipts need a new run. Earlier releases retain their original scope. The target axiom walk still follows references across package boundaries. The root definition check has its own scope below.
 

@@ -21,7 +21,11 @@ PARTS = ('.olean', '.olean.server', '.olean.private')
 
 
 def inspect(adapter, root, module, path):
-    """Let Lean list the compiled file of each imported module, and constants with several copies."""
+    """Let Lean list the compiled file of each imported module, and constants with several copies.
+
+    Also list the groups in which some copy differs from the one that Lean keeps:
+    every module that has the constant, and the modules whose copy differs.
+    """
     output = adapter.new_path('dependency-files')
     run(adapter, root, HELPER, lambda program:
         adapter.run(root, 'dependency-files', 'env', *path, *program, module, str(output)))
@@ -29,7 +33,10 @@ def inspect(adapter, root, module, path):
     names = [name for name, _ in data['modules']]
     if len(set(names)) != len(names):
         raise ValueError('duplicate module in the dependency list')
-    return dict(data['modules']), sorted(sorted(names[i] for i in group) for group in data['shared'])
+    def named(group):
+        return sorted(names[i] for i in group)
+    return (dict(data['modules']), sorted(map(named, data['shared'])),
+            sorted((named(row['modules']), named(row['other'])) for row in data['different']))
 
 
 def fingerprint(files):
