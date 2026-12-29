@@ -463,7 +463,7 @@
   },
   {
     "title": "Output",
-    "text": "A new folder for the result. It must not exist yet. Required Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone. Can’t be used with --quick Continue a run that stopped. Repeat the original command and add this option.",
+    "text": "A new folder for the result. It must not exist yet. Required Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone. Can’t be used with --quick Continue a run that stopped. Repeat the original command and add this option. Hide progress on stderr. Errors still appear.",
     "url": "/proof-reducer/dev/reference/cli/trim/#output",
     "group": "trim"
   },
@@ -549,6 +549,12 @@
     "title": "--resume",
     "text": "Continue a run that stopped. Repeat the original command and add this option.",
     "url": "/proof-reducer/dev/reference/cli/trim/#resume",
+    "group": "trim"
+  },
+  {
+    "title": "--quiet",
+    "text": "Hide progress on stderr. Errors still appear.",
+    "url": "/proof-reducer/dev/reference/cli/trim/#quiet",
     "group": "trim"
   },
   {
@@ -703,7 +709,7 @@
   },
   {
     "title": "Output",
-    "text": "A new folder for the result. It must not exist yet. Default: <project>-report next to the project Continue a run that stopped. Repeat the original command and add this option.",
+    "text": "A new folder for the result. It must not exist yet. Default: <project>-report next to the project Continue a run that stopped. Repeat the original command and add this option. Hide progress on stderr. Errors still appear.",
     "url": "/proof-reducer/dev/reference/cli/report/#output",
     "group": "report"
   },
@@ -777,6 +783,12 @@
     "title": "--resume",
     "text": "Continue a run that stopped. Repeat the original command and add this option.",
     "url": "/proof-reducer/dev/reference/cli/report/#resume",
+    "group": "report"
+  },
+  {
+    "title": "--quiet",
+    "text": "Hide progress on stderr. Errors still appear.",
+    "url": "/proof-reducer/dev/reference/cli/report/#quiet",
     "group": "report"
   },
   {
@@ -1029,6 +1041,36 @@
     "title": "status",
     "text": "Last recorded phase. A finished run records done. A handled pipeline failure records stopped.",
     "url": "/proof-reducer/dev/reference/outputs/report-json/#status",
+    "group": "report.json"
+  },
+  {
+    "title": "error_kind",
+    "text": "Optional failure category. One of input, resource, verification or bug.",
+    "url": "/proof-reducer/dev/reference/outputs/report-json/#error_kind",
+    "group": "report.json"
+  },
+  {
+    "title": "error_code",
+    "text": "Optional stable failure identifier for scripts.",
+    "url": "/proof-reducer/dev/reference/outputs/report-json/#error_code",
+    "group": "report.json"
+  },
+  {
+    "title": "error_hint",
+    "text": "Optional advice for the next attempt.",
+    "url": "/proof-reducer/dev/reference/outputs/report-json/#error_hint",
+    "group": "report.json"
+  },
+  {
+    "title": "error_log",
+    "text": "Optional log path relative to the run records folder.",
+    "url": "/proof-reducer/dev/reference/outputs/report-json/#error_log",
+    "group": "report.json"
+  },
+  {
+    "title": "error_prompt",
+    "text": "Optional prompt for a coding agent. Pass it on together with the error.",
+    "url": "/proof-reducer/dev/reference/outputs/report-json/#error_prompt",
     "group": "report.json"
   },
   {

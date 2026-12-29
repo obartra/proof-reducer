@@ -699,6 +699,10 @@ Can’t be used with [--quick](https://obartra.github.io/proof-reducer/dev/refer
 
 Continue a run that stopped. Repeat the original command and add this option.
 
+### --quiet
+
+Hide progress on stderr. Errors still appear.
+
 ## Speed and limits
 
 ### --quick
@@ -955,6 +959,10 @@ Default: <project>-report next to the project
 ### --resume
 
 Continue a run that stopped. Repeat the original command and add this option.
+
+### --quiet
+
+Hide progress on stderr. Errors still appear.
 
 ## Speed and limits
 
@@ -1298,6 +1306,36 @@ Completion of the requested mode. A completed report still contains proposals.
 string
 
 Last recorded phase. A finished run records done. A handled pipeline failure records stopped.
+
+## error_kind
+
+string
+
+Optional failure category. One of input, resource, verification or bug.
+
+## error_code
+
+string
+
+Optional stable failure identifier for scripts.
+
+## error_hint
+
+string
+
+Optional advice for the next attempt.
+
+## error_log
+
+string
+
+Optional log path relative to the run records folder.
+
+## error_prompt
+
+string
+
+Optional prompt for a coding agent. Pass it on together with the error.
 
 ## error
 

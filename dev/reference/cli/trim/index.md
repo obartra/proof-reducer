@@ -151,6 +151,10 @@ Can’t be used with [--quick](https://obartra.github.io/proof-reducer/dev/refer
 
 Continue a run that stopped. Repeat the original command and add this option.
 
+### --quiet
+
+Hide progress on stderr. Errors still appear.
+
 ## Speed and limits
 
 ### --quick

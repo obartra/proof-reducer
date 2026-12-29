@@ -1014,6 +1014,36 @@
     "group": "report.json"
   },
   {
+    "title": "error_kind",
+    "text": "Optional failure category. One of input, resource, verification or bug.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#error_kind",
+    "group": "report.json"
+  },
+  {
+    "title": "error_code",
+    "text": "Optional stable failure identifier for scripts.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#error_code",
+    "group": "report.json"
+  },
+  {
+    "title": "error_hint",
+    "text": "Optional advice for the next attempt.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#error_hint",
+    "group": "report.json"
+  },
+  {
+    "title": "error_log",
+    "text": "Optional log path relative to the run records folder.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#error_log",
+    "group": "report.json"
+  },
+  {
+    "title": "error_prompt",
+    "text": "Optional prompt for a coding agent. Pass it on together with the error.",
+    "url": "/proof-reducer/latest/reference/outputs/report-json/#error_prompt",
+    "group": "report.json"
+  },
+  {
     "title": "error",
     "text": "Failure detail if available. A failure before pipeline creation may leave no receipt.",
     "url": "/proof-reducer/latest/reference/outputs/report-json/#error",

@@ -108,6 +108,10 @@ Default: <project>-report next to the project
 
 Continue a run that stopped. Repeat the original command and add this option.
 
+### --quiet
+
+Hide progress on stderr. Errors still appear.
+
 ## Speed and limits
 
 ### --fast

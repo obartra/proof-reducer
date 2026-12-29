@@ -89,6 +89,36 @@ string
 
 Last recorded phase. A finished run records done. A handled pipeline failure records stopped.
 
+## error_kind
+
+string
+
+Optional failure category. One of input, resource, verification or bug.
+
+## error_code
+
+string
+
+Optional stable failure identifier for scripts.
+
+## error_hint
+
+string
+
+Optional advice for the next attempt.
+
+## error_log
+
+string
+
+Optional log path relative to the run records folder.
+
+## error_prompt
+
+string
+
+Optional prompt for a coding agent. Pass it on together with the error.
+
 ## error
 
 string or null

@@ -35,6 +35,16 @@
         "value": "FOLDER",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
+      "--quiet": {
+        "description": "Hide progress on stderr. Errors still appear.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --quiet"
+      },
       "--resume": {
         "description": "Continue a run that stopped. Repeat the original command and add this option.",
         "required": false,
@@ -408,6 +418,16 @@
         "value": "FOLDER",
         "default_text": "<project>-report next to the project",
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
+      },
+      "--quiet": {
+        "description": "Hide progress on stderr. Errors still appear.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --quiet"
       },
       "--resume": {
         "description": "Continue a run that stopped. Repeat the original command and add this option.",

@@ -19,6 +19,26 @@
       "description": "Last recorded phase. A finished run records done. A handled pipeline failure records stopped.",
       "const": "stopped"
     },
+    "error_kind": {
+      "type": "string",
+      "description": "Optional failure category. One of input, resource, verification or bug."
+    },
+    "error_code": {
+      "type": "string",
+      "description": "Optional stable failure identifier for scripts."
+    },
+    "error_hint": {
+      "type": "string",
+      "description": "Optional advice for the next attempt."
+    },
+    "error_log": {
+      "type": "string",
+      "description": "Optional log path relative to the run records folder."
+    },
+    "error_prompt": {
+      "type": "string",
+      "description": "Optional prompt for a coding agent. Pass it on together with the error."
+    },
     "error": {
       "type": [
         "string",
