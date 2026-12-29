@@ -1,6 +1,6 @@
 # split
 
-Cuts the files that one module imports, so that a very large project becomes small enough to build. It takes seconds and builds nothing.
+Looks for imports you can cut to make a large module easier to build. It takes seconds and builds nothing.
 
 ## Start here
 

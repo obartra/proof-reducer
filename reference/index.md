@@ -32,4 +32,4 @@ proof-reducer split ./project --module Foo.Main
 
 ## For scripts and CI
 
-[Exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Files and directories](https://obartra.github.io/proof-reducer/reference/outputs/) · [report.json](https://obartra.github.io/proof-reducer/reference/outputs/report-json/) · [Machine-readable docs](https://obartra.github.io/proof-reducer/reference/machine/) · [CI and agents](https://obartra.github.io/proof-reducer/docs/automation/)
+[Exit codes](https://obartra.github.io/proof-reducer/reference/exit-codes/) · [Files and directories](https://obartra.github.io/proof-reducer/reference/outputs/) · [report.json](https://obartra.github.io/proof-reducer/reference/outputs/report-json/) · [Machine-readable docs](https://obartra.github.io/proof-reducer/reference/machine/) · [CI and automation](https://obartra.github.io/proof-reducer/docs/automation/)

@@ -1,8 +1,8 @@
 # report.json
 
-Schema 1 · Use the receipt for the requested mode. The examples below show selected fields from synthetic runs.
+Schema 1 · Use the report for the command you ran. The examples below show selected fields from synthetic runs.
 
-## Example receipts
+## Example reports
 
 [trim schema](https://obartra.github.io/proof-reducer/latest/schemas/trim.json)
 
@@ -123,7 +123,7 @@ Optional prompt for a coding agent. Pass it on together with the error.
 
 string or null
 
-Failure detail if available. A failure before pipeline creation may leave no receipt.
+Failure detail if available. If the run stops before setup finishes, there may be no report.
 
 ## target
 
@@ -135,19 +135,19 @@ Requested declaration names. Match these to the intended input.
 
 string or null
 
-Compiler pin, if resolved.
+Exact Lean version, when known.
 
 ## gate_tier
 
 string or null
 
-Final output tier. A successful trim records kernel. Reports have no final tier.
+Which checks the result passed. A successful trim records kernel. A report leaves this null because it never checks a reduced project.
 
 ## gate_policy
 
 string or null
 
-Identity policy recorded for the result, when available.
+Version of the rules for comparing the result with the original, when recorded.
 
 ## baseline_gate_tier
 
@@ -159,13 +159,13 @@ Checks on the starting project only. Null on fast reports.
 
 null
 
-Proposals are unverified, even after a successful baseline.
+Proposed deletions remain unchecked even if the original project passed.
 
 ## mode
 
 string
 
-Report variant. A trim receipt need not carry this field.
+Report variant. A trim report need not carry this field.
 
 ## removable_commands
 

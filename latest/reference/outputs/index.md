@@ -1,14 +1,14 @@
 # Files and directories
 
-Choose a new output path. Preserve its sibling state directory when moving or resuming a run.
+Choose a fresh output path. The folder beside it holds the files you need to resume the run.
 
 ## trim --out ./trimmed
 
-`./trimmed` points into `./trimmed.proof-reducer/`. The sibling directory holds checkpoint.json, report.md, report.json and provenance-map.json. It can contain private inputs, caches and absolute paths.
+`./trimmed` points into `./trimmed.proof-reducer/`. Deleting that folder breaks the link. It holds checkpoint.json, report.md, report.json and provenance-map.json. It can contain private inputs, caches and absolute paths.
 
 ## report --out ./review
 
-Read `./review/report.json` for candidate details or `./review/report.md` for the human-readable list. The internal state receipt may lack these review fields.
+Read `./review/report.json` for candidate details or `./review/report.md` for the human-readable list. The copy kept for resuming the run may omit these details.
 
 ## --emit-patches ./patches
 

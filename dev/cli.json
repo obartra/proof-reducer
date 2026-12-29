@@ -56,7 +56,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --resume"
       },
       "--profile": {
-        "description": "How much to remove. extract removes everything it can that your targets don’t use. cleanup removes only unused families of numbered names, which are usually generated.",
+        "description": "Which names to consider. extract looks for unused declarations across the project. cleanup focuses on groups of numbered names.",
         "required": false,
         "repeatable": false,
         "type": "string",
@@ -355,7 +355,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --trim-imports"
       },
       "--quick": {
-        "description": "Check only the result: the same statements, no new axioms, and proofs that Lean accepts. The original’s own proofs aren’t checked.",
+        "description": "Check the reduced proofs and their axioms against the allowed list. The statements must still match. The original’s own proofs aren’t checked.",
         "required": false,
         "repeatable": false,
         "type": "boolean",
@@ -370,7 +370,7 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --quick"
       },
       "--emit-patches": {
-        "description": "Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.",
+        "description": "Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately.",
         "required": false,
         "repeatable": false,
         "type": "path",
@@ -440,7 +440,7 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --resume"
       },
       "--profile": {
-        "description": "How much to remove. extract removes everything it can that your targets don’t use. cleanup removes only unused families of numbered names, which are usually generated.",
+        "description": "Which names to consider. extract looks for unused declarations across the project. cleanup focuses on groups of numbered names.",
         "required": false,
         "repeatable": false,
         "type": "string",

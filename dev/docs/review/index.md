@@ -4,7 +4,7 @@ Start with a report if you want to inspect candidates before changing any files.
 
 ## Run
 
-A full report builds the baseline. Add `--fast` only after building the local checkout. Fast mode trusts existing compiled data.
+A regular report builds and checks your original project. Add `--fast` only after building the local checkout. Fast mode trusts existing compiled data.
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./review
@@ -12,7 +12,7 @@ proof-reducer report ./project --target Namespace.main --out ./review
 
 ## Check the result
 
-Open `review/report.md` for names and source spans. Use `review/report.json` for automation. A candidate may still be needed by elaboration.
+Open `review/report.md` for names and source spans. Use `review/report.json` for automation. Lean may still need a name to understand notation or infer a type.
 
 ## Next step
 

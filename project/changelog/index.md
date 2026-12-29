@@ -40,7 +40,7 @@ Patch output now defaults to `cleanup`. Use `--profile extract` for broader remo
 
 ## [v0.5.1](https://github.com/obartra/proof-reducer/tree/v0.5.1)
 
-Use `trim --trim-imports` to remove redundant direct imports after declaration selection. The full result must pass the kernel gate.
+Use `trim --trim-imports` to remove redundant direct imports after declaration selection. The full result must pass the final checks.
 
 [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.5.1)
 

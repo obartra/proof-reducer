@@ -1,6 +1,6 @@
 # trim
 
-Removes what your theorems don’t use and has Lean check the result. Your own project never changes.
+Tries to remove code your theorems don’t use and has Lean check the result. Your own project never changes.
 
 ## Start here
 
@@ -8,7 +8,7 @@ Removes what your theorems don’t use and has Lean check the result. Your own p
 proof-reducer trim ./project --target Namespace.main --out ./trimmed
 ```
 
-When it prints kernel tier passed , open the new folder. It’s an ordinary Lake project. Keep the `.proof-reducer` folder beside it, because the result depends on it.
+kernel tier passed  means Lean rechecked the proofs and the tool confirmed that the target statements match. Open `./trimmed` to see the Lake project. Deleting `./trimmed.proof-reducer` breaks that link.
 
 ## Common tasks
 
@@ -32,7 +32,7 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed \
 
 ### Get patches for your own project
 
-Use this to clean up a project that you maintain. By default, patches remove only generated families of names. Add `--profile extract` to remove everything unused.
+Use this to clean up a project that you maintain. By default, patches focus on groups of numbered names. Add `--profile extract` to consider other unused declarations too.
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed \
@@ -111,7 +111,7 @@ Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/ref
 
 `extract | cleanup`
 
-How much to remove. `extract` removes everything it can that your targets don’t use. `cleanup` removes only unused families of numbered names, which are usually generated.
+Which names to consider. `extract` looks for unused declarations across the project. `cleanup` focuses on groups of numbered names.
 
 Default: extract, or cleanup with --emit-patches
 
@@ -143,7 +143,7 @@ Required
 
 `FOLDER`
 
-Write Git patches to this folder, against your original project. Commit your changes first. Lean checks all the patches together, not each one alone.
+Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately.
 
 ### --resume
 

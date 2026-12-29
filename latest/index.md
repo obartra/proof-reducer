@@ -1,6 +1,6 @@
 # Trim a Lean project
 
-Name the theorems you want to keep, and remove the code they don’t use. You get a smaller project, or patches for your own. Lean checks the result.
+Choose the theorems you want to keep. `trim` tries removing code they don’t need. Lean checks the result before you get a separate project or patches.
 
 [Quickstart →](https://obartra.github.io/proof-reducer/latest/docs/)
 
@@ -14,7 +14,7 @@ Name the theorems you want to keep, and remove the code they don’t use. You ge
 proof-reducer trim ./project --target Namespace.main --out ./trimmed
 ```
 
-The result goes in a new folder. Your own project never changes.
+Use a trusted project. Lake can run its code. Replace the path and theorem name. Your checkout stays unchanged.
 
 - [Get a smaller project that keeps your theorems `trim`→](https://obartra.github.io/proof-reducer/latest/docs/extract/)
 - [See what looks unused `report`→](https://obartra.github.io/proof-reducer/latest/docs/review/)
@@ -32,7 +32,7 @@ The result goes in a new folder. Your own project never changes.
 | Files | 4,808 | 690 |
 | Lines of code | 885,399 | 127,507 |
 
-One theorem taken out of a library of more than 200,000 files. The first column counts only the files that the theorem imports.
+For this theorem, `split` first reduced the number of imported files. Then `trim` removed more code. The file counts show the effect of `split`. The line counts cover both steps.
 
 ## What Lean checks
 
@@ -40,7 +40,7 @@ One theorem taken out of a library of more than 200,000 files. The first column 
 
 When `trim` succeeds, the smaller project builds, Lean’s kernel has checked its proofs again, and your theorems say exactly what they did before with no new axioms.
 
-It only deletes code, so proofs stay as they were. Some unused code can remain. If other projects use yours, list the names they need in a keep file.
+The result may still contain unused code. Projects that import yours may need names that were removed. [Protect those names](https://obartra.github.io/proof-reducer/latest/docs/protect/) and test those projects separately.
 
 [Exact checks](https://obartra.github.io/proof-reducer/latest/verification/checks/) · [Limits and trust](https://obartra.github.io/proof-reducer/latest/verification/limits/)
 

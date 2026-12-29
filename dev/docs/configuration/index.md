@@ -34,7 +34,7 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./ke
 
 The time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/stage1/v01.py) unless you change it. The number of jobs and the memory limit depend on your machine.
 
-To leave room for other work, or if a run stops because it needs too much memory, lower them.
+Lower `--jobs` to run fewer tasks at once. Set `--memory-gib` to limit how much memory the run may use.
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --jobs 2 --memory-gib 8
@@ -44,7 +44,7 @@ To save time across runs, give each one the same `--cache-dir`. See [all the lim
 
 ## Interrupted runs
 
-Keep the entire `<out>.proof-reducer` directory, including `checkpoint.json`. Repeat the original command with `--resume` and the same `--out` path, even if the output symlink doesn’t exist yet. For the keep-file example, run
+Keep `<out>.proof-reducer`. Its `checkpoint.json` file tells the tool where to continue. Repeat the original command with `--resume` and the same `--out` path, even if the output symlink doesn’t exist yet. For the keep-file example, run
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./keep.txt --resume

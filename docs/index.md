@@ -1,6 +1,6 @@
 # Quickstart
 
-Run `trim` on a local Lean project and build the result in `./trimmed`. The original checkout stays unchanged.
+Try `trim` on a theorem from Batteries. Then use it on your own project without changing your checkout.
 
 ## What you’ll need
 
@@ -10,7 +10,7 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 
 ## Install in a virtual environment
 
-In the parent directory of your Lean project, install [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+Install [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&
@@ -20,37 +20,44 @@ python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
 
-## Optional review
+## Try it on Batteries
 
-Replace `./project` with the path to the project and `Namespace.main` with the full theorem name. Choose an unused output directory.
-
-```sh
-proof-reducer report ./project --target Namespace.main --out ./review
-```
-
-Open `./review/report.md` for the file, line range and reason for each proposed deletion. The same data is in `./review/report.json`. Only the original project has been checked.
-
-## Build the reduced project
-
-You can run trim directly. Replace the path and target with your own. The second command builds the result again, so you’ll need Lake and the matching Lean toolchain in your shell.
+You don’t need a local project. Review the [Batteries source](https://github.com/leanprover-community/batteries/tree/66e469188fe07963e5cf666c7d4433f45b8131c5) first. Run this in the same shell with an unused output path.
 
 ```sh
-proof-reducer trim ./project --target Namespace.main --out ./trimmed &&
-(cd ./trimmed && lake build)
+proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 \
+  --target Nat.bisect_true --out ./batteries-trimmed
 ```
 
-Keep `./trimmed.proof-reducer` on disk. Deleting it breaks the `./trimmed` symlink.
+This keeps `Nat.bisect_true`, which says that a bisection search ends at a number that passes the test. It took about a minute on a 2-core machine, after downloading the compiler. At the end you’ll see:
 
-Before publishing, copy the reduced source and project configuration into a clean directory and build it there. Share that copy with the relevant records. The state directory can contain private inputs and caches.
+```text
+kernel tier passed: /home/you/batteries-trimmed
+Report: /home/you/batteries-trimmed.proof-reducer/report.md
+```
+
+The original has 270 files and 20,548 lines of code. The result has 3 files and 78 lines.
+
+`kernel tier passed` means Lean’s kernel rechecked the proof. The tool also checked that `Nat.bisect_true` still has exactly the same statement and uses only allowed axioms.
+
+Open `./batteries-trimmed` to see the smaller project. It’s a link into `./batteries-trimmed.proof-reducer`. That folder holds the project and the run’s report, `report.md`. Deleting it breaks the link.
+
+## Find the name Lean uses
+
+Look for the theorem in its source file. If you see `theorem main` inside `namespace Namespace`, the full name is `Namespace.main`. After the namespace ends, try `#check Namespace.main` in your Lean editor. If Lean shows the expected statement, use that name.
+
+Repeat `--target` for every result you need. [Which results should I keep?](https://obartra.github.io/proof-reducer/docs/extract/#targets)
+
+## Trim your project
+
+Replace `./project` with your Lake project directory and `Namespace.main` with the full name. Choose a fresh output path.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed
+```
+
+Open `./trimmed` and keep `./trimmed.proof-reducer` beside it. Before sharing, copy the source and project configuration into a clean directory and build there. The folder with the report can contain private inputs and caches.
+
+See also [report](https://obartra.github.io/proof-reducer/docs/review/) for a list of possible deletions. You can skip that step.
 
 [Recheck the result →](https://obartra.github.io/proof-reducer/verification/)
-
-## Example with Batteries
-
-This [example from the README](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) uses a fixed revision of Batteries and the theorem `List.headD_eq_head?`. Check the source before running it.
-
-```sh
-proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed
-```
-
-[All commands →](https://obartra.github.io/proof-reducer/reference/)

@@ -10,7 +10,7 @@ The theorems you name, the names in your keep file and everything they depend on
 
 ## Other packages
 
-The check on definitions covers your own project. For Mathlib and other dependencies, it relies on the exact version your project pins. The axiom check does follow proofs into other packages.
+The check on definitions covers your own project. For Mathlib and other dependencies, it relies on the exact version your project specifies. The axiom check does follow proofs into other packages.
 
 [Definition and proof checks →](https://obartra.github.io/proof-reducer/verification/checks/)
 

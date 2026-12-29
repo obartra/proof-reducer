@@ -8,7 +8,7 @@ Name the version you used. [Citation metadata](https://github.com/obartra/proof-
 
 ## Contributing
 
-Include the tool version, compiler pin, target, minimal reproducer and relevant error. Redact local paths and private inputs. [Open an issue](https://github.com/obartra/proof-reducer/issues) · [Pull requests](https://github.com/obartra/proof-reducer/pulls)
+Include the tool version, Lean version, target, minimal reproducer and relevant error. Redact local paths and private inputs. [Open an issue](https://github.com/obartra/proof-reducer/issues) · [Pull requests](https://github.com/obartra/proof-reducer/pulls)
 
 ## License
 

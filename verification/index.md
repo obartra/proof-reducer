@@ -1,16 +1,16 @@
 # Verify a result
 
-You can replay a proof without proof-reducer. Compare the theorem with a trusted copy of the original statement to check what it proves.
+First compare the theorem with a statement you trust. A valid proof of a different statement won’t answer your question.
+
+## Check the name and statement
+
+Compare the assumptions and conclusion side by side. Even identical text can refer to different definitions, so continue with the checks below.
 
 Don’t build an untrusted submission.  Lake hooks can run arbitrary code. First follow [Comparator’s isolation requirements](https://github.com/leanprover/comparator#readme) in a clean environment.
 
-## Start with the original commit
-
-Check out the original project from a source you trust. Compare its theorem names, Lean version and dependency revisions with the supplied report. If you received patches, apply the entire series to a clean checkout of that commit.
-
 ## Build and replay
 
-For trusted code, make a working copy of the reduced project. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace `MyProject.Main` with the module containing your target. Repeat for each target module.
+Compare the report’s theorem names, Lean version and dependency revisions with the original commit you trust. For patches, apply the complete series to a clean checkout of that commit. For a trusted reduced project, make a working copy. Run the commands below in its root directory with Lake and the matching Lean toolchain. Replace `MyProject.Main` with the module containing your target. Repeat for each target module.
 
 ```sh
 lake build &&
@@ -34,12 +34,12 @@ Reject any axiom outside `propext`, `Classical.choice` and `Quot.sound`. Check e
 
 Follow the [Comparator setup and trust requirements ↗](https://github.com/leanprover/comparator#readme). Use your independent statement for `Challenge` and the reduced proof for `Solution`. Choose the theorem names and allowed axioms yourself. Check that Comparator supports the toolchain.
 
-Without a passing comparison, you can’t confirm a full-tier result. Even a pass leaves the source inventory, module ownership and definition hashes to check separately.
+Comparator checks the proof against the statement you supplied. It doesn’t check which files changed, which modules define the names or whether the project’s data definitions stayed the same.
 
 ## Run records
 
-Check the input and output files against the manifests. The report should identify the compiler revision and the version of the gate policy, and give a result for each target.
+Check the input and output files against the manifests. The report should identify the compiler revision and the version of the verification rules, and give a result for each target.
 
 The [current release](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) has no `certify` command or statement-only export. Supply your own trusted Comparator challenge.
 
-[Read the guarantees →](https://obartra.github.io/proof-reducer/verification/checks/)[Gate source ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/GATE.md)
+[Review the kernel checks →](https://obartra.github.io/proof-reducer/verification/checks/)[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/GATE.md)

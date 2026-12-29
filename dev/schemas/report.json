@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://obartra.github.io/proof-reducer/dev/schemas/report.json",
-  "title": "report receipt (core fields)",
+  "title": "report report (core fields)",
   "type": "object",
   "properties": {
     "schema": {
@@ -44,7 +44,7 @@
         "string",
         "null"
       ],
-      "description": "Failure detail if available. A failure before pipeline creation may leave no receipt."
+      "description": "Failure detail if available. If the run stops before setup finishes, there may be no report."
     },
     "target": {
       "type": "array",
@@ -59,14 +59,14 @@
         "string",
         "null"
       ],
-      "description": "Compiler pin, if resolved."
+      "description": "Exact Lean version, when known."
     },
     "gate_tier": {
       "type": [
         "string",
         "null"
       ],
-      "description": "Final output tier. A successful trim records kernel. Reports have no final tier.",
+      "description": "Which checks the result passed. A successful trim records kernel. A report leaves this null because it never checks a reduced project.",
       "const": null
     },
     "gate_policy": {
@@ -74,7 +74,7 @@
         "string",
         "null"
       ],
-      "description": "Identity policy recorded for the result, when available."
+      "description": "Version of the rules for comparing the result with the original, when recorded."
     },
     "baseline_gate_tier": {
       "type": [
@@ -86,7 +86,7 @@
     },
     "proposal_gate_tier": {
       "type": "null",
-      "description": "Proposals are unverified, even after a successful baseline.",
+      "description": "Proposed deletions remain unchecked even if the original project passed.",
       "const": null
     },
     "mode": {

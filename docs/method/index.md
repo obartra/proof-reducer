@@ -1,30 +1,31 @@
 # How trim works
 
-It starts from the theorems you name, finds everything they depend on, removes the rest and has Lean check what’s left.
+The first build shows what your theorems use. Later builds test which changes Lean will accept.
 
-## The original project
+## What happens during a run
 
-`trim` works on its own copy. It builds that copy and records the exact statement of each theorem before it removes anything.
+`trim` works on its own copy. It builds that copy and records the exact statement of each theorem before it removes anything. Downloading the compiler and building dependencies can take much of the first run.
 
 Look over a project before you run this on it. Building a Lean project can run its code.
 
 ```sh
-proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5    --target 'List.headD_eq_head?' --out ./batteries-trimmed
+proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 \
+  --target Nat.bisect_true --out ./batteries-trimmed
 ```
 
-## Files
+## Follow imports from your theorems
 
 Starting from the file that holds the theorem, `trim` follows every import. Files that it never reaches are left out. Patches keep the original files in place.
 
-## Declarations
+## Try removing unused code
 
-Inside the remaining files, it removes the definitions and lemmas that neither the theorems nor the remaining code use. One Lean definition can create several hidden helpers, so `trim` looks for uses of those too.
+Inside the remaining files, it tries removing the definitions and lemmas that neither the theorems nor the remaining code use. One Lean definition can create several hidden helpers, so `trim` looks for uses of those too.
 
-Some uses are hard to see, such as notation. If a group of removals breaks the build, `trim` splits the group and tries smaller ones.
+Some uses are hard to see, such as notation. If a group of removals breaks the build, `trim` splits the group and tries smaller ones. These repeated builds can take time even when few lines change.
 
-## Checking the result
+## Check the finished project
 
-The result has to build with exactly the planned removals. Lean’s kernel then [checks the proofs again](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool also confirms that the statements haven’t changed and that no new axioms appear.
+The result has to build with exactly the planned removals. Lean’s kernel then [checks the proofs again](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool also confirms that each target has the same compiled statement and uses only allowed axioms.
 
 For patches, it applies the whole set to a clean copy of your project and checks that.
 

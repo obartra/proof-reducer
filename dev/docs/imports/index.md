@@ -4,7 +4,7 @@ Check direct imports after selecting declarations.
 
 ## Run
 
-Use the default planner. This option conflicts with `--slow` and `--only internal`.
+You can’t combine this option with `--slow` or `--only internal`.
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --trim-imports
@@ -12,7 +12,7 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --trim-impo
 
 ## Check the result
 
-Inspect `import_trimming` in the run report. The extra rebuild checks import order. The counts cover retained project files and exclude generated entry points.
+Read `import_trimming` in the report to see which imports changed. The extra rebuild checks import order. The counts cover retained project files and exclude generated entry points.
 
 ## Next step
 

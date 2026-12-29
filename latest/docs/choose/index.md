@@ -1,13 +1,13 @@
 # Choose a tool
 
-Several tools remove unused Lean code. Pick the one that fits your project.
+Both lean-strip and `trim` read Comparator files. Choose based on where you want the changes and how you want to check them.
 
 ## Which one to use
 
 | If | Use |
 | --- | --- |
-| Your project has a Comparator configuration | [lean-strip](https://github.com/eth-sri/lean-strip). It’s been tested on far more projects and works with more Lean versions. |
-| Your project doesn’t have one | [proof-reducer trim](https://obartra.github.io/proof-reducer/latest/docs/extract/). You only need the theorem’s name. |
+| You want to edit in place with a backup and use Comparator | [lean-strip](https://github.com/eth-sri/lean-strip). It’s been tested on far more projects and works with more Lean versions. |
+| You want a separate project | [proof-reducer trim](https://obartra.github.io/proof-reducer/latest/docs/extract/). Give theorem names or a Comparator file. |
 | Your project is too large to build | [proof-reducer split](https://obartra.github.io/proof-reducer/latest/docs/large-projects/). The other tools have to build it first. |
 | You maintain the project and want patches to review | [proof-reducer trim --emit-patches](https://obartra.github.io/proof-reducer/latest/docs/patches/) |
 | You want to choose which other names stay | [proof-reducer trim --keep](https://obartra.github.io/proof-reducer/latest/docs/protect/) |
@@ -18,7 +18,7 @@ Several tools remove unused Lean code. Pick the one that fits your project.
 
 This is the closest tool to `trim`. It removes what a project’s main theorems don’t need, then has [Comparator](https://github.com/leanprover/comparator) check the result. Its authors ran it on [739 published results](https://github.com/eth-sri/lean-strip/blob/main/RESULTS.md). Comparator accepted 735, and the other 4 had nothing to remove. Overall it removed 36% of the code.
 
-It reads the theorems from a Comparator configuration and edits the project in place, with a backup. `trim` takes theorem names on the command line and writes a separate copy or patches.
+It reads the theorems from a Comparator configuration and edits the project in place, with a backup. `trim` accepts `--target ./comparator.json` or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator.
 
 ## Tools for unused code in general
 

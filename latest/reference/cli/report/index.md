@@ -82,7 +82,7 @@ Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/ref
 
 `extract | cleanup`
 
-How much to remove. `extract` removes everything it can that your targets don’t use. `cleanup` removes only unused families of numbered names, which are usually generated.
+Which names to consider. `extract` looks for unused declarations across the project. `cleanup` focuses on groups of numbered names.
 
 Default: extract
 
