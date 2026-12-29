@@ -409,6 +409,20 @@ def check_resume_identity(stored, expected):
         raise ValueError('--resume arguments differ from the original run')
 
 
+def earlier_build(cache, identity, check, evidence):
+    """An earlier run's build of the same project, or None if it has changed since.
+
+    It only saves time. The build, replay, audit and comparison all run again,
+    so without it the run starts from scratch.
+    """
+    from .storage import cached_baseline
+    try:
+        return cached_baseline(cache, identity, check=check)
+    except (OSError, ValueError, KeyError) as exc:
+        atomic(evidence / 'baseline-cache-miss.json', dict(reason=str(exc), cloned=False))
+        return None
+
+
 def reuse_cached_build(seed, root, identity, runner, out, evidence):
     from .__main__ import clone_baseline_seed, UnsafeBuildLink
     from .storage import writable_clone
@@ -819,13 +833,12 @@ class Pipeline:
         resolved = json_read(root/'lake-manifest.json')
         # Preserve newly resolved metadata, then reuse the exact built workspace
         # with APFS COW. This is an accelerator: build/replay/audit/diff all rerun.
-        from .storage import cached_baseline
         seed_files=manifest(root)
         seed_identity=dict(files=seed_files,source_tree_sha256=tree_sha(seed_files),git_revision=git_rev(root),
                            toolchain=compiler_pin(root),manifest_sha256=seed_files.get('lake-manifest.json'),targets=targets)
         # A cached build made without the same dependency changes must not match.
         if setup:seed_identity['dependency_setup']=setup['sha256']
-        seed=cached_baseline(self.shared_cache,seed_identity,check=lambda:runner.check(root)) if sys.platform=='darwin' else None
+        seed=earlier_build(self.shared_cache,seed_identity,lambda:runner.check(root),ev) if sys.platform=='darwin' else None
         if seed is not None and seed.resolve()!=out.resolve():
             self.runner.check(seed)
             if (seed/'work/.lake').stat().st_dev==root.stat().st_dev:

@@ -17,6 +17,7 @@
 - `trim` can use dependencies from a `.lake/packages` folder that is a link. A copy of a result still finds the run's dependencies.
 - `trim` tries to remove unused lemmas that Lean can use without naming them in a proof, such as `@[simp]` lemmas proved by `rfl`. If the build breaks, it puts back the ones that it needs. It stops trying after five minutes, or a tenth of the time that the original took, whichever is longer.
 - When a build breaks, `trim` needs fewer builds to find what to put back. It learns from every file that failed, not from one group at a time.
+- Fixed a failure on macOS after deleting part of an earlier run. `trim` can reuse that run's build to save time. If any of it is missing or changed, `trim` now builds from scratch.
 - Supports Lean 4.37.0 and 4.37.1.
 
 ## 0.9.0
