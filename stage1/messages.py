@@ -130,7 +130,7 @@ def agent_prompt(failure, args):
     if failure.kind in ("bug", "verification"):
         text.append("If you write a bug report, leave out private paths and show it to me before you post it.")
     if failure.kind == "bug":
-        return " ".join(text)
+        return " ".join([*text, "This was my command."]) + "\n" + command(args, args.out)
     again = fresh(args)
     own = named or failure.kind == "verification" or (failure.kind == "resource" and failure.code != "network")
     if own:

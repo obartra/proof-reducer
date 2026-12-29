@@ -249,6 +249,7 @@ class Messages(unittest.TestCase):
             self.assertEqual("don't add sorry" in text, kind == "input" and "not-found" not in code)
             self.assertEqual("before you post it" in text, kind in ("bug", "verification"))
             self.assertEqual("exit code is 0" in text, kind != "bug")
+            self.assertIn("\nproof-reducer trim ", text)
 
     def test_progress(self):
         err = io.StringIO()
