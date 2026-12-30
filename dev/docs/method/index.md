@@ -29,7 +29,7 @@ The result has to build with exactly the planned removals. Lean’s kernel then 
 
 For patches, it applies the whole set to a clean copy of your project and checks that.
 
-[Technical details ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/METHOD.md)
+[Technical details ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/METHOD.md)
 
 [Checks and exceptions →](https://obartra.github.io/proof-reducer/dev/verification/checks/)
 

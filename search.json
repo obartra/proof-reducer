@@ -1351,7 +1351,7 @@
   },
   {
     "title": "Finding your version",
-    "text": "Run this in the root of your Lean project. For example, leanprover/lean4:v4.36.0 selects the exact version after the v. If your version isn’t listed below, the tool stops before copying or building the project.",
+    "text": "Run this in the root of your Lean project. For example, leanprover/lean4:v4.37.0 selects the exact version after the v. If your version isn’t listed below, the tool stops before copying or building the project.",
     "url": "/proof-reducer/reference/compatibility/#finding-your-version",
     "group": "Lean compatibility"
   },
@@ -1549,7 +1549,7 @@
   },
   {
     "title": "Lean versions",
-    "text": "It works with Lean 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4.34.0-rc2, 4.34.0, 4.34.1, 4.35.0-rc2, 4.35.0-rc3, 4.35.0, 4.36.0 and 4.37.0-rc1. If your lean-toolchain file names another version, it stops before it copies anything.",
+    "text": "It works with Lean 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4.34.0-rc2, 4.34.0, 4.34.1, 4.35.0-rc2, 4.35.0-rc3, 4.35.0-rc4, 4.35.0, 4.36.0-rc1, 4.36.0-rc2, 4.36.0, 4.37.0-rc1, 4.37.0-rc2, 4.37.0 and 4.37.1. If your lean-toolchain file names another version, it stops before it copies anything.",
     "url": "/proof-reducer/verification/limits/#lean-versions",
     "group": "Limits and trust"
   },
@@ -1591,13 +1591,13 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.10.0 · All releases ↗",
+    "text": "Current release · v0.10.0 · Full changelog ↗",
     "url": "/proof-reducer/project/changelog/",
     "group": "Project"
   },
   {
     "title": "v0.10.0",
-    "text": "2026-12-30 · Release notes ↗",
+    "text": "Does the same checks in much less time, adds a quick mode, removes empty files and more unused lemmas, and supports more Lean versions. Release notes ↗",
     "url": "/proof-reducer/project/changelog/#v0-10-0",
     "group": "Changelog"
   },

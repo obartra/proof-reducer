@@ -16,13 +16,13 @@ The check on definitions covers your own project. For Mathlib and other dependen
 
 ## Lean versions
 
-It works with Lean 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4.34.0-rc2, 4.34.0, 4.34.1, 4.35.0-rc2, 4.35.0-rc3, 4.35.0, 4.36.0 and 4.37.0-rc1. If your `lean-toolchain` file names another version, it stops before it copies anything.
+It works with Lean 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4.34.0-rc2, 4.34.0, 4.34.1, 4.35.0-rc2, 4.35.0-rc3, 4.35.0-rc4, 4.35.0, 4.36.0-rc1, 4.36.0-rc2, 4.36.0, 4.37.0-rc1, 4.37.0-rc2, 4.37.0 and 4.37.1. If your `lean-toolchain` file names another version, it stops before it copies anything.
 
 [Supported Lean versions →](https://obartra.github.io/proof-reducer/reference/compatibility/)
 
 ## Time, memory and disk
 
-Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the [disk rules](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/METHOD.md#bounded-disk-use) before a long run.
+Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the [disk rules](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/METHOD.md#bounded-disk-use) before a long run.
 
 If time runs short, `trim` may leave out some removals so that it can finish the final checks. You could end up with no changes at all.
 

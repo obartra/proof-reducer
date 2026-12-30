@@ -2,7 +2,7 @@
 
 When you see `kernel tier passed`, Lean has rechecked the proofs. The tool has also confirmed that every target has the same compiled statement and belongs to the same module as before.
 
-[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/GATE.md) [Supported Lean versions →](https://obartra.github.io/proof-reducer/dev/reference/compatibility/)
+[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/GATE.md) [Supported Lean versions →](https://obartra.github.io/proof-reducer/dev/reference/compatibility/)
 
 ## Can the result build on its own?
 

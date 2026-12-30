@@ -1,0 +1,34 @@
+# How trim works
+
+The first build shows what your theorems use. Later builds test which changes Lean will accept.
+
+## What happens during a run
+
+`trim` works on its own copy. It builds that copy and records the exact statement of each theorem before it removes anything. Downloading the compiler and building dependencies can take much of the first run.
+
+Look over a project before you run this on it. Building a Lean project can run its code.
+
+```sh
+proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 \
+  --target Nat.bisect_true --out ./batteries-trimmed
+```
+
+## Follow imports from your theorems
+
+Starting from the file that holds the theorem, `trim` follows every import. Files that it never reaches are left out. Patches keep the original files in place.
+
+## Try removing unused code
+
+Inside the remaining files, it tries removing the definitions and lemmas that neither the theorems nor the remaining code use. One Lean definition can create several hidden helpers, so `trim` looks for uses of those too.
+
+Some uses are hard to see, such as notation. If a group of removals breaks the build, `trim` splits the group and tries smaller ones. These repeated builds can take time even when few lines change.
+
+## Check the finished project
+
+The result has to build with exactly the planned removals. Lean’s kernel then [checks the proofs again](https://obartra.github.io/proof-reducer/v/0.10.0/reference/compatibility/). The tool also confirms that each target has the same compiled statement and uses only allowed axioms.
+
+For patches, it applies the whole set to a clean copy of your project and checks that.
+
+[Technical details ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/METHOD.md)
+
+[Checks and exceptions →](https://obartra.github.io/proof-reducer/v/0.10.0/verification/checks/)
