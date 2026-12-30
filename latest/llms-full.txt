@@ -1,4 +1,4 @@
-# proof-reducer v0.9.0
+# proof-reducer v0.10.0
 
 Source: https://obartra.github.io/proof-reducer/latest/index.md
 
@@ -73,12 +73,12 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 
 ## Install in a virtual environment
 
-Install [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+Install [v0.10.0](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --depth 1 --branch v0.9.0 https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch v0.10.0 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -406,59 +406,73 @@ Source: https://obartra.github.io/proof-reducer/latest/docs/troubleshooting/inde
 
 # Troubleshooting
 
-Start with the message in your terminal. If it names a log file, open that file for the first error. A run that stops early may have no report.
+Every error says what went wrong and what to do next. Search this page for the first line of yours.
 
-## My project won’t build
+## Ask a coding agent to fix it
 
-If you see `build-modules failed, see` followed by a path, open that log. For a project you trust, run `lake build` in the original project with its own Lean version. Lake can run project code. Fix the first error there before trying again. If the original builds, compare the failing module and dependency versions in the log.
+Most errors end with a short prompt. Copy the whole message, from `proof-reducer:` to the end, and paste it into a coding agent. It works in a web chat too, because the message includes the error and your command.
+
+The prompt tells the agent not to change your theorems or use `sorry`, and to show you any bug report before you post it. The message contains your paths, so read it before you share it.
+
+## Your project doesn’t build, so nothing was trimmed
+
+The message shows Lean’s first error. Run `lake build` in the original project and fix it there. If the project builds on its own, compare its Lean version and dependencies with the ones in the log.
 
 ## Cannot find my theorem
 
-`Cannot find Namespace.main in the project. Use its full name, including the namespace` means the name didn’t resolve. Replace the example with your theorem’s [full name](https://obartra.github.io/proof-reducer/latest/docs/#find-the-name-lean-uses). Check that the project path points to the right Lake package.
+`Cannot find Namespace.main in the project.` Use the [full name](https://obartra.github.io/proof-reducer/latest/docs/#find-the-name-lean-uses). If a similar name exists, the message suggests it. Check that the project path points to the right Lake package.
 
-## My theorem uses sorry
+## A requested proof depends on sorry
 
-If `forbidden axioms on` lists `sorryAx`, the proof depends on an unfinished proof. In Lean, run `#print axioms Namespace.main` with your theorem’s name. Check the lemmas it uses too. Complete the missing proof before retrying.
+A proof that your theorem uses is unfinished. In Lean, run `#print axioms Namespace.main` with your theorem’s name. Check the lemmas it uses too. Complete the missing proof, then start a new run.
 
 ## The run seems stuck
 
-A build or a proof check can take a long time. Look at the latest log for progress. A failed group of deletions can trigger several smaller builds. See [what happens during a run](https://obartra.github.io/proof-reducer/latest/docs/method/) and check your [time limits](https://obartra.github.io/proof-reducer/latest/docs/configuration/#time-memory-and-disk).
+The run prints each step as it starts. A build or a proof check can take a long time, and after a minute without news it prints `Still working`. Use `--quiet` to hide these lines. A failed group of deletions can trigger several smaller builds. See [what happens during a run](https://obartra.github.io/proof-reducer/latest/docs/method/) and your [time limits](https://obartra.github.io/proof-reducer/latest/docs/configuration/#time-memory-and-disk).
 
-## Lean stopped for lack of memory
+## The run ran out of memory
 
-If the message says `GiB aggregate RSS exceeded` or `GiB aggregate memory footprint exceeded`, fewer simultaneous jobs can help. Resume with `--jobs 1`. If the original project is too large to build, try [split](https://obartra.github.io/proof-reducer/latest/docs/large-projects/).
+Use a smaller `--jobs`, or a larger `--memory-gib` if the machine has more to give. If you see `The system stopped the build`, other programs may have needed the memory. If the original project is too large to build, try [split](https://obartra.github.io/proof-reducer/latest/docs/large-projects/).
+
+## There isn’t enough time left
+
+The tool stops early if the final checks wouldn’t fit in the time limit. Start again with a larger `--max-seconds`. If the message names `--baseline-seconds`, raise that too.
 
 ## A download failed
 
-For `git-clone failed, see`, check the URL and your access to the repository. For `download-toolchain failed, see`, check the network error in the log before retrying. If you see `Lean archive SHA-256 mismatch`, don’t use the archive. Check the download source and retry with a fresh output path.
+Check your connection, the address and your access to the repository. If you see `Lean archive SHA-256 mismatch`, don’t use the archive. Check the download source and start a new run.
 
-## The final checks rejected the result
+## The trimmed project failed a final check
 
-`Final result has no passing mandatory kernel gate` means the tool couldn’t confirm the result. Don’t share it as checked. Read `error` in the run’s `report.json` and the last failed log. Keep the original project and report the failure with the target name and Lean version. Remove private details first.
+Your project is unchanged and no result was published. This is usually a problem in proof-reducer. [Report it](https://github.com/obartra/proof-reducer/issues) with the target name, the Lean version and the failed check. Remove private details first.
+
+## This looks like a bug in proof-reducer
+
+Please [report it](https://github.com/obartra/proof-reducer/issues). The log has the details. Check it for private paths before you share it.
 
 ## Resume an interrupted run
 
-Keep the folder beside the output. It holds `checkpoint.json`, which records where to continue. If you see `--resume requires the original checkpoint`, restore that folder or start again with a fresh output path. For the Quickstart example with your own project, use the same version and repeat the original command with `--resume`, even if the output link hasn’t appeared.
+Repeat the same command with `--resume`. Keep the folder beside the output, because it records where to continue. If the project changed since then, start a new run. The message gives you the command.
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --resume
 ```
 
-## Output already exists
+## This output path already has files
 
-If you see `--out must not exist` or `run state exists`, resume the previous run or choose an unused `--out` path. For patches, choose a fresh patch path too.
+Use the command in the message. It continues the previous run if that’s possible, or starts a new one in an unused folder. For patches, choose a fresh patch path too.
 
-## Missing compiled targets
+## The compiled project is unavailable
 
-`report --fast requires a locally compiled project` means you need to run `lake build` first in a trusted checkout. For Git URLs, omit `--fast`.
+`report --fast` reads a finished build. Run `lake build` in the project first, or omit `--fast`.
 
-## Not enough disk space
+## The run needs more available disk space
 
-For `insufficient free working space at`, free space on the drive named in the message. Check the cache drive too. Other programs can use up space during a run. For `run workspace allocation cap reached`, check [your disk limits](https://obartra.github.io/proof-reducer/latest/docs/configuration/#time-memory-and-disk).
+The message shows how much is free. Check the drive with the output and the one with the cache. Other programs can use up space during a run. If you see `The run reached its disk usage limit`, raise `--max-run-bytes`.
 
-## Unsupported Lean toolchain
+## Lean isn’t supported
 
-Compare `lean-toolchain` with the [supported Lean versions](https://obartra.github.io/proof-reducer/latest/reference/compatibility/). A release candidate and a final release are different. If you upgrade Lean, rebuild and check the original project with that version first.
+Compare `lean-toolchain` with the [supported Lean versions](https://obartra.github.io/proof-reducer/latest/reference/compatibility/). The message names the closest one. A release candidate and a final release are different. If you upgrade Lean, build the original project with that version first.
 
 ## Nothing was removed
 
@@ -604,6 +618,15 @@ kernel tier passed  means Lean rechecked the proofs and the tool confirmed that 
 
 ## Common tasks
 
+### Get a result sooner
+
+Lean checks the result, but not the proofs in the original project.
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed \
+  --quick
+```
+
 ### Keep several theorems
 
 Repeat `--target`.
@@ -695,7 +718,7 @@ A text file of other names to keep, one full name per line. Everything they depe
 
 Remove only private declarations. Public names and all files stay.
 
-Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow) or [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#quick) or [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow) or [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
 
 ## What to remove
 
@@ -719,7 +742,7 @@ Needs [--profile](https://obartra.github.io/proof-reducer/latest/reference/cli/t
 
 Also remove imports that another import already provides. This adds a rebuild.
 
-Can’t be used with [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only) or [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#quick) or [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only) or [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow)
 
 ## Output
 
@@ -737,11 +760,23 @@ Required
 
 Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately.
 
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#quick)
+
 ### --resume
 
 Continue a run that stopped. Repeat the original command and add this option.
 
+### --quiet
+
+Hide progress on stderr. Errors still appear.
+
 ## Speed and limits
+
+### --quick
+
+Check the reduced proofs and their axioms against the allowed list. The statements must still match. The original’s own proofs aren’t checked.
+
+Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#slow) or [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only) or [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports) or [--emit-patches](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#emit-patches)
 
 ### --jobs
 
@@ -815,7 +850,11 @@ Default: an installed compiler, or a download
 
 ## Rarely needed
 
-### Show 9 options
+### Show 10 options
+
+### --recheck-dependencies
+
+Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.
 
 ### --max-run-bytes
 
@@ -865,7 +904,7 @@ Can’t be used with [--slow](https://obartra.github.io/proof-reducer/latest/ref
 
 Use the first version of the removal method. It takes longer.
 
-Can’t be used with [--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#merged) or [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only) or [--lake-update](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#lake-update) or [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
+Can’t be used with [--quick](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#quick) or [--merged](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#merged) or [--only](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#only) or [--lake-update](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#lake-update) or [--trim-imports](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/#trim-imports)
 
 ### --no-root-analysis
 
@@ -988,6 +1027,10 @@ Default: <project>-report next to the project
 
 Continue a run that stopped. Repeat the original command and add this option.
 
+### --quiet
+
+Hide progress on stderr. Errors still appear.
+
 ## Speed and limits
 
 ### --fast
@@ -1068,7 +1111,11 @@ Default: an installed compiler, or a download
 
 ## Rarely needed
 
-### Show 12 options
+### Show 13 options
+
+### --recheck-dependencies
+
+Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.
 
 ### --max-run-bytes
 
@@ -1544,7 +1591,7 @@ For `trim`, check the target list and confirm that `complete` is true, `status` 
 
 ## 1 · Run failure
 
-Read the error in the terminal. If the run wrote `report.json`, look for `error`.
+Read the error in the terminal. If the run wrote `report.json`, `error_code` and `error_hint` say what went wrong and what to try. `error_prompt` is a [prompt for a coding agent](https://obartra.github.io/proof-reducer/latest/docs/troubleshooting/#agent).
 
 ## 2 · Invalid invocation
 
@@ -1914,7 +1961,11 @@ Source: https://obartra.github.io/proof-reducer/latest/project/changelog/index.m
 
 # Changelog
 
-Current release · [v0.9.0](https://github.com/obartra/proof-reducer/releases/tag/v0.9.0) · [Full changelog ↗](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/CHANGELOG.md)
+Current release · [v0.10.0](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.10.0](https://github.com/obartra/proof-reducer/tree/v0.10.0)
+
+2026-12-30 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0)
 
 ## [v0.9.0](https://github.com/obartra/proof-reducer/tree/v0.9.0)
 

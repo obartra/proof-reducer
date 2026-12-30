@@ -8,7 +8,7 @@ For `trim`, check the target list and confirm that `complete` is true, `status` 
 
 ## 1 · Run failure
 
-Read the error in the terminal. If the run wrote `report.json`, look for `error`.
+Read the error in the terminal. If the run wrote `report.json`, `error_code` and `error_hint` say what went wrong and what to try. `error_prompt` is a [prompt for a coding agent](https://obartra.github.io/proof-reducer/latest/docs/troubleshooting/#agent).
 
 ## 2 · Invalid invocation
 

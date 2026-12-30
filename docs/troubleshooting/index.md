@@ -1,58 +1,72 @@
 # Troubleshooting
 
-Start with the message in your terminal. If it names a log file, open that file for the first error. A run that stops early may have no report.
+Every error says what went wrong and what to do next. Search this page for the first line of yours.
 
-## My project won’t build
+## Ask a coding agent to fix it
 
-If you see `build-modules failed, see` followed by a path, open that log. For a project you trust, run `lake build` in the original project with its own Lean version. Lake can run project code. Fix the first error there before trying again. If the original builds, compare the failing module and dependency versions in the log.
+Most errors end with a short prompt. Copy the whole message, from `proof-reducer:` to the end, and paste it into a coding agent. It works in a web chat too, because the message includes the error and your command.
+
+The prompt tells the agent not to change your theorems or use `sorry`, and to show you any bug report before you post it. The message contains your paths, so read it before you share it.
+
+## Your project doesn’t build, so nothing was trimmed
+
+The message shows Lean’s first error. Run `lake build` in the original project and fix it there. If the project builds on its own, compare its Lean version and dependencies with the ones in the log.
 
 ## Cannot find my theorem
 
-`Cannot find Namespace.main in the project. Use its full name, including the namespace` means the name didn’t resolve. Replace the example with your theorem’s [full name](https://obartra.github.io/proof-reducer/docs/#find-the-name-lean-uses). Check that the project path points to the right Lake package.
+`Cannot find Namespace.main in the project.` Use the [full name](https://obartra.github.io/proof-reducer/docs/#find-the-name-lean-uses). If a similar name exists, the message suggests it. Check that the project path points to the right Lake package.
 
-## My theorem uses sorry
+## A requested proof depends on sorry
 
-If `forbidden axioms on` lists `sorryAx`, the proof depends on an unfinished proof. In Lean, run `#print axioms Namespace.main` with your theorem’s name. Check the lemmas it uses too. Complete the missing proof before retrying.
+A proof that your theorem uses is unfinished. In Lean, run `#print axioms Namespace.main` with your theorem’s name. Check the lemmas it uses too. Complete the missing proof, then start a new run.
 
 ## The run seems stuck
 
-A build or a proof check can take a long time. Look at the latest log for progress. A failed group of deletions can trigger several smaller builds. See [what happens during a run](https://obartra.github.io/proof-reducer/docs/method/) and check your [time limits](https://obartra.github.io/proof-reducer/docs/configuration/#time-memory-and-disk).
+The run prints each step as it starts. A build or a proof check can take a long time, and after a minute without news it prints `Still working`. Use `--quiet` to hide these lines. A failed group of deletions can trigger several smaller builds. See [what happens during a run](https://obartra.github.io/proof-reducer/docs/method/) and your [time limits](https://obartra.github.io/proof-reducer/docs/configuration/#time-memory-and-disk).
 
-## Lean stopped for lack of memory
+## The run ran out of memory
 
-If the message says `GiB aggregate RSS exceeded` or `GiB aggregate memory footprint exceeded`, fewer simultaneous jobs can help. Resume with `--jobs 1`. If the original project is too large to build, try [split](https://obartra.github.io/proof-reducer/docs/large-projects/).
+Use a smaller `--jobs`, or a larger `--memory-gib` if the machine has more to give. If you see `The system stopped the build`, other programs may have needed the memory. If the original project is too large to build, try [split](https://obartra.github.io/proof-reducer/docs/large-projects/).
+
+## There isn’t enough time left
+
+The tool stops early if the final checks wouldn’t fit in the time limit. Start again with a larger `--max-seconds`. If the message names `--baseline-seconds`, raise that too.
 
 ## A download failed
 
-For `git-clone failed, see`, check the URL and your access to the repository. For `download-toolchain failed, see`, check the network error in the log before retrying. If you see `Lean archive SHA-256 mismatch`, don’t use the archive. Check the download source and retry with a fresh output path.
+Check your connection, the address and your access to the repository. If you see `Lean archive SHA-256 mismatch`, don’t use the archive. Check the download source and start a new run.
 
-## The final checks rejected the result
+## The trimmed project failed a final check
 
-`Final result has no passing mandatory kernel gate` means the tool couldn’t confirm the result. Don’t share it as checked. Read `error` in the run’s `report.json` and the last failed log. Keep the original project and report the failure with the target name and Lean version. Remove private details first.
+Your project is unchanged and no result was published. This is usually a problem in proof-reducer. [Report it](https://github.com/obartra/proof-reducer/issues) with the target name, the Lean version and the failed check. Remove private details first.
+
+## This looks like a bug in proof-reducer
+
+Please [report it](https://github.com/obartra/proof-reducer/issues). The log has the details. Check it for private paths before you share it.
 
 ## Resume an interrupted run
 
-Keep the folder beside the output. It holds `checkpoint.json`, which records where to continue. If you see `--resume requires the original checkpoint`, restore that folder or start again with a fresh output path. For the Quickstart example with your own project, use the same version and repeat the original command with `--resume`, even if the output link hasn’t appeared.
+Repeat the same command with `--resume`. Keep the folder beside the output, because it records where to continue. If the project changed since then, start a new run. The message gives you the command.
 
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./trimmed --resume
 ```
 
-## Output already exists
+## This output path already has files
 
-If you see `--out must not exist` or `run state exists`, resume the previous run or choose an unused `--out` path. For patches, choose a fresh patch path too.
+Use the command in the message. It continues the previous run if that’s possible, or starts a new one in an unused folder. For patches, choose a fresh patch path too.
 
-## Missing compiled targets
+## The compiled project is unavailable
 
-`report --fast requires a locally compiled project` means you need to run `lake build` first in a trusted checkout. For Git URLs, omit `--fast`.
+`report --fast` reads a finished build. Run `lake build` in the project first, or omit `--fast`.
 
-## Not enough disk space
+## The run needs more available disk space
 
-For `insufficient free working space at`, free space on the drive named in the message. Check the cache drive too. Other programs can use up space during a run. For `run workspace allocation cap reached`, check [your disk limits](https://obartra.github.io/proof-reducer/docs/configuration/#time-memory-and-disk).
+The message shows how much is free. Check the drive with the output and the one with the cache. Other programs can use up space during a run. If you see `The run reached its disk usage limit`, raise `--max-run-bytes`.
 
-## Unsupported Lean toolchain
+## Lean isn’t supported
 
-Compare `lean-toolchain` with the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). A release candidate and a final release are different. If you upgrade Lean, rebuild and check the original project with that version first.
+Compare `lean-toolchain` with the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The message names the closest one. A release candidate and a final release are different. If you upgrade Lean, build the original project with that version first.
 
 ## Nothing was removed
 

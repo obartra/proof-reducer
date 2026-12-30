@@ -43,7 +43,7 @@
   },
   {
     "title": "Install in a virtual environment",
-    "text": "Install v0.9.0. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
+    "text": "Install v0.10.0. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
     "url": "/proof-reducer/latest/docs/#install-in-a-virtual-environment",
     "group": "Quickstart"
   },
@@ -295,79 +295,97 @@
   },
   {
     "title": "Troubleshooting",
-    "text": "Start with the message in your terminal. If it names a log file, open that file for the first error. A run that stops early may have no report.",
+    "text": "Every error says what went wrong and what to do next. Search this page for the first line of yours.",
     "url": "/proof-reducer/latest/docs/troubleshooting/",
     "group": "Documentation"
   },
   {
-    "title": "My project won’t build",
-    "text": "If you see build-modules failed, see followed by a path, open that log. For a project you trust, run lake build in the original project with its own Lean version. Lake can run project code. Fix the first error there before trying again. If the original builds, compare the failing module and dependency versions in the log.",
+    "title": "Ask a coding agent to fix it",
+    "text": "Most errors end with a short prompt. Copy the whole message, from proof-reducer: to the end, and paste it into a coding agent. It works in a web chat too, because the message includes the error and your command. The prompt tells the agent not to change your theorems or use sorry, and to show you any bug report before you post it. The message contains your paths, so read it before you share it.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#agent",
+    "group": "Troubleshooting"
+  },
+  {
+    "title": "Your project doesn’t build, so nothing was trimmed",
+    "text": "The message shows Lean’s first error. Run lake build in the original project and fix it there. If the project builds on its own, compare its Lean version and dependencies with the ones in the log.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#build",
     "group": "Troubleshooting"
   },
   {
     "title": "Cannot find my theorem",
-    "text": "Cannot find Namespace.main in the project. Use its full name, including the namespace means the name didn’t resolve. Replace the example with your theorem’s full name. Check that the project path points to the right Lake package.",
+    "text": "Cannot find Namespace.main in the project. Use the full name. If a similar name exists, the message suggests it. Check that the project path points to the right Lake package.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#target",
     "group": "Troubleshooting"
   },
   {
-    "title": "My theorem uses sorry",
-    "text": "If forbidden axioms on lists sorryAx, the proof depends on an unfinished proof. In Lean, run #print axioms Namespace.main with your theorem’s name. Check the lemmas it uses too. Complete the missing proof before retrying.",
+    "title": "A requested proof depends on sorry",
+    "text": "A proof that your theorem uses is unfinished. In Lean, run #print axioms Namespace.main with your theorem’s name. Check the lemmas it uses too. Complete the missing proof, then start a new run.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#sorry",
     "group": "Troubleshooting"
   },
   {
     "title": "The run seems stuck",
-    "text": "A build or a proof check can take a long time. Look at the latest log for progress. A failed group of deletions can trigger several smaller builds. See what happens during a run and check your time limits.",
+    "text": "The run prints each step as it starts. A build or a proof check can take a long time, and after a minute without news it prints Still working. Use --quiet to hide these lines. A failed group of deletions can trigger several smaller builds. See what happens during a run and your time limits.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#slow",
     "group": "Troubleshooting"
   },
   {
-    "title": "Lean stopped for lack of memory",
-    "text": "If the message says GiB aggregate RSS exceeded or GiB aggregate memory footprint exceeded, fewer simultaneous jobs can help. Resume with --jobs 1. If the original project is too large to build, try split.",
+    "title": "The run ran out of memory",
+    "text": "Use a smaller --jobs, or a larger --memory-gib if the machine has more to give. If you see The system stopped the build, other programs may have needed the memory. If the original project is too large to build, try split.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#memory",
     "group": "Troubleshooting"
   },
   {
+    "title": "There isn’t enough time left",
+    "text": "The tool stops early if the final checks wouldn’t fit in the time limit. Start again with a larger --max-seconds. If the message names --baseline-seconds, raise that too.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#time",
+    "group": "Troubleshooting"
+  },
+  {
     "title": "A download failed",
-    "text": "For git-clone failed, see, check the URL and your access to the repository. For download-toolchain failed, see, check the network error in the log before retrying. If you see Lean archive SHA-256 mismatch, don’t use the archive. Check the download source and retry with a fresh output path.",
+    "text": "Check your connection, the address and your access to the repository. If you see Lean archive SHA-256 mismatch, don’t use the archive. Check the download source and start a new run.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#download",
     "group": "Troubleshooting"
   },
   {
-    "title": "The final checks rejected the result",
-    "text": "Final result has no passing mandatory kernel gate means the tool couldn’t confirm the result. Don’t share it as checked. Read error in the run’s report.json and the last failed log. Keep the original project and report the failure with the target name and Lean version. Remove private details first.",
+    "title": "The trimmed project failed a final check",
+    "text": "Your project is unchanged and no result was published. This is usually a problem in proof-reducer. Report it with the target name, the Lean version and the failed check. Remove private details first.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#rejected",
     "group": "Troubleshooting"
   },
   {
+    "title": "This looks like a bug in proof-reducer",
+    "text": "Please report it. The log has the details. Check it for private paths before you share it.",
+    "url": "/proof-reducer/latest/docs/troubleshooting/#bug",
+    "group": "Troubleshooting"
+  },
+  {
     "title": "Resume an interrupted run",
-    "text": "Keep the folder beside the output. It holds checkpoint.json, which records where to continue. If you see --resume requires the original checkpoint, restore that folder or start again with a fresh output path. For the Quickstart example with your own project, use the same version and repeat the original command with --resume, even if the output link hasn’t appeared.",
+    "text": "Repeat the same command with --resume. Keep the folder beside the output, because it records where to continue. If the project changed since then, start a new run. The message gives you the command.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#resume",
     "group": "Troubleshooting"
   },
   {
-    "title": "Output already exists",
-    "text": "If you see --out must not exist or run state exists, resume the previous run or choose an unused --out path. For patches, choose a fresh patch path too.",
+    "title": "This output path already has files",
+    "text": "Use the command in the message. It continues the previous run if that’s possible, or starts a new one in an unused folder. For patches, choose a fresh patch path too.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#out",
     "group": "Troubleshooting"
   },
   {
-    "title": "Missing compiled targets",
-    "text": "report --fast requires a locally compiled project means you need to run lake build first in a trusted checkout. For Git URLs, omit --fast.",
+    "title": "The compiled project is unavailable",
+    "text": "report --fast reads a finished build. Run lake build in the project first, or omit --fast.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#compiled",
     "group": "Troubleshooting"
   },
   {
-    "title": "Not enough disk space",
-    "text": "For insufficient free working space at, free space on the drive named in the message. Check the cache drive too. Other programs can use up space during a run. For run workspace allocation cap reached, check your disk limits.",
+    "title": "The run needs more available disk space",
+    "text": "The message shows how much is free. Check the drive with the output and the one with the cache. Other programs can use up space during a run. If you see The run reached its disk usage limit, raise --max-run-bytes.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#disk",
     "group": "Troubleshooting"
   },
   {
-    "title": "Unsupported Lean toolchain",
-    "text": "Compare lean-toolchain with the supported Lean versions. A release candidate and a final release are different. If you upgrade Lean, rebuild and check the original project with that version first.",
+    "title": "Lean isn’t supported",
+    "text": "Compare lean-toolchain with the supported Lean versions. The message names the closest one. A release candidate and a final release are different. If you upgrade Lean, build the original project with that version first.",
     "url": "/proof-reducer/latest/docs/troubleshooting/#pin",
     "group": "Troubleshooting"
   },
@@ -493,7 +511,7 @@
   },
   {
     "title": "Common tasks",
-    "text": "Repeat --target. List them in a text file, one per line. Use this to clean up a project that you maintain. By default, patches focus on groups of numbered names. Add --profile extract to consider other unused declarations too. Remove only private declarations. This adds a rebuild. Repeat the same command and add --resume. Limit the cores and memory it uses.",
+    "text": "Lean checks the result, but not the proofs in the original project. Repeat --target. List them in a text file, one per line. Use this to clean up a project that you maintain. By default, patches focus on groups of numbered names. Add --profile extract to consider other unused declarations too. Remove only private declarations. This adds a rebuild. Repeat the same command and add --resume. Limit th",
     "url": "/proof-reducer/latest/reference/cli/trim/#tasks",
     "group": "trim"
   },
@@ -505,19 +523,19 @@
   },
   {
     "title": "What to remove",
-    "text": "Which names to consider. extract looks for unused declarations across the project. cleanup focuses on groups of numbered names. Default: extract, or cleanup with --emit-patches With cleanup, also consider this declaration or module. Repeat it to add more. Needs --profile Also remove imports that another import already provides. This adds a rebuild. Can’t be used with --only or --slow",
+    "text": "Which names to consider. extract looks for unused declarations across the project. cleanup focuses on groups of numbered names. Default: extract, or cleanup with --emit-patches With cleanup, also consider this declaration or module. Repeat it to add more. Needs --profile Also remove imports that another import already provides. This adds a rebuild. Can’t be used with --quick or --only or --slow",
     "url": "/proof-reducer/latest/reference/cli/trim/#what-to-remove",
     "group": "trim"
   },
   {
     "title": "Output",
-    "text": "A new folder for the result. It must not exist yet. Required Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately. Continue a run that stopped. Repeat the original command and add this option.",
+    "text": "A new folder for the result. It must not exist yet. Required Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately. Can’t be used with --quick Continue a run that stopped. Repeat the original command and add this option. Hide progress on stderr. Errors still appear.",
     "url": "/proof-reducer/latest/reference/cli/trim/#output",
     "group": "trim"
   },
   {
     "title": "Speed and limits",
-    "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run stops if it needs more. Default: 80% of the machine’s memory How much disk space to leave free, in GiB. The run stops before it uses more. Default: 5 Time limit for the whole run, in seconds. If time runs short, som",
+    "text": "Check the reduced proofs and their axioms against the allowed list. The statements must still match. The original’s own proofs aren’t checked. Can’t be used with --slow or --only or --trim-imports or --emit-patches How many jobs to run at once. Use fewer to leave room for other work or to save memory. Default: one for each core with 4 GiB of memory How much memory the run may use, in GiB. The run ",
     "url": "/proof-reducer/latest/reference/cli/trim/#speed-and-limits",
     "group": "trim"
   },
@@ -529,7 +547,7 @@
   },
   {
     "title": "Rarely needed",
-    "text": "Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,000,000 (4 GB) Delete temporary build files when the run finishes. Your result and its records stay. Reuse the checked original from an earlier r",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier. Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,",
     "url": "/proof-reducer/latest/reference/cli/trim/#rarely-needed",
     "group": "trim"
   },
@@ -600,6 +618,18 @@
     "group": "trim"
   },
   {
+    "title": "--quiet",
+    "text": "Hide progress on stderr. Errors still appear.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#quiet",
+    "group": "trim"
+  },
+  {
+    "title": "--quick",
+    "text": "Check the reduced proofs and their axioms against the allowed list. The statements must still match. The original’s own proofs aren’t checked.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#quick",
+    "group": "trim"
+  },
+  {
     "title": "--jobs",
     "text": "How many jobs to run at once. Use fewer to leave room for other work or to save memory.",
     "url": "/proof-reducer/latest/reference/cli/trim/#jobs",
@@ -651,6 +681,12 @@
     "title": "--toolchain-dir",
     "text": "Use the Lean compiler in this folder. It has to match the version your project asks for.",
     "url": "/proof-reducer/latest/reference/cli/trim/#toolchain-dir",
+    "group": "trim"
+  },
+  {
+    "title": "--recheck-dependencies",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#recheck-dependencies",
     "group": "trim"
   },
   {
@@ -739,7 +775,7 @@
   },
   {
     "title": "Output",
-    "text": "A new folder for the result. It must not exist yet. Default: <project>-report next to the project Continue a run that stopped. Repeat the original command and add this option.",
+    "text": "A new folder for the result. It must not exist yet. Default: <project>-report next to the project Continue a run that stopped. Repeat the original command and add this option. Hide progress on stderr. Errors still appear.",
     "url": "/proof-reducer/latest/reference/cli/report/#output",
     "group": "report"
   },
@@ -757,7 +793,7 @@
   },
   {
     "title": "Rarely needed",
-    "text": "Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,000,000 (4 GB) Delete temporary build files when the run finishes. Your result and its records stay. Reuse the checked original from an earlier r",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier. Stop if free disk space drops by more than this many bytes. Files written by other programs count too. Default: 100,000,000,000 (100 GB) How much disk space you expect the build to add, in bytes. The run won’t start without that much room. Default: 4,000,",
     "url": "/proof-reducer/latest/reference/cli/report/#rarely-needed",
     "group": "report"
   },
@@ -813,6 +849,12 @@
     "title": "--resume",
     "text": "Continue a run that stopped. Repeat the original command and add this option.",
     "url": "/proof-reducer/latest/reference/cli/report/#resume",
+    "group": "report"
+  },
+  {
+    "title": "--quiet",
+    "text": "Hide progress on stderr. Errors still appear.",
+    "url": "/proof-reducer/latest/reference/cli/report/#quiet",
     "group": "report"
   },
   {
@@ -873,6 +915,12 @@
     "title": "--toolchain-dir",
     "text": "Use the Lean compiler in this folder. It has to match the version your project asks for.",
     "url": "/proof-reducer/latest/reference/cli/report/#toolchain-dir",
+    "group": "report"
+  },
+  {
+    "title": "--recheck-dependencies",
+    "text": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+    "url": "/proof-reducer/latest/reference/cli/report/#recheck-dependencies",
     "group": "report"
   },
   {
@@ -1279,7 +1327,7 @@
   },
   {
     "title": "1 · Run failure",
-    "text": "Read the error in the terminal. If the run wrote report.json, look for error.",
+    "text": "Read the error in the terminal. If the run wrote report.json, error_code and error_hint say what went wrong and what to try. error_prompt is a prompt for a coding agent.",
     "url": "/proof-reducer/latest/reference/exit-codes/#failure",
     "group": "Exit codes"
   },
@@ -1543,9 +1591,15 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.9.0 · Full changelog ↗",
+    "text": "Current release · v0.10.0 · All releases ↗",
     "url": "/proof-reducer/latest/project/changelog/",
     "group": "Project"
+  },
+  {
+    "title": "v0.10.0",
+    "text": "2026-12-30 · Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-10-0",
+    "group": "Changelog"
   },
   {
     "title": "v0.9.0",

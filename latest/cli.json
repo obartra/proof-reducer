@@ -1,5 +1,5 @@
 {
-  "version": "v0.9.0",
+  "version": "v0.10.0",
   "program": "proof-reducer",
   "commands": {
     "trim": {
@@ -34,6 +34,16 @@
         "conflicts": [],
         "value": "FOLDER",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
+      },
+      "--quiet": {
+        "description": "Hide progress on stderr. Errors still appear.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --quiet"
       },
       "--resume": {
         "description": "Continue a run that stopped. Repeat the original command and add this option.",
@@ -245,6 +255,7 @@
         "default": null,
         "requires": [],
         "conflicts": [
+          "--quick",
           "--slow",
           "--trim-imports"
         ],
@@ -275,6 +286,7 @@
         "default": false,
         "requires": [],
         "conflicts": [
+          "--quick",
           "--merged",
           "--only",
           "--lake-update",
@@ -305,6 +317,16 @@
         ],
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --lake-update"
       },
+      "--recheck-dependencies": {
+        "description": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --recheck-dependencies"
+      },
       "--stream-threshold": {
         "description": "Projects with more modules than this are analyzed in parts to save memory.",
         "required": false,
@@ -325,11 +347,27 @@
         "default": false,
         "requires": [],
         "conflicts": [
+          "--quick",
           "--only",
           "--slow"
         ],
         "since": "0.5.1",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result --trim-imports"
+      },
+      "--quick": {
+        "description": "Check the reduced proofs and their axioms against the allowed list. The statements must still match. The original’s own proofs aren’t checked.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [
+          "--slow",
+          "--only",
+          "--trim-imports",
+          "--emit-patches"
+        ],
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --quick"
       },
       "--emit-patches": {
         "description": "Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately.",
@@ -338,7 +376,9 @@
         "type": "path",
         "default": null,
         "requires": [],
-        "conflicts": [],
+        "conflicts": [
+          "--quick"
+        ],
         "input": "clean committed Git checkout",
         "since": "0.2.0",
         "value": "FOLDER",
@@ -378,6 +418,16 @@
         "value": "FOLDER",
         "default_text": "<project>-report next to the project",
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
+      },
+      "--quiet": {
+        "description": "Hide progress on stderr. Errors still appear.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --quiet"
       },
       "--resume": {
         "description": "Continue a run that stopped. Repeat the original command and add this option.",
@@ -699,6 +749,16 @@
         ],
         "example": "proof-reducer report ./project --target Namespace.main --out ./result --lake-update"
       },
+      "--recheck-dependencies": {
+        "description": "Check every imported module again, for the original and for the result, without using saved records. This only matters on Lean 4.34 and earlier.",
+        "required": false,
+        "repeatable": false,
+        "type": "boolean",
+        "default": false,
+        "requires": [],
+        "conflicts": [],
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --recheck-dependencies"
+      },
       "--stream-threshold": {
         "description": "Projects with more modules than this are analyzed in parts to save memory.",
         "required": false,
@@ -808,5 +868,5 @@
   ],
   "artifact_version": 1,
   "evidence_revision": "e0d2ad8b608129045ba154bd98482eba8bde98a7",
-  "source": "https://github.com/obartra/proof-reducer/blob/v0.9.0/stage1/v01.py"
+  "source": "https://github.com/obartra/proof-reducer/blob/v0.10.0/stage1/v01.py"
 }

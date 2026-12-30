@@ -385,6 +385,20 @@
     },
     {
       "page": "https://obartra.github.io/proof-reducer/latest/reference/cli/trim/",
+      "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --quick",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "Namespace.main",
+        "--out",
+        "./trimmed",
+        "--quick"
+      ]
+    },
+    {
+      "page": "https://obartra.github.io/proof-reducer/latest/reference/cli/trim/",
       "command": "proof-reducer trim ./project --target Namespace.main --out ./trimmed    --target Namespace.other",
       "argv": [
         "proof-reducer",
