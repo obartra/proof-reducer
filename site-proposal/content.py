@@ -153,7 +153,8 @@ def make(spec,samples,base,version):
         out['docs']=out['docs'].replace(b.link(b.REPO+'/releases/tag/v'+b.version,'v'+b.version),
                                          b.link(b.REPO+'/tree/main','the development version'))
         if '--quick' in spec['commands']['trim']:
-            out['how'] += p('With <code>--quick</code>, Lean checks the reduced proofs but skips checking the original proofs. Use the default run if you need both checked.')
+            out['how'] += p('With <code>--quick</code>, Lean builds the result, and nanoda, an independent checker that ships with Lean, checks its proofs again. The original’s proofs aren’t checked. Use the default run if you need both checked.')
+            out['how'] += p('To have Lean’s own kernel check a quick result, run <code>lake comparator --config comparator.json</code> in it. This needs Lean 4.35 or later and a Comparator file. On macOS it has no sandbox, so add <code>--inadvisably-no-sandbox</code> only for a project that you trust. Without a Comparator file, run <code>trim</code> again without <code>--quick</code>.')
         if '--quiet' in spec['commands']['trim']:
             out['how'] += p('Removing code can also remove a hidden helper that Lean made for something else. Then <code>trim</code> puts that code back and builds again. Files with nothing left in them go too.')
         if '--recheck-dependencies' in spec['commands']['trim']:
