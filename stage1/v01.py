@@ -991,7 +991,7 @@ class Pipeline:
         """Time to keep for the final checks and the report."""
         if (baseline/'gate.json').is_file():
             replays=json_read(baseline/'gate.json').get('kernel_replay',[])
-            seconds=sum(r.get('replay',{}).get('wall_seconds',0) for r in replays)
+            seconds=sum(r.get('replay',{}).get('wall_seconds',0)/r.get('processes',1) for r in replays)
         else:seconds=self.baseline_seconds()
         return max(120,seconds*1.5+120)
 

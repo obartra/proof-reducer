@@ -183,6 +183,53 @@ class FreshReplayTests(unittest.TestCase):
         self.assertTrue(one_replay_is_faster(large, 190))   # Took 2,608 s apart. The dependencies alone took 870 s.
         self.assertFalse(one_replay_is_faster(small, 12))   # Took 299 s apart. The dependencies alone took 898 s.
         self.assertFalse(one_replay_is_faster([], 500))
+        self.assertTrue(one_replay_is_faster(large, 190, 4))
+        self.assertFalse(one_replay_is_faster(small, 12, 4))  # Took 89 s in four processes.
+
+    def test_replay_processes_fit_in_memory(self):
+        from .replay_budget import replay_processes, split
+        pilot = [dict(wall_seconds=20, peak_rss_bytes=int(5.4 * 2**30))]
+        self.assertEqual(replay_processes(pilot, 4, 40 * 2**30), 4)
+        self.assertEqual(replay_processes(pilot, 10, 40 * 2**30), 6)
+        self.assertEqual(replay_processes(pilot, 10, 4 * 2**30), 1)
+        self.assertEqual(split(dict(A=100, B=10, C=10, D=10), 2), [["A"], ["B", "C", "D"]])
+        self.assertEqual(split(dict(A=0, B=0), 8), [["A"], ["B"]])
+
+    def test_separate_replays_cover_every_module_once(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            lib = root / "lib"
+            (lib / "A").mkdir(parents=True)
+            for name in ("A.olean", "A.olean.private", "A/B.olean", "A/C.olean"):
+                (lib / name).write_text(name)
+            adapter = Lean434(Mock(evidence=root), None, [])
+            asked, drop = [], []
+            def run(_, label, *args, output=None):
+                if output:
+                    output.write_text(f"{root}/none:{lib}\n")
+                    return {}
+                names = args[args.index("-v") + 1:]
+                asked.append((label, args[3].split(":")[0].removeprefix("LEAN_PATH="), names))
+                log = root / (label + ".log")
+                log.write_text("".join(f"replaying {m}\n" for m in names if m not in drop))
+                return dict(exit_code=0, log=log.name, log_sha256=sha(log), argv=["lake", *args])
+            adapter.run = run
+            rows = adapter.separate_replays(root, ["A", "A.B", "A.C"], 3)
+            # leanchecker A would replay the other two again, so it gets a copy of A.
+            self.assertEqual(sorted(n for _, _, names in asked for n in names), ["A.B", "A.C", "ProofReducerModule0"])
+            self.assertEqual(len({label for label, _, _ in asked}), 3)
+            self.assertEqual(sorted(m for r in rows for m in r["checked_modules"]), ["A", "A.B", "A.C"])
+            copy = Path(asked[0][1])
+            row, = (r for r in rows if r["renamed"])
+            self.assertEqual(row["renamed"]["A"]["files_sha256"], {".olean": sha(lib / "A.olean"), ".olean.private": sha(lib / "A.olean.private")})
+            self.assertEqual((copy / "ProofReducerModule0.olean.private").read_text(), "A.olean.private")
+            for missing in ("ProofReducerModule0", "A.C"):
+                drop[:] = [missing]
+                with self.assertRaisesRegex(ValueError, "omitted a required module"):
+                    adapter.separate_replays(root, ["A", "A.B", "A.C"], 2)
+            (lib / "A/C.olean").unlink()
+            with self.assertRaisesRegex(ValueError, "compiled module missing: A.C"):
+                adapter.separate_replays(root, ["A", "A.B", "A.C"], 2)
 
     def test_one_replay_covers_every_project_module(self):
         self.answer = lambda asked: asked
