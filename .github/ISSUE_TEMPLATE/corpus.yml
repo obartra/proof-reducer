@@ -1,25 +1,25 @@
-name: New corpus result
-description: A reproducible measurement, including weak or failed results
-title: "Corpus result: "
+name: Share a result
+description: How trim did on a real project, including small savings and failed runs
+title: "Result: "
 body:
   - type: textarea
     id: pins
     attributes:
-      label: Pins and targets
-      description: Repository/commit, Lean and dependency pins, target names and exact command.
+      label: Which project, and which theorems?
+      description: The repository and commit, its Lean version, the theorems you kept and the exact command.
     validations:
       required: true
   - type: textarea
     id: measurement
     attributes:
-      label: Measurement and scope
-      description: Files, lines and tokens before/after, closure versus package scope, runtime, RSS and interventions. Label estimates and failed runs.
+      label: What did it save, and what did it cost?
+      description: Files and lines before and after, how long it took and peak memory if you know it. Say if a number is an estimate or if you changed anything by hand.
     validations:
       required: true
   - type: textarea
     id: gate
     attributes:
-      label: Gate and evidence
-      description: Tier, sanitized report/spec/receipt hashes, restores and exact failures. Do not attach secrets, personal paths or compiled archives.
+      label: Did it pass the checks?
+      description: Paste the last lines of the output, such as "kernel tier passed" or the error. You can attach report.md. Remove personal paths first.
     validations:
       required: true

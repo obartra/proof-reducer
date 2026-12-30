@@ -1,8 +1,44 @@
 # Contributing
 
-Use a branch and a small pull request with the problem, resulting behavior and exact validation commands. Keep compiler-specific details behind `CompilerSpec` and its protocol/metadata interfaces. A new pin needs official commit and SDK hashes, metadata compatibility checks and a separate kernel CI job. Do not change corpus proofs to make an adapter pass.
+Thanks for helping. You don't need to know Lean to work on most of the code, which is Python with no dependencies.
 
-Python 3.11+ is required. Run the test selectors from the `pure` job in `.github/workflows/stage1-fixtures.yml` to mirror the pure checks. Run `actionlint` to validate the workflows. Run native checks with the matching SDK on PATH:
+## Ways to help
+
+- **Report a bug.** Use the [bug form](https://github.com/obartra/proof-reducer/issues/new?template=bug.yml) and paste the exact command and its full output.
+- **Share a result.** If you ran `trim` on a real project, [tell us how it went](https://github.com/obartra/proof-reducer/issues/new?template=corpus.yml). Small savings and failed runs are useful too.
+- **Improve the docs.** The website text is in `site-proposal/`. The technical pages are `docs/METHOD.md` and `docs/GATE.md`.
+- **Fix something.** Look through the [open issues](https://github.com/obartra/proof-reducer/issues). For a large change, open an issue first so we can agree on the approach.
+
+The most serious bug is a run that says `kernel tier passed` when it shouldn't. If you find one, please report it even if you can't explain it.
+
+## Set up
+
+You need Python 3.11+ and Git.
+
+```sh
+git clone https://github.com/obartra/proof-reducer.git
+cd proof-reducer
+python3 -m unittest stage1/test_*.py
+```
+
+These tests take a few seconds and don't need Lean. Tests that need it are skipped.
+
+To run the command from your checkout, use `python3 -m stage1.cli trim ...`.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `stage1/` | The tool and its tests |
+| `stage1/adapter.py` | What differs between Lean versions |
+| `docs/` | How it works, what it checks and measured results |
+| `site-proposal/` | The website |
+| `certificates/` | Trimmed proofs that anyone can check again |
+| `.github/ci/` | Scripts that CI uses |
+
+## Tests that need Lean
+
+Put the matching Lean toolchain on your `PATH`, then run:
 
 ```sh
 export STAGE1_FIXTURE_PIN=leanprover/lean4:v4.36.0
@@ -12,8 +48,51 @@ PROOF_REDUCER_TEST_NATIVE=1 python3 -m unittest -v stage1.test_v01
 STAGE1_TEST_STREAM=1 python3 -m unittest -v stage1.fixture.StreamFixture
 ```
 
-The public workflow covers every supported version of Lean and independent full-tier fixtures on Linux. To run every native test like the workflow does, use `python3 .github/ci/run_tests.py --required --native --jobs 3` with the variables from `.github/workflows/stage1-native.yml`. See the [CI verdict contract](docs/ci/v1.md) for coverage, check names and timing. Record skipped or unavailable checks honestly. Do not replace a failed gate with a weaker claim. Fixture profiles are for disposable scratch, not retained corpus workspaces. Preserve source exactness, unknown-record exactness, generated audit provenance, axiom limits and exact target statements.
+CI runs these on every supported version of Lean, so you don't have to. To run all of them the way CI does, use `python3 .github/ci/run_tests.py --required --native --jobs 3` with the variables from `.github/workflows/stage1-native.yml`. The [CI contract](docs/ci/v1.md) explains each check.
 
-For a new corpus result provide repository/commit, toolchain, dependency pins, exact targets/command, scope before/after, gate tier, report, time/RSS and every manual intervention. Distinguish candidates, withdrawals, failed runs and accepted removals. Do not commit compiled artifacts, caches, secrets, personal paths or large corpus archives. Corpus projects and their hooks are trusted executable inputs; run unfamiliar inputs in an appropriate isolated environment.
+## Open a pull request
 
-The website text lives in `site-proposal/`. Technical details live in `docs/METHOD.md` and `docs/GATE.md`. Changes are licensed under Apache 2.0; third-party attributions belong in NOTICE where applicable.
+1. Work on a branch and keep the change small.
+2. Say what the problem was, what happens now and which commands you ran to check it.
+3. Add a test. For a bug, it should fail without your fix.
+4. Add a line to `CHANGELOG.md` if people who use the tool will notice the change.
+5. If you change a workflow, run `actionlint`.
+
+If a check was skipped or you couldn't run it, say so.
+
+### Changes to the checks
+
+These rules protect what a passing run means:
+
+- Never replace a failed check with a weaker claim.
+- Target statements must match exactly, and no new axioms are allowed.
+- Source edits must be exactly the planned ones. Compiled records that the tool can't classify must match exactly too.
+- Every change to code that Lean generated must be recorded with its cause.
+
+### Support a new Lean version
+
+Keep everything specific to a version behind `CompilerSpec` in `stage1/adapter.py`. A new version needs:
+
+- the official commit and SDK hashes
+- a check that its metadata format is compatible
+- its own kernel job in CI
+
+Don't change a measured project's proofs to make an adapter pass.
+
+### Add a measured result
+
+Include:
+
+- the repository, commit, Lean version and dependency versions
+- the exact targets and command
+- the size before and after, and what you counted
+- which checks passed, with the report
+- the time, the peak memory and anything you did by hand
+
+Say which removals were accepted, and which were only candidates, withdrawn or part of a failed run. Don't commit compiled files, caches, secrets, personal paths or large archives.
+
+Building a Lean project can run its code. Use an isolated environment for a project you don't know. The settings in the test fixtures are for throwaway folders, so don't use them on work you want to keep.
+
+## License
+
+Contributions are licensed under [Apache 2.0](LICENSE). Add third-party attributions to [NOTICE](NOTICE) where they apply.
