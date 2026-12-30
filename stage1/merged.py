@@ -549,7 +549,8 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
     # Leave enough wall budget for the complete final stock gate and reporting.
     reserve = pipeline.reserved_seconds(baseline)
     import_edits=[]; import_batch=None
-    from .build_recovery import behind_helpers, build_errors, recover, import_graph, restoration_rows, restoration_markdown
+    from .build_recovery import (behind_helpers, build_errors, import_graph, put_back_used, recover, refine_with_budget,
+                                 restoration_markdown, restoration_rows)
     from .leanlean_tokens import remove_lean_comments
     removable = {*plan['command_ids'], *plan.get('optional_ids', ())}
     command_text = {c['id']: remove_lean_comments(sources[c['module']][c['start']:c['end']].decode())
@@ -619,7 +620,9 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             raise
         except CommandFailed as exc:
             row.update(passed=False,receipt=exc.receipt,reason=str(exc))
-            row['errors'] = build_errors(runner.evidence, exc.receipt, candidate, plan['paths'].values())
+            places = {}
+            row['errors'] = build_errors(runner.evidence, exc.receipt, candidate, plan['paths'].values(), places)
+            row['failed_places'] = original_places(places, [*es,*moves,*import_edits])
             row['failed_files'] = sorted(f for f in row['errors'] if f)
             if exc.receipt['exit_code']<0:raise BudgetExceeded('source build terminated by signal; no bisection restart')
             return False
@@ -643,15 +646,50 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
         finally:
             row['wall_seconds']=time.monotonic()-started;trials.append(row)
             atomic(out/'source-build-trials.json',trials)
+    from . import hidden_uses
+    module_of = {p: m for m, p in plan['paths'].items()}
+    def original_places(places, edits):
+        """Where the errors are in the original files. An edit there moves the lines after it."""
+        found = {}
+        for path, rows in places.items():
+            module = module_of[path]
+            text = candidate_paths[module].read_bytes()
+            mine = [e for e in edits if e.module == module]
+            offsets = (hidden_uses.place(text, *row) for row in rows)
+            found[path] = sorted({hidden_uses.original_place(sources[module], mine, o) for o in offsets if o is not None})
+        return found
+    asked = {}
+    names = {c['id']: c['anchors'] for c in mapping['commands'] if c['id'] in optional}
+    def used(row, path, ids):
+        """The removals that the failing proofs in a file used without naming them."""
+        ids = {i for i in ids if i in names}
+        places = row.get('failed_places', {}).get(path)
+        if not places or not ids:
+            return []
+        if path not in asked:
+            started = time.monotonic()
+            asked[path] = refine_with_budget(runner, trials, reserve, False,
+                                             lambda: hidden_uses.ask(adapter, root, root/path)) or []
+            batch_stats['asked_lean'] = [*batch_stats.get('asked_lean', ()),
+                                         dict(path=path, positions=len(asked[path]), wall_seconds=time.monotonic()-started)]
+        return hidden_uses.blame(places, asked[path], [c for c in mapping['commands'] if c['path'] == path], names, ids)
     accepted=set(universe);restored={}
     batch_stats=dict(avoided_identical_parent_rebuilds=0,passing_batches=0,
                      refined_failed_leaves=0)
     reasons = {}
-    # With only a few doubtful lemmas, try everything at once first.
-    bold = 0 < len(optional) <= 10 and attempt(everything)
+    # Try everything at once first. If that fails, Lean can often say which of the doubtful lemmas to put back.
+    bold = bool(optional) and attempt(everything)
+    head_start = None
+    if optional and not bold:
+        gate = max(reserve, pipeline.baseline_seconds())
+        head_start = put_back_used(everything, universe, normalize, trials, lambda ids: refine_with_budget(
+            runner, trials, gate, False, lambda: attempt(ids, optional=True)), used)
     if bold:
         accepted = everything
         batch_stats['optional'] = dict(tried=len(optional), builds=1, removed=len(optional))
+    elif head_start is not None:
+        accepted = head_start
+        batch_stats['optional'] = dict(tried=len(optional), builds=len(trials), removed=len(head_start - universe))
     elif not attempt(accepted):
         from .sweep import leaves_first
         commands = [c for c in mapping['commands'] if c['id'] in universe]
@@ -665,7 +703,6 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             return recover_failed_batches(
                 groups,narrowed,attempt,ids_for,normalize,
                 lambda proposed:[edits_for(mapping,c & narrowed) for c in clusters if c & proposed])
-        from .build_recovery import refine_with_budget
         baseline_time = pipeline.baseline_seconds()
         final_seconds = max(reserve, baseline_time)
         if getattr(pipeline.args, 'emit_patches', None):
@@ -692,7 +729,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
         baseline_seconds = pipeline.baseline_seconds()
         accepted, tried = try_optional(mapping['commands'], optional, accepted, normalize, trials, attempt,
             seconds=max(300., .1*baseline_seconds), gate_seconds=max(reserve, baseline_seconds), runner=runner,
-            graph=import_graph(index, plan['paths']))
+            graph=import_graph(index, plan['paths']), used=used)
         batch_stats['optional'] = tried
     validate_selection(mapping, accepted, only, cuts)
     cuts, selected, import_edits = edits_with_files(accepted)

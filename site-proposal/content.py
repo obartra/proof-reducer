@@ -164,7 +164,7 @@ def make(spec,samples,base,version):
     figure=b.template('figure').strip()
     hero=f'''<div class="hero"><div><div class="tag">Lean 4 &nbsp; {a('changelog',version)}</div>
     <h1>Trim a<br><span>Lean project</span></h1>
-    <p class="lead">Choose the theorems you want to keep. <code>trim</code> tries removing code they don’t need. Lean checks the result before you get a separate project or patches.</p>
+    <p class="lead">Remove code that your Lean 4 theorems don’t need. Lean checks the result.</p>
     <div class="actions"><a class="btn" href="docs.html">Quickstart →</a>{a('reference','CLI reference')}</div></div>{figure}</div>'''
     jobs=[('Get a smaller project that keeps your theorems','trim','extract'),('See what looks unused','report','review'),
           ('Make a very large project small enough to build','split','large'),

@@ -6,13 +6,16 @@ import time
 
 from .runtime import BudgetExceeded, sha
 
-_LOCATION = re.compile(r"^error:\s+(.+?\.lean):\d+:\d+:")
+_LOCATION = re.compile(r"^error:\s+(.+?\.lean):(\d+):(\d+):")
 _GENERATED_PART = re.compile(r"_|eq_|match_\d|congr_|splitter$|proof_")
 _COLOR = re.compile(r"\x1b\[[0-9;]*m")
 
 
-def build_errors(evidence, receipt, candidate, paths):
-    """Only exact project paths from the current build log can guide a retry."""
+def build_errors(evidence, receipt, candidate, paths, places=None):
+    """Only exact project paths from the current build log can guide a retry.
+
+    `places` receives the line and column of every error in each file.
+    """
     log = evidence / receipt['log']
     if sha(log) != receipt['log_sha256']:
         raise ValueError('build log hash mismatch')
@@ -35,6 +38,8 @@ def build_errors(evidence, receipt, candidate, paths):
                     continue
             if path.as_posix() in known:
                 failed.setdefault(path.as_posix(), text)
+                if places is not None:
+                    places.setdefault(path.as_posix(), []).append((int(match[2]), int(match[3])))
     return failed or ({'': first} if first else {})
 
 
@@ -153,13 +158,16 @@ def refine_with_budget(runner, trials, gate_seconds, imports, build):
         return None
 
 
-def refine(units, accepted, normalize, trials, build, graph, by_file):
+def refine(units, accepted, normalize, trials, build, graph, by_file, used=None):
     """Try the restored edits again, and learn from every file that fails.
 
     One build can fail in several files at once. Each points at its own edits,
     so one build can rule out an edit in every one of them. A file depends only
     on itself and the files it imports. If those have the same edits as in an
     earlier build where the file failed, it would fail again.
+
+    `used(build, file, edits)` can name the edits behind each error. Without an
+    answer, look at the nearest edits.
     """
     reach = {}
     def imports(path):
@@ -201,7 +209,15 @@ def refine(units, accepted, normalize, trials, build, graph, by_file):
             tried = trial - accepted
             group = [unit for unit in group if unit & tried]
             needed, held = [], []
-            for f in sorted(failed):
+            named = {f: used(failed[f], f, tried) if used else [] for f in failed}
+            for ids in sorted((ids for sets in named.values() for ids in sets), key=len):
+                suspects = [unit for unit in group if unit & ids]
+                if len(suspects) == 1:
+                    needed += suspects
+                    reasons.update((i, 'a proof uses it without naming it') for i in suspects[0] & tried)
+                elif not any(unit in needed for unit in suspects):
+                    held += suspects[len(suspects) // 2:]
+            for f in sorted(f for f in failed if not named[f]):
                 near = nearest(f, graph, by_file, tried)
                 suspects = [unit for unit in group if unit & near]
                 if len(suspects) > 1:
@@ -312,7 +328,33 @@ def last_failure(trials, i):
                 if not t['passed'] and i in t['command_ids'])
 
 
-def try_optional(commands, optional, accepted, normalize, trials, attempt, *, seconds, gate_seconds, runner, graph):
+def put_back_used(everything, universe, normalize, trials, attempt, used):
+    """Remove everything but what the failing proofs used, if Lean can say what that is.
+
+    The last build tried to remove everything. Returns a selection that builds,
+    or None if some error has no known cause or there is no time for a build.
+    """
+    removed = set(everything)
+    while True:
+        row = trials[-1]
+        put_back = set()
+        for f in row.get('failed_files', ()):
+            found = used(row, f, removed - universe)
+            if not found:
+                return None
+            put_back |= set().union(*found)
+        smaller = normalize(removed - put_back)
+        if not put_back or not universe <= smaller:
+            return None
+        removed = smaller
+        if removed == universe:
+            return None
+        passed = attempt(removed)
+        if passed is not False:
+            return removed if passed else None
+
+
+def try_optional(commands, optional, accepted, normalize, trials, attempt, *, seconds, gate_seconds, runner, graph, used=None):
     """Try removals that nothing can confirm, and put back what the build misses.
 
     Stop when the builds have taken `seconds` in all, because each finds only a
@@ -332,7 +374,7 @@ def try_optional(commands, optional, accepted, normalize, trials, attempt, *, se
         result = refine_with_budget(runner, trials, gate_seconds, False, lambda: attempt(trial, optional=True))
         stats['wall_seconds'] += trials[-1]['wall_seconds']
         return result
-    accepted, _ = refine([{i} for i in order], accepted, normalize, trials, build, graph, by_file)
+    accepted, _ = refine([{i} for i in order], accepted, normalize, trials, build, graph, by_file, used)
     stats['removed'] = len(accepted & set(order))
     ensure_final_build(trials, accepted, attempt)
     return accepted, stats
