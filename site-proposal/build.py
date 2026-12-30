@@ -57,7 +57,8 @@ def link(url, label, current=False):
     return f'<a href="{escape(url)}"{attr}>{escape(str(label))}</a>'
 
 
-def cite(label, path="README.md#install-and-commands"):
+def cite(label, path=None):
+    path = path or "README.md#" + match(r"^## (Install.*)$", md).lower().replace(" ", "-")
     read(path.split("#")[0])
     return link(SOURCE + path, label)
 
@@ -122,7 +123,8 @@ cli = read("stage1/v01.py")
 hours = str(int(match(r"'--max-seconds',type=int,default=(\d+)", cli)) // 3600) + " hours"
 python_version = match(r"Linux, use (Python [\d.]+\+)", md)
 examples = md.replace("\\\n", " ")
-report, trim, patch = re.findall(r"^proof-reducer (?:trim|report) \./project .+$", examples, re.M)
+report, = re.findall(r"^proof-reducer report \./project .+$", examples, re.M)
+trim, patch = re.findall(r"^proof-reducer trim \./project .+$", examples, re.M)
 # The example in the 0.9.0 README fails. This one works in 0.9.0 and later.
 batteries = match(r"^(proof-reducer trim https://github.com/leanprover-community/batteries.git@.+)",
                   (ROOT / "README.md").read_text(encoding="utf-8").replace("\\\n", " "))

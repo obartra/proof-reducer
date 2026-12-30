@@ -1,23 +1,31 @@
 name: Bug report
-description: A reproducible command, gate or reporting failure
+description: Something failed, or a result looks wrong
 title: "Bug: "
+labels: [bug]
 body:
   - type: textarea
     id: reproduction
     attributes:
-      label: Reproduction
-      description: Tool version, project URL/commit, toolchain, exact command and whether resume was used. Do not include credentials or personal paths.
+      label: What did you run?
+      description: The exact command, with a link to the project and its commit if it's public. Say if you used --resume.
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
-      label: Expected and actual behavior
-      description: Include the exact error and failing pass. A diagnostic candidate is not a verified removal.
+      label: What happened, and what did you expect?
+      description: Paste the full output. Remove passwords, tokens and personal paths first.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: The proof-reducer version, the project's Lean version (in lean-toolchain) and your operating system.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Sanitized evidence and resources
-      description: Report JSON, gate/receipt hashes, OS, RSS, free space and interventions. Exclude compiled caches and secrets.
+      label: Anything else?
+      description: If the run got far enough to write report.md or report.json, attach it. Free disk space and memory help too if it ran out of either.

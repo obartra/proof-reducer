@@ -1,12 +1,49 @@
-# proof-reducer
+<div align="center">
 
-Choose the Lean 4 theorems you want to keep. `trim` makes a separate project, removes code it can do without and asks Lean to check the result. Your checkout stays unchanged.
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+  <img src="docs/assets/logo-light.svg" alt="proof-reducer" height="64">
+</picture>
+</h1>
 
-[Quickstart](https://obartra.github.io/proof-reducer/docs/) · [CLI reference](https://obartra.github.io/proof-reducer/reference/) · [Results](https://obartra.github.io/proof-reducer/benchmarks/) · [Changelog](CHANGELOG.md)
+**Trim a Lean 4 project down to the theorems you want to keep.**
 
-## Install and commands
+[![Tests](https://github.com/obartra/proof-reducer/actions/workflows/stage1-fixtures.yml/badge.svg?branch=main)](https://github.com/obartra/proof-reducer/actions/workflows/stage1-fixtures.yml)
+[![Release](https://img.shields.io/github/v/release/obartra/proof-reducer?color=006554)](https://github.com/obartra/proof-reducer/releases)
+[![License](https://img.shields.io/badge/license-Apache_2.0-006554)](LICENSE)
 
-On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check the [supported Lean versions](https://obartra.github.io/proof-reducer/reference/compatibility/). The tool downloads the matching compiler and checks its hash.
+[Quickstart](https://obartra.github.io/proof-reducer/docs/) · [CLI reference](https://obartra.github.io/proof-reducer/reference/) · [Results](https://obartra.github.io/proof-reducer/benchmarks/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/graph-dark.svg">
+  <img src="docs/assets/graph-light.svg" alt="A dependency graph. Code that leads to the target theorem is kept, and the other branches are removed." width="440">
+</picture>
+
+</div>
+
+Large Lean projects collect lemmas, definitions and whole files that their main results never use. Name the theorems you care about, and proof-reducer removes code they can do without.
+
+- **Lean checks the result.** The smaller project builds, Lean's kernel rechecks the proofs, and your theorems have exactly the same statements.
+- **Your project stays unchanged.** You get a separate project, or patches to review.
+- **Little to set up.** Give it a folder or a Git address and the names of your theorems. It downloads the right version of Lean.
+- **It helps with huge proofs too.** `split` cuts imports before the first build, so a proof that is too large for your machine may fit.
+
+## Results
+
+| Project | Kept | Lines of code before | After | Removed |
+|---|---|---:|---:|---:|
+| [Four exponentials](docs/SPLIT.md#results) | 1 theorem | 885,399 | 127,507 | 86% |
+| [MarkoffModP](docs/MARKOFFMODP.md) | 14 theorems | 144,466 | 109,577 | 24% |
+| [zeta23](docs/ZETA23.md) | 50 theorems | 80,911 | 68,418 | 15% |
+
+Every result passed [the checks below](#what-lean-checks). The first one used `split` and then `trim`. The others used `trim` alone.
+
+How much you save depends on the project. A tidy one has little to remove, such as [this one](docs/AXIOMMATH.md), which lost 12 of 5,051 lines. See [all results](https://obartra.github.io/proof-reducer/benchmarks/) with their time and memory.
+
+## Install
+
+On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check that your project uses a [supported Lean version](https://obartra.github.io/proof-reducer/reference/compatibility/).
 
 ```sh
 python3 -m venv .venv &&
@@ -16,66 +53,95 @@ python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
 
-Only run this on projects you trust. Lake can execute project code. Allow tens of minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project.
+> [!IMPORTANT]
+> Only use projects you trust, because building a Lean project can run its code. Keep at least 15 GB of disk space free, and more for a large project. A small project can take tens of minutes and a large one takes hours.
 
-### Try it on Batteries
+## Try it
 
-This keeps `Nat.bisect_true` from a fixed revision of Batteries. It says that a bisection search ends at a number that passes the test. Review the source first and use a fresh output path.
+This example keeps one theorem from [Batteries](https://github.com/leanprover-community/batteries), `Nat.bisect_true`. It says that a bisection search ends at a number that passes the test.
 
 ```sh
 proof-reducer trim https://github.com/leanprover-community/batteries.git@66e469188fe07963e5cf666c7d4433f45b8131c5 \
   --target Nat.bisect_true --out ./batteries-trimmed
 ```
 
-The result has 3 files and 78 lines of code. The original has 270 files and 20,548 lines.
+Batteries goes from 270 files and 20,548 lines of code to 3 files and 78 lines.
 
-When you see **kernel tier passed**, Lean has rechecked the proof and the tool has confirmed that the theorem’s statement matches the original. Open `./batteries-trimmed` to see the project. It points into `./batteries-trimmed.proof-reducer`, which also holds `report.md`. Deleting that folder breaks the link.
+When you see **kernel tier passed**, open `./batteries-trimmed` to see the project. It's a link into the `./batteries-trimmed.proof-reducer` folder, so keep that folder. The report is there too, in `report.md`.
 
-### Trim your project
+## Use it on your project
 
-Replace `./project` with your Lake directory. For a theorem called `main` inside `namespace Namespace`, use `Namespace.main`. Repeat `--target` for every result you want to keep. You can also pass a Comparator file to `--target`.
+Replace `./project` with the folder that has your Lake project, and `Namespace.main` with the full name of your theorem. Repeat `--target` to keep several. You can also pass a Comparator file to `--target`.
 
-Run the first command for an optional preview, the second for a separate project or the last for patches against a clean Git commit. Each works on its own.
+**Get a smaller project:**
+
+```sh
+proof-reducer trim ./project --target Namespace.main --out ./trimmed
+```
+
+**See what looks unused, without removing anything:**
 
 ```sh
 proof-reducer report ./project --target Namespace.main --out ./review
-proof-reducer trim ./project --target Namespace.main --out ./trimmed
+```
+
+**Get patches for a project you maintain,** starting from a clean Git commit. The check covers all the patches applied together:
+
+```sh
 proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patches ./patches
 ```
 
-A report lists possible deletions. Only `trim` checks the result. For patches, that check covers the complete series applied together. If the project is too large to build, try [split](docs/SPLIT.md) first.
+**Make a very large proof small enough to build:** start with [`split`](docs/SPLIT.md), then run `trim`.
 
-## Results
+## What Lean checks
 
-| Project | Kept | Lines of code before | After |
-|---|---|---:|---:|
-| [MarkoffModP](docs/MARKOFFMODP.md) | 14 theorems | 144,466 | 109,577 |
-| [zeta23](docs/ZETA23.md) | 50 theorems | 80,911 | 68,418 |
+When `trim` succeeds:
 
-Every result passed the checks below. The [results page](https://obartra.github.io/proof-reducer/benchmarks/) has the rest. `split` cut the files that one theorem on [four exponentials](docs/SPLIT.md) imports from 4,808 to 690.
+- the smaller project builds
+- Lean's own kernel has checked the proofs again
+- your theorems have exactly the same statements as before
+- the proofs use only Lean's three standard axioms
+- the project's definitions that your theorems use still have the same types and bodies
 
-## What does Lean check?
+The [gate policy](docs/GATE.md) has the exact rules. If someone sends you a trimmed proof, the [verification guide](https://obartra.github.io/proof-reducer/verification/) shows how to check it yourself.
 
-A successful `trim` builds the result, replays it with Lean's stock kernel, audits axioms and compares the target statements exactly. It also checks that the root project's computational definitions and helpers used by the targets retain their types and bodies. Proof terms can differ under the [proof-irrelevance policy](docs/GATE.md). The body comparison excludes external dependencies.
+### Good to know
 
-If you're reviewing someone else's result, start with a trusted copy of the original statement. The [verification guide](https://obartra.github.io/proof-reducer/verification/) explains how to check it and what the independent Comparator adds.
+- The result may still contain some unused code.
+- Projects that import yours may need names that were removed. [Protect those names](https://obartra.github.io/proof-reducer/docs/protect/) and test those projects separately.
+- Other tools may suit you better, such as one that edits in place. See [Choose a tool](https://obartra.github.io/proof-reducer/docs/choose/).
 
-The result may still contain unused code. Projects that import yours may need names that were removed. [Protect those names](https://obartra.github.io/proof-reducer/docs/protect/) and test those projects separately.
+## Documentation
 
-[Choose a tool](https://obartra.github.io/proof-reducer/docs/choose/) · [Configuration](https://obartra.github.io/proof-reducer/docs/configuration/) · [Automation](https://obartra.github.io/proof-reducer/docs/automation/)
+| If you want to | Read |
+|---|---|
+| Run it for the first time | [Quickstart](https://obartra.github.io/proof-reducer/docs/) |
+| Look up a command or option | [CLI reference](https://obartra.github.io/proof-reducer/reference/) |
+| Set limits, keep more names or resume a run | [Configuration](https://obartra.github.io/proof-reducer/docs/configuration/) |
+| Run it from a script or in CI | [Automation](https://obartra.github.io/proof-reducer/docs/automation/) |
+| Fix an error | [Troubleshooting](https://obartra.github.io/proof-reducer/docs/troubleshooting/) |
+| Learn how it finds unused code | [Method](docs/METHOD.md) |
+| Learn exactly what is checked | [Gate policy](docs/GATE.md) |
+
+## Contributing
+
+Bug reports, results from your own projects and pull requests are all welcome. The [contributing guide](CONTRIBUTING.md) shows how to set up the code and run the tests in a few seconds, without installing Lean.
+
+- [Report a bug](https://github.com/obartra/proof-reducer/issues/new?template=bug.yml)
+- [Share a result](https://github.com/obartra/proof-reducer/issues/new?template=corpus.yml)
 
 ## Cite
 
-Name the version you used. See [CITATION.cff](CITATION.cff).
-
-## Author
-
-Created and maintained by [Oscar Bartra](https://github.com/obartra).
-
-## License
-
-[Apache License 2.0](LICENSE), with [NOTICE](NOTICE) for attributions. Corpus projects and dependencies retain their own licenses. This repository does not relicense them.
+Use [CITATION.cff](CITATION.cff), or **Cite this repository** on GitHub. Name the version you used.
 
 ## Acknowledgments
 
-proof-reducer is independent of Anthropic, OpenAI and the Lean FRO. It uses Lean, Mathlib, Batteries, stock kernel replay and independent Comparator tooling, and draws on source-mapping and unused-declaration work including leaner and `#show_unused`. Corpus maintainers supplied the projects measured here. Measurement is not their endorsement.
+proof-reducer is built on [Lean](https://github.com/leanprover/lean4), and uses [Comparator](https://github.com/leanprover/comparator) for independent checks. [leaner](https://github.com/gmntl/leaner) and [`#show_unused`](https://leanprover-community.github.io/mathlib4_docs/Batteries/Tactic/ShowUnused.html) informed how it finds unused code.
+
+Thanks to the authors of the projects measured here: [openai/math](https://github.com/openai/math), [zeta23](https://github.com/anthropics/formal-math), [LeanPool](https://github.com/LeanPool/lean-pool), [AxiomMath](https://github.com/AxiomMath/ramanujan-tau-misses-primes) and [Batteries](https://github.com/leanprover-community/batteries).
+
+## License
+
+[Apache 2.0](LICENSE). The projects measured here, and the ones you trim, keep their own licenses.
+
+Created and maintained by [Oscar Bartra](https://github.com/obartra).
