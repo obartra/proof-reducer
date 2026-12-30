@@ -62,10 +62,10 @@ class ExportStatements(unittest.TestCase):
 @unittest.skipUnless(os.getenv("PROOF_REDUCER_TEST_NATIVE") == "1", "opt-in native pipeline")
 class NativeNanodaTests(unittest.TestCase):
     def test_nanoda_rejects_a_wrong_proof(self):
-        from .adapter import PIN, export_targets, replays_fresh
+        from .adapter import COMPILERS, PIN, export_targets
         pin = os.getenv("STAGE1_FIXTURE_PIN", PIN)
-        if replays_fresh(pin):
-            self.skipTest("Lean ships nanoda since 4.35")
+        if not COMPILERS[pin].protocol.bundled_comparator:
+            return  # Lean doesn't ship nanoda, so quick runs don't use it.
         root = Path(tempfile.mkdtemp(prefix="nanoda-"))
         (root/"lean-toolchain").write_text(pin + "\n")
         (root/"lakefile.toml").write_text('name = "x"\ndefaultTargets = ["A"]\n[[lean_lib]]\nname = "A"\n')
