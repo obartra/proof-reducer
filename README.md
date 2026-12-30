@@ -9,7 +9,7 @@
 
 **Trim a Lean 4 project down to the theorems you want to keep.**
 
-[![Tests](https://github.com/obartra/proof-reducer/actions/workflows/stage1-fixtures.yml/badge.svg?branch=main)](https://github.com/obartra/proof-reducer/actions/workflows/stage1-fixtures.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/obartra/proof-reducer/stage1-fixtures.yml?branch=main&label=tests)](https://github.com/obartra/proof-reducer/actions/workflows/stage1-fixtures.yml)
 [![Release](https://img.shields.io/github/v/release/obartra/proof-reducer?color=006554)](https://github.com/obartra/proof-reducer/releases)
 [![License](https://img.shields.io/badge/license-Apache_2.0-006554)](LICENSE)
 
