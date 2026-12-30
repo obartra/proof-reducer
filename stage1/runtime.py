@@ -276,6 +276,57 @@ def lake_environment(root):
     return env
 
 
+LAKE_SETTINGS = {}
+
+
+def without_lake(argv, root):
+    """Run `lake env X` as X, with the settings that Lake gave for this project before.
+
+    `lake env` only sets environment variables. With Mathlib, that takes about a
+    second each time. Ask Lake again if the project's configuration changes. A
+    project whose packages aren't all in place still goes through Lake.
+    """
+    if argv[0] != "lake":
+        return argv, None
+    env = lake_environment(root)
+    if argv[1:2] != ["env"] or len(argv) < 3 or not packages_ready(root):
+        return argv, env
+    root = Path(root).resolve()
+    names = ("lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json")
+    inputs = [(root / n).read_bytes() if (root / n).is_file() else None for n in names]
+    outer = {k: v for k, v in os.environ.items() if k == "PATH" or k.startswith(("LAKE", "LEAN_", "ELAN", "LD_", "DYLD_"))
+             and k != "LEAN_NUM_THREADS"}
+    key = str(root), repr((inputs, sorted(outer.items())))
+    if key not in LAKE_SETTINGS:
+        try:
+            shown = subprocess.run(["lake", "env"], cwd=root, env=env, capture_output=True, text=True, timeout=300)
+        except (OSError, subprocess.TimeoutExpired, UnicodeDecodeError):
+            return argv, env
+        settings = dict(line.split("=", 1) for line in shown.stdout.splitlines() if "=" in line)
+        LAKE_SETTINGS[key] = settings if shown.returncode == 0 and settings.get("LEAN_PATH") and settings.get("PATH") else None
+    settings = LAKE_SETTINGS[key]
+    if settings is None:
+        return argv, env
+    env = dict(env or os.environ)
+    for name, value in settings.items():
+        # Lake shows a variable that it removes as an empty one.
+        if value:
+            env[name] = value
+        else:
+            env.pop(name, None)
+    return argv[2:], env
+
+
+def packages_ready(root):
+    """Whether every Git package in the manifest is at its commit, so that Lake has nothing to fetch."""
+    try:
+        manifest = json.loads((Path(root) / "lake-manifest.json").read_text())
+        folder = Path(root) / (manifest.get("packagesDir") or ".lake/packages")
+        return all(p.get("type") != "git" or head(folder / p["name"]) == p["rev"] for p in manifest["packages"])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def head(package):
     """The commit that a package is at, or None. Lake leaves its copies on a commit, not a branch."""
     try:
@@ -421,8 +472,8 @@ class Runner:
         failure = None
         with log.open("wb") as stream:
             with (output.open("xb") if output else nullcontext(stream)) as stdout:
-                process = subprocess.Popen(argv, cwd=cwd, stdout=stdout, stderr=stream, start_new_session=True,
-                                           env=lake_environment(cwd) if argv[0] == "lake" else None)
+                command, env = without_lake(argv, cwd)
+                process = subprocess.Popen(command, cwd=cwd, stdout=stdout, stderr=stream, start_new_session=True, env=env)
                 self.active_space = admission
                 try:
                     while process.poll() is None:
@@ -470,6 +521,8 @@ class Runner:
                        minimum_free_bytes=self.minimum_free_bytes,
                        wall_seconds=time.monotonic() - began, stopped=reason)
         receipt['process_cpu'] = elapsed(cpu_began)
+        if command is not argv:
+            receipt['lake_env'] = 'run directly, with the settings that lake env gave earlier in this run'
         if workers is not None: receipt['worker_policy'] = workers
         receipt['rss_stop_bytes']=getattr(self,'rss_limit_kib',RSS_KIB)*1024
         receipt['peak_memory_footprint_bytes']=self.peak_footprint_bytes

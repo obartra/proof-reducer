@@ -340,6 +340,42 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
                 # Lake still has to fetch this one, so the user's rules apply.
                 self.assertIsNone(lake_environment(root))
 
+    def test_lake_sets_up_the_environment_once_for_each_configuration(self):
+        from .runtime import Runner,without_lake
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder).resolve();tools=root/'tools';tools.mkdir();project=root/'project';project.mkdir()
+            calls=root/'calls'
+            (tools/'lake').write_text(f'''#!/bin/sh
+echo "$@" >> {calls}
+[ -e {root}/broken ] && exit 1
+shift
+if [ $# = 0 ]; then echo "LEAN_PATH=$PWD/lib"; echo "LEAN_CC="; echo "PATH=$PWD/bin:$PATH"; exit 0; fi
+LEAN_PATH="$PWD/lib" PATH="$PWD/bin:$PATH" exec "$@"
+''')
+            (tools/'lake').chmod(0o755)
+            command=['lake','env','sh','-c','echo $LEAN_PATH ${LEAN_CC-unset} $PATH']
+            def asked():
+                lines=calls.read_text().splitlines() if calls.exists() else []
+                calls.unlink(missing_ok=True);return lines
+            with patch.dict('os.environ',PATH=f'{tools}:{os.environ["PATH"]}',LEAN_CC='clang'):
+                # Lake might have to download something here, so it runs the command itself.
+                self.assertEqual(without_lake(command,project)[0],command)
+                self.assertEqual(asked(),[])
+                (project/'lake-manifest.json').write_text('{"packages":[]}');(project/'lakefile.toml').write_text('name="a"')
+                evidence=root/'evidence';evidence.mkdir();runner=Runner(evidence,60)
+                receipts=[runner.run('show',command,project) for _ in range(3)]
+                self.assertEqual(asked(),['env'])
+                self.assertEqual((evidence/receipts[2]['log']).read_text().split(' ')[:2],[f'{project}/lib','unset'])
+                self.assertTrue(all(r['argv']==command and 'lake_env' in r for r in receipts))
+                (project/'lakefile.toml').write_text('name="b"')
+                runner.run('show',command,project);self.assertEqual(asked(),['env'])
+                self.assertEqual(without_lake(['lake','build'],project)[0],['lake','build'])
+                (root/'broken').write_text('');(project/'lakefile.toml').write_text('name="c"')
+                self.assertEqual(without_lake(command,project)[0],command)
+                (root/'broken').unlink();(project/'lakefile.toml').write_text('name="d"')
+                (project/'lake-manifest.json').write_text('{"packages":[{"type":"git","name":"x","url":"u","rev":"r"}]}')
+                self.assertEqual(without_lake(command,project)[0],command)
+
     def test_baseline_cache_binds_gate_identity_and_compiled_bytes(self):
         from .storage import remember_baseline,cached_baseline
         with tempfile.TemporaryDirectory() as d:
