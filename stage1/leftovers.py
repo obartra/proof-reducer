@@ -10,6 +10,8 @@ remaining declaration uses `Q`. Each such line becomes its own removable command
 - `open`, `set_option`, `include` and `omit` lines, and matching
   `namespace ... end` and `section ... end` lines, stay while anything stays
   between them. A namespace also stays while kept code opens it.
+- `#print` and `#check` lines only show a message, so they always go. Nothing
+  stays because one of them mentions it.
 
 This widens proposals only. The build and the final checks still decide.
 """
@@ -20,9 +22,10 @@ import re
 from .core import Edit
 from .references import IDENT, masked, tokens
 
-POLICY = 'leftover-lines-v2'
+POLICY = 'leftover-lines-v3'
+MESSAGE = {'#print', '#check'}
 CONTEXT = {'open', 'set_option', 'include', 'omit'}
-START = re.compile(rb'(?m)^(variable|attribute|open|universe|set_option|include|omit)\b')
+START = re.compile(rb'(?m)^(variable|attribute|open|universe|set_option|include|omit|#print|#check)\b')
 NEXT = re.compile(rb'(?m)^[^\s]')
 SCOPE = re.compile(rb'(?m)^[ \t]*((?:@\[[^\]\n]*\][ \t]*)?((?:public[ \t]+|noncomputable[ \t]+|meta[ \t]+)*section|namespace|end|mutual)\b[^\n]*)')
 SCOPE_LINE = re.compile(rb'(?:@\[[^\]\n]*\][ \t]*)?(?:\w+[ \t]+)*?(section|namespace|end)(?:[ \t]+([^\s:=()]+))?[ \t\r]*')
@@ -107,6 +110,9 @@ def add(mapping, sources):
             row = dict(start=match.start(), end=end, kind=match[1].decode(), text=raw[len(match[1]):].decode())
             if re.search(rb'\bin$', raw):
                 continue
+            # Another command can need this one, such as `#guard_msgs in`.
+            if row['kind'] in MESSAGE and re.search(rb'\bin$', clean[:match.start()].rstrip()):
+                continue
             if row['kind'] == 'variable':
                 row['names'] = binders(raw)
                 if row['names'] is None:
@@ -145,7 +151,7 @@ def add(mapping, sources):
                 source_sha256=cs[0]['source_sha256'], bucket='deletable', reason='line that only mentions removed code'))
             mapping['edits'].append(asdict(Edit(module, row['start'], row['end'], ())))
             added.append(row['id'])
-            if row['kind'] == 'attribute':
+            if row['kind'] == 'attribute' or row['kind'] in MESSAGE:
                 continue
             if row['kind'] == 'variable':
                 bound, instance, bare = row['names']
@@ -171,7 +177,7 @@ def add(mapping, sources):
         for opened, consumer in opens:
             if opened.intersection(parts):
                 edges.append(dict(producer=row, consumer=consumer, module=None, kind='open', strippable=False))
-    # Text such as a notation or `#check` belongs to no command. Keep what it needs.
+    # Text such as a notation or `#eval` belongs to no command. Keep what it needs.
     kept = {e['producer'] for e in edges if e['consumer'] is None}
     while more := {e['producer'] for e in edges if e['consumer'] in kept} - kept:
         kept |= more

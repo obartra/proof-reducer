@@ -53,9 +53,20 @@ class LeftoverTests(unittest.TestCase):
         self.assertEqual({text[i] for i in lines - gone}, {b'variable (k : Nat)', b'include k', b'namespace N', b'end N'})
         # Text that belongs to no command keeps its scope.
         mapping['commands'] = mapping['commands'][:3]
-        source = SOURCE.replace(b'-- variable (x : Nat)', b'#check (1 : Nat)     ')
+        source = SOURCE.replace(b'-- variable (x : Nat)', b'#eval (1 : Nat)      ')
         _, lines = add(mapping, {'M': source})
         self.assertNotIn(b'section', {source[c['start']:c['end']] for c in mapping['commands'] if c['id'] in lines})
+
+    def test_message_lines_go_and_keep_nothing(self):
+        source = (b'theorem gone : True := trivial\n#print axioms gone\ntheorem kept : True := trivial\n#check kept\n'
+                  b'/-- info: x -/\n#guard_msgs in\n#print axioms kept\n#eval 1\n')
+        spans = [(source.index(b'theorem gone'), source.index(b'#print')), (source.index(b'theorem kept'), source.index(b'#check'))]
+        mapping = dict(edits=[], records=[], commands=[dict(id=i, module='M', aliases=['M'], path='M.lean', start=a, end=b, records=[],
+                       cone_keys=[], source_sha256='') for i, (a, b) in enumerate(spans)])
+        edges, lines = add(mapping, {'M': source})
+        self.assertEqual([source[c['start']:c['end']] for c in mapping['commands'] if c['id'] in lines],
+                         [b'#print axioms gone', b'#check kept'])
+        self.assertEqual({i for i, value in fixed_point({0} | lines, edges).items() if value == 'A'}, {0} | lines)
 
     def test_a_namespace_stays_while_kept_code_opens_it(self):
         source = b'namespace A.B\ndef x := 1\nend A.B\nopen A in\ndef y := 2\n'
@@ -90,6 +101,9 @@ variable {S : Type} (g : Gone S)
 def goneUse : S := g.n
 end
 def goneFact : 1 + 1 = 2 := rfl
+#print axioms goneFact
+theorem printed : 2 + 2 = 4 := rfl
+#print axioms printed
 attribute [simp] goneFact
 def useful (n : Nat) : Nat := n + 1
 theorem useful_eq (n : Nat) : useful n = n + 1 := rfl
@@ -110,7 +124,7 @@ end
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '900'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         text = (root/'out/Fixture.lean').read_text()
-        for name in ('one', 'pare', 'universe'):
+        for name in ('one', 'pare', 'universe', 'printed', '#print'):
             self.assertNotIn(name, text)
         self.assertEqual((text.count('section'), text.count('namespace Opened')), (1, 1))
         for line in ('attribute [simp] useful_eq', 'variable (n : Nat) [Inhabited Nat]'):

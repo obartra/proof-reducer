@@ -16,6 +16,7 @@
 - `trim` deletes a file when nothing is left in it. Each file that imported it gets the imports that it passed on. `--trim-imports`, `--only internal` and patches keep such files.
 - `trim` can use dependencies from a `.lake/packages` folder that is a link. A copy of a result still finds the run's dependencies.
 - `trim` tries to remove unused lemmas that Lean can use without naming them in a proof, such as `@[simp]` lemmas proved by `rfl`. If the build breaks, it puts back the ones that it needs. It stops trying after five minutes, or a tenth of the time that the original took, whichever is longer.
+- `trim` removes `#print` and `#check` lines, which only show a message. A theorem no longer stays because such a line mentions it.
 - The final comparison no longer checks proofs that Lean's own checker already checks in the same run. On a project with large computed proofs, that step took 4 seconds instead of 465. It still checks any other proof itself.
 - A project with a `comparator.json` file now gets one check of all its results together, not one for each file.
 - When a build breaks, `trim` needs fewer builds to find what to put back. It learns from every file that failed, not from one group at a time.
