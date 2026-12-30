@@ -67,7 +67,7 @@ Try `trim` on a theorem from Batteries. Then use it on your own project without 
 
 ## What you’ll need
 
-Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/reference/compatibility/).
+Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/reference/compatibility/).
 
 Only build a project you trust. Lake hooks can execute code on your machine. Check the [memory and disk requirements](https://obartra.github.io/proof-reducer/verification/limits/) before starting.
 
@@ -435,7 +435,7 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed --keep ./ke
 
 ## Time, memory and disk
 
-The time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/stage1/v01.py) unless you change it. The number of jobs and the memory limit depend on your machine.
+The time limit is [12 hours](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/stage1/v01.py) unless you change it. The number of jobs and the memory limit depend on your machine.
 
 Lower `--jobs` to run fewer tasks at once. Set `--memory-gib` to limit how much memory the run may use.
 
@@ -614,7 +614,7 @@ The result has to build with exactly the planned removals. Lean’s kernel then 
 
 For patches, it applies the whole set to a clean copy of your project and checks that.
 
-[Technical details ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/METHOD.md)
+[Technical details ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/METHOD.md)
 
 [Checks and exceptions →](https://obartra.github.io/proof-reducer/verification/checks/)
 
@@ -1697,26 +1697,26 @@ For example, `leanprover/lean4:v4.37.0` selects the exact version after the `v`.
 
 | Lean | Channel | Stock replay | Comparator test |
 | --- | --- | --- | --- |
-| [4.32.0](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Root modules and fresh replay | None listed |
-| [4.33.0-rc1](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Root modules and fresh replay | None listed |
-| [4.33.0-rc2](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Root modules and fresh replay | None listed |
-| [4.33.0](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Root modules and fresh replay | None listed |
-| [4.33.1](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Root modules and fresh replay | None listed |
-| [4.34.0-rc1](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Root modules and fresh replay | None listed |
-| [4.34.0-rc2](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Root modules and fresh replay | None listed |
-| [4.34.0](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Root modules and fresh replay | None listed |
-| [4.34.1](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Root modules and fresh replay | [Passes](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/GATE.md) |
-| [4.35.0-rc2](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Target export | None listed |
-| [4.35.0-rc3](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Target export | None listed |
-| [4.35.0-rc4](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Target export | None listed |
-| [4.35.0](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/GATE.md) |
-| [4.36.0-rc1](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Target export | None listed |
-| [4.36.0-rc2](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Target export | None listed |
-| [4.36.0](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Target export | None listed |
-| [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Target export | None listed |
-| [4.37.0-rc2](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Candidate | Target export | None listed |
-| [4.37.0](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Target export | None listed |
-| [4.37.1](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install) | Stable | Target export | None listed |
+| [4.32.0](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Root modules and fresh replay | None listed |
+| [4.33.0-rc1](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Root modules and fresh replay | None listed |
+| [4.33.0-rc2](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Root modules and fresh replay | None listed |
+| [4.33.0](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Root modules and fresh replay | None listed |
+| [4.33.1](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Root modules and fresh replay | None listed |
+| [4.34.0-rc1](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Root modules and fresh replay | None listed |
+| [4.34.0-rc2](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Root modules and fresh replay | None listed |
+| [4.34.0](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Root modules and fresh replay | None listed |
+| [4.34.1](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Root modules and fresh replay | [Passes](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/GATE.md) |
+| [4.35.0-rc2](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Target export | None listed |
+| [4.35.0-rc3](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Target export | None listed |
+| [4.35.0-rc4](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Target export | None listed |
+| [4.35.0](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/GATE.md) |
+| [4.36.0-rc1](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Target export | None listed |
+| [4.36.0-rc2](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Target export | None listed |
+| [4.36.0](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Target export | None listed |
+| [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Target export | None listed |
+| [4.37.0-rc2](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Candidate | Target export | None listed |
+| [4.37.0](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Target export | None listed |
+| [4.37.1](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install) | Stable | Target export | None listed |
 
 Root modules and fresh replay.  Lean checks declarations in the selected project modules. A separate `leanchecker --fresh` run then rechecks each target module and everything it imports, including Lean’s core library.
 
@@ -1724,7 +1724,7 @@ Target export.  Lean checks the exported target declarations and the dependencie
 
 On versions that use target exports, [run a separate fresh replay](https://obartra.github.io/proof-reducer/verification/) of each target module to check its full import closure.
 
-[Compiler specifications ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/stage1/adapter.py) · [Verification policy ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/GATE.md)
+[Compiler specifications ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/stage1/adapter.py) · [Verification policy ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/GATE.md)
 
 ## What to include with a proof
 
@@ -1911,7 +1911,7 @@ lake build &&
 lake env leanchecker -v --fresh MyProject.Main
 ```
 
-Stop if either command fails. The bundled [leanchecker](https://github.com/leanprover/lean4checker#readme) replays declarations and imports in a fresh environment. Look for `replaying MyProject.Main with --fresh` and a zero exit status. This additional check covers the module and its transitive imports. Stock Lean skips unsafe and partial declarations. The [replay performed by trim](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/stage1/adapter.py) depends on the compiler version. See [which versions check root modules and which check target exports](https://obartra.github.io/proof-reducer/reference/compatibility/).
+Stop if either command fails. The bundled [leanchecker](https://github.com/leanprover/lean4checker#readme) replays declarations and imports in a fresh environment. Look for `replaying MyProject.Main with --fresh` and a zero exit status. This additional check covers the module and its transitive imports. Stock Lean skips unsafe and partial declarations. The [replay performed by trim](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/stage1/adapter.py) depends on the compiler version. See [which versions check root modules and which check target exports](https://obartra.github.io/proof-reducer/reference/compatibility/).
 
 ## Inspect the axioms
 
@@ -1934,9 +1934,9 @@ Comparator checks the proof against the statement you supplied. It doesn’t che
 
 Check the input and output files against the manifests. The report should identify the compiler revision and the version of the verification rules, and give a result for each target.
 
-The [current release](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install-and-commands) has no `certify` command or statement-only export. Supply your own trusted Comparator challenge.
+The [current release](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install-and-commands) has no `certify` command or statement-only export. Supply your own trusted Comparator challenge.
 
-[Review the kernel checks →](https://obartra.github.io/proof-reducer/verification/checks/)[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/GATE.md)
+[Review the kernel checks →](https://obartra.github.io/proof-reducer/verification/checks/)[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/GATE.md)
 
 
 Source: https://obartra.github.io/proof-reducer/verification/checks/index.md
@@ -1945,7 +1945,7 @@ Source: https://obartra.github.io/proof-reducer/verification/checks/index.md
 
 When you see `kernel tier passed`, Lean has rechecked the proofs. The tool has also confirmed that every target has the same compiled statement and belongs to the same module as before.
 
-[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/GATE.md) [Supported Lean versions →](https://obartra.github.io/proof-reducer/reference/compatibility/)
+[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/GATE.md) [Supported Lean versions →](https://obartra.github.io/proof-reducer/reference/compatibility/)
 
 ## Can the result build on its own?
 
@@ -2006,7 +2006,7 @@ It works with Lean 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4
 
 ## Time, memory and disk
 
-Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the [disk rules](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/METHOD.md#bounded-disk-use) before a long run.
+Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the [disk rules](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/METHOD.md#bounded-disk-use) before a long run.
 
 If time runs short, `trim` may leave out some removals so that it can finish the final checks. You could end up with no changes at all.
 
@@ -2025,7 +2025,7 @@ proof-reducer is an open-source Lean 4 tool by Oscar Bartra.
 
 ## Citation
 
-Name the version you used. [Citation metadata](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/CITATION.cff)
+Name the version you used. [Citation metadata](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/CITATION.cff)
 
 ## Contributing
 
@@ -2033,18 +2033,20 @@ Include the tool version, Lean version, target, minimal reproducer and relevant 
 
 ## License
 
-[Apache 2.0](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/LICENSE) · [Attributions](https://github.com/obartra/proof-reducer/blob/main/NOTICE)
+[Apache 2.0](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/LICENSE) · [Attributions](https://github.com/obartra/proof-reducer/blob/main/NOTICE)
 
 
 Source: https://obartra.github.io/proof-reducer/project/changelog/index.md
 
 # Changelog
 
-Current release · [v0.10.1](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+Current release · [v0.10.1](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1) · [Full changelog ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/CHANGELOG.md)
 
 ## [v0.10.1](https://github.com/obartra/proof-reducer/tree/v0.10.1)
 
-2026-12-30 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1)
+Runs with no options in a project with one Comparator file, installs with one uv command, and has a guide for people who use lean-strip.
+
+[Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1)
 
 ## [v0.10.0](https://github.com/obartra/proof-reducer/tree/v0.10.0)
 
@@ -2140,4 +2142,4 @@ Corrected spacing in the documentation and split the test suite into separate jo
 
 Introduced `trim` with checkpoints for interrupted runs.
 
-[Changelog ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/CHANGELOG.md)
+[Changelog ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/CHANGELOG.md)

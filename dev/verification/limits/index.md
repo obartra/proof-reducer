@@ -22,7 +22,7 @@ It works with Lean 4.32.0, 4.33.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.1, 4.34.0, 4.34.
 
 ## Time, memory and disk
 
-Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the [disk rules](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/METHOD.md#bounded-disk-use) before a long run.
+Expect minutes for a small project and hours for a large one. Keep at least 15 GB of disk space free, and more for a large project. See the [disk rules](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/METHOD.md#bounded-disk-use) before a long run.
 
 If time runs short, `trim` may leave out some removals so that it can finish the final checks. You could end up with no changes at all.
 

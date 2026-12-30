@@ -4,7 +4,7 @@ Try `trim` on a theorem from Batteries. Then use it on your own project without 
 
 ## What you’ll need
 
-Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/dev/reference/compatibility/).
+Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install), Git, curl and tar with zstd support. Compare your project’s `lean-toolchain` with the [supported versions](https://obartra.github.io/proof-reducer/dev/reference/compatibility/).
 
 Only build a project you trust. Lake hooks can execute code on your machine. Check the [memory and disk requirements](https://obartra.github.io/proof-reducer/dev/verification/limits/) before starting.
 

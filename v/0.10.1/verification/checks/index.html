@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-base="/proof-reducer/v/0.10.1/" data-route="verification/checks/" data-version="v0.10.1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel checks | proof-reducer</title><meta name="description" content="When you see kernel tier passed, Lean has rechecked the proofs. The tool has also confirmed that every target has the same compiled statement and belongs to the same module as before.">
+<link rel="canonical" href="https://obartra.github.io/proof-reducer/v/0.10.1/verification/checks/"><link rel="alternate" type="text/markdown" href="/proof-reducer/v/0.10.1/verification/checks/index.md">
+<link rel="stylesheet" href="/proof-reducer/v/0.10.1/style.css?v=f31d0e70c268">
+<link rel="stylesheet" href="/proof-reducer/v/0.10.1/portal.css?v=3b2f678a105d">
+<script src="/proof-reducer/v/0.10.1/ui.js?v=b02ce1ad16da"></script><script defer src="/proof-reducer/v/0.10.1/portal.js?v=f1a93f034f88"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/proof-reducer/v/0.10.1/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h11l10 11h9M1 16h30M1 27h11l10-11" fill="none" stroke="currentColor" stroke-width="3"/></svg>proof-reducer</a>
+<nav class="primary" aria-label="Main"><a href="/proof-reducer/v/0.10.1/docs/">Docs</a><a href="/proof-reducer/v/0.10.1/reference/">Reference</a><a href="/proof-reducer/v/0.10.1/benchmarks/">Benchmarks</a><a href="/proof-reducer/v/0.10.1/verification/" aria-current="location">Verification</a></nav>
+<a href="https://github.com/obartra/proof-reducer" class="repo">GitHub ↗</a>
+<button id="open-search" aria-label="Search documentation" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Switch color theme"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
+<main id="main" tabindex="-1" data-pagefind-body class="article"><div class="hero">
+<h1>Kernel checks</h1>
+<p class="lead">When you see <code>kernel tier passed</code>, Lean has rechecked the proofs. The tool has also confirmed that every target has the same compiled statement and belongs to the same module as before.</p><div class="tools" data-pagefind-ignore>
+<select id="edition" aria-label="Documentation version"><option value="v0.10.1" selected>v0.10.1</option><option value="dev">dev</option></select>
+<a href="/proof-reducer/v/0.10.1/verification/checks/index.md">Markdown</a><button id="copy-md">Copy Markdown</button><button id="copy-url">Copy link</button>
+<a href="https://github.com/obartra/proof-reducer/blob/v0.10.1/stage1/v01.py">CLI source ↗</a></div></div><div class="rail" data-pagefind-ignore><nav class="siblings" aria-label="Verification"><a href="/proof-reducer/v/0.10.1/verification/">Verify a result</a><a href="/proof-reducer/v/0.10.1/verification/checks/" aria-current="page">Kernel checks</a><a href="/proof-reducer/v/0.10.1/verification/limits/">Limits and trust</a></nav><details class="section-menu"><summary>Verification</summary><nav aria-label="Verification"><a href="/proof-reducer/v/0.10.1/verification/">Verify a result</a><a href="/proof-reducer/v/0.10.1/verification/checks/" aria-current="page">Kernel checks</a><a href="/proof-reducer/v/0.10.1/verification/limits/">Limits and trust</a></nav></details><nav class="outline" aria-label="On this page"><strong>On this page</strong><a href="#can-the-result-build-on-its-own">Can the result build on its own?</a><a href="#which-proofs-does-lean-check-again">Which proofs does Lean check again?</a><a href="#which-axioms-can-the-proof-use">Which axioms can the proof use?</a><a href="#does-the-theorem-still-say-the-same-thing">Does the theorem still say the same thing?</a><a href="#do-the-definitions-still-mean-the-same-thing">Do the definitions still mean the same thing?</a><a href="#reports-patches-and-comparator">Reports, patches and Comparator</a></nav></div><div class="reading">
+<p><a class="badge" href="https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/GATE.md">Verification policy ↗</a> <a class="badge" href="/proof-reducer/v/0.10.1/reference/compatibility/">Supported Lean versions →</a></p>
+<section id="can-the-result-build-on-its-own">
+<div>
+<h2>Can the result build on its own?<a class="permalink" href="#can-the-result-build-on-its-own" aria-label="Link to Can the result build on its own?">#</a></h2>
+<p>Before editing, <code>trim</code> records the source, compiler, dependency revisions and theorem types. It builds the reduced project with <code>lake build</code> and checks the changes against the planned edits. Compiled records it can’t classify must match exactly.</p></div></section>
+<section id="which-proofs-does-lean-check-again">
+<div>
+<h2>Which proofs does Lean check again?<a class="permalink" href="#which-proofs-does-lean-check-again" aria-label="Link to Which proofs does Lean check again?">#</a></h2>
+<p>On supported versions from Lean 4.32 through 4.34, Lean checks the project modules and rechecks the imports of each target module in a fresh environment. From Lean 4.35 onward, Lean checks the declarations exported for the targets and the dependencies in that export. See the <a href="/proof-reducer/v/0.10.1/reference/compatibility/">checks for your Lean version</a>. If your version uses exports, <a href="/proof-reducer/v/0.10.1/verification/">run a fresh replay</a> of each target module to check all its imports.</p></div></section>
+<section id="which-axioms-can-the-proof-use">
+<div>
+<h2>Which axioms can the proof use?<a class="permalink" href="#which-axioms-can-the-proof-use" aria-label="Link to Which axioms can the proof use?">#</a></h2>
+<p>Only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> are allowed. Even an indirect use of <code>sorryAx</code> causes <code>trim</code> to fail.</p></div></section>
+<section id="does-the-theorem-still-say-the-same-thing">
+<div>
+<h2>Does the theorem still say the same thing?<a class="permalink" href="#does-the-theorem-still-say-the-same-thing" aria-label="Link to Does the theorem still say the same thing?">#</a></h2>
+<p>The same identifier can resolve to different definitions after an import changes. Comparing the source text would miss that change. <code>trim</code> compares each target’s complete compiled type, universe parameters and kind. Releases before v0.7.0 compared printed statements, which Lean shortens when terms are nested deeply.</p></div></section>
+<section id="do-the-definitions-still-mean-the-same-thing">
+<div>
+<h2>Do the definitions still mean the same thing?<a class="permalink" href="#do-the-definitions-still-mean-the-same-thing" aria-label="Link to Do the definitions still mean the same thing?">#</a></h2>
+<p>For each target, <code>trim</code> compares hashes of the types and bodies of the data definitions it uses, including computational helpers. This comparison covers the project’s own package. It excludes the bodies of definitions in external dependencies.</p><p>An auxiliary proof may change or disappear. Lean’s kernel must establish that its type is a proposition in each project where it occurs. The target statements must still agree exactly.</p></div></section>
+<div id="scope">
+<section id="reports-patches-and-comparator">
+
+<div>
+<h2>Reports, patches and Comparator<a class="permalink" href="#reports-patches-and-comparator" aria-label="Link to Reports, patches and Comparator">#</a></h2>
+
+<p>In patch mode, <code>trim</code> applies all the patches to a clean copy of the original commit. The files must match the checked result and pass the checks again. If you apply only some patches, you’ll need to check that combination yourself.</p><p><code>report</code> checks the original project only. <code>report --fast</code> skips that check too.</p>
+
+<p>To compare the result with a statement you supply independently, run Comparator separately. Passing a Comparator file to <code>--target</code> only selects names.</p>
+
+
+
+<div class="actions"><a href="/proof-reducer/v/0.10.1/verification/">Verify a result →</a><a href="/proof-reducer/v/0.10.1/verification/limits/">Limits and memory</a></div></div></section></div>
+<nav aria-label="Reading order" data-pagefind-ignore class="pager"><a href="/proof-reducer/v/0.10.1/verification/">← Verify a result</a><a href="/proof-reducer/v/0.10.1/verification/limits/">Limits and trust →</a></nav></div></main>
+<footer><div><strong>proof-reducer</strong><a href="/proof-reducer/v/0.10.1/project/changelog/">v0.10.1</a><a href="https://github.com/obartra/proof-reducer">GitHub ↗</a><a href="https://github.com/obartra/proof-reducer/blob/main/LICENSE">Apache 2.0</a></div><div><strong>Start</strong><a href="/proof-reducer/v/0.10.1/docs/">Quickstart</a><a href="/proof-reducer/v/0.10.1/reference/">Overview</a><a href="/proof-reducer/v/0.10.1/docs/troubleshooting/">Troubleshooting</a><a href="/proof-reducer/v/0.10.1/docs/automation/">CI and automation</a></div><div><strong>Research</strong><a href="/proof-reducer/v/0.10.1/benchmarks/">Results</a><a href="/proof-reducer/v/0.10.1/verification/checks/">Kernel checks</a><a href="/proof-reducer/v/0.10.1/verification/">Verify a result</a><a href="/proof-reducer/v/0.10.1/verification/limits/">Limits and trust</a></div><div><strong>Project</strong><a href="/proof-reducer/v/0.10.1/project/">About and citation</a><a href="/proof-reducer/v/0.10.1/project/changelog/">Changelog</a><a href="/proof-reducer/v/0.10.1/reference/machine/">Machine-readable docs</a><a href="/proof-reducer/v/0.10.1/reference/compatibility/">Lean compatibility</a></div></footer><dialog id="search" aria-label="Search documentation"><form method="dialog"><input type="search" aria-label="Search" autocomplete="off" placeholder="Find a task, option or field" autofocus><button value="close" aria-label="Close search">Esc</button></form>
+<div role="status" id="result-count"></div><div id="matches"></div></dialog><div id="feedback" role="status"></div></body></html>

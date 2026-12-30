@@ -1,0 +1,57 @@
+# proof-reducer v0.10.1
+
+> Lean 4 project reduction. Report candidates are unverified. Only a successful trim checks the reduced project.
+
+## Integration
+
+- [CLI metadata](https://obartra.github.io/proof-reducer/v/0.10.1/cli.json)
+- [Examples](https://obartra.github.io/proof-reducer/v/0.10.1/examples.json)
+- [Versions](https://obartra.github.io/proof-reducer/versions.json)
+
+## Overview
+
+- [proof-reducer](https://obartra.github.io/proof-reducer/v/0.10.1/index.md): Choose the theorems you want to keep. trim tries removing code they don’t need. Lean checks the result before you get a separate project or patches.
+
+## Documentation
+
+- [Quickstart](https://obartra.github.io/proof-reducer/v/0.10.1/docs/index.md): Try trim on a theorem from Batteries. Then use it on your own project without changing your checkout.
+- [Choose a tool](https://obartra.github.io/proof-reducer/v/0.10.1/docs/choose/index.md): Both lean-strip and trim read Comparator files. Choose based on where you want the changes and how you want to check them.
+- [Coming from lean-strip](https://obartra.github.io/proof-reducer/v/0.10.1/docs/from-lean-strip/index.md): If your project works with lean-strip, trim can use the same Comparator file.
+- [Extract a proof](https://obartra.github.io/proof-reducer/v/0.10.1/docs/extract/index.md): Choose every theorem you want to keep before you run the command. The tool also keeps what those theorems depend on.
+- [Split a large project](https://obartra.github.io/proof-reducer/v/0.10.1/docs/large-projects/index.md): Some proofs need a lot of memory only because they import files they barely use. split cuts those imports before the first build.
+- [Find unused declarations](https://obartra.github.io/proof-reducer/v/0.10.1/docs/review/index.md): Start with a report if you want to inspect candidates before changing any files.
+- [Prepare patches](https://obartra.github.io/proof-reducer/v/0.10.1/docs/patches/index.md): Keep the original Lake configuration and package layout.
+- [Protect public names](https://obartra.github.io/proof-reducer/v/0.10.1/docs/protect/index.md): Use a keep file for named entry points, or limit changes to private commands.
+- [Trim imports](https://obartra.github.io/proof-reducer/v/0.10.1/docs/imports/index.md): Check direct imports after selecting declarations.
+- [Resources and caching](https://obartra.github.io/proof-reducer/v/0.10.1/docs/configuration/index.md): Pass options on the command line. If you need to preserve additional declarations, list them in a text file and give its path to --keep.
+- [Troubleshooting](https://obartra.github.io/proof-reducer/v/0.10.1/docs/troubleshooting/index.md): Every error says what went wrong and what to do next. Search this page for the first line of yours.
+- [CI and automation](https://obartra.github.io/proof-reducer/v/0.10.1/docs/automation/index.md): Match the CLI and docs to the same release. Only run builds on trusted projects in a suitable environment.
+- [How trim works](https://obartra.github.io/proof-reducer/v/0.10.1/docs/method/index.md): The first build shows what your theorems use. Later builds test which changes Lean will accept.
+
+## Reference
+
+- [Overview](https://obartra.github.io/proof-reducer/v/0.10.1/reference/index.md): There are three commands. None of them changes your project.
+- [trim](https://obartra.github.io/proof-reducer/v/0.10.1/reference/cli/trim/index.md): Tries to remove code your theorems don’t use and has Lean check the result. Your own project never changes.
+- [report](https://obartra.github.io/proof-reducer/v/0.10.1/reference/cli/report/index.md): Lists what looks unused, with the file and line of each item. It removes nothing.
+- [split](https://obartra.github.io/proof-reducer/v/0.10.1/reference/cli/split/index.md): Looks for imports you can cut to make a large module easier to build. It takes seconds and builds nothing.
+- [Files and directories](https://obartra.github.io/proof-reducer/v/0.10.1/reference/outputs/index.md): Choose a fresh output path. The folder beside it holds the files you need to resume the run.
+- [report.json](https://obartra.github.io/proof-reducer/v/0.10.1/reference/outputs/report-json/index.md): Schema 1 · Use the report for the command you ran. The examples below show selected fields from synthetic runs.
+- [Exit codes](https://obartra.github.io/proof-reducer/v/0.10.1/reference/exit-codes/index.md): Check the exit code and the report from the same run.
+- [Lean compatibility](https://obartra.github.io/proof-reducer/v/0.10.1/reference/compatibility/index.md): Use the exact version listed in your project’s lean-toolchain file. A release candidate and the final release count as different versions.
+- [Machine-readable docs](https://obartra.github.io/proof-reducer/v/0.10.1/reference/machine/index.md): Fetch a versioned manifest for reproducible integrations. Each page also has a Markdown sibling at index.md.
+
+## Benchmarks
+
+- [Results](https://obartra.github.io/proof-reducer/v/0.10.1/benchmarks/index.md): How much smaller real projects get, and what it costs in time and memory.
+- [NFWeakPartition](https://obartra.github.io/proof-reducer/v/0.10.1/benchmarks/nfweakpartition/index.md): Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.
+
+## Verification
+
+- [Verify a result](https://obartra.github.io/proof-reducer/v/0.10.1/verification/index.md): First compare the theorem with a statement you trust. A valid proof of a different statement won’t answer your question.
+- [Kernel checks](https://obartra.github.io/proof-reducer/v/0.10.1/verification/checks/index.md): When you see kernel tier passed, Lean has rechecked the proofs. The tool has also confirmed that every target has the same compiled statement and belongs to the same module as before.
+- [Limits and trust](https://obartra.github.io/proof-reducer/v/0.10.1/verification/limits/index.md): trim only deletes. It never rewrites a proof to need less, and it can leave some unused code behind.
+
+## Project
+
+- [About and citation](https://obartra.github.io/proof-reducer/v/0.10.1/project/index.md): proof-reducer is an open-source Lean 4 tool by Oscar Bartra.
+- [Changelog](https://obartra.github.io/proof-reducer/v/0.10.1/project/changelog/index.md): Current release · v0.10.1 · Full changelog ↗

@@ -17,7 +17,7 @@ lake build &&
 lake env leanchecker -v --fresh MyProject.Main
 ```
 
-Stop if either command fails. The bundled [leanchecker](https://github.com/leanprover/lean4checker#readme) replays declarations and imports in a fresh environment. Look for `replaying MyProject.Main with --fresh` and a zero exit status. This additional check covers the module and its transitive imports. Stock Lean skips unsafe and partial declarations. The [replay performed by trim](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/stage1/adapter.py) depends on the compiler version. See [which versions check root modules and which check target exports](https://obartra.github.io/proof-reducer/latest/reference/compatibility/).
+Stop if either command fails. The bundled [leanchecker](https://github.com/leanprover/lean4checker#readme) replays declarations and imports in a fresh environment. Look for `replaying MyProject.Main with --fresh` and a zero exit status. This additional check covers the module and its transitive imports. Stock Lean skips unsafe and partial declarations. The [replay performed by trim](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/stage1/adapter.py) depends on the compiler version. See [which versions check root modules and which check target exports](https://obartra.github.io/proof-reducer/latest/reference/compatibility/).
 
 ## Inspect the axioms
 
@@ -40,6 +40,6 @@ Comparator checks the proof against the statement you supplied. It doesn’t che
 
 Check the input and output files against the manifests. The report should identify the compiler revision and the version of the verification rules, and give a result for each target.
 
-The [current release](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/README.md#install-and-commands) has no `certify` command or statement-only export. Supply your own trusted Comparator challenge.
+The [current release](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/README.md#install-and-commands) has no `certify` command or statement-only export. Supply your own trusted Comparator challenge.
 
-[Review the kernel checks →](https://obartra.github.io/proof-reducer/latest/verification/checks/)[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/docs/GATE.md)
+[Review the kernel checks →](https://obartra.github.io/proof-reducer/latest/verification/checks/)[Verification policy ↗](https://github.com/obartra/proof-reducer/blob/fd97e177a3facb39e4ac25b51b335f04a1d444e4/docs/GATE.md)
