@@ -62,9 +62,12 @@ class ExportStatements(unittest.TestCase):
 @unittest.skipUnless(os.getenv("PROOF_REDUCER_TEST_NATIVE") == "1", "opt-in native pipeline")
 class NativeNanodaTests(unittest.TestCase):
     def test_nanoda_rejects_a_wrong_proof(self):
-        from .adapter import PIN, export_targets
+        from .adapter import PIN, export_targets, replays_fresh
+        pin = os.getenv("STAGE1_FIXTURE_PIN", PIN)
+        if replays_fresh(pin):
+            self.skipTest("Lean ships nanoda since 4.35")
         root = Path(tempfile.mkdtemp(prefix="nanoda-"))
-        (root/"lean-toolchain").write_text(os.getenv("STAGE1_FIXTURE_PIN", PIN) + "\n")
+        (root/"lean-toolchain").write_text(pin + "\n")
         (root/"lakefile.toml").write_text('name = "x"\ndefaultTargets = ["A"]\n[[lean_lib]]\nname = "A"\n')
         (root/"A.lean").write_text("theorem one : 1 + 1 = 2 := rfl\ntheorem two : 2 + 2 = 4 := rfl\ntheorem both : 1 + 1 = 2 ∧ 2 + 2 = 4 := ⟨one, two⟩\n")
         run = lambda *args, **kw: subprocess.run(["lake", *args], cwd=root, capture_output=True, text=True, **kw)
