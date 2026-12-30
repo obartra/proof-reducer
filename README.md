@@ -48,7 +48,7 @@ On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check 
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --depth 1 --branch v0.9.0 https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch v0.10.0 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
