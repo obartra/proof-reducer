@@ -218,6 +218,17 @@ def room_beside(limit_kib, bytes_needed):
     return 0 < bytes_needed <= min(.9 * limit_kib * 1024, .7 * physical)
 
 
+def peaks(evidence):
+    """The most memory that a step used so far, in all and without shared files."""
+    largest = own = 0
+    for path in evidence.glob("1*.json"):
+        receipt = json.loads(path.read_text())
+        if isinstance(receipt, dict) and "peak_rss_bytes" in receipt:
+            largest = max(largest, receipt["peak_rss_bytes"])
+            own = max(own, receipt["peak_private_bytes"] or receipt["peak_rss_bytes"])
+    return largest, own
+
+
 def together(*jobs):
     """Run independent checks at the same time. Every one of them must pass.
 
