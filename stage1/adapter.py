@@ -1104,8 +1104,12 @@ COMPILERS.update({
     PIN434RC2: CompilerSpec("4.34.0-rc2", "6a10ac8c22beadecabdbb0919c2b50214762f91d", Lean433, True),
     "leanprover/lean4:v4.35.0-rc2": CompilerSpec("4.35.0-rc2", "11acb17ec6b07a8f9e9173e6845197929540936b", ExportKernelAdapter, True),
     "leanprover/lean4:v4.35.0-rc3": CompilerSpec("4.35.0-rc3", "470d5ce1400764999581fd26d5d72b00d990b0f4", ExportKernelAdapter, True),
+    "leanprover/lean4:v4.35.0-rc4": CompilerSpec("4.35.0-rc4", "c29b6dda4f7c20e3eeaa717c4e565663c5cfa364", ExportKernelAdapter, True),
+    "leanprover/lean4:v4.36.0-rc1": CompilerSpec("4.36.0-rc1", "c9afcddf514a6772bd4d649f7cfc04eff0b9f15e", ExportKernelAdapter, True),
+    "leanprover/lean4:v4.36.0-rc2": CompilerSpec("4.36.0-rc2", "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a", ExportKernelAdapter, True),
     "leanprover/lean4:v4.36.0": CompilerSpec("4.36.0", "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", ExportKernelAdapter),
     "leanprover/lean4:v4.37.0-rc1": CompilerSpec("4.37.0-rc1", "0b77e12952ad39077d80d8bd6b66d601f225c321", ExportKernelAdapter, True),
+    "leanprover/lean4:v4.37.0-rc2": CompilerSpec("4.37.0-rc2", "97c12b4b3a30da846df0acb6ea9bedffa21428ea", ExportKernelAdapter, True),
     "leanprover/lean4:v4.37.0": CompilerSpec("4.37.0", "8ace68f13a4e75a6379035dc8cb6366221ca8c1d", ExportKernelAdapter),
     "leanprover/lean4:v4.37.1": CompilerSpec("4.37.1", "6be762c4573d467cf3159beda61a8e74cc269a36", ExportKernelAdapter),
 })
