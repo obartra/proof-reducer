@@ -1,6 +1,6 @@
 # Trim a Lean project
 
-Choose the theorems you want to keep. `trim` tries removing code they don’t need. Lean checks the result before you get a separate project or patches.
+Remove code that your Lean 4 theorems don’t need. Lean checks the result.
 
 [Quickstart →](https://obartra.github.io/proof-reducer/latest/docs/)
 
