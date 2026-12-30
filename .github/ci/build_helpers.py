@@ -32,7 +32,10 @@ def main(version):
         with ThreadPoolExecutor(4) as pool:
             reader = pool.submit(adapter.compile_stream_reader, project)
             compiled = list(pool.map(compile_one, helpers))
-            reader.result()
+        if reader.exception():
+            for log in sorted(evidence.glob("*-compile-stream-*.log")):
+                print(f"{log.name}:\n{log.read_text(errors='replace')[-4000:]}", file=sys.stderr)
+            raise reader.exception()
     for helper, ready in zip(helpers, compiled):
         print(f"{helper.name}: {'ready' if ready else 'will be interpreted'}")
 
