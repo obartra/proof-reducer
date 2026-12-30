@@ -735,8 +735,8 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
     atomic(out/'generated-inventory-expected.json',expected)
     _,current,_,_=adapter.discover(candidate)
     artifacts=emitted_artifacts(candidate,current,out/'emitted-artifacts.json')
-    if ahead and not comparator and adapter.can_replay_ahead():
-        # Lean is still checking the original. The result's own check can start.
+    if ahead and not comparator and pipeline.original_running and adapter.can_replay_ahead():
+        # The result's own check can start now. Once the original is done, it runs beside the comparison instead.
         pipeline.progress('Checking the trimmed project with Lean')
         actual=listed(current)
         adapter.replay_ahead(candidate,target_owners(actual,pipeline.args.target,challenges),current)

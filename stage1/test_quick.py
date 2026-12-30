@@ -58,6 +58,18 @@ class NativeQuickTests(unittest.TestCase):
         self.assertEqual(result['tier'], 'kernel')
         self.assertTrue(result['dependency_identity']['passed'] and result['kernel_replay'])
 
+    def test_a_comparator_file_with_definitions(self):
+        for path, text in {
+                'lakefile.toml': (self.source/'lakefile.toml').read_text() + '[[lean_lib]]\nname = "Challenge"\n',
+                'Challenge.lean': 'def f (n : Nat) : Nat := n + 1\ntheorem left (n : Nat) : f n = n + 1 := sorry\n',
+                'comparator.json': json.dumps(dict(challenge_module='Challenge', solution_module='App.Left', theorem_names=['left'],
+                                                   definition_names=['f'], permitted_axioms=[]))}.items():
+            (self.source/path).write_text(text)
+        self.assertIn('Keeping the 2 results in comparator.json', self.trim('both', '--quick', targets=()))
+        self.assertTrue(self.gate('both', 'merged-candidate')['dependency_identity']['passed'])
+        self.assertNotIn('unused', (self.root/'both/App/Base.lean').read_text())
+        self.assertIn('sorry', (self.root/'both/Challenge.lean').read_text())
+
 
 if __name__ == '__main__':
     unittest.main()

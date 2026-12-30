@@ -441,6 +441,7 @@ def reuse_cached_build(seed, root, identity, runner, out, evidence):
 class Pipeline:
     compiled_data=None  # What the baseline read from the compiled files, for planning.
     ahead={}  # Work on the result that was done while the original was checked.
+    original_running=False  # Whether Lean is still checking the original.
     def __init__(self, args):
         self.args = args
         self.progress = getattr(args, 'progress', messages.Progress(True))
@@ -898,13 +899,18 @@ class Pipeline:
         self.progress('Reading the original statements' if quick else 'Checking the original with Lean')
         if quick:
             gate = adapter.quick_original(root, owners, versions, builds, index)
+            if gate['quick_exports'] is None:
+                # Comparator can't judge these targets. Our own comparison lists every module, so include the challenges.
+                for challenge in sorted(challenges.intersection(paths)):
+                    adapter.run(root, 'challenge-build', 'build', '+'+challenge)
+                    index.extend(adapter.index(root, [challenge]))
         else:
             axioms = self.compiled_data.certificate['axioms'] if self.compiled_data and merged else None
             check = lambda: adapter.gate(root, compiled_paths, owners, versions, builds=builds, axioms=axioms)
             if self.can_start_result(runner):
                 from .runtime import together
                 atomic(out/'identity.json', identity)
-                gate, _ = together(check, lambda: self.start_result(out, root, identity, index))
+                gate, _ = together(self.while_running(check), lambda: self.start_result(out, root, identity, index))
             else:
                 gate = check()
             if self.review_scope or not getattr(self.args,'merged',False):
@@ -930,6 +936,14 @@ class Pipeline:
             remember_baseline(self.shared_cache,out,check=lambda:runner.check(root))
         self.active_runner = self.runner
         return out
+
+    def while_running(self, check):
+        """Note when the original's check ends. After that, the result's check and comparison can share the time."""
+        self.original_running=True
+        def run():
+            try:return check()
+            finally:self.original_running=False
+        return run
 
     def can_start_result(self, runner):
         """Whether to plan and build the result while Lean checks the original."""
