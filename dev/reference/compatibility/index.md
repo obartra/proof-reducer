@@ -32,7 +32,11 @@ For example, `leanprover/lean4:v4.36.0` selects the exact version after the `v`.
 | [4.35.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Target export | [Passes](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/docs/GATE.md) |
 | [4.36.0](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Stable | Target export | None listed |
 | [4.37.0-rc1](https://github.com/obartra/proof-reducer/blob/e0d2ad8b608129045ba154bd98482eba8bde98a7/README.md#install-and-commands) | Candidate | Target export | None listed |
+| [4.35.0-rc4](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
+| [4.36.0-rc1](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
+| [4.36.0-rc2](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
 | [4.37.0](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Stable | Target export | None listed |
+| [4.37.0-rc2](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Candidate | Target export | None listed |
 | [4.37.1](https://github.com/obartra/proof-reducer/blob/main/stage1/adapter.py) | Stable | Target export | None listed |
 
 Root modules and fresh replay.  Lean checks each project module and can reuse a fresh check of unchanged imports. Use `--recheck-dependencies` to check those imports again.
