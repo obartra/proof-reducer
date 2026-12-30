@@ -37,7 +37,7 @@ def markdown(el,url):
     if cls=='tag':return ''
     if tag=='pre':
         code=el.text_content().strip()
-        lang='json' if code.startswith('{') else 'lean' if code.startswith('import ') else 'sh' if code.startswith(('git ','python','proof-','lake ')) else 'text'
+        lang='json' if code.startswith('{') else 'lean' if code.startswith('import ') else 'sh' if code.startswith(('git ','python','proof-','lake ','uv ')) else 'text'
         return '\n\n```'+lang+'\n'+code+'\n```\n\n'
     if tag=='table':
         rows=[]
@@ -178,8 +178,11 @@ def generate(prefix,version,source,split_source,choices):
     dump(root/'versions.json',dict(stable='v'+b.version,editions=choices,reviewed_evidence='v'+b.reviewed))
     search=[]
     examples=[]
-    if version!='dev':
-        readme=(b.ROOT/'README.md').read_text()
+    readme=(b.ROOT/'README.md').read_text()
+    # Check the README's commands against the version that it installs, or against this checkout before a release.
+    wanted=re.search(r'--branch v([\d.]+)',readme)[1]
+    newer=tuple(map(int,wanted.split('.')))>tuple(map(int,b.version.split('.')))
+    if (version=='dev')==newer:
         for block in re.findall(r'```sh\n(.*?)```',readme,re.S):
             for line in block.replace(chr(92)+chr(10),' ').splitlines():
                 if line.startswith('proof-reducer ') and '--help' not in line:

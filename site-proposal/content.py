@@ -7,7 +7,7 @@ from contract import FIELDS,GROUPS
 
 # Slug, relative directory, link label. Directory order defines the reading path.
 groups = {
-    "Documentation":[("docs","docs","Quickstart"),("comparison","docs/choose","Choose a tool"),("extract","docs/extract","Extract a proof"),
+    "Documentation":[("docs","docs","Quickstart"),("comparison","docs/choose","Choose a tool"),("leanstrip","docs/from-lean-strip","Coming from lean-strip"),("extract","docs/extract","Extract a proof"),
       ("large","docs/large-projects","Split a large project"),
       ("review","docs/review","Find unused declarations"),("patches","docs/patches","Prepare patches"),
       ("protect","docs/protect","Protect public names"),("imports","docs/imports","Trim imports"),
@@ -62,6 +62,7 @@ INTRO={
 # Heading, explanation, command and the part of it to point out.
 RECIPES={
     'trim':[
+        ('Use a Comparator file','If your project has only one, run <code>proof-reducer trim</code> in the project folder with no options. If it has several, choose one.','proof-reducer trim --comparator ./entries/A/comparator.json','--comparator ./entries/A/comparator.json'),
         ('Get a result sooner','Lean checks the result, but not the proofs in the original project.','{} --quick','--quick'),
         ('Keep several theorems','Repeat <code>--target</code>.','{} --target Namespace.other','--target Namespace.other'),
         ('Keep other names too','List them in a text file, one per line.','{} --keep ./keep.txt','--keep ./keep.txt'),
@@ -304,6 +305,7 @@ proof-reducer trim ./lean-pool \
   --target NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent"""
     out['benchmarks']=benchmarks()
     out['comparison']=choose()
+    out['leanstrip']=from_lean_strip('--comparator' in spec['commands']['trim'])
     out['nf']=page('NFWeakPartition','Cleanup removed 1,004,244 tokens (6.60%) and 98,680 counted lines (5.46%) from the six targets and their local imports.',[
         ('scope','Six targets',NF_LIST+p('The submission theorem, the foundation result and four equivalences were all preserved.')),
         ('result','What changed',p('The patch removed 10,874 numbered, generated-looking lemmas across 61 files. None of the six results uses them. It left 307 other declarations for review. The closure went from 15,206,059 to 14,201,815 tokens and from 1,806,034 to 1,707,354 counted lines. Blank lines do not count.')+
@@ -354,9 +356,39 @@ def choose():
         ('which','Which one to use','<table class="choose" aria-label="Which tool to use"><thead><tr><th scope="col">If</th><th scope="col">Use</th></tr></thead><tbody>'+
          ''.join(f'<tr><th scope="row">{x}</th><td>{y}</td></tr>' for x,y in rows)+'</tbody></table>'),
         ('lean-strip','lean-strip',p('This is the closest tool to <code>trim</code>. It removes what a project’s main theorems don’t need, then has '+b.link('https://github.com/leanprover/comparator','Comparator')+' check the result. Its authors ran it on '+b.link('https://github.com/eth-sri/lean-strip/blob/main/RESULTS.md','739 published results')+'. Comparator accepted 735, and the other 4 had nothing to remove. Overall it removed 36% of the code.')+
-         p('It reads the theorems from a Comparator configuration and edits the project in place, with a backup. <code>trim</code> accepts <code>--target ./comparator.json</code> or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator.')+
+         p('It reads the theorems from a Comparator configuration and edits the project in place, with a backup. <code>trim</code> accepts <code>--target ./comparator.json</code> or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator. '+a('leanstrip','How the options compare')+'.')+
          p('We ran both once on eight published projects, on the same Mac. <code>trim</code> passed on all eight. lean-strip 1.1.8 passed on seven, and doesn’t support Lean 4.37.1 yet. On those seven, each removed about 15% of the code. <code>trim</code> took 1 h 40 min in total and lean-strip 1 h 24 min. <code>trim</code> also has Lean check the original’s own proofs again, unless you use <code>--quick</code>.')),
         ('unused','Tools for unused code in general',p(b.link('https://leanprover-community.github.io/mathlib4_docs/Batteries/Tactic/ShowUnused.html','#show_unused')+' lists what the current file doesn’t use. '+b.link('https://github.com/gmntl/leaner','leaner')+' looks through a whole project and can delete what it finds.'))])
+
+
+def from_lean_strip(bare):
+    """Match lean-strip's options with trim's. Releases before 0.10.1 need a target and an output folder."""
+    same='The same'
+    rows=[
+        ('<code>lean-strip</code>','<code>proof-reducer trim</code>' if bare else '<code>proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed</code>'),
+        ('<code>--comparator FILE</code>',same if bare else '<code>--target FILE</code>'),
+        ('<code>--quiet</code>',same),
+        ('<code>--jobs N</code>',same+'. The default is one for each core with 4 GiB of memory.'),
+        ('<code>--dry-run</code>','Not needed. <code>trim</code> never changes your project. For a list of what looks unused, use '+a('report','report')+'.'),
+        ('<code>--force</code>','Not needed. <code>trim</code> works on a copy, so uncommitted changes are safe. Only '+a('patches','patches')+' need a clean commit.'),
+        ('<code>--clean-certify</code>','Not needed. <code>trim</code> always builds the whole result.'),
+        ('<code>--keep-work</code>','Not needed. The records stay in the <code>.proof-reducer</code> folder next to the result.'),
+        ('<code>--timeout SECONDS</code>','<code>--max-seconds</code>, but it limits the whole run, not each command.'),
+        ('<code>--memory SIZE</code>','<code>--memory-gib N</code>. The run stops if it needs more. It doesn’t need a container.'),
+        ('<code>--container</code>','No equivalent. Only use projects you trust, or set up an isolated machine first.'),
+        ('<code>--skip-comparator</code>','No equivalent. Lean always checks the result. '+('<code>--quick</code> skips checking the original’s own proofs.')),
+        ('<code>--graph-only</code>, <code>--retain-lean-only</code>','No equivalent.')]
+    start=(p('Run this in the folder with your Lake project. It keeps every result in the project’s Comparator file, and writes the smaller project to a new folder next to yours.')+b.code('proof-reducer trim')+
+           p('If the project has several Comparator files, choose one with <code>--comparator</code>.')) if bare else (
+           p('Give it the project, its Comparator file and a new folder for the result.')+b.code(b.trim.replace('Namespace.main','./project/comparator.json')))
+    return page('Coming from lean-strip','If your project works with lean-strip, <code>trim</code> can use the same Comparator file.',[
+        ('start','Run it',start),
+        ('different','What’s different',
+         p('<strong>Your project stays as it is.</strong> lean-strip edits it in place and keeps a backup. <code>trim</code> writes a separate project. To change your own, '+a('patches','get patches')+' and add <code>--profile extract</code> to remove as much as possible.')+
+         p('<strong>It checks more.</strong> Both check that the result proves the same statements. <code>trim</code> also has Lean check the original’s own proofs again, so it can take longer. Use <code>--quick</code> to skip that part.')+
+         p('<strong>The Lean versions differ.</strong> Compare your <code>lean-toolchain</code> file with the '+a('pins','supported versions')+'.')),
+        ('options','Options','<table class="choose" aria-label="lean-strip options in trim"><thead><tr><th scope="col">lean-strip</th><th scope="col">trim</th></tr></thead><tbody>'+
+         ''.join(f'<tr><th scope="row">{x}</th><td>{y}</td></tr>' for x,y in rows)+'</tbody></table>'+p(a('trim','All the options of trim')+' · '+a('comparison','Which tool to choose')))])
 
 
 def reference_pages(spec,samples,base):

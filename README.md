@@ -45,16 +45,27 @@ How much you save depends on the project. A tidy one has little to remove, such 
 
 On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check that your project uses a [supported Lean version](https://obartra.github.io/proof-reducer/reference/compatibility/).
 
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), which also gets Python if you need it:
+
+```sh
+uv tool install git+https://github.com/obartra/proof-reducer@v0.10.1
+```
+
+<details>
+<summary>Without uv</summary>
+
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --depth 1 --branch v0.10.0 https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch v0.10.1 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
 
+</details>
+
 > [!IMPORTANT]
-> Only use projects you trust, because building a Lean project can run its code. Keep at least 15 GB of disk space free, and more for a large project. A small project can take tens of minutes and a large one takes hours.
+> Only use projects you trust, because building a Lean project can run its code. Keep at least 15 GB of disk space free, and more for a large project. A small project takes a few minutes and a large one can take hours.
 
 ## Try it
 
@@ -71,7 +82,13 @@ When you see **kernel tier passed**, open `./batteries-trimmed` to see the proje
 
 ## Use it on your project
 
-Replace `./project` with the folder that has your Lake project, and `Namespace.main` with the full name of your theorem. Repeat `--target` to keep several. You can also pass a Comparator file to `--target`.
+**With a `comparator.json` file,** go to your project's folder and run this. It keeps every result that the file lists, and writes the smaller project to a new folder next to yours:
+
+```sh
+proof-reducer trim
+```
+
+**Without one,** say what to keep. Replace `./project` with the folder that has your Lake project, and `Namespace.main` with the full name of your theorem. Repeat `--target` to keep several.
 
 **Get a smaller project:**
 
@@ -119,6 +136,7 @@ The [gate policy](docs/GATE.md) has the exact rules. If someone sends you a trim
 |---|---|
 | Run it for the first time | [Quickstart](https://obartra.github.io/proof-reducer/docs/) |
 | Look up a command or option | [CLI reference](https://obartra.github.io/proof-reducer/reference/) |
+| Switch from lean-strip | [Coming from lean-strip](https://obartra.github.io/proof-reducer/docs/from-lean-strip/) |
 | Set limits, keep more names or resume a run | [Configuration](https://obartra.github.io/proof-reducer/docs/configuration/) |
 | Run it from a script or in CI | [Automation](https://obartra.github.io/proof-reducer/docs/automation/) |
 | Fix an error | [Troubleshooting](https://obartra.github.io/proof-reducer/docs/troubleshooting/) |

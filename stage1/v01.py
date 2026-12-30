@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from .adapter import challenge_modules, covering_modules, named_targets, needed_paths, solution_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .adapter import challenge_modules, covering_modules, chosen_targets, needed_paths, solution_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import clone_folder, Runner, BudgetExceeded, MemoryExceeded, CommandFailed, atomic, copy_budget, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
@@ -1473,9 +1473,10 @@ def main(argv=None):
     jobs,memory=defaults()
     for command in ('trim','report'):
         parser=sub.add_parser(command,help='kernel-gated trim' if command=='trim' else 'read-only declaration review')
-        parser.add_argument('project')
-        parser.add_argument('--target',action='append',required=True,help='full name of a result to keep, or a Comparator file that lists them')
-        parser.add_argument('--out',type=Path,required=command=='trim')
+        parser.add_argument('project',nargs='?',help='folder of the Lake project, or a Git address (default: the current folder)')
+        parser.add_argument('--target',action='append',help='full name of a result to keep, or a Comparator file that lists them (default: the only Comparator file in the project)')
+        parser.add_argument('--comparator',action='append',metavar='FILE',help='Comparator file that lists the results to keep')
+        parser.add_argument('--out',type=Path,help='new folder for the result (default: next to the project)')
         parser.add_argument('--quiet',action='store_true',help='hide progress on stderr')
         parser.add_argument('--resume',action='store_true')
         parser.add_argument('--profile', dest='selection', choices=['extract','cleanup'],
@@ -1517,7 +1518,9 @@ def main(argv=None):
                          raw[i+1:i+2] not in (['cleanup'], ['extract']) else flag
                          for i,flag in enumerate(raw)])
     try:
-        args.target = list(dict.fromkeys(name for raw in args.target for name in named_targets(raw,args.project)))
+        implied = args.project is None
+        args.project = args.project or '.'
+        args.target = chosen_targets(args)
     except (ValueError,OSError) as error:
         p.error(str(error))
     args.selection = args.selection or ('cleanup' if getattr(args,'emit_patches',None) else 'extract')
@@ -1547,8 +1550,10 @@ def main(argv=None):
         args.merged=True
     if args.out is None:
         local=Path(args.project).expanduser()
-        args.out=(local.resolve().with_name(local.resolve().name+'-report')
-                  if local.is_dir() else Path.cwd()/'proof-reducer-report')
+        kind='-report' if args.command=='report' else '-trimmed'
+        name=re.sub(r'(\.git)?(@[^/@]*)?/?$','',args.project).rsplit('/',1)[-1] or 'proof-reducer'
+        args.out=(local.resolve().with_name(local.resolve().name+kind)
+                  if local.is_dir() else Path.cwd()/(name+kind))
     if getattr(args,'emit_patches',None):
         requested=args.emit_patches.expanduser().absolute()
         args.emit_patches=requested.parent.resolve()/requested.name
@@ -1569,7 +1574,10 @@ def main(argv=None):
         if value < minimum:
             p.error(f'--{option} {value} is too small. Use --{option} {minimum} or higher.')
     pipeline=None
-    args.invocation = raw
+    # Commands in messages must also work from another folder.
+    args.invocation = raw[:1]+[str(Path.cwd())]+raw[1:] if implied else raw
+    if getattr(args,'found_targets',None) and not args.quiet:
+        print(messages.found_targets(*args.found_targets),file=sys.stderr)
     with messages.Progress(args.quiet) as args.progress:
         try:
             pipeline=Pipeline(args)

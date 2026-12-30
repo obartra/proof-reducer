@@ -43,11 +43,11 @@ HELP = {
 VALUES = {'--target':'NAME','--out':'FOLDER','--keep':'FILE','--profile':'extract | cleanup','--include':'NAME','--only':'internal',
           '--jobs':'N','--memory-gib':'N','--max-seconds':'N','--baseline-seconds':'N','--build-growth-bytes':'N','--max-run-bytes':'N',
           '--stream-threshold':'N','--min-free-gib':'N','--cache-dir':'FOLDER','--toolchain-dir':'FOLDER','--subdir':'FOLDER','--emit-patches':'FOLDER',
-          '--baseline-from':'FOLDER','--module':'NAME','--patch':'FILE','--name':'NAME'}
-DEFAULT_TEXT = {'--out':{'report':'<project>-report next to the project'},'--cache-dir':'.proof-reducer-cache next to the output folder',
+          '--baseline-from':'FOLDER','--module':'NAME','--patch':'FILE','--name':'NAME','--comparator':'FILE'}
+DEFAULT_TEXT = {'project':'the current folder','--out':{'report':'<project>-report next to the project','trim':'<project>-trimmed next to the project'},'--cache-dir':'.proof-reducer-cache next to the output folder',
                 '--toolchain-dir':'an installed compiler, or a download','--profile':{'trim':'extract, or cleanup with --emit-patches'}}
 GROUPS = [
-    ('What to keep',['project','--target','--keep','--only']),
+    ('What to keep',['project','--target','--comparator','--keep','--only']),
     ('What to remove',['--profile','--include','--trim-imports']),
     ('Output',['--out','--emit-patches','--resume','--quiet']),
     ('Speed and limits',['--quick','--fast','--jobs','--memory-gib','--min-free-gib','--max-seconds','--baseline-seconds']),
@@ -61,8 +61,8 @@ pairs = [('quick','slow'),('quick','only'),('quick','trim-imports'),('quick','em
          ('root-analysis','no-root-analysis'),('root-analysis','analysis-batch-commit')]
 bounds = {'jobs':(1,None),'memory-gib':(1,36),'max-seconds':(1,None),'baseline-seconds':(1,21600),
           'build-growth-bytes':(1,None),'max-run-bytes':(1,None),'min-free-gib':(5,None),'stream-threshold':(0,None)}
-DATES = {'--trim-imports':'0.5.1','--emit-patches':'0.2.0','--keep':'0.2.0','--fast':'0.3.0','--merged':'0.3.0','--root-analysis':'0.4.0'}
-EXAMPLES = {'--profile':'cleanup','--include':'Namespace.extra','--only':'internal','--target':'Namespace.extra','--out':'./result','--subdir':'lean',
+DATES = {'--comparator':'0.10.1','--trim-imports':'0.5.1','--emit-patches':'0.2.0','--keep':'0.2.0','--fast':'0.3.0','--merged':'0.3.0','--root-analysis':'0.4.0'}
+EXAMPLES = {'--comparator':'./project/comparator.json','--profile':'cleanup','--include':'Namespace.extra','--only':'internal','--target':'Namespace.extra','--out':'./result','--subdir':'lean',
             '--keep':'./keep.txt','--cache-dir':'./cache','--emit-patches':'./patches',
             '--toolchain-dir':'./toolchains','--baseline-from':'./previous.proof-reducer/passes/baseline-01'}
 
@@ -80,14 +80,16 @@ def parser_from(source):
     # Profile-aware versions normalize argv immediately before parsing.
     if isinstance(body[parse-1],ast.Assign) and ast.unparse(body[parse-1]).startswith('raw ='):
         parse -= 1
-    env = dict(defaults=lambda:(2,8),Path=Path,argparse=argparse,messages=argparse_namespace(),named_targets=lambda raw,project:[raw])
+    import re
+    env = dict(defaults=lambda:(2,8),Path=Path,argparse=argparse,re=re,messages=argparse_namespace(),named_targets=lambda raw,project:[raw],
+               chosen_targets=lambda args:[*(args.target or []),*(args.comparator or [])] or ['Namespace.main'])
     exec(compile(ast.Module(body[:parse],[]),'cli-parser','exec'),env)
     check = compile(ast.Module(body[parse:stop],[]),'cli-preflight','exec')
 
     def validate(argv):
         args=env['p'].parse_args(argv)
         # Preflight needs numeric machine defaults and a real local path.
-        if args.project.startswith('./'):
+        if (args.project or '').startswith('./'):
             argv=list(argv)
             argv[argv.index(args.project)]='.'
         exec(check,dict(env,argv=argv))
@@ -152,6 +154,9 @@ def specification(source,version,split_source):
     if 'named_targets' in source:
         help_text['--target'] += ' You can also give a Comparator file, such as comparator.json, to keep every result it lists.'
     limits = bounds.copy()
+    if '--comparator' in parsers['trim']._option_string_actions:
+        help_text['--comparator'] = 'A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.'
+        help_text['--target'] = HELP['--target'] + ' Without it, the project’s Comparator file says what to keep.'
     if 'args.baseline_seconds<=21600' not in source:
         # Later versions limit the baseline only by the overall time budget.
         limits['baseline-seconds'] = (1, None)

@@ -130,7 +130,7 @@ batteries = match(r"^(proof-reducer trim https://github.com/leanprover-community
                   (ROOT / "README.md").read_text(encoding="utf-8").replace("\\\n", " "))
 batteries = re.sub(r" +--target ", lambda _: " \\\n  --target ", batteries, count=1)
 fast = report.replace("./project", "./already-built-project") + " --fast"
-setup = match(r"```sh\n([\s\S]+?) &&\nproof-reducer --help", md)
+setup = match(r"```sh\n((?:(?!```)[\s\S])+?) &&\nproof-reducer --help", md)
 setup = re.sub(r"(--depth 1 )?--branch v[\d.]+ ", f"--depth 1 --branch v{version} ", setup)
 results = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
 bodies = {}
@@ -182,13 +182,17 @@ article("limits", "Limits",
 ])
 
 install_help = setup + " &&\nproof-reducer --help"
+install_uv = f"uv tool install git+{REPO}@v{version} &&\nproof-reducer --help"
 keep_example = "# Replace these examples with existing names\nNamespace.publicLemma\nNamespace.publicDef"
 
 article("docs", "Quickstart",
         "Try <code>trim</code> on a theorem from Batteries. Then use it on your own project without changing your checkout.", [
     ("What you’ll need", f'''<p>Use macOS or Linux, {cite(python_version)}, Git, curl and tar with zstd support. Compare your project’s <code>lean-toolchain</code> with the {link("pins.html", "supported versions")}.</p>
     <aside>Only build a project you trust. Lake hooks can execute code on your machine. Check the {link("limits.html", "memory and disk requirements")} before starting.</aside>'''),
-    ("Install in a virtual environment", f'''<p>Install {link(REPO + "/releases/tag/v" + version, "v" + version)}. Choose a directory where <code>.venv</code> and <code>proof-reducer</code> don’t already exist. If installation succeeds, continue in the same shell.</p>
+    ("Install", f'''<p>With {link("https://docs.astral.sh/uv/getting-started/installation/", "uv")}, one command installs {link(REPO + "/releases/tag/v" + version, "v" + version)}. If you don’t have a suitable Python, uv downloads one.</p>
+    {code(install_uv)}
+    <h3 id="install-in-a-virtual-environment">Without uv</h3>
+    <p>Choose a directory where <code>.venv</code> and <code>proof-reducer</code> don’t already exist. If installation succeeds, continue in the same shell.</p>
     {code(install_help)}'''),
     ("Try it on Batteries", f'''<p>You don’t need a local project. Review the {link("https://github.com/leanprover-community/batteries/tree/" + batteries.split("@")[1].split()[0], "Batteries source")} first. Run this in the same shell with an unused output path.</p>
     {code(batteries)}
