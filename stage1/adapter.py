@@ -126,6 +126,60 @@ def named_targets(raw, project):
         raise ValueError(f"the Comparator file {raw} lists no results")
     return names
 
+
+def comparator_configs(project):
+    """Every Comparator file in a project, whatever it's called.
+
+    Like comparator_files, but it also finds JSON files with other names that
+    give both a solution and a challenge module.
+    """
+    found = comparator_files(project)
+    for folder, names, files in os.walk(project):
+        names[:] = sorted(n for n in names if not n.startswith(".") and n != "lake-packages")
+        for path in (Path(folder)/n for n in sorted(files) if n.endswith(".json")):
+            try:
+                if path in found or path.stat().st_size > 1_000_000:
+                    continue
+                spec = json.loads(path.read_text())
+            except (OSError, ValueError, RecursionError):
+                continue
+            if isinstance(spec, dict) and {"solution_module", "challenge_module"} <= spec.keys():
+                found.append(path)
+    return found
+
+
+def chosen_targets(args):
+    """The names to keep. Without any, use the project's only Comparator file."""
+    project = Path(args.project).expanduser()
+    root = project/(args.subdir or "")
+    raw = list(args.target or [])
+    for file in args.comparator or []:
+        path = next((p for p in (Path(file).expanduser(), root/file, project/file) if p.is_file()), None)
+        if path is None:
+            raise ValueError(f"Comparator file not found: {file}")
+        if path.suffix != ".json":
+            raise ValueError(f"the Comparator file {file} must end in .json")
+        raw.append(str(path.resolve()))
+    if raw:
+        return list(dict.fromkeys(name for r in raw for name in named_targets(r, args.project)))
+    if not project.is_dir():
+        if re.match(r"[\w+.-]+://|[^/]+@[^/]+:", args.project):
+            raise ValueError("a Git address needs --target. Give the full name of each theorem to keep")
+        raise ValueError(f"the folder {args.project} does not exist")
+    files = comparator_configs(root)
+    names = [str(p.relative_to(root)) for p in files]
+    if not files:
+        raise ValueError("no --target, and this project has no Comparator file. Give the full name of each theorem to "
+                         "keep, for example --target Demo.main")
+    if len(files) > 1:
+        more = f" and {len(files) - 5} more" if len(files) > 5 else ""
+        raise ValueError(f"this project has {len(files)} Comparator files: {', '.join(names[:5])}{more}. "
+                         f"Choose one, for example --comparator {names[0]}")
+    targets = list(dict.fromkeys(named_targets(str(files[0].resolve()), args.project)))
+    args.found_targets = (names[0], targets)
+    return targets
+
+
 def target_spec(raw, project):
     path = Path(raw)
     if path.suffix == ".json":

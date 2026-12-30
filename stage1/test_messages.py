@@ -263,6 +263,92 @@ class Messages(unittest.TestCase):
         rows = [{"total": {"before": {"files": 109, "lines": 12531}, "after": {"files": 64, "lines": 8151}}}]
         self.assertIn("109 files → 64, 12,531 lines → 8,151", messages.size_summary(rows))
 
+    def test_nothing_to_remove(self):
+        # The result has one more file, which only imports it.
+        rows = [{"total": {"before": {"files": 2, "lines": 913}, "after": {"files": 3, "lines": 914}}}]
+        self.assertEqual(messages.size_summary(rows), "Nothing to remove: 2 files, 913 lines")
+        rows[0]["total"]["after"]["lines"] = 912
+        self.assertIn("913 lines → 912", messages.size_summary(rows))
+
+    def comparator(self, path, *names, folder=None):
+        file = (folder or self.project) / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(json.dumps(dict(challenge_module="C", solution_module="S", theorem_names=names)))
+        return file
+
+    def chosen(self, *arguments, folder=None):
+        """The parsed options of a run that stops before it copies anything."""
+        seen = []
+
+        def stop(args):
+            seen.append(args)
+            raise ConnectionError("offline")
+
+        error = io.StringIO()
+        with (patch.object(v01, "Pipeline", stop), patch("stage1.v01.defaults", return_value=(1, 8)),
+              contextlib.chdir(folder or self.project), contextlib.redirect_stderr(error)):
+            try:
+                v01.main(list(arguments))
+            except SystemExit:
+                pass
+        return (seen[0] if seen else None), error.getvalue()
+
+    def test_no_options(self):
+        self.comparator("comparator.json", "Demo.main", "Demo.other")
+        self.comparator(".lake/packages/dep/comparator.json", "Dep.main")
+        for command, folder in (("trim", "Demo-trimmed"), ("report", "Demo-report")):
+            args, error = self.chosen(command)
+            self.assertEqual(args.target, ["Demo.main", "Demo.other"])
+            self.assertEqual(args.out, self.root / folder)
+            self.assertIn("Keeping the 2 results in comparator.json: Demo.main, Demo.other", error)
+            self.assertEqual(messages.command(args, args.out),
+                             f"proof-reducer {command} {self.project} --out {self.root / folder}")
+        self.assertNotIn("Keeping", self.chosen("trim", "--quiet")[1])
+
+    def test_comparator_file_with_another_name(self):
+        self.comparator("config/results.json", "Demo.main")
+        (self.project / "other.json").write_text("[1]")
+        (self.project / "broken.json").write_text("{")
+        self.assertEqual(self.chosen("trim")[0].target, ["Demo.main"])
+        self.assertEqual(self.chosen("trim", "--target", "Demo.other")[0].target, ["Demo.other"])
+
+    def test_several_comparator_files(self):
+        self.comparator("entries/A/comparator.json", "Demo.a")
+        self.comparator("entries/B/comparator.json", "Demo.b")
+        args, error = self.chosen("trim")
+        self.assertIsNone(args)
+        self.assertIn("2 Comparator files: entries/A/comparator.json, entries/B/comparator.json", error)
+        self.assertIn("--comparator entries/A/comparator.json", error)
+        args, _ = self.chosen("trim", str(self.project), "--comparator", "entries/B/comparator.json",
+                              "--target", "Demo.c", folder=self.root)
+        self.assertEqual(args.target, ["Demo.c", "Demo.b"])
+        self.assertIn("Comparator file not found: no.json", self.chosen("trim", "--comparator", "no.json")[1])
+
+    def test_comparator_file_in_a_subfolder_package(self):
+        self.comparator("lean/comparator.json", "Demo.main")
+        self.comparator("other/comparator.json", "Demo.other")
+        self.assertEqual(self.chosen("trim", "--subdir", "lean")[0].target, ["Demo.main"])
+
+    def test_no_comparator_file(self):
+        self.assertIn("this project has no Comparator file", self.chosen("trim")[1])
+        self.assertIn("the folder missing does not exist", self.chosen("trim", "missing")[1])
+        address = "https://github.com/a/Some.lean.git@" + "a" * 40
+        self.assertIn("a Git address needs --target", self.chosen("trim", address)[1])
+        args, _ = self.chosen("trim", address, "--target", "Demo.main", folder=self.root)
+        self.assertEqual(args.out, self.root / "Some.lean-trimmed")
+
+    def test_project_after_the_options(self):
+        args, _ = self.chosen("trim", "--target", "Demo.main", str(self.project), folder=self.root)
+        self.assertEqual((args.project, args.out), (str(self.project), self.root / "Demo-trimmed"))
+        self.assertIn("unrecognized arguments", self.chosen("trim", str(self.project), "extra", "--target", "a")[1])
+
+    def test_version(self):
+        from .cli import main
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main(["--version"]), 0)
+        self.assertRegex(out.getvalue(), r"^proof-reducer \d+\.\d+\.\d+")
+
     def test_generated_name_continues(self):
         source = self.project / "Demo.lean"
         source.write_text("import Foo\nnamespace Demo\ntheorem main : True := by trivial\nend Demo\n")

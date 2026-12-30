@@ -45,11 +45,7 @@ def boundary(main):
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
-        hint = (
-            "Give the full theorem name, for example --target Demo.main."
-            if "required: --target" in message
-            else f"Run {self.prog} --help for the options."
-        )
+        hint = f"Run {self.prog} --help for the options."
         self.exit(2, display(f"proof-reducer: {message}\n\n{hint}\n"))
 
 
@@ -779,7 +775,15 @@ def check_names(project, paths, targets, keep, progress, *, advisory=False):
 
 def size_summary(rows):
     before, after = rows[0]["total"]["before"], rows[-1]["total"]["after"]
+    # The result has one more file, which only imports it.
+    if all(after[k] in (before[k], before[k] + 1) for k in ("files", "lines")):
+        return f"Nothing to remove: {before['files']:,} files, {before['lines']:,} lines"
     return f"{before['files']:,} files → {after['files']:,}, {before['lines']:,} lines → {after['lines']:,}"
+
+
+def found_targets(file, names):
+    shown = ", ".join(names[:3]) + (f" and {len(names) - 3} more" if len(names) > 3 else "")
+    return f"Keeping the {'result' if len(names) == 1 else f'{len(names)} results'} in {file}: {shown}"
 
 
 def missing_lake(source):

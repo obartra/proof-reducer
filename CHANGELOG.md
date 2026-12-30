@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.1
+
+- `proof-reducer trim` needs no options in a project with one Comparator file. It keeps every result that the file lists, and writes to a new `-trimmed` folder next to the project. `report` works the same way. If there are several Comparator files, choose one with the new option `--comparator`.
+- Without `--out`, `trim` uses that same folder. It used to need the option.
+- If there is nothing to remove, `trim` says so. It used to count the small file that it adds, as in "2 files → 3".
+- New option `proof-reducer --version`.
+- The README and the website show how to install with one `uv` command, and how [lean-strip's options](https://obartra.github.io/proof-reducer/docs/from-lean-strip/) match up.
+
 ## 0.10.0
 
 Thanks to Carlo Perassi (@carlok) for adding Lean 4.37.0 and 4.37.1 ([#98](https://github.com/obartra/proof-reducer/pull/98)), fixing two commands ([#97](https://github.com/obartra/proof-reducer/pull/97)) and finding nine tests that CI never ran ([#100](https://github.com/obartra/proof-reducer/pull/100)).
