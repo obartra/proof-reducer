@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "mockup"
-REV = "4908b6c632cc09eaf96c2d2f77b0855cc77b60e6"
+REV = "fd97e177a3facb39e4ac25b51b335f04a1d444e4"
 REPO = "https://github.com/obartra/proof-reducer"
 SOURCE = f"{REPO}/blob/{REV}/"
 
@@ -254,6 +254,7 @@ entries = re.findall(r"^## (\d+\.\d+\.\d+)\b", changes, re.M)
 if reviewed not in entries:
     entries.insert(0, reviewed)
 summaries = {
+    "0.10.1": "Runs with no options in a project with one Comparator file, installs with one uv command, and has a guide for people who use lean-strip.",
     "0.10.0": "Does the same checks in much less time, adds a quick mode, removes empty files and more unused lemmas, and supports more Lean versions.",
     "0.9.0": "Cuts much more unused code, supports six more Lean versions, uses the whole machine by default, and needs far less memory and disk space.",
     "0.8.1": "Fixes two false rejections in <code>trim</code> on projects that unfold definitions from other modules.",
