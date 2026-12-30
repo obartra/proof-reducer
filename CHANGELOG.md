@@ -5,6 +5,9 @@
 - `trim --quick` failed with "candidate compiled inventory has unexpected modules" if a Comparator file lists definitions as well as theorems.
 - On Lean 4.35 and later, the comparison of the result with the original could wait for Lean's own check of the result. They run at the same time again if there is enough memory. This broke in 0.10.0.
 - `trim` needs far fewer builds to remove lemmas that a proof can use without naming them, such as `@[simp]` lemmas proved by `rfl`. If a build fails without them, `trim` asks Lean which ones the failing proofs used and puts back only those. On a project with 32,000 lines, two builds do what used to take eight.
+- `trim --emit-patches` works on a project whose plain `lake build` already fails. It builds every module by name instead and says so in the patch summary ([#76](https://github.com/obartra/proof-reducer/issues/76)).
+- The last line of `trim` no longer counts the file that it adds to the result. It could say "Nothing to remove" after removing one line.
+- If results come from two files that declare the same name, the error says which files and which name. It used to say that the project had failed Lean's checks.
 
 ## 0.10.1
 

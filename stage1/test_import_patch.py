@@ -74,3 +74,27 @@ class NativeImportPatch(unittest.TestCase):
         passes=json.loads((root/'review.proof-reducer/checkpoint.json').read_text())['passes']
         self.assertNotIn('patches',passes)
         self.assertFalse((Path(passes['merged-candidate']['path'])/'gate.json').exists())
+
+    def test_patches_for_a_project_whose_default_build_fails(self):
+        # Issue 76. No file matches the default library, so plain `lake build` fails before and after.
+        root = Path(tempfile.mkdtemp(prefix='broken-default-')); source = root/'source'
+        (source/'App/Num').mkdir(parents=True)
+        for path, text in {
+                'lean-toolchain': os.getenv('STAGE1_FIXTURE_PIN', PIN)+'\n',
+                'lakefile.lean': 'import Lake\nopen Lake DSL\npackage app\n@[default_target] lean_lib App\n'
+                                 'lean_lib App.Num where\n  globs := #[`App.Num.+]\n',
+                'App/Num/A.lean': 'theorem unused : 1 = 1 := rfl\ntheorem base : 2 = 2 := rfl\n',
+                'App/Num/B.lean': 'import App.Num.A\ntheorem main : 2 = 2 := base\n'}.items():
+            (source/path).write_text(text)
+        for cmd in (['lake','update'], ['git','init','-q'], ['git','add','.'],
+                    ['git','-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','Fixture']):
+            subprocess.run(cmd, cwd=source, check=True, capture_output=True)
+        run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','main','--jobs','1',
+            '--memory-gib','6','--profile','extract','--out',str(root/'out'),'--emit-patches',str(root/'series')],
+            capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        summary = json.loads((root/'series/summary.json').read_text())
+        self.assertIn('Plain `lake build` fails on the original project', summary['scope'])
+        self.assertEqual(summary['patch_count'], 1)
+        self.assertTrue(json.loads(Path(summary['gate_path']).read_text())['passed'])
+        self.assertNotIn('unused', (root/'out/App/Num/A.lean').read_text())

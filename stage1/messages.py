@@ -99,6 +99,8 @@ TASKS = {
     "a password or a token, ask me to sign in myself.",
     "target-not-found": "Find the full name of the theorem that I meant. Ask me if more than one fits.",
     "keep-not-found": "Find the full name of the declaration that I meant. Ask me if more than one fits.",
+    "name-clash": "Nothing is wrong with the project, so don't edit it. Find which file declares each result that I "
+    "asked for. If they are in files that clash, ask me which ones to keep.",
     "original-build": "Run lake build there and fix the cause with the smallest change you can.",
     "forbidden-axiom": "Run #print axioms on the theorem, find the unfinished proofs it uses and complete them. If "
     "you can't prove one, tell me which one and why.",
@@ -118,7 +120,7 @@ def agent_prompt(failure, args):
     project = project.resolve() / args.subdir if project.exists() else args.project
     text = [f"proof-reducer trims the Lean project {project} to what {', '.join(args.target)} needs. "
             "It stopped with the error above.", TASKS.get(failure.code, TASKS[failure.kind])]
-    named = failure.code in ("target-not-found", "keep-not-found")
+    named = failure.code in ("target-not-found", "keep-not-found", "name-clash")
     if failure.kind == "input" and not named:
         text.append("Don't change what the theorems say, and don't add sorry, axioms or native_decide. If nothing "
                     "else works, stop and tell me.")
@@ -716,6 +718,15 @@ def diagnose(exc, args, pipeline=None):
                 "Complete the proof and its dependencies, then start a new run.",
                 targets if "sorryAx" in msg else f"{targets}\n{msg}",
             )
+        clash = re.search(r"import (\S+) failed, environment already contains '(.+?)' from (\S+)", f"{msg}\n{detail}")
+        if phase == "baseline" and clash:
+            return Message(
+                "name-clash",
+                "Two files declare the same name, so Lean can’t load them together.",
+                "Keep results from only one of these files, or run trim once for each file.",
+                f"{clash[2]}\n{clash[3]} and {clash[1]}",
+                log=log,
+            )
         if isinstance(exc, CommandFailed) and (phase == "baseline" or step.startswith("build-")):
             return Message(
                 "original-build",
@@ -773,10 +784,12 @@ def check_names(project, paths, targets, keep, progress, *, advisory=False):
     return names
 
 
-def size_summary(rows):
-    before, after = rows[0]["total"]["before"], rows[-1]["total"]["after"]
-    # The result has one more file, which only imports it.
-    if all(after[k] in (before[k], before[k] + 1) for k in ("files", "lines")):
+def size_summary(rows, generated=()):
+    """`generated` are the files that only import the result. They aren't part of the project."""
+    before, after = rows[0]["total"]["before"], dict(rows[-1]["total"]["after"])
+    after["files"] -= len(generated)
+    after["lines"] -= sum(len(path.read_text().splitlines()) for path in generated)
+    if all(after[k] == before[k] for k in ("files", "lines")):
         return f"Nothing to remove: {before['files']:,} files, {before['lines']:,} lines"
     return f"{before['files']:,} files → {after['files']:,}, {before['lines']:,} lines → {after['lines']:,}"
 

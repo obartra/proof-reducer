@@ -860,6 +860,14 @@ class Pipeline:
         adapter.closure_build=True
         self.progress('Building the original')
         builds = adapter.build(root, {m:build_paths[m] for m in candidates})
+        if getattr(self.args,'emit_patches',None):
+            # Patches keep the project's own default target. Find out now if it can't build even without them.
+            try:
+                adapter.run(root, 'default-build', 'build')
+            except CommandFailed as exc:
+                if exc.receipt['exit_code'] < 0:raise
+                atomic(ev/'default-build.json',dict(passed=False,receipt=exc.receipt))
+                self.progress('The default build of the original fails, so the patches are checked module by module')
         merged=getattr(self.args,'merged',False) and not self.review_scope
         challenge_builds=sorted(challenges.intersection(paths)) if not quick else []
         for challenge in challenge_builds:
@@ -1246,7 +1254,9 @@ class Pipeline:
             shutil.copy2(self.state/name,self.out/name)
         print(messages.display(('Quick checks passed. The original project’s own proofs were not checked' if quick else 'kernel tier passed')+f': {self.out}\nReport: {self.state / "report.md"}'))
         if rows:
-            print(messages.size_summary(rows))
+            generated=[p for p in self.out.rglob('ProofReducerTrimmed*.lean') if '.lake' not in p.relative_to(self.out).parts
+                       and not (self.state/'baseline-work'/p.relative_to(self.out)).exists()]
+            print(messages.size_summary(rows,generated))
 
     def run_review(self, baseline):
         from .review import write_review

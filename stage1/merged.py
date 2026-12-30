@@ -529,6 +529,9 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
     adapter.kernel_max_workers=pipeline.args.jobs
     pipeline.use_checked_modules(adapter)
     make_library=not getattr(pipeline.args,'emit_patches',None)
+    if not make_library:
+        from .review import default_build_fails
+        adapter.closure_build=default_build_fails(baseline)
     name=None;before=list(index)
     config_edits={}
     if make_library:

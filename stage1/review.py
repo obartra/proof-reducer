@@ -152,6 +152,11 @@ def validate_patch_input(source):
     return top,prefix,git('rev-parse','HEAD')
 
 
+def default_build_fails(baseline):
+    """Whether plain `lake build` fails on the original project too."""
+    return (Path(baseline)/'evidence/default-build.json').is_file()
+
+
 def emit_patches(pipeline,source,baseline,final,out):
     from .__main__ import clone_baseline, target_owners
     from .adapter import adapter_for,target_spec
@@ -227,6 +232,7 @@ def emit_patches(pipeline,source,baseline,final,out):
         adapter.kernel_max_workers=pipeline.args.jobs
         pipeline.use_checked_modules(adapter)
         _,paths,_,_=adapter.discover(candidate)
+        adapter.closure_build=default_build_fails(baseline)
         builds=adapter.build(candidate,paths)
         from .v01 import emitted_artifacts
         emitted_artifacts(candidate,paths,out/'emitted-artifacts.json')
@@ -267,6 +273,8 @@ def emit_patches(pipeline,source,baseline,final,out):
         if 'import_trimming' in trusted:
             summary['import_trimming']=trusted['import_trimming']
             summary['scope']='Declaration and redundant import deletions on the original project. Module extraction is disabled.'
+        if default_build_fails(baseline):
+            summary['scope']+=" Plain `lake build` fails on the original project, so every module was built by name instead."
         atomic(staging/'summary.json',summary);atomic(out/'patch-summary.json',summary)
         (staging/'series').write_text(''.join(r['file']+'\n' for r in series))
         (staging/'summary.md').write_text(f'# Verified patch series ({summary["profile"]})\n\nInput: `{commit}`. {len(series)} patches, one per directory. Each applies independently to the input commit; the complete series passed the kernel tier.\n\n'+summary['scope']+'\n')
