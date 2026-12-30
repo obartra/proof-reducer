@@ -21,7 +21,7 @@
 - On Lean 4.34 and earlier, the replay of a project's own files starts faster. Lean searches every compiled file for each module name that it gets, so `trim` no longer names a module that another name already covers.
 - On the same versions, `trim` replays a project's own files in several processes at once. On a project with 12 files, that took 89 seconds instead of 241 on a Mac, and used a fifth of the memory.
 - On the same versions, a project with many files can get one replay of everything. Lean then loads Mathlib once, not again for each file.
-- Supports Lean 4.37.0 and 4.37.1.
+- Supports Lean 4.35.0-rc4, 4.36.0-rc1, 4.36.0-rc2, 4.37.0-rc2, 4.37.0 and 4.37.1.
 
 ## 0.9.0
 

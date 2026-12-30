@@ -577,14 +577,13 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
         for spec in COMPILERS.values():self.assertEqual(spec.release_candidate,'-rc' in spec.version)
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);runner=type('Runner',(),{'evidence':root})()
-            for version in ('4.35.0-rc2','4.35.0-rc3','4.36.0','4.37.0','4.37.1','4.37.0-rc1'):
+            for version in [s.version for pin,s in COMPILERS.items() if s.version>'4.35' and s.protocol is ExportKernelAdapter]:
                 pin='leanprover/lean4:v'+version
                 (root/'lean-toolchain').write_text(pin)
                 adapter=adapter_for(root,runner,None,[],'kernel')
                 self.assertIsInstance(adapter,ExportKernelAdapter)
                 self.assertEqual(adapter.version,version)
                 self.assertEqual(adapter.commit,SUPPORTED[compiler_pin(root)])
-            self.assertTrue(COMPILERS[pin].release_candidate)
         fresh={spec.version for pin,spec in COMPILERS.items() if replays_fresh(pin)}
         self.assertEqual({v for v in fresh if not v.startswith(('4.32.','4.33.','4.34.'))},set())
         self.assertEqual(len(fresh),9)

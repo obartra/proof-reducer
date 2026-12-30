@@ -81,7 +81,7 @@ The table lists the supported Lean pins. Lean 4.34.0-rc2 requires v0.7.0 or late
 | Lean pin | What the stock checker replays |
 | --- | --- |
 | 4.32.0, 4.33.0-rc1, 4.33.0-rc2, 4.33.0, 4.33.1, 4.34.0-rc1, 4.34.0-rc2, 4.34.0, 4.34.1 | Every module of the project, plus a stock `--fresh` replay of all the modules they import. One replay of the same dependency files can serve several gates and runs. |
-| 4.35.0-rc2, 4.35.0-rc3, 4.35.0, 4.36.0, 4.37.0-rc1, 4.37.0, 4.37.1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
+| 4.35.0-rc2, 4.35.0-rc3, 4.35.0-rc4, 4.35.0, 4.36.0-rc1, 4.36.0-rc2, 4.36.0, 4.37.0-rc1, 4.37.0-rc2, 4.37.0, 4.37.1 | The declarations in each target export, including reachable dependencies and the required primitives. Unrelated declarations from the same modules can be absent. |
 
 On 4.32 to 4.34 the original, reduced and applied-patch gates each replay all of the project's own modules. With more than one worker, several `leanchecker` processes share them out, and the gate requires a `replaying` line for every module. `leanchecker A` also replays `A.B`, so a module like `A` is replayed from a copy with a name of its own. The gate records the hash of the copy, which must match the original file.
 

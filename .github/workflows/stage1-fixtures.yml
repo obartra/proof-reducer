@@ -127,6 +127,38 @@ jobs:
     timeout-minutes: 5
     steps: *kernel-verdict
 
+  kernel-v4-35-0-rc4:
+    name: Lean 4.35.0-rc4 kernel
+    needs: [changes, native-v4-35-0-rc4]
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-v4-36-0-rc1:
+    name: Lean 4.36.0-rc1 kernel
+    needs: [changes, native-v4-36-0-rc1]
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-v4-36-0-rc2:
+    name: Lean 4.36.0-rc2 kernel
+    needs: [changes, native-v4-36-0-rc2]
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
+  kernel-v4-37-0-rc2:
+    name: Lean 4.37.0-rc2 kernel
+    needs: [changes, native-v4-37-0-rc2]
+    if: *native-verdict
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *kernel-verdict
+
   kernel-435-rc2:
     name: Lean 4.35.0-rc2 kernel
     needs: [changes, native-435-rc2]
@@ -473,4 +505,48 @@ jobs:
       version: '4.33.1'
       sha256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
       parts: '[1, 2, 3, 4]'
+      jobs: 4
+
+  native-v4-35-0-rc4:
+    name: Lean 4.35.0-rc4 native shards
+    needs: changes
+    if: *native
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.35.0-rc4'
+      sha256: e78e14c54c39a145945833cfcdb219458d650c210847a90dcef8fa8ff05ab51a
+      parts: '[1, 2]'
+      jobs: 4
+
+  native-v4-36-0-rc1:
+    name: Lean 4.36.0-rc1 native shards
+    needs: changes
+    if: *native
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.36.0-rc1'
+      sha256: 26b3cea1a006ad419215520b8668dcd3f6a9eeba1a123756563a739f9c6274b2
+      parts: '[1, 2]'
+      jobs: 4
+
+  native-v4-36-0-rc2:
+    name: Lean 4.36.0-rc2 native shards
+    needs: changes
+    if: *native
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.36.0-rc2'
+      sha256: 0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b
+      parts: '[1, 2]'
+      jobs: 4
+
+  native-v4-37-0-rc2:
+    name: Lean 4.37.0-rc2 native shards
+    needs: changes
+    if: *native
+    uses: ./.github/workflows/stage1-native.yml
+    with:
+      version: '4.37.0-rc2'
+      sha256: 21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6
+      parts: '[1, 2]'
       jobs: 4
