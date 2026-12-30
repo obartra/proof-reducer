@@ -171,11 +171,46 @@ unsafe def integratedImports (roots : Std.HashSet Name) (imports : Array Import)
 realizations can occur in module data even when ordinary lookup omits them.
 No string/name-pattern fallback fabricates a declaration. Every loaded local
 constant is replayed by the stock kernel before proposition certification. -/
-unsafe def replayPrivateParts (modules : Array String) (shared : Option Environment) : IO (Environment × Std.HashMap Name ConstantInfo) := do
+structure Replayed where
+  checked : Environment
+  raw : Std.HashMap Name ConstantInfo
+  /-- Theorems whose proofs only the gate's own replay checks. -/
+  reused : Std.HashSet Name := {}
+
+/-- The constant as compiled. In `checked`, a reused theorem has only its statement. -/
+def Replayed.find? (r : Replayed) (n : Name) : Option ConstantInfo :=
+  if r.reused.contains n then r.raw[n]? else (r.checked.toKernelEnv.find? n).orElse (fun _ => r.raw[n]?)
+
+/-- Theorems in these modules that the targets depend on. A package below them can't refer to them. -/
+unsafe def targetTheorems (raw : Std.HashMap Name ConstantInfo) (targets : Array Name) : Std.HashSet Name := Id.run do
+  let mut seen : Std.HashSet Name := {}
+  let mut found : Std.HashSet Name := {}
+  let mut todo := targets
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some ci := raw[n]? | continue
+    if ci.isTheorem then found := found.insert n
+    todo := todo ++ dependencies ci.type
+    if let some value := ci.value? (allowOpaque := true) then todo := todo ++ dependencies value
+    match ci with
+    | .recInfo d => todo := d.rules.foldl (fun a rule => a ++ dependencies rule.rhs) (todo ++ d.all.toArray)
+    | .inductInfo d => todo := todo ++ d.all.toArray ++ d.ctors.toArray
+    | .ctorInfo d => todo := todo.push d.induct
+    | _ => pure ()
+  return found
+
+/-- With `proved` targets, the gate has a stock replay of everything that they depend on.
+Their proofs then get no second check here, only their statements. Every other
+proof is still replayed. -/
+unsafe def replayPrivateParts (modules : Array String) (shared : Option Environment) (proved : Array Name) : IO Replayed := do
   let names := modules.map String.toName
   let roots : Std.HashSet Name := names.foldl (fun acc n => acc.insert n) {}
   let mut constants : Std.HashMap Name ConstantInfo := {}
   let mut imports : Std.HashSet Name := {}
+  let mut repeated : Std.HashSet Name := {}
   for module in names do
     let file ← findOLean module
     let mut files := #[file]
@@ -191,6 +226,7 @@ unsafe def replayPrivateParts (modules : Array String) (shared : Option Environm
     for n in md.constNames, ci in md.constants do
       unless n == ci.name do throw (IO.userError s!"compiled private name differs {n}")
       if let some previous := constants[n]? then
+        repeated := repeated.insert n
         -- Stock replay admits shared private theorem realizations only when
         -- name/type/universes/mutual block agree. Definitions never get this.
         unless sameCompiledConstant previous ci || (previous.isTheorem && ci.isTheorem &&
@@ -204,7 +240,19 @@ unsafe def replayPrivateParts (modules : Array String) (shared : Option Environm
       unless imports.toArray.all (fun n => seed.header.moduleNames.contains n) do
         throw (IO.userError "missing external replay import")
       pure seed
-  return (← seed.replay constants, constants)
+  let mut reused : Std.HashSet Name := {}
+  let mut statements := constants
+  for n in targetTheorems constants proved do
+    -- Two modules can hold different proofs. The gate's replay sees one of them.
+    if repeated.contains n || (seed.toKernelEnv.find? n).isSome then continue
+    let some ci := constants[n]? | continue
+    reused := reused.insert n
+    statements := statements.insert n (.axiomInfo {name := n, levelParams := ci.levelParams, type := ci.type, isUnsafe := false})
+  unless reused.isEmpty do
+    -- A definition can need a proof to compute. Then replay everything.
+    try return {checked := ← seed.replay statements, raw := constants, reused}
+    catch _ => pure ()
+  return {checked := ← seed.replay constants, raw := constants}
 
 def kernelProposition (env : Environment) (ci : ConstantInfo) : IO Bool := do
   let type ← match Kernel.check env {} ci.type with
@@ -218,7 +266,7 @@ def kernelProposition (env : Environment) (ci : ConstantInfo) : IO Bool := do
 /-- Resolve real compiled prefix owners, then check every kept declaration in
 all imported modules that can depend on those owners. No family-name allowlist.
 Source-command ownership is separately frozen from authenticated .ilean ranges. -/
-unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name ConstantInfo) (request : Json) : IO Json := do
+unsafe def removedOwners (env : Environment) (constants : Replayed) (request : Json) : IO Json := do
   let checks := (request.getObjValAs? (Array Json) "removed_owner_checks").toOption.getD #[]
   let removedKeys := (request.getObjValAs? (Array Json) "planned_removed_keys").toOption.getD #[]
   let mut removed : Std.HashSet Name := {}
@@ -236,8 +284,8 @@ unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name Con
     let privateResolved := isPrivateName n && parent.isPrefixOf publicName && n != parent
     unless n != parent && (parent.isPrefixOf n || privateResolved) && removed.contains parent && removed.contains n do
       throw (IO.userError s!"invalid removed-source compiled prefix owner {n}")
-    let some _ := (checked.toKernelEnv.find? n).orElse (fun _ => raw[n]?) | throw (IO.userError s!"missing compiled helper {n}")
-    let some _ := (checked.toKernelEnv.find? parent).orElse (fun _ => raw[parent]?) | throw (IO.userError s!"missing compiled source owner {parent}")
+    let some _ := constants.find? n | throw (IO.userError s!"missing compiled helper {n}")
+    let some _ := constants.find? parent | throw (IO.userError s!"missing compiled source owner {parent}")
     let some owner := env.getModuleIdxFor? n | throw (IO.userError s!"helper has no compiled owner {n}")
     let some parentOwner := env.getModuleIdxFor? parent | throw (IO.userError s!"source has no compiled owner {parent}")
     let module := env.header.moduleNames[owner.toNat]!
@@ -260,8 +308,8 @@ unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name Con
     let expectedModule ← IO.ofExcept (check.getObjValAs? String "module")
     unless isPrivateName n && (privateToUserName parent).isPrefixOf (privateToUserName n) do
       throw (IO.userError s!"invalid private splitter {n}")
-    let some _ := (checked.toKernelEnv.find? n).orElse (fun _ => raw[n]?) | throw (IO.userError s!"missing compiled helper {n}")
-    let some _ := (checked.toKernelEnv.find? parent).orElse (fun _ => raw[parent]?) | throw (IO.userError s!"missing compiled helper parent {parent}")
+    let some _ := constants.find? n | throw (IO.userError s!"missing compiled helper {n}")
+    let some _ := constants.find? parent | throw (IO.userError s!"missing compiled helper parent {parent}")
     let some owner := env.getModuleIdxFor? n | throw (IO.userError s!"helper has no compiled owner {n}")
     let module := env.header.moduleNames[owner.toNat]!
     unless module.toString == expectedModule do
@@ -287,7 +335,7 @@ unsafe def removedOwners (env checked : Environment) (raw : Std.HashMap Name Con
       for n in md.constNames do
         if removed.contains n || visited.contains n then continue
         visited := visited.insert n
-        let some ci := (checked.toKernelEnv.find? n).orElse (fun _ => raw[n]?) | throw (IO.userError s!"missing kept compiled declaration {n}")
+        let some ci := constants.find? n | throw (IO.userError s!"missing kept compiled declaration {n}")
         kept := kept + 1
         let mut edges := dependencies ci.type
         if let some value := ci.value? (allowOpaque := true) then
@@ -350,7 +398,9 @@ unsafe def inspect (input output : String) : IO Unit := do
       let (env, seed) ← integratedImports rootSet imports
       pure (env, some seed)
   let replayModules := env.header.moduleNames.filter (fun m => rootSet.contains m)
-  let (checked, raw) ← replayPrivateParts (replayModules.map Name.toString) shared
+  let proved := (request.getObjValAs? Bool "targets_replayed").toOption.getD false
+  let constants ← replayPrivateParts (replayModules.map Name.toString) shared (if proved then targets.map String.toName else #[])
+  let {checked, raw, reused} := constants
   let mut replayed := 0
   let mut compiledOnly := 0
   let mut inputCount := 0
@@ -361,7 +411,7 @@ unsafe def inspect (input output : String) : IO Unit := do
     ("identity_scope", toJson "root-package-target-dependencies-v1"),
     ("replayed_root_modules", toJson (replayModules.map Name.toString)), ("helper_certification", toJson "stock replay + Kernel.check/whnf type : Prop"), ("required_keys", .arr requiredKeys), ("inspect_keys", .arr inspectKeys), ("value_keys", .arr valueKeys)]).compress
   out.putStrLn (Json.mkObj [("statements", .arr (← statements env targets))]).compress
-  out.putStrLn (Json.mkObj [("removed_owner_certificate", ← removedOwners env checked raw request)]).compress
+  out.putStrLn (Json.mkObj [("removed_owner_certificate", ← removedOwners env constants request)]).compress
   let mut seen : Std.HashSet Name := {}
   -- Target/required work is popped before metadata-only requests.
   let mut todo := (inspected.map fun n => (n, false)) ++
@@ -373,7 +423,7 @@ unsafe def inspect (input output : String) : IO Unit := do
     let (n, inTarget) := todo.back!; todo := todo.pop
     if seen.contains n then continue
     seen := seen.insert n
-    let some ci := ((checked.toKernelEnv.find? n).orElse (fun _ => raw[n]?)).orElse (fun _ => env.find? n)
+    let some ci := (constants.find? n).orElse (fun _ => env.find? n)
       | throw (IO.userError s!"missing compiled target dependency {n}")
     match ci with
     | .defnInfo _ | .opaqueInfo _ | .thmInfo _ =>
@@ -408,7 +458,7 @@ unsafe def inspect (input output : String) : IO Unit := do
         let some source := raw[n]? | throw (IO.userError s!"missing compiled root input {n}")
         if mode == "original" then
           pure source
-        else if source.isUnsafe || source.isPartial then
+        else if source.isUnsafe || source.isPartial || reused.contains n then
           pure source
         else
           let some verified := checked.toKernelEnv.find? n
@@ -484,7 +534,7 @@ unsafe def inspect (input output : String) : IO Unit := do
     let marker := Json.mkObj [("paths", toJson paths), ("mode", toJson mode), ("seed_modules", toJson seed.header.moduleNames.size),
       ("root_modules", toJson replayModules.size), ("original", toJson inputCount),
       ("replayed", toJson replayed), ("compiled_only", toJson compiledOnly),
-      ("total", toJson total), ("single_import_state", toJson true)]
+      ("total", toJson total), ("proofs_left_to_gate_replay", toJson reused.size), ("single_import_state", toJson true)]
     IO.FS.writeFile (output ++ ".execution.json") marker.compress
 end ProofReducer.DependencyAudit
 

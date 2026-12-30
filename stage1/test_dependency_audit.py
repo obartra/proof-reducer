@@ -640,6 +640,62 @@ class NativeDependencyIdentityTests(unittest.TestCase):
         self.assertIn('propext',data['axioms'])
         atomic(evidence/'root-scope-check.json',dict(passed=True,root_only_hashes=True,full_dependency_axiom_walk=True,binding=binding,external_declarations_traversed=data['external_declarations_traversed']))
 
+    def test_proofs_that_the_gate_replays_are_not_checked_twice(self):
+        from .adapter import PIN,adapter_for
+        from .dependency_audit import semantic_snapshot,snapshot
+        from .runtime import CommandFailed,Runner
+        root=Path(tempfile.mkdtemp(prefix='stage1-proofs-once-')).resolve();evidence=root/'evidence';evidence.mkdir()
+        (root/'lean-toolchain').write_text(os.getenv('STAGE1_FIXTURE_PIN',PIN)+'\n')
+        (root/'lakefile.toml').write_text('name="Once"\ndefaultTargets=["Once"]\n[[lean_lib]]\nname="Forge"\n[[lean_lib]]\nname="Once"\n')
+        (root/'Forge.lean').write_text('import Lean\nopen Lean Elab Command\n'
+            'elab "forge " n:ident : command => liftCoreM do\n'
+            '  withOptions (fun o => o.setBool `debug.skipKernelTC true) do\n'
+            '    addDecl (.thmDecl {name := n.getId, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro})\n')
+        runner=Runner(evidence,900)
+        def adapter(source):
+            (root/'Once.lean').write_text('import Forge\n'+source)
+            runner.run('build-once-fixture',['lake','--keep-toolchain','build'],root)
+            return adapter_for(root,runner,None,['target'],'kernel')
+        def read(a,replayed):
+            a.targets_replayed=replayed
+            return snapshot(a,root,['Once'],role='candidate')
+        a=adapter('theorem used : 1 + 1 = 2 := rfl\ntheorem spare : 2 + 2 = 4 := rfl\n'
+                  'def number : Nat := Eq.rec (motive := fun _ _ => Nat) 5 used\n'
+                  'theorem target : number = 5 \u2227 1 + 1 = 2 := \u27e8rfl, used\u27e9\n')
+        (slow,slow_binding),(fast,fast_binding)=read(a,False),read(a,True)
+        self.assertEqual(semantic_snapshot(slow),semantic_snapshot(fast))
+        left=[b['execution']['marker']['proofs_left_to_gate_replay'] for b in (slow_binding,fast_binding)]
+        self.assertEqual(left[0],0)
+        # Without its proof, `used` could not compute. Then everything is replayed.
+        self.assertIn(left[1],(0,2))
+        a=adapter('theorem used : 1 + 1 = 2 := rfl\ntheorem spare : 2 + 2 = 4 := rfl\ntheorem target : 1 + 1 = 2 := used\n')
+        slow,(fast,binding)=read(a,False)[0],read(a,True)
+        self.assertEqual(semantic_snapshot(slow),semantic_snapshot(fast))
+        self.assertEqual(binding['execution']['marker']['proofs_left_to_gate_replay'],2)
+        # The target doesn't use this proof, so no export has it. It is still checked here.
+        a=adapter('forge Once.wrong\ntheorem target : 1 + 1 = 2 := rfl\n')
+        with self.assertRaises(CommandFailed):read(a,True)
+        # The gate's own replay rejects a wrong proof that the target uses.
+        a=adapter('forge Once.wrong\ntheorem target : 1 + 1 = 3 := Once.wrong.elim\n')
+        with self.assertRaises(CommandFailed):read(a,False)
+        modules={'Once':root/'Once.lean'}
+        with self.assertRaises(CommandFailed):a.kernel_replay(root,{'target':'Once'},modules)
+
+    def test_only_a_passed_replay_of_every_target_counts(self):
+        from .adapter import COMBINED,DEPENDENCIES,replays_targets
+        owners={'t':'A','u':'B'}
+        ok=dict(exit_code=0)
+        self.assertTrue(replays_targets([dict(targets=['t','u'],replay=ok)],owners))
+        self.assertTrue(replays_targets([dict(checked_modules=['A'],replay=ok),dict(checked_modules=['B','C'],replay=ok)],owners))
+        self.assertTrue(replays_targets([dict(module=COMBINED,combines=['A','B'],replay=ok)],owners))
+        own=dict(checked_modules=['A','B'],replay=ok)
+        dependencies=dict(module=DEPENDENCIES,combines=9,targets=[dict(module='A')],replay=ok)
+        self.assertTrue(replays_targets([own,dependencies],owners))
+        self.assertFalse(replays_targets([dependencies],owners))
+        for rows in (None,[],[dict(targets=['t'],replay=ok)],[dict(targets=['t','u'],replay=dict(exit_code=1))],
+                     [dict(targets=['t','u'])],[dict(checked_modules=['A'],replay=ok)]):
+            self.assertFalse(replays_targets(rows,owners))
+
     def test_large_shared_expression_dag_preserves_hash_and_reuses_nodes(self):
         from .dependency_audit import HELPER,digest
         from .runtime import Runner
