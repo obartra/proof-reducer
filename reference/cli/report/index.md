@@ -52,15 +52,19 @@ proof-reducer report ./project --target Namespace.main --out ./review \
 
 The folder of your Lake project, or a Git URL followed by @ and a commit hash.
 
-Required
+Default: the current folder
 
 ### --target
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.
 
-Required
+### --comparator
+
+`FILE`
+
+A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.
 
 ### --keep
 

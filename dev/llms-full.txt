@@ -76,7 +76,7 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 With [uv](https://docs.astral.sh/uv/getting-started/installation/), one command installs [the development version](https://github.com/obartra/proof-reducer/tree/main). If you don’t have a suitable Python, uv downloads one.
 
 ```sh
-uv tool install git+https://github.com/obartra/proof-reducer@v0.10.0 &&
+uv tool install git+https://github.com/obartra/proof-reducer@v0.10.1 &&
 proof-reducer --help
 ```
 
@@ -2044,7 +2044,11 @@ Source: https://obartra.github.io/proof-reducer/dev/project/changelog/index.md
 
 # Changelog
 
-Current release · [v0.10.0](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0) · [Full changelog ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/CHANGELOG.md)
+Current release · [v0.10.1](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.10.1](https://github.com/obartra/proof-reducer/tree/v0.10.1)
+
+2026-12-30 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1)
 
 ## [v0.10.0](https://github.com/obartra/proof-reducer/tree/v0.10.0)
 

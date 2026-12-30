@@ -4,11 +4,13 @@ If your project works with lean-strip, `trim` can use the same Comparator file.
 
 ## Run it
 
-Give it the project, its Comparator file and a new folder for the result.
+Run this in the folder with your Lake project. It keeps every result in the project’s Comparator file, and writes the smaller project to a new folder next to yours.
 
 ```sh
-proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed
+proof-reducer trim
 ```
+
+If the project has several Comparator files, choose one with `--comparator`.
 
 ## What’s different
 
@@ -22,8 +24,8 @@ The Lean versions differ.  Compare your `lean-toolchain` file with the [supporte
 
 | lean-strip | trim |
 | --- | --- |
-| `lean-strip` | `proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed` |
-| `--comparator FILE` | `--target FILE` |
+| `lean-strip` | `proof-reducer trim` |
+| `--comparator FILE` | The same |
 | `--quiet` | The same |
 | `--jobs N` | The same. The default is one for each core with 4 GiB of memory. |
 | `--dry-run` | Not needed. `trim` never changes your project. For a list of what looks unused, use [report](https://obartra.github.io/proof-reducer/latest/reference/cli/report/). |

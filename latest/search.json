@@ -43,7 +43,7 @@
   },
   {
     "title": "Install",
-    "text": "With uv, one command installs v0.10.0. If you don’t have a suitable Python, uv downloads one. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
+    "text": "With uv, one command installs v0.10.1. If you don’t have a suitable Python, uv downloads one. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
     "url": "/proof-reducer/latest/docs/#install",
     "group": "Quickstart"
   },
@@ -97,7 +97,7 @@
   },
   {
     "title": "Run it",
-    "text": "Give it the project, its Comparator file and a new folder for the result.",
+    "text": "Run this in the folder with your Lake project. It keeps every result in the project’s Comparator file, and writes the smaller project to a new folder next to yours. If the project has several Comparator files, choose one with --comparator.",
     "url": "/proof-reducer/latest/docs/from-lean-strip/#start",
     "group": "Coming from lean-strip"
   },
@@ -535,13 +535,13 @@
   },
   {
     "title": "Common tasks",
-    "text": "Lean checks the result, but not the proofs in the original project. Repeat --target. List them in a text file, one per line. Use this to clean up a project that you maintain. By default, patches focus on groups of numbered names. Add --profile extract to consider other unused declarations too. Remove only private declarations. This adds a rebuild. Repeat the same command and add --resume. Limit th",
+    "text": "If your project has only one, run proof-reducer trim in the project folder with no options. If it has several, choose one. Lean checks the result, but not the proofs in the original project. Repeat --target. List them in a text file, one per line. Use this to clean up a project that you maintain. By default, patches focus on groups of numbered names. Add --profile extract to consider other unused ",
     "url": "/proof-reducer/latest/reference/cli/trim/#tasks",
     "group": "trim"
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declaratio",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Default: the current folder The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep. A Comparator file. Every result that it lists is kept. You need this only if the project has more than one. A text file of other names to keep, one f",
     "url": "/proof-reducer/latest/reference/cli/trim/#what-to-keep",
     "group": "trim"
   },
@@ -553,7 +553,7 @@
   },
   {
     "title": "Output",
-    "text": "A new folder for the result. It must not exist yet. Required Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately. Can’t be used with --quick Continue a run that stopped. Repeat the original command and add this option. Hide progress on stderr. Errors still appear.",
+    "text": "A new folder for the result. It must not exist yet. Default: <project>-trimmed next to the project Write Git patches to this folder, against your original project. Commit your changes first. Lean checks the complete series. Check any subset separately. Can’t be used with --quick Continue a run that stopped. Repeat the original command and add this option. Hide progress on stderr. Errors still appe",
     "url": "/proof-reducer/latest/reference/cli/trim/#output",
     "group": "trim"
   },
@@ -589,8 +589,14 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.",
     "url": "/proof-reducer/latest/reference/cli/trim/#target",
+    "group": "trim"
+  },
+  {
+    "title": "--comparator",
+    "text": "A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.",
+    "url": "/proof-reducer/latest/reference/cli/trim/#comparator",
     "group": "trim"
   },
   {
@@ -787,7 +793,7 @@
   },
   {
     "title": "What to keep",
-    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Required The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists. Required A text file of other names to keep, one full name per line. Everything they depend on stays too. Remove only private declaratio",
+    "text": "The folder of your Lake project, or a Git URL followed by @ and a commit hash. Default: the current folder The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep. A Comparator file. Every result that it lists is kept. You need this only if the project has more than one. A text file of other names to keep, one f",
     "url": "/proof-reducer/latest/reference/cli/report/#what-to-keep",
     "group": "report"
   },
@@ -835,8 +841,14 @@
   },
   {
     "title": "--target",
-    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
+    "text": "The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.",
     "url": "/proof-reducer/latest/reference/cli/report/#target",
+    "group": "report"
+  },
+  {
+    "title": "--comparator",
+    "text": "A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.",
+    "url": "/proof-reducer/latest/reference/cli/report/#comparator",
     "group": "report"
   },
   {
@@ -1615,9 +1627,15 @@
   },
   {
     "title": "Changelog",
-    "text": "Current release · v0.10.0 · Full changelog ↗",
+    "text": "Current release · v0.10.1 · All releases ↗",
     "url": "/proof-reducer/latest/project/changelog/",
     "group": "Project"
+  },
+  {
+    "title": "v0.10.1",
+    "text": "2026-12-30 · Release notes ↗",
+    "url": "/proof-reducer/latest/project/changelog/#v0-10-1",
+    "group": "Changelog"
   },
   {
     "title": "v0.10.0",

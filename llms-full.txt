@@ -1,4 +1,4 @@
-# proof-reducer v0.10.0
+# proof-reducer v0.10.1
 
 Source: https://obartra.github.io/proof-reducer/index.md
 
@@ -73,10 +73,10 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 
 ## Install
 
-With [uv](https://docs.astral.sh/uv/getting-started/installation/), one command installs [v0.10.0](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0). If you don’t have a suitable Python, uv downloads one.
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), one command installs [v0.10.1](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1). If you don’t have a suitable Python, uv downloads one.
 
 ```sh
-uv tool install git+https://github.com/obartra/proof-reducer@v0.10.0 &&
+uv tool install git+https://github.com/obartra/proof-reducer@v0.10.1 &&
 proof-reducer --help
 ```
 
@@ -87,7 +87,7 @@ Choose a directory where `.venv` and `proof-reducer` don’t already exist. If i
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --depth 1 --branch v0.10.0 https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch v0.10.1 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
@@ -174,11 +174,13 @@ If your project works with lean-strip, `trim` can use the same Comparator file.
 
 ## Run it
 
-Give it the project, its Comparator file and a new folder for the result.
+Run this in the folder with your Lake project. It keeps every result in the project’s Comparator file, and writes the smaller project to a new folder next to yours.
 
 ```sh
-proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed
+proof-reducer trim
 ```
+
+If the project has several Comparator files, choose one with `--comparator`.
 
 ## What’s different
 
@@ -192,8 +194,8 @@ The Lean versions differ.  Compare your `lean-toolchain` file with the [supporte
 
 | lean-strip | trim |
 | --- | --- |
-| `lean-strip` | `proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed` |
-| `--comparator FILE` | `--target FILE` |
+| `lean-strip` | `proof-reducer trim` |
+| `--comparator FILE` | The same |
 | `--quiet` | The same |
 | `--jobs N` | The same. The default is one for each core with 4 GiB of memory. |
 | `--dry-run` | Not needed. `trim` never changes your project. For a list of what looks unused, use [report](https://obartra.github.io/proof-reducer/reference/cli/report/). |
@@ -672,6 +674,15 @@ kernel tier passed  means Lean rechecked the proofs and the tool confirmed that 
 
 ## Common tasks
 
+### Use a Comparator file
+
+If your project has only one, run `proof-reducer trim` in the project folder with no options. If it has several, choose one.
+
+```sh
+proof-reducer trim \
+  --comparator ./entries/A/comparator.json
+```
+
 ### Get a result sooner
 
 Lean checks the result, but not the proofs in the original project.
@@ -750,15 +761,19 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed \
 
 The folder of your Lake project, or a Git URL followed by @ and a commit hash.
 
-Required
+Default: the current folder
 
 ### --target
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.
 
-Required
+### --comparator
+
+`FILE`
+
+A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.
 
 ### --keep
 
@@ -806,7 +821,7 @@ Can’t be used with [--quick](https://obartra.github.io/proof-reducer/reference
 
 A new folder for the result. It must not exist yet.
 
-Required
+Default: <project>-trimmed next to the project
 
 ### --emit-patches
 
@@ -1025,15 +1040,19 @@ proof-reducer report ./project --target Namespace.main --out ./review \
 
 The folder of your Lake project, or a Git URL followed by @ and a commit hash.
 
-Required
+Default: the current folder
 
 ### --target
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.
 
-Required
+### --comparator
+
+`FILE`
+
+A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.
 
 ### --keep
 
@@ -2021,7 +2040,11 @@ Source: https://obartra.github.io/proof-reducer/project/changelog/index.md
 
 # Changelog
 
-Current release · [v0.10.0](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0) · [Full changelog ↗](https://github.com/obartra/proof-reducer/blob/4908b6c632cc09eaf96c2d2f77b0855cc77b60e6/CHANGELOG.md)
+Current release · [v0.10.1](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1) · [All releases ↗](https://github.com/obartra/proof-reducer/releases)
+
+## [v0.10.1](https://github.com/obartra/proof-reducer/tree/v0.10.1)
+
+2026-12-30 · [Release notes ↗](https://github.com/obartra/proof-reducer/releases/tag/v0.10.1)
 
 ## [v0.10.0](https://github.com/obartra/proof-reducer/tree/v0.10.0)
 

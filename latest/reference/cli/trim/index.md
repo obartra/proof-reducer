@@ -12,6 +12,15 @@ kernel tier passed  means Lean rechecked the proofs and the tool confirmed that 
 
 ## Common tasks
 
+### Use a Comparator file
+
+If your project has only one, run `proof-reducer trim` in the project folder with no options. If it has several, choose one.
+
+```sh
+proof-reducer trim \
+  --comparator ./entries/A/comparator.json
+```
+
 ### Get a result sooner
 
 Lean checks the result, but not the proofs in the original project.
@@ -90,15 +99,19 @@ proof-reducer trim ./project --target Namespace.main --out ./trimmed \
 
 The folder of your Lake project, or a Git URL followed by @ and a commit hash.
 
-Required
+Default: the current folder
 
 ### --target
 
 `NAME`
 
-The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.
+The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.
 
-Required
+### --comparator
+
+`FILE`
+
+A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.
 
 ### --keep
 
@@ -146,7 +159,7 @@ Can’t be used with [--quick](https://obartra.github.io/proof-reducer/latest/re
 
 A new folder for the result. It must not exist yet.
 
-Required
+Default: <project>-trimmed next to the project
 
 ### --emit-patches
 

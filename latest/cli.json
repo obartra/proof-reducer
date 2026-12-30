@@ -1,11 +1,11 @@
 {
-  "version": "v0.10.0",
+  "version": "v0.10.1",
   "program": "proof-reducer",
   "commands": {
     "trim": {
       "project": {
         "description": "The folder of your Lake project, or a Git URL followed by @ and a commit hash.",
-        "required": true,
+        "required": false,
         "repeatable": false,
         "type": "string",
         "default": null,
@@ -15,8 +15,8 @@
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
-        "required": true,
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.",
+        "required": false,
         "repeatable": true,
         "type": "string",
         "default": null,
@@ -25,9 +25,21 @@
         "value": "NAME",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
+      "--comparator": {
+        "description": "A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.",
+        "required": false,
+        "repeatable": true,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.10.1",
+        "value": "FILE",
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --comparator ./project/comparator.json"
+      },
       "--out": {
         "description": "A new folder for the result. It must not exist yet.",
-        "required": true,
+        "required": false,
         "repeatable": false,
         "type": "path",
         "default": null,
@@ -390,7 +402,7 @@
     "report": {
       "project": {
         "description": "The folder of your Lake project, or a Git URL followed by @ and a commit hash.",
-        "required": true,
+        "required": false,
         "repeatable": false,
         "type": "string",
         "default": null,
@@ -400,8 +412,8 @@
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
-        "required": true,
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.",
+        "required": false,
         "repeatable": true,
         "type": "string",
         "default": null,
@@ -409,6 +421,18 @@
         "conflicts": [],
         "value": "NAME",
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
+      },
+      "--comparator": {
+        "description": "A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.",
+        "required": false,
+        "repeatable": true,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.10.1",
+        "value": "FILE",
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --comparator ./project/comparator.json"
       },
       "--out": {
         "description": "A new folder for the result. It must not exist yet.",
@@ -877,5 +901,5 @@
   ],
   "artifact_version": 1,
   "evidence_revision": "4908b6c632cc09eaf96c2d2f77b0855cc77b60e6",
-  "source": "https://github.com/obartra/proof-reducer/blob/v0.10.0/stage1/v01.py"
+  "source": "https://github.com/obartra/proof-reducer/blob/v0.10.1/stage1/v01.py"
 }

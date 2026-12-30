@@ -13,7 +13,7 @@ Only build a project you trust. Lake hooks can execute code on your machine. Che
 With [uv](https://docs.astral.sh/uv/getting-started/installation/), one command installs [the development version](https://github.com/obartra/proof-reducer/tree/main). If you don’t have a suitable Python, uv downloads one.
 
 ```sh
-uv tool install git+https://github.com/obartra/proof-reducer@v0.10.0 &&
+uv tool install git+https://github.com/obartra/proof-reducer@v0.10.1 &&
 proof-reducer --help
 ```
 
