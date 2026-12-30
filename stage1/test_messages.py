@@ -86,6 +86,12 @@ class Messages(unittest.TestCase):
         pipeline = SimpleNamespace(checkpoint={"phase": phase}, state=self.root)
         return messages.diagnose(error, args, pipeline)
 
+    def test_two_files_with_the_same_name(self):
+        message = self.command("uncaught exception: import B failed, environment already contains 'page' from A\n", "index")
+        self.assertEqual((message.code, message.detail), ("name-clash", "page\nA and B"))
+        # Any other phase keeps its own message.
+        self.assertNotEqual(self.command("environment already contains 'page' from A\n", "index").code, "name-clash")
+
     def test_bad_proof(self):
         message = self.command(
             "⚠ [2/4] Building Demo\nwarning: Demo.lean:1:0: unused\ntrace: .> LEAN_PATH=foo\n"
@@ -246,7 +252,7 @@ class Messages(unittest.TestCase):
             kind = code if code in kinds else "resource" if code == "network" else "input"
             text = messages.agent_prompt(messages.Message(code, "a", "b", kind=kind), args)
             self.assertIn(task, text)
-            self.assertEqual("don't add sorry" in text, kind == "input" and "not-found" not in code)
+            self.assertEqual("don't add sorry" in text, kind == "input" and "not-found" not in code and code != "name-clash")
             self.assertEqual("before you post it" in text, kind in ("bug", "verification"))
             self.assertEqual("exit code is 0" in text, kind != "bug")
             self.assertIn("\nproof-reducer trim ", text)
@@ -265,10 +271,19 @@ class Messages(unittest.TestCase):
 
     def test_nothing_to_remove(self):
         # The result has one more file, which only imports it.
-        rows = [{"total": {"before": {"files": 2, "lines": 913}, "after": {"files": 3, "lines": 914}}}]
+        rows = [{"total": {"before": {"files": 2, "lines": 913}, "after": {"files": 2, "lines": 913}}}]
         self.assertEqual(messages.size_summary(rows), "Nothing to remove: 2 files, 913 lines")
         rows[0]["total"]["after"]["lines"] = 912
         self.assertIn("913 lines → 912", messages.size_summary(rows))
+
+    def test_the_generated_file_does_not_hide_a_removed_line(self):
+        with tempfile.TemporaryDirectory() as folder:
+            generated = Path(folder) / "ProofReducerTrimmed.lean"
+            generated.write_text("import App.A\nimport App.B\n")
+            rows = [{"total": {"before": {"files": 2, "lines": 4}, "after": {"files": 3, "lines": 5}}}]
+            self.assertEqual(messages.size_summary(rows, [generated]), "2 files → 2, 4 lines → 3")
+            rows[0]["total"]["after"]["lines"] = 6
+            self.assertEqual(messages.size_summary(rows, [generated]), "Nothing to remove: 2 files, 4 lines")
 
     def comparator(self, path, *names, folder=None):
         file = (folder or self.project) / path
