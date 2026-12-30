@@ -935,14 +935,8 @@ class Pipeline:
         """Whether to plan and build the result while Lean checks the original."""
         if self.compiled_data is None or self.review_scope or getattr(self.args,'trim_imports',False) or (os.cpu_count() or 1)<2:
             return False
-        largest=own=0
-        for path in runner.evidence.glob('*.json'):
-            if path.name[0]!='1':continue
-            receipt=json_read(path)
-            if isinstance(receipt,dict) and 'peak_rss_bytes' in receipt:
-                largest=max(largest,receipt['peak_rss_bytes'])
-                own=max(own,receipt['peak_private_bytes'] or receipt['peak_rss_bytes'])
-        from .runtime import room_beside
+        from .runtime import peaks,room_beside
+        largest,own=peaks(runner.evidence)
         return room_beside(self.runner.rss_limit_kib,largest+own)
 
     def start_result(self, baseline, root, identity, index):
@@ -964,7 +958,7 @@ class Pipeline:
             self.ahead['plan']=plan
             self.progress('Building the trimmed project')
             out=folder('merged-candidate')
-            steps=candidate_steps(self,baseline,plan,out)
+            steps=candidate_steps(self,baseline,plan,out,ahead=True)
             next(steps)
             self.ahead['result']=(steps,out)
         except MemoryExceeded:

@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call, patch
 
-from .adapter import COMBINED, DEPENDENCIES, RECORDED, fresh_command, Lean433, Lean434, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
+from .adapter import COMBINED, DEPENDENCIES, RECORDED, fresh_command, Lean433, Lean434, Lean435, PIN, PIN434, challenge_modules, covering_modules, named_targets, fresh_replay_cost, require_fresh_coverage, solution_modules
 from .runtime import BudgetExceeded, CommandFailed, sha
 
 
@@ -252,6 +252,33 @@ class FreshReplayTests(unittest.TestCase):
                 self.one_replay(root, [(["A", "B"], ["A"])])
             many = ["Dep", "A", "B", *(f"Dep.M{i}" for i in range(60))]
             self.assertEqual(self.one_replay(root, [(["Dep", "B"], ["Dep"])], many), (None, []))
+
+    def test_the_result_can_be_replayed_before_its_gate(self):
+        from .runtime import MemoryExceeded
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            compiled = root / ".lake/build/lib/lean/A.olean"
+            compiled.parent.mkdir(parents=True)
+            compiled.write_text("one")
+            (root / "lean-toolchain").write_text(PIN)
+            adapter = Lean435(Mock(evidence=root), None, ["t"])
+            adapter.kernel_replay = Mock(return_value=({}, [dict(module="A")]))
+            modules, owners = {"A": root / "A.lean"}, {"t": "A"}
+            adapter.replay_ahead(root, owners, modules)
+            self.assertEqual(adapter.started_replay(root, owners, modules), ({}, [dict(module="A")]))
+            self.assertIsNone(adapter.started_replay(root, owners, modules))
+            # A changed file or another target needs a new replay.
+            adapter.replay_ahead(root, owners, modules)
+            compiled.write_text("two")
+            self.assertIsNone(adapter.started_replay(root, owners, modules))
+            adapter.replay_ahead(root, owners, modules)
+            self.assertIsNone(adapter.started_replay(root, {"t": "A", "u": "A"}, modules))
+            adapter.kernel_replay.side_effect = MemoryExceeded("memory")
+            adapter.replay_ahead(root, owners, modules)
+            self.assertIsNone(adapter.started_replay(root, owners, modules))
+            adapter.kernel_replay.side_effect = CommandFailed(dict(step="replay", exit_code=1, log="x"))
+            with self.assertRaises(CommandFailed):
+                adapter.replay_ahead(root, owners, modules)
 
     def test_one_export_when_a_target_module_imports_another(self):
         with TemporaryDirectory() as tmp:
