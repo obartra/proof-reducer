@@ -618,7 +618,9 @@ For patches, it applies the whole set to a clean copy of your project and checks
 
 [Checks and exceptions →](https://obartra.github.io/proof-reducer/dev/verification/checks/)
 
-With `--quick`, Lean checks the reduced proofs but skips checking the original proofs. Use the default run if you need both checked.
+With `--quick`, Lean builds the result, and nanoda, an independent checker that ships with Lean, checks its proofs again. The original’s proofs aren’t checked. Use the default run if you need both checked.
+
+To have Lean’s own kernel check a quick result, run `lake comparator --config comparator.json` in it. This needs Lean 4.35 or later and a Comparator file. On macOS it has no sandbox, so add `--inadvisably-no-sandbox` only for a project that you trust. Without a Comparator file, run `trim` again without `--quick`.
 
 Removing code can also remove a hidden helper that Lean made for something else. Then `trim` puts that code back and builds again. Files with nothing left in them go too.
 
