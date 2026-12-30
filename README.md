@@ -7,7 +7,7 @@
 </picture>
 </h1>
 
-**Trim a Lean 4 project down to the theorems you want to keep.**
+**Remove code that your Lean 4 theorems don't need. Lean checks the result.**
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/obartra/proof-reducer/stage1-fixtures.yml?branch=main&label=tests)](https://github.com/obartra/proof-reducer/actions/workflows/stage1-fixtures.yml)
 [![Release](https://img.shields.io/github/v/release/obartra/proof-reducer?color=006554)](https://github.com/obartra/proof-reducer/releases)
@@ -90,6 +90,8 @@ proof-reducer report ./project --target Namespace.main --out ./review
 ```sh
 proof-reducer trim ./project --target Namespace.main --out ./patched --emit-patches ./patches
 ```
+
+Patches remove much less by default. They only take unused code from large groups of numbered names, such as `step_1` to `step_40`. Add `--profile extract` to remove other unused code too.
 
 **Make a very large proof small enough to build:** start with [`split`](docs/SPLIT.md), then run `trim`.
 
