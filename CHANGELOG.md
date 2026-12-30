@@ -18,6 +18,7 @@
 - `trim` tries to remove unused lemmas that Lean can use without naming them in a proof, such as `@[simp]` lemmas proved by `rfl`. If the build breaks, it puts back the ones that it needs. It stops trying after five minutes, or a tenth of the time that the original took, whichever is longer.
 - `trim` removes `#print` and `#check` lines, which only show a message. A theorem no longer stays because such a line mentions it.
 - The final comparison no longer checks proofs that Lean's own checker already checks in the same run. On a project with large computed proofs, that step took 4 seconds instead of 465. It still checks any other proof itself.
+- On Lean 4.35 and later, Lean starts checking the result while it still checks the original, if there is enough memory.
 - A project with a `comparator.json` file now gets one check of all its results together, not one for each file.
 - When a build breaks, `trim` needs fewer builds to find what to put back. It learns from every file that failed, not from one group at a time.
 - Fixed a failure when Git is set to use SSH for GitHub addresses. Lake then changed a Git setting every time it started, and two checks at the same time could fail on Git's lock.

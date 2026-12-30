@@ -13,7 +13,7 @@ import threading
 import tomllib
 
 from .core import original_offsets, read_sources
-from .runtime import BudgetExceeded, CommandFailed, atomic, sha, together
+from .runtime import BudgetExceeded, CommandFailed, MemoryExceeded, atomic, sha, together
 from .stream import build_cone
 
 
@@ -489,7 +489,7 @@ class Lean435:
             exports, replays = self.kernel_replay(root, owners, modules)
         else:
             def replay():
-                return self.kernel_replay(root, owners, modules)
+                return self.started_replay(root, owners, modules) or self.kernel_replay(root, owners, modules)
             def identity():
                 # The replay of the result has to pass too, or this gate fails.
                 return self.dependency_identity(root, baseline_root, owners, inventory_audit, [baseline.get("kernel_replay")])
@@ -523,6 +523,28 @@ class Lean435:
                 if set(row["axioms"]) - AXIOMS:
                     raise ValueError(f"forbidden axioms on {row['name']}: {row['axioms']}")
         return sides["after"]
+
+    def can_replay_ahead(self):
+        """Whether a second checker fits in memory. Older versions already use all of it for one."""
+        from .runtime import peaks, room_beside
+        largest, own = peaks(self.evidence)
+        return not isinstance(self, Lean434) and room_beside(self.runner.rss_limit_kib, largest + own)
+
+    def replay_ahead(self, root, owners, modules):
+        """Replay the result while the original's replay still runs. The gate uses it if nothing changed."""
+        from .dependency_audit import compiled_key
+        key = compiled_key(root, modules)
+        try:
+            self.replayed_ahead = key, dict(owners), self.kernel_replay(root, owners, modules)
+        except MemoryExceeded:
+            pass  # The gate replays it later, on its own.
+
+    def started_replay(self, root, owners, modules):
+        from .dependency_audit import compiled_key
+        done, self.replayed_ahead = getattr(self, "replayed_ahead", None), None
+        if done and done[:2] == (compiled_key(root, modules), dict(owners)):
+            return done[2]
+        return None
 
     def fits_beside(self, baseline):
         """Whether two checks fit in memory, going by what the original needed.

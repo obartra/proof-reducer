@@ -476,8 +476,11 @@ def execute(pipeline, baseline, analysis, out):
     raise AssertionError('the result was not finished')
 
 
-def candidate_steps(pipeline, baseline, analysis, out):
-    """Stop once before the final checks, to receive the checks of the original."""
+def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
+    """Stop once before the final checks, to receive the checks of the original.
+
+    With `ahead`, those are still running, so start what doesn't need them.
+    """
     from .__main__ import clone_baseline, edit_state, report, target_owners
     from .adapter import adapter_for
     from .generated_inventory import check
@@ -732,6 +735,11 @@ def candidate_steps(pipeline, baseline, analysis, out):
     atomic(out/'generated-inventory-expected.json',expected)
     _,current,_,_=adapter.discover(candidate)
     artifacts=emitted_artifacts(candidate,current,out/'emitted-artifacts.json')
+    if ahead and not comparator and adapter.can_replay_ahead():
+        # Lean is still checking the original. The result's own check can start.
+        pipeline.progress('Checking the trimmed project with Lean')
+        actual=listed(current)
+        adapter.replay_ahead(candidate,target_owners(actual,pipeline.args.target,challenges),current)
     trusted=yield
     if hasattr(pipeline,'progress'):
         pipeline.progress('Checking the trimmed project with Lean')
