@@ -343,7 +343,7 @@ def benchmarks():
 def choose():
     strip=b.link('https://github.com/eth-sri/lean-strip','lean-strip')
     rows=[
-        ('You want to edit in place with a backup and use Comparator',strip+'. It’s been tested on far more projects and works with more Lean versions.'),
+        ('You want to edit in place with a backup and use Comparator',strip+'. It’s been tested on far more projects.'),
         ('You want a separate project',a('extract','proof-reducer trim')+'. Give theorem names or a Comparator file.'),
         ('Your project is too large to build',a('large','proof-reducer split')+'. The other tools have to build it first.'),
         ('You maintain the project and want patches to review',a('patches','proof-reducer trim --emit-patches')),
@@ -354,7 +354,8 @@ def choose():
         ('which','Which one to use','<table class="choose" aria-label="Which tool to use"><thead><tr><th scope="col">If</th><th scope="col">Use</th></tr></thead><tbody>'+
          ''.join(f'<tr><th scope="row">{x}</th><td>{y}</td></tr>' for x,y in rows)+'</tbody></table>'),
         ('lean-strip','lean-strip',p('This is the closest tool to <code>trim</code>. It removes what a project’s main theorems don’t need, then has '+b.link('https://github.com/leanprover/comparator','Comparator')+' check the result. Its authors ran it on '+b.link('https://github.com/eth-sri/lean-strip/blob/main/RESULTS.md','739 published results')+'. Comparator accepted 735, and the other 4 had nothing to remove. Overall it removed 36% of the code.')+
-         p('It reads the theorems from a Comparator configuration and edits the project in place, with a backup. <code>trim</code> accepts <code>--target ./comparator.json</code> or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator.')),
+         p('It reads the theorems from a Comparator configuration and edits the project in place, with a backup. <code>trim</code> accepts <code>--target ./comparator.json</code> or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator.')+
+         p('We ran both once on eight published projects, on the same Mac. <code>trim</code> passed on all eight. lean-strip 1.1.8 passed on seven, and doesn’t support Lean 4.37.1 yet. On those seven, each removed about 15% of the code. <code>trim</code> took 1 h 40 min in total and lean-strip 1 h 24 min. <code>trim</code> also has Lean check the original’s own proofs again, unless you use <code>--quick</code>.')),
         ('unused','Tools for unused code in general',p(b.link('https://leanprover-community.github.io/mathlib4_docs/Batteries/Tactic/ShowUnused.html','#show_unused')+' lists what the current file doesn’t use. '+b.link('https://github.com/gmntl/leaner','leaner')+' looks through a whole project and can delete what it finds.'))])
 
 
