@@ -13,6 +13,19 @@ from .adapter import PIN433RC2, adapter_for, Lean433RC2
 from .shared_replay import V01
 
 class PackagingTests(unittest.TestCase):
+    def test_the_originals_check_says_when_it_ends(self):
+        from .v01 import Pipeline
+        pipeline=Pipeline.__new__(Pipeline)
+        self.assertFalse(pipeline.original_running)
+        seen=[]
+        run=pipeline.while_running(lambda:seen.append(pipeline.original_running))
+        self.assertTrue(pipeline.original_running)
+        run()
+        self.assertEqual((seen,pipeline.original_running),([True],False))
+        def fail():raise ValueError('rejected')
+        with self.assertRaisesRegex(ValueError,'rejected'):pipeline.while_running(fail)()
+        self.assertFalse(pipeline.original_running)
+
     def test_profile_defaults_and_flags(self):
         from .v01 import main
         for command, flags, expected in [

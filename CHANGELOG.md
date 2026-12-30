@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `trim --quick` failed with "candidate compiled inventory has unexpected modules" if a Comparator file lists definitions as well as theorems.
+- On Lean 4.35 and later, the comparison of the result with the original could wait for Lean's own check of the result. They run at the same time again if there is enough memory. This broke in 0.10.0.
+
 ## 0.10.1
 
 - `proof-reducer trim` needs no options in a project with one Comparator file. It keeps every result that the file lists, and writes to a new `-trimmed` folder next to the project. `report` works the same way. If there are several Comparator files, choose one with the new option `--comparator`.
