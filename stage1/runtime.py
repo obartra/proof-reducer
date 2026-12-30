@@ -235,6 +235,44 @@ def together(*jobs):
     return results
 
 
+def lake_environment(root):
+    """Stop Lake from writing to a package's Git settings each time that it starts.
+
+    Lake compares a package's address with the manifest and corrects it. With a
+    rule such as `url.git@github.com:.insteadOf https://github.com/`, Git reports
+    another address every time, so Lake writes the setting again. Two Lake
+    processes then fail on Git's lock. Git uses the longest rule that matches, so
+    map each address to itself. A package that Lake still has to fetch keeps the
+    user's rules.
+    """
+    try:
+        manifest = json.loads((Path(root) / "lake-manifest.json").read_text())
+        folder = Path(root) / (manifest.get("packagesDir") or ".lake/packages")
+        packages = [(p["url"], p["rev"], folder / p["name"]) for p in manifest["packages"] if p.get("type") == "git"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    urls = [url for url, rev, path in packages if head(path) == rev]
+    if not urls:
+        return None
+    env = dict(os.environ)
+    try:
+        count = int(env.get("GIT_CONFIG_COUNT") or 0)
+    except ValueError:
+        return None
+    for i, url in enumerate(urls, count):
+        env[f"GIT_CONFIG_KEY_{i}"], env[f"GIT_CONFIG_VALUE_{i}"] = f"url.{url}.insteadOf", url
+    env["GIT_CONFIG_COUNT"] = str(count + len(urls))
+    return env
+
+
+def head(package):
+    """The commit that a package is at, or None. Lake leaves its copies on a commit, not a branch."""
+    try:
+        return (package / ".git/HEAD").read_text().strip()
+    except OSError:
+        return None
+
+
 class Runner:
     def __init__(self, evidence, wall_seconds, *, minimum_free=MIN_FREE,
                  workspace=None, workspace_cap=None):
@@ -372,8 +410,8 @@ class Runner:
         failure = None
         with log.open("wb") as stream:
             with (output.open("xb") if output else nullcontext(stream)) as stdout:
-                process = subprocess.Popen(argv, cwd=cwd, stdout=stdout, stderr=stream,
-                                           start_new_session=True)
+                process = subprocess.Popen(argv, cwd=cwd, stdout=stdout, stderr=stream, start_new_session=True,
+                                           env=lake_environment(cwd) if argv[0] == "lake" else None)
                 self.active_space = admission
                 try:
                     while process.poll() is None:

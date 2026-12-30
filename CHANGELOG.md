@@ -17,6 +17,7 @@
 - `trim` can use dependencies from a `.lake/packages` folder that is a link. A copy of a result still finds the run's dependencies.
 - `trim` tries to remove unused lemmas that Lean can use without naming them in a proof, such as `@[simp]` lemmas proved by `rfl`. If the build breaks, it puts back the ones that it needs. It stops trying after five minutes, or a tenth of the time that the original took, whichever is longer.
 - When a build breaks, `trim` needs fewer builds to find what to put back. It learns from every file that failed, not from one group at a time.
+- Fixed a failure when Git is set to use SSH for GitHub addresses. Lake then changed a Git setting every time it started, and two checks at the same time could fail on Git's lock.
 - Fixed a failure on macOS after deleting part of an earlier run. `trim` can reuse that run's build to save time. If any of it is missing or changed, `trim` now builds from scratch.
 - On Lean 4.34 and earlier, the replay of a project's own files starts faster. Lean searches every compiled file for each module name that it gets, so `trim` no longer names a module that another name already covers.
 - On the same versions, `trim` replays a project's own files in several processes at once. On a project with 12 files, that took 89 seconds instead of 241 on a Mac, and used a fifth of the memory.

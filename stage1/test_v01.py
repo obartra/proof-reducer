@@ -313,6 +313,33 @@ The focused-variable lemmas are exposed as `NFChoice.DefinitionLeaves.AlphaFocus
             self.assertTrue((out / 'warm-baseline.json').exists())
             self.assertEqual((out / 'preseed-lake/existing').read_text(), 'keep')
 
+    def test_lake_sees_the_address_from_the_manifest(self):
+        """Otherwise each Lake process writes it to .git/config, and two at once fail."""
+        from .runtime import lake_environment
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);url='https://github.com/leanprover-community/plausible'
+            package=root/'.lake/packages/plausible';package.mkdir(parents=True)
+            rules=root/'gitconfig';rules.write_text('[url "git@github.com:"]\n\tinsteadOf = https://github.com/\n')
+            def address(env):
+                return subprocess.run(['git','remote','get-url','origin'],cwd=package,env=env,check=True,capture_output=True,text=True).stdout.strip()
+            with patch.dict('os.environ',GIT_CONFIG_GLOBAL=str(rules),GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_COUNT='1',
+                            GIT_CONFIG_KEY_0='user.name',GIT_CONFIG_VALUE_0='Someone'):
+                self.assertIsNone(lake_environment(root))
+                for cmd in (['init','-q'],['remote','add','origin',url]):subprocess.run(['git',*cmd],cwd=package,check=True)
+                rev='a'*40;(package/'.git/HEAD').write_text(rev+'\n')
+                manifest=dict(packagesDir='.lake/packages',packages=[dict(type='git',name='plausible',url=url,rev=rev),
+                                                                     dict(type='path',name='here',dir='here')])
+                (root/'lake-manifest.json').write_text(json.dumps(manifest))
+                (package/'.git/HEAD').write_text('ref: refs/heads/main\n')
+                self.assertTrue(address(None).startswith('git@github.com:'))
+                (package/'.git/HEAD').write_text(rev+'\n')
+                env=lake_environment(root)
+                self.assertEqual(env['GIT_CONFIG_KEY_0'],'user.name')
+                (package/'.git/HEAD').write_text('ref: refs/heads/main\n')
+                self.assertEqual(address(env),url)
+                # Lake still has to fetch this one, so the user's rules apply.
+                self.assertIsNone(lake_environment(root))
+
     def test_baseline_cache_binds_gate_identity_and_compiled_bytes(self):
         from .storage import remember_baseline,cached_baseline
         with tempfile.TemporaryDirectory() as d:
