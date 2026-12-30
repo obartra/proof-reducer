@@ -151,7 +151,7 @@ the candidate proof no longer reaches it. Missing compiled values, unavailable h
 and unclassified inventory records fail closed. Requests, outputs and resume
 identities bind the policy and root module scope; older receipts are not upgraded.
 
-Exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For each declaration examined by the root identity check, local replay followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. The version-specific replay and complete target axiom audit remain mandatory. Target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. Results of earlier policies keep their original labels.
+Exact type/body identity is required for root-package target dependencies and kept helpers whose types are not propositions, including data definitions, data instances, structures, inductives and computational helpers. For each declaration examined by the root identity check, local replay (of its statement at least, as described below) followed by `Kernel.check` and `Kernel.whnf` establishes whether its actual type is a proposition; theorem/name/extension flags do not suffice. A kernel-certified proposition may change type, proof body or canonical owner, or disappear, because proofs carry no computational data; every present side must be certified, so a proposition cannot turn into data under this allowance. The version-specific replay and complete target axiom audit remain mandatory. Target statements must remain exactly identical. Changed data declarations still fail, including data instances and helpers. Identical helpers need no auxiliary metadata. Results of earlier policies keep their original labels.
 
 A helper may disappear with its accepted removed source command only when the
 source range/hash, compiled owner and canonical module agree and no kept compiled
@@ -173,6 +173,15 @@ still fail stock replay; there is no duplicate-suppression exception.
 Exported/server/private parts are loaded as in stock `leanchecker`,
 and local declarations are replayed before proposition certification. Unsafe or
 partial declarations cannot gain proposition authority from skipped replay.
+
+The gate's stock replay already checks every proof that the targets depend on, in
+the original and in the result. When both replays cover all targets, this step
+adds those theorems with their statements only, and doesn't check their proofs a
+second time. It still replays every other declaration. If a definition needs one
+of those proofs to compute, or two modules hold different proofs of the same
+theorem, the proof is replayed here too. The gate fails if either stock replay
+fails. The execution marker records the number of proofs under
+`proofs_left_to_gate_replay`.
 
 For module-based stock replay, one-worker pilot modules measure committed
 footprint before the complete replay. Admission takes the largest measurement,

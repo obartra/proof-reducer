@@ -307,6 +307,7 @@ def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),value
     if mode!='ordinary':
         key,paths=compiled_key(root,root_modules)
         payload['fingerprint_mode']=role
+        payload['targets_replayed']=getattr(adapter,'targets_replayed',False) is True
     atomic(request,payload)
     from .native_helpers import run
     receipt=run(adapter,root,HELPER,lambda program:adapter.run(root,'dependency-audit','env',*program,str(request),str(output)))
@@ -323,7 +324,7 @@ def snapshot(adapter,root,modules,*,role='original',required=(),inspect=(),value
         if mode=='shadow':
             shadow_request=adapter.new_path('shadow-request')
             shadow_output=adapter.new_path('shadow-audit','.jsonl')
-            atomic(shadow_request,{k:v for k,v in payload.items() if k!='fingerprint_mode'})
+            atomic(shadow_request,{k:v for k,v in payload.items() if k not in ('fingerprint_mode','targets_replayed')})
             shadow=adapter.run(root,'shadow-identity','env','lean','--run',str(HELPER),str(shadow_request),str(shadow_output))
             if semantic_snapshot(data)!=semantic_snapshot(read_snapshot(shadow_output)):
                 raise ValueError('integrated and ordinary identity snapshots disagree: '+output.name+' '+shadow_output.name)

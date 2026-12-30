@@ -241,6 +241,16 @@ def compiled_parts(search_path, module, suffixes):
     raise ValueError(f"compiled module missing: {module}")
 
 
+def replays_targets(rows, owners):
+    """Whether these passed stock replays check every target and everything that it depends on."""
+    rows = [row for row in rows or () if row.get("replay", {}).get("exit_code") == 0]
+    # The replay of the dependencies lists modules here, which aren't targets.
+    targets = {name for row in rows for name in row.get("targets", ()) if isinstance(name, str)}
+    modules = {m for row in rows for m in row.get("checked_modules", ())}
+    modules.update(m for row in rows if row.get("module") == COMBINED for m in row.get("combines", ()))
+    return set(owners) <= targets or set(owners.values()) <= modules
+
+
 def quote_module(name):
     """Spell a module name as Lean source, with guillemets where a part needs them."""
     return ".".join(p if re.fullmatch(r"[^\W\d][\w'!?]*", p) else f"«{p}»" for p in name.split("."))
@@ -447,9 +457,14 @@ class Lean435:
             "modules": sorted(modules), "targets": self.targets, "walk": cone,
         })
 
-    def dependency_identity(self, root, baseline_root, owners, inventory_audit):
-        """Compare the statements and data of both projects, once for each pair."""
+    def dependency_identity(self, root, baseline_root, owners, inventory_audit, replays=()):
+        """Compare the statements and data of both projects, once for each pair.
+
+        If Lean's own checker replays the targets of every project, their
+        proofs need no second check here.
+        """
         from .dependency_audit import audit_pair
+        self.targets_replayed = bool(replays) and all(replays_targets(rows, owners) for rows in replays)
         done, self.compared = getattr(self, "compared", None), None
         if done and done[0] == (root, baseline_root, owners) and done[1] is inventory_audit:
             return done[2]
@@ -476,7 +491,8 @@ class Lean435:
             def replay():
                 return self.kernel_replay(root, owners, modules)
             def identity():
-                return self.dependency_identity(root, baseline_root, owners, inventory_audit)
+                # The replay of the result has to pass too, or this gate fails.
+                return self.dependency_identity(root, baseline_root, owners, inventory_audit, [baseline.get("kernel_replay")])
             beside = self.fits_beside(baseline)
             (exports, replays), compared = together(replay, identity) if beside else (replay(), identity())
             self.compared = (root, baseline_root, dict(owners)), inventory_audit, compared
@@ -606,21 +622,23 @@ class Lean435:
         for name, mod in owners.items():
             by_module[mod].append(name)
         # A module that imports another target's module can export both, so shared
-        # dependencies are checked once. Comparator needs one export per module.
+        # dependencies are checked once. Comparator needs one export per module, but it
+        # only runs above the kernel tier.
         covers = {}
-        if self.tier == "kernel" and not self.nanoda and not self.config:
+        definitions = self.config.get("definition_names", []) if self.config else []
+        if self.tier == "kernel" and not self.nanoda:
             covers = covering_modules(by_module, modules)
         tops = [m for m in sorted(by_module) if m not in covers]
         groups = {mod: by_module[mod] + [n for m, over in sorted(covers.items()) if over == mod for n in by_module[m]]
                   for mod in tops}
         combined = None
-        if len(tops) > 1 and self.tier == "kernel" and not self.nanoda and not self.config:
+        if len(tops) > 1 and self.tier == "kernel" and not self.nanoda:
             # One export of all targets checks their shared dependencies once.
             # Lean refuses modules that it can't import together. Then export each.
             combined = self.new_path("solution-export", ".jsonl")
             try:
                 receipt = self.run(root, "kernel-export", "env", "leanexport", *tops, "--",
-                                   *export_targets(sorted(owners)), output=combined)
+                                   *export_targets(sorted(owners), definitions), output=combined)
                 groups, covers = {tops[0]: sorted(owners)}, {m: tops[0] for m in by_module if m != tops[0]}
             except CommandFailed as exc:
                 if exc.receipt["exit_code"] < 0:
@@ -628,7 +646,6 @@ class Lean435:
                 combined = None
         for mod, names in sorted(groups.items()):
             export = combined or self.new_path("solution-export", ".jsonl")
-            definitions = self.config.get("definition_names", []) if self.config else []
             export_receipt = receipt if combined else self.run(
                 root, "kernel-export", "env", "leanexport", mod, "--",
                 *export_targets(names, definitions), output=export)
@@ -654,7 +671,7 @@ class Lean435:
 
     def compare(self, root, baseline_root, owners, baseline, result):
         from .dependency_audit import POLICY
-        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit"), [baseline.get("kernel_replay"), result.get("kernel_replay")]), "gate_policy": POLICY}
         """Add Comparator only to an already verified kernel result."""
         reason = self.comparator_reason
         if reason is None and self.tier == "kernel":
@@ -1000,7 +1017,7 @@ class Lean434(Lean435):
 
     def compare(self, root, baseline_root, owners, baseline, result):
         from .dependency_audit import POLICY
-        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit"), [baseline.get("kernel_replay"), result.get("kernel_replay")]), "gate_policy": POLICY}
         reason = self.comparator_reason
         if reason is None and self.tier == "kernel":
             reason = "kernel tier explicitly selected"
@@ -1050,7 +1067,7 @@ class Lean433(Lean434):
 
     def compare(self, root, baseline_root, owners, baseline, result):
         from .dependency_audit import POLICY
-        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit"), [baseline.get("kernel_replay"), result.get("kernel_replay")]), "gate_policy": POLICY}
         return {**result, "comparator": {"status": "not run", "reason":
                 f"{self.version} kernel tier; no pinned Comparator adapter"}}
 
@@ -1075,7 +1092,7 @@ class ExportKernelAdapter(Lean435):
 
     def compare(self, root, baseline_root, owners, baseline, result):
         from .dependency_audit import POLICY
-        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit")), "gate_policy": POLICY}
+        result = {**result, "dependency_identity": self.dependency_identity(root, baseline_root, owners, result.get("inventory_audit"), [baseline.get("kernel_replay"), result.get("kernel_replay")]), "gate_policy": POLICY}
         return {**result, "comparator": {"status": "not run", "reason":
                 f"{self.version} kernel tier; Comparator not validated for this pin"}}
 
