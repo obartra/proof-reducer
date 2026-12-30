@@ -42,9 +42,9 @@
     "group": "Quickstart"
   },
   {
-    "title": "Install in a virtual environment",
-    "text": "Install v0.10.0. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
-    "url": "/proof-reducer/docs/#install-in-a-virtual-environment",
+    "title": "Install",
+    "text": "With uv, one command installs v0.10.0. If you don’t have a suitable Python, uv downloads one. Choose a directory where .venv and proof-reducer don’t already exist. If installation succeeds, continue in the same shell.",
+    "url": "/proof-reducer/docs/#install",
     "group": "Quickstart"
   },
   {
@@ -88,6 +88,30 @@
     "text": "#show_unused lists what the current file doesn’t use. leaner looks through a whole project and can delete what it finds.",
     "url": "/proof-reducer/docs/choose/#unused",
     "group": "Choose a tool"
+  },
+  {
+    "title": "Coming from lean-strip",
+    "text": "If your project works with lean-strip, trim can use the same Comparator file.",
+    "url": "/proof-reducer/docs/from-lean-strip/",
+    "group": "Documentation"
+  },
+  {
+    "title": "Run it",
+    "text": "Give it the project, its Comparator file and a new folder for the result.",
+    "url": "/proof-reducer/docs/from-lean-strip/#start",
+    "group": "Coming from lean-strip"
+  },
+  {
+    "title": "What’s different",
+    "text": "Your project stays as it is. lean-strip edits it in place and keeps a backup. trim writes a separate project. To change your own, get patches and add --profile extract to remove as much as possible. It checks more. Both check that the result proves the same statements. trim also has Lean check the original’s own proofs again, so it can take longer. Use --quick to skip that part. The Lean versions ",
+    "url": "/proof-reducer/docs/from-lean-strip/#different",
+    "group": "Coming from lean-strip"
+  },
+  {
+    "title": "Options",
+    "text": "All the options of trim · Which tool to choose",
+    "url": "/proof-reducer/docs/from-lean-strip/#options",
+    "group": "Coming from lean-strip"
   },
   {
     "title": "Extract a proof",

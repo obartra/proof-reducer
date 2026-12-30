@@ -89,6 +89,19 @@
       ]
     },
     {
+      "page": "https://obartra.github.io/proof-reducer/docs/from-lean-strip/",
+      "command": "proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed",
+      "argv": [
+        "proof-reducer",
+        "trim",
+        "./project",
+        "--target",
+        "./project/comparator.json",
+        "--out",
+        "./trimmed"
+      ]
+    },
+    {
       "page": "https://obartra.github.io/proof-reducer/docs/extract/",
       "command": "proof-reducer trim ./project --target Namespace.main --target Namespace.other --out ./trimmed",
       "argv": [

@@ -18,7 +18,7 @@ Both lean-strip and `trim` read Comparator files. Choose based on where you want
 
 This is the closest tool to `trim`. It removes what a project’s main theorems don’t need, then has [Comparator](https://github.com/leanprover/comparator) check the result. Its authors ran it on [739 published results](https://github.com/eth-sri/lean-strip/blob/main/RESULTS.md). Comparator accepted 735, and the other 4 had nothing to remove. Overall it removed 36% of the code.
 
-It reads the theorems from a Comparator configuration and edits the project in place, with a backup. `trim` accepts `--target ./comparator.json` or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator.
+It reads the theorems from a Comparator configuration and edits the project in place, with a backup. `trim` accepts `--target ./comparator.json` or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator. [How the options compare](https://obartra.github.io/proof-reducer/latest/docs/from-lean-strip/).
 
 We ran both once on eight published projects, on the same Mac. `trim` passed on all eight. lean-strip 1.1.8 passed on seven, and doesn’t support Lean 4.37.1 yet. On those seven, each removed about 15% of the code. `trim` took 1 h 40 min in total and lean-strip 1 h 24 min. `trim` also has Lean check the original’s own proofs again, unless you use `--quick`.
 

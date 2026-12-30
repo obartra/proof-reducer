@@ -5,17 +5,18 @@
     "trim": {
       "project": {
         "description": "The folder of your Lake project, or a Git URL followed by @ and a commit hash.",
-        "required": true,
+        "required": false,
         "repeatable": false,
         "type": "string",
         "default": null,
         "requires": [],
         "conflicts": [],
+        "default_text": "the current folder",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
-        "required": true,
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.",
+        "required": false,
         "repeatable": true,
         "type": "string",
         "default": null,
@@ -24,15 +25,28 @@
         "value": "NAME",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
+      "--comparator": {
+        "description": "A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.",
+        "required": false,
+        "repeatable": true,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.10.1",
+        "value": "FILE",
+        "example": "proof-reducer trim ./project --target Namespace.main --out ./result --comparator ./project/comparator.json"
+      },
       "--out": {
         "description": "A new folder for the result. It must not exist yet.",
-        "required": true,
+        "required": false,
         "repeatable": false,
         "type": "path",
         "default": null,
         "requires": [],
         "conflicts": [],
         "value": "FOLDER",
+        "default_text": "<project>-trimmed next to the project",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--quiet": {
@@ -388,17 +402,18 @@
     "report": {
       "project": {
         "description": "The folder of your Lake project, or a Git URL followed by @ and a commit hash.",
-        "required": true,
+        "required": false,
         "repeatable": false,
         "type": "string",
         "default": null,
         "requires": [],
         "conflicts": [],
+        "default_text": "the current folder",
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
       },
       "--target": {
-        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. You can also give a Comparator file, such as comparator.json, to keep every result it lists.",
-        "required": true,
+        "description": "The full name of a theorem or definition to keep. Repeat it to keep more than one. Without it, the project’s Comparator file says what to keep.",
+        "required": false,
         "repeatable": true,
         "type": "string",
         "default": null,
@@ -406,6 +421,18 @@
         "conflicts": [],
         "value": "NAME",
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
+      },
+      "--comparator": {
+        "description": "A Comparator file. Every result that it lists is kept. You need this only if the project has more than one.",
+        "required": false,
+        "repeatable": true,
+        "type": "string",
+        "default": null,
+        "requires": [],
+        "conflicts": [],
+        "since": "0.10.1",
+        "value": "FILE",
+        "example": "proof-reducer report ./project --target Namespace.main --out ./result --comparator ./project/comparator.json"
       },
       "--out": {
         "description": "A new folder for the result. It must not exist yet.",

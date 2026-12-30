@@ -11,6 +11,7 @@
         "default": null,
         "requires": [],
         "conflicts": [],
+        "default_text": "the current folder",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--target": {
@@ -33,6 +34,7 @@
         "requires": [],
         "conflicts": [],
         "value": "FOLDER",
+        "default_text": "<project>-trimmed next to the project",
         "example": "proof-reducer trim ./project --target Namespace.main --out ./result"
       },
       "--quiet": {
@@ -394,6 +396,7 @@
         "default": null,
         "requires": [],
         "conflicts": [],
+        "default_text": "the current folder",
         "example": "proof-reducer report ./project --target Namespace.main --out ./result"
       },
       "--target": {

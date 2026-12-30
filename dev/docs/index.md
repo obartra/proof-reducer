@@ -8,9 +8,18 @@ Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob
 
 Only build a project you trust. Lake hooks can execute code on your machine. Check the [memory and disk requirements](https://obartra.github.io/proof-reducer/dev/verification/limits/) before starting.
 
-## Install in a virtual environment
+## Install
 
-Install [the development version](https://github.com/obartra/proof-reducer/tree/main). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), one command installs [the development version](https://github.com/obartra/proof-reducer/tree/main). If you don’t have a suitable Python, uv downloads one.
+
+```sh
+uv tool install git+https://github.com/obartra/proof-reducer@v0.10.0 &&
+proof-reducer --help
+```
+
+### Without uv
+
+Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&

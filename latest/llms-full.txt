@@ -71,9 +71,18 @@ Use macOS or Linux, [Python 3.11+](https://github.com/obartra/proof-reducer/blob
 
 Only build a project you trust. Lake hooks can execute code on your machine. Check the [memory and disk requirements](https://obartra.github.io/proof-reducer/latest/verification/limits/) before starting.
 
-## Install in a virtual environment
+## Install
 
-Install [v0.10.0](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0). Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), one command installs [v0.10.0](https://github.com/obartra/proof-reducer/releases/tag/v0.10.0). If you don’t have a suitable Python, uv downloads one.
+
+```sh
+uv tool install git+https://github.com/obartra/proof-reducer@v0.10.0 &&
+proof-reducer --help
+```
+
+### Without uv
+
+Choose a directory where `.venv` and `proof-reducer` don’t already exist. If installation succeeds, continue in the same shell.
 
 ```sh
 python3 -m venv .venv &&
@@ -148,13 +157,56 @@ Both lean-strip and `trim` read Comparator files. Choose based on where you want
 
 This is the closest tool to `trim`. It removes what a project’s main theorems don’t need, then has [Comparator](https://github.com/leanprover/comparator) check the result. Its authors ran it on [739 published results](https://github.com/eth-sri/lean-strip/blob/main/RESULTS.md). Comparator accepted 735, and the other 4 had nothing to remove. Overall it removed 36% of the code.
 
-It reads the theorems from a Comparator configuration and edits the project in place, with a backup. `trim` accepts `--target ./comparator.json` or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator.
+It reads the theorems from a Comparator configuration and edits the project in place, with a backup. `trim` accepts `--target ./comparator.json` or repeated theorem names. It writes a separate copy or patches. Reading the file doesn’t run Comparator. [How the options compare](https://obartra.github.io/proof-reducer/latest/docs/from-lean-strip/).
 
 We ran both once on eight published projects, on the same Mac. `trim` passed on all eight. lean-strip 1.1.8 passed on seven, and doesn’t support Lean 4.37.1 yet. On those seven, each removed about 15% of the code. `trim` took 1 h 40 min in total and lean-strip 1 h 24 min. `trim` also has Lean check the original’s own proofs again, unless you use `--quick`.
 
 ## Tools for unused code in general
 
 [#show_unused](https://leanprover-community.github.io/mathlib4_docs/Batteries/Tactic/ShowUnused.html) lists what the current file doesn’t use. [leaner](https://github.com/gmntl/leaner) looks through a whole project and can delete what it finds.
+
+
+Source: https://obartra.github.io/proof-reducer/latest/docs/from-lean-strip/index.md
+
+# Coming from lean-strip
+
+If your project works with lean-strip, `trim` can use the same Comparator file.
+
+## Run it
+
+Give it the project, its Comparator file and a new folder for the result.
+
+```sh
+proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed
+```
+
+## What’s different
+
+Your project stays as it is.  lean-strip edits it in place and keeps a backup. `trim` writes a separate project. To change your own, [get patches](https://obartra.github.io/proof-reducer/latest/docs/patches/) and add `--profile extract` to remove as much as possible.
+
+It checks more.  Both check that the result proves the same statements. `trim` also has Lean check the original’s own proofs again, so it can take longer. Use `--quick` to skip that part.
+
+The Lean versions differ.  Compare your `lean-toolchain` file with the [supported versions](https://obartra.github.io/proof-reducer/latest/reference/compatibility/).
+
+## Options
+
+| lean-strip | trim |
+| --- | --- |
+| `lean-strip` | `proof-reducer trim ./project --target ./project/comparator.json --out ./trimmed` |
+| `--comparator FILE` | `--target FILE` |
+| `--quiet` | The same |
+| `--jobs N` | The same. The default is one for each core with 4 GiB of memory. |
+| `--dry-run` | Not needed. `trim` never changes your project. For a list of what looks unused, use [report](https://obartra.github.io/proof-reducer/latest/reference/cli/report/). |
+| `--force` | Not needed. `trim` works on a copy, so uncommitted changes are safe. Only [patches](https://obartra.github.io/proof-reducer/latest/docs/patches/) need a clean commit. |
+| `--clean-certify` | Not needed. `trim` always builds the whole result. |
+| `--keep-work` | Not needed. The records stay in the `.proof-reducer` folder next to the result. |
+| `--timeout SECONDS` | `--max-seconds`, but it limits the whole run, not each command. |
+| `--memory SIZE` | `--memory-gib N`. The run stops if it needs more. It doesn’t need a container. |
+| `--container` | No equivalent. Only use projects you trust, or set up an isolated machine first. |
+| `--skip-comparator` | No equivalent. Lean always checks the result. `--quick` skips checking the original’s own proofs. |
+| `--graph-only`, `--retain-lean-only` | No equivalent. |
+
+[All the options of trim](https://obartra.github.io/proof-reducer/latest/reference/cli/trim/) · [Which tool to choose](https://obartra.github.io/proof-reducer/latest/docs/choose/)
 
 
 Source: https://obartra.github.io/proof-reducer/latest/docs/extract/index.md

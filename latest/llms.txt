@@ -16,6 +16,7 @@
 
 - [Quickstart](https://obartra.github.io/proof-reducer/latest/docs/index.md): Try trim on a theorem from Batteries. Then use it on your own project without changing your checkout.
 - [Choose a tool](https://obartra.github.io/proof-reducer/latest/docs/choose/index.md): Both lean-strip and trim read Comparator files. Choose based on where you want the changes and how you want to check them.
+- [Coming from lean-strip](https://obartra.github.io/proof-reducer/latest/docs/from-lean-strip/index.md): If your project works with lean-strip, trim can use the same Comparator file.
 - [Extract a proof](https://obartra.github.io/proof-reducer/latest/docs/extract/index.md): Choose every theorem you want to keep before you run the command. The tool also keeps what those theorems depend on.
 - [Split a large project](https://obartra.github.io/proof-reducer/latest/docs/large-projects/index.md): Some proofs need a lot of memory only because they import files they barely use. split cuts those imports before the first build.
 - [Find unused declarations](https://obartra.github.io/proof-reducer/latest/docs/review/index.md): Start with a report if you want to inspect candidates before changing any files.
