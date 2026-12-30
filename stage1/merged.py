@@ -547,7 +547,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
     dependencies = discover(root, root/plan['packages_dir'], mapping, runner,
                             setup=load(baseline/'identity.json').get('dependency_setup'))
     trials=[]; builds=None; inventory_expected=None
-    # Quick runs let Comparator judge the result when this version of Lean ships it.
+    # Quick runs compare two exports when this version of Lean ships the tools for it.
     comparator = pipeline.comparator_judges
     # Leave enough wall budget for the complete final stock gate and reporting.
     reserve = pipeline.reserved_seconds(baseline)
@@ -631,7 +631,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             return False
         else:
             if comparator:
-                # Comparator judges the finished result. It doesn't need our inventory.
+                # The exports of the finished result decide. They don't need our inventory.
                 row.update(passed=True, inventory_passed=None)
                 inventory_expected = expected
                 return True

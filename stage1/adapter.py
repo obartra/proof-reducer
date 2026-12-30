@@ -665,10 +665,13 @@ class Lean435:
                     quick_exports=self.quick_exports(root, statements))
 
     def quick_result(self, root, owners, versions, baseline, builds, original):
-        """Let Lean's Comparator judge the result against the original's statements.
+        """Judge the result against the original's statements.
 
-        It compares each statement and every definition it uses, rejects other
-        axioms, and has the kernel check all proofs in the export.
+        Each statement and every definition it uses must be the same, only the
+        standard axioms may appear, and a checker must accept every proof in the
+        result's export. nanoda, which ships with Lean, does that in much less
+        time than Lean's own kernel. If it doesn't accept the export for any
+        reason, or a statement differs, Lean's Comparator has the last word.
         """
         references = baseline["quick_exports"]
         statements = baseline["statements"]
@@ -677,20 +680,48 @@ class Lean435:
         mine = self.quick_exports(root, statements)
         if [r["names"] for r in references] != [r["names"] for r in mine]:
             raise ValueError("the original and the result export different target groups")
-        receipts = []
+        pairs = []
         for reference, result in zip(references, mine):
             challenge, solution = original / reference["path"], self.evidence / result["path"]
             if sha(challenge) != reference["sha256"]:
                 raise ValueError("the original's export changed")
+            pairs.append((challenge, solution, result))
+        gate = dict(passed=True, tier=QUICK, versions=versions, build=list(builds), kernel_replay=[], statements=statements,
+                    exact_statement_diff="pass", original_proofs_checked=False, quick_exports=mine)
+        try:
+            checked = [self.nanoda_accepts(root, *pair) for pair in pairs]
+            return dict(gate, axiom_audit="export of the result", nanoda=dict(status="pass", receipts=checked),
+                        comparator=dict(status="not run", reason="nanoda checked every proof in the result"))
+        except (CommandFailed, ValueError) as exc:
+            if isinstance(exc, CommandFailed) and exc.receipt["exit_code"] < 0:
+                raise
+            gate["nanoda"] = dict(status="not accepted", reason=str(exc))
+        receipts = []
+        for challenge, solution, result in pairs:
             config = self.new_path("comparator")
             module = result["modules"][0]
             atomic(config, dict(challenge_module=module, solution_module=module, theorem_names=result["names"],
                                 permitted_axioms=sorted(AXIOMS)))
             receipts.append(self.run(root, "comparator", "comparator", "--config", str(config), "--inadvisably-no-sandbox",
                                      "--challenge-from-export", str(challenge), "--solution-from-export", str(solution)))
-        return dict(passed=True, tier=QUICK, versions=versions, build=list(builds), kernel_replay=[],
-                    statements=statements, axiom_audit="Comparator", exact_statement_diff="pass", original_proofs_checked=False,
-                    comparator=dict(status="pass", receipts=receipts, sandbox=False), quick_exports=mine)
+        return dict(gate, axiom_audit="Comparator", comparator=dict(status="pass", receipts=receipts, sandbox=False))
+
+    def nanoda_accepts(self, root, challenge, solution, result):
+        """Compare the statements in two exports while nanoda checks every proof in the second."""
+        from .export_statements import compare
+        config = self.new_path("nanoda")
+        atomic(config, dict(use_stdin=False, export_file_path=str(solution), permitted_axioms=sorted(AXIOMS),
+                            unpermitted_axiom_hard_error=True, num_threads=max(1, min(getattr(self, "kernel_max_workers", 1), os.cpu_count() or 1)),
+                            nat_extension=True, string_extension=True, print_success_message=True))
+        receipt, statements = together(
+            lambda: self.run(root, "nanoda", "env", "nanoda_bin", str(config)),
+            lambda: compare(challenge, solution, result["names"], AXIOMS, COMPARATOR_PRIMITIVES))
+        if not re.search(r"^Checked \d+ declarations with no typechecker errors", (self.evidence / receipt["log"]).read_text(errors="replace"), re.M):
+            raise ValueError("nanoda didn't say that it accepts the result")
+        # Both have to read the same bytes.
+        if sha(solution) != result["sha256"]:
+            raise ValueError("the result's export changed while it was checked")
+        return dict(receipt, statements=statements, export_sha256=result["sha256"], config_sha256=sha(config))
 
     def kernel_replay(self, root, owners, modules):
         exports, replays = {}, []

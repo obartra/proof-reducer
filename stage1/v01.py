@@ -1236,7 +1236,7 @@ class Pipeline:
         from .dependency_audit import POLICY
         final_gate=json_read(emitted/'gate.json')
         quick=getattr(self.args,'quick',False)
-        judged=final_gate.get('comparator',{}).get('status')=='pass' if final_gate.get('tier')=='quick' else (
+        judged='pass' in (final_gate.get(c,{}).get('status') for c in ('comparator','nanoda')) if final_gate.get('tier')=='quick' else (
             final_gate.get('gate_policy')==POLICY and final_gate.get('dependency_identity',{}).get('passed'))
         if not judged or final_gate.get('tier')=='quick' and not quick:
             raise ValueError('Emitted result lacks the current dependency identity gate; no old receipt upgrade')
@@ -1363,7 +1363,7 @@ class Pipeline:
                              'wall_seconds':record['wall_seconds'],'gate_tier':gate['tier'],
                              'gate_path':str(path/'gate.json'),
                              'gate_sha256':sha(path/'gate.json'),
-                             'gate_results':{key:gate.get(key) for key in ('passed','tier','exact_statement_diff','comparator')},
+                             'gate_results':{key:gate.get(key) for key in ('passed','tier','exact_statement_diff','comparator','nanoda') if key in gate or key!='nanoda'},
                              'mandatory_receipts':{'build':len(gate.get('build',[])),
                                                    'stock_kernel_replay':len(gate.get('kernel_replay',[])),
                                                    'axiom_audit':gate.get('axiom_audit')},

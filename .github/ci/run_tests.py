@@ -33,6 +33,7 @@ NATIVE = [
     "stage1.test_empty_files.NativeEmptyFileTests",
     "stage1.test_quick.NativeQuickTests",
     "stage1.test_hidden_uses.NativeHiddenUsesTests",
+    "stage1.test_export_statements.NativeNanodaTests",
     "stage1.test_dependency_audit.NativeDependencyIdentityTests",
 ]
 # The full-tier invocation has always discovered these kernel-only cases.

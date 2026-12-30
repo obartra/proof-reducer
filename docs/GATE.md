@@ -72,7 +72,18 @@ Full tier additionally uses the independent Comparator with a configured trusted
 
 ## Quick runs
 
-`trim --quick` uses a smaller gate, recorded as tier `quick`. On Lean 4.35 and later, Lean's own Comparator reads an export of the original and one of the result. It checks that every target states the same thing, that every definition the statements use is unchanged, and that only `propext`, `Classical.choice` and `Quot.sound` are used. The kernel then checks every proof in the result's export. The original's proofs aren't checked, and removed or renamed helpers aren't listed. A target that is a definition, and any project on Lean 4.34 or earlier, gets the full comparison of the result instead. A quick run can't stand in for a checked original with `--baseline-from`.
+`trim --quick` uses a smaller gate, recorded as tier `quick`. On Lean 4.35 and later, it reads an export of the original and one of the result. It checks that every target states the same thing, that every definition the statements use is unchanged, and that only `propext`, `Classical.choice` and `Quot.sound` are used. [nanoda](https://github.com/ammkrn/nanoda_lib), an independent checker that ships with Lean, then checks every proof in the result's export. Lean's own kernel already checked the project's proofs when it built the result. If a statement differs, or nanoda doesn't accept the export for any reason, Lean's Comparator decides instead, with Lean's own kernel. The gate records which one it was. The original's proofs aren't checked, and removed or renamed helpers aren't listed. A target that is a definition, and any project on Lean 4.34 or earlier, gets the full comparison of the result instead. A quick run can't stand in for a checked original with `--baseline-from`.
+
+### Check a quick result with Lean's own kernel
+
+If the project has a Comparator file, run Lean's Comparator in the result. It builds the result and the challenge again, compares them, and has Lean's own kernel check every proof:
+
+```sh
+cd trimmed
+lake comparator --config comparator.json
+```
+
+It needs Lean 4.35 or later, and Linux with Bubblewrap for its sandbox. On macOS, add `--inadvisably-no-sandbox`, but only for a project that you trust. Without a Comparator file, run `trim` again without `--quick`.
 
 ## Stock replay scope by Lean version
 

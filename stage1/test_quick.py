@@ -47,10 +47,24 @@ class NativeQuickTests(unittest.TestCase):
         if replays_fresh(result['versions']['pin']):
             self.assertTrue(result['kernel_replay'] and result['dependency_identity']['passed'])
         else:
-            self.assertEqual((result['tier'], result['comparator']['status'], len(result['comparator']['receipts'])), ('quick', 'pass', 1))
+            self.assertEqual((result['tier'], result['nanoda']['status'], result['comparator']['status']), ('quick', 'pass', 'not run'))
+            self.assertEqual(result['nanoda']['receipts'][0]['statements']['targets'], ['left', 'right'])
         # A full run can't build on an original that nobody checked.
         baseline = json.loads((self.root/'quick.proof-reducer/checkpoint.json').read_text())['passes']['baseline']['path']
         self.assertIn("didn't check this original project", self.trim('full', '--baseline-from', baseline, code=1))
+
+    def test_comparator_decides_if_nanoda_does_not_accept(self):
+        from .adapter import replays_fresh
+        # nanoda cannot read the result here. Lean's Comparator still accepts it.
+        code = ('import runpy, sys\nfrom stage1 import adapter\nreal = adapter.atomic\n'
+                'adapter.atomic = lambda p, d: real(p, dict(d, export_file_path="/missing") if "export_file_path" in d else d)\n'
+                f'sys.argv = ["trim", *sys.argv[1:]]\nrunpy.run_module({V01!r}, run_name="__main__")')
+        run = subprocess.run([sys.executable, '-B', '-c', code, 'trim', str(self.source), '--target', 'left', '--quick', '--out', str(self.root/'second'),
+                              '--jobs', '1', '--memory-gib', '6', '--max-seconds', '1500'], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        result = self.gate('second', 'merged-candidate')
+        if not replays_fresh(result['versions']['pin']):
+            self.assertEqual((result['nanoda']['status'], result['comparator']['status']), ('not accepted', 'pass'))
 
     def test_a_definition_target_keeps_the_full_comparison(self):
         self.trim('definition', '--quick', targets=('f', 'left'))
