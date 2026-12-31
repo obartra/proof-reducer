@@ -46,11 +46,12 @@ class NativeQuickTests(unittest.TestCase):
         self.assertIn('quick run', (self.root/'quick/report.md').read_text())
         if replays_fresh(result['versions']['pin']):
             self.assertTrue(result['kernel_replay'] and result['dependency_identity']['passed'])
-            # Lean checks the project's own modules, and the report names what it only trusted.
+            # Lean checks the project's own modules. A public run checked the ones that it imports.
             self.assertEqual(result['tier'], 'quick')
             self.assertFalse([r for r in result['kernel_replay'] if '--fresh' in r['replay']['argv']])
-            self.assertTrue(result['dependencies']['modules'])
-            self.assertIn('trusted the compiled files', (self.root/'quick/report.md').read_text())
+            self.assertGreater(result['dependencies']['modules'], 0)
+            self.assertEqual((result['dependencies']['checked'], result['dependencies']['trusted']), (result['dependencies']['modules'], {}))
+            self.assertIn('All of them match the files that Lean checked', (self.root/'quick/report.md').read_text())
             self.trim('recheck', '--quick', '--recheck-dependencies')
             again = self.gate('recheck', 'merged-candidate')
             self.assertIsNone(again.get('dependencies'))

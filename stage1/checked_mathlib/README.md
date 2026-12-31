@@ -4,6 +4,20 @@ Each file here lists every module of a Mathlib release and the modules that it i
 
 `trim --quick` uses these lists on Lean 4.34 and earlier. It compares the Mathlib files in your project with them, and the report says how many match. A file with another hash is trusted as it is, like in any Lean build. The default `trim` doesn't use these lists: it checks everything on your own computer. On Lean 4.35 and later, `--quick` checks the parts of Mathlib that your results need, so there are no lists for those versions.
 
+| Mathlib | Modules | Main check | Run |
+| --- | ---: | ---: | --- |
+| v4.32.0 | 10,920 | 23 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.33.0-rc1 | 10,977 | 28 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.33.0-rc2 | 11,015 | 21 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.33.0 | 11,024 | 26 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.33.1 | 11,024 | 26 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.34.0-rc1 | 11,059 | 23 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.34.0-rc2 | 11,115 | 32 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.34.0 | 11,276 | 33 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+| v4.34.1 | 11,276 | 26 minutes | [log](https://github.com/obartra/proof-reducer/actions/runs/52989165024) |
+
+Projects can import modules that aren't on a list, for example from another package. The report names those packages.
+
 ## Check a list yourself
 
 GitHub signed each file, with the workflow and commit that made it:
