@@ -56,19 +56,37 @@ class NativeQuickTests(unittest.TestCase):
     def test_comparator_decides_if_nanoda_does_not_accept(self):
         from .adapter import replays_fresh
         # nanoda cannot read the result here. Lean's Comparator still accepts it.
-        code = ('import runpy, sys\nfrom stage1 import adapter\nreal = adapter.atomic\n'
-                'adapter.atomic = lambda p, d: real(p, dict(d, export_file_path="/missing") if "export_file_path" in d else d)\n'
-                f'sys.argv = ["trim", *sys.argv[1:]]\nrunpy.run_module({V01!r}, run_name="__main__")')
-        run = subprocess.run([sys.executable, '-B', '-c', code, 'trim', str(self.source), '--target', 'left', '--quick', '--out', str(self.root/'second'),
-                              '--jobs', '1', '--memory-gib', '6', '--max-seconds', '1500'], capture_output=True, text=True)
-        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        unreadable = ('real = adapter.atomic\n'
+                      'adapter.atomic = lambda p, d: real(p, dict(d, export_file_path="/missing") if "export_file_path" in d else d)\n')
+        self.patched('second', unreadable, 'left')
         result = self.gate('second', 'merged-candidate')
         if not replays_fresh(result['versions']['pin']):
             self.assertEqual((result['nanoda']['status'], result['comparator']['status']), ('not accepted', 'pass'))
+            # Comparator ignores the value of a definition, so Lean's own kernel is next there.
+            self.patched('third', unreadable, 'f', 'left')
+            result = self.gate('third', 'merged-candidate')
+            self.assertEqual((result['nanoda']['status'], result['comparator']['status']), ('not accepted', 'not run'))
+            self.assertEqual(result['kernel_replay'][0]['targets'], ['f', 'left'])
+            report = json.loads((self.root/'third/report.json').read_text())
+            self.assertEqual(report['gate_tier'], 'quick')
 
-    def test_a_definition_target_keeps_the_full_comparison(self):
+    def patched(self, name, patch, *targets):
+        code = f'import runpy, sys\nfrom stage1 import adapter, export_statements\n{patch}runpy.run_module({V01!r}, run_name="__main__")'
+        run = subprocess.run([sys.executable, '-B', '-c', code, 'trim', str(self.source), *[a for t in targets for a in ('--target', t)], '--quick',
+                              '--out', str(self.root/name), '--jobs', '1', '--memory-gib', '6', '--max-seconds', '1500'], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_a_definition_target_has_to_keep_its_value(self):
+        from .adapter import replays_fresh
         self.trim('definition', '--quick', targets=('f', 'left'))
         result = self.gate('definition', 'merged-candidate')
+        fresh = replays_fresh(result['versions']['pin'])
+        if not fresh:
+            self.assertEqual((result['tier'], result['nanoda']['status']), ('quick', 'pass'))
+            self.assertEqual(result['nanoda']['receipts'][0]['statements']['targets'], ['f', 'left'])
+        # The full comparison decides if the two exports look different.
+        self.patched('full', 'def differ(*_):\n    raise export_statements.StatementsDiffer("differ")\nexport_statements.compare = differ\n', 'f', 'left')
+        result = self.gate('full', 'merged-candidate')
         self.assertEqual(result['tier'], 'kernel')
         self.assertTrue(result['dependency_identity']['passed'] and result['kernel_replay'])
 
@@ -80,7 +98,7 @@ class NativeQuickTests(unittest.TestCase):
                                                    definition_names=['f'], permitted_axioms=[]))}.items():
             (self.source/path).write_text(text)
         self.assertIn('Keeping the 2 results in comparator.json', self.trim('both', '--quick', targets=()))
-        self.assertTrue(self.gate('both', 'merged-candidate')['dependency_identity']['passed'])
+        self.assertTrue(self.gate('both', 'merged-candidate')['passed'])
         self.assertNotIn('unused', (self.root/'both/App/Base.lean').read_text())
         self.assertIn('sorry', (self.root/'both/Challenge.lean').read_text())
 

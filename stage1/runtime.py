@@ -424,7 +424,7 @@ class Runner:
         if "export" in step:
             return self.space_estimates.get("export", 64*1024*1024 if FIXTURE_SPACE else 5_500_000_000), "bounded proof export growth"
         if step in {'comparator','comparator-434'}:
-            return 2*self.space_estimates.get('export',64*1024*1024 if FIXTURE_SPACE else 5_500_000_000), 'two internal Comparator exports'
+            return self.space_estimates.get('comparator',2*self.space_estimates.get('export',64*1024*1024 if FIXTURE_SPACE else 5_500_000_000)), 'two internal Comparator exports'
         return None
 
     def check(self, cwd):

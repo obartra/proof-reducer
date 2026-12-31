@@ -908,7 +908,7 @@ class Pipeline:
         if quick:
             gate = adapter.quick_original(root, owners, versions, builds, index)
             if gate['quick_exports'] is None:
-                # Comparator can't judge these targets. Our own comparison lists every module, so include the challenges.
+                # This version of Lean can't judge the exports. Our own comparison lists every module, so include the challenges.
                 for challenge in sorted(challenges.intersection(paths)):
                     adapter.run(root, 'challenge-build', 'build', '+'+challenge)
                     index.extend(adapter.index(root, [challenge]))
@@ -1236,7 +1236,7 @@ class Pipeline:
         from .dependency_audit import POLICY
         final_gate=json_read(emitted/'gate.json')
         quick=getattr(self.args,'quick',False)
-        judged='pass' in (final_gate.get(c,{}).get('status') for c in ('comparator','nanoda')) if final_gate.get('tier')=='quick' else (
+        judged=bool(final_gate.get('kernel_replay')) or 'pass' in (final_gate.get(c,{}).get('status') for c in ('comparator','nanoda')) if final_gate.get('tier')=='quick' else (
             final_gate.get('gate_policy')==POLICY and final_gate.get('dependency_identity',{}).get('passed'))
         if not judged or final_gate.get('tier')=='quick' and not quick:
             raise ValueError('Emitted result lacks the current dependency identity gate; no old receipt upgrade')

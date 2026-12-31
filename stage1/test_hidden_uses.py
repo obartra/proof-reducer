@@ -103,3 +103,5 @@ class NativeHiddenUsesTests(unittest.TestCase):
         passes = root/'out.proof-reducer/passes'
         trials = json.loads(next(passes.glob('merged-candidate-*/source-build-trials.json')).read_text())
         self.assertEqual([t['passed'] for t in trials], [False, True])
+        recovery = json.loads(next(passes.glob('merged-candidate-*/batch-recovery.json')).read_text())
+        self.assertEqual({k: recovery['optional'][k] for k in ('tried', 'builds', 'removed')}, dict(tried=12, builds=2, removed=11))

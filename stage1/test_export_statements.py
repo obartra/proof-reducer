@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from .export_statements import compare
+from .export_statements import StatementsDiffer, compare
 
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -41,6 +41,28 @@ class ExportStatements(unittest.TestCase):
         for name, result in dict(statement=lines(target_type=5), definition=lines(body=6)).items():
             with self.subTest(name), self.assertRaisesRegex(ValueError, "differ in"):
                 self.check(result)
+
+    def test_a_definition_target_includes_its_value(self):
+        with tempfile.TemporaryDirectory() as folder:
+            before, same, other = (Path(folder)/n for n in ("before", "same", "other"))
+            before.write_text(lines()); same.write_text(lines(extra=2)); other.write_text(lines(body=6))
+            self.assertTrue(compare(before, same, ["f"], AXIOMS)["passed"])
+            with self.assertRaises(StatementsDiffer):
+                compare(before, other, ["f"], AXIOMS)
+
+    def test_a_generated_proof_can_get_another_number(self):
+        def text(number, says=5, kind="thm"):
+            proof = dict(name=9, type=says, value=8, levelParams=[], all=[9])
+            if kind == "def":
+                proof.update(hints="abbrev", safety="safe")
+            rows = [json.loads(r) for r in lines().splitlines()]
+            rows[-1:-1] = [{"in": 9, "str": dict(pre=1, str=f"_proof_{number}")}, {kind: proof}, {"const": dict(name=9, us=[]), "ie": 10}]
+            rows[-1]["thm"]["type"] = 10
+            return "\n".join(json.dumps(r, separators=(",", ":")) for r in rows) + "\n"
+        self.check(text(3), text(1))
+        for name, result in dict(statement=text(3, says=6), definition=text(3, kind="def")).items():
+            with self.subTest(name), self.assertRaises(StatementsDiffer):
+                self.check(result, text(1))
 
     def test_only_the_standard_axioms(self):
         self.check(lines(axiom=dict(pre=50, str="choice")))

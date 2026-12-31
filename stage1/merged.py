@@ -733,7 +733,8 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
         accepted, tried = try_optional(mapping['commands'], optional, accepted, normalize, trials, attempt,
             seconds=max(300., .1*baseline_seconds), gate_seconds=max(reserve, baseline_seconds), runner=runner,
             graph=import_graph(index, plan['paths']), used=used)
-        batch_stats['optional'] = tried
+        # The search after a head start only confirms it. Count the builds that found it.
+        batch_stats['optional'] = tried if head_start is None else dict(tried, builds=len(trials))
     validate_selection(mapping, accepted, only, cuts)
     cuts, selected, import_edits = edits_with_files(accepted)
     all_edits=[*cuts,*selected]
@@ -784,6 +785,16 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
     if hasattr(pipeline,'progress'):
         pipeline.progress('Checking the trimmed project with Lean')
     if comparator:
+        from .export_statements import StatementsDiffer
+        owners=dict(plan['owners'])
+        try:
+            gate=adapter.quick_result(candidate,owners,trusted['versions'],trusted,builds,(baseline/'evidence').resolve())
+        except StatementsDiffer as exc:
+            # Lean can rename more than its generated proofs. The full comparison knows how to read that.
+            pipeline.progress('Comparing the whole trimmed project with the original')
+            atomic(out/'export-comparison.json',dict(passed=False,reason=str(exc)))
+            comparator=False
+    if comparator:
         gone={e.module for e in cuts}
         keys={(e.module,k) for e in selected for k in e.keys}
         # Planned counts. A quick run doesn't list the result's compiled declarations again.
@@ -793,8 +804,6 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
         actual=[dict(r,imports=through(r['imports']),declarations=[d for d in r['declarations'] if (r['module'],tuple(d['key'])) not in keys])
                 for r in before if r['module'] not in gone]
         audit=dict(generated_changes=[],not_run='quick run')
-        owners=dict(plan['owners'])
-        gate=adapter.quick_result(candidate,owners,trusted['versions'],trusted,builds,(baseline/'evidence').resolve())
     else:
         actual=listed(current)
         if import_batch is not None:verify_batch(import_batch,actual)
