@@ -24,6 +24,8 @@ def main(version):
         evidence.mkdir()
         (project / "lean-toolchain").write_text(f"leanprover/lean4:v{version}\n")
         (project / "lakefile.toml").write_text('name = "Helpers"\n')
+        # Every Lake command writes this file if it's missing, and four start at the same time.
+        (project / "lake-manifest.json").write_text('{"version": "1.1.0", "packagesDir": ".lake/packages", "packages": [], "name": "Helpers", "lakeDir": ".lake"}\n')
         adapter = adapter_for(project, Runner(evidence, 600), None, [], "kernel")
 
         def compile_one(helper):

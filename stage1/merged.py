@@ -705,7 +705,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
         accepted, settled = put_back_used(everything, normalize, trials, lambda ids: refine_with_budget(
             runner, trials, gate, bool(getattr(pipeline.args,'trim_imports',False)), lambda: attempt(ids, optional=True)), used)
         checked = {i for t in trials for i in t.get('certain', ())}
-        reasons = {i: 'Lean keeps a hidden declaration for it' if i in checked else 'a proof uses it without naming it'
+        reasons = {i: 'Lean keeps a hidden declaration for it' if i in checked else 'a proof or other code that was put back needs it'
                    for i in universe - accepted}
         if not settled:
             accepted = normalize(accepted & universe)
