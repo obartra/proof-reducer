@@ -1,21 +1,26 @@
 # Changelog
 
-## Unreleased
+## 0.10.2
 
-- `trim --quick` takes much less time for its last check on Lean 4.35 and later. It compares the statements itself, and has nanoda check every proof. nanoda is an independent checker that ships with Lean. If it doesn't accept the result, Lean's own checker decides. The default run hasn't changed.
+**Faster**
+
+- `trim` needs far fewer builds. If a build fails, `trim` asks Lean what the failing proofs used and puts back only that. On a project with 160,000 lines, 4 builds do what used to take 30.
+- `trim --quick` takes much less time for its last check on Lean 4.35 and later. It compares the statements itself, and has nanoda check every proof. nanoda is an independent checker that ships with Lean. If it doesn't accept the result, Lean's own checker decides.
 - On Lean 4.34 and earlier, `trim --quick` no longer checks Mathlib again, which could take 15 minutes. It compares your Mathlib files with a [published list](stage1/checked_mathlib/README.md) instead. A public run checked every proof in those Mathlib releases. The report says how many files match, and which packages it only trusted. Add `--recheck-dependencies` to check them on your computer.
 - `trim --quick` is also faster if you keep a definition. It used to take longer than the default run on some small projects.
-- `trim` asks for less free disk space before it runs Comparator. It could stop after a long run, even though there was enough.
-- `trim --quick` failed with "candidate compiled inventory has unexpected modules" if a Comparator file lists definitions as well as theorems.
 - On Lean 4.35 and later, the comparison of the result with the original could wait for Lean's own check of the result. They run at the same time again if there is enough memory. This broke in 0.10.0.
-- `trim` needs far fewer builds to remove lemmas that a proof can use without naming them, such as `@[simp]` lemmas proved by `rfl`. If a build fails without them, `trim` asks Lean which ones the failing proofs used and puts back only those. On a project with 32,000 lines, two builds do what used to take eight.
-- `trim` now asks Lean the same question about every removal, and compares full names. On a project with 160,000 lines, 4 builds do what used to take 30.
-- The default run removes more. If its check misses a hidden helper that Lean made, `trim` asks Lean which proof made it and puts back only that one. It used to put back everything that it had removed from that file.
-- The full check accepts that a hidden helper of a definition disappears or moves, if Lean confirms that only proofs refer to it. An example is `List.lookup.eq_def`, which Lean stores when a proof unfolds `List.lookup`. `trim` used to keep such proofs only to keep their helpers. On two large test projects, the default run and `--quick` now give the same source files. See [Gate policy](docs/GATE.md).
+
+**Removes more**
+
+- The default run now removes as much as `--quick`. On two large test projects, both give the same source files. Lean stores hidden helpers when it checks a proof, such as `List.lookup.eq_def` when a proof unfolds `List.lookup`. `trim` used to keep proofs only to keep their helpers. The check now accepts that a helper disappears or moves, if Lean confirms that only proofs refer to it. See [Gate policy](docs/GATE.md).
+
+**Fixed**
+
 - `trim` works if a target needs a definition with `unreachable!`, `panic!` or `assert!`. Lean stores the line number of these in the definition, so it changed whenever `trim` removed something above it, and the check rejected the result. `trim` now leaves blank lines there.
 - With a Comparator file, `trim` starts from the module that the file names. If another module declared the same names, it used to load both and stop.
-- `trim` failed with "unknown constant" if it removed a module `A.B`, kept `A`, and something `A.B` used was gone. Lean's checker also reads leftover compiled files below `A`, so `trim` now deletes them first.
-- `trim --quick` no longer needs Comparator if only the hidden number of a variable that nobody named has changed.
+- `trim` failed with "unknown constant" if it removed a module `A.B`, kept `A`, and something `A.B` used was gone.
+- `trim --quick` failed with "candidate compiled inventory has unexpected modules" if a Comparator file lists definitions as well as theorems.
+- `trim` could stop after a long run because it asked for more free disk space than Comparator needs.
 - `trim --emit-patches` works on a project whose plain `lake build` already fails. It builds every module by name instead and says so in the patch summary ([#76](https://github.com/obartra/proof-reducer/issues/76)).
 - The last line of `trim` no longer counts the file that it adds to the result. It could say "Nothing to remove" after removing one line.
 - If results come from two files that declare the same name, the error says which files and which name. It used to say that the project had failed Lean's checks.

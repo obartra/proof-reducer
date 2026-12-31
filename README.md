@@ -48,7 +48,7 @@ On macOS or Linux, use Python 3.11+, Git, curl and tar with zstd support. Check 
 With [uv](https://docs.astral.sh/uv/getting-started/installation/), which also gets Python if you need it:
 
 ```sh
-uv tool install git+https://github.com/obartra/proof-reducer@v0.10.1
+uv tool install git+https://github.com/obartra/proof-reducer@v0.10.2
 ```
 
 <details>
@@ -57,7 +57,7 @@ uv tool install git+https://github.com/obartra/proof-reducer@v0.10.1
 ```sh
 python3 -m venv .venv &&
 . .venv/bin/activate &&
-git clone --depth 1 --branch v0.10.1 https://github.com/obartra/proof-reducer.git &&
+git clone --depth 1 --branch v0.10.2 https://github.com/obartra/proof-reducer.git &&
 python3 -m pip install ./proof-reducer &&
 proof-reducer --help
 ```
