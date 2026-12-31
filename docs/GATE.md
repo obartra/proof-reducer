@@ -10,7 +10,7 @@ for old results.
 
 A successful `trim` or fully patched input must build, replay in the stock kernel, pass the allowed-axiom audit and retain exactly the baseline's elaborated target statements. The command reports kernel tier. Build alone, a static report or an intermediate candidate does not meet this gate.
 
-The baseline binds source commit and source hashes, compiler identity, dependency pins, target names and statement types. The adapter checks the official compiler commit. Source inventories require the planned authored-command changes exactly; unknown compiled records must also match exactly. Compiler-generated non-source families are mapped to source owners, and every appearance, disappearance or owner change is recorded in provenance. A source declaration named like a generated helper is not exempt.
+The baseline binds source commit and source hashes, compiler identity, dependency pins, target names and statement types. The adapter checks the official compiler commit. Source inventories require the planned authored-command changes exactly; unknown compiled records must also match exactly, except for the hidden helpers described below. Compiler-generated non-source families are mapped to source owners, and every appearance, disappearance or owner change is recorded in provenance. A source declaration named like a generated helper is not exempt.
 
 With `--lake-update`, the baseline also binds local dependency changes. The tool
 runs `lake update` in its private copy, so the project's update hook can patch
@@ -40,7 +40,27 @@ a splitter while its definition stays, or move it to the next module that needs
 one. The gate accepts this only when Lean confirms that nothing but the bodies
 of theorems refers to the splitter. It checks every downstream module, in the
 original project for a removed splitter and in the result for a new one. A
-target's proof may then lose a splitter that it used indirectly.
+target's proof may then lose a splitter that it used indirectly. The same rule
+covers the definitions that belong to a matcher's equations.
+
+A proof can also make Lean store other hidden helpers for a definition, here or
+in another package. For example, unfolding `List.lookup` stores `List.lookup.eq_def` in the module
+that did it. Such a helper can disappear with the proof, or move to the next
+module that needs it. The gate accepts this only if all of these hold:
+
+- Every part of the name after the definition is one that Lean generates.
+- The project's source doesn't declare the name.
+- Lean finds the definition that the helper belongs to.
+- Lean confirms that nothing but the bodies of theorems refers to the helper. It
+  checks the original project for a removed helper, and the result for a new one.
+- A helper that another module could also hold is a theorem that Lean checked as
+  a proposition, or it is gone from the whole result.
+
+If a dependency has a copy of the same theorem, the certificate alone covers the
+project's copy, because the audit doesn't hash dependencies.
+
+`trim` asks the same questions right after a build. If the answer is no, it puts
+back the proof that made the helper. The gate then checks again on its own.
 
 A dependency module can hold its own copy of the same theorem. Importing several
 modules together can then report the dependency as owner, before or after the

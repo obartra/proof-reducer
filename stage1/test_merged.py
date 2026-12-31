@@ -1259,6 +1259,41 @@ class NativeMergedTests(unittest.TestCase):
                                         if e['authority'].startswith('private matcher splitter')),
                                  [(m, k, ['_private', *m.split('.'), 0, 'word', 'match_1', 'splitter']) for m, k in changes])
 
+    def test_helpers_of_another_package_can_go_with_the_proof_that_made_them(self):
+        # Unfolding `List.lookup` stores its equations and a splitter in this project.
+        # `List.lookup` comes with Lean. Nothing else here needs them, except for `leak`.
+        proof = ' (l : List (Nat × Nat)) : l.lookup 1 = l.lookup 1 := by\n  unfold List.lookup\n  split <;> rfl\n'
+        for leak in (False, True):
+            with self.subTest(leak=leak):
+                root, source = self.splitter_fixture('', 'public theorem target : word [2] 3 = 5 := rfl\n')
+                (source/'App/Defs.lean').write_text(
+                    'public def word : List Nat → Nat → Nat\n  | [], _ => 1\n  | a :: _, n => a + n\n'
+                    .replace('public ', '') + 'theorem unused' + proof + 'theorem other : True := trivial\n')
+                (source/'App/Main.lean').write_text('import App.Defs\n' + (
+                    'def leak := PLift.up @List.lookup.eq_def\ntheorem target : leak = leak ∧ word [2] 3 = 5 := ⟨rfl, rfl⟩\n'
+                    if leak else 'theorem target : word [2] 3 = 5 := rfl\n'))
+                (source/'App.lean').write_text('import App.Main\n')
+                out = root/'out'
+                run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target','--jobs','1',
+                                      '--memory-gib','8','--out',str(out)], capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+                text = (out/'App/Defs.lean').read_text()
+                self.assertNotIn('other', text)
+                ck = json.loads((root/'out.proof-reducer/checkpoint.json').read_text())
+                gate = json.loads((Path(ck['passes']['merged-candidate']['path'])/'gate.json').read_text())
+                changes = [e for e in gate['dependency_identity']['auxiliary_changes']['events']
+                           if e['authority'].startswith('hidden helper of a definition')]
+                self.assertEqual(('unused' in text, bool(changes)), (leak, not leak), changes)
+                if not leak:
+                    # Both modes have to give the same files.
+                    quick = root/'quick'
+                    run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target','--jobs','1',
+                                          '--quick','--memory-gib','8','--out',str(quick)], capture_output=True, text=True)
+                    self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+                    files = lambda folder: {p.relative_to(folder): p.read_text() for p in folder.rglob('*.lean')
+                                            if '.lake' not in p.relative_to(folder).parts}
+                    self.assertEqual(files(quick), files(out))
+
     def test_lean_reports_a_definition_that_uses_a_private_splitter(self):
         lemma = ('theorem lemma (l : List Nat) (n : Nat) : word l n = word l n := by\n'
                  '  unfold word\n  split <;> rfl\n')
@@ -1280,6 +1315,49 @@ class NativeMergedTests(unittest.TestCase):
                             if 'removed_owner_certificate' in row)
                 self.assertEqual(cert['splitter_references'], expected)
                 self.assertEqual([w['key'] for w in cert['splitters']], [key])
+
+    def test_lean_checks_a_hidden_helper(self):
+        # This asks the final audit directly, without the earlier look at the build.
+        root, source = self.splitter_fixture('', '')
+        (source/'App/Defs.lean').write_text(
+            'theorem lemma (l : List (Nat × Nat)) : l.lookup 1 = l.lookup 1 := by\n  unfold List.lookup\n  split <;> rfl\n'
+            'theorem Made.up.eq_1 : True := trivial\n')
+        (source/'App/Main.lean').write_text('import App.Defs\ntheorem target : True := trivial\n')
+        (source/'App.lean').write_text('import App.Main\n')
+        modules = ['App', 'App.Defs', 'App.Main']
+        eq_def = ['List', 'lookup', 'eq_def']
+        def ask(name, key, parent, module='App.Defs', **extra):
+            subprocess.run(['lake','build'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+            request, output = root/(name+'.json'), root/(name+'.jsonl')
+            request.write_text(json.dumps(dict(
+                root_modules=modules, modules=modules, targets=['target'], required_keys=[], inspect_keys=[], value_keys=[],
+                removed_owner_checks=[], planned_removed_keys=[], **{'hidden_checks': [dict(key=key, source_key=parent, module=module)], **extra})))
+            run = subprocess.run(['lake','env','lean','--run',str(Path(__file__).with_name('DependencyAudit.lean')),
+                                  str(request),str(output)], cwd=source, capture_output=True, text=True)
+            return run, output
+        def certificate(result):
+            run, output = result
+            self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+            return next(row['removed_owner_certificate'] for row in map(json.loads, output.read_text().splitlines())
+                        if 'removed_owner_certificate' in row)
+        cert = certificate(ask('good', eq_def, ['List', 'lookup']))
+        self.assertEqual((cert['splitter_references'], [w['key'] for w in cert['hidden_helpers']]), ([], [eq_def]))
+        for name, args, message in [
+                ('nowhere', (['Made', 'up', 'eq_1'], ['Made', 'up']), 'no definition for hidden helper'),
+                ('parent', (eq_def, ['Array']), 'invalid hidden helper'),
+                ('module', (eq_def, ['List', 'lookup'], 'App.Main'), 'does not hold')]:
+            with self.subTest(name=name):
+                run, _ = ask(name, *args)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(message, run.stdout+run.stderr)
+        with (source/'App/Main.lean').open('a') as stream:
+            stream.write('def leak := PLift.up @List.lookup.eq_def\n')
+        cert = certificate(ask('leak', eq_def, ['List', 'lookup']))
+        self.assertEqual(cert['splitter_references'], [dict(kept=['leak'], helper=eq_def)])
+        early = [dict(key=k, source_key=k[:2], module='App.Defs', hidden=True) for k in (eq_def, ['Made', 'up', 'eq_1'])]
+        run, output = ask('early', eq_def, ['List', 'lookup'], unsupported_checks=early)
+        self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+        self.assertEqual(sorted(json.loads(output.read_text())['unsupported']), [eq_def, ['Made', 'up', 'eq_1']])
 
     def test_equation_lemmas_of_a_dependency_can_disappear(self):
         # Unfolding an imported definition stores its equation lemma in the

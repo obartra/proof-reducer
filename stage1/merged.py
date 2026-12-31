@@ -483,7 +483,8 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
     """
     from .__main__ import clone_baseline, edit_state, report, target_owners
     from .adapter import adapter_for
-    from .generated_inventory import check
+    from .generated_inventory import UnexplainedChanges, check
+    from .dependency_audit import unsupported_helpers
     from .dependency_helpers import discover, freeze, verify_copy, helper_lines
     from .v01 import configure_output, emitted_artifacts
     out.mkdir(); (out/'evidence').mkdir()
@@ -642,7 +643,10 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
                 return True
             def audit_trial():
                 verify_copy(root, candidate, expected)
-                return check(before, listed(current), es, expected)
+                audit = check(before, listed(current), es, expected)
+                if refused := unsupported_helpers(adapter, candidate, root, audit):
+                    raise UnexplainedChanges({m: sorted(map(repr, keys)) for m, keys in refused.items()}, refused)
+                return audit
             def restore(keys):
                 return behind_helpers(keys, mapping, ids, command_lines, command_text.__getitem__,
                                       (plan.get('local_compiled_data') or {}).get('database'), created)

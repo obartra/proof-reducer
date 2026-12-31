@@ -552,10 +552,69 @@ class PrivateSplitterTests(unittest.TestCase):
         self.assertTrue(ok(self.key,['d'],'M'))
         self.assertTrue(ok([*self.key,'_sparseCasesOn_2'],['d'],'M'))
         self.assertTrue(ok(self.key,['_private','N',0,'d'],'M'))
+        self.assertTrue(ok([*self.key[:-1],'congr_eq_2','_sparseCasesOn_1'],['d'],'M'))
+        self.assertFalse(ok([*self.key[:-1],'congr_eq_2'],['d'],'M'))
         for key,parent,module in [(self.key,['d'],'N'),(self.key,['e'],'M'),(self.key[3:],['d'],'M'),
                                   (['_private','M',1,*self.key[3:]],['d'],'M'),([*self.key,'x'],['d'],'M'),
                                   ([*self.key[:-1],'other'],['d'],'M'),(self.key[:-1],['d'],'M')]:
             with self.subTest(key=key,parent=parent,module=module):self.assertFalse(ok(key,parent,module))
+
+class HiddenHelperTests(unittest.TestCase):
+    private=['_private','M',0,'List','lookup','match_1','splitter']
+    public=['List','lookup','eq_1']
+
+    def data(self, key, kind):
+        witness=dict(key=key,source_key=['List','lookup'],module='M',kind=kind)
+        row=dict(kind='definition',owner='M',identity_sha256='x',type_sha256='t') if key==self.private else dict(
+            kind='theorem',owner='M',identity_sha256='x',type_sha256='t',kernel_proposition_checked=True,kernel_proposition=True)
+        full={'declarations':{tuple(key):row},'removed_owner_certificate':dict(
+            complete=True,splitter_references=[],hidden_helpers=[dict(key=key,source_key=['List','lookup'],module='M')])}
+        bare={'declarations':{}};gone=kind=='disappearance';side=['M',row['kind']=='theorem']
+        event=dict(key=key,source_key=['List','lookup'],kind=kind,module='M',hidden=True,
+                   before=side if gone else None,after=None if gone else side)
+        plan={'passed':True,'hidden_helpers':[witness],'generated_changes':[event],'retained_helpers':[]}
+        return (full,bare,plan) if gone else (bare,full,plan)
+
+    def test_only_a_complete_certificate_authorizes_a_change(self):
+        from .dependency_audit import audit_auxiliary_changes as audit
+        for key in (self.private,self.public):
+            for kind in ('disappearance','appearance'):
+                side=0 if kind=='disappearance' else 1
+                self.assertEqual(audit(*self.data(key,kind))['hidden_helper_changes'],1)
+                for change in (dict(splitter_references=[dict(kept=['e'],helper=key)]),dict(complete=False),dict(hidden_helpers=[]),
+                               dict(hidden_helpers=[dict(key=key,source_key=['List','lookup'],module='N')])):
+                    with self.subTest(key=key,kind=kind,change=change):
+                        data=self.data(key,kind);data[side]['removed_owner_certificate'].update(change)
+                        with self.assertRaisesRegex(ValueError,'hidden helpers'):audit(*data)
+                data=self.data(key,kind);data[2]['hidden_helpers'][0]['source_key']=['List']
+                data[side]['removed_owner_certificate']['hidden_helpers'][0]['source_key']=['List']
+                with self.assertRaisesRegex(ValueError,'witness'):audit(*data)
+
+    def test_a_dependency_can_hold_a_copy_too(self):
+        from .dependency_audit import audit_auxiliary_changes as audit
+        for key,theorem,passes in ((self.public,True,True),(self.public,False,False),(self.private,True,False)):
+            with self.subTest(key=key,theorem=theorem):
+                data=self.data(key,'disappearance');data[0]['declarations'].clear()
+                data[0]['removed_owner_certificate']['hidden_helpers'][0]['theorem']=theorem
+                with self.assertRaisesRegex(ValueError,'witness'):audit(*data)
+                data[2]['hidden_helpers'][0]['shared_with']='Dep'
+                if passes:self.assertEqual(audit(*data)['hidden_helper_changes'],1)
+                else:
+                    with self.assertRaisesRegex(ValueError,'witness'):audit(*data)
+
+    def test_the_compiled_helper_must_match(self):
+        from .dependency_audit import audit_auxiliary_changes as audit
+        data=self.data(self.private,'appearance');data[1]['declarations'][tuple(self.private)]['owner']='N'
+        with self.assertRaisesRegex(ValueError,'hidden helper'):audit(*data)
+        for change in (dict(kernel_proposition=False),dict(kind='definition')):
+            data=self.data(self.public,'appearance');data[1]['declarations'][tuple(self.public)].update(change)
+            with self.subTest(change=change),self.assertRaisesRegex(ValueError,'hidden helper'):audit(*data)
+        # An equation can move to another module, but only with the same statement.
+        data=self.data(self.public,'appearance');row=data[1]['declarations'][tuple(self.public)]
+        data[0]['declarations'][tuple(self.public)]=dict(row,owner='N')
+        self.assertTrue(audit(*data)['passed'])
+        data[0]['declarations'][tuple(self.public)]['type_sha256']='other'
+        with self.assertRaisesRegex(ValueError,'hidden helper'):audit(*data)
 
 class PrivateRemovedOwnerTests(RemovedSourceOwnerTests):
     def test_native_private_resolution_needs_source_binding_and_lean_certificate(self):
