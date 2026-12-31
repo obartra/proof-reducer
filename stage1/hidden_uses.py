@@ -8,11 +8,12 @@ build still has to pass with every choice that follows from it.
 import json
 import re
 
-from .core import deletion_ranges
+from .core import replacements
 from .runtime import CommandFailed
 
-OPTIONS = ("-Ddiagnostics=true", "-Ddiagnostics.threshold=0")
+OPTIONS = ("-Ddiagnostics=true", "-Ddiagnostics.threshold=0", "-Dpp.fullNames=true")
 _ENTRY = re.compile(r"^\s*(?:\[\S+\] )?(\S+) ↦ \d+")
+_PRIVATE = re.compile(r"^_private\..*?\.0\.")
 _HEADING = re.compile(r"^\s*(?:\[\S+\] )?\S.*:\s*$")
 
 
@@ -27,14 +28,11 @@ def place(text, line, column):
 
 def original_place(original, edits, offset):
     """Where a byte of the edited file is in the original file."""
-    edits = list(edits)
-    spans = [(a, b, 0) for a, b in deletion_ranges(original, [e for e in edits if not e.text])]
-    spans += [(e.start, e.end, len(e.text.encode())) for e in edits if e.text]
     moved = 0
-    for start, end, added in sorted(spans):
+    for start, end, text in replacements(original, edits):
         if offset + moved < start:
             break
-        moved += end - start - added
+        moved += end - start - len(text)
     return offset + moved
 
 
@@ -68,19 +66,44 @@ def ask(adapter, root, source):
     try:
         setup = adapter.new_path("setup")
         adapter.run(root, "setup", "setup-file", str(source), output=setup)
-        output = adapter.new_path("hidden-uses", ".jsonl")
-        adapter.run(root, "hidden-uses", "env", "lean", "--setup", str(setup), "--json", *OPTIONS, str(source), output=output)
-        with output.open(errors="replace") as lines:
-            return read(lines, source.read_bytes())
     except CommandFailed as exc:
         if exc.receipt["exit_code"] < 0:
             raise
         return []
+    output = adapter.new_path("hidden-uses", ".jsonl")
+    try:
+        adapter.run(root, "hidden-uses", "env", "lean", "--setup", str(setup), "--json", *OPTIONS, str(source), output=output)
+    except CommandFailed as exc:
+        # Lean can fail to print the diagnostics of one declaration. The rest is still useful.
+        if exc.receipt["exit_code"] < 0:
+            raise
+        if not output.is_file():
+            return []
+    with output.open(errors="replace") as lines:
+        return read(lines, source.read_bytes())
+
+
+def created(adapter, root, module, source, commands):
+    """The commands behind each declaration of an original file, or nothing if Lean can't say.
+
+    A proof can make Lean store hidden declarations that nothing refers to, such
+    as the equations of a function from another file.
+    """
+    try:
+        setup = adapter.new_path("setup")
+        adapter.run(root, "setup", "setup-file", str(source), output=setup)
+        rows = adapter.native(root, "created", ["created", str(source), module, str(setup)])[0]
+    except CommandFailed as exc:
+        if exc.receipt["exit_code"] < 0:
+            raise
+        return {}
+    return {tuple(key): {c["id"] for c in commands if row["start"] <= c["start"] < row["end"]}
+            for row in rows for key in row["keys"]}
 
 
 def same(printed, name):
-    """Lean can leave out the open namespaces when it prints a name."""
-    return printed == name or name.endswith("." + printed) or printed.endswith("." + name)
+    """Lean prints a private name without the prefix that makes it private."""
+    return _PRIVATE.sub("", printed) == _PRIVATE.sub("", name)
 
 
 def blame(places, uses, commands, names, candidates):
