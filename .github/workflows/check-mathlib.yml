@@ -1,0 +1,87 @@
+name: Check Mathlib
+
+# Lean checks every proof in a Mathlib release again, and this publishes a hash of
+# each compiled file. `trim --quick` compares a project's Mathlib with these on
+# Lean 4.34 and earlier. See stage1/checked_mathlib/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: One Mathlib release, such as 4.34.1, or "all"
+        type: string
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.plan.outputs.versions }}
+    steps:
+      - id: plan
+        env:
+          WANTED: ${{ inputs.version }}
+        # The hashes of the official Lean archives, as in stage1-fixtures.yml.
+        run: |
+          python3 - <<'PLAN' >> "$GITHUB_OUTPUT"
+          import json, os
+          known = {
+              "4.32.0": "fca846f3588724a38ad19ee40292c67cb7438d7555903372e3308eef795ba516",
+              "4.33.0": "4b3fb03c29a1e0a253fb1d11f9bae3725f19a0dc6fc09b3ea16d2c9df3349e2c",
+              "4.33.0-rc1": "25e7b3e18ec75a4e2529fc23194be8e3cc3183df99b553f870d8a111c7488210",
+              "4.33.0-rc2": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+              "4.33.1": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+              "4.34.0": "caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b",
+              "4.34.0-rc1": "41dc6a6ec143ece8ed4ba4c4c6978c91f21ad5cbe3c4e7728ad31b869961dc17",
+              "4.34.0-rc2": "3d011041203acacf300d343a39673f7d233743397993797c941346ae9e5df1a8",
+              "4.34.1": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4",
+          }
+          wanted = os.environ["WANTED"]
+          chosen = known if wanted == "all" else {wanted: known[wanted]}
+          print("versions=" + json.dumps([dict(version=v, sha256=s) for v, s in chosen.items()]))
+          PLAN
+
+  check:
+    name: Mathlib ${{ matrix.release.version }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.plan.outputs.versions) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install Lean
+        env:
+          VERSION: ${{ matrix.release.version }}
+          SHA256: ${{ matrix.release.sha256 }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 2 --max-time 600 -o "$archive" \
+            "https://github.com/leanprover/lean4/releases/download/v$VERSION/lean-$VERSION-linux.tar.zst"
+          printf '%s  %s\n' "$SHA256" "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-$VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Check every proof
+        env:
+          VERSION: ${{ matrix.release.version }}
+          CHECK_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 .github/ci/check_mathlib.py "$VERSION" "$RUNNER_TEMP/check" "$RUNNER_TEMP/records"
+      # Logs expire. This signed statement doesn't: it ties the file to this workflow and commit.
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: ${{ runner.temp }}/records/*.json.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mathlib-v${{ matrix.release.version }}
+          path: ${{ runner.temp }}/records/*.json.gz
+          if-no-files-found: error

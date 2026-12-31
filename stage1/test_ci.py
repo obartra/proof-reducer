@@ -40,6 +40,13 @@ class CoverageTests(unittest.TestCase):
                 selected |= names(re.findall(r'stage1\.[\w.]+', command), self.runner)
         self.assertEqual(everything - selected, set())
 
+    def test_mathlib_is_checked_for_every_version_that_needs_it(self):
+        from .adapter import COMPILERS, replays_fresh
+        listed = dict(re.findall(r'"(4\.[\w.-]+)": "([0-9a-f]{64})"', (WORKFLOWS / 'check-mathlib.yml').read_text()))
+        tested = dict(re.findall(r"version: '?(4\.[^'\s]+)'?\n\s+sha256: ([0-9a-f]{64})", self.workflow))
+        wanted = {pin.split(':v')[1] for pin in COMPILERS if replays_fresh(pin)}
+        self.assertEqual(listed, {v: tested[v] for v in wanted})
+
     def test_ci_parts_split_one_list_of_tests(self):
         """A test that no part selects would never run."""
         shared = (WORKFLOWS / 'stage1-native.yml').read_text()

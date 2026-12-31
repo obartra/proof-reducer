@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `trim --quick` takes much less time for its last check on Lean 4.35 and later. It compares the statements itself, and has nanoda check every proof. nanoda is an independent checker that ships with Lean. If it doesn't accept the result, Lean's own checker decides. The default run hasn't changed.
+- On Lean 4.34 and earlier, `trim --quick` no longer checks Mathlib again, which could take 15 minutes. It compares your Mathlib files with a [published list](stage1/checked_mathlib/README.md) instead. A public run checked every proof in those Mathlib releases. The report says how many files match, and which packages it only trusted. Add `--recheck-dependencies` to check them on your computer.
 - `trim --quick` is also faster if you keep a definition. It used to take longer than the default run on some small projects.
 - `trim` asks for less free disk space before it runs Comparator. It could stop after a long run, even though there was enough.
 - `trim --quick` failed with "candidate compiled inventory has unexpected modules" if a Comparator file lists definitions as well as theorems.

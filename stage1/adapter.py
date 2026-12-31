@@ -581,7 +581,10 @@ class Lean435:
                     kernel_replay=replays, statements=statements, axiom_audit=audit,
                     exact_statement_diff="pass" if baseline else "trusted baseline",
                     solution_exports=exports, inventory_audit=inventory_audit)
-        if isinstance(self, Lean434):
+        if isinstance(self, Lean434) and self.trust_dependencies and not self.fresh_kernel_replay:
+            own = {m for row in replays for m in row.get("checked_modules", ())}
+            result.update(tier=QUICK, dependencies=self.trusted_dependencies(root, set(owners.values()), own))
+        elif isinstance(self, Lean434):
             if not self.fresh_kernel_replay and not any(row.get("module") == COMBINED for row in replays):
                 own = {m for row in replays for m in row.get("checked_modules", ())}
                 replays.extend(self.fresh_replays(root, {r["module"] for r in statements.values()}, own))
@@ -992,6 +995,30 @@ class Lean434(Lean435):
         return row
 
     recheck_dependencies = False
+    trust_dependencies = False
+
+    def trusted_dependencies(self, root, modules, own):
+        """Say which imported files a quick run used without checking them again.
+
+        A published record names the files of a whole Mathlib release that a
+        public run checked. A file with another hash is trusted as it is, like
+        in any build.
+        """
+        from .checked_modules import coverage, fingerprint, published
+        names = set().union(*(self.compiled_closure(root, m)[0] for m in sorted(modules)))
+        if not modules <= own:
+            raise ValueError("stock checker omitted a target module")
+        outside = names - own
+        records = list(published(f"{self.pin} {self.commit}"))
+        if not records:
+            return coverage(dict.fromkeys(outside, ""), [])
+        search = self.new_path("lean-path", ".txt")
+        self.run(root, "lean-path", "env", "printenv", "LEAN_PATH", output=search)
+        prefix = self.new_path("lean-prefix", ".txt")
+        self.run(root, "lean-prefix", "env", "lean", "--print-prefix", output=prefix)
+        paths = f"{search.read_text().strip()}:{prefix.read_text().strip()}/lib/lean"
+        files = {m: compiled_parts(paths, m, (".olean",))[".olean"] for m in outside}
+        return coverage(fingerprint(files), records)
 
     def one_replay(self, root, required):
         """Replay the whole project and its dependencies together, from an empty kernel.
@@ -1140,7 +1167,7 @@ class Lean434(Lean435):
             measured=[p['replay'] for p in pilot_receipts]
             processes=min(len(required),replay_processes(measured,decision['workers'],self.runner.rss_limit_kib*1024)) if measured else 1
             decision['processes']=processes
-            decision['together']=one_replay_is_faster(measured,len(required),processes)
+            decision['together']=not self.trust_dependencies and one_replay_is_faster(measured,len(required),processes)
             atomic(self.new_path('kernel-replay-admission'),dict(**decision,pilots=pilot_receipts))
             if decision['together'] and (rows:=self.one_replay(root,required)):
                 return {},[dict(rows[0],parallelism=decision,pilots=pilot_receipts),*rows[1:]]

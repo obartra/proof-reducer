@@ -46,6 +46,15 @@ class NativeQuickTests(unittest.TestCase):
         self.assertIn('quick run', (self.root/'quick/report.md').read_text())
         if replays_fresh(result['versions']['pin']):
             self.assertTrue(result['kernel_replay'] and result['dependency_identity']['passed'])
+            # Lean checks the project's own modules, and the report names what it only trusted.
+            self.assertEqual(result['tier'], 'quick')
+            self.assertFalse([r for r in result['kernel_replay'] if '--fresh' in r['replay']['argv']])
+            self.assertTrue(result['dependencies']['modules'])
+            self.assertIn('trusted the compiled files', (self.root/'quick/report.md').read_text())
+            self.trim('recheck', '--quick', '--recheck-dependencies')
+            again = self.gate('recheck', 'merged-candidate')
+            self.assertIsNone(again.get('dependencies'))
+            self.assertTrue([r for r in again['kernel_replay'] if '--fresh' in r['replay']['argv']])
         else:
             self.assertEqual((result['tier'], result['nanoda']['status'], result['comparator']['status']), ('quick', 'pass', 'not run'))
             self.assertEqual(result['nanoda']['receipts'][0]['statements']['targets'], ['left', 'right'])
@@ -87,7 +96,7 @@ class NativeQuickTests(unittest.TestCase):
         # The full comparison decides if the two exports look different.
         self.patched('full', 'def differ(*_):\n    raise export_statements.StatementsDiffer("differ")\nexport_statements.compare = differ\n', 'f', 'left')
         result = self.gate('full', 'merged-candidate')
-        self.assertEqual(result['tier'], 'kernel')
+        self.assertEqual(result['tier'], 'quick' if fresh else 'kernel')
         self.assertTrue(result['dependency_identity']['passed'] and result['kernel_replay'])
 
     def test_a_comparator_file_with_definitions(self):
