@@ -263,6 +263,13 @@ def kernelProposition (env : Environment) (ci : ConstantInfo) : IO Bool := do
     | .error _ => throw (IO.userError s!"kernel helper-type reduction failed {ci.name}")
   return sort == .sort .zero
 
+/-- The definition with this public name. It can be private to its module. -/
+def helperDefinition? (env : Environment) (parent : Name) : Option Name :=
+  if (env.getModuleIdxFor? parent).isSome then some parent
+  else env.header.moduleNames.findSome? fun m =>
+    let n := mkPrivateNameCore m parent
+    if (env.getModuleIdxFor? n).isSome then some n else none
+
 /-- Resolve real compiled prefix owners, then check every kept declaration in
 all imported modules that can depend on those owners. No family-name allowlist.
 Source-command ownership is separately frozen from authenticated .ilean ranges. -/
@@ -317,6 +324,32 @@ unsafe def removedOwners (env : Environment) (constants : Replayed) (request : J
     splitterNames := splitterNames.insert n
     affected := affected.insert module
     splitters := splitters.push (Json.mkObj [("key", key), ("source_key", source), ("module", toJson module.toString)])
+  -- A module also stores other hidden helpers, for definitions here or in other
+  -- packages. The definition must exist. Again, only proofs may refer to the helper. One that another module could also have must be a theorem, or
+  -- be gone from the whole result.
+  let rootModules := (request.getObjValAs? (Array String) "root_modules").toOption.getD #[]
+  let rootSet : Std.HashSet Name := rootModules.foldl (fun acc m => acc.insert m.toName) {}
+  let mut hidden := #[]
+  for check in (request.getObjValAs? (Array Json) "hidden_checks").toOption.getD #[] do
+    let key ← IO.ofExcept (check.getObjVal? "key")
+    let source ← IO.ofExcept (check.getObjVal? "source_key")
+    let n ← IO.ofExcept (decodeName key)
+    let parent ← IO.ofExcept (decodeName source)
+    let module := (← IO.ofExcept (check.getObjValAs? String "module")).toName
+    unless parent != privateToUserName n && parent.isPrefixOf (privateToUserName n) do
+      throw (IO.userError s!"invalid hidden helper {n}")
+    let some ci := constants.find? n | throw (IO.userError s!"missing compiled helper {n}")
+    unless ci.isTheorem || removed.contains n || privatePrefix? n == privatePrefix? (mkPrivateNameCore module `x) do
+      throw (IO.userError s!"shared hidden helper is not a theorem {n}")
+    if (helperDefinition? env parent).isNone then
+      throw (IO.userError s!"no definition for hidden helper {n}")
+    let some position := env.getModuleIdx? module | throw (IO.userError s!"helper module is not imported {module}")
+    unless rootSet.contains module && env.header.moduleData[position.toNat]!.constNames.contains n do
+      throw (IO.userError s!"module does not hold helper {n}")
+    splitterNames := splitterNames.insert n
+    affected := affected.insert module
+    hidden := hidden.push (Json.mkObj [("key", key), ("source_key", source), ("module", toJson module.toString),
+      ("theorem", toJson ci.isTheorem)])
   -- Imported modules form a DAG. A fixed point also handles any header order.
   let mut changed := true
   while changed do
@@ -349,7 +382,7 @@ unsafe def removedOwners (env : Environment) (constants : Replayed) (request : J
           for edge in (if ci.isTheorem then dependencies ci.type else edges) do
             if splitterNames.contains edge then
               splitterReferences := splitterReferences.push (Json.mkObj [("kept", name n), ("helper", name edge)])
-  return Json.mkObj [("owners", .arr owners), ("splitters", .arr splitters), ("splitter_references", .arr splitterReferences), ("kept_declarations_checked", toJson kept),
+  return Json.mkObj [("owners", .arr owners), ("splitters", .arr splitters), ("hidden_helpers", .arr hidden), ("splitter_references", .arr splitterReferences), ("kept_declarations_checked", toJson kept),
     ("affected_modules", toJson (affected.toArray.map Name.toString)),
     ("kept_references", .arr references), ("complete", toJson true)]
 
@@ -373,6 +406,56 @@ unsafe def statements (env : Environment) (targets : Array String) : IO (Array J
       ("axioms", toJson (axioms.map Name.toString)),
       ("kind", toJson (if ci.isTheorem then "theorem" else "other"))]
   return rows
+
+/-- A quick look at a build before its full audit: which of these helpers does a
+statement or definition use, or has no definition? -/
+unsafe def unsupported (request : Json) (output : String) : IO Unit := do
+  let rootModules ← IO.ofExcept (request.getObjValAs? (Array String) "root_modules")
+  let rootSet : Std.HashSet Name := rootModules.foldl (fun acc m => acc.insert m.toName) {}
+  let checks ← IO.ofExcept (request.getObjValAs? (Array Json) "unsupported_checks")
+  let mut removed : Std.HashSet Name := {}
+  for key in (request.getObjValAs? (Array Json) "planned_removed_keys").toOption.getD #[] do
+    removed := removed.insert (← IO.ofExcept (decodeName key))
+  let mut wanted : Std.HashSet Name := {}
+  let mut parents : Std.HashMap Name (Array (Name × Name)) := {}
+  for check in checks do
+    let n ← IO.ofExcept (decodeName (← IO.ofExcept (check.getObjVal? "key")))
+    wanted := wanted.insert n
+    if (check.getObjValAs? Bool "hidden").toOption.getD false then
+      let parent ← IO.ofExcept (decodeName (← IO.ofExcept (check.getObjVal? "source_key")))
+      let module := (← IO.ofExcept (check.getObjValAs? String "module")).toName
+      parents := parents.insert module ((parents.getD module #[]).push (n, parent))
+  let mut bad : Std.HashSet Name := {}
+  unless parents.isEmpty do
+    -- Two modules can declare the same name, and Lean can't import both.
+    let together ← try some <$> importModules (parents.keysArray.map fun m => {module := m}) {} (loadExts := false)
+      catch _ => pure none
+    for (module, rows) in parents do
+      let env ← match together with
+        | some env => pure env
+        | none => importModules #[{module}] {} (loadExts := false)
+      for (n, parent) in rows do
+        if (helperDefinition? env parent).isNone then bad := bad.insert n
+  for module in rootSet do
+    -- Not every module of the project is part of the build.
+    let some file ← (try some <$> findOLean module catch _ => pure none) | continue
+    unless ← file.pathExists do continue
+    let mut files := #[file]
+    for level in #[OLeanLevel.server, OLeanLevel.private] do
+      let part := level.adjustFileName file
+      if ← part.pathExists then files := files.push part
+    let parts ← readModuleDataParts files
+    let some (md, _) := parts.back? | continue
+    for ci in md.constants do
+      if removed.contains ci.name || wanted.contains ci.name then continue
+      let mut edges := dependencies ci.type
+      unless ci.isTheorem do
+        if let some value := ci.value? (allowOpaque := true) then edges := edges ++ dependencies value
+        if let .recInfo r := ci then
+          for rule in r.rules do edges := edges ++ dependencies rule.rhs
+      for edge in edges do
+        if wanted.contains edge then bad := bad.insert edge
+  IO.FS.writeFile output (Json.mkObj [("complete", toJson true), ("unsupported", .arr (bad.toArray.map name))]).compress
 
 unsafe def inspect (input output : String) : IO Unit := do
   let request ← IO.ofExcept (Json.parse (← IO.FS.readFile input))
@@ -542,5 +625,8 @@ unsafe def main (args : List String) : IO Unit := do
   Lean.initSearchPath (← Lean.findSysroot)
   Lean.enableInitializersExecution
   match args with
-  | [input, output] => ProofReducer.DependencyAudit.inspect input output
+  | [input, output] =>
+    let request ← IO.ofExcept (Json.parse (← IO.FS.readFile input))
+    if (request.getObjVal? "unsupported_checks").isOk then ProofReducer.DependencyAudit.unsupported request output
+    else ProofReducer.DependencyAudit.inspect input output
   | _ => throw (IO.userError "expected dependency-audit request and output")

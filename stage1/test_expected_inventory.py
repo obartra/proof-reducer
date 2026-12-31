@@ -563,14 +563,13 @@ class DependencyHelperInventory(unittest.TestCase):
                 if key[0] == '_private':
                     with self.assertRaisesRegex(ValueError, 'source/unknown'):
                         self.audit(expected)
-                # A definition with this name isn't a helper lemma.
+                # A definition with this name isn't a helper lemma, so Lean has to look at what uses it.
                 expected = self.plan(key=key, theorem=False)
-                with self.assertRaisesRegex(ValueError, 'source/unknown'):
-                    self.audit(expected)
+                event, = self.audit(expected)['generated_changes']
+                self.assertTrue(event['hidden'] and 'dependency_module' not in event)
 
     def test_unknown_wrong_parent_and_authored(self):
-        for name in ['Demo.base.made_up', 'Demo.wrong.congr_simp',
-                     'Demo.base.congr_simp.extra', self.name]:
+        for name in ['Demo.base.made_up', 'Demo.base.congr_simp.extra', self.name]:
             with self.subTest(name=name), self.assertRaisesRegex(ValueError,'source/unknown'):
                 self.audit(self.plan(name, authored=name == self.name))
         self.root_info.write_text(json.dumps(dict(version=5, module='Main',
@@ -602,10 +601,51 @@ class DependencyHelperInventory(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'candidate dependency artifact changed'):
             verify_copy(self.root, candidate, expected)
 
+    def test_lean_must_confirm_a_hidden_helper(self):
+        # The name says nothing about where `Demo.other` is, or about what uses the helper.
+        # The inventory only passes the question on.
+        from .expected_inventory import digest
+        private = ['_private', 'Main', 0, 'Demo', 'other', 'match_1']
+        for key, theorem in ((['Demo', 'other', 'congr_simp'], True), (['Demo', 'other', 'induct'], True),
+                             ([*private, 'eq_1'], True), ([*private, 'splitter'], False),
+                             ([*private, 'congr_eq_2', '_sparseCasesOn_1'], False)):
+            with self.subTest(key=key):
+                expected = self.plan(key=key, theorem=theorem)
+                question = dict(key=key, module='Main', source_key=['Demo', 'other'])
+                self.assertEqual(self.audit(expected)['hidden_helpers'], [dict(question, kind='disappearance')])
+                row = self.before[0]['declarations'].pop()
+                self.after[0]['declarations'] = [row]
+                expected['baseline_sha256'] = digest(self.before)
+                self.assertEqual(self.audit(expected)['hidden_helpers'], [dict(question, kind='appearance')])
+                # A dependency can have a copy too, but only of a theorem.
+                self.after[0]['declarations'] = [dict(row, canonical_module='Dep')]
+                if theorem:
+                    self.assertEqual(self.audit(expected)['hidden_helpers'], [dict(question, kind='appearance', shared_with='Dep')])
+                else:
+                    with self.assertRaisesRegex(ValueError, 'source/unknown'):
+                        self.audit(expected)
+                self.after[0]['declarations'] = [row]
+                # Someone wrote this name, or the plan doesn't say.
+                for names in ([key], None):
+                    expected['written_helper_names'] = names
+                    if names is None:
+                        del expected['written_helper_names']
+                    with self.assertRaisesRegex(ValueError, 'source/unknown'):
+                        self.audit(expected)
+        # A definition that another module could have must be gone everywhere.
+        for key in (['Demo', 'other', 'hcongr_2'], [*private, 'eq_1'], ['_private', 'Other', 0, *private[3:], 'splitter']):
+            with self.subTest(key=key):
+                expected = self.plan(key=key, theorem=False)
+                self.assertEqual([h['kind'] for h in self.audit(expected)['hidden_helpers']], ['disappearance'])
+                self.before[0]['declarations'], self.after[0]['declarations'] = [], self.before[0]['declarations']
+                expected['baseline_sha256'] = digest(self.before)
+                with self.assertRaisesRegex(ValueError, 'source/unknown'):
+                    self.audit(expected)
+
     def test_extra_or_changed_still_fails(self):
         expected = self.plan()
         for change in [dict(theorem=False), dict(theorem=False, canonical_module='Mathlib.Other'),
-                       dict(key=['Demo','other','congr_simp'])]:
+                       dict(key=['Demo','other','made_up'])]:
             self.after[0]['declarations'] = [dict(self.before[0]['declarations'][0], **change)]
             with self.assertRaisesRegex(ValueError,'source/unknown'):
                 self.audit(expected)

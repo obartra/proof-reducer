@@ -6,7 +6,7 @@ import re
 import subprocess
 
 from .dependency_setup import package_state
-from .generated_inventory import dependency_helper, dependency_sources, prepare
+from .generated_inventory import dependency_helper, dependency_sources, hidden_helper, prepare
 from .ilean import read as read_ilean
 from .runtime import sha
 
@@ -39,6 +39,28 @@ def candidates(mapping):
     return result
 
 
+def written_names(mapping):
+    """Names that look like a hidden helper, but that the project can have written itself.
+
+    They stay exact. So does a name without evidence that nobody wrote it.
+    """
+    written, decls = {a for c in mapping['commands'] for a in c['anchors']}, {}
+    result = set()
+    for row in mapping['records']:
+        key, module = tuple(row['key']), row['module']
+        if hidden_helper(key, module) is None:
+            continue
+        evidence = mapping['ilean_evidence'].get(module)
+        if evidence and module not in decls:
+            if sha(Path(evidence['path'])) != evidence['sha256']:
+                raise ValueError('root declaration evidence changed')
+            decls[module] = read_ilean(Path(evidence['path']), module)['decls']
+        name = '.'.join(map(str, key))
+        if name in written or not evidence or name in decls[module]:
+            result.add(key)
+    return sorted(result, key=repr)
+
+
 def source_check(root, pins, setup):
     """Match a dependency source to its pin, or to the changes its setup recorded."""
     recorded = None
@@ -63,6 +85,10 @@ def source_check(root, pins, setup):
 
 
 def discover(root, packages, mapping, runner, setup=None):
+    return *pinned_parents(root, packages, mapping, runner, setup), written_names(mapping)
+
+
+def pinned_parents(root, packages, mapping, runner, setup):
     wanted = candidates(mapping)
     manifest = root/'lake-manifest.json'
     if not wanted or not manifest.is_file():
@@ -117,7 +143,8 @@ def discover(root, packages, mapping, runner, setup=None):
 def freeze(before, edits, mapping, dependencies):
     # Do not add whole external namespaces to the regular family matcher.
     expected = prepare(before, edits, mapping)
-    artifacts, parents = dependencies
+    artifacts, parents, written = dependencies
+    expected['written_helper_names'] = [list(key) for key in written]
     if not parents:
         return expected
     expected['dependency_artifacts'] = artifacts

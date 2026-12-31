@@ -77,10 +77,12 @@ def nested_equation(key, anchors):
 
 
 SPLITTER = re.compile(r"_sparseCasesOn_\d+")
+SPLITTER_PART = re.compile(r"splitter|_sparseCasesOn_\d+(?:_\d+)*")
+MATCHER_EQUATION = re.compile(r"(?:congr_)?eq_\d+")
 
 
 def private_splitter(key, source_key, module):
-    """Recognize the matcher splitter that one module keeps for itself.
+    """Recognize the matcher splitter that one module keeps for itself, or a part of one.
 
     Unfolding a definition by cases makes Lean store a splitter for its matcher,
     under the private prefix of the module that unfolded it. The definition can
@@ -98,8 +100,44 @@ def private_splitter(key, source_key, module):
     tail = public[len(parent):]
     return bool(parent and public[:len(parent)] == parent and len(tail) in (2, 3)
                 and all(isinstance(part, str) for part in tail)
-                and re.fullmatch(r"match_\d+(?:_\d+)*", tail[0]) and tail[1] == 'splitter'
-                and (len(tail) == 2 or SPLITTER.fullmatch(tail[2])))
+                and re.fullmatch(r"match_\d+(?:_\d+)*", tail[0])
+                and (tail[1] == 'splitter' if len(tail) == 2 else
+                     (tail[1] == 'splitter' or MATCHER_EQUATION.fullmatch(tail[1])) and SPLITTER.fullmatch(tail[2])))
+
+
+HELPER_PART = re.compile(r"_?match_\d+(?:_\d+)*|splitter|(?:congr_)?eq_\d+(?:_\d+)*|eq_def|eq_unfold|congr_simp|"
+                          r"hcongr_\d+|_sparseCasesOn_\d+(?:_\d+)*|else_eq|_arg_pusher|_unary|_mutual|"
+                          r"(?:mutual_)?induct(?:_unfolding)?|fun_cases(?:_unfolding)?")
+
+
+def public_name(key):
+    """A compiled name without the prefix that makes it private to a module."""
+    marker = next((i for i, part in enumerate(key) if type(part) is int), None) if key[:1] == ('_private',) else None
+    return key if marker is None else key[marker + 1:]
+
+
+def hidden_helper(key, module):
+    """Split the name of a helper that a module made for a definition.
+
+    Unfolding `List.lookup` stores `List.lookup.eq_1` in the module that did it.
+    Every part after the definition's name must be one that Lean generates. The
+    name alone proves nothing: Lean must find the definition and confirm that only proofs refer to the helper.
+    """
+    # The prefix can be this module's, or that of the definition's own module.
+    # Lean looks for the definition under its public name and as a private one.
+    public = public_name(tuple(key))
+    if not all(isinstance(part, str) and part and '.' not in part for part in public):
+        return None
+    first = next((i for i, part in enumerate(public) if HELPER_PART.fullmatch(part)), 0)
+    if not first or not all(HELPER_PART.fullmatch(part) for part in public[first:]):
+        return None
+    return public[:first], public[first]
+
+
+def own_private(key, module):
+    """If a name is private to this module, no other module can hold it."""
+    prefix = ('_private', *module.split('.'), 0)
+    return tuple(key[:len(prefix)]) == prefix and type(key[len(prefix)-1]) is int
 
 
 DEPENDENCY_FAMILY = re.compile(r"congr_simp|eq_def|eq_unfold|eq_\d+")
@@ -310,6 +348,18 @@ def check(baseline, candidate, selected, expected):
         for key, (_, theorem) in declarations.items():
             kinds_of[key].add(theorem is True)
     theorems = {key for key, flags in kinds_of.items() if flags == {True}}
+    # Without a list of the names that the project wrote itself, no such change is allowed.
+    written = {tuple(k) for k in expected['written_helper_names']} if 'written_helper_names' in expected else None
+    def hidden(module, key):
+        """A helper that this module made for a definition here or in another package."""
+        info = None if written is None or key in anchors or key in written else hidden_helper(key, module)
+        # Most helpers are theorems. Another one must be gone everywhere, or be a
+        # part of a matcher's splitter that no other module can have.
+        allowed = (key in theorems or not any(key in declarations for declarations in after.values())
+                   or own_private(key, module) and SPLITTER_PART.fullmatch(key[-1]))
+        if info is None or not allowed:
+            return None
+        return dict(key=list(key), source_key=list(info[0]), command_id=None, family=info[1], hidden=True)
     wanted_modules = set(before) - whole
     if set(after) != wanted_modules:
         raise ValueError("candidate compiled inventory has unexpected modules")
@@ -349,6 +399,18 @@ def check(baseline, candidate, selected, expected):
                 changes.append(dict(external[module, key], kind='owner_change', before=list(wanted[key]),
                                     after=list(actual[key])))
                 wanted[key] = actual[key]
+        # A proof can make Lean store helpers for any definition, here or in another package.
+        # They can go with the proof, or move to the next module that needs them.
+        for kind, here, other in (('disappearance', wanted, actual), ('appearance', actual, wanted)):
+            for key in sorted(here.keys() - other.keys(), key=repr):
+                # If a dependency has a copy too, Lean reports the dependency as the owner.
+                shared = here[key][0] not in before
+                if (not shared or key in theorems) and (info := hidden(module, key)):
+                    row = list(here.pop(key))
+                    if shared:
+                        info['shared_with'] = row[0]
+                    changes.append(dict(module=module, **info, kind=kind, before=row if kind == 'disappearance' else None,
+                                        after=row if kind == 'appearance' else None))
         if wanted != actual:
             differences[module] = dict(missing=sorted(repr(k) for k in wanted.keys() - actual.keys()),
                 extra=sorted(repr(k) for k in actual.keys() - wanted.keys()),
@@ -400,13 +462,16 @@ def check(baseline, candidate, selected, expected):
     # A splitter can appear, or disappear while its definition stays. Lean must
     # confirm that only proofs refer to it.
     owned = {tuple(w['key']) for w in removed_owners}
+    hidden_helpers = [dict(key=c['key'], source_key=c['source_key'], module=c['module'], kind=c['kind'],
+                           **({'shared_with': c['shared_with']} if 'shared_with' in c else {}))
+                 for c in changes if c.get('hidden')]
     splitters = [dict(key=c['key'], source_key=c['source_key'], module=c['module'], kind=c['kind'])
-                 for c in changes if c['kind'] in ('appearance', 'disappearance') and tuple(c['key']) not in owned
+                 for c in changes if not c.get('hidden') and c['kind'] in ('appearance', 'disappearance') and tuple(c['key']) not in owned
                  and [c['module'], False] in (c['before'], c['after'])
                  and private_splitter(c['key'], c['source_key'], c['module'])]
     # Unrelated statement-stub modules must not be co-imported into the real
     # solution environment. Include every indexed downstream root module.
-    reference_modules = {w['module'] for w in [*removed_owners, *splitters]}
+    reference_modules = {w['module'] for w in [*removed_owners, *splitters, *hidden_helpers]}
     changed = True
     while changed:
         changed = False
@@ -416,7 +481,7 @@ def check(baseline, candidate, selected, expected):
                 reference_modules.add(row['module']); changed = True
     return dict(schema=1, rule=expected['rule'], passed=True, expected_sha256=digest(expected),
                 candidate_sha256=digest(candidate), generated_changes=changes,
-                removed_source_owners=removed_owners, private_splitters=splitters,
+                removed_source_owners=removed_owners, private_splitters=splitters, hidden_helpers=hidden_helpers,
                 reference_modules=sorted(reference_modules),
                 actually_removed_keys=[list(k) for k in sorted(({k for ds in before.values() for k in ds} - present_keys), key=repr)],
                 planned_removed_keys=[list(k) for k in sorted(gone | {k for m in whole for k in before.get(m, {})}, key=repr)],
