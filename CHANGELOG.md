@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- `trim --quick` takes much less time for its last check on Lean 4.35 and later. It compares the statements itself, and has nanoda check every proof. nanoda is an independent checker that ships with Lean. If it doesn't accept the result, Lean's own Comparator decides, as before. The default run hasn't changed.
+- `trim --quick` takes much less time for its last check on Lean 4.35 and later. It compares the statements itself, and has nanoda check every proof. nanoda is an independent checker that ships with Lean. If it doesn't accept the result, Lean's own checker decides. The default run hasn't changed.
+- `trim --quick` is also faster if you keep a definition. It used to take longer than the default run on some small projects.
+- `trim` asks for less free disk space before it runs Comparator. It could stop after a long run, even though there was enough.
 - `trim --quick` failed with "candidate compiled inventory has unexpected modules" if a Comparator file lists definitions as well as theorems.
 - On Lean 4.35 and later, the comparison of the result with the original could wait for Lean's own check of the result. They run at the same time again if there is enough memory. This broke in 0.10.0.
 - `trim` needs far fewer builds to remove lemmas that a proof can use without naming them, such as `@[simp]` lemmas proved by `rfl`. If a build fails without them, `trim` asks Lean which ones the failing proofs used and puts back only those. On a project with 32,000 lines, two builds do what used to take eight.

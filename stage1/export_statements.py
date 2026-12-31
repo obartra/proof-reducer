@@ -13,7 +13,12 @@ import re
 BLOCK = 1 << 16
 _OTHER = re.compile(rb'^\{"(?:in|il|def|thm|axiom|opaque|quot|inductive)":.*$', re.M)
 _EXPRESSION = re.compile(rb'"ie":(\d+)[,}]')
+_PROOF = re.compile(r"_proof_\d+")
 _LITERALS = {"natVal": ("Nat",), "strVal": ("String", "Char", "List", "Nat")}
+
+
+class StatementsDiffer(ValueError):
+    pass
 
 
 class Export:
@@ -91,12 +96,19 @@ class Export:
                 raise ValueError(f"unexpected expression in the export: {number}")
             kind, value = next(iter(row.items()))
             children = [value[k] for k in ("fn", "arg", "type", "value", "body", "struct", "expr") if isinstance(value, dict) and k in value]
+            proof = self.generated_proof(value) if kind == "const" else None
+            if proof:
+                children = [proof["type"]]
             waiting = [c for c in children if c not in self.digests]
             if waiting:
                 stack += waiting
                 continue
             used = set()
-            if kind == "const":
+            if proof:
+                # Lean numbers these again after a removal. Any proof of the same thing will do.
+                kind, text = "proof", [self.digests[proof["type"]], [self.names[p] for p in proof["levelParams"]],
+                                       [self.levels[u] for u in value["us"]]]
+            elif kind == "const":
                 text = [self.names[value["name"]], [self.levels[u] for u in value["us"]]]
                 used.add(self.names[value["name"]])
             elif kind == "sort":
@@ -115,6 +127,12 @@ class Export:
             self.used[number] = (children, used)
             stack.pop()
         return self.digests[root]
+
+    def generated_proof(self, value):
+        name = self.names[value["name"]]
+        if name and isinstance(name[-1], str) and _PROOF.fullmatch(name[-1]):
+            kind, row = self.declarations.get(name, ("", None))
+            return row if kind == "thm" else None
 
     def constants(self, roots):
         found, seen, stack = set(), set(), list(roots)
@@ -162,6 +180,7 @@ class Export:
 def compare(original, result, targets, axioms, primitives=()):
     """Raise unless every target says the same in both exports, down to each definition that it uses.
 
+    For a definition, that includes its value.
     `primitives` have their own rules in a checker, so they must be the same too.
     """
     before, after = Export(original), Export(result)
@@ -171,16 +190,13 @@ def compare(original, result, targets, axioms, primitives=()):
         if extra:
             raise ValueError(f"forbidden axioms in the result: {sorted('.'.join(map(str, a)) for a in extra)}")
         waiting = [by_name(after, t) for t in targets]
-        for name in waiting:
-            if after.declarations[name][0] != "thm" or before.declarations.get(name, ("",))[0] != "thm":
-                raise ValueError("only theorems can be compared here")
         waiting += [n for n in (tuple(p.split(".")) for p in primitives) if n in before.declarations or n in after.declarations]
         seen = set(waiting)
         while waiting:
             name = waiting.pop()
             (left, uses), (right, needs) = before.statement(name), after.statement(name)
             if left != right or uses != needs:
-                raise ValueError(f"the original and the result differ in {'.'.join(map(str, name))}")
+                raise StatementsDiffer(f"the original and the result differ in {'.'.join(map(str, name))}")
             waiting += needs - seen
             seen |= needs
         return dict(passed=True, targets=sorted(targets), declarations=len(seen),

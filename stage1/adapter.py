@@ -655,13 +655,13 @@ class Lean435:
         kinds = {d["name"]: d.get("theorem") is True for r in index for d in r["declarations"] if owners.get(d["name"]) == r["module"]}
         result = dict(passed=True, tier=QUICK, versions=versions, build=list(builds), kernel_replay=[], solution_exports={},
                       original_proofs_checked=False, exact_statement_diff="not compared; original project")
-        # Comparator treats a definition's body as free, so definition targets
-        # need the full comparison. Older versions of Lean don't ship it.
-        if not self.bundled_comparator or not all(kinds[name] for name in owners):
+        # Older versions of Lean don't ship these tools.
+        if not self.bundled_comparator:
             statements, audit = self.audit_statements(root, owners)
             return dict(result, statements=statements, axiom_audit=audit, quick_exports=None)
         statements = {name: dict(name=name, module=module) for name, module in owners.items()}
         return dict(result, statements=statements, axiom_audit="Comparator checks the result",
+                    definitions=sorted(name for name in owners if not kinds[name]),
                     quick_exports=self.quick_exports(root, statements))
 
     def quick_result(self, root, owners, versions, baseline, builds, original):
@@ -672,6 +672,9 @@ class Lean435:
         result's export. nanoda, which ships with Lean, does that in much less
         time than Lean's own kernel. If it doesn't accept the export for any
         reason, or a statement differs, Lean's Comparator has the last word.
+
+        Comparator lets the value of a definition change. If a target is one,
+        its value must be the same here, and Lean's own kernel is the fallback.
         """
         references = baseline["quick_exports"]
         statements = baseline["statements"]
@@ -696,12 +699,21 @@ class Lean435:
             if isinstance(exc, CommandFailed) and exc.receipt["exit_code"] < 0:
                 raise
             gate["nanoda"] = dict(status="not accepted", reason=str(exc))
+        if baseline["definitions"]:
+            from .export_statements import compare
+            for challenge, solution, result in pairs:
+                statements = compare(challenge, solution, result["names"], AXIOMS, COMPARATOR_PRIMITIVES)
+                replay = self.run(root, "kernel-replay", "env", "leanchecker", "--silent", "--from-export", str(solution))
+                gate["kernel_replay"].append(dict(replay=replay, statements=statements, targets=result["names"]))
+            return dict(gate, axiom_audit="export of the result", comparator=dict(status="not run", reason="a target is a definition"))
         receipts = []
         for challenge, solution, result in pairs:
             config = self.new_path("comparator")
             module = result["modules"][0]
             atomic(config, dict(challenge_module=module, solution_module=module, theorem_names=result["names"],
                                 permitted_axioms=sorted(AXIOMS)))
+            # It writes both exports again.
+            self.runner.space_estimates["comparator"] = int(1.1 * (challenge.stat().st_size + solution.stat().st_size))
             receipts.append(self.run(root, "comparator", "comparator", "--config", str(config), "--inadvisably-no-sandbox",
                                      "--challenge-from-export", str(challenge), "--solution-from-export", str(solution)))
         return dict(gate, axiom_audit="Comparator", comparator=dict(status="pass", receipts=receipts, sandbox=False))
