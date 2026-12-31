@@ -794,6 +794,19 @@ def size_summary(rows, generated=()):
     return f"{before['files']:,} files → {after['files']:,}, {before['lines']:,} lines → {after['lines']:,}"
 
 
+def dependencies(row):
+    """What a quick run on Lean 4.34 or earlier knows about the modules that a project imports."""
+    text = f"The project imports {row['modules']:,} modules from other packages. This run didn’t check their proofs again. "
+    if row["checked"]:
+        source = row["source"]
+        text += (f"{'All of them' if row['checked'] == row['modules'] else format(row['checked'], ',')} match the files that "
+                 f"Lean checked in a [public run]({source['run']}) for Mathlib {source['mathlib']}. ")
+    if row["checked"] < row["modules"]:
+        others = ", ".join(f"{name} ({count:,})" for name, count in row["trusted"].items())
+        text += f"It trusted the compiled files of these packages: {others}. "
+    return text + "Run `trim` without `--quick` to check everything."
+
+
 def found_targets(file, names):
     shown = ", ".join(names[:3]) + (f" and {len(names) - 3} more" if len(names) > 3 else "")
     return f"Keeping the {'result' if len(names) == 1 else f'{len(names)} results'} in {file}: {shown}"

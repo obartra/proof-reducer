@@ -347,6 +347,47 @@ class FreshReplayTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing stock fresh replay"):
                 require_fresh_coverage(dict(gate, kernel_replay=[own, dict(fresh, closure_json=short, closure_receipt=short_witness)]), PIN434, ["t"])
 
+    def test_the_published_records_are_intact(self):
+        from .adapter import COMPILERS
+        from .checked_modules import PUBLISHED, published
+        found = {path.name: record for pin, spec in COMPILERS.items() for path, record in published(f"{pin} {spec.commit}")}
+        self.assertEqual(set(found), {p.name for p in PUBLISHED.glob("*.json.gz")})
+        for name, record in found.items():
+            with self.subTest(name=name):
+                version = record["source"]["mathlib"]
+                self.assertEqual(name, f"mathlib-{version}.json.gz")
+                self.assertTrue(record["compiler"].startswith(f"leanprover/lean4:{version} "))
+                self.assertTrue(record["source"]["run"].startswith("https://github.com/obartra/proof-reducer/actions/runs/"))
+                self.assertGreater(len(record["modules"]), 5000)
+                self.assertTrue({"Init", "Lean", "Std", "Mathlib", "Batteries", "Aesop"} <= record["modules"].keys())
+
+    def test_a_published_record_covers_only_the_same_files(self):
+        import gzip
+        from . import messages
+        from .checked_modules import POLICY, body_digest, coverage, published
+        source = dict(mathlib="v4.0.0", run="https://example.org/run")
+        def write(folder, **change):
+            record = dict(policy=POLICY, compiler="Lean A", modules={"Init": "1", "Mathlib.A": "2"}, shared=[], source=source)
+            record.update(change)
+            record.setdefault("sha256", body_digest(record))
+            (Path(folder) / "a.json.gz").write_bytes(gzip.compress(json.dumps(record).encode()))
+        with TemporaryDirectory() as folder:
+            write(folder)
+            records = list(published("Lean A", folder))
+            self.assertEqual((len(records), list(published("Lean B", folder))), (1, []))
+            row = coverage({"Init": "1", "Mathlib.A": "changed", "Dep.B": "3"}, records)
+            self.assertEqual((row["modules"], row["checked"], row["trusted"]), (3, 1, {"Dep": 1, "Mathlib": 1}))
+            self.assertIn("Dep (1), Mathlib (1)", messages.dependencies(row))
+            row = coverage({"Init": "1", "Mathlib.A": "2"}, records)
+            self.assertEqual((row["checked"], row["trusted"]), (2, {}))
+            self.assertIn("All of them match", messages.dependencies(row))
+            self.assertNotIn("trusted", messages.dependencies(row))
+            self.assertEqual(coverage({"Init": "1"}, [])["trusted"], {"Init": 1})
+            for change in (dict(shared=[["A", "B"]]), dict(policy="other"), dict(sha256="0")):
+                write(folder, **change)
+                with self.subTest(change=change), self.assertRaisesRegex(ValueError, "damaged"):
+                    list(published("Lean A", folder))
+
     def test_a_deferred_original_and_its_comparison_reject_bad_axioms(self):
         gate = self.adapter(Lean434, Mock())
         with self.assertRaisesRegex(ValueError, "forbidden axioms on the targets"):

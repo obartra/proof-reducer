@@ -15,4 +15,4 @@ proof-reducer = "stage1.cli:main"
 packages = ["stage1"]
 
 [tool.setuptools.package-data]
-stage1 = ["*.lean", "*.sh"]
+stage1 = ["*.lean", "*.sh", "checked_mathlib/*.json.gz"]

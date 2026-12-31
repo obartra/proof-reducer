@@ -7,7 +7,9 @@ with the same files can use the record. One different byte means a new replay.
 
 The project's own modules are never recorded. Every gate replays all of them.
 """
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +19,8 @@ from .runtime import atomic, sha
 
 HELPER = Path(__file__).with_name('CheckedModules.lean')
 POLICY = 'dependency-replay-record-v1'
+# Records of whole Mathlib releases, made by the public workflow check-mathlib.yml.
+PUBLISHED = Path(__file__).with_name('checked_mathlib')
 PARTS = ('.olean', '.olean.server', '.olean.private')
 
 
@@ -77,6 +81,27 @@ def find(folder, compiler, wanted):
         except (OSError, ValueError, KeyError, TypeError):
             continue  # A damaged record only costs a new replay.
     return None, None
+
+
+def published(compiler, folder=None):
+    """The published records for this version of Lean. Each one checked every copy of a shared theorem."""
+    for path in sorted(Path(folder or PUBLISHED).glob('*.json.gz')):
+        record = json.loads(gzip.decompress(path.read_bytes()))
+        if record['policy'] != POLICY or record['sha256'] != body_digest(record) or record['shared']:
+            raise ValueError(f'published record is damaged: {path.name}')
+        if record['compiler'] == compiler:
+            yield path, record
+
+
+def coverage(digests, records):
+    """How many of these files a published check covers, and which packages hold the others."""
+    best, name, source = set(), None, None
+    for path, record in records:
+        same = {m for m, digest in digests.items() if record['modules'].get(m) == digest}
+        if len(same) > len(best):
+            best, name, source = same, path.name, record.get('source')
+    others = Counter(m.split('.')[0] for m in digests.keys() - best)
+    return dict(modules=len(digests), checked=len(best), record=name, source=source, trusted=dict(sorted(others.items())))
 
 
 def store(folder, compiler, modules, shared, row):

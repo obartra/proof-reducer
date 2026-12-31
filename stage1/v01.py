@@ -813,6 +813,7 @@ class Pipeline:
         if getattr(self,'shared_cache',None):
             adapter.checked_folder=self.shared_cache/'checked-modules'
         adapter.recheck_dependencies=bool(getattr(self.args,'recheck_dependencies',False))
+        adapter.trust_dependencies=bool(getattr(self.args,'quick',False)) and not adapter.recheck_dependencies
 
     def baseline(self, source, out):
         from .__main__ import copy_source, git_rev, report, target_owners
@@ -1437,7 +1438,9 @@ class Pipeline:
             summary=Path(merged_record['path'])/'category-summary.json'
             if summary.is_file():value['removal_categories']=json_read(summary)
             if summary.with_name('gate.json').is_file():
-                value['dependency_helpers'] = json_read(summary.with_name('gate.json')).get('dependency_helpers', [])
+                checked = json_read(summary.with_name('gate.json'))
+                value['dependency_helpers'] = checked.get('dependency_helpers', [])
+                value['dependencies'] = checked.get('dependencies')
             recovery=summary.with_name('restorations.json')
             if recovery.is_file():value['build_restorations']=json_read(recovery)
             if getattr(self.args,'trim_imports',False):
@@ -1464,6 +1467,7 @@ class Pipeline:
         if value['gate_tier']=='quick':
             text.extend(['This was a quick run. Lean checked that the result proves the same statements, with no new axioms. '
                          'It didn’t check the original project’s proofs or compare everything else that stayed.',''])
+            if value.get('dependencies'):text.extend([messages.dependencies(value['dependencies']),''])
         from .dependency_helpers import helper_lines
         text.extend(helper_lines(value.get('dependency_helpers', [])))
         text.insert(1, f"Profile `{value['profile']}`")
