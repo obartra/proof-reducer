@@ -242,6 +242,18 @@ class MergedTests(unittest.TestCase):
             self.assertEqual(find('h', 'match_1'), ({2}, set()))  # through h._aux, and shorter than big
             self.assertEqual(find('List', 'isOdd?', 'eq_1'), ({4}, set()))
             self.assertEqual(find('Nat', 'gone', 'eq_1'), (set(), set(names)))
+            # Lean can say which command made it. Another command may still be in the project.
+            makers = {('Nat', 'gone', 'eq_1'): {5}, ('Nat', 'kept', 'eq_1'): {6}}
+            def ask(key):
+                return behind_helpers({'M': {key}}, mapping, set(names), {}, text.__getitem__, path, lambda module: makers)
+            self.assertEqual(ask(('Nat', 'gone', 'eq_1')), ({5}, set()))
+            self.assertEqual(ask(('Nat', 'kept', 'eq_1')), (set(), set(names)))
+            self.assertEqual(ask(('Nat', 'gone', 'eq_1', '_aux_7')), ({5}, set()))
+            # Another file had it before.
+            mapping['records'].append(dict(key=['Nat', 'gone', 'eq_1'], module='N'))
+            here = behind_helpers({'M': {('Nat', 'gone', 'eq_1')}}, mapping, set(names), {}, text.__getitem__, path,
+                                  lambda module: makers if module == 'N' else {})
+            self.assertEqual(here, ({5}, set()))
 
     def test_optional_refinement_reserves_rebuild_and_final_gate(self):
         self.assertEqual(self.refinement_fixture(260),[[0,1,2],[2]])
@@ -378,6 +390,25 @@ class MergedTests(unittest.TestCase):
         start = source.index(gone)
         edit = Edit("M", start, start + len(gone), ())
         self.assertEqual(overlay(source, [edit]), kept + b"\n\ndef last := 2\n")
+
+    def test_a_definition_can_stay_on_its_line(self):
+        from .core import Edit, overlay
+        source = b"import A\n\ntheorem x : a := b\n\n-- note\n\ntheorem y : a :=\n  b\n\ndef first := 1\n\ntheorem z : a := b\n\ndef last := 2\n"
+        def cut(text, line=False):
+            start = source.index(text)
+            return Edit("M", start, start if line else source.index(b"\n\n", start), (), line=line)
+        xyz = [cut(b"theorem x"), cut(b"theorem y"), cut(b"theorem z")]
+        line = lambda text, name: text[:text.index(name)].count(b"\n")
+        for held in ([b"def first"], [b"def last"], [b"def first", b"def last"]):
+            result = overlay(source, [*xyz, *(cut(name, line=True) for name in held)])
+            self.assertNotIn(b"theorem", result)
+            self.assertIn(b"-- note", result)
+            for name in held:
+                self.assertEqual(line(result, name), line(source, name))
+        self.assertEqual(overlay(source, [cut(b"def last", line=True)]), source)
+        # A longer import line can only move a definition down.
+        moved = overlay(source, [Edit("M", 0, 8, (), text="import B\nimport C"), cut(b"def first", line=True)])
+        self.assertEqual(line(moved, b"def first"), line(source, b"def first") + 1)
 
     def test_blank_gap_between_survivors(self):
         self.check_untouched_blank_lines(b"def a := 0\n\n \t\n\n\ndef b := 3")
@@ -984,6 +1015,32 @@ class NativeMergedTests(unittest.TestCase):
             self.assertLessEqual({'App', 'App.A', 'App.B'}, {m for row in own for m in row['checked_modules']})
             # `leanchecker App` would also replay App.A and App.B.
             self.assertIn('App', {m for row in own for m in row['renamed']})
+
+    def test_leftover_files_and_line_numbers(self):
+        # `leanchecker App.A` also replays App.A.Old if its compiled file is still there.
+        # `unreachable!` stores its line number, so `pick` changes if it moves.
+        root, source = self.app_with_shared_theorem()
+        (source/'App/B.lean').write_text('theorem b : True := trivial\ntheorem spare : True := b\n')
+        (source/'App/A').mkdir()
+        (source/'App/A/Old.lean').write_text('import App.B\nimport App.A\ntheorem old : True := spare\n')
+        (source/'App.lean').write_text(
+            'import App.A\nimport App.B\nimport App.A.Old\n\ntheorem first : True :=\n  old\n\n'
+            'def pick (n : Nat) : Nat := if n = 0 then 1 else unreachable!\n\ntheorem second : pick 0 = 1 := rfl\n'
+            'theorem target : (True ∧ True) ∧ pick 0 = 1 := ⟨⟨a, b⟩, rfl⟩\n')
+        for command in (['git','add','.'], ['git','-c','user.name=Fixture','-c','user.email=test@example.org','commit','-qm','old'],
+                        ['lake','build']):
+            subprocess.run(command, cwd=source, check=True, capture_output=True)
+        for quick in ([], ['--quick']):
+            out = root/('quick' if quick else 'full')
+            run = subprocess.run([sys.executable,'-B','-m',V01,'trim',str(source),'--target','target','--jobs','1',
+                                  *quick,'--out',str(out)], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
+            self.assertFalse((out/'App/A/Old.lean').exists())
+            self.assertNotIn('spare', (out/'App/B.lean').read_text())
+            result = (out/'App.lean').read_text()
+            self.assertNotIn('first', result)
+            self.assertNotIn('second', result)
+            self.assertIn('def pick', result.splitlines()[7])
 
     def assert_fresh_gates(self, out, patches=False, earlier_run=False):
         from .adapter import DEPENDENCIES, RECORDED, replays_fresh, require_fresh_coverage

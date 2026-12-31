@@ -8,6 +8,12 @@
 - `trim --quick` failed with "candidate compiled inventory has unexpected modules" if a Comparator file lists definitions as well as theorems.
 - On Lean 4.35 and later, the comparison of the result with the original could wait for Lean's own check of the result. They run at the same time again if there is enough memory. This broke in 0.10.0.
 - `trim` needs far fewer builds to remove lemmas that a proof can use without naming them, such as `@[simp]` lemmas proved by `rfl`. If a build fails without them, `trim` asks Lean which ones the failing proofs used and puts back only those. On a project with 32,000 lines, two builds do what used to take eight.
+- `trim` now asks Lean the same question about every removal, and compares full names. On a project with 160,000 lines, 4 builds do what used to take 30.
+- The default run removes more. If its check misses a hidden helper that Lean made, `trim` asks Lean which proof made it and puts back only that one. It used to put back everything that it had removed from that file.
+- `trim` works if a target needs a definition with `unreachable!`, `panic!` or `assert!`. Lean stores the line number of these in the definition, so it changed whenever `trim` removed something above it, and the check rejected the result. `trim` now leaves blank lines there.
+- With a Comparator file, `trim` starts from the module that the file names. If another module declared the same names, it used to load both and stop.
+- `trim` failed with "unknown constant" if it removed a module `A.B`, kept `A`, and something `A.B` used was gone. Lean's checker also reads leftover compiled files below `A`, so `trim` now deletes them first.
+- `trim --quick` no longer needs Comparator if only the hidden number of a variable that nobody named has changed.
 - `trim --emit-patches` works on a project whose plain `lake build` already fails. It builds every module by name instead and says so in the patch summary ([#76](https://github.com/obartra/proof-reducer/issues/76)).
 - The last line of `trim` no longer counts the file that it adds to the result. It could say "Nothing to remove" after removing one line.
 - If results come from two files that declare the same name, the error says which files and which name. It used to say that the project had failed Lean's checks.

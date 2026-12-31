@@ -3,6 +3,7 @@
 from collections import defaultdict
 from functools import partial
 from pathlib import Path
+import glob
 import hashlib
 import json
 import os
@@ -95,13 +96,18 @@ def solution_modules(project, targets):
     The module may only import the files that prove the results. Without it,
     the project's own Comparator file would stop working.
     """
-    found = set()
+    return set(solution_targets(project, targets))
+
+
+def solution_targets(project, targets):
+    """The same modules, with the results that each file lists."""
+    found = defaultdict(set)
     for path in comparator_files(project):
         try:
             spec = json.loads(path.read_text())
             names = {*spec.get("theorem_names", []), *spec.get("definition_names", [])}
             if names and names <= set(targets) and isinstance(spec["solution_module"], str):
-                found.add(spec["solution_module"])
+                found[spec["solution_module"]] |= names
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue
     return found
@@ -273,6 +279,24 @@ def covering_prefixes(modules):
         parts = module.split(".")
         return any(".".join(parts[:n]) in names for n in range(1, len(parts)))
     return sorted(m for m in names if not covered(m))
+
+
+def drop_outdated(root, required, current):
+    """Delete compiled files that are left over from modules that the project no longer has.
+
+    `leanchecker A` also replays every compiled A.B that it finds. A removed
+    module's proofs can use results that are gone too. Checks after this still
+    compare what was replayed with every required module.
+    """
+    library = Path(root)/".lake/build/lib/lean"
+    for module in required:
+        folder = library.joinpath(*module.split("."))
+        if not folder.is_dir():
+            continue
+        for path in sorted(folder.rglob("*.olean")):
+            if ".".join(path.relative_to(library).with_suffix("").parts) not in current:
+                for part in path.parent.glob(glob.escape(path.name) + "*"):
+                    part.unlink()
 
 
 def replayed_modules(log):
@@ -1086,6 +1110,7 @@ class Lean434(Lean435):
             return {}, self.fresh_replays(root, {self.scope_module, *owners.values()})
         required=sorted(set(owners.values()) | {
             name for name,path in modules.items() if path.is_file()})
+        drop_outdated(root, required, {*modules, *challenge_modules(root, getattr(self, "config", None))})
         if getattr(self,'kernel_batch',False):
             # Stock leanchecker already accepts multiple module prefixes and
             # deduplicates their overlap. One invocation checks the same union

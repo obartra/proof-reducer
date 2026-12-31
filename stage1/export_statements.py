@@ -118,7 +118,8 @@ class Export:
                 used.update((n,) for n in _LITERALS.get(kind, ()))
             elif kind in ("app", "lam", "forallE", "letE", "proj", "mdata"):
                 text = {k: self.digests[v] if k in ("fn", "arg", "type", "value", "body", "struct", "expr") else
-                        self.names[v] if k in ("name", "typeName") else v for k, v in value.items()}
+                        written(self.names[v]) if k == "name" else
+                        self.names[v] if k == "typeName" else v for k, v in value.items()}
                 if kind == "proj":
                     used.add(self.names[value["typeName"]])
             else:
@@ -175,6 +176,15 @@ class Export:
                     collect(v)
         collect(value)
         return text, self.constants(numbers)
+
+
+def written(name):
+    """The name of a bound variable as the source has it.
+
+    Lean adds numbers to a name that a macro made or that nothing can refer to.
+    They depend on the code before it.
+    """
+    return (*name[:name.index("_@")], "_@") if "_@" in name else name
 
 
 def compare(original, result, targets, axioms, primitives=()):

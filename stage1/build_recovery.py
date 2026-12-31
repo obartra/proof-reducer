@@ -43,20 +43,22 @@ def build_errors(evidence, receipt, candidate, paths, places=None):
     return failed or ({'': first} if first else {})
 
 
-def behind_helpers(keys, mapping, ids, lines, text, database=None):
+def behind_helpers(keys, mapping, ids, lines, text, database=None, created=None):
     """Removed commands that made Lean create these hidden declarations.
 
     Lean stores some helpers without saying which command they came from. The
     name can say so, as in `foo._sparseCasesOn_1`. Otherwise it is a command in
     the same module that uses the helper, and putting back one is enough. If no
-    compiled term uses it, look for source that mentions what it unfolds.
+    compiled term uses it, `created(module)` asks Lean. Without an answer, look
+    for source that mentions what it unfolds.
 
     Returns the commands found, and the rest of a module where nothing was.
     """
     import json, sqlite3, zlib
     from contextlib import closing
-    owners, found, unclear = defaultdict(set), set(), {}
+    owners, found, unclear, homes = defaultdict(set), set(), {}, defaultdict(set)
     for record in mapping['records']:
+        homes[tuple(record['key'])].add(record['module'])
         if record.get('command_id') in ids:
             owners[tuple(record['key'])].add(record['command_id'])
     for command in mapping['commands']:
@@ -90,9 +92,21 @@ def behind_helpers(keys, mapping, ids, lines, text, database=None):
                                 seen.add(name)
                                 users.update(owners.get(name, ()))
                                 if name not in owners: todo.append(name)
-    unknown = set()
+    unknown, made = set(), {}
     for (module, key), users in unclear.items():
         if users:
+            continue
+        # A file makes its own copy if the file that it got the helper from no longer has it.
+        makers = set()
+        for home in [module, *sorted(homes[key] - {module})] if created else ():
+            if home not in made:
+                made[home] = created(home)
+            # A helper's own helpers, such as `foo.splitter._sparseCasesOn_2`, can get other numbers.
+            makers = next((made[home][key[:n]] for n in range(len(key), 1, -1) if key[:n] in made[home]), set()) & ids
+            if makers:
+                break
+        if makers:
+            found |= makers
             continue
         here = {c['id'] for c in mapping['commands'] if c['id'] in ids and c['module'] == module}
         words = [p for p in key[1 if key[0] == '_private' else 0:] if isinstance(p, str)]
@@ -140,7 +154,7 @@ def refine_with_budget(runner, trials, gate_seconds, imports, build):
         return None
     # Use the slowest observed rebuild, including source preparation. Protect
     # a rebuild, any import trial, child shutdown and the complete gate.
-    estimate = max(30., max(t['wall_seconds'] for t in trials) * 1.25)
+    estimate = max(30., max((t['wall_seconds'] for t in trials), default=0) * 1.25)
     remaining = min(runner.deadline, runner.phase_deadline) - time.monotonic()
     shutdown = getattr(runner, 'shutdown_grace_seconds', 45)
     window = remaining - gate_seconds - (1 + int(imports)) * estimate - shutdown - 30
@@ -328,30 +342,33 @@ def last_failure(trials, i):
                 if not t['passed'] and i in t['command_ids'])
 
 
-def put_back_used(everything, universe, normalize, trials, attempt, used):
+def put_back_used(everything, normalize, trials, attempt, used):
     """Remove everything but what the failing proofs used, if Lean can say what that is.
 
-    The last build tried to remove everything. Returns a selection that builds,
-    or None if some error has no known cause or there is no time for a build.
+    The last build tried to remove everything. Returns the smallest selection
+    that this reached, and whether it builds. It stops at an error without a
+    known cause, or if there is no time for a build.
     """
     removed = set(everything)
-    while True:
+    for _ in range(12):
         row = trials[-1]
-        put_back = set()
+        # The check of the build's declarations can also say what it misses.
+        put_back = set(row.get('restore', ())) & removed
+        unclear = not put_back and not row.get('failed_files')
         for f in row.get('failed_files', ()):
-            found = used(row, f, removed - universe)
-            if not found:
-                return None
+            found = used(row, f, removed)
+            unclear |= not found
             put_back |= set().union(*found)
         smaller = normalize(removed - put_back)
-        if not put_back or not universe <= smaller:
-            return None
+        if not smaller < removed:
+            break
         removed = smaller
-        if removed == universe:
-            return None
+        if unclear:
+            break
         passed = attempt(removed)
         if passed is not False:
-            return removed if passed else None
+            return removed, bool(passed)
+    return removed, False
 
 
 def try_optional(commands, optional, accepted, normalize, trials, attempt, *, seconds, gate_seconds, runner, graph, used=None):

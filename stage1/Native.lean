@@ -181,7 +181,8 @@ partial def declarationKind (stx : Syntax) : String :=
     stx.getArgs.back?.map declarationKind |>.getD k
   else k
 
-unsafe def commands (source modName setup output : String) : IO Unit := do
+/-- Read the header of a source file and prepare to run its commands one after the other. -/
+unsafe def opened (source modName setup : String) : IO (Parser.InputContext × Frontend.State) := do
   let input ← IO.FS.readFile source
   let ctx := Parser.mkInputContext input source
   let (header, ps, msgs) ← Parser.parseHeader ctx
@@ -199,8 +200,33 @@ unsafe def commands (source modName setup output : String) : IO Unit := do
     throw (IO.userError "module header failed")
   let initial := Command.mkState base msgs opts
   let initial := {initial with infoState := {initial.infoState with enabled := false}}
-  let (_, result) ← (Frontend.processCommands {inputCtx := ctx}).run
-    {commandState := initial, parserState := ps, cmdPos := ps.pos}
+  return (ctx, {commandState := initial, parserState := ps, cmdPos := ps.pos})
+
+/-- Which command made each declaration of a file, also the hidden ones that Lean makes for a proof. -/
+unsafe def created (source modName setup output : String) : IO Unit := do
+  let (ctx, start) ← opened source modName setup
+  let mut state := start
+  let mut seen : Std.HashSet Name := {}
+  let mut rows := #[]
+  let mut done := false
+  while !done do
+    let (last, next) ← (Frontend.processCommand {inputCtx := ctx}).run state
+    let mut fresh := #[]
+    for (name, _) in next.commandState.env.constants.map₂.toList do
+      unless seen.contains name do
+        seen := seen.insert name
+        fresh := fresh.push name
+    unless fresh.isEmpty do
+      -- `cmdPos` is where the parser was before it read this command.
+      rows := rows.push <| Json.mkObj [("start", toJson next.cmdPos.byteIdx),
+        ("end", toJson next.parserState.pos.byteIdx), ("keys", .arr (fresh.map encodeName))]
+    state := next
+    done := last
+  putJson output (.arr rows)
+
+unsafe def commands (source modName setup output : String) : IO Unit := do
+  let (ctx, start) ← opened source modName setup
+  let (_, result) ← (Frontend.processCommands {inputCtx := ctx}).run start
   if result.commandState.messages.hasErrors then
     for m in result.commandState.messages.toList do IO.eprintln (← m.toString)
     throw (IO.userError "source inventory failed")
@@ -237,4 +263,5 @@ unsafe def main (args : List String) : IO Unit := do
   | ["analyze", input, output] => Stage1.analyze input output
   | ["stream", input, output] => Stage1.stream input output
   | ["commands", source, modName, setup, output] => Stage1.commands source modName setup output
+  | ["created", source, modName, setup, output] => Stage1.created source modName setup output
   | _ => throw (IO.userError "expected index, analyze or commands")

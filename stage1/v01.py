@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from .adapter import challenge_modules, covering_modules, chosen_targets, needed_paths, solution_modules, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
+from .adapter import challenge_modules, covering_modules, chosen_targets, needed_paths, solution_targets, PIN, PIN433, PIN433RC2, PIN4330, PIN434, COMPILERS, adapter_for, target_spec
 from .runtime import clone_folder, Runner, BudgetExceeded, MemoryExceeded, CommandFailed, atomic, copy_budget, manifest, sha, tree_sha
 
 SUPPORTED = {pin: spec.commit for pin, spec in COMPILERS.items()}
@@ -282,6 +282,28 @@ def defaults(memory=None, cpus=None):
 
 def json_read(p):
     return json.loads(p.read_text())
+
+
+def find_targets(paths, targets, config, solutions):
+    """Where to look for the targets.
+
+    A Comparator file says which module proves its results. Another file can
+    declare the same names, and Lean can't load both.
+    """
+    from .adapter import needed_paths
+    result=set();rest=set(targets)
+    for module,names in sorted(solutions.items()):
+        if module not in paths:
+            continue
+        result.add(module)
+        try:
+            result|=target_candidates(needed_paths({module},paths),sorted(names),config)
+        except ValueError:
+            continue
+        rest-=names
+    if rest or not result:
+        result|=target_candidates(paths,[t for t in targets if t in rest] or targets,config)
+    return result
 
 
 def target_candidates(paths, targets, config=None):
@@ -851,8 +873,7 @@ class Pipeline:
             except CommandFailed as exc:
                 atomic(ev/'cache-fallback.json', {'reason':str(exc), 'automatic':True})
         build_paths = {m:p for m,p in paths.items() if m not in challenges}
-        candidates=target_candidates(build_paths, targets, config)
-        candidates|=solution_modules(root,targets)&build_paths.keys()
+        candidates=find_targets(build_paths, targets, config, solution_targets(root,targets))
         if self.keep_names or self.review_scope:
             # Review complete source ownership; keep names may belong to otherwise
             # unimported modules, including definitions rather than theorems.

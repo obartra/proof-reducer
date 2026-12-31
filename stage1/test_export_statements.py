@@ -64,6 +64,22 @@ class ExportStatements(unittest.TestCase):
             with self.subTest(name), self.assertRaises(StatementsDiffer):
                 self.check(result, text(1))
 
+    def test_only_the_written_name_of_a_bound_variable_counts(self):
+        def text(name, *numbers):
+            rows = [json.loads(r) for r in lines().splitlines()]
+            parts = [{"str": dict(pre=0, str=name)}]
+            for n in numbers:
+                parts.append({"num": dict(pre=9 + len(parts), i=n)} if isinstance(n, int) else {"str": dict(pre=9 + len(parts), str=n)})
+            rows[-1:-1] = [{"in": 10 + i, **p} for i, p in enumerate(parts)] + [
+                {"forallE": dict(name=9 + len(parts), type=4, body=5, binderInfo="default"), "ie": 10}]
+            rows[-1]["thm"]["type"] = 10
+            return "\n".join(json.dumps(r, separators=(",", ":")) for r in rows) + "\n"
+        hidden = lambda name, number: text(name, "_@", "M", number, "_hygCtx", "_hyg", 4)
+        self.check(hidden("x", 17), hidden("x", 18))
+        for other in (hidden("y", 18), text("x"), text("y")):
+            with self.assertRaises(StatementsDiffer):
+                self.check(other, hidden("x", 18))
+
     def test_only_the_standard_axioms(self):
         self.check(lines(axiom=dict(pre=50, str="choice")))
         # One part that is spelled like the axiom isn't the axiom.

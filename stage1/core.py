@@ -23,6 +23,7 @@ class Edit:
     keys: tuple
     whole: bool = False
     text: str = ""  # What to write instead. Only import lines use it.
+    line: bool = False  # Changes nothing here, but keeps `start` on its original line.
 
 
 def import_closure(index, roots):
@@ -202,13 +203,31 @@ def original_offsets(value, data):
     return convert(value)
 
 
-def overlay(original, edits):
+def replacements(original, edits):
+    """The sorted ranges to replace, each with its new bytes."""
     edits = list(edits)
-    spans = [(a, b, b"") for a, b in deletion_ranges(original, [e for e in edits if not e.text])]
-    spans += [(e.start, e.end, e.text.encode()) for e in edits if e.text]
+    spans = [(a, b, b"") for a, b in deletion_ranges(original, [e for e in edits if not e.text and not e.line])]
+    spans = sorted(spans + [(e.start, e.end, e.text.encode()) for e in edits if e.text])
+    fixed = sorted((e.start for e in edits if e.line), reverse=True)
+    lost, last = 0, None
+    for number, (start, end, text) in enumerate([*spans, (len(original), len(original), b"")]):
+        # Leave blank lines where the last removal above each fixed place was.
+        while fixed and fixed[-1] <= start:
+            fixed.pop()
+            if last is not None and lost > 0:
+                a, b, before = spans[last]
+                spans[last] = (a, b, before + b"\n" * lost)
+                lost = 0
+        if number < len(spans):
+            lost += original.count(b"\n", start, end) - text.count(b"\n")
+            last = number
+    return spans
+
+
+def overlay(original, edits):
     pieces = []
     cursor = 0
-    for start, end, text in sorted(spans):
+    for start, end, text in replacements(original, edits):
         if not cursor <= start < end <= len(original):
             raise ValueError("overlapping source edits")
         pieces += [original[cursor:start], text]

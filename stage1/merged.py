@@ -580,11 +580,16 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             if exc.receipt['exit_code'] < 0: raise
             headers, movable = {}, {}
         movable = {m: rows for m, rows in movable.items() if m in empty_files.simple(headers)}
+    from . import line_numbers
+    numbered = line_numbers.commands((plan.get('local_compiled_data') or {}).get('database'), mapping)
+    numbered = [c for c in mapping['commands'] if c['id'] in numbered]
     def edits_with_files(ids):
-        """Commands to cut, files left empty by that, and imports to reconnect."""
+        """Commands to cut, files left empty by that, and imports and lines to restore."""
         whole, moves = empty_files.plan(movable, ids, sources, headers, index)
         gone = {e.module for e in whole}
-        return [*cuts,*whole], [e for e in edits_for(mapping,ids) if e.module not in gone], moves
+        lines = [Edit(m, c['start'], c['start'], (), line=True) for c in numbered if c['id'] not in ids
+                 for m in c['aliases'] if m not in gone]
+        return [*cuts,*whole], [e for e in edits_for(mapping,ids) if e.module not in gone], [*moves,*lines]
 
     latest={}
     def listed(current):
@@ -640,7 +645,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
                 return check(before, listed(current), es, expected)
             def restore(keys):
                 return behind_helpers(keys, mapping, ids, command_lines, command_text.__getitem__,
-                                      (plan.get('local_compiled_data') or {}).get('database'))
+                                      (plan.get('local_compiled_data') or {}).get('database'), created)
             if not check_trial_inventory(row, optional, runner, candidate, audit_trial, restore):
                 # Without a known cause, an optional search stops.
                 return False if row.get('restore') else None
@@ -651,6 +656,14 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             atomic(out/'source-build-trials.json',trials)
     from . import hidden_uses
     module_of = {p: m for m, p in plan['paths'].items()}
+    makers = {}
+    def created(module):
+        """Which command made each declaration of a module. This checks its original file again."""
+        if module not in makers:
+            path = plan['paths'].get(module)
+            makers[module] = path and refine_with_budget(runner, trials, reserve, False, lambda: hidden_uses.created(
+                adapter, root, module, root/path, [c for c in mapping['commands'] if c['path'] == path])) or {}
+        return makers[module]
     def original_places(places, edits):
         """Where the errors are in the original files. An edit there moves the lines after it."""
         found = {}
@@ -662,7 +675,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             found[path] = sorted({hidden_uses.original_place(sources[module], mine, o) for o in offsets if o is not None})
         return found
     asked = {}
-    names = {c['id']: c['anchors'] for c in mapping['commands'] if c['id'] in optional}
+    names = {c['id']: c['anchors'] for c in mapping['commands'] if c['id'] in everything}
     def used(row, path, ids):
         """The removals that the failing proofs in a file used without naming them."""
         ids = {i for i in ids if i in names}
@@ -680,27 +693,31 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
     batch_stats=dict(avoided_identical_parent_rebuilds=0,passing_batches=0,
                      refined_failed_leaves=0)
     reasons = {}
-    # Try everything at once first. If that fails, Lean can often say which of the doubtful lemmas to put back.
-    bold = bool(optional) and attempt(everything)
-    head_start = None
-    if optional and not bold:
-        gate = max(reserve, pipeline.baseline_seconds())
-        head_start = put_back_used(everything, universe, normalize, trials, lambda ids: refine_with_budget(
-            runner, trials, gate, False, lambda: attempt(ids, optional=True)), used)
+    # Try everything at once first. If that fails, Lean can often say what to put back.
+    bold = attempt(everything)
+    settled = bold
     if bold:
         accepted = everything
-        batch_stats['optional'] = dict(tried=len(optional), builds=1, removed=len(optional))
-    elif head_start is not None:
-        accepted = head_start
-        batch_stats['optional'] = dict(tried=len(optional), builds=len(trials), removed=len(head_start - universe))
-    elif not attempt(accepted):
+        if optional:
+            batch_stats['optional'] = dict(tried=len(optional), builds=1, removed=len(optional))
+    else:
+        gate = max(reserve, pipeline.baseline_seconds()) * (2 if getattr(pipeline.args, 'emit_patches', None) else 1)
+        accepted, settled = put_back_used(everything, normalize, trials, lambda ids: refine_with_budget(
+            runner, trials, gate, bool(getattr(pipeline.args,'trim_imports',False)), lambda: attempt(ids, optional=True)), used)
+        checked = {i for t in trials for i in t.get('certain', ())}
+        reasons = {i: 'Lean keeps a hidden declaration for it' if i in checked else 'a proof or other code that was put back needs it'
+                   for i in universe - accepted}
+        if not settled:
+            accepted = normalize(accepted & universe)
+    start = accepted
+    if not settled and (sorted(start) == trials[-1]['command_ids'] or not attempt(start)):
         from .sweep import leaves_first
-        commands = [c for c in mapping['commands'] if c['id'] in universe]
+        commands = [c for c in mapping['commands'] if c['id'] in start]
         lines = {c['id']: command_lines[c['id']] for c in commands}
         owners_by_span = {(m,c['start'],c['end']):c['id'] for c in commands for m in c['aliases']}
         def ids_for(es):
             return {owners_by_span[e.module,e.start,e.end] for e in es}
-        clusters = reference_clusters(universe, edges)
+        clusters = reference_clusters(start, edges)
         def split(narrowed):
             groups = leaves_first(index, edits_for(mapping, narrowed))
             return recover_failed_batches(
@@ -720,21 +737,25 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             return refine_with_budget(runner, trials, final_seconds,
                                       bool(getattr(pipeline.args,'trim_imports',False)),
                                       lambda: attempt(ids, optional=True))
-        accepted, stats, reasons = recover(
-            commands, universe, normalize, trials, attempt, import_graph(index, plan['paths']),
+        accepted, stats, unresolved = recover(
+            commands, start, normalize, trials, attempt, import_graph(index, plan['paths']),
             lines, split, clusters, refine_attempt=refine_attempt)
         batch_stats.update(stats)
-        for e in edits_for(mapping,universe-accepted):
-            restored[e] = reasons[owners_by_span[e.module,e.start,e.end]]
+        reasons.update(unresolved)
         ensure_final_build(trials, accepted, attempt)
-    if optional and not bold:
+    # A check that named a removal would name it again.
+    unsure = (optional | universe - start) - {i for t in trials for i in t.get('certain', ())}
+    if unsure and not bold:
         from .build_recovery import try_optional
         baseline_seconds = pipeline.baseline_seconds()
-        accepted, tried = try_optional(mapping['commands'], optional, accepted, normalize, trials, attempt,
+        accepted, tried = try_optional(mapping['commands'], unsure, accepted, normalize, trials, attempt,
             seconds=max(300., .1*baseline_seconds), gate_seconds=max(reserve, baseline_seconds), runner=runner,
             graph=import_graph(index, plan['paths']), used=used)
         # The search after a head start only confirms it. Count the builds that found it.
-        batch_stats['optional'] = tried if head_start is None else dict(tried, builds=len(trials))
+        batch_stats['optional'] = dict(tried, builds=len(trials)) if settled else tried
+    span = {(m,c['start'],c['end']): c['id'] for c in mapping['commands'] for m in c['aliases']}
+    for e in edits_for(mapping, universe-accepted):
+        restored[e] = reasons.setdefault(span[e.module,e.start,e.end], 'something else that was put back needs it')
     validate_selection(mapping, accepted, only, cuts)
     cuts, selected, import_edits = edits_with_files(accepted)
     all_edits=[*cuts,*selected]
@@ -743,7 +764,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
         inputs={m:candidate_paths[m].read_bytes() for m in sorted(modules)}
         headers=read_headers(runner,{m:candidate_paths[m] for m in inputs},out,'import')
         by_module=defaultdict(list)
-        for edit in selected:by_module[edit.module].append(edit)
+        for edit in [*selected,*import_edits]:by_module[edit.module].append(edit)
         for m,h in headers.items():
             end=max((e['end'] for e in h['imports']),default=0)
             if (inputs[m]!=overlay(sources[m],by_module[m]) or
@@ -752,6 +773,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
                 raise ValueError('import header input differs from frozen source plan')
         import_batch=plan_batch(headers,index,inputs)
         atomic(out/'import-plan.json',import_batch)
+        lines=import_edits
         import_edits=[Edit(c['module'],c['start'],c['end'],()) for c in import_batch['cuts']]
         if plan.get('profile')=='cleanup' and not universe and not all_edits and not import_edits:
             # No output will be emitted. Keep the planning evidence separate from a gate receipt.
@@ -760,6 +782,7 @@ def candidate_steps(pipeline, baseline, analysis, out, ahead=False):
             return out
         if import_edits and not attempt(accepted):
             raise ValueError('import batch failed its source build')
+        import_edits=[*lines,*import_edits]
     expected_source=dict(plan['source_manifest'])
     grouped=defaultdict(list)
     for edit in [*all_edits,*import_edits]:grouped[edit.module].append(edit)

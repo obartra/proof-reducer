@@ -783,6 +783,21 @@ LEAN_PATH="$PWD/lib" PATH="$PWD/bin:$PATH" exec "$@"
                 paths[name]=root/(name+'.lean')
                 paths[name].write_text('namespace Demo\ntheorem t : True := '+proof+'\nend Demo\n')
             self.assertEqual(target_candidates(paths,['Demo.t']),{'Solution'})
+    def test_a_comparator_file_says_which_file_proves_its_results(self):
+        from .adapter import solution_targets
+        from .v01 import find_targets
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);paths={}
+            for name,text in {'Solution':'import Proofs\ntheorem A.t : True := A.u\n','Proofs':'theorem A.u : True := trivial\n',
+                              'Draft':'theorem A.t : True := trivial\ntheorem A.other : True := trivial\n'}.items():
+                paths[name]=root/(name+'.lean');paths[name].write_text(text)
+            (root/'entry').mkdir()
+            (root/'entry/comparator.json').write_text(json.dumps(dict(challenge_module='C',solution_module='Solution',theorem_names=['A.t','A.u'])))
+            find=lambda *targets:find_targets(paths,list(targets),None,solution_targets(root,targets))
+            self.assertEqual(find('A.t','A.u'),{'Solution','Proofs'})
+            self.assertEqual(find('A.t','A.u','A.other'),{'Solution','Proofs','Draft'})
+            # Without all of its results, the Comparator file says nothing.
+            self.assertEqual(find('A.t'),{'Solution','Draft'})
     def test_safe_file_link_copy_and_escape_rejection(self):
         from .runtime import manifest,Runner
         from .__main__ import copy_source

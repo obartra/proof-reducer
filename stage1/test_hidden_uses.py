@@ -37,8 +37,8 @@ class HiddenUses(unittest.TestCase):
 
     def test_blame_only_looks_at_the_failing_commands(self):
         commands = [dict(start=0, end=10), dict(start=10, end=20), dict(start=20, end=30)]
-        uses = [(2, {'foo'}), (12, {'bar', 'Nat.add'}), (15, {'baz'}), (25, {'foo'})]
-        names = {1: ['A.B.foo'], 2: ['A.bar'], 3: ['A.baz'], 4: ['A.Bbar']}
+        uses = [(2, {'A.B.foo'}), (12, {'A.bar', 'Nat.add'}), (15, {'A.baz'}), (25, {'A.B.foo'})]
+        names = {1: ['A.B.foo'], 2: ['A.bar'], 3: ['_private.M.0.A.baz'], 4: ['bar']}
         self.assertEqual(blame([14], uses, commands, names, {1, 2, 3, 4}), [{2, 3}])
         self.assertEqual(blame([14, 1, 11], uses, commands, names, {1, 3}), [{1}, {3}])
         self.assertEqual(blame([14, 99], uses, commands, names, {4}), [])
@@ -53,15 +53,18 @@ class HiddenUses(unittest.TestCase):
             trials.append(dict(command_ids=sorted(ids), passed=not failed, failed_files=failed))
             return not failed
         self.assertFalse(attempt(everything))
-        return put_back_used(everything, set(universe), set, trials, attempt, used), len(trials)
+        return put_back_used(everything, set, trials, attempt, used), len(trials)
 
     def test_one_failed_build_is_enough_to_know_what_to_put_back(self):
         needed = {3: 'A', 7: 'A', 12: 'B'}
         def used(row, path, ids):
             return [{i} for i in sorted(ids) if needed.get(i) == path]
         # B is only built once A works.
-        self.assertEqual(self.rebuild(needed, used), ({0, *range(1, 16)} - {3, 7, 12}, 3))
-        self.assertEqual(self.rebuild(needed, lambda *_: []), (None, 1))
+        self.assertEqual(self.rebuild(needed, used), (({0, *range(1, 16)} - {3, 7, 12}, True), 3))
+        self.assertEqual(self.rebuild(needed, lambda *_: []), ((set(range(16)), False), 1))
+        # What Lean did name stays put back if another error has no known cause.
+        self.assertEqual(self.rebuild(needed, lambda row, path, ids: used(row, path, ids) if path == 'A' else []),
+                         (({0, *range(1, 16)} - {3, 7}, False), 2))
 
     def test_a_named_edit_needs_no_search(self):
         from .build_recovery import refine
@@ -83,25 +86,40 @@ class HiddenUses(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv('PROOF_REDUCER_TEST_NATIVE') == '1', 'opt-in native pipeline')
 class NativeHiddenUsesTests(unittest.TestCase):
-    def test_lean_names_the_simp_lemma_that_a_proof_needs(self):
-        from .adapter import PIN
+    def test_lean_names_what_a_proof_needs(self):
+        from .adapter import PIN, adapter_for
+        from .hidden_uses import created
+        from .runtime import Runner
         root = Path(tempfile.mkdtemp(prefix='hidden-')).resolve(); source = root/'input'; (source/'App').mkdir(parents=True)
         lemmas = ''.join(f'@[simp] theorem wrap{i}_get (n : Nat) : (wrap{i} n).get = n := rfl\n' for i in range(12))
         defs = ''.join(f'def wrap{i} (n : Nat) : Box := ⟨n⟩\n' for i in range(12))
         for path, text in {
                 'lean-toolchain': os.getenv('STAGE1_FIXTURE_PIN', PIN) + '\n',
                 'lakefile.toml': 'name = "app"\ndefaultTargets = ["App"]\n[[lean_lib]]\nname = "App"\nglobs = ["App.+"]\n',
-                'App/Base.lean': 'structure Box where\n  get : Nat\n' + defs + lemmas,
+                'App/Base.lean': 'structure Box where\n  get : Nat\ninstance : Inhabited Box := ⟨⟨0⟩⟩\n' + defs + lemmas,
                 'App/Main.lean': 'import App.Base\ntheorem main : (wrap4 3).get = 3 := by simp\n'
+                                 # The proof keeps no trace of the instance, and it has no name in the source.
+                                 'theorem plain : True := (trivial : (fun (_ : Inhabited Box) => True) inferInstance)\n'
                                  'theorem all : [' + ', '.join(f'(wrap{i} 0).get' for i in range(12)) + '].length = 12 := rfl\n'}.items():
             (source/path).write_text(text)
-        run = subprocess.run([sys.executable, '-B', '-m', V01, 'trim', str(source), '--target', 'main', '--target', 'all', '--out', str(root/'out'),
+        run = subprocess.run([sys.executable, '-B', '-m', V01, 'trim', str(source), '--target', 'main', '--target', 'plain', '--target', 'all', '--out', str(root/'out'),
                               '--jobs', '1', '--memory-gib', '6', '--max-seconds', '1500', '--quick'], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         text = (root/'out/App/Base.lean').read_text()
         self.assertEqual([i for i in range(12) if f'wrap{i}_get' in text], [4])
+        self.assertIn('instance', text)
         passes = root/'out.proof-reducer/passes'
         trials = json.loads(next(passes.glob('merged-candidate-*/source-build-trials.json')).read_text())
         self.assertEqual([t['passed'] for t in trials], [False, True])
+        adapter = adapter_for(source, Runner(root, 600), None, ['main'], 'kernel')
+        path = source/'App/Extra.lean'
+        path.write_text('/-- Not this one. -/\ntheorem one : 1 = 1 := rfl\n\n-- note\ntheorem two (l : List Nat) : '
+                        '(match l with | [] => 0 | _ :: _ => 0) = 0 := by\n  split <;> rfl\n\ntheorem three : 1 = 1 := rfl\n')
+        text = path.read_text()
+        commands = [dict(id=name, start=text.index('/--' if name == 'one' else 'theorem ' + name)) for name in ('one', 'two', 'three')]
+        made = created(adapter, source, 'App.Extra', path, commands)
+        self.assertEqual({k: made[k,] for k in ('one', 'two', 'three')}, {k: {k} for k in ('one', 'two', 'three')})
+        hidden = [ids for key, ids in made.items() if 'splitter' in key]
+        self.assertTrue(hidden and all(ids == {'two'} for ids in hidden), made)
         recovery = json.loads(next(passes.glob('merged-candidate-*/batch-recovery.json')).read_text())
-        self.assertEqual({k: recovery['optional'][k] for k in ('tried', 'builds', 'removed')}, dict(tried=12, builds=2, removed=11))
+        self.assertEqual({k: recovery['optional'][k] for k in ('tried', 'builds', 'removed')}, dict(tried=13, builds=2, removed=11))
